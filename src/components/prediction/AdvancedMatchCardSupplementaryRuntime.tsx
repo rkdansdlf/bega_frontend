@@ -132,19 +132,19 @@ export default function AdvancedMatchCardSupplementaryRuntime({
           </div>
           <div className="grid grid-cols-1 gap-2.5 rounded-xl border border-gray-100 dark:border-border bg-white dark:bg-secondary/40 px-4 py-3 text-body sm:grid-cols-3 sm:gap-3">
             <div className="rounded-lg bg-slate-50/70 px-3 py-2.5 dark:bg-secondary/60">
-              <p className="text-body text-gray-400 dark:text-white">관중</p>
+              <p className="text-body text-gray-500 dark:text-white">관중</p>
               <p className="mt-1 font-bold text-gray-800 dark:text-white">
                 {attendanceLabel || (shouldShowMatchEnvironmentLoading ? '불러오는 중' : '정보 없음')}
               </p>
             </div>
             <div className="rounded-lg bg-slate-50/70 px-3 py-2.5 dark:bg-secondary/60">
-              <p className="text-body text-gray-400 dark:text-white">날씨</p>
+              <p className="text-body text-gray-500 dark:text-white">날씨</p>
               <p className="mt-1 font-bold text-gray-800 dark:text-white">
                 {weatherLabel || (shouldShowMatchEnvironmentLoading ? '불러오는 중' : '정보 없음')}
               </p>
             </div>
             <div className="rounded-lg bg-slate-50/70 px-3 py-2.5 dark:bg-secondary/60">
-              <p className="text-body text-gray-400 dark:text-white">경기시간</p>
+              <p className="text-body text-gray-500 dark:text-white">경기시간</p>
               <p className="mt-1 font-bold text-gray-800 dark:text-white">
                 {gameTimeLabel || (shouldShowMatchEnvironmentLoading ? '불러오는 중' : '정보 없음')}
               </p>
