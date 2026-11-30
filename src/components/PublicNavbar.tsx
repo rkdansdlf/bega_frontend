@@ -364,7 +364,7 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
         {/* Logo */}
         <Link
           to="/home"
-          aria-label="BEGA 홈"
+          aria-label="BEGA BASEBALL GUIDE 홈"
           className="navbar-home-link flex min-h-11 items-center gap-2 shrink-0 group rounded-full px-1 lg:justify-self-start"
         >
           <img
@@ -382,6 +382,9 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
             <span className="font-black text-17 tracking-widest text-primary dark:text-primary-light leading-none">
               BEGA
             </span>
+            {/* 공백 텍스트: 링크의 보이는 글자가 "BEGA BASEBALL GUIDE" 로 읽히게 해
+                aria-label 이 보이는 글자를 포함하도록 한다 (WCAG 2.5.3). flex 컨테이너라 화면에는 영향 없음. */}
+            {' '}
             <p
               className="hidden overflow-hidden text-10 font-bold text-muted-foreground dark:text-white tracking-tight transition-all duration-150 ease-out lg:block"
               style={logoSubtitleStyle}
