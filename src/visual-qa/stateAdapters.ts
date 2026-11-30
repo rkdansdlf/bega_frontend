@@ -4,6 +4,7 @@ import {
   lazy,
   Suspense,
   useEffect,
+  useLayoutEffect,
   useState,
   type ComponentProps,
   type FormEvent,
@@ -12,6 +13,8 @@ import {
 import type { UseMutationResult } from '@tanstack/react-query';
 import { toast, type ToastOptions } from 'sonner';
 
+import { PRIVATE_QUERY_KEYS } from '../utils/privateQueryKeys';
+import { useViewerQueryScope } from '../hooks/useViewerQueryScope';
 import type { AdminStadium, Place, PlaceFormData } from '../api/admin';
 import type { CheerPost, Comment as CheerComment, EmbeddedPost, LinkedContent } from '../api/cheerApi';
 import type { SeatViewPhoto } from '../api/diary';
