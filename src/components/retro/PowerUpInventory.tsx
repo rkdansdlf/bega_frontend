@@ -185,6 +185,8 @@ interface PowerUpInventoryProps {
   onUsePowerup?: (type: string) => Promise<unknown>;
   disabled?: boolean;
   containerTestId?: string;
+  /** 목록 제목의 단계. 상위가 h1 인 페이지(랭킹)는 2, h2 아래에 놓이면 3(기본값). 모달 제목은 한 단계 아래. */
+  headingLevel?: 2 | 3;
 }
 
 const getPowerupCardStyle = (
@@ -215,7 +217,10 @@ export default function PowerUpInventory({
   onUsePowerup,
   disabled = false,
   containerTestId,
+  headingLevel = 3,
 }: PowerUpInventoryProps) {
+  const SectionHeading = `h${headingLevel}` as 'h2' | 'h3';
+  const ModalHeading = `h${headingLevel + 1}` as 'h3' | 'h4';
   const [selectedPowerup, setSelectedPowerup] = useState<PowerupData | null>(null);
   const [isUsing, setIsUsing] = useState(false);
   const [useError, setUseError] = useState<string | null>(null);
@@ -287,7 +292,7 @@ export default function PowerUpInventory({
           borderBottom: '2px solid rgba(0, 255, 255, 0.2)',
         }}
       >
-        <h3
+        <SectionHeading
           style={{
             fontFamily: retroDisplay,
             fontSize: '11px',
@@ -302,7 +307,7 @@ export default function PowerUpInventory({
         >
           <span>🎮</span>
           POWER-UPS
-        </h3>
+        </SectionHeading>
         <span
           className="retro-powerup-help"
           title="아이템은 예측 화면에서 사용할 수 있습니다"
@@ -469,7 +474,7 @@ export default function PowerUpInventory({
             }}
           >
             <div style={{ fontSize: '48px', marginBottom: '16px' }}>{selectedPowerup.icon}</div>
-            <h4
+            <ModalHeading
               id="retro-powerup-modal-title"
               style={{
                 fontFamily: retroText,
@@ -482,7 +487,7 @@ export default function PowerUpInventory({
               }}
             >
               {selectedPowerup.nameKo}
-            </h4>
+            </ModalHeading>
             <p
               style={{
                 fontFamily: retroText,

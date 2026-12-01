@@ -188,6 +188,8 @@ export default function PredictionRuntime({
               <PredictionLineChartIcon className="h-5 w-5 text-emerald-200" />
             </div>
             <div className="min-w-0 flex-1">
+              {/* 페이지 최상위 제목. 화면에 보이는 "전력분석실"은 h2 로 두어 아래 탭 제목 단계를 그대로 유지한다. */}
+              <h1 className="sr-only">KBO 승부 예측 · 전력분석실</h1>
               <span className="block text-13 font-semibold text-emerald-100/75">
                 ANALYSIS LAB
               </span>
