@@ -49,9 +49,32 @@ const buildApiUrl = (apiBase, endpoint) => {
   return `${apiBase}/api${pathPart}`;
 };
 
+/**
+ * Turn a raw fetch failure into a message that says WHY the request failed and how long it took.
+ * A hung API used to surface only as "This operation was aborted", which hid whether the server
+ * never answered, refused the connection, failed DNS, or replied with an HTTP error. That cost
+ * three weeks of failed production deploys (the gate only said the count was 0).
+ */
+export const describeFetchFailure = (error, { url, timeoutMs, elapsedMs }) => {
+  const elapsed = `${elapsedMs}ms`;
+  if (error?.name === 'AbortError') {
+    return new Error(`timeout: no response within ${timeoutMs}ms (aborted after ${elapsed}) for ${url}`);
+  }
+  if (typeof error?.message === 'string' && error.message.startsWith('HTTP ')) {
+    return new Error(`${error.message} (answered in ${elapsed})`);
+  }
+  if (error instanceof SyntaxError) {
+    return new Error(`invalid JSON in response (after ${elapsed}) for ${url}: ${error.message}`);
+  }
+  const code = error?.cause?.code ?? error?.code;
+  const detail = error instanceof Error ? error.message : String(error);
+  return new Error(`network error${code ? ` [${code}]` : ''}: ${detail} (after ${elapsed}) for ${url}`);
+};
+
 export const fetchJson = async (url, { timeoutMs = 15000 } = {}) => {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
+  const startedAt = Date.now();
   try {
     const response = await fetch(url, {
       headers: {
@@ -63,7 +86,9 @@ export const fetchJson = async (url, { timeoutMs = 15000 } = {}) => {
     if (!response.ok) {
       throw new Error(`HTTP ${response.status} for ${url}`);
     }
-    return response.json();
+    return await response.json();
+  } catch (error) {
+    throw describeFetchFailure(error, { url, timeoutMs, elapsedMs: Date.now() - startedAt });
   } finally {
     clearTimeout(timer);
   }
@@ -116,6 +141,13 @@ export const filterSafeStadiums = (stadiums, { warn = console.warn } = {}) => st
 export const resolveMinStadiumCount = (env = process.env) => {
   const raw = Number.parseInt(String(env.SEO_MIN_STADIUM_COUNT ?? '').trim(), 10);
   return Number.isFinite(raw) && raw > 0 ? raw : 0;
+};
+
+/** GitHub Actions workflow command. Shows the reason on the run summary page without opening logs. */
+export const githubAnnotation = (level, title, message) => {
+  const escapeData = (value) => String(value).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+  const escapeProperty = (value) => escapeData(value).replace(/:/g, '%3A').replace(/,/g, '%2C');
+  return `::${level} title=${escapeProperty(title)}::${escapeData(message)}`;
 };
 
 export const assertMinStadiumCount = (count, minCount, reason = '') => {
@@ -196,6 +228,10 @@ export const prerenderDynamicStadiumPages = async ({ fetchStadiums = fetchPublic
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.warn(`[seo:dynamic] stadium API unavailable (${message}); sitemap will omit stadium details`);
+    if (process.env.GITHUB_ACTIONS === 'true') {
+      // 최소 구장 수 검사가 켜져 있으면 곧 배포가 막히므로 error, 아니면 warning 으로 표시한다.
+      console.log(githubAnnotation(minCount > 0 ? 'error' : 'warning', 'Stadium API unavailable', message));
+    }
     assertMinStadiumCount(0, minCount, `stadium API unavailable: ${message}`);
     return [];
   }
