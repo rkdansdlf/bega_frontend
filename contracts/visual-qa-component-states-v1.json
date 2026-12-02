@@ -89376,7 +89376,7 @@
           "targets": [
             {
               "id": "logo",
-              "selector": "[aria-label=\"BEGA 홈\"]",
+              "selector": "[aria-label=\"BEGA BASEBALL GUIDE 홈\"]",
               "when": {
                 "variant.menu": [
                   "closed",
@@ -89568,7 +89568,7 @@
           "targets": [
             {
               "id": "logo",
-              "selector": "[aria-label=\"BEGA 홈\"]",
+              "selector": "[aria-label=\"BEGA BASEBALL GUIDE 홈\"]",
               "when": {
                 "variant.menu": [
                   "closed",
@@ -89760,7 +89760,7 @@
           "targets": [
             {
               "id": "logo",
-              "selector": "[aria-label=\"BEGA 홈\"]",
+              "selector": "[aria-label=\"BEGA BASEBALL GUIDE 홈\"]",
               "when": {
                 "variant.menu": [
                   "closed",
@@ -103568,7 +103568,7 @@
           "targets": [
             {
               "id": "logo",
-              "selector": "[aria-label=\"BEGA 홈\"]",
+              "selector": "[aria-label=\"BEGA BASEBALL GUIDE 홈\"]",
               "when": {
                 "variant.menu": [
                   "closed",
@@ -103763,7 +103763,7 @@
           "targets": [
             {
               "id": "logo",
-              "selector": "[aria-label=\"BEGA 홈\"]",
+              "selector": "[aria-label=\"BEGA BASEBALL GUIDE 홈\"]",
               "when": {
                 "variant.menu": [
                   "closed",
@@ -103958,7 +103958,7 @@
           "targets": [
             {
               "id": "logo",
-              "selector": "[aria-label=\"BEGA 홈\"]",
+              "selector": "[aria-label=\"BEGA BASEBALL GUIDE 홈\"]",
               "when": {
                 "variant.menu": [
                   "closed",

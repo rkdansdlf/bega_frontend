@@ -132,6 +132,7 @@ export default function StadiumGuidePlacesRuntime({
         <div className="relative min-w-0 max-w-[6.5rem] flex-shrink-0">
           <ArrowUpDownIcon className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" />
           <select
+            aria-label="장소 정렬"
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value as StadiumGuideSortOrder)}
             disabled={listControlsDisabled}
