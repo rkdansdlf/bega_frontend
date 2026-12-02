@@ -44,12 +44,15 @@
   font-size: 1.75rem;
 }
 
-.simple-markdown-content h2 {
+/* headingLevelOffset 으로 단계가 바뀐 제목(.md-h2/.md-h3)은 원래 단계의 모양을 그대로 쓴다. */
+.simple-markdown-content h2,
+.simple-markdown-content .md-h2 {
   margin: 2rem 0 0.75rem;
   font-size: 1.375rem;
 }
 
-.simple-markdown-content h3 {
+.simple-markdown-content h3,
+.simple-markdown-content .md-h3 {
   margin: 1.75rem 0 0.625rem;
   font-size: 1.125rem;
 }

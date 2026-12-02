@@ -476,10 +476,11 @@ export default function CheerRuntime({
             className="min-h-screen bg-[var(--cheer-sub-card)] pb-[var(--mobile-content-safe-bottom)] dark:bg-background md:pb-0"
             data-testid="cheer-runtime-route"
         >
+            <h1 className="sr-only">응원 게시판</h1>
             <div className="px-4 pt-0 pb-6 sm:px-6 sm:pt-0 sm:pb-8">
                 <div className="mx-auto w-full max-w-[1008px] xl:max-w-[1136px] lg:-translate-x-4">
                     <div className="grid grid-cols-1 gap-0 lg:grid-cols-[68px_minmax(0,1fr)_264px] lg:gap-x-4 xl:grid-cols-[200px_minmax(0,1fr)_270px]">
-                        <aside className="hidden lg:flex w-[68px] xl:w-[200px] flex-col gap-3 sticky top-24 self-start px-2 xl:px-3">
+                        <aside aria-label="응원 바로가기" className="hidden lg:flex w-[68px] xl:w-[200px] flex-col gap-3 sticky top-24 self-start px-2 xl:px-3">
                             {[
                                 { id: 'home', label: '홈', icon: HomeIcon, path: '/home' },
                                 { id: 'team', label: '응원석', icon: MegaphoneIcon, path: '/cheer' },
@@ -600,6 +601,7 @@ export default function CheerRuntime({
                                     ) : null}
                                 </div>
                             </header>
+                            <h2 className="sr-only">응원 피드</h2>
                             <CheerFeedTabs
                                 tabs={feedTabs}
                                 activeTab={contentFeedTab}
@@ -709,7 +711,7 @@ export default function CheerRuntime({
                         </div>
 
                         {shouldRenderSidebar ? (
-                            <aside className="sticky top-24 hidden w-[264px] min-w-0 self-start lg:flex xl:w-[270px]">
+                            <aside aria-label="응원 현황" className="sticky top-24 hidden w-[264px] min-w-0 self-start lg:flex xl:w-[270px]">
                                 <Suspense
                                     fallback={(
                                         <div className="flex w-full flex-col gap-4">

@@ -47,3 +47,16 @@ test('code block language is escaped before becoming an attribute', () => {
   assert.doesNotMatch(html, /data-language="[^"]*"\s+onmouseover=/i);
   assert.match(html, /data-language="js&quot; onmouseover=&quot;alert"/);
 });
+
+test('headingLevelOffset moves heading levels up and keeps the original look through a class', () => {
+  const html = renderMarkdownToHtml('### 제1조\n\n#### 항목', { headingLevelOffset: -1 });
+
+  assert.match(html, /<h2 class="md-h3">제1조<\/h2>/);
+  assert.match(html, /<h3 class="md-h4">항목<\/h3>/);
+});
+
+test('headingLevelOffset is clamped to h1..h6 and is a no-op by default', () => {
+  assert.match(renderMarkdownToHtml('# 제목', { headingLevelOffset: -1 }), /<h1 class="md-h1">제목<\/h1>|<h1>제목<\/h1>/);
+  assert.match(renderMarkdownToHtml('###### 끝', { headingLevelOffset: 3 }), /<h6 class="md-h6">끝<\/h6>|<h6>끝<\/h6>/);
+  assert.equal(renderMarkdownToHtml('## 제목'), '<h2>제목</h2>');
+});
