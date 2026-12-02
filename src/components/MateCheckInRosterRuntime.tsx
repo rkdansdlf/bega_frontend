@@ -72,7 +72,7 @@ export default function MateCheckInRosterRuntime({
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0">
-          <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-400 dark:text-white">
+          <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-500 dark:text-white">
             Arrival Roster
           </p>
           <h2 className="mt-2 text-xl font-black text-gray-900 dark:text-white">체크인 현황</h2>

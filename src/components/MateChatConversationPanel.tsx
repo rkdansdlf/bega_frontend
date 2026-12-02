@@ -144,7 +144,7 @@ export default function MateChatConversationPanel({
       <Card className={`mt-4 flex-1 overflow-hidden p-3 sm:p-4 ${mateSectionCardClass}`} data-testid="mate-chat-shell">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-400 dark:text-white">
+            <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-500 dark:text-white">
               Conversation
             </p>
             <h2 className="mt-2 text-lg font-black text-gray-900 dark:text-white">대화 기록</h2>
@@ -262,7 +262,7 @@ export default function MateChatConversationPanel({
                                 {message.message}
                               </p>
                             </div>
-                            <span className="mt-1 text-body text-gray-400 dark:text-white">
+                            <span className="mt-1 text-body text-gray-500 dark:text-white">
                               {formatMessageTime(message.createdAt)}
                             </span>
                           </div>

@@ -100,7 +100,7 @@ export default function PredictionScoreboardSection({
         <span className="h-2 w-2 rounded-full bg-gray-900 dark:bg-foreground" />
         스코어보드
         {hasExtraInnings ? (
-          <span className="ml-auto text-body text-gray-400">
+          <span className="ml-auto text-body text-gray-500 dark:text-gray-400">
             {inningPage === 0 ? '연장이닝 보기 →' : '← 정규이닝 보기'}
           </span>
         ) : null}

@@ -103,7 +103,7 @@ export default function MateHostReviewsModal({
                     <MateStarIcon key={starIndex} className="h-3 w-3 fill-yellow-500" />
                   ))}
                 </span>
-                <span className="w-full text-12 text-gray-400 dark:text-white/55 sm:ml-auto sm:w-auto">
+                <span className="w-full text-12 text-gray-500 dark:text-white/55 sm:ml-auto sm:w-auto">
                   {formatReviewDate(review.createdAt)}
                 </span>
               </div>

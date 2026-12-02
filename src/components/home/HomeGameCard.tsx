@@ -383,7 +383,7 @@ function MobileTeamRow({
       ) : null}
       <div className="min-w-0 space-y-0.5">
         <p className="truncate text-17 font-black leading-tight text-gray-950 dark:text-white">{displayName}</p>
-        <p className="truncate text-12 font-bold leading-tight text-gray-400 dark:text-white">{fullName}</p>
+        <p className="truncate text-12 font-bold leading-tight text-gray-500 dark:text-white">{fullName}</p>
       </div>
       {isHome ? (
         <HomeDeferredTeamLogo team={team} label={displayName} size={36} className="h-9 w-9 shrink-0" shouldMount={shouldMountTeamLogo} />
@@ -563,7 +563,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
         ? 'border-red-200 bg-red-50/60 text-12 text-red-700 dark:border-red-700/40 dark:bg-red-950/15 dark:text-red-200'
         : statusCode === 'POSTPONED' || statusCode === 'CANCELLED'
           ? 'border-amber-200 bg-amber-50 text-11 text-amber-700 dark:border-amber-700/40 dark:bg-amber-950/15 dark:text-amber-200'
-          : 'border-transparent text-body text-gray-400 dark:text-white';
+          : 'border-transparent text-body text-gray-500 dark:text-white';
   const actionLabel = isResultPending
     ? '경기 보기'
     : statusCode === 'LIVE'
@@ -656,7 +656,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
             <HomeDeferredTeamLogo team={game.awayTeam} label={awayDisplayName} size={38} className="h-10 w-10 shrink-0" shouldMount={shouldMountTeamLogo} />
             <div className="min-w-0 space-y-0.5">
               <p className="truncate text-17 font-black leading-tight text-gray-950 dark:text-white">{awayDisplayName}</p>
-              <p className="truncate text-12 font-bold leading-tight text-gray-400 dark:text-white">{awayTeamName}</p>
+              <p className="truncate text-12 font-bold leading-tight text-gray-500 dark:text-white">{awayTeamName}</p>
               {awayPitcherName ? (
                 <p className="truncate text-11 font-black leading-tight text-gray-500 dark:text-white">선발 {awayPitcherName}</p>
               ) : null}
@@ -693,7 +693,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
           <div className="flex min-w-0 flex-1 items-center justify-end gap-4">
             <div className="min-w-0 space-y-0.5">
               <p className="truncate text-17 font-black leading-tight text-gray-950 dark:text-white">{homeDisplayName}</p>
-              <p className="truncate text-12 font-bold leading-tight text-gray-400 dark:text-white">{homeTeamName}</p>
+              <p className="truncate text-12 font-bold leading-tight text-gray-500 dark:text-white">{homeTeamName}</p>
               {homePitcherName ? (
                 <p className="truncate text-11 font-black leading-tight text-gray-500 dark:text-white">선발 {homePitcherName}</p>
               ) : null}
@@ -712,7 +712,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
             <span className={HOME_GAME_LOCATION_ICON_CLASS} aria-hidden="true" />
             <span className="truncate">{displayStadium}</span>
           </span>
-          <span className="max-w-full truncate text-12 font-bold text-gray-400 dark:text-white">
+          <span className="max-w-full truncate text-12 font-bold text-gray-500 dark:text-white">
             {desktopDetailLabel}
           </span>
         </div>
@@ -728,7 +728,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
               <span className={HOME_GAME_ARROW_ICON_CLASS} aria-hidden="true" />
             </span>
           ) : (
-            <span className="min-w-0 truncate text-13 font-bold text-gray-400 dark:text-white">
+            <span className="min-w-0 truncate text-13 font-bold text-gray-500 dark:text-white">
               {desktopDetailLabel}
             </span>
           )}

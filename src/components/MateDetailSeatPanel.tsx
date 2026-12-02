@@ -63,7 +63,7 @@ export default function MateDetailSeatPanel({
       <div className="space-y-4 py-2" data-testid="mate-seat-panel">
         <div className="grid gap-3 md:grid-cols-[1fr_auto]">
           <div className="rounded-xl border border-gray-200/80 bg-gray-50/90 p-4 dark:border-border/70 dark:bg-secondary/70">
-            <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-400 dark:text-white/55">좌석 정보</p>
+            <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-500 dark:text-white/55">좌석 정보</p>
             <p className="mt-2 text-base font-semibold text-gray-900 dark:text-white">{section}</p>
             {seatDetailLabel ? (
               <p className="mt-1 text-body font-semibold text-gray-600 dark:text-white/70">{seatDetailLabel}</p>

@@ -206,7 +206,7 @@ export default function QuoteRepostEditor({
                                     ? 'text-red-600 dark:text-red-500'
                                     : remainingChars <= 50
                                     ? 'text-yellow-500'
-                                    : 'text-gray-400'
+                                    : 'text-gray-500 dark:text-gray-400'
                             }`}
                         >
                             {remainingChars}

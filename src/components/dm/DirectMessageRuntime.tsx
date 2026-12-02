@@ -443,7 +443,7 @@ export default function DirectMessageRuntime() {
                           <p className="whitespace-pre-wrap break-words text-sm leading-6">
                             {message.content}
                           </p>
-                          <div className={`mt-2 text-11 ${isMine ? 'text-primary-foreground/80' : 'text-gray-400 dark:text-white'}`}>
+                          <div className={`mt-2 text-11 ${isMine ? 'text-primary-foreground/80' : 'text-gray-500 dark:text-white'}`}>
                             {new Date(message.createdAt).toLocaleTimeString('ko-KR', {
                               hour: '2-digit',
                               minute: '2-digit',
@@ -500,7 +500,7 @@ export default function DirectMessageRuntime() {
                 className="min-h-[72px] w-full resize-none border-0 bg-transparent text-sm leading-6 text-gray-900 outline-none placeholder:text-gray-400 dark:text-white dark:placeholder:text-gray-400"
               />
               <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-                <p className="text-xs leading-5 text-gray-400 dark:text-white">
+                <p className="text-xs leading-5 text-gray-500 dark:text-white">
                   Enter로 전송, Shift+Enter로 줄바꿈
                 </p>
                 <Button

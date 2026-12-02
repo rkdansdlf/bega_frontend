@@ -60,7 +60,7 @@ export default function MatePopularSearchesPanel({
           ))}
         </div>
       ) : popularTerms.length === 0 ? (
-        <p className="text-12 font-semibold leading-relaxed text-gray-400 dark:text-white">
+        <p className="text-12 font-semibold leading-relaxed text-gray-500 dark:text-white">
           최근 7일 검색어가 아직 없습니다.
         </p>
       ) : (

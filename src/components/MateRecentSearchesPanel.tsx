@@ -56,7 +56,7 @@ export default function MateRecentSearchesPanel({
             type="button"
             data-testid="mate-recent-search-clear"
             onClick={handleClearRecentSearches}
-            className="min-h-11 shrink-0 text-11 font-bold text-gray-400 transition-colors hover:text-primary dark:text-white"
+            className="min-h-11 shrink-0 text-11 font-bold text-gray-500 transition-colors hover:text-primary dark:text-white"
           >
             전체삭제
           </button>
@@ -64,7 +64,7 @@ export default function MateRecentSearchesPanel({
       </div>
 
       {effectiveRecentSearches.length === 0 ? (
-        <p className="text-12 font-semibold leading-relaxed text-gray-400 dark:text-white">
+        <p className="text-12 font-semibold leading-relaxed text-gray-500 dark:text-white">
           검색하면 여기에 기록됩니다.
         </p>
       ) : (

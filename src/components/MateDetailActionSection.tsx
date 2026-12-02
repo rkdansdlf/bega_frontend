@@ -225,7 +225,7 @@ export default function MateDetailActionSection({
           >
             비슷한 파티 보기
           </Button>
-          <p className="m-0 mt-3 text-center text-12 leading-[1.5] text-gray-400 dark:text-white/55">승인 전 결제 없음 · 채팅에서 장소 조율</p>
+          <p className="m-0 mt-3 text-center text-12 leading-[1.5] text-gray-500 dark:text-white/55">승인 전 결제 없음 · 채팅에서 장소 조율</p>
         </MateDetailReferenceCard>
         <MateDetailQrHint canAccessCheckIn={canAccessCheckIn} onOpenQrPanel={onOpenQrPanel} />
         {shareActions.cheer && (
@@ -342,7 +342,7 @@ export default function MateDetailActionSection({
                 {isShareToCheerPending ? '공유 확인 중...' : shareActions.cheer.label}
               </Button>
             )}
-            <p className="m-0 mt-3 text-center text-12 text-gray-400 dark:text-white/55">승인 전 결제 없음 · 채팅에서 장소 조율</p>
+            <p className="m-0 mt-3 text-center text-12 text-gray-500 dark:text-white/55">승인 전 결제 없음 · 채팅에서 장소 조율</p>
           </section>
         </div>
       )}

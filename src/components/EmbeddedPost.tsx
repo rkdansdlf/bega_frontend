@@ -50,7 +50,7 @@ export default function EmbeddedPost({ post, onClick, className, linkedContentVa
             <div
                 className="mt-3 rounded-xl border border-dashed border-gray-200 dark:border-border bg-gray-50 dark:bg-card/50 p-4"
             >
-                <div className="flex items-center gap-2 text-gray-400 dark:text-white">
+                <div className="flex items-center gap-2 text-gray-500 dark:text-white">
                     <TrashIcon className="h-4 w-4" />
                     <span className="text-body font-semibold">삭제된 게시글입니다</span>
                 </div>

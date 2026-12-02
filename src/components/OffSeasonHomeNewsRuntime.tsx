@@ -68,7 +68,7 @@ export default function OffSeasonHomeNewsRuntime({
               <TrendingUpIcon className="h-8 w-8 text-gray-400 dark:text-white" />
             </div>
             <p className="font-semibold text-gray-500 dark:text-white">아직 등록된 주요 이적 소식이 없습니다.</p>
-            <p className="mt-2 text-15 text-gray-400 dark:text-white">새로운 소식이 등록되면 여기에 표시됩니다.</p>
+            <p className="mt-2 text-15 text-gray-500 dark:text-white">새로운 소식이 등록되면 여기에 표시됩니다.</p>
           </Card>
         ) : (
           <div className="grid grid-cols-1 gap-4 md:gap-6 md:grid-cols-2">
@@ -84,7 +84,7 @@ export default function OffSeasonHomeNewsRuntime({
                   <div className="min-w-0 flex-1">
                     <div className="mb-1.5 flex min-w-0 flex-wrap items-center gap-2 md:mb-2">
                       <OffseasonPill className="bg-primary px-2 py-0.5 text-15 font-bold text-white">{news.section}</OffseasonPill>
-                      <span className="min-w-0 break-words text-15 font-semibold text-gray-400 [overflow-wrap:anywhere] dark:text-white">{news.date}</span>
+                      <span className="min-w-0 break-words text-15 font-semibold text-gray-500 [overflow-wrap:anywhere] dark:text-white">{news.date}</span>
                     </div>
                     <p className="line-clamp-2 min-w-0 break-words text-base font-bold text-gray-900 [overflow-wrap:anywhere] transition-colors group-hover:text-primary md:text-lg dark:text-white">
                       {news.player} ({getTeamName(news.team)})

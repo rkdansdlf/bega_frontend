@@ -50,7 +50,7 @@ export default function MateManageEditPanel({
     <Card data-testid="mate-manage-edit-panel" className={`p-6 ${mateSectionCardClass}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-400 dark:text-white">
+          <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-500 dark:text-white">
             Edit Draft
           </p>
           <h2 className="mt-2 text-xl font-black text-gray-900 dark:text-white">파티 정보 수정</h2>

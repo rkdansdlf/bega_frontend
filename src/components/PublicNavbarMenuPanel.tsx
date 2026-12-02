@@ -78,7 +78,7 @@ export default function PublicNavbarMenuPanel({
         <div className="mb-4 flex items-center justify-between gap-2 px-4">
           <p
             id="mobile-menu-title"
-            className="text-body font-semibold text-gray-400 dark:text-white uppercase tracking-wider"
+            className="text-body font-semibold text-gray-500 dark:text-white uppercase tracking-wider"
           >
             메뉴
           </p>
@@ -123,7 +123,7 @@ export default function PublicNavbarMenuPanel({
       </div>
 
       <div className="px-6 pb-6" data-mobile-menu-section="account">
-        <p className="text-body font-semibold text-gray-400 dark:text-white uppercase tracking-wider mb-3 px-4">
+        <p className="text-body font-semibold text-gray-500 dark:text-white uppercase tracking-wider mb-3 px-4">
           계정
         </p>
         {isLoggedIn ? (

@@ -299,7 +299,7 @@ function TeamMatchRow({
   return (
     <span className="ml-auto flex items-center gap-1.5 text-[12.5px] font-bold text-gray-500 dark:text-white">
       <span>{awayName}</span>
-      <span className="font-serif italic text-gray-400 dark:text-white text-12">vs</span>
+      <span className="font-serif italic text-gray-500 dark:text-white text-12">vs</span>
       <span>{homeName}</span>
     </span>
   );
@@ -487,7 +487,7 @@ export default function CoachBriefingContentCardRuntime({
               <>
                 {/* Season summary line */}
                 {seasonSummary ? (
-                  <p className="mb-1.5 text-13 font-semibold text-gray-400 dark:text-white">
+                  <p className="mb-1.5 text-13 font-semibold text-gray-500 dark:text-white">
                     {seasonSummary}
                   </p>
                 ) : null}
@@ -506,7 +506,7 @@ export default function CoachBriefingContentCardRuntime({
                     >
                       {favoredName} 우세
                     </span>
-                    <span className="text-12 font-bold text-gray-400 dark:text-white">
+                    <span className="text-12 font-bold text-gray-500 dark:text-white">
                       차이 {Math.abs(homePct - awayPct)}%p
                     </span>
                   </div>

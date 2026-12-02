@@ -66,7 +66,7 @@ export default function UserProfilePostsSection({
         return (
             <div className="rounded-2xl border-2 border-dashed border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] py-12 text-center sm:py-14">
                 <UserProfilePenSquareIcon className="mx-auto mb-3 h-12 w-12 text-gray-300 dark:text-white" />
-                <p className="text-gray-400 dark:text-white">
+                <p className="text-gray-500 dark:text-white">
                     아직 작성한 게시글이 없습니다.
                 </p>
             </div>

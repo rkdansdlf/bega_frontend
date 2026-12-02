@@ -158,7 +158,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
                 <button
                   type="button"
                   onClick={() => onToggleToolCalls(index)}
-                  className="flex min-h-11 items-center gap-1 text-body font-semibold text-gray-400 transition-colors hover:text-gray-600 dark:text-white dark:hover:text-gray-300"
+                  className="flex min-h-11 items-center gap-1 text-body font-semibold text-gray-500 transition-colors hover:text-gray-600 dark:text-white dark:hover:text-gray-300"
                 >
                   <ChatBotChevronDownIcon
                     className={`h-3 w-3 transition-transform duration-150 ${isExpanded ? 'rotate-180' : ''}`}
@@ -181,7 +181,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
                               {label}
                             </span>
                             {params && (
-                              <span className="ml-1 text-gray-400 dark:text-white">
+                              <span className="ml-1 text-gray-500 dark:text-white">
                                 {params}
                               </span>
                             )}
