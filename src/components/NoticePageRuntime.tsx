@@ -221,7 +221,7 @@ export default function NoticePageRuntime(props: NoticePageRuntimeProps = {}) {
                   const isActive = currentPage === page;
                   return (
                     <div key={page} className="flex items-center">
-                      {isGap && <span className="mx-1 text-gray-400 dark:text-white">...</span>}
+                      {isGap && <span className="mx-1 text-gray-500 dark:text-white">...</span>}
                       <Button
                         variant={isActive ? 'default' : 'outline'}
                         size="iconTouch"

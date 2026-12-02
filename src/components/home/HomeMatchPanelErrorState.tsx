@@ -39,7 +39,7 @@ export default function HomeMatchPanelErrorState({
       </p>
       <p className={`${HOME_MATCH_ERROR_DESCRIPTION_CLASS} ${compact
         ? 'mt-1 text-gray-500 dark:text-white'
-        : 'mb-4 text-gray-400 dark:text-white'}`}
+        : 'mb-4 text-gray-500 dark:text-white'}`}
       >
         {description}
       </p>

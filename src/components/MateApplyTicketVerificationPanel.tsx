@@ -178,7 +178,7 @@ export default function MateApplyTicketVerificationPanel({
               <div className="flex flex-col items-center gap-2">
                 <MateTicketIcon className="w-10 h-10 text-primary" aria-hidden="true" />
                 <p className="font-semibold text-primary">티켓 사진 업로드</p>
-                <p className="text-body text-gray-400">JPG, PNG (최대 10MB)</p>
+                <p className="text-body text-gray-500 dark:text-gray-400">JPG, PNG (최대 10MB)</p>
               </div>
             )}
           </label>

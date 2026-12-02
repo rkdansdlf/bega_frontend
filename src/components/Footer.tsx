@@ -17,7 +17,7 @@ export default function Footer() {
             <h3 className="tracking-wider text-lg" style={{ fontWeight: 900 }}>
               BEGA
             </h3>
-            <p className="text-body text-gray-400 uppercase">BASEBALL GUIDE</p>
+            <p className="text-body text-gray-600 dark:text-gray-400 uppercase">BASEBALL GUIDE</p>
           </div>
         </div>
 
@@ -95,7 +95,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-zinc-200 dark:border-gray-800 pt-4 text-center text-zinc-500 dark:text-white text-body">
+        <div className="border-t border-zinc-200 dark:border-gray-800 pt-4 text-center text-zinc-600 dark:text-white text-body">
           <p>© 2025 BEGA (BASEBALL GUIDE). All rights reserved.</p>
         </div>
       </div>
