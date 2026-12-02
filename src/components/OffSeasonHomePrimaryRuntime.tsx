@@ -116,7 +116,7 @@ export default function OffSeasonHomePrimaryRuntime({
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div className="min-w-0">
               <OffseasonPill className="mb-3 border-none bg-yellow-400 px-3 py-1 text-15 font-bold text-gray-900 dark:text-white md:mb-4">2025-26 스토브리그</OffseasonPill>
-              <h2 className="mb-2 text-2xl text-white md:text-4xl" style={{ fontWeight: 900 }}>스토브리그 하이라이트</h2>
+              <h1 className="mb-2 text-2xl text-white md:text-4xl" style={{ fontWeight: 900 }}>스토브리그 하이라이트</h1>
               <p className="text-base text-emerald-100/80 md:text-lg">다가오는 새로운 시즌을 준비하는 뜨거운 기록들</p>
             </div>
             <div className="w-full min-w-0 max-w-full rounded-xl border border-white/10 bg-black/20 p-3 text-white backdrop-blur-sm md:w-fit md:rounded-2xl md:p-4 md:text-right">
@@ -138,9 +138,9 @@ export default function OffSeasonHomePrimaryRuntime({
             <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-white/10 backdrop-blur-md md:h-20 md:w-20">
               <ClockIcon className="h-8 w-8 animate-pulse text-yellow-400 md:h-10 md:w-10" />
             </div>
-            <h3 className="mb-6 text-xl font-black tracking-tight text-white md:mb-8 md:text-3xl">
+            <h2 className="mb-6 text-xl font-black tracking-tight text-white md:mb-8 md:text-3xl">
               {isOpeningUpcoming ? '2026 시즌 개막까지' : '2026 시즌'}
-            </h3>
+            </h2>
             <div className="mb-6 inline-block max-w-full rounded-30 border border-white/20 px-6 py-3 shadow-2xl sm:px-8 sm:py-4 md:mb-8 md:rounded-40 md:px-12 md:py-8" style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }}>
               <div className="break-words text-4xl font-black tracking-tighter text-white [overflow-wrap:anywhere] sm:text-5xl md:text-8xl">
                 {isOpeningUpcoming ? `D-${daysUntilOpening}` : '시즌 진행 중'}

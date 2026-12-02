@@ -13,8 +13,9 @@ const statusToneClasses: Record<Tone, string> = {
   warning: "auth-status-panel-warning",
 };
 
-function AuthShell({ className, ...props }: React.ComponentProps<"div">) {
-  return <div data-slot="auth-shell" className={cn("auth-shell", className)} {...props} />;
+// 로그인·가입 등 인증 화면은 공용 Layout(<main>) 밖에서 렌더링되므로 셸이 main 랜드마크를 맡는다.
+function AuthShell({ className, ...props }: React.ComponentProps<"main">) {
+  return <main data-slot="auth-shell" className={cn("auth-shell", className)} {...props} />;
 }
 
 function AuthStage({ className, ...props }: React.ComponentProps<"div">) {
