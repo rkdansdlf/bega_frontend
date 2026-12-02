@@ -453,7 +453,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                   <h4 className="mt-3 text-center text-lg sm:text-xl" style={{ color: stadiumTitleColor, fontWeight: 800 }}>
                     {selectedStadiumDisplayName || '구장을 선택하세요'}
                   </h4>
-                  <p className="stadium-guide-muted mt-3 max-w-sm text-center text-sm leading-relaxed text-gray-500 dark:text-white sm:text-body">
+                  <p className="stadium-guide-muted mt-3 max-w-sm text-center text-sm leading-relaxed text-gray-600 dark:text-white sm:text-body">
                     {!selectedStadium
                       ? '구장을 선택하면 주변 지도를 표시합니다.'
                       : '지도를 불러오고 있어요.'}

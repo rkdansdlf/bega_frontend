@@ -112,7 +112,7 @@ export default function StadiumGuidePlacesRuntime({
         <h3 className="font-bold dark:text-white text-balance" style={{ color: titleColor }}>
           {CATEGORY_CONFIGS[selectedCategory].label} 목록
         </h3>
-        <span className="text-body text-gray-400 dark:text-white" style={{ color: mutedColor }}>
+        <span className="text-body text-gray-500 dark:text-white" style={{ color: mutedColor }}>
           {filteredPlaces.length}개
         </span>
       </div>
@@ -274,7 +274,7 @@ export default function StadiumGuidePlacesRuntime({
 
                         <div className="flex flex-col items-center gap-2 flex-shrink-0">
                           <ChevronDownIcon
-                            className={`w-4 h-4 text-gray-400 transition-transform sm:hidden ${isExpanded ? 'rotate-180' : ''}`}
+                            className={`w-4 h-4 text-gray-500 dark:text-gray-400 transition-transform sm:hidden ${isExpanded ? 'rotate-180' : ''}`}
                           />
                           {typeof place.rating === 'number' ? (
                             <div className="flex items-center gap-1">

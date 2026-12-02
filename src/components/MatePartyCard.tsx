@@ -195,7 +195,7 @@ function MatePartyCard({
             </p>
             <p className="truncate text-12 font-semibold text-gray-500 dark:text-white">
               {zoneName}
-              {showPrice ? <span className="text-gray-400 dark:text-white"> · {priceLabel}</span> : null}
+              {showPrice ? <span className="text-gray-500 dark:text-white"> · {priceLabel}</span> : null}
             </p>
           </div>
         </div>
@@ -335,7 +335,7 @@ function PartyRowBase({
         </div>
         <div className="min-w-0 truncate text-12 font-semibold text-gray-600 dark:text-white">
           {zoneName}
-          {showPrice ? <span className="text-gray-400 dark:text-white"> · {priceLabel}</span> : null}
+          {showPrice ? <span className="text-gray-500 dark:text-white"> · {priceLabel}</span> : null}
         </div>
         <div className="flex min-w-0 items-center gap-1.5">
           <span className="inline-flex h-6 w-6 shrink-0 overflow-hidden rounded-full ring-1 ring-gray-200 dark:ring-white/10">

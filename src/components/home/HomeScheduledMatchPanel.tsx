@@ -154,7 +154,7 @@ function HomeScheduledErrorState({
 
 function HomeScheduledListHeader() {
   return (
-    <div className="hidden px-3 pb-1 text-11 font-black text-gray-400 dark:text-white lg:grid lg:grid-cols-home-game-card lg:gap-4">
+    <div className="hidden px-3 pb-1 text-11 font-black text-gray-500 dark:text-white lg:grid lg:grid-cols-home-game-card lg:gap-4">
       <span>시간</span>
       <span>원정</span>
       <span className="text-center">경기</span>
