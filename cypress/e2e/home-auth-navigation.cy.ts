@@ -74,7 +74,7 @@ describe('Home navigation auth persistence', () => {
   });
 
   const navigateHomeFromMyPage = () => {
-    cy.get('[data-testid="navbar-capsule"] a[aria-label="BEGA 홈"]').click();
+    cy.get('[data-testid="navbar-capsule"] a[aria-label="BEGA BASEBALL GUIDE 홈"]').click();
     cy.location('pathname').should('eq', '/home');
   };
 

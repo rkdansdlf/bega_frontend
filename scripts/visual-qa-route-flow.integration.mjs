@@ -25,7 +25,7 @@ export const PRODUCT_DEFECT_SOURCES = {
     source: 'src/components/PublicNavbar.tsx',
     symbol: 'PublicNavbar',
     selectors: [
-      'a[aria-label="BEGA 홈"]',
+      'a[aria-label="BEGA BASEBALL GUIDE 홈"]',
       '[data-testid="navbar-notification-trigger"]',
       '[data-testid="navbar-dm-icon"]',
       'button[aria-label="메뉴 열기"]',

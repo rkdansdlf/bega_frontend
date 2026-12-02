@@ -16,6 +16,7 @@ export default function LandingGameDataVignette() {
 
         <div
           className="landing-game-scoreboard"
+          role="img"
           aria-label={`현재 점수 ${LANDING_GAME_DATA.homeLabel} ${finalHomeScore} 대 ${LANDING_GAME_DATA.awayLabel} ${LANDING_GAME_DATA.awayScore}`}
         >
           <span className="landing-vignette-team" aria-hidden="true">
@@ -42,7 +43,7 @@ export default function LandingGameDataVignette() {
           </span>
         </div>
 
-        <div className="landing-game-innings" aria-label={inningProgressLabel}>
+        <div className="landing-game-innings" role="img" aria-label={inningProgressLabel}>
           {LANDING_GAME_DATA.inningStates.map((completed, index) => (
             <i className={completed ? 'landing-game-inning-complete' : undefined} key={index} />
           ))}
