@@ -74,7 +74,7 @@
 }
 
 .landing-ticker-status-live {
-  color: #ef4444;
+  color: #fca5a5;
 }
 
 .landing-ticker-status-scheduled {
@@ -309,10 +309,15 @@
 
 .landing-scroll-indicator {
   margin-top: clamp(40px, 5vw, 56px);
-  color: #94a3b8;
+  color: #64748b;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.14em;
+}
+
+/* 어두운 히어로 배경(#0a0a0a)에서는 밝은 회색이 대비를 충족한다. 밝은 테마용 #64748b 는 여기서 오히려 흐려진다. */
+.dark .landing-scroll-indicator {
+  color: #94a3b8;
 }
 
 .landing-scroll-indicator i {
@@ -1408,7 +1413,7 @@
   flex: none;
   padding: 2px 6px;
   border-radius: 999px;
-  background: #ef4444;
+  background: #dc2626;
   color: #fff;
   font-size: 7.5px;
   font-weight: 800;
