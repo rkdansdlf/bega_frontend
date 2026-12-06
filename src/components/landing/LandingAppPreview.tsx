@@ -89,7 +89,6 @@ export default function LandingAppPreview() {
               className="landing-app-preview-autoplay-toggle"
               data-testid="landing-app-preview-autoplay-toggle"
               data-vqa-min-touch="44"
-              aria-pressed={!isAutoPlaying}
               onClick={() => setIsAutoPlaying((playing) => !playing)}
             >
               {isAutoPlaying

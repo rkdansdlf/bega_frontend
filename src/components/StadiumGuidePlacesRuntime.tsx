@@ -194,7 +194,7 @@ export default function StadiumGuidePlacesRuntime({
                   <Button
                     size="sm"
                     variant="outline"
-                    className="text-red-600 border-red-300 hover:bg-red-50 dark:bg-transparent dark:text-red-200 dark:border-red-400/30 dark:hover:bg-red-400/10"
+                    className="text-red-700 border-red-300 hover:bg-red-50 dark:bg-transparent dark:text-red-200 dark:border-red-400/30 dark:hover:text-red-200 dark:hover:bg-red-400/10"
                     onClick={retryPlaces}
                     data-testid={testId ? `${testId}-retry` : undefined}
                   >

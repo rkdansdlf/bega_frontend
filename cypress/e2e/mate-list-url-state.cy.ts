@@ -98,6 +98,24 @@ describe('Mate list URL state', () => {
     cy.contains('2 / 3').should('be.visible');
   });
 
+  it('anchors the Mate date filter to the KST day across a western timezone year boundary', () => {
+    cy.then(() => Cypress.automation('remote:debugger:protocol', {
+      command: 'Emulation.setTimezoneOverride',
+      params: { timezoneId: 'America/Los_Angeles' },
+    }));
+    cy.clock(new Date('2026-12-31T15:30:00.000Z'), ['Date']);
+
+    visitWithAuth('/mate');
+    cy.wait('@getUrlParties');
+    cy.get('[data-testid="mate-date-rail-date-2027-01-01"]')
+      .should('contain', '오늘')
+      .click();
+    cy.wait('@getUrlParties').then((call) => assertRequest(call, {
+      date: '2027-01-01',
+    }));
+    cy.location('search').should('eq', '?date=2027-01-01');
+  });
+
   it('canonicalizes invalid known params once while preserving unknown and legacy params', () => {
     visitWithAuth('/mate?tab=closed&team=other&sort=oldest&date=2026-02-30&page=0&campaign=a&party=invalid');
     cy.location('search').should('eq', '?campaign=a');

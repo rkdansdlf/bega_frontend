@@ -263,7 +263,7 @@ export default function MateManageContentRuntime({
                 onClick={onDeleteParty}
                 disabled={isDeleting}
                 variant="outline"
-                className="w-full border-red-200 text-red-600 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950/30"
+                className="w-full border-red-200 text-red-600 hover:text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:text-red-300 dark:hover:bg-red-950/30"
               >
                 <MateTrashIcon className="mr-2 h-4 w-4" />
                 {isDeleting ? '삭제 중...' : '파티 삭제'}

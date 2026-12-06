@@ -10,9 +10,7 @@ import {
     visitPredictionPage,
     waitForPredictionVoteBootstrap,
 } from '../support/predictionPage';
-import { CI_FLAKE_RETRIES } from '../support/ciFlakeRetries';
-
-describe('Game Prediction', CI_FLAKE_RETRIES, () => {
+describe('Game Prediction', () => {
     let apiRequestPaths: string[] = [];
     const getCoachAnalysisDialog = () => cy.get('[data-testid="coach-analysis-dialog"]');
 
@@ -1916,11 +1914,11 @@ describe('Game Prediction', CI_FLAKE_RETRIES, () => {
 
         openPredictionPage();
 
-        cy.contains('잠시 우천 중단이에요').should('exist');
+        cy.contains('예측 경기 데이터를 불러오지 못했습니다.').should('exist');
         cy.contains('서비스 연결이 불안정합니다. 잠시 후 다시 시도해주세요.').should('exist');
         cy.contains(/Internal Server Error|Request failed with status code 500/).should('not.exist');
         cy.contains('button', '다시 불러오기').should('be.visible');
-        cy.contains('button', '예측으로 돌아가기').should('be.visible');
+        cy.contains('button', '예측 목록으로 이동').should('be.visible');
     });
 
     it('should keep current prediction date and game when detail refresh fails', () => {

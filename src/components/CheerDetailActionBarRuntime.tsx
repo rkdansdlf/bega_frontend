@@ -144,10 +144,10 @@ export default function CheerDetailActionBarRuntime({
                         >
                             <RotateCcwIcon className="h-4 w-4 text-red-600 dark:text-red-400" />
                             <div>
-                                <span className="block text-body font-bold text-red-600 dark:text-red-400">
+                                <span className="block text-body font-bold text-red-700 dark:text-red-400">
                                     리포스트 삭제
                                 </span>
-                                <span className="text-body font-bold text-red-500/80 dark:text-red-400/80">
+                                <span className="text-body font-bold text-red-700 dark:text-red-400">
                                     프로필에서 제외
                                 </span>
                             </div>

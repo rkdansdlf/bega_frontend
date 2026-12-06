@@ -293,7 +293,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
             <Button
               size="sm"
               variant="outline"
-              className="text-red-600 border-red-300 hover:bg-red-50 dark:bg-transparent dark:text-red-200 dark:border-red-400/30 dark:hover:bg-red-400/10 flex-shrink-0"
+              className="text-red-700 border-red-300 hover:bg-red-50 dark:bg-transparent dark:text-red-200 dark:border-red-400/30 dark:hover:text-red-200 dark:hover:bg-red-400/10 flex-shrink-0"
               onClick={retryStadiums}
             >
               <RefreshIcon className="w-3.5 h-3.5 mr-1" />

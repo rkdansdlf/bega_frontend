@@ -8,7 +8,6 @@ import {
   robotsDisallow,
   siteUrl as defaultSiteUrl,
 } from './seo-policy.mjs';
-import { STADIUM_ID_PATTERN } from './seo-dynamic-pages.mjs';
 
 const args = process.argv.slice(2);
 const argMap = new Map();
@@ -363,8 +362,8 @@ export const validatePrerenderedHtmlContract = (html, route, options = {}) => {
 };
 
 /**
- * Splits sitemap URLs into static-policy matches, prerendered stadium detail pages
- * (seo-dynamic-pages: `${siteUrl}/stadium/<slug>`, slug = STADIUM_ID_PATTERN) and truly unexpected URLs.
+ * Splits sitemap URLs into policy-listed routes, policy-listed stadium detail pages,
+ * and URLs outside the reviewed SEO route catalog.
  */
 export const classifySitemapUrls = (foundUrls, { expectedStaticUrls, expectedSiteUrl: siteBase }) => {
   const expected = new Set(expectedStaticUrls);
@@ -374,15 +373,14 @@ export const classifySitemapUrls = (foundUrls, { expectedStaticUrls, expectedSit
   const stadiumDetailPaths = [];
   const unexpected = [];
   for (const url of found) {
+    const stadiumId = url.startsWith(stadiumPrefix) ? url.slice(stadiumPrefix.length) : '';
     if (expected.has(url)) {
+      if (stadiumId && !stadiumId.includes('/')) {
+        stadiumDetailPaths.push(`/stadium/${stadiumId}`);
+      }
       continue;
     }
-    const stadiumId = url.startsWith(stadiumPrefix) ? url.slice(stadiumPrefix.length) : '';
-    if (stadiumId && STADIUM_ID_PATTERN.test(stadiumId)) {
-      stadiumDetailPaths.push(`/stadium/${stadiumId}`);
-    } else {
-      unexpected.push(url);
-    }
+    unexpected.push(url);
   }
   return { missing, unexpected, stadiumDetailPaths };
 };

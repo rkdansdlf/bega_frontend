@@ -10,6 +10,7 @@ import type { GameStatusCode } from '../../utils/predictionStatus';
 import { isManualBaseballDataRequiredCode } from '../../utils/errorUtils';
 import { resolveCoachBriefingPolicy } from '../../utils/predictionCoachPolicy';
 import { schedulePredictionPostPaintIdleWork } from '../../utils/predictionDeferredWork';
+import { getKstDateKey } from '../../utils/kstDate';
 import { Button } from '../ui/button';
 import { Card } from '../ui/card';
 import { PredictionLoaderIcon } from './PredictionShellIcons';
@@ -28,10 +29,7 @@ export function getRankingSnapshotScopeKey(
     return `season:${seasonYear}`;
   }
 
-  const year = rankingSnapshotDate.getFullYear();
-  const month = String(rankingSnapshotDate.getMonth() + 1).padStart(2, '0');
-  const day = String(rankingSnapshotDate.getDate()).padStart(2, '0');
-  return `date:${year}-${month}-${day}`;
+  return `date:${getKstDateKey(rankingSnapshotDate)}`;
 }
 
 export function isResolvedRankingSnapshotReady(options: {
@@ -136,7 +134,7 @@ export default function PredictionMatchDetailPanel({
   }, [game.gameDate, gameDetail?.gameDate]);
 
   const seasonYear = useMemo(
-    () => rankingSnapshotDate?.getFullYear() ?? new Date().getFullYear(),
+    () => Number(getKstDateKey(rankingSnapshotDate ?? new Date()).slice(0, 4)),
     [rankingSnapshotDate],
   );
   const rankingSnapshotScopeKey = useMemo(

@@ -611,7 +611,7 @@ export default function DaejeonSeatMapSvg({
           <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
             <span>blocks {DAEJEON_TRACE_REVIEW_SUMMARY.totalBlocks}</span>
             <span className="text-emerald-600 dark:text-emerald-300">traced {DAEJEON_TRACE_REVIEW_SUMMARY.officialImageTraced}</span>
-            <span className="text-orange-600 dark:text-orange-300">review {DAEJEON_TRACE_REVIEW_SUMMARY.needsOperatorReview}</span>
+            <span className="text-orange-700 dark:text-orange-300">review {DAEJEON_TRACE_REVIEW_SUMMARY.needsOperatorReview}</span>
           </div>
           <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-slate-600 dark:text-white">
             <span>viewBox 0 0 {imageWidth} {imageHeight}</span>

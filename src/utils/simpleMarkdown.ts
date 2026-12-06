@@ -6,47 +6,53 @@ const escapeHtml = (value: string): string =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
-const sanitizeUrl = (value: string): string | null => {
+const sanitizeEscapedUrl = (value: string): string | null => {
   const trimmed = value.trim();
   if (!trimmed) {
     return null;
   }
 
   if (/^(https?:|mailto:)/i.test(trimmed)) {
-    return escapeHtml(trimmed);
+    return trimmed;
   }
 
   return null;
 };
 
+const INLINE_TOKEN_PREFIX = '&__MD_TOKEN_';
+const INLINE_TOKEN_PATTERN = /&__MD_TOKEN_([0-9a-z]{7})___/g;
+
+const restoreInlineTokens = (html: string, tokens: string[]): string => html.replace(
+  INLINE_TOKEN_PATTERN,
+  (match, tokenId: string) => tokens[Number.parseInt(tokenId, 36)] ?? match,
+);
+
 const renderInline = (value: string): string => {
   const tokens: string[] = [];
   const tokenFor = (html: string) => {
-    const token = `___MD_TOKEN_${tokens.length}___`;
+    const token = `${INLINE_TOKEN_PREFIX}${tokens.length.toString(36).padStart(7, '0')}___`;
     tokens.push(html);
     return token;
   };
 
-  const withCodeTokens = value.replace(/`([^`]+)`/g, (_match, code: string) =>
-    tokenFor(`<code>${escapeHtml(code)}</code>`),
+  // Escaping first makes the ampersand-led placeholder prefix impossible in source text.
+  const withCodeTokens = escapeHtml(value).replace(/`([^`]+)`/g, (_match, code: string) =>
+    tokenFor(`<code>${code}</code>`),
   );
 
   const withLinkTokens = withCodeTokens.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_match, text: string, url: string) => {
-    const sanitizedUrl = sanitizeUrl(url);
+    const sanitizedUrl = sanitizeEscapedUrl(url);
     if (!sanitizedUrl) {
       return `${text} (${url})`;
     }
 
-    return tokenFor(`<a href="${sanitizedUrl}" target="_blank" rel="noreferrer">${escapeHtml(text)}</a>`);
+    const restoredText = restoreInlineTokens(text, tokens);
+    return tokenFor(`<a href="${sanitizedUrl}" target="_blank" rel="noreferrer">${restoredText}</a>`);
   });
 
-  const escaped = escapeHtml(withLinkTokens)
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  const formatted = withLinkTokens.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 
-  return tokens.reduce(
-    (html, token, index) => html.split(`___MD_TOKEN_${index}___`).join(token),
-    escaped,
-  );
+  return restoreInlineTokens(formatted, tokens);
 };
 
 const isListLine = (line: string) => /^(\s*)([-*]|\d+\.)\s+/.test(line);

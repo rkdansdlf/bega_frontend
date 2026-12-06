@@ -58,7 +58,6 @@ export default function LandingTicker() {
         className="landing-ticker-toggle"
         data-testid="landing-ticker-toggle"
         data-vqa-min-touch="44"
-        aria-pressed={isPaused}
         onClick={() => setIsPaused((paused) => !paused)}
       >
         {isPaused ? '티커 재생' : '티커 일시정지'}

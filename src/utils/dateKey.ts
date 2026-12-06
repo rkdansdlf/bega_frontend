@@ -1,3 +1,34 @@
+export interface CalendarDateParts {
+  year: number;
+  month: number;
+  day: number;
+  weekday: number;
+}
+
+export const getCalendarDateParts = (value: string): CalendarDateParts | null => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) {
+    return null;
+  }
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const date = new Date(0);
+  date.setUTCFullYear(year, month - 1, day);
+  date.setUTCHours(0, 0, 0, 0);
+
+  if (
+    date.getUTCFullYear() !== year
+    || date.getUTCMonth() + 1 !== month
+    || date.getUTCDate() !== day
+  ) {
+    return null;
+  }
+
+  return { year, month, day, weekday: date.getUTCDay() };
+};
+
 export const normalizePredictionDate = (value: string): string | null => {
   const trimmed = value.trim();
   if (!trimmed) {

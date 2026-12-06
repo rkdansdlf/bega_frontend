@@ -1,11 +1,12 @@
 // hooks/usePasswordResetConfirm.ts
 import { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import {
   sanitizeLoginPasswordText,
   validatePasswordResetField,
   validatePasswordResetForm,
 } from '../utils/validation';
+import { readPasswordResetToken, stripPasswordResetTokenFromUrl } from '../utils/passwordResetToken';
 import type { PasswordResetConfirmFormData, PasswordResetConfirmFieldErrors } from '../types/auth';
 
 let authPublicModulePromise: Promise<typeof import('../api/authPublic')> | null = null;
@@ -26,10 +27,12 @@ const initialFieldErrors: PasswordResetConfirmFieldErrors = {
 };
 
 export const usePasswordResetConfirm = () => {
-  const [searchParams] = useSearchParams();
-  
-  // URL에서 토큰 가져오기
-  const [token] = useState(() => searchParams.get('token') || '');
+  const location = useLocation();
+  const [token] = useState(() => {
+    const browserWindow = globalThis.window;
+    const stagedToken = browserWindow?.__begaPasswordResetToken;
+    return stagedToken ?? readPasswordResetToken(location.search, location.hash);
+  });
   
   const [formData, setFormData] = useState<PasswordResetConfirmFormData>(initialFormData);
   const [fieldErrors, setFieldErrors] = useState<PasswordResetConfirmFieldErrors>(initialFieldErrors);
@@ -43,6 +46,17 @@ export const usePasswordResetConfirm = () => {
   useEffect(() => {
     if (!token) {
       setError('유효하지 않은 링크입니다. 비밀번호 재설정을 다시 요청해주세요.');
+      return;
+    }
+
+    const browserWindow = globalThis.window;
+    if (!browserWindow) return;
+
+    if (browserWindow.__begaPasswordResetToken === token) delete browserWindow.__begaPasswordResetToken;
+    const sanitizedUrl = stripPasswordResetTokenFromUrl(browserWindow.location.href);
+    const currentUrl = `${browserWindow.location.pathname}${browserWindow.location.search}${browserWindow.location.hash}`;
+    if (sanitizedUrl !== currentUrl) {
+      browserWindow.history.replaceState(browserWindow.history.state, '', sanitizedUrl);
     }
   }, [token]);
 

@@ -34,6 +34,7 @@ import {
   loadNotificationPanelNotifications,
   type NotificationPanelLoadState,
 } from './notificationPanelLoader';
+import { handleNotificationPanelClick } from './notificationPanelClick';
 
 export type TabType = 'ALL' | 'MATE' | 'CHEER';
 
@@ -151,34 +152,39 @@ export default function NotificationPanel({
     void loadNotifications();
   }, [loadNotifications]);
 
-  const handleNotificationClick = async (notification: Notification) => {
-    try {
-      if (!notification.isRead) {
-        const markAsReadRequest = runtimeOverride?.markAsRead
-          ?? (usesDeterministicNotifications ? async () => {} : notificationApi.markAsRead);
-        await markAsReadRequest(notification.id);
-        markAsRead(notification.id);
-      }
-
-      if (notification.type === 'APPLICATION_RECEIVED' || notification.type === 'HOST_RESPONSE_NUDGE') {
-        navigate(`/mate/${notification.relatedId}/manage`);
-      } else if (MATE_NOTIFICATION_TYPES.includes(notification.type)) {
-        navigate(`/mate/${notification.relatedId}`);
-      } else if (['POST_COMMENT', 'COMMENT_REPLY', 'POST_LIKE', 'POST_REPOST'].includes(notification.type)) {
-        navigate(`/cheer/${notification.relatedId}`, { state: { highlightCheerPost: true } });
-      } else if (notification.type === 'NEW_FOLLOWER') {
-        navigate('/cheer');
-      } else if (notification.type === 'FOLLOWING_NEW_POST') {
-        navigate(`/cheer/${notification.relatedId}`, { state: { highlightCheerPost: true } });
-      } else if (notification.type === 'NEW_DEVICE_LOGIN') {
-        navigate('/mypage?view=accountSettings');
-      } else if (notification.type === 'RANKING_PREDICTION_SETTLED') {
-        navigate('/prediction?tab=ranking');
-      }
-    } catch (error) {
-      console.error('알림 처리 오류:', error);
-      toast.error('알림 처리 중 오류가 발생했습니다.');
+  const handleNotificationNavigation = (notification: Notification) => {
+    if (notification.type === 'APPLICATION_RECEIVED' || notification.type === 'HOST_RESPONSE_NUDGE') {
+      navigate(`/mate/${notification.relatedId}/manage`);
+    } else if (MATE_NOTIFICATION_TYPES.includes(notification.type)) {
+      navigate(`/mate/${notification.relatedId}`);
+    } else if (['POST_COMMENT', 'COMMENT_REPLY', 'POST_LIKE', 'POST_REPOST'].includes(notification.type)) {
+      navigate(`/cheer/${notification.relatedId}`, { state: { highlightCheerPost: true } });
+    } else if (notification.type === 'NEW_FOLLOWER') {
+      navigate('/cheer');
+    } else if (notification.type === 'FOLLOWING_NEW_POST') {
+      navigate(`/cheer/${notification.relatedId}`, { state: { highlightCheerPost: true } });
+    } else if (notification.type === 'NEW_DEVICE_LOGIN') {
+      navigate('/mypage?view=accountSettings');
+    } else if (notification.type === 'RANKING_PREDICTION_SETTLED') {
+      navigate('/prediction?tab=ranking');
     }
+  };
+
+  const handleNotificationClick = async (notification: Notification) => {
+    const markAsReadRequest = runtimeOverride?.markAsRead
+      ?? (usesDeterministicNotifications ? async () => {} : notificationApi.markAsRead);
+
+    await handleNotificationPanelClick(notification, {
+      getViewerScope: getViewerQueryScope,
+      isViewerScopeCurrent: isViewerQueryScopeCurrent,
+      markAsReadRequest,
+      markAsRead,
+      navigate: handleNotificationNavigation,
+      onError: (error) => {
+        console.error('알림 처리 오류:', error);
+        toast.error('알림 처리 중 오류가 발생했습니다.');
+      },
+    });
   };
 
   const handleDelete = async (notificationId: number) => {

@@ -19,6 +19,17 @@ const isValidCoordinate = (value: number | null | undefined): value is number =>
 const hasPlaceCoordinates = (place: Place): place is Place & { lat: number; lng: number } =>
   isValidCoordinate(place.lat) && isValidCoordinate(place.lng);
 
+const escapeHtml = (value: string): string => value
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&#39;');
+
+export const buildMapInfoWindowContent = (label: string): string => (
+  `<div style="padding:8px 12px;font-weight:700;white-space:nowrap;min-width:fit-content;color:#111827;">${escapeHtml(label)}</div>`
+);
+
 let kakaoMapScriptPromise: Promise<void> | null = null;
 
 const resolveKakaoMapLoadFailureReason = (): KakaoMapLoadFailureReason => (
@@ -268,7 +279,7 @@ export const updateMapMarkers = (
       });
 
       const infowindow = new window.kakao.maps.InfoWindow({
-        content: `<div style="padding:8px 12px;font-weight:700;white-space:nowrap;min-width:fit-content;color:#111827;">${place.name}</div>`,
+        content: buildMapInfoWindowContent(place.name),
         removable: false,
       });
 

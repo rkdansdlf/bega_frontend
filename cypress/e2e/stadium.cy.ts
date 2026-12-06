@@ -98,6 +98,10 @@ describe('Stadium Guide Quality Flow', () => {
       statusCode: 401,
       body: { success: false, message: 'Unauthorized' },
     }).as('getMeUnauthorized');
+    cy.intercept('POST', '**/api/auth/reissue*', {
+      statusCode: 401,
+      body: { success: false, message: 'Unauthorized' },
+    }).as('reissueUnauthorized');
   };
 
   const interceptLoggedInSession = () => {
@@ -140,6 +144,11 @@ describe('Stadium Guide Quality Flow', () => {
       statusCode: 200,
       body: [],
     }).as('getDaeguFoodPlaces');
+
+    cy.intercept('GET', '**/api/diary/seat-views*', {
+      statusCode: 200,
+      body: [],
+    }).as('getSeatViews');
   };
 
   // index.html 은 Pretendard 를 첫 scroll/pointerdown/keydown/touchstart 에 지연 로드한다.
@@ -393,14 +402,14 @@ describe('Stadium Guide Quality Flow', () => {
       });
     }).as('getFavorites');
 
-    cy.intercept('POST', '**/api/stadiums/JAMSIL/favorite', () => {
+    cy.intercept('POST', '**/api/stadiums/JAMSIL/favorite', (req) => {
       favoriteIds = ['JAMSIL'];
-      return { statusCode: 200, body: { favourited: true } };
+      req.reply({ statusCode: 200, body: { favourited: true } });
     }).as('addFavorite');
 
-    cy.intercept('DELETE', '**/api/stadiums/JAMSIL/favorite', () => {
+    cy.intercept('DELETE', '**/api/stadiums/JAMSIL/favorite', (req) => {
       favoriteIds = [];
-      return { statusCode: 200, body: { favourited: false } };
+      req.reply({ statusCode: 200, body: { favourited: false } });
     }).as('removeFavorite');
 
     cy.visit('/stadium');
@@ -410,7 +419,7 @@ describe('Stadium Guide Quality Flow', () => {
 
     settleDeferredFonts('button[aria-label="즐겨찾기 추가"]');
     cy.get('button[aria-label="즐겨찾기 추가"]').click();
-    cy.wait('@addFavorite');
+    cy.wait('@addFavorite').its('response.statusCode').should('eq', 200);
     favoriteIds = ['JAMSIL'];
     cy.visit('/stadium');
     cy.wait('@getStadiums');
@@ -419,7 +428,7 @@ describe('Stadium Guide Quality Flow', () => {
     cy.get('button[aria-label="즐겨찾기 해제"]').should('be.visible');
 
     cy.get('button[aria-label="즐겨찾기 해제"]').first().click({ force: true });
-    cy.wait('@removeFavorite');
+    cy.wait('@removeFavorite').its('response.statusCode').should('eq', 200);
     favoriteIds = [];
     cy.visit('/stadium');
     cy.wait('@getStadiums');
