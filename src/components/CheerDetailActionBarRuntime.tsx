@@ -194,7 +194,7 @@ export default function CheerDetailActionBarRuntime({
                             ) : null}
                         </>
                     ) : (
-                        <div className="px-3.5 py-2.5 text-center text-body text-gray-400">
+                        <div className="px-3.5 py-2.5 text-center text-body text-gray-500 dark:text-gray-400">
                             {repostUnavailableMessage}
                         </div>
                     )}

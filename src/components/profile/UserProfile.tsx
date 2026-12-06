@@ -451,7 +451,7 @@ export default function UserProfile({
                                     {profile.bio}
                                 </p>
                             ) : (
-                                <p className="text-gray-400 dark:text-white italic text-body">
+                                <p className="text-gray-500 dark:text-white italic text-body">
                                     아직 자기소개가 없습니다.
                                 </p>
                             )}

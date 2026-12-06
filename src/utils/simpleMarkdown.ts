@@ -201,7 +201,17 @@ export const stripLeadingMarkdownHeading = (content: string): string => {
     .replace(/^(?:[ \t]*\r?\n)+/, '');
 };
 
-export const renderMarkdownToHtml = (content: string): string => {
+export type RenderMarkdownOptions = {
+  /**
+   * 제목 단계를 이만큼 옮긴다 (예: 최상위 h1 을 빼고 쓰는 문서의 ### 를 h2 로 올릴 때 -1).
+   * 단계를 건너뛰는 제목은 스크린리더 탐색을 어렵게 한다 (WCAG 1.3.1).
+   * 옮긴 제목은 원래 단계의 모양을 유지하도록 md-h{원래 단계} 클래스를 단다.
+   */
+  headingLevelOffset?: number;
+};
+
+export const renderMarkdownToHtml = (content: string, options: RenderMarkdownOptions = {}): string => {
+  const headingLevelOffset = options.headingLevelOffset ?? 0;
   const lines = content.replace(/\r\n/g, '\n').split('\n');
   const blocks: string[] = [];
   let index = 0;
@@ -224,8 +234,10 @@ export const renderMarkdownToHtml = (content: string): string => {
 
     const headingMatch = trimmed.match(/^(#{1,6})\s+(.+)$/);
     if (headingMatch) {
-      const level = headingMatch[1].length;
-      blocks.push(`<h${level}>${renderInline(headingMatch[2])}</h${level}>`);
+      const sourceLevel = headingMatch[1].length;
+      const level = Math.min(6, Math.max(1, sourceLevel + headingLevelOffset));
+      const levelClass = level === sourceLevel ? '' : ` class="md-h${sourceLevel}"`;
+      blocks.push(`<h${level}${levelClass}>${renderInline(headingMatch[2])}</h${level}>`);
       index += 1;
       continue;
     }
