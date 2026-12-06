@@ -318,7 +318,9 @@ const resolveLeagueLabel = (leagueType?: string, leagueBadge?: string): string |
 export default function GameCard({ game, featured = false, variant = 'default', onSelectPrediction }: GameCardProps) {
   const rawStatus = game.gameStatus || game.status;
   const statusCode = resolveGameStatus(rawStatus);
-  const statusMeta = getGameStatusBadgeMeta(rawStatus || statusCode, game.gameStatusKr);
+  const isResultPending = isUnresolvedMissingStatus(game.gameStatusKr) || isUnresolvedMissingStatus(rawStatus);
+  const badgeStatus = isResultPending ? 'UNRESOLVED_MISSING' : statusCode;
+  const statusMeta = getGameStatusBadgeMeta(badgeStatus, game.gameStatusKr);
   const isCompleted = statusCode === 'COMPLETED' || statusCode === 'DRAW';
   const isCardSelectable = typeof onSelectPrediction === 'function';
 
@@ -354,7 +356,6 @@ export default function GameCard({ game, featured = false, variant = 'default', 
     return null;
   })();
 
-  const isResultPending = isUnresolvedMissingStatus(game.gameStatusKr) || isUnresolvedMissingStatus(rawStatus);
   const hasOutcome = !isResultPending && (isResultViewable
     ? statusCode !== 'POSTPONED' && statusCode !== 'CANCELLED' && statusCode !== 'SCHEDULED'
     : isCompleted && winnerSide !== null);
