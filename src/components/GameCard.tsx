@@ -316,8 +316,9 @@ const resolveLeagueLabel = (leagueType?: string, leagueBadge?: string): string |
 };
 
 export default function GameCard({ game, featured = false, variant = 'default', onSelectPrediction }: GameCardProps) {
-  const statusCode = resolveGameStatus(game.gameStatus || game.status);
-  const statusMeta = getGameStatusBadgeMeta(statusCode, game.gameStatusKr);
+  const rawStatus = game.gameStatus || game.status;
+  const statusCode = resolveGameStatus(rawStatus);
+  const statusMeta = getGameStatusBadgeMeta(rawStatus || statusCode, game.gameStatusKr);
   const isCompleted = statusCode === 'COMPLETED' || statusCode === 'DRAW';
   const isCardSelectable = typeof onSelectPrediction === 'function';
 
@@ -353,9 +354,10 @@ export default function GameCard({ game, featured = false, variant = 'default', 
     return null;
   })();
 
-  const hasOutcome = isResultViewable
+  const isResultPending = isUnresolvedMissingStatus(game.gameStatusKr) || isUnresolvedMissingStatus(rawStatus);
+  const hasOutcome = !isResultPending && (isResultViewable
     ? statusCode !== 'POSTPONED' && statusCode !== 'CANCELLED' && statusCode !== 'SCHEDULED'
-    : isCompleted && winnerSide !== null;
+    : isCompleted && winnerSide !== null);
   const isTie = resultScores !== null && resultScores.home === resultScores.away;
   const isAwayLeading = resultScores !== null && resultScores.away > resultScores.home;
   const isHomeLeading = resultScores !== null && resultScores.home > resultScores.away;
@@ -384,8 +386,6 @@ export default function GameCard({ game, featured = false, variant = 'default', 
   const isHomeVariant = variant === 'home';
 
   if (isHomeVariant) {
-    const rawStatus = game.gameStatus || game.status;
-    const isResultPending = isUnresolvedMissingStatus(game.gameStatusKr) || isUnresolvedMissingStatus(rawStatus);
     const homeStatusTone = getHomeStatusTone(statusCode, isResultPending);
     const homeStatusText = resolveMeaningfulStatusLabel(game.gameStatusKr, rawStatus) || homeStatusTone.label;
     const displayTime = game.time?.trim() || '시간 미정';

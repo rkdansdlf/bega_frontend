@@ -96,6 +96,7 @@ export type NormalizedStatusBadgeGameStatus =
   | 'POSTPONED'
   | 'CANCELLED'
   | 'DRAW'
+  | 'UNRESOLVED_MISSING'
   | 'UNKNOWN';
 
 const normalizeGameStatus = (status: string | null | undefined): NormalizedStatusBadgeGameStatus => {
@@ -115,6 +116,9 @@ const normalizeGameStatus = (status: string | null | undefined): NormalizedStatu
   }
   if (normalized === 'DRAW') {
     return 'DRAW';
+  }
+  if (normalized === 'UNRESOLVED_MISSING') {
+    return 'UNRESOLVED_MISSING';
   }
   if (
     normalized === 'SCHEDULED'
@@ -165,6 +169,12 @@ const GAME_STATUS_BADGE_META: Record<NormalizedStatusBadgeGameStatus, StatusBadg
   DRAW: {
     label: '무승부',
     accessibleLabel: '무승부',
+    tone: 'neutral',
+    marker: 'dash',
+  },
+  UNRESOLVED_MISSING: {
+    label: '결과 확인 중',
+    accessibleLabel: '결과 확인 중',
     tone: 'neutral',
     marker: 'dash',
   },
@@ -291,7 +301,7 @@ export const getGameStatusBadgeMeta = (
   const meta = GAME_STATUS_BADGE_META[normalizedStatus];
   const label = explicitLabel?.trim();
 
-  if (!label || label === '정보 없음') {
+  if (!label || label === '정보 없음' || label.toUpperCase() === 'UNRESOLVED_MISSING') {
     return meta;
   }
 
