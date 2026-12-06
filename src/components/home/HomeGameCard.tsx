@@ -478,9 +478,11 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
     return null;
   })();
 
-  const hasOutcome = isResultViewable
+  const rawStatus = game.gameStatus || game.status;
+  const isResultPending = isUnresolvedMissingStatus(game.gameStatusKr) || isUnresolvedMissingStatus(rawStatus);
+  const hasOutcome = !isResultPending && (isResultViewable
     ? statusCode !== 'POSTPONED' && statusCode !== 'CANCELLED' && statusCode !== 'SCHEDULED'
-    : isCompleted && winnerSide !== null;
+    : isCompleted && winnerSide !== null);
   const isTie = resultScores !== null && resultScores.home === resultScores.away;
   const isAwayLeading = resultScores !== null && resultScores.away > resultScores.home;
   const isHomeLeading = resultScores !== null && resultScores.home > resultScores.away;
@@ -507,8 +509,6 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
     }
   };
 
-  const rawStatus = game.gameStatus || game.status;
-  const isResultPending = isUnresolvedMissingStatus(game.gameStatusKr) || isUnresolvedMissingStatus(rawStatus);
   const homeStatusTone = getHomeStatusTone(statusCode, isResultPending);
   const homeStatusText = resolveMeaningfulStatusLabel(game.gameStatusKr, rawStatus) || homeStatusTone.label;
   const displayTime = game.time?.trim() || '시간 미정';

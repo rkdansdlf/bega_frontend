@@ -47,8 +47,18 @@ test('getGameStatusBadgeMeta는 주요 경기 상태를 표준화한다', () => 
     { label: 'LIVE', marker: 'dot', live: true, liveMode: undefined },
   );
   assert.equal(getGameStatusBadgeMeta('FINAL').label, '경기 종료');
+  assert.equal(getGameStatusBadgeMeta('DRAW').label, '무승부');
   assert.equal(getGameStatusBadgeMeta('CANCELLED').marker, 'dash');
   assert.equal(getGameStatusBadgeMeta('POSTPONED', '우천 취소').label, '우천 취소');
+  assert.equal(getGameStatusBadgeMeta('UNRESOLVED_MISSING').label, '결과 확인 중');
+  assert.equal(
+    getGameStatusBadgeMeta('UNRESOLVED_MISSING', 'UNRESOLVED_MISSING').label,
+    '결과 확인 중',
+  );
+  assert.equal(
+    getGameStatusBadgeMeta('UNRESOLVED_MISSING', '결과 확인 중').accessibleLabel,
+    '결과 확인 중',
+  );
 });
 
 test('getAdminStatusBadgeMeta는 PASS/FAIL/진행 상태를 구분한다', () => {
