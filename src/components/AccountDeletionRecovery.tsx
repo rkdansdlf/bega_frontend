@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 
+import { formatAccountDeletionSchedule } from '../utils/formatters';
 import { buildLoginPath, getStoredLoginRedirect } from '../utils/loginRedirect';
 import { peekInitialRecoveryToken, withoutRecoveryToken } from '../utils/accountRecoveryToken';
 import AuthLayout from './auth/AuthLayout';
@@ -57,27 +58,6 @@ const productionRuntime: AccountDeletionRecoveryRuntime = {
     const { requestAccountDeletionRecovery } = await loadRecoveryPublicModule();
     await requestAccountDeletionRecovery(token);
   },
-};
-
-const formatSchedule = (value: string | null) => {
-  if (!value) {
-    return '삭제 예정 시각 정보를 확인할 수 없습니다.';
-  }
-
-  const hasOffset = /(?:Z|[+-]\d{2}:\d{2})$/.test(value);
-  const parsed = new Date(hasOffset ? value : `${value}+09:00`);
-  if (Number.isNaN(parsed.getTime())) {
-    return value;
-  }
-
-  return parsed.toLocaleString('ko-KR', {
-    timeZone: 'Asia/Seoul',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
 };
 
 export default function AccountDeletionRecovery({
@@ -312,7 +292,7 @@ export default function AccountDeletionRecovery({
                 >
                   <div className="min-w-0 space-y-2 break-words text-body [overflow-wrap:anywhere]">
                     <p className="font-semibold text-foreground">최종 삭제 예정 시각</p>
-                    <p>{formatSchedule(scheduledFor)}</p>
+                    <p>{formatAccountDeletionSchedule(scheduledFor)}</p>
                     <p className="auth-helper-text">이 시각 전까지 예약을 취소할 수 있으며, 취소가 끝나면 다시 로그인할 수 있습니다.</p>
                   </div>
                 </AuthStatusPanel>

@@ -233,7 +233,9 @@ test('actual mobile DOM keeps touch targets, menu, rail, callbacks, and keyboard
       problems.push('status controlled selected state did not update');
     }
     await mount('status');
-    await page.getByRole('button', { name: '전체' }).focus();
+    const allStatuses = page.getByRole('button', { name: '전체', pressed: true });
+    await allStatuses.waitFor();
+    await allStatuses.focus();
     await page.keyboard.press('Tab');
     // :focus-visible lands a frame after the key press on a loaded runner, so poll briefly.
     const recruiting = page.getByRole('button', { name: '모집 중' });

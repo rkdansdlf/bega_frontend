@@ -59,3 +59,23 @@ export const getResultText = (
   if (winner === 'draw') return '무승부';
   return winner === team ? '승리' : '패배';
 };
+export const formatAccountDeletionSchedule = (value: string | null) => {
+  if (!value) {
+    return '삭제 예정 시각 정보를 확인할 수 없습니다.';
+  }
+
+  const hasOffset = /(?:Z|[+-]\d{2}:\d{2})$/.test(value);
+  const parsed = new Date(hasOffset ? value : `${value}+09:00`);
+  if (Number.isNaN(parsed.getTime())) {
+    return value;
+  }
+
+  return parsed.toLocaleString('ko-KR', {
+    timeZone: 'Asia/Seoul',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+};
