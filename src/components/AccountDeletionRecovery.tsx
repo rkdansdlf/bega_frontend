@@ -159,9 +159,11 @@ export default function AccountDeletionRecovery({
         const info = await pending.promise;
         if (!cancelled) {
           setScheduledFor(info.scheduledFor);
-          setCanRecover(info.scheduledFor != null);
           if (info.scheduledFor == null) {
+            setCanRecover(false);
             setError('삭제 예정 시각 정보를 확인할 수 없습니다.');
+          } else {
+            setCanRecover(true);
           }
         }
       } catch (loadError) {
