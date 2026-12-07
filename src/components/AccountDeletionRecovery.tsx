@@ -1,9 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 
-import { formatAccountDeletionSchedule } from '../utils/formatters';
 import { buildLoginPath, getStoredLoginRedirect } from '../utils/loginRedirect';
-import { peekInitialRecoveryToken, withoutRecoveryToken } from '../utils/accountRecoveryToken';
+import { formatAccountDeletionSchedule, peekInitialRecoveryToken, withoutRecoveryToken } from '../utils/accountRecoveryToken';
 import AuthLayout from './auth/AuthLayout';
 import {
   ArrowLeftIcon,
