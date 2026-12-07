@@ -1,8 +1,6 @@
-import { getStadiumDisplayConfig } from '../utils/stadiumDisplay';
-
 /**
- * Stadium detail title/description, aligned with reviewed entries in seo-routes.json
- * so the runtime head matches the statically prerendered head.
+ * Stadium detail title/description, matching scripts/seo-dynamic-pages.mjs
+ * buildStadiumDetailRoute so the runtime head equals the prerendered head.
  * Lives outside routeSeo.ts so it stays in the stadium route chunk, not the shared entry chunk.
  */
 export interface StadiumSeoInput {
@@ -12,9 +10,8 @@ export interface StadiumSeoInput {
 }
 
 export const buildStadiumDetailSeo = (stadium: StadiumSeoInput) => {
-  const staticName = getStadiumDisplayConfig(stadium.stadiumId)?.shortName;
-  const name = staticName || stadium.stadiumName?.trim() || stadium.stadiumId;
-  const teamSuffix = staticName ? '' : stadium.team ? ` (${stadium.team})` : '';
+  const name = stadium.stadiumName?.trim() || stadium.stadiumId;
+  const teamSuffix = stadium.team ? ` (${stadium.team})` : '';
   return {
     title: `${name} 구장 가이드 | BEGA`,
     description: `${name}${teamSuffix}의 좌석·주변 시설·방문 정보를 BEGA 구장 가이드에서 확인하세요.`,

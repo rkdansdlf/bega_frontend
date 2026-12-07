@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import * as moduleApi from 'node:module';
-import test from 'node:test';
+import test, { mock } from 'node:test';
 import { act, createElement, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
@@ -78,13 +78,17 @@ registerHooks({
         format: 'module',
         shortCircuit: true,
         source: `
+          import { useEffect } from 'react';
           export const useLocation = () => ({
             pathname: globalThis.__adminRouteFixture.path,
             search: globalThis.__adminRouteFixture.search,
             hash: '',
           });
+          // Like the real <Navigate>, navigate in an effect keyed on the target, not once per render.
           export const Navigate = ({ to }) => {
-            globalThis.__adminRouteFixture.navigations.push(to);
+            useEffect(() => {
+              globalThis.__adminRouteFixture.navigations.push(to);
+            }, [to]);
             return null;
           };
           export const Outlet = () => {
@@ -98,7 +102,7 @@ registerHooks({
   },
 });
 
-const { default: AdminRoute } = await import('./AdminRoute');
+const { default: AdminRoute, ADMIN_BOOTSTRAP_TIMEOUT_MS } = await import('./AdminRoute');
 
 class FakeNode {
   nodeType = 1;
@@ -323,6 +327,91 @@ test('admin route denies a regular user after persisted-session bootstrap succee
     assert.deepEqual(fixture.navigations, ['/']);
   } finally {
     act(() => root.unmount());
+    cleanup();
+  }
+});
+
+test('admin route settles to done (no spinner) when bootstrap succeeds but the store stays logged out', async () => {
+  const request = deferred<boolean>();
+  const fixture = createFixture(request.promise);
+  globalThis.__adminRouteFixture = fixture;
+  const { container, cleanup } = setupFakeDom();
+  const root = createRoot(container as unknown as HTMLElement);
+
+  try {
+    await act(async () => {
+      root.render(createElement(AdminRoute));
+      await new Promise<void>((resolve) => setImmediate(resolve));
+    });
+    assert.deepEqual(fixture.navigations, [], 'spinner (no redirect) while the request is pending');
+
+    // Success is reported but the session never flips to logged in: the attempt must still be 'done',
+    // so the route falls through to the login redirect instead of spinning forever.
+    request.resolve(true);
+    await act(async () => {
+      await request.promise;
+    });
+
+    assert.equal(fixture.fetchCalls, 1);
+    assert.equal(fixture.outletRenders, 0);
+    assert.deepEqual(fixture.navigations, ['/login?redirect=%2Fadmin%3Ftab%3Dusers']);
+  } finally {
+    act(() => root.unmount());
+    cleanup();
+  }
+});
+
+test('admin route stops spinning and redirects when bootstrap hangs past the timeout', async () => {
+  const fixture = createFixture(new Promise<boolean>(() => {}));
+  globalThis.__adminRouteFixture = fixture;
+  const { container, cleanup } = setupFakeDom();
+  const root = createRoot(container as unknown as HTMLElement);
+  mock.timers.enable({ apis: ['setTimeout'] });
+
+  try {
+    await act(async () => {
+      root.render(createElement(StrictMode, null, createElement(AdminRoute)));
+      await new Promise<void>((resolve) => setImmediate(resolve));
+    });
+    assert.equal(fixture.fetchCalls, 1);
+    assert.deepEqual(fixture.navigations, []);
+
+    await act(async () => {
+      mock.timers.tick(ADMIN_BOOTSTRAP_TIMEOUT_MS - 1);
+    });
+    assert.deepEqual(fixture.navigations, [], 'still pending just before the timeout');
+
+    await act(async () => {
+      mock.timers.tick(1);
+    });
+    assert.equal(fixture.fetchCalls, 1, 'timeout does not restart bootstrap');
+    assert.equal(fixture.outletRenders, 0);
+    assert.deepEqual(fixture.navigations.at(-1), '/login?redirect=%2Fadmin%3Ftab%3Dusers');
+  } finally {
+    mock.timers.reset();
+    act(() => root.unmount());
+    cleanup();
+  }
+});
+
+test('admin route clears the bootstrap timeout on unmount', async () => {
+  const fixture = createFixture(new Promise<boolean>(() => {}));
+  globalThis.__adminRouteFixture = fixture;
+  const { container, cleanup } = setupFakeDom();
+  const root = createRoot(container as unknown as HTMLElement);
+  mock.timers.enable({ apis: ['setTimeout'] });
+
+  try {
+    await act(async () => {
+      root.render(createElement(AdminRoute));
+      await new Promise<void>((resolve) => setImmediate(resolve));
+    });
+    act(() => root.unmount());
+    // A leaked timer would setState on the unmounted tree / navigate; nothing may happen.
+    mock.timers.tick(ADMIN_BOOTSTRAP_TIMEOUT_MS * 2);
+    assert.deepEqual(fixture.navigations, []);
+  } finally {
+    mock.timers.reset();
     cleanup();
   }
 });

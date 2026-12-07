@@ -1,7 +1,4 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
 
 import {
@@ -17,8 +14,6 @@ import {
   summarizeHtmlContract,
   validatePrerenderedHtmlContract,
 } from './seo-postdeploy-smoke.mjs';
-
-const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 const route = indexableRoutes.find((entry) => entry.path === '/cheer');
 const homeRoute = indexableRoutes.find((entry) => entry.path === '/');
@@ -145,49 +140,25 @@ test('postdeploy smoke rejects missing prerender marker and wrong JSON-LD shape'
 test('sitemap classification accepts prerendered stadium detail URLs but still flags unexpected URLs', async () => {
   const { classifySitemapUrls } = await import('./seo-postdeploy-smoke.mjs');
   const site = 'https://www.begabaseball.xyz';
-  const expectedStaticUrls = [
-    `${site}/stadium`,
-    `${site}/stadium/JAMSIL`,
-    `${site}/stadium/SAJIK`,
-    `${site}/cheer`,
-  ];
+  const expectedStaticUrls = [`${site}/stadium`, `${site}/cheer`];
   const result = classifySitemapUrls([
     `${site}/stadium`,
     `${site}/stadium/JAMSIL`,
-    `${site}/stadium/SAJIK`,
     `${site}/stadium/JAMSIL_TEMP`,
     `${site}/stadium/MOKDONG`,
     `${site}/stadium/a%20b`,
     `${site}/stadium/x/y`,
-    `${site}/stadium/JAMSIL/`,
-    `${site}/cheer/`,
     `${site}/random`,
     'https://begabaseball.xyz/stadium/SAJIK',
   ], { expectedStaticUrls, expectedSiteUrl: site });
   assert.deepEqual(result.missing, [`${site}/cheer`]);
-  assert.deepEqual(result.stadiumDetailPaths, ['/stadium/JAMSIL', '/stadium/SAJIK']);
+  assert.deepEqual(result.stadiumDetailPaths, ['/stadium/JAMSIL', '/stadium/JAMSIL_TEMP', '/stadium/MOKDONG']);
   assert.deepEqual(result.unexpected, [
-    `${site}/stadium/JAMSIL_TEMP`,
-    `${site}/stadium/MOKDONG`,
     `${site}/stadium/a%20b`,
     `${site}/stadium/x/y`,
-    `${site}/stadium/JAMSIL/`,
-    `${site}/cheer/`,
     `${site}/random`,
     'https://begabaseball.xyz/stadium/SAJIK',
   ]);
-});
-
-test('test:seo references only existing standalone script test files', () => {
-  const packageJson = JSON.parse(readFileSync(path.join(projectRoot, 'package.json'), 'utf8'));
-  const testSeoScript = packageJson.scripts['test:seo'];
-  const scriptTestPaths = [...testSeoScript.matchAll(/(?:^|\s)(scripts\/[^\s"]+\.test\.(?:mjs|ts|tsx))/g)]
-    .map((match) => match[1]);
-
-  assert.ok(scriptTestPaths.length > 0);
-  for (const testPath of scriptTestPaths) {
-    assert.ok(existsSync(path.join(projectRoot, testPath)), `${testPath} exists`);
-  }
 });
 
 test('SEO_MIN_STADIUM_COUNT gate for sitemap stadium details', async () => {

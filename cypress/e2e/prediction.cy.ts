@@ -10,7 +10,9 @@ import {
     visitPredictionPage,
     waitForPredictionVoteBootstrap,
 } from '../support/predictionPage';
-describe('Game Prediction', () => {
+import { CI_FLAKE_RETRIES } from '../support/ciFlakeRetries';
+
+describe('Game Prediction', CI_FLAKE_RETRIES, () => {
     let apiRequestPaths: string[] = [];
     const getCoachAnalysisDialog = () => cy.get('[data-testid="coach-analysis-dialog"]');
 

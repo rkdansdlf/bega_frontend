@@ -26,9 +26,11 @@ async function getImageDimensions(file: File): Promise<{ width: number; height: 
   }
 
   const objectUrl = URL.createObjectURL(file);
+  let probe: HTMLImageElement | null = null;
   try {
     const image = await new Promise<HTMLImageElement>((resolve, reject) => {
       const nextImage = new Image();
+      probe = nextImage;
       nextImage.onload = () => resolve(nextImage);
       nextImage.onerror = () => reject(new Error('이미지 크기를 확인할 수 없습니다.'));
       nextImage.src = objectUrl;
@@ -38,6 +40,12 @@ async function getImageDimensions(file: File): Promise<{ width: number; height: 
       height: image.naturalHeight,
     };
   } finally {
+    // Drop the handlers so the decoded image can be collected, then release the blob URL.
+    const settledProbe = probe as HTMLImageElement | null;
+    if (settledProbe) {
+      settledProbe.onload = null;
+      settledProbe.onerror = null;
+    }
     URL.revokeObjectURL(objectUrl);
   }
 }
@@ -61,6 +69,7 @@ async function uploadToPresignedUrl(
 }
 
 const UPLOAD_SESSION_CHANGED_MESSAGE = 'Upload cancelled because the viewer session changed.';
+const UPLOAD_CANCELLED_MESSAGE = 'Upload cancelled because another file in the batch failed.';
 
 const isUploadSessionCurrent = (
   sessionEpoch: number,
@@ -85,16 +94,31 @@ export async function uploadMediaFile(
   domain: MediaDomain,
   file: File,
   isCurrent?: () => boolean,
+  cancelSignal?: AbortSignal,
 ): Promise<FinalizeMediaUploadResponse> {
   const sessionEpoch = getAuthSessionEpoch();
   const operationRevision = getAuthOperationRevision();
+  // abortController stops in-flight requests (session change OR caller cancel);
+  // cleanupController only trips on a session change so the best-effort asset
+  // delete still runs after a caller-initiated cancel.
   const abortController = new AbortController();
+  const cleanupController = new AbortController();
+  const abortForCancel = () => abortController.abort();
   const unsubscribeFromAuthOperationRevision = subscribeAuthOperationRevision((revision) => {
-    if (revision !== operationRevision) abortController.abort();
+    if (revision === operationRevision) return;
+    abortController.abort();
+    cleanupController.abort();
   });
+  if (cancelSignal?.aborted) abortForCancel();
+  else cancelSignal?.addEventListener('abort', abortForCancel, { once: true });
+  const assertNotCancelled = () => {
+    if (cancelSignal?.aborted) throw new Error(UPLOAD_CANCELLED_MESSAGE);
+  };
   let assetId: number | null = null;
   try {
+    assertNotCancelled();
     assertUploadSessionCurrent(sessionEpoch, operationRevision, isCurrent);
+    assertNotCancelled();
     const fileToUpload = await compressImage(file, {
       maxSizeMB: 1,
       maxWidthOrHeight: 1920,
@@ -102,8 +126,10 @@ export async function uploadMediaFile(
       useWebWorker: true,
     });
     assertUploadSessionCurrent(sessionEpoch, operationRevision, isCurrent);
+    assertNotCancelled();
     const dimensions = await getImageDimensions(fileToUpload);
     assertUploadSessionCurrent(sessionEpoch, operationRevision, isCurrent);
+    assertNotCancelled();
 
     const initPayload: InitMediaUploadRequest = {
       domain,
@@ -126,6 +152,7 @@ export async function uploadMediaFile(
 
     assetId = initResponse.data.assetId;
     assertUploadSessionCurrent(sessionEpoch, operationRevision, isCurrent);
+    assertNotCancelled();
     await uploadToPresignedUrl(
       initResponse.data.uploadUrl,
       initResponse.data.requiredHeaders || {},
@@ -133,6 +160,7 @@ export async function uploadMediaFile(
       abortController.signal,
     );
     assertUploadSessionCurrent(sessionEpoch, operationRevision, isCurrent);
+    assertNotCancelled();
 
     const finalizeResponse = await privatePost<ApiEnvelope<FinalizeMediaUploadResponse>>(
       `/media/uploads/${assetId}/finalize`,
@@ -140,6 +168,7 @@ export async function uploadMediaFile(
       { signal: abortController.signal },
     );
     assertUploadSessionCurrent(sessionEpoch, operationRevision, isCurrent);
+    assertNotCancelled();
 
     if (!finalizeResponse.success || !finalizeResponse.data) {
       throw new Error(finalizeResponse.message || '미디어 업로드 완료 처리에 실패했습니다.');
@@ -150,7 +179,7 @@ export async function uploadMediaFile(
     const sessionIsCurrent = isUploadSessionCurrent(sessionEpoch, operationRevision, isCurrent);
     if (assetId != null && sessionIsCurrent) {
       try {
-        await privateDelete(`/media/uploads/${assetId}`, { signal: abortController.signal });
+        await privateDelete(`/media/uploads/${assetId}`, { signal: cleanupController.signal });
       } catch {
         // Best effort cleanup only.
       }
@@ -161,6 +190,7 @@ export async function uploadMediaFile(
     throw new Error(getApiErrorMessage(error, '미디어 업로드에 실패했습니다.'));
   } finally {
     unsubscribeFromAuthOperationRevision();
+    cancelSignal?.removeEventListener('abort', abortForCancel);
   }
 }
 
@@ -169,5 +199,12 @@ export async function uploadMediaFiles(
   files: File[],
   isCurrent?: () => boolean,
 ): Promise<FinalizeMediaUploadResponse[]> {
-  return Promise.all(files.map((file) => uploadMediaFile(domain, file, isCurrent)));
+  // One failed file cancels its siblings: otherwise they keep uploading (and leaving
+  // finalized assets nobody references) after the caller has already given up.
+  const batchController = new AbortController();
+  return Promise.all(files.map((file) => uploadMediaFile(domain, file, isCurrent, batchController.signal)
+    .catch((error: unknown) => {
+      batchController.abort();
+      throw error;
+    })));
 }

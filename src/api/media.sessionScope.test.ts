@@ -14,6 +14,8 @@ type MediaUploadFixture = {
   fetchCalls: number;
   fetchSignals: Array<AbortSignal | null | undefined>;
   fetchResponse?: () => Promise<Response>;
+  createdImages: Array<{ onload: unknown; onerror: unknown }>;
+  revokedUrls: string[];
   initResponse: () => Promise<unknown>;
   finalizeResponse: unknown;
 };
@@ -60,7 +62,7 @@ registerHooks({
   },
 });
 
-const { uploadMediaFile } = await import('./media');
+const { uploadMediaFile, uploadMediaFiles } = await import('./media');
 const { beginAuthLogout, getAuthSessionEpoch, markAuthSessionEstablished } = await import('./authSessionGeneration');
 
 const createDeferred = <T,>() => {
@@ -84,6 +86,9 @@ const withImageBrowserGlobals = async (run: () => Promise<void>) => {
     naturalHeight = 480;
     onload: (() => void) | null = null;
     onerror: (() => void) | null = null;
+    constructor() {
+      globalThis.__mediaUploadSessionFixture?.createdImages.push(this);
+    }
     set src(_value: string) {
       queueMicrotask(() => this.onload?.());
     }
@@ -92,7 +97,9 @@ const withImageBrowserGlobals = async (run: () => Promise<void>) => {
   Object.defineProperty(globalThis, 'document', { configurable: true, value: {} });
   Object.defineProperty(globalThis, 'Image', { configurable: true, value: FakeImage });
   URL.createObjectURL = (() => 'blob:fixture') as typeof URL.createObjectURL;
-  URL.revokeObjectURL = (() => {}) as typeof URL.revokeObjectURL;
+  URL.revokeObjectURL = ((url: string) => {
+    globalThis.__mediaUploadSessionFixture?.revokedUrls.push(url);
+  }) as typeof URL.revokeObjectURL;
   globalThis.fetch = (async (_input, init) => {
     const fixture = globalThis.__mediaUploadSessionFixture!;
     fixture.fetchCalls += 1;
@@ -124,6 +131,8 @@ const createFixture = (initResponse: () => Promise<unknown>): MediaUploadFixture
   privateDeleteSignals: [],
   fetchCalls: 0,
   fetchSignals: [],
+  createdImages: [],
+  revokedUrls: [],
   initResponse,
   finalizeResponse: {
     success: true,
@@ -346,5 +355,64 @@ test('media upload completes normally while its viewer session remains current',
     assert.equal(fixture.fetchCalls, 1);
     assert.deepEqual(fixture.privateDeleteCalls, []);
     assert.equal((result as { storagePath?: string }).storagePath, 'fixture/diary-photo.png');
+  });
+});
+
+test('media upload releases the object URL and image handlers after measuring dimensions', async () => {
+  const fixture = createFixture(async () => ({
+    success: true,
+    data: {
+      assetId: 77,
+      uploadUrl: 'https://storage.invalid/presigned',
+      requiredHeaders: {},
+    },
+  }));
+  globalThis.__mediaUploadSessionFixture = fixture;
+
+  await withImageBrowserGlobals(async () => {
+    await uploadMediaFile('DIARY', { name: 'diary-photo.png', type: 'image/png', size: 12 } as File);
+
+    assert.deepEqual(fixture.revokedUrls, ['blob:fixture']);
+    assert.equal(fixture.createdImages.length, 1);
+    assert.equal(fixture.createdImages[0].onload, null, 'image onload handler must be released');
+    assert.equal(fixture.createdImages[0].onerror, null, 'image onerror handler must be released');
+  });
+});
+
+test('a failed file in a batch cancels in-flight siblings and cleans up their pending assets', async () => {
+  const siblingInit = createDeferred<unknown>();
+  let initCalls = 0;
+  const fixture = createFixture(() => {
+    initCalls += 1;
+    if (initCalls === 1) return Promise.resolve({ success: false, message: 'init failed' });
+    return siblingInit.promise;
+  });
+  globalThis.__mediaUploadSessionFixture = fixture;
+
+  await withImageBrowserGlobals(async () => {
+    const upload = uploadMediaFiles('CHEER', [
+      { name: 'a.png', type: 'image/png', size: 12 } as File,
+      { name: 'b.png', type: 'image/png', size: 12 } as File,
+    ]);
+    const outcome = assert.rejects(upload, /init failed/);
+
+    while (fixture.privatePostCalls.length < 2) {
+      await new Promise<void>((resolve) => setImmediate(resolve));
+    }
+    await outcome;
+    assert.equal(fixture.privatePostSignals[1]?.signal?.aborted, true, 'the sibling in-flight request is aborted');
+
+    siblingInit.resolve({
+      success: true,
+      data: { assetId: 78, uploadUrl: 'https://storage.invalid/presigned', requiredHeaders: {} },
+    });
+    while (fixture.privateDeleteCalls.length === 0) {
+      await new Promise<void>((resolve) => setImmediate(resolve));
+    }
+
+    assert.equal(fixture.fetchCalls, 0, 'the cancelled sibling never starts the storage PUT');
+    assert.deepEqual(fixture.privateDeleteCalls, ['/media/uploads/78']);
+    assert.equal(fixture.privateDeleteSignals[0]?.aborted, false, 'cleanup delete must not inherit the cancel abort');
+    assert.deepEqual(fixture.privatePostCalls, ['/media/uploads/init', '/media/uploads/init']);
   });
 });

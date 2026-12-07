@@ -15,7 +15,7 @@
     const query = new URLSearchParams(window.location.search);
     const fragment = new URLSearchParams(window.location.hash.slice(1));
     if (query.has('token') || fragment.has('token')) {
-      window.__begaPasswordResetToken = fragment.get('token') || query.get('token') || '';
+      let stagedPasswordResetToken = fragment.get('token') || query.get('token') || '';
       query.delete('token');
       fragment.delete('token');
       const remainingQuery = query.toString();
@@ -25,8 +25,24 @@
         '',
         window.location.pathname + (remainingQuery ? '?' + remainingQuery : '') + (remainingFragment ? '#' + remainingFragment : ''),
       );
+      const handlePasswordResetTokenEvent = (event) => {
+        const detail = event && event.detail;
+        if (!detail || typeof detail !== 'object') return;
+        if (detail.clear) {
+          clearStagedPasswordResetToken();
+          return;
+        }
+        if (stagedPasswordResetToken !== null) {
+          detail.token = stagedPasswordResetToken;
+        }
+      };
+      const clearStagedPasswordResetToken = () => {
+        stagedPasswordResetToken = null;
+        window.removeEventListener('bega:password-reset-token', handlePasswordResetTokenEvent);
+      };
+      window.addEventListener('bega:password-reset-token', handlePasswordResetTokenEvent);
+      window.addEventListener('pagehide', clearStagedPasswordResetToken, { once: true });
     }
-    window.addEventListener('pagehide', () => { delete window.__begaPasswordResetToken; });
   }
   let freshNavigationStage = false;
   const stageRecoveryToken = (token) => {

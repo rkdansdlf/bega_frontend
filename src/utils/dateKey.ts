@@ -44,19 +44,5 @@ export const normalizePredictionDate = (value: string): string | null => {
     return null;
   }
 
-  const parsedDate = new Date(`${candidate}T00:00:00.000`);
-  if (Number.isNaN(parsedDate.getTime())) {
-    return null;
-  }
-
-  const [year, month, day] = candidate.split('-').map(Number);
-  if (
-    parsedDate.getFullYear() !== year
-    || parsedDate.getMonth() + 1 !== month
-    || parsedDate.getDate() !== day
-  ) {
-    return null;
-  }
-
-  return candidate;
+  return getCalendarDateParts(candidate) ? candidate : null;
 };

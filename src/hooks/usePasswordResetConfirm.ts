@@ -6,7 +6,12 @@ import {
   validatePasswordResetField,
   validatePasswordResetForm,
 } from '../utils/validation';
-import { readPasswordResetToken, stripPasswordResetTokenFromUrl } from '../utils/passwordResetToken';
+import {
+  clearStagedPasswordResetToken,
+  readPasswordResetToken,
+  readStagedPasswordResetToken,
+  stripPasswordResetTokenFromUrl,
+} from '../utils/passwordResetToken';
 import type { PasswordResetConfirmFormData, PasswordResetConfirmFieldErrors } from '../types/auth';
 
 let authPublicModulePromise: Promise<typeof import('../api/authPublic')> | null = null;
@@ -28,11 +33,9 @@ const initialFieldErrors: PasswordResetConfirmFieldErrors = {
 
 export const usePasswordResetConfirm = () => {
   const location = useLocation();
-  const [token] = useState(() => {
-    const browserWindow = globalThis.window;
-    const stagedToken = browserWindow?.__begaPasswordResetToken;
-    return stagedToken ?? readPasswordResetToken(location.search, location.hash);
-  });
+  const [token] = useState(() => (
+    readStagedPasswordResetToken() ?? readPasswordResetToken(location.search, location.hash)
+  ));
   
   const [formData, setFormData] = useState<PasswordResetConfirmFormData>(initialFormData);
   const [fieldErrors, setFieldErrors] = useState<PasswordResetConfirmFieldErrors>(initialFieldErrors);
@@ -44,6 +47,7 @@ export const usePasswordResetConfirm = () => {
 
   // 토큰 없으면 에러 설정
   useEffect(() => {
+    clearStagedPasswordResetToken();
     if (!token) {
       setError('유효하지 않은 링크입니다. 비밀번호 재설정을 다시 요청해주세요.');
       return;
@@ -52,7 +56,6 @@ export const usePasswordResetConfirm = () => {
     const browserWindow = globalThis.window;
     if (!browserWindow) return;
 
-    if (browserWindow.__begaPasswordResetToken === token) delete browserWindow.__begaPasswordResetToken;
     const sanitizedUrl = stripPasswordResetTokenFromUrl(browserWindow.location.href);
     const currentUrl = `${browserWindow.location.pathname}${browserWindow.location.search}${browserWindow.location.hash}`;
     if (sanitizedUrl !== currentUrl) {

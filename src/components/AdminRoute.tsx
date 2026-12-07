@@ -5,6 +5,10 @@ import { hasPersistedAuthBootstrapHint } from '../utils/authBootstrap';
 import { isAdminRole, useAuthProfileActions, useAuthProfileSnapshot, useAuthSession } from '../store/authStore';
 import LoadingSpinner from './LoadingSpinner';
 
+export const ADMIN_BOOTSTRAP_TIMEOUT_MS = 10_000;
+
+type BootstrapAttempt = 'idle' | 'pending' | 'done' | 'failed';
+
 type AdminRouteAccessState = {
   isAuthLoading: boolean;
   isLoggedIn: boolean;
@@ -49,14 +53,16 @@ export default function AdminRoute({ accessOverride, outletOverride }: AdminRout
   const profile = useAuthProfileSnapshot();
   const { fetchProfileAndAuthenticate } = useAuthProfileActions();
   const location = useLocation();
-  const [bootstrapAttempt, setBootstrapAttempt] = useState<'idle' | 'pending' | 'failed'>('idle');
+  const [bootstrapAttempt, setBootstrapAttempt] = useState<BootstrapAttempt>('idle');
   const bootstrapStartedRef = useRef(false);
+  const isMountedRef = useRef(false);
   const isLoggedIn = accessOverride?.isLoggedIn ?? session.isLoggedIn;
   const isAuthLoading = accessOverride?.isAuthLoading ?? session.isAuthLoading;
   const shouldAttemptBootstrap = accessOverride === undefined
     && !isLoggedIn
     && hasPersistedAuthBootstrapHint()
-    && bootstrapAttempt !== 'failed';
+    && bootstrapAttempt !== 'failed'
+    && bootstrapAttempt !== 'done';
   const access = resolveAdminRouteAccess({
     currentLocation: `${location.pathname}${location.search}${location.hash}`,
     isAuthLoading,
@@ -64,6 +70,13 @@ export default function AdminRoute({ accessOverride, outletOverride }: AdminRout
     shouldAttemptBootstrap,
     userRole: accessOverride === undefined ? profile.userRole : accessOverride.userRole,
   });
+
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (
@@ -79,14 +92,26 @@ export default function AdminRoute({ accessOverride, outletOverride }: AdminRout
 
     bootstrapStartedRef.current = true;
     setBootstrapAttempt('pending');
+    // Only a still-pending attempt may settle; a late result after the timeout must not resurrect the spinner.
+    const settle = (next: 'done' | 'failed') => {
+      if (!isMountedRef.current) return;
+      setBootstrapAttempt((current) => (current === 'pending' ? next : current));
+    };
     void fetchProfileAndAuthenticate()
-      .then((isAuthenticated) => {
-        if (!isAuthenticated) {
-          setBootstrapAttempt('failed');
-        }
-      })
-      .catch(() => setBootstrapAttempt('failed'));
+      .then((isAuthenticated) => settle(isAuthenticated ? 'done' : 'failed'))
+      .catch(() => settle('failed'));
   }, [accessOverride, bootstrapAttempt, fetchProfileAndAuthenticate, isAuthLoading, isLoggedIn, shouldAttemptBootstrap]);
+
+  // A hung bootstrap request must not leave the admin spinner up forever: fall back to the
+  // existing failure handling (redirect to login). Kept separate from the start effect so the
+  // StrictMode mount/cleanup/mount cycle re-arms the timer.
+  useEffect(() => {
+    if (bootstrapAttempt !== 'pending') return undefined;
+    const timer = globalThis.setTimeout(() => {
+      setBootstrapAttempt((current) => (current === 'pending' ? 'failed' : current));
+    }, ADMIN_BOOTSTRAP_TIMEOUT_MS);
+    return () => globalThis.clearTimeout(timer);
+  }, [bootstrapAttempt]);
 
   if (access.kind === 'loading') {
     return (

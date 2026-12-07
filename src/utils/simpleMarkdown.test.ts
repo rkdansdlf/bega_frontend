@@ -33,6 +33,25 @@ test('inline code nested in a safe link is restored inside the anchor', () => {
   );
 });
 
+test('bold text inside a safe link label is rendered as strong inside the anchor', () => {
+  assert.equal(
+    renderMarkdownToHtml('[see **bold** label](https://example.com)'),
+    '<p><a href="https://example.com" target="_blank" rel="noreferrer">see <strong>bold</strong> label</a></p>',
+  );
+  assert.equal(
+    renderMarkdownToHtml('**[bold link](https://example.com)** and **plain**'),
+    '<p><strong><a href="https://example.com" target="_blank" rel="noreferrer">bold link</a></strong> and <strong>plain</strong></p>',
+  );
+});
+
+test('bold inside a link label stays escaped and does not leak into the href', () => {
+  const html = renderMarkdownToHtml('[**<img src=x onerror=alert(1)>** `c`](https://example.com/?a=**b**&c=1)');
+
+  assert.doesNotMatch(html, /<img/i);
+  assert.match(html, /<strong>&lt;img src=x onerror=alert\(1\)&gt;<\/strong> <code>c<\/code><\/a>/);
+  assert.match(html, /href="https:\/\/example\.com\/\?a=\*\*b\*\*&amp;c=1"/);
+});
+
 test('inline code HTML is escaped exactly once', () => {
   assert.equal(
     renderMarkdownToHtml('`<img src=x onerror=alert(1)>`'),

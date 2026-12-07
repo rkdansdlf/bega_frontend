@@ -27,6 +27,8 @@ const restoreInlineTokens = (html: string, tokens: string[]): string => html.rep
   (match, tokenId: string) => tokens[Number.parseInt(tokenId, 36)] ?? match,
 );
 
+const applyBold = (html: string): string => html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
 const renderInline = (value: string): string => {
   const tokens: string[] = [];
   const tokenFor = (html: string) => {
@@ -46,11 +48,12 @@ const renderInline = (value: string): string => {
       return `${text} (${url})`;
     }
 
-    const restoredText = restoreInlineTokens(text, tokens);
+    // Links become opaque tokens, so bold inside the link text must be applied here.
+    const restoredText = applyBold(restoreInlineTokens(text, tokens));
     return tokenFor(`<a href="${sanitizedUrl}" target="_blank" rel="noreferrer">${restoredText}</a>`);
   });
 
-  const formatted = withLinkTokens.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  const formatted = applyBold(withLinkTokens);
 
   return restoreInlineTokens(formatted, tokens);
 };

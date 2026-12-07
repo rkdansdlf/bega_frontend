@@ -25,4 +25,13 @@ test('getNextKstMidnightDelayMs schedules from Seoul midnight across the year bo
 
 test('parseKstDateTime treats backend LocalTime values as Korea time', () => {
   assert.equal(parseKstDateTime('2026-03-24', '09:00').toISOString(), '2026-03-24T00:00:00.000Z');
+  assert.equal(parseKstDateTime('2026-03-24', '09:00:00').toISOString(), '2026-03-24T00:00:00.000Z');
+});
+
+test('KST date helpers handle invalid Date inputs deterministically', () => {
+  const invalid = new Date('invalid');
+
+  assert.equal(getKstDateKey(invalid), '');
+  assert.equal(getKstTomorrowDateKey(invalid), '');
+  assert.equal(getNextKstMidnightDelayMs(invalid), 86_400_000);
 });
