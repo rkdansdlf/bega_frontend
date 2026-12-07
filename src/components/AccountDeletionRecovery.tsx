@@ -15,6 +15,7 @@ import {
   AuthStatusPanel,
 } from './ui/auth-primitives';
 import { Button } from './ui/button';
+import type { AccountDeletionRecoveryInfo } from '../types/profile';
 
 const ACCOUNT_SETTINGS_REDIRECT_PATH = '/mypage?view=accountSettings';
 
@@ -28,7 +29,7 @@ export type AccountDeletionRecoveryInitialState = {
 };
 
 export type AccountDeletionRecoveryRuntime = {
-  getRecoveryInfo: (token: string) => Promise<{ scheduledFor: string }>;
+  getRecoveryInfo: (token: string) => Promise<AccountDeletionRecoveryInfo>;
   requestRecovery: (token: string) => Promise<void>;
   navigate?: (path: string) => void;
 };
@@ -58,17 +59,19 @@ const productionRuntime: AccountDeletionRecoveryRuntime = {
   },
 };
 
-const formatSchedule = (value?: string) => {
+const formatSchedule = (value: string | null) => {
   if (!value) {
     return '삭제 예정 시각 정보를 확인할 수 없습니다.';
   }
 
-  const parsed = new Date(value);
+  const hasOffset = /(?:Z|[+-]\d{2}:\d{2})$/.test(value);
+  const parsed = new Date(hasOffset ? value : `${value}+09:00`);
   if (Number.isNaN(parsed.getTime())) {
     return value;
   }
 
   return parsed.toLocaleString('ko-KR', {
+    timeZone: 'Asia/Seoul',
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',
@@ -94,14 +97,14 @@ export default function AccountDeletionRecovery({
   const loginPath = buildLoginPath(redirectPath);
   const runtime = runtimeOverride ?? productionRuntime;
   const navigateTo = runtime.navigate ?? navigate;
-  const [scheduledFor, setScheduledFor] = useState(initialStateOverride?.scheduledFor ?? '');
+  const [scheduledFor, setScheduledFor] = useState(initialStateOverride?.scheduledFor ?? null);
   const [canRecover, setCanRecover] = useState(initialStateOverride?.canRecover ?? false);
   const [isLoading, setIsLoading] = useState(initialStateOverride?.isLoading ?? true);
   const [isRecovering, setIsRecovering] = useState(initialStateOverride?.isRecovering ?? false);
   const [isRecovered, setIsRecovered] = useState(initialStateOverride?.isRecovered ?? false);
   const [error, setError] = useState(initialStateOverride?.error ?? '');
   const [retryCount, setRetryCount] = useState(0);
-  const infoRequestRef = useRef<{ token: string; promise: Promise<{ scheduledFor: string }> } | null>(null);
+  const infoRequestRef = useRef<{ token: string; promise: Promise<AccountDeletionRecoveryInfo> } | null>(null);
   const generationRef = useRef(0);
   const mountedRef = useRef(true);
 
@@ -156,7 +159,10 @@ export default function AccountDeletionRecovery({
         const info = await pending.promise;
         if (!cancelled) {
           setScheduledFor(info.scheduledFor);
-          setCanRecover(true);
+          setCanRecover(info.scheduledFor != null);
+          if (info.scheduledFor == null) {
+            setError('삭제 예정 시각 정보를 확인할 수 없습니다.');
+          }
         }
       } catch (loadError) {
         if (!cancelled) {

@@ -126,5 +126,5 @@ export interface AccountDeletionScheduleResponse {
 }
 
 export interface AccountDeletionRecoveryInfo {
-  scheduledFor: string;
+  scheduledFor: string | null;
 }

@@ -109,7 +109,6 @@ import {
 } from '../components/StadiumSeatMapStates';
 import { MyPageTicketIcon } from '../components/mypage/MyPageFlowIcons';
 import PredictionMatchTabEmptyState from '../components/prediction/PredictionMatchTabEmptyState';
-import { PRIVATE_QUERY_KEYS } from '../utils/privateQueryKeys';
 import { getViewerQueryScope } from '../utils/viewerQueryScope';
 import type { SeatViewDirectUploadVisualQaStateOverride } from '../components/stadiumSeatMap/SeatViewDirectUploadModal';
 import type { SeatMapFilterGroup } from '../components/stadiumSeatMap/seatMapCommonTypes';

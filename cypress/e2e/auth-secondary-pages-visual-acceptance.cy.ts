@@ -119,9 +119,9 @@ describe('secondary authentication pages visual acceptance', () => {
         cy.viewport(viewport.width, viewport.height);
         blockExternalAndUnmockedApiRequests();
 
-        cy.intercept({ method: 'GET', pathname: '/api/auth/account/deletion/recovery' }, {
-          statusCode: 200,
-          body: { success: true, data: { scheduledFor: '2026-12-31T09:00:00.000Z' } },
+        cy.intercept({ method: 'POST', pathname: '/api/auth/account/deletion/recovery/info' }, (request) => {
+          const scheduledFor = request.body.token === 'no-schedule-token' ? null : '2026-12-31T09:00:00+09:00';
+          request.reply({ statusCode: 200, body: { success: true, data: { scheduledFor } } });
         }).as('getRecoveryInfo');
         cy.intercept({ method: 'POST', pathname: '/api/auth/account/deletion/recovery' }, (request) => {
           expect(request.body).to.deep.equal({ token: 'visual-only-recovery-token' });
@@ -133,6 +133,12 @@ describe('secondary authentication pages visual acceptance', () => {
           .should('have.attr', 'role', 'alert')
           .and('contain.text', '유효하지 않거나 만료된 복구 링크입니다.');
         captureViewport(`account-recovery-${viewport.name}-${theme}-invalid-link`);
+
+        visitWithTheme('/account/deletion/recovery#token=no-schedule-token', theme);
+        cy.wait('@getRecoveryInfo');
+        cy.get('[data-testid="account-recovery-status-panel"]')
+          .should('contain.text', '삭제 예정 시각 정보를 확인할 수 없습니다.');
+        cy.get('[data-testid="account-recovery-submit"]').should('not.exist');
 
         visitWithTheme('/account/deletion/recovery?token=visual-only-recovery-token', theme);
         cy.wait('@getRecoveryInfo');

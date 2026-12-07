@@ -4502,7 +4502,11 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         AccountDeletionRecoveryInfoDto: {
-            scheduledFor?: string;
+            /**
+             * Format: date-time
+             * @description Scheduled deletion time in Asia/Seoul, or null when no time is recorded.
+             */
+            scheduledFor: string | null;
         };
         AccountDeletionRecoveryRequestDto: {
             token: string;
@@ -12380,6 +12384,7 @@ export interface operations {
     getBootstrap: {
         parameters: {
             query?: {
+                /** @description 1982-01-01부터 2030-12-31까지의 날짜 */
                 date?: string;
             };
             header?: never;
@@ -12402,8 +12407,10 @@ export interface operations {
     getNavigation: {
         parameters: {
             query?: {
+                /** @description 1982-01-01부터 2030-12-31까지의 날짜 */
                 date?: string;
                 scope?: string;
+                /** @description 1982년부터 2030년까지의 시즌 연도 */
                 seasonYear?: number;
             };
             header?: never;
@@ -12426,7 +12433,9 @@ export interface operations {
     getWidgets: {
         parameters: {
             query?: {
+                /** @description 1982-01-01부터 2030-12-31까지의 날짜 */
                 date?: string;
+                /** @description 1982년부터 2030년까지의 시즌 연도 */
                 seasonYear?: number;
             };
             header?: never;

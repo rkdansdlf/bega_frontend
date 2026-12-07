@@ -1,5 +1,6 @@
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { basename, dirname, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -1411,6 +1412,25 @@ export const probeIsolatedScenario = async ({
   }
 };
 
+const sha256 = (value: string | Buffer) => createHash('sha256').update(value).digest('hex');
+
+const runGit = (root: string, args: string[]) =>
+  execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' });
+
+const captureSource = async (root: string) => {
+  const commit = runGit(root, ['rev-parse', 'HEAD']).trim();
+  const trackedWorktreeClean = !runGit(root, ['status', '--porcelain', '--untracked-files=no']).trim();
+  const files = runGit(root, [
+    'ls-files', '-z', '--', 'contracts/visual-qa-*', 'src/visual-qa',
+    'scripts/visual-qa-harness-*', 'vite.visual-qa.config.ts', 'visual-qa-harness.html',
+  ]).split('\0').filter(Boolean).sort();
+  const fixtureInputs = await Promise.all(files.map(async (path) => ({
+    path,
+    sha256: sha256(await readFile(resolve(root, path))),
+  })));
+  return { commit, trackedWorktreeClean, fixturesSha256: sha256(JSON.stringify(fixtureInputs)), fixtureInputs };
+};
+
 const main = async () => {
   const baseUrl = process.env.VISUAL_QA_HARNESS_BASE_URL ?? 'http://127.0.0.1:5182';
   const scopeValue = process.env.VISUAL_QA_HARNESS_SCOPE ?? 'icons';
@@ -1455,8 +1475,13 @@ const main = async () => {
   );
   const screenshotDirValue = process.env.VISUAL_QA_HARNESS_SCREENSHOTS_DIR?.trim();
   const screenshotDir = screenshotDirValue ? resolve(process.cwd(), screenshotDirValue) : null;
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  const source = screenshotDir ? await captureSource(root) : null;
+  const lockfileSha256 = source ? sha256(await readFile(resolve(root, 'package-lock.json'))) : null;
   if (screenshotDir) await mkdir(screenshotDir, { recursive: true });
   const browser = await launchBrowser();
+  const browserName = browser.browserType().name();
+  const browserVersion = browser.version();
   let completed = 0;
   let results: HarnessResult[] = [];
   try {
@@ -1558,6 +1583,21 @@ const main = async () => {
   }
 
   const summary = summarizeHarnessResults(results);
+  const viewport = resolveHarnessViewport(process.env.VISUAL_QA_HARNESS_VIEWPORT);
+  const environment = {
+    platform: process.platform,
+    architecture: process.arch,
+    nodeVersion: process.version,
+    browserName,
+    browserVersion,
+    browserSelection: resolveHarnessBrowserEngine(process.env.VISUAL_QA_HARNESS_BROWSER),
+    lockfileSha256,
+    baseUrl,
+    viewport,
+    pageMode,
+    captureHeightMode,
+    timeoutMs,
+  };
   const report = {
     schemaVersion: 1,
     generatedAt: new Date().toISOString(),
@@ -1569,8 +1609,15 @@ const main = async () => {
     pageMode,
     captureHeightMode,
     groupSize: resolveHarnessGroupSize(process.env.VISUAL_QA_HARNESS_GROUP_SIZE),
-    viewport: resolveHarnessViewport(process.env.VISUAL_QA_HARNESS_VIEWPORT),
+    viewport,
     timeoutMs,
+    ...(source ? {
+      provenance: {
+        source,
+        environment,
+        environmentSha256: sha256(JSON.stringify(environment)),
+      },
+    } : {}),
     screenshots: screenshotDir
       ? { mode: 'captured', directory: relative(process.cwd(), screenshotDir) }
       : { mode: 'disabled', directory: null },
