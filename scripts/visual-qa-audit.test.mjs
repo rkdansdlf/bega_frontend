@@ -50,7 +50,7 @@ test('synthetic scan blocks external HTTP origins while allowing its local previ
 
 test('default coverage targets every auditable user route and breakpoint edge', () => {
   assert.deepEqual(DEFAULT_ROUTES, REFLOW_DEFAULT_ROUTES);
-  assert.equal(DEFAULT_ROUTES.length, 35);
+  assert.equal(DEFAULT_ROUTES.length, 36);
   assert.ok(DEFAULT_ROUTES.includes('/password/reset/confirm'));
   assert.ok(DEFAULT_ROUTES.includes('/account/deletion/recovery'));
   for (const width of [320, 390, 430, 600, 767, 768, 1024, 1040, 1160, 1280, 1440]) {
@@ -152,9 +152,9 @@ test('scenario expansion combines every route-width pair with applicable interac
   const routeRuns = runs.filter((run) => run.state === null);
   const stateRuns = runs.filter((run) => run.state !== null);
 
-  assert.equal(routeRuns.length, 35 * 14);
+  assert.equal(routeRuns.length, 36 * 14);
   assert.equal(stateRuns.length, 57);
-  assert.equal(runs.length, 547);
+  assert.equal(runs.length, 561);
   assert.ok(stateRuns.some((run) => run.state.id === 'mate-filter-sheet' && run.width === 834));
   assert.ok(!stateRuns.some((run) => run.state.id === 'mate-filter-sheet' && run.width === 1024));
   assert.ok(!stateRuns.some((run) => run.state.id === 'public-mobile-menu' && run.width === 768));
