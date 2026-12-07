@@ -281,8 +281,10 @@ try {
   )).join('');
   await page.setContent(`<main>${onScreenControls}${offScreenControls}</main>`);
 
+  assert.equal(await page.locator('button').count(), 600);
   const largeDomMeasurement = await page.evaluate(VISUAL_QA_PROBE);
-  assert.equal(largeDomMeasurement.diagnostics.interactiveCandidates, 600);
+  // The probe filters off-screen elements before building interactive geometry.
+  assert.equal(largeDomMeasurement.diagnostics.interactiveCandidates, 300);
   assert.equal(largeDomMeasurement.diagnostics.interactiveCount, 300);
   assert.ok(largeDomMeasurement.diagnostics.overlapComparisons < 10000);
   assert.ok(largeDomMeasurement.diagnostics.crowdedComparisons < 10000);
