@@ -305,9 +305,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="space-y-7 sm:space-y-8">
             <div>
-              <h3 className="text-xl mb-4 font-bold dark:text-white text-balance" style={{ color: stadiumTitleColor }}>
+              <h2 className="text-xl mb-4 font-bold dark:text-white text-balance" style={{ color: stadiumTitleColor }}>
                 구장 선택
-              </h3>
+              </h2>
               <div className="relative">
                 <select
                   id="stadium-guide-select"
@@ -348,9 +348,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
 
             <div>
               <div className="flex justify-between items-center mb-4">
-                <h3 className="text-xl font-bold dark:text-white text-balance" style={{ color: stadiumTitleColor }}>
+                <h2 className="text-xl font-bold dark:text-white text-balance" style={{ color: stadiumTitleColor }}>
                   구장 위치 & 단축 경로
-                </h3>
+                </h2>
               </div>
 
               {selectedStadium && (
@@ -367,9 +367,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                         <div className="shrink-0 p-1.5 bg-primary/10 rounded-lg dark:bg-[rgba(126,211,179,0.08)]">
                           <MapPinIcon className="w-5 h-5" style={{ color: stadiumAccentColor }} />
                         </div>
-                        <h4 className="min-w-0 break-keep text-xl [overflow-wrap:anywhere] dark:text-white" style={{ fontWeight: 800, color: stadiumTitleColor }}>
+                        <h3 className="min-w-0 break-keep text-xl [overflow-wrap:anywhere] dark:text-white" style={{ fontWeight: 800, color: stadiumTitleColor }}>
                           {selectedStadiumDisplayName}
-                        </h4>
+                        </h3>
                         {isLoggedIn && selectedStadiumId && (
                           <Suspense fallback={null}>
                             <AuthenticatedStadiumFavoriteToggle stadiumId={selectedStadiumId} />
@@ -450,10 +450,10 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                         ? '지도 로딩 중'
                         : '지도 준비 중'}
                   </span>
-                  <h4 className="mt-3 text-center text-lg sm:text-xl" style={{ color: stadiumTitleColor, fontWeight: 800 }}>
+                  <h3 className="mt-3 text-center text-lg sm:text-xl" style={{ color: stadiumTitleColor, fontWeight: 800 }}>
                     {selectedStadiumDisplayName || '구장을 선택하세요'}
-                  </h4>
-                  <p className="stadium-guide-muted mt-3 max-w-sm text-center text-sm leading-relaxed text-gray-500 dark:text-white sm:text-body">
+                  </h3>
+                  <p className="stadium-guide-muted mt-3 max-w-sm text-center text-sm leading-relaxed text-gray-600 dark:text-white sm:text-body">
                     {!selectedStadium
                       ? '구장을 선택하면 주변 지도를 표시합니다.'
                       : '지도를 불러오고 있어요.'}
@@ -475,9 +475,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
 
             <div className="space-y-8 lg:hidden" data-testid="stadium-guide-mobile-panels">
               <div>
-                <h3 className="text-xl mb-4 font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
+                <h2 className="text-xl mb-4 font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
                   주변 정보 카테고리
-                </h3>
+                </h2>
                 <StadiumGuideCategorySelector
                   selectedCategory={selectedCategory}
                   setSelectedCategory={setSelectedCategory}
@@ -519,9 +519,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
 
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
+                  <h2 className="text-xl font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
                     좌석 배치도
-                  </h3>
+                  </h2>
                   <span
                     className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-md font-bold"
                     style={{ color: stadiumAccentColor, backgroundColor: isDark ? 'rgba(126, 211, 179, 0.1)' : undefined }}
@@ -541,9 +541,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
 
           <div className="hidden space-y-8 sm:space-y-10 lg:block" data-testid="stadium-guide-desktop-panels">
             <div>
-              <h3 className="text-xl mb-4 font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
+              <h2 className="text-xl mb-4 font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
                 주변 정보 카테고리
-              </h3>
+              </h2>
               <StadiumGuideCategorySelector
                 selectedCategory={selectedCategory}
                 setSelectedCategory={setSelectedCategory}
@@ -587,9 +587,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
 
         <div className="mt-8 hidden lg:block" data-testid="stadium-guide-seatmap">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-xl font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
+            <h2 className="text-xl font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
               좌석 배치도
-            </h3>
+            </h2>
             <span
               className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-md font-bold"
               style={{ color: stadiumAccentColor, backgroundColor: isDark ? 'rgba(126, 211, 179, 0.1)' : undefined }}

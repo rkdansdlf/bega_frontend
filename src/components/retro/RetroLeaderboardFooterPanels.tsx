@@ -114,6 +114,7 @@ export default function RetroLeaderboardFooterPanels({
           powerups={powerups}
           activePowerups={activePowerups}
           onUsePowerup={onUsePowerup}
+          headingLevel={2}
         />
       </div>
     </div>

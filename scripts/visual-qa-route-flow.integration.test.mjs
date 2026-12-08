@@ -115,7 +115,7 @@ test('product evidence keeps source identifiers and real interaction selectors e
   assert.equal(PRODUCT_DEFECT_SOURCES.navbar.source, 'src/components/PublicNavbar.tsx');
   assert.equal(PRODUCT_DEFECT_SOURCES.ticketModal.source, 'src/components/ticket/TicketUploadModal.tsx');
   assert.ok(PRODUCT_DEFECT_SOURCES.navbar.selectors.includes('[data-testid="navbar-dm-icon"]'));
-  assert.ok(PRODUCT_DEFECT_SOURCES.navbar.selectors.includes('a[aria-label="BEGA 홈"]'));
+  assert.ok(PRODUCT_DEFECT_SOURCES.navbar.selectors.includes('a[aria-label="BEGA BASEBALL GUIDE 홈"]'));
   assert.ok(PRODUCT_DEFECT_SOURCES.ticketModal.selectors.includes('[data-testid="ticket-upload-dropzone"]'));
   assert.ok(PRODUCT_DEFECT_SOURCES.ticketModal.selectors.includes('[data-testid="ticket-upload-dialog"] button[aria-label="닫기"]'));
 });

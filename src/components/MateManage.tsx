@@ -399,7 +399,7 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
         />
         <div className="relative z-10 mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
           <Card className={`p-6 ${mateSectionCardClass}`}>
-            <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-400 dark:text-white">
+            <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-500 dark:text-white">
               Access
             </p>
             <h1 className="mt-2 text-2xl font-black text-gray-900 dark:text-white">호스트 전용 관리 화면</h1>

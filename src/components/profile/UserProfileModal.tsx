@@ -318,7 +318,7 @@ export default function UserProfileModal({
                                                 {visibleProfile.bio}
                                             </p>
                                         ) : (
-                                            <p className="text-body italic text-gray-400">
+                                            <p className="text-body italic text-gray-500 dark:text-gray-400">
                                                 아직 자기소개가 없습니다.
                                             </p>
                                         )}
