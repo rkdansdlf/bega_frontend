@@ -1,10 +1,12 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useWindowVirtualizer } from '@tanstack/react-virtual';
 import { useInfiniteQuery, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useLocation } from 'react-router-dom';
 
 import { fetchHotPosts, fetchPostChanges, fetchPosts, fetchFollowingPosts, searchPosts } from '../api/cheerApi';
 import type { CheerPost } from '../api/cheerApi';
 import { getCheerPostsFeedQueryKey } from '../hooks/cheerQueryKeys';
+import { buildScrollEntryKey, useWindowScrollRestoration } from '../hooks/useWindowScrollRestoration';
 import { buildLoginPath, getCurrentRelativeUrl } from '../utils/loginRedirect';
 import {
     accumulateCheerPollingCount,
@@ -188,6 +190,13 @@ export default function CheerFeedRuntimeContent({
         overscan: 5,
         scrollMargin: listRef.current?.offsetTop ?? 0,
     });
+
+    // 글 상세에 다녀온 뒤 뒤로가기로 돌아오면 보던 위치를 복원한다.
+    const { pathname: feedPathname } = useLocation();
+    useWindowScrollRestoration(
+        buildScrollEntryKey(feedPathname),
+        !effectiveIsLoading && feedItems.length > 0,
+    );
 
     const latestVisiblePostId = useMemo(
         () => resolveLatestVisiblePostId(currentPosts),
