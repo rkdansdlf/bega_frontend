@@ -1,0 +1,306 @@
+{
+  "schemaVersion": 1,
+  "witnesses": [
+    {
+      "obligationId": "hosted:src/components/CheerCard.tsx#CheerCardComponent:default",
+      "parentScenarioId": "state:src/components/CheerCard.tsx#CheerCard:data=long-korean|permissions=anonymous|interactions=default|variant.layout=default|variant.post-type=checkin|variant.theme=light",
+      "selectors": [
+        "[data-testid=\"cheer-post-card\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/CheerDetailPage.tsx#CheerDetailFallback:default",
+      "parentScenarioId": "state:src/components/CheerDetailPage.tsx#CheerDetailPage:variant.phase=fallback",
+      "selectors": [
+        "[data-testid=\"cheer-detail-route-loading\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/CheerEditPage.tsx#CheerEditFallback:default",
+      "parentScenarioId": "state:src/components/CheerEditPage.tsx#CheerEditPage:variant.phase=fallback",
+      "selectors": [
+        "[data-testid=\"cheer-edit-route-loading\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/DirectMessagePage.tsx#DirectMessageFallback:default",
+      "parentScenarioId": "state:src/components/DirectMessagePage.tsx#DirectMessagePage:variant.phase=fallback",
+      "selectors": [
+        "[data-testid=\"dm-route-loading\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/DmInboxPage.tsx#DmInboxFallback:default",
+      "parentScenarioId": "state:src/components/DmInboxPage.tsx#DmInboxPage:variant.phase=fallback",
+      "selectors": [
+        "[data-testid=\"dm-inbox-route-loading\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/Mate.tsx#MateControlsFallback:data=single|variant.phase=controls-fallback|variant.theme=dark",
+      "parentScenarioId": "state:src/components/Mate.tsx#Mate:data=single|variant.phase=controls-fallback|variant.theme=dark",
+      "selectors": [
+        "html.dark [data-testid=\"mate-controls-fallback\"][role=\"status\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/Mate.tsx#MateControlsFallback:data=single|variant.phase=controls-fallback|variant.theme=light",
+      "parentScenarioId": "state:src/components/Mate.tsx#Mate:data=single|variant.phase=controls-fallback|variant.theme=light",
+      "selectors": [
+        "html.light [data-testid=\"mate-controls-fallback\"][role=\"status\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/Mate.tsx#MateResultsFallback:data=single|variant.phase=results-fallback|variant.theme=dark",
+      "parentScenarioId": "state:src/components/Mate.tsx#Mate:data=single|variant.phase=results-fallback|variant.theme=dark",
+      "selectors": [
+        "html.dark [data-testid=\"mate-results-fallback\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/Mate.tsx#MateResultsFallback:data=single|variant.phase=results-fallback|variant.theme=light",
+      "parentScenarioId": "state:src/components/Mate.tsx#Mate:data=single|variant.phase=results-fallback|variant.theme=light",
+      "selectors": [
+        "html.light [data-testid=\"mate-results-fallback\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/MateApplyPage.tsx#MateApplyFallback:data=single|variant.theme=dark",
+      "parentScenarioId": "state:src/components/MateApplyPage.tsx#MateApplyPage:data=single|variant.phase=fallback|variant.theme=dark",
+      "selectors": [
+        "html.dark [data-testid=\"mate-apply-page-fallback\"][role=\"status\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/MateApplyPage.tsx#MateApplyFallback:data=single|variant.theme=light",
+      "parentScenarioId": "state:src/components/MateApplyPage.tsx#MateApplyPage:data=single|variant.phase=fallback|variant.theme=light",
+      "selectors": [
+        "html.light [data-testid=\"mate-apply-page-fallback\"][role=\"status\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/MateChatPage.tsx#MateChatFallback:data=single|variant.theme=dark",
+      "parentScenarioId": "state:src/components/MateChatPage.tsx#MateChatPage:data=single|variant.phase=fallback|variant.theme=dark",
+      "selectors": [
+        "html.dark [data-testid=\"mate-chat-page-fallback\"][role=\"status\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/MateChatPage.tsx#MateChatFallback:data=single|variant.theme=light",
+      "parentScenarioId": "state:src/components/MateChatPage.tsx#MateChatPage:data=single|variant.phase=fallback|variant.theme=light",
+      "selectors": [
+        "html.light [data-testid=\"mate-chat-page-fallback\"][role=\"status\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/MateCheckInPage.tsx#MateCheckInFallback:data=single|variant.phase=fallback|variant.theme=dark",
+      "parentScenarioId": "state:src/components/MateCheckInPage.tsx#MateCheckInPage:data=single|variant.phase=fallback|variant.theme=dark",
+      "selectors": [
+        "html.dark [data-testid=\"mate-check-in-page-fallback\"][role=\"status\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/MateCheckInPage.tsx#MateCheckInFallback:data=single|variant.phase=fallback|variant.theme=light",
+      "parentScenarioId": "state:src/components/MateCheckInPage.tsx#MateCheckInPage:data=single|variant.phase=fallback|variant.theme=light",
+      "selectors": [
+        "html.light [data-testid=\"mate-check-in-page-fallback\"][role=\"status\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/MateCreatePage.tsx#MateCreateFallback:data=single|variant.phase=fallback|variant.theme=dark",
+      "parentScenarioId": "state:src/components/MateCreatePage.tsx#MateCreatePage:data=single|variant.phase=fallback|variant.theme=dark",
+      "selectors": [
+        "html.dark [data-testid=\"mate-create-page-fallback\"][role=\"status\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/MateCreatePage.tsx#MateCreateFallback:data=single|variant.phase=fallback|variant.theme=light",
+      "parentScenarioId": "state:src/components/MateCreatePage.tsx#MateCreatePage:data=single|variant.phase=fallback|variant.theme=light",
+      "selectors": [
+        "html.light [data-testid=\"mate-create-page-fallback\"][role=\"status\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/MateManagePage.tsx#MateManageFallback:default",
+      "parentScenarioId": "state:src/components/MateManagePage.tsx#MateManagePage:variant.phase=fallback|variant.theme=light",
+      "selectors": [
+        "[data-testid=\"mate-manage-route-loading\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/MatePage.tsx#MateFallback:default",
+      "parentScenarioId": "state:src/components/MatePage.tsx#MatePage:variant.phase=auth-loading|variant.theme=light",
+      "selectors": [
+        "[data-testid=\"mate-page-route-loading\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/MyPage.tsx#MyPageFallback:default",
+      "parentScenarioId": "state:src/components/MyPage.tsx#MyPage:variant.phase=fallback",
+      "selectors": [
+        "[data-testid=\"mypage-route-loading\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/RankingPredictionSharePage.tsx#RankingPredictionShareFallback:default",
+      "parentScenarioId": "state:src/components/RankingPredictionSharePage.tsx#RankingPredictionSharePage:variant.phase=fallback|variant.theme=light",
+      "selectors": [
+        "[data-testid=\"ranking-share-route-loading\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/admin/AdminAiOperationsPanel.tsx#AutoBriefFallback:default",
+      "parentScenarioId": "state:src/components/admin/AdminAiOperationsPanel.tsx#AdminAiOperationsPanel:data=long-korean|interactions=default|variant.auto-brief-phase=fallback|variant.release-phase=resolved|variant.theme=dark",
+      "selectors": [
+        "[data-testid=\"admin-ai-operations-auto-brief-fallback\"][role=\"status\"][aria-busy=\"true\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/admin/AdminAiOperationsPanel.tsx#ReleaseDecisionFallback:default",
+      "parentScenarioId": "state:src/components/admin/AdminAiOperationsPanel.tsx#AdminAiOperationsPanel:data=long-korean|interactions=default|variant.auto-brief-phase=resolved|variant.release-phase=fallback|variant.theme=dark",
+      "selectors": [
+        "[data-testid=\"admin-ai-operations-release-fallback\"][role=\"status\"][aria-busy=\"true\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/admin/AdminAiOperationsRuntime.tsx#AdminAiOperationsRuntimeFallback:default",
+      "parentScenarioId": "state:src/components/admin/AdminAiOperationsRuntime.tsx#AdminAiOperationsRuntime:data=empty|interactions=default|system=idle|variant.window=today|variant.copy=idle|variant.theme=dark|variant.panel-phase=fallback",
+      "selectors": [
+        "[data-testid=\"admin-ai-operations-runtime-fallback\"][role=\"status\"][aria-busy=\"true\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/admin/AdminCommunityRuntime.tsx#AdminCommunityRoleDialogFallback:default",
+      "parentScenarioId": "state:src/components/admin/AdminCommunityRuntime.tsx#AdminCommunityRuntime:data=long-korean|permissions=super-admin|interactions=default|variant.active-tab=users|variant.panel-phase=resolved|variant.role-dialog-phase=fallback|variant.theme=dark",
+      "selectors": [
+        "[data-testid=\"admin-community-role-dialog-fallback\"][role=\"dialog\"][aria-modal=\"true\"][aria-busy=\"true\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/admin/AdminStadiumsRuntime.tsx#AdminStadiumsPanelFallback:default",
+      "parentScenarioId": "state:src/components/admin/AdminStadiumsRuntime.tsx#AdminStadiumsRuntime:data=empty|permissions=admin|interactions=default|system=idle|variant.dialog-phase=closed|variant.panel-phase=fallback|variant.selection=none|variant.theme=dark",
+      "selectors": [
+        "[data-testid=\"admin-stadiums-panel-fallback\"][role=\"status\"][aria-busy=\"true\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/admin/ClientErrorAdminPanel.tsx#ClientErrorChartFallback:default",
+      "parentScenarioId": "state:src/components/admin/ClientErrorAdminPanel.tsx#ClientErrorAdminPanel:data=maximum-supported|permissions=admin|interactions=default|system=idle|variant.preset=chart-fallback|variant.theme=dark",
+      "selectors": [
+        "[data-testid=\"admin-client-error-chart-fallback\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/admin/ClientErrorAdminPanel.tsx#ClientErrorChartResolvedState:default",
+      "parentScenarioId": "state:src/components/admin/ClientErrorAdminPanel.tsx#ClientErrorAdminPanel:data=empty|permissions=admin|interactions=default|system=idle|variant.preset=none-empty|variant.theme=dark",
+      "selectors": [
+        "[data-testid=\"admin-client-error-chart-state\"][role=\"status\"][aria-busy=\"false\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/changwon/ChangwonSeatMap.tsx#BlockSearch:default",
+      "parentScenarioId": "state:src/components/changwon/ChangwonSeatMap.tsx#ChangwonSeatMap:data=populated|permissions=anonymous|interactions=default|variant.mode=light",
+      "selectors": [
+        "[data-testid=\"changwon-block-search\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/changwon/ChangwonSeatMap.tsx#ZoomControls:default",
+      "parentScenarioId": "state:src/components/changwon/ChangwonSeatMap.tsx#ChangwonSeatMap:data=populated|permissions=anonymous|interactions=default|variant.mode=light",
+      "selectors": [
+        "[data-testid=\"changwon-seatmap-zoom-reset\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/changwon/ChangwonSeatMapSvg.tsx#MissingOfficialSeatMap:default",
+      "parentScenarioId": "state:src/components/changwon/ChangwonSeatMapSvg.tsx#ChangwonSeatMapSvg:data=populated|interactions=default|variant.filter=category-filtered|variant.fullscreen=absent|variant.mode=light|variant.selection=hovered|variant.zoom=maximum",
+      "selectors": [
+        "[data-testid=\"changwon-official-seatmap-required\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/daegu/DaeguSeatMapSvg.tsx#MissingOfficialSeatMap:default",
+      "parentScenarioId": "state:src/components/daegu/DaeguSeatMapSvg.tsx#DaeguSeatMapSvg:data=populated|interactions=default|variant.filter=category-filtered|variant.fullscreen=absent|variant.mode=light|variant.selection=hovered|variant.zoom=maximum",
+      "selectors": [
+        "[data-testid=\"daegu-official-seatmap-required\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/daejeon/DaejeonSeatMap.tsx#ZoomControls:default",
+      "parentScenarioId": "state:src/components/daejeon/DaejeonSeatMap.tsx#DaejeonSeatMap:data=populated|permissions=anonymous|interactions=default|variant.mode=light",
+      "selectors": [
+        "[data-testid=\"daejeon-seatmap-zoom-in\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/daejeon/DaejeonSeatMapSvg.tsx#MissingOfficialSeatMap:default",
+      "parentScenarioId": "state:src/components/daejeon/DaejeonSeatMapSvg.tsx#DaejeonSeatMapSvg:data=populated|interactions=default|variant.filter=category-filtered|variant.mode=light|variant.selection=hovered|variant.zoom=maximum",
+      "selectors": [
+        "[data-testid=\"daejeon-official-seatmap-required\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/gocheok/GocheokFacilityGuide.tsx#OperatorDataPendingPanel:default",
+      "parentScenarioId": "state:src/components/gocheok/GocheokFacilityGuide.tsx#GocheokFacilityGuide:data=entrances|interactions=default|variant.theme=light",
+      "selectors": [
+        "[data-testid=\"gocheok-operator-data-required\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/gocheok/GocheokSeatMapSvg.tsx#MissingOfficialSeatMap:default",
+      "parentScenarioId": "state:src/components/gocheok/GocheokSeatMapSvg.tsx#GocheokSeatMapSvg:data=populated|interactions=default|variant.filter=category-filtered|variant.fullscreen=absent|variant.mode=light|variant.selection=hovered|variant.zoom=maximum",
+      "selectors": [
+        "[data-testid=\"gocheok-official-seatmap-required\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/gwangju/GwangjuSeatMapSvg.tsx#MissingOfficialSeatMap:default",
+      "parentScenarioId": "state:src/components/gwangju/GwangjuSeatMapSvg.tsx#GwangjuSeatMapSvg:data=populated|interactions=default|variant.filter=category-filtered|variant.fullscreen=absent|variant.mode=light|variant.selection=hovered|variant.zoom=maximum",
+      "selectors": [
+        "[data-testid=\"gwangju-official-seatmap-required\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/incheon/IncheonSeatMapSvg.tsx#MissingOfficialSeatMap:default",
+      "parentScenarioId": "state:src/components/incheon/IncheonSeatMapSvg.tsx#IncheonSeatMapSvg:data=populated|interactions=default|variant.filter=category-filtered|variant.mode=light|variant.selection=hovered|variant.zoom=maximum",
+      "selectors": [
+        "[data-testid=\"incheon-official-seatmap-required\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/jamsil/JamsilSeatMapSvg.tsx#MissingOfficialSeatMap:default",
+      "parentScenarioId": "state:src/components/jamsil/JamsilSeatMapSvg.tsx#JamsilSeatMapSvg:data=populated|interactions=default|variant.filter=category|variant.fullscreen=absent|variant.granularity=high|variant.mode=light|variant.selection=hovered|variant.zoom=maximum",
+      "selectors": [
+        "[data-testid=\"jamsil-official-seatmap-required\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/moduleFederation/ModuleFederationDesignSystemProbe.tsx#ModuleFederationProbeFallback:default",
+      "parentScenarioId": "state:src/components/moduleFederation/ModuleFederationDesignSystemProbe.tsx#ModuleFederationDesignSystemProbe:variant.phase=fallback|variant.theme=light",
+      "selectors": [
+        "[data-testid=\"module-federation-design-system-probe-fallback\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/mypage/MyCheerPostsSection.tsx#MyCheerPostsContent:default",
+      "parentScenarioId": "state:src/components/mypage/MyCheerPostsSection.tsx#MyCheerPostsSection:data=empty|interactions=default|variant.theme=dark",
+      "selectors": [
+        "[data-testid=\"mypage-cheer-posts-empty\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/profile/UserProfilePage.tsx#UserProfileFallback:default",
+      "parentScenarioId": "state:src/components/profile/UserProfilePage.tsx#UserProfilePage:variant.phase=fallback|variant.theme=light",
+      "selectors": [
+        "[data-testid=\"user-profile-route-loading\"]"
+      ]
+    },
+    {
+      "obligationId": "hosted:src/components/suwon/SuwonSeatMap.tsx#SuwonFirstVisitGuide:default",
+      "parentScenarioId": "state:src/components/suwon/SuwonSeatMap.tsx#SuwonSeatMap:data=populated|permissions=anonymous|interactions=default|variant.mode=light",
+      "selectors": [
+        "[data-testid=\"suwon-first-visit-guide\"]"
+      ]
+    }
+  ]
+}

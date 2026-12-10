@@ -823,8 +823,8 @@ type HarnessContext = {
     };
     screenshot: (options: {
       path: string;
-      animations: 'disabled';
-      clip: ScreenshotClip;
+      animations: 'disabled' | 'allow';
+      clip?: ScreenshotClip;
     }) => Promise<unknown>;
     close: () => Promise<void>;
   }>;
@@ -1193,6 +1193,8 @@ export const probeIsolatedScenario = async ({
   screenshotDir,
   captureHeightMode,
   preparePage,
+  beforeCapture,
+  preserveViewport = false,
 }: {
   context: HarnessContext;
   page?: HarnessPage;
@@ -1205,6 +1207,8 @@ export const probeIsolatedScenario = async ({
   screenshotDir: string | null;
   captureHeightMode: ReturnType<typeof resolveHarnessCaptureHeightMode>;
   preparePage?: (page: HarnessPage) => Promise<void>;
+  beforeCapture?: (page: HarnessPage) => Promise<void>;
+  preserveViewport?: boolean;
 }): Promise<HarnessResult> => {
   await context.clearCookies();
   const page = borrowedPage ?? await context.newPage();
@@ -1350,7 +1354,7 @@ export const probeIsolatedScenario = async ({
     );
     interactionCleanup = appliedInteraction.cleanup;
     interactionEvidence = appliedInteraction.evidence;
-    if (screenshotDir) {
+    if (screenshotDir && !preserveViewport) {
       const preparedCapture = await prepareInteractionCapture(
         page as unknown as Parameters<typeof prepareInteractionCapture>[0],
         captureSelector,
@@ -1368,6 +1372,7 @@ export const probeIsolatedScenario = async ({
         };
       }
     }
+    await beforeCapture?.(page);
     if (!screenshotDir) {
       return {
         scenarioId: scenario.id,
@@ -1380,12 +1385,16 @@ export const probeIsolatedScenario = async ({
       };
     }
     const screenshotPath = resolve(screenshotDir, componentScreenshotFileName(scenario.id));
-    await captureHarnessSurfaceScreenshot(
-      page,
-      screenshotPath,
-      captureSelector,
-      interactionEvidence ? 'viewport' : 'element',
-    );
+    if (preserveViewport) {
+      await page.screenshot({ path: screenshotPath, animations: 'allow' });
+    } else {
+      await captureHarnessSurfaceScreenshot(
+        page,
+        screenshotPath,
+        captureSelector,
+        interactionEvidence ? 'viewport' : 'element',
+      );
+    }
     return {
       scenarioId: scenario.id,
       componentId: scenario.componentId,
@@ -1417,12 +1426,12 @@ const sha256 = (value: string | Buffer) => createHash('sha256').update(value).di
 const runGit = (root: string, args: string[]) =>
   execFileSync('git', ['-C', root, ...args], { encoding: 'utf8' });
 
-const captureSource = async (root: string) => {
+export const captureSource = async (root: string) => {
   const commit = runGit(root, ['rev-parse', 'HEAD']).trim();
   const trackedWorktreeClean = !runGit(root, ['status', '--porcelain', '--untracked-files=no']).trim();
   const files = runGit(root, [
-    'ls-files', '-z', '--', 'contracts/visual-qa-*', 'src/visual-qa',
-    'scripts/visual-qa-harness-*', 'vite.visual-qa.config.ts', 'visual-qa-harness.html',
+    'ls-files', '-z', '--', 'contracts/visual-qa-*', 'src/visual-qa', 'src/components/visual-qa',
+    'scripts/visual-qa-*', 'vite.visual-qa.config.ts', 'visual-qa-harness.html',
   ]).split('\0').filter(Boolean).sort();
   const fixtureInputs = await Promise.all(files.map(async (path) => ({
     path,
