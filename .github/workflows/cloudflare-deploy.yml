@@ -23,6 +23,11 @@ on:
         required: true
         default: true
         type: boolean
+      alert_drill:
+        description: "Fail validation on purpose to test the failure alert (never deploys; use with dry_run=false)"
+        required: false
+        default: false
+        type: boolean
 
 concurrency:
   group: cloudflare-production-deploy
@@ -49,6 +54,13 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      # 알림이 실제로 동작하는지 확인하는 훈련. 검증이 여기서 실패하므로 deploy 잡은 실행될 수 없다.
+      - name: Alert drill (intentional failure)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.alert_drill == true }}
+        run: |
+          echo "::error title=Alert drill::Failing on purpose to test the failure alert. No deployment is performed."
+          exit 1
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
@@ -178,6 +190,58 @@ jobs:
           path: reports/seo-postdeploy-smoke.json
           if-no-files-found: error
           retention-days: 7
+
+  notify-failure:
+    name: Open deploy failure alert
+    needs: [validate, deploy, postdeploy-smoke]
+    # 실제 배포 시도(push, 또는 dry_run=false 수동 실행)가 실패했을 때만 알린다. dry-run 실패는 알리지 않는다.
+    if: ${{ always() && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.dry_run != true)) && contains(needs.*.result, 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+      actions: read
+    steps:
+      - name: Checkout alert script
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/ci-deploy-alert.cjs
+          sparse-checkout-cone-mode: false
+
+      - name: Open or update the deploy failure issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { reportDeployFailure } = require('./scripts/ci-deploy-alert.cjs');
+            const result = await reportDeployFailure({ github, context, core });
+            core.info(`deploy failure alert: ${JSON.stringify(result)}`);
+
+  resolve-failure-alert:
+    name: Close deploy failure alert
+    needs: [deploy, postdeploy-smoke]
+    if: ${{ always() && needs.deploy.result == 'success' && needs.postdeploy-smoke.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout alert script
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/ci-deploy-alert.cjs
+          sparse-checkout-cone-mode: false
+
+      - name: Close the deploy failure issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { resolveDeployAlert } = require('./scripts/ci-deploy-alert.cjs');
+            const result = await resolveDeployAlert({ github, context, core });
+            core.info(`deploy failure alert resolved: ${JSON.stringify(result)}`);
 
   dry-run:
     name: Report Cloudflare dry-run

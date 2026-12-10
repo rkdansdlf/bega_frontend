@@ -621,8 +621,10 @@ export const useChatBot = (initialOpen = false) => {
       buildAssistantPersistencePayload(content, status, meta, overrides),
     );
     if (!isViewerQueryScopeCurrent(viewerScope)) return false;
-    replacePlaceholderWithStoredMessage(placeholderId, stored);
-    syncCurrentSessionTitleFromContent(sessionId, stored.content);
+    if (currentSessionIdRef.current === sessionId) {
+      replacePlaceholderWithStoredMessage(placeholderId, stored);
+      syncCurrentSessionTitleFromContent(sessionId, stored.content);
+    }
     setSessionListVersion((prev) => prev + 1);
     return true;
   };

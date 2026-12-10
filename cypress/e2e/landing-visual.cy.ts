@@ -21,6 +21,8 @@ const visitLanding = ({
     },
   }).as('getSessionProfile');
 
+  cy.then(() => emulateReducedMotion(reducedMotion ? 'reduce' : 'no-preference'));
+
   cy.visit('/', {
     onBeforeLoad(win) {
       win.localStorage.clear();
@@ -220,16 +222,46 @@ describe('Landing hero and ticker foundation', () => {
 
     cy.getBySel('landing-ticker-toggle').should('have.text', '티커 일시정지');
     cy.get('.landing-ticker-track').should('have.css', 'animation-play-state', 'running');
-    cy.getBySel('landing-ticker-toggle').should('have.attr', 'aria-pressed', 'false').click();
-    cy.getBySel('landing-ticker-toggle').should('have.attr', 'aria-pressed', 'true').and('contain', '재생');
-    cy.getBySel('landing-ticker-toggle').should('have.text', '티커 재생');
+    cy.getBySel('landing-ticker-toggle').should(($button) => {
+      expect($button).not.to.have.attr('aria-pressed');
+    });
+    cy.getBySel('landing-ticker-toggle').click();
+    cy.getBySel('landing-ticker-toggle').should(($button) => {
+      expect($button).not.to.have.attr('aria-pressed');
+      expect($button).to.have.text('티커 재생');
+    });
     cy.get('.landing-ticker-track').should('have.css', 'animation-play-state', 'paused');
 
     cy.getBySel('landing-ticker-toggle').click();
-    cy.getBySel('landing-ticker-toggle')
-      .should('have.attr', 'aria-pressed', 'false')
-      .and('have.text', '티커 일시정지');
+    cy.getBySel('landing-ticker-toggle').should(($button) => {
+      expect($button).not.to.have.attr('aria-pressed');
+      expect($button).to.have.text('티커 일시정지');
+    });
     cy.get('.landing-ticker-track').should('have.css', 'animation-play-state', 'running');
+  });
+
+  it('lets visitors pause and resume app preview screen rotation', () => {
+    cy.viewport(1280, 900);
+    cy.clock();
+    visitLanding();
+
+    cy.getBySel('landing-app-preview-autoplay-toggle').should(($button) => {
+      expect($button).not.to.have.attr('aria-pressed');
+      expect($button).to.have.text('자동 전환 일시정지');
+    });
+    cy.getBySel('landing-app-preview-autoplay-toggle').click();
+    cy.tick(9_600);
+    cy.get('.landing-app-preview-step[data-active]')
+      .should('have.attr', 'data-step-index', '0');
+
+    cy.getBySel('landing-app-preview-autoplay-toggle').should(($button) => {
+      expect($button).not.to.have.attr('aria-pressed');
+      expect($button).to.have.text('자동 전환 재생');
+    });
+    cy.getBySel('landing-app-preview-autoplay-toggle').click();
+    cy.tick(4_800);
+    cy.get('.landing-app-preview-step[data-active]')
+      .should('have.attr', 'data-step-index', '1');
   });
 
   it('aligns the duplicated ticker groups at the loop endpoint', () => {
@@ -239,8 +271,9 @@ describe('Landing hero and ticker foundation', () => {
     cy.get('.landing-ticker-track').should(($track) => {
       const [animation] = $track[0].getAnimations();
       const keyframes = (animation.effect as KeyframeEffect).getKeyframes();
-      expect(keyframes[keyframes.length - 1].transform).to.equal(
-        'translateX(calc(-50% - 22px))',
+      // Chromium serializes translateX(x) keyframes as translate(x); accept both spellings.
+      expect(keyframes[keyframes.length - 1].transform).to.match(
+        /^translate(?:X)?\(calc\(-50% - 22px\)\)$/,
       );
     });
   });
@@ -257,7 +290,8 @@ describe('Landing hero and ticker foundation', () => {
 
   it('renders the app preview as a code-rendered phone', () => {
     cy.viewport(1280, 900);
-    visitLanding();
+    // The preview auto-advances every 4.8s; reduced motion keeps screen 0 active so the text assertions are stable.
+    visitLanding({ reducedMotion: true });
 
     cy.getBySel('landing-app-preview').scrollIntoView().should('be.visible');
     cy.getBySel('landing-phone').should('be.visible');
@@ -350,7 +384,7 @@ describe('Landing hero and ticker foundation', () => {
       cy.get('.landing-mate-matchup h3').should('have.text', 'LG vs 두산 · 잠실');
       cy.get('.landing-mate-details li')
         .then(($details) => [...$details].map((detail) => detail.textContent?.trim()))
-        .should('deep.equal', ['2025.10.26(일) 18:30', '2/4명', '3루 응원석']);
+        .should('deep.equal', ['10.26(일) 18:30', '2/4명', '3루 응원석']);
       cy.get('.landing-mate-steps li')
         .then(($steps) => [...$steps].map((step) => step.textContent?.trim()))
         .should('deep.equal', ['신청', '승인', '채팅']);
@@ -519,6 +553,24 @@ describe('Landing hero and ticker foundation', () => {
     });
   });
 
+  it('keeps sample live and HOT status text at WCAG AA contrast', () => {
+    cy.viewport(390, 844);
+    visitLanding();
+
+    cy.get('.landing-ticker-status-live').each(($label) => {
+      const foreground = parseCssColor(getComputedStyle($label[0]).color);
+      const background = effectiveBackgroundColor($label[0]);
+      expect(contrastRatio(foreground, background), 'sample live ticker status').to.be.at.least(4.5);
+    });
+
+    cy.get('[data-step-index="2"]').click();
+    cy.get('.landing-phone-board-list li > div > p:first-child b').each(($badge) => {
+      const foreground = parseCssColor(getComputedStyle($badge[0]).color);
+      const background = effectiveBackgroundColor($badge[0]);
+      expect(contrastRatio(foreground, background), 'sample HOT badge').to.be.at.least(4.5);
+    });
+  });
+
   it('shows the final state and disables looping motion for reduced-motion visitors', () => {
     cy.viewport(1280, 900);
     visitLanding({ reducedMotion: true });
@@ -526,6 +578,8 @@ describe('Landing hero and ticker foundation', () => {
     cy.get('[data-motion-loop]').should(($node) => {
       expect(getComputedStyle($node[0]).animationName).to.equal('none');
     });
+    cy.getBySel('landing-ticker-toggle').should('not.be.visible');
+    cy.getBySel('landing-app-preview-autoplay-toggle').should('not.exist');
     cy.get('[data-reveal]').should('have.css', 'opacity', '1');
     cy.getBySel('landing-closing-mascot').should(($mascot) => {
       expect(getComputedStyle($mascot[0]).animationName).to.equal('none');
@@ -667,12 +721,16 @@ describe('Landing hero and ticker foundation', () => {
       const insideFooter = interactive.filter((element) => footer?.contains(element));
 
       // Outside the footer, the page's only deliberate controls are the ticker
-      // toggle, the home CTA, and the three app-preview step buttons.
+      // toggle, the home CTA, the three app-preview step buttons, and the
+      // app-preview autoplay toggle (hidden under prefers-reduced-motion).
       const summary = outsideFooter.map((element) => (
         `${element.tagName.toLowerCase()}[data-testid="${element.dataset.testid ?? ''}"]`
         + `[data-step-index="${element.dataset.stepIndex ?? ''}"] "${normalizedText(element)}"`
       )).join(', ');
-      expect(outsideFooter, `landing interactive elements outside footer: ${summary}`).to.have.length(5);
+      expect(outsideFooter, `landing interactive elements outside footer: ${summary}`).to.have.length(6);
+      const autoplayToggle = outsideFooter.find((element) => element.dataset.testid === 'landing-app-preview-autoplay-toggle');
+      expect(autoplayToggle?.tagName).to.equal('BUTTON');
+      expect(normalizedText(autoplayToggle as HTMLElement)).to.equal('자동 전환 일시정지');
       const tickerToggle = outsideFooter.find((element) => element.dataset.testid === 'landing-ticker-toggle');
       expect(tickerToggle?.tagName).to.equal('BUTTON');
       expect(normalizedText(tickerToggle as HTMLElement)).to.equal('티커 일시정지');

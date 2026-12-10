@@ -55,7 +55,7 @@ export default function UserProfilePostsSection({
                 <p className="mb-4 text-gray-600 dark:text-white">
                     게시글을 불러오지 못했습니다.
                 </p>
-                <Button variant="outline" onClick={onRetryPosts}>
+                <Button variant="outline" className="sm:min-h-11" onClick={onRetryPosts}>
                     다시 시도
                 </Button>
             </div>
@@ -66,7 +66,7 @@ export default function UserProfilePostsSection({
         return (
             <div className="rounded-2xl border-2 border-dashed border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] py-12 text-center sm:py-14">
                 <UserProfilePenSquareIcon className="mx-auto mb-3 h-12 w-12 text-gray-300 dark:text-white" />
-                <p className="text-gray-400 dark:text-white">
+                <p className="text-gray-500 dark:text-white">
                     아직 작성한 게시글이 없습니다.
                 </p>
             </div>

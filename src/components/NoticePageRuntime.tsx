@@ -155,7 +155,7 @@ export default function NoticePageRuntime(props: NoticePageRuntimeProps = {}) {
             data-testid="notice-page-empty"
           >
             <MegaphoneIcon className="mx-auto mb-4 h-12 w-12 text-gray-400 dark:text-white" />
-            <h3 className="text-lg font-semibold text-zinc-800 dark:text-white">등록된 공지사항이 없습니다.</h3>
+            <h2 className="text-lg font-semibold text-zinc-800 dark:text-white">등록된 공지사항이 없습니다.</h2>
           </div>
         ) : (
           <div className="space-y-4">
@@ -172,9 +172,9 @@ export default function NoticePageRuntime(props: NoticePageRuntimeProps = {}) {
                     <MegaphoneIcon className="h-6 w-6 text-blue-600" />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <h3 className="mb-1 break-words text-base text-zinc-900 [overflow-wrap:anywhere] dark:text-white">
+                    <h2 className="mb-1 break-words text-base text-zinc-900 [overflow-wrap:anywhere] dark:text-white">
                       {post.content?.split('\n')[0]?.slice(0, 60) || '공지사항'}
-                    </h3>
+                    </h2>
                     <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-body text-gray-500 dark:text-white">
                       <span className="min-w-0 break-words [overflow-wrap:anywhere]">{post.author}</span>
                       <span>•</span>
@@ -221,7 +221,7 @@ export default function NoticePageRuntime(props: NoticePageRuntimeProps = {}) {
                   const isActive = currentPage === page;
                   return (
                     <div key={page} className="flex items-center">
-                      {isGap && <span className="mx-1 text-gray-400 dark:text-white">...</span>}
+                      {isGap && <span className="mx-1 text-gray-500 dark:text-white">...</span>}
                       <Button
                         variant={isActive ? 'default' : 'outline'}
                         size="iconTouch"

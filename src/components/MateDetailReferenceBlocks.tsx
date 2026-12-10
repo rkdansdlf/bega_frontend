@@ -372,7 +372,7 @@ export function MateDetailHostBlock({ party, onOpenHostProfile, onOpenChat }: { 
             <span className="inline-flex items-center gap-1 text-caption font-black text-gray-900 dark:text-white">
               <MateStarIcon className="h-3.5 w-3.5 fill-yellow-500 text-yellow-500" /> {rating === null ? '신규' : view.hostRatingLabel}
             </span>
-            <span data-testid="mate-detail-host-metrics" className="min-w-0 text-13 font-semibold text-gray-400 [overflow-wrap:anywhere] dark:text-white/55">· 후기 {view.hostReviewCount} · 성사 {view.hostCompletedCount}회</span>
+            <span data-testid="mate-detail-host-metrics" className="min-w-0 text-13 font-semibold text-gray-500 [overflow-wrap:anywhere] dark:text-white/55">· 후기 {view.hostReviewCount} · 성사 {view.hostCompletedCount}회</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
             <ReferenceBadge className={badgeToneClasses.emerald}><MateShieldIcon className="h-3 w-3" /> {party.ticketVerified ? '티켓 인증' : '인증 확인 전'}</ReferenceBadge>
@@ -468,7 +468,7 @@ export function MateDetailReviewBlock({ party, onOpenHostReviews }: { party: Par
             <b title={String(summary.count)} className="shrink-0 font-black text-primary">{formatCompactCount(summary.count)}</b>
           </span>
         )) : (
-          <span className="text-13 font-semibold text-gray-400 dark:text-white/55">후기 키워드가 쌓이면 먼저 보여줍니다.</span>
+          <span className="text-13 font-semibold text-gray-500 dark:text-white/55">후기 키워드가 쌓이면 먼저 보여줍니다.</span>
         )}
       </div>
       <div data-testid="mate-detail-review-list" className="flex max-h-[60dvh] min-w-0 flex-col gap-2.5 overflow-y-auto overscroll-contain">
@@ -481,7 +481,7 @@ export function MateDetailReviewBlock({ party, onOpenHostReviews }: { party: Par
                   <MateStarIcon key={starIndex} className="h-3 w-3 fill-yellow-500" />
                 ))}
               </span>
-              <span className="ml-auto shrink-0 text-12 text-gray-400 dark:text-white/55">{formatReviewDate(review.createdAt)}</span>
+              <span className="ml-auto shrink-0 text-12 text-gray-500 dark:text-white/55">{formatReviewDate(review.createdAt)}</span>
             </div>
             {review.comment ? <p data-testid="mate-detail-review-comment" className="m-0 min-w-0 text-caption leading-[1.6] text-gray-600 [overflow-wrap:anywhere] dark:text-white/70">{review.comment}</p> : null}
           </div>
@@ -533,7 +533,7 @@ export function MateDetailParticipationBlock({ party }: { party: Party }) {
                     : member.initial)
                 : '+'}
             </div>
-            <span data-testid="mate-detail-participation-role" title={member.role} className={joinClassNames('min-w-0 max-w-full truncate text-11 font-bold', member.filled ? 'text-gray-900 dark:text-white' : 'text-gray-400 dark:text-white/55')}>{member.role}</span>
+            <span data-testid="mate-detail-participation-role" title={member.role} className={joinClassNames('min-w-0 max-w-full truncate text-11 font-bold', member.filled ? 'text-gray-900 dark:text-white' : 'text-gray-500 dark:text-white/55')}>{member.role}</span>
           </div>
           ))}
         </div>
@@ -584,7 +584,7 @@ export function MateDetailPriceBox({ party }: { party: Party }) {
       >
         <div className="min-w-0 flex-1">
           <p className="m-0 whitespace-normal text-[11.5px] font-bold text-gray-500 [overflow-wrap:anywhere] dark:text-white/60">{party.status === 'SELLING' ? '티켓 판매가' : '현장 정산 예정 · 티켓'}</p>
-          <p className="m-0 mt-0.5 whitespace-normal text-11 text-gray-400 [overflow-wrap:anywhere] dark:text-white/55">거래 완료 후 정산</p>
+          <p className="m-0 mt-0.5 whitespace-normal text-11 text-gray-500 [overflow-wrap:anywhere] dark:text-white/55">거래 완료 후 정산</p>
         </div>
         <span data-testid="mate-detail-ticket-amount" className="max-w-full self-end whitespace-normal text-right text-body font-black text-gray-700 [overflow-wrap:anywhere] dark:text-white/80 sm:shrink-0">{formatAmount(view.ticketAmount)}</span>
       </div>

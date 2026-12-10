@@ -23,7 +23,7 @@ import { getRefundPolicyMessage } from '../utils/paymentStatus';
 import { getDayDifference } from '../utils/currentDate';
 import { isMateGameSoon } from '../utils/mateDateLabels';
 import { useMediaQuery } from '../hooks/useMediaQuery';
-import { useTodayKey } from '../hooks/useTodayKey';
+import { useKstTodayKey } from '../hooks/useKstTodayKey';
 import { MateDetailHeroBlock } from './MateDetailReferenceBlocks';
 import type {
   MateDetailActionButton,
@@ -143,7 +143,7 @@ export default function MateDetailContentRuntime({
   const [isTogglingFavorite, setIsTogglingFavorite] = useState(false);
   const applications = isHost ? hostApplications : [];
   const isCompactHero = useMediaQuery('(max-width: 639px)');
-  const todayKey = useTodayKey();
+  const todayKey = useKstTodayKey();
   const currentTime = useCurrentTime(60_000);
 
   const [approvedApplications, pendingApplications] = useMemo(() => [
@@ -162,8 +162,8 @@ export default function MateDetailContentRuntime({
   }, [myApplication, party.gameDate, party.status, todayKey]);
 
   const isGameSoon = useMemo(() => {
-    return isMateGameSoon(party.gameDate, currentTime);
-  }, [currentTime, party.gameDate]);
+    return isMateGameSoon(party.gameDate, party.gameTime, currentTime);
+  }, [currentTime, party.gameDate, party.gameTime]);
 
   const canConvertToSale = (party.status === 'PENDING' || party.status === 'FAILED') && isGameSoon;
 
@@ -393,7 +393,7 @@ export default function MateDetailContentRuntime({
         onClick: handleOpenSaleDialog,
         disabled: isConvertingToSale,
         variant: 'outline',
-        className: 'w-full h-12 border-orange-400 text-orange-600 hover:bg-orange-50 dark:hover:bg-orange-950/30',
+        className: 'w-full h-12 border-orange-600 text-orange-700 hover:bg-orange-50 dark:text-orange-400 dark:hover:bg-orange-950/30',
       });
     }
   } else if (isApproved) {
@@ -419,7 +419,7 @@ export default function MateDetailContentRuntime({
         onClick: handleCancelApplication,
         disabled: isCancelling,
         variant: 'outline',
-        className: 'w-full min-h-11 border-red-200 text-red-600 dark:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30',
+        className: 'w-full min-h-11 border-red-200 text-red-600 hover:text-red-700 dark:text-red-500 dark:hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30',
       });
     }
   } else if (isAwaitingApproval) {
@@ -429,7 +429,7 @@ export default function MateDetailContentRuntime({
       onClick: handleCancelApplication,
       disabled: isCancelling,
       variant: 'ghost',
-      className: 'w-full text-red-600 dark:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 text-body',
+      className: 'w-full text-red-600 hover:text-red-700 dark:text-red-500 dark:hover:text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 text-body',
     });
   } else if (myApplication?.isRejected) {
     actionButtons.push({

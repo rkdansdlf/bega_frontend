@@ -26,6 +26,12 @@ export function filterSafeStadiums<T extends { stadiumId?: unknown }>(
 export function resolveMinStadiumCount(env?: Record<string, string | undefined>): number;
 export function assertMinStadiumCount(count: number, minCount: number, reason?: string): void;
 export function buildStadiumDetailRoute(stadium: DynamicStadium): StadiumDetailRoute;
+export function describeFetchFailure(
+  error: unknown,
+  context: { url: string; timeoutMs: number; elapsedMs: number },
+): Error;
+export function fetchJson(url: string, options?: { timeoutMs?: number }): Promise<unknown>;
+export function githubAnnotation(level: 'error' | 'warning' | 'notice', title: string, message: string): string;
 export function fetchPublicStadiums(options?: { timeoutMs?: number }): Promise<DynamicStadium[]>;
 export function prerenderDynamicStadiumPages(options?: {
   fetchStadiums?: () => Promise<DynamicStadium[]>;

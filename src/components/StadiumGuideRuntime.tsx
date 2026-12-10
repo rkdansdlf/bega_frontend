@@ -1,6 +1,5 @@
 import { lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
-import NotFound from './NotFound';
 import { useParams } from 'react-router-dom';
 import { buildStadiumDetailSeo, STADIUM_INDEX_SEO } from '../seo/stadiumDetailSeo';
 import { useStadiumDetailHead } from '../seo/useStadiumDetailHead';
@@ -8,7 +7,7 @@ import { buildCanonicalUrl } from '../seo/routeSeo';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
 import { KAKAO_API_KEY, CATEGORY_CONFIGS, THEME_COLORS } from '../utils/constants';
-import { openKakaoMapRoute } from '../utils/kakaoMap';
+import { openKakaoMapRoute, type KakaoMapLoadFailureReason } from '../utils/kakaoMap';
 import {
   CaretDownIcon,
   MapPinIcon,
@@ -18,12 +17,12 @@ import {
 import { resolveStadiumSeatMapEntry } from './stadiumSeatMapRegistry';
 import { StadiumSeatMapManualRequired } from './StadiumSeatMapStates';
 import { SeatMapRuntimeShell } from './stadiumSeatMap/SeatMapRuntimeShell';
+import { resolveMapFallbackReason } from './stadiumMapFallbackReason';
 import { getCategoryIcon } from '../utils/stadium';
 import { useStadiumGuide } from '../hooks/useStadiumGuide';
 import { useTheme } from '../hooks/useTheme';
 import { useAuthSession, useAuthProfileSnapshot } from '../store/authStore';
 import {
-  formatOptionalText,
   hasValidCoordinates,
   normalizeOptionalText,
 } from '../utils/stadiumGuideUtils';
@@ -33,7 +32,10 @@ import './StadiumGuide.css';
 
 const AuthenticatedStadiumFavoriteToggle = lazy(() => import('./AuthenticatedStadiumFavoriteToggle'));
 const StadiumGuidePlacesRuntime = lazy(() => import('./StadiumGuidePlacesRuntime'));
+// 지도 SDK 를 못 쓸 때만 필요해서 첫 화면 청크에 싣지 않습니다.
+const StadiumMapFallback = lazy(() => import('./StadiumMapFallback'));
 const AdSlot = lazy(() => import('./ads/AdSlot'));
+const NotFound = lazy(() => import('./NotFound'));
 
 export type StadiumGuideRuntimeVisualQaStateOverride = Partial<ReturnType<typeof useStadiumGuide>>;
 
@@ -71,7 +73,7 @@ function StadiumGuideCategorySelector({
     ? 'grid grid-cols-4 gap-2'
     : `grid grid-cols-2 gap-3 sm:gap-4 ${columns === 'four' ? 'lg:grid-cols-4' : ''}`;
   const buttonClass = compact
-    ? 'stadium-guide-category-button flex h-[86px] flex-col items-center justify-center gap-2.5 rounded-xl border px-2 py-3 shadow-sm transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:hover:translate-y-0'
+    ? 'stadium-guide-category-button flex min-h-20 flex-col items-center justify-center gap-2.5 rounded-xl border px-2 py-2 shadow-sm transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:hover:translate-y-0'
     : 'stadium-guide-category-button flex min-h-[108px] flex-col items-center justify-center gap-2.5 rounded-2xl border-2 px-3 py-5 shadow-sm transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:hover:translate-y-0 sm:min-h-[132px] sm:gap-3 sm:py-8';
   const iconWrapClass = compact
     ? 'rounded-full p-2.5'
@@ -150,7 +152,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
     stadiumsError,
     placesError,
     nearbyError,
-    mapError,
+    mapFailureReason,
     retryStadiums,
     retryPlaces,
     retryMap,
@@ -196,7 +198,15 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
   const selectedStadiumAddress = normalizeOptionalText(selectedStadium?.address);
   const selectedStadiumPhone = normalizeOptionalText(selectedStadium?.phone);
   const canRenderMap = Boolean(selectedStadium && KAKAO_API_KEY && isMapReady && mapStatus === 'success' && hasStadiumCoordinates);
-  const canShowMapFallbackActions = Boolean(selectedStadium && hasStadiumCoordinates && !canRenderMap);
+  // SDK 를 못 쓰면 회색 지도 자리 대신 사유별 안내 + 카카오맵 링크. 다시 시도 중에도 블록을 유지합니다.
+  const mapFallbackReason: KakaoMapLoadFailureReason | null = resolveMapFallbackReason({
+    hasSelectedStadium: Boolean(selectedStadium),
+    canRenderMap,
+    mapFailureReason,
+    hasApiKey: Boolean(KAKAO_API_KEY),
+    mapStatus,
+    hasStadiumCoordinates,
+  });
   const stadiumControlsDisabled = stadiumsStatus === 'loading' || stadiumsStatus === 'empty' || stadiumsStatus === 'error';
   const listControlsDisabled = stadiumControlsDisabled || !selectedStadium;
   const renderSeatMap = () => {
@@ -236,7 +246,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
           <meta name="robots" content="noindex,nofollow" />
           <title>페이지를 찾을 수 없습니다 | BEGA</title>
         </Helmet>
-        <NotFound />
+        <Suspense fallback={null}>
+          <NotFound />
+        </Suspense>
       </>
     );
   }
@@ -283,7 +295,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
             <Button
               size="sm"
               variant="outline"
-              className="text-red-600 border-red-300 hover:bg-red-50 dark:bg-transparent dark:text-red-200 dark:border-red-400/30 dark:hover:bg-red-400/10 flex-shrink-0"
+              className="text-red-700 border-red-300 hover:bg-red-50 dark:bg-transparent dark:text-red-200 dark:border-red-400/30 dark:hover:text-red-200 dark:hover:bg-red-400/10 flex-shrink-0"
               onClick={retryStadiums}
             >
               <RefreshIcon className="w-3.5 h-3.5 mr-1" />
@@ -295,9 +307,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-12">
           <div className="space-y-7 sm:space-y-8">
             <div>
-              <h3 className="text-xl mb-4 font-bold dark:text-white text-balance" style={{ color: stadiumTitleColor }}>
+              <h2 className="text-xl mb-4 font-bold dark:text-white text-balance" style={{ color: stadiumTitleColor }}>
                 구장 선택
-              </h3>
+              </h2>
               <div className="relative">
                 <select
                   id="stadium-guide-select"
@@ -338,9 +350,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
 
             <div>
               <div className="flex justify-between items-center mb-4">
-                <h3 className="text-xl font-bold dark:text-white text-balance" style={{ color: stadiumTitleColor }}>
+                <h2 className="text-xl font-bold dark:text-white text-balance" style={{ color: stadiumTitleColor }}>
                   구장 위치 & 단축 경로
-                </h3>
+                </h2>
               </div>
 
               {selectedStadium && (
@@ -354,12 +366,12 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                   <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
                     <div className="flex-1">
                       <div className="mb-3 flex items-center gap-3">
-                        <div className="p-1.5 bg-primary/10 rounded-lg dark:bg-[rgba(126,211,179,0.08)]">
+                        <div className="shrink-0 p-1.5 bg-primary/10 rounded-lg dark:bg-[rgba(126,211,179,0.08)]">
                           <MapPinIcon className="w-5 h-5" style={{ color: stadiumAccentColor }} />
                         </div>
-                        <h4 className="text-xl dark:text-white" style={{ fontWeight: 800, color: stadiumTitleColor }}>
+                        <h3 className="min-w-0 break-keep text-xl [overflow-wrap:anywhere] dark:text-white" style={{ fontWeight: 800, color: stadiumTitleColor }}>
                           {selectedStadiumDisplayName}
-                        </h4>
+                        </h3>
                         {isLoggedIn && selectedStadiumId && (
                           <Suspense fallback={null}>
                             <AuthenticatedStadiumFavoriteToggle stadiumId={selectedStadiumId} />
@@ -406,6 +418,17 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                     aria-busy={mapStatus === 'loading'}
                   />
                 </div>
+              ) : mapFallbackReason && selectedStadium ? (
+                <Suspense fallback={null}>
+                  <StadiumMapFallback
+                    reason={mapFallbackReason}
+                    stadiumName={selectedStadium.stadiumName}
+                    lat={selectedStadium.lat}
+                    lng={selectedStadium.lng}
+                    onRetry={retryMap}
+                    isRetrying={mapStatus === 'loading'}
+                  />
+                </Suspense>
               ) : (
                 <Card
                   className="stadium-guide-map-frame stadium-guide-panel-strong flex flex-col items-center justify-center rounded-[1.75rem] border-2 p-6 sm:rounded-[2.5rem] sm:p-12"
@@ -427,59 +450,26 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                       ? '구장 선택 필요'
                       : mapStatus === 'loading'
                         ? '지도 로딩 중'
-                        : !KAKAO_API_KEY
-                          ? '지도 설정 필요'
-                          : !hasStadiumCoordinates
-                            ? '좌표 정보 없음'
-                            : '지도 표시 불가'}
+                        : '지도 준비 중'}
                   </span>
-                  <h4 className="mt-3 text-center text-lg sm:text-xl" style={{ color: stadiumTitleColor, fontWeight: 800 }}>
+                  <h3 className="mt-3 text-center text-lg sm:text-xl" style={{ color: stadiumTitleColor, fontWeight: 800 }}>
                     {selectedStadiumDisplayName || '구장을 선택하세요'}
-                  </h4>
-                  <p className="stadium-guide-muted mt-3 max-w-sm text-center text-sm leading-relaxed text-gray-500 dark:text-white sm:text-body">
+                  </h3>
+                  <p className="stadium-guide-muted mt-3 max-w-sm text-center text-sm leading-relaxed text-gray-600 dark:text-white sm:text-body">
                     {!selectedStadium
                       ? '구장을 선택하면 주변 지도를 표시합니다.'
-                      : !KAKAO_API_KEY
-                        ? '카카오맵 API 키가 설정되지 않았습니다.'
-                        : !hasStadiumCoordinates
-                          ? '구장의 좌표 정보가 없어 지도를 표시할 수 없습니다.'
-                          : mapStatus === 'loading'
-                            ? '지도를 로딩 중입니다...'
-                            : formatOptionalText(mapError, '지도를 불러올 수 없습니다.')}
+                      : '지도를 불러오고 있어요.'}
                   </p>
                   {!selectedStadium && (
                     <p className="stadium-guide-muted mt-4 rounded-xl bg-white/70 px-4 py-3 text-center text-xs font-semibold text-gray-500 dark:bg-[rgba(0,0,0,0.82)] dark:text-white">
                       상단의 구장 선택 메뉴에서 원하는 구장을 먼저 선택하세요.
                     </p>
                   )}
-                  {selectedStadium && !KAKAO_API_KEY && (
+                  {/* 운영자용 안내라 개발 빌드에서만 보여 준다. 일반 사용자 화면에는 위의 일반 문구만 남긴다. */}
+                  {import.meta.env.DEV && selectedStadium && !KAKAO_API_KEY && (
                     <p className="stadium-guide-muted mt-4 rounded-xl bg-white/70 px-4 py-3 text-center text-xs font-semibold text-gray-500 dark:bg-[rgba(0,0,0,0.82)] dark:text-white">
                       운영 환경의 카카오맵 JavaScript API 키 설정을 확인해야 합니다.
                     </p>
-                  )}
-                  {canShowMapFallbackActions && selectedStadium && (
-                    <div className="mt-5 flex w-full max-w-sm flex-col gap-2 sm:flex-row sm:justify-center">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="touch"
-                        className="rounded-xl border-primary/25 bg-white px-5 font-bold text-primary hover:bg-primary/10 dark:bg-transparent dark:hover:bg-[rgba(126,211,179,0.1)]"
-                        onClick={retryMap}
-                        style={{ borderColor: isDark ? STADIUM_DARK_COLORS.borderStrong : undefined, color: stadiumAccentColor }}
-                      >
-                        <RefreshIcon className="mr-2 h-4 w-4" />
-                        지도 다시 시도
-                      </Button>
-                      <Button
-                        type="button"
-                        size="touch"
-                        className="rounded-xl px-5 font-bold text-white shadow-sm"
-                        style={stadiumActionStyle}
-                        onClick={() => openKakaoMapRoute(selectedStadium.stadiumName, selectedStadium.lat, selectedStadium.lng)}
-                      >
-                        카카오맵에서 열기
-                      </Button>
-                    </div>
                   )}
                 </Card>
               )}
@@ -487,9 +477,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
 
             <div className="space-y-8 lg:hidden" data-testid="stadium-guide-mobile-panels">
               <div>
-                <h3 className="text-xl mb-4 font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
+                <h2 className="text-xl mb-4 font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
                   주변 정보 카테고리
-                </h3>
+                </h2>
                 <StadiumGuideCategorySelector
                   selectedCategory={selectedCategory}
                   setSelectedCategory={setSelectedCategory}
@@ -531,9 +521,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
 
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-xl font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
+                  <h2 className="text-xl font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
                     좌석 배치도
-                  </h3>
+                  </h2>
                   <span
                     className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-md font-bold"
                     style={{ color: stadiumAccentColor, backgroundColor: isDark ? 'rgba(126, 211, 179, 0.1)' : undefined }}
@@ -553,9 +543,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
 
           <div className="hidden space-y-8 sm:space-y-10 lg:block" data-testid="stadium-guide-desktop-panels">
             <div>
-              <h3 className="text-xl mb-4 font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
+              <h2 className="text-xl mb-4 font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
                 주변 정보 카테고리
-              </h3>
+              </h2>
               <StadiumGuideCategorySelector
                 selectedCategory={selectedCategory}
                 setSelectedCategory={setSelectedCategory}
@@ -599,9 +589,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
 
         <div className="mt-8 hidden lg:block" data-testid="stadium-guide-seatmap">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="text-xl font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
+            <h2 className="text-xl font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
               좌석 배치도
-            </h3>
+            </h2>
             <span
               className="text-xs bg-primary/10 text-primary px-2 py-1 rounded-md font-bold"
               style={{ color: stadiumAccentColor, backgroundColor: isDark ? 'rgba(126, 211, 179, 0.1)' : undefined }}

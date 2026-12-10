@@ -4,6 +4,23 @@ let sessionEpoch = 0;
 let operationRevision = 0;
 let logoutIntent: number | null = null;
 let logoutCompletion: Promise<boolean> | null = null;
+const authOperationRevisionListeners = new Set<(revision: number) => void>();
+
+const notifyAuthOperationRevisionListeners = (revision: number): void => {
+  for (const listener of authOperationRevisionListeners) {
+    try {
+      listener(revision);
+    } catch (error) {
+      console.error('[authSessionGeneration] revision listener failed.', error);
+    }
+  }
+};
+
+const advanceAuthOperationRevision = (): number => {
+  operationRevision += 1;
+  notifyAuthOperationRevisionListeners(operationRevision);
+  return operationRevision;
+};
 
 export const getAuthLogoutCompletion = () => logoutCompletion;
 export const trackAuthLogout = (completion: Promise<boolean>): void => {
@@ -20,12 +37,16 @@ export class AuthRequestNotDispatchedError extends Error {}
 
 export const getAuthSessionEpoch = (): number => sessionEpoch;
 export const getAuthOperationRevision = (): number => operationRevision;
+export const subscribeAuthOperationRevision = (listener: (revision: number) => void): (() => void) => {
+  authOperationRevisionListeners.add(listener);
+  return () => authOperationRevisionListeners.delete(listener);
+};
 export const isAuthLogoutPending = (): boolean => logoutIntent !== null;
 export const assertAuthOperationCurrent = (revision: number): void => {
   if (revision !== operationRevision || isAuthLogoutPending()) throw new AuthOperationSupersededError();
 };
 export const beginAuthLogout = (): number => {
-  logoutIntent = ++operationRevision;
+  logoutIntent = advanceAuthOperationRevision();
   return logoutIntent;
 };
 export const finishAuthLogout = (intent: number): void => {
@@ -44,7 +65,7 @@ export const markAuthSessionRefreshed = (): void => {
  */
 export const markAuthSessionEstablished = (): void => {
   sessionEpoch += 1;
-  operationRevision += 1;
+  advanceAuthOperationRevision();
   logoutIntent = null;
   markAuthSessionRefreshed();
 };

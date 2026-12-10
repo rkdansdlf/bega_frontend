@@ -7,10 +7,31 @@ import {
   isResolvedRankingSnapshotReady,
 } from './PredictionMatchDetailPanel';
 
+const withTimezone = <T>(timezone: string, run: () => T): T => {
+  const previousTimezone = process.env.TZ;
+  process.env.TZ = timezone;
+  try {
+    return run();
+  } finally {
+    if (previousTimezone === undefined) {
+      delete process.env.TZ;
+    } else {
+      process.env.TZ = previousTimezone;
+    }
+  }
+};
+
 test('getRankingSnapshotScopeKey는 date snapshot scope를 stable key로 만든다', () => {
   const scopeKey = getRankingSnapshotScopeKey(new Date('2026-04-13T00:00:00Z'), 2026);
 
   assert.equal(scopeKey, 'date:2026-04-13');
+});
+
+test('getRankingSnapshotScopeKey는 서부 시간대에서도 KBO 날짜 키를 유지한다', () => {
+  withTimezone('America/Los_Angeles', () => {
+    const scopeKey = getRankingSnapshotScopeKey(new Date('2026-04-13T00:00:00Z'), 2026);
+    assert.equal(scopeKey, 'date:2026-04-13');
+  });
 });
 
 test('getRankingSnapshotScopeKey는 date가 없으면 season scope를 사용한다', () => {

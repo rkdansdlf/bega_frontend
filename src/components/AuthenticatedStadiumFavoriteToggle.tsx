@@ -71,7 +71,7 @@ export default function AuthenticatedStadiumFavoriteToggle({
       aria-pressed={isFavorite}
     >
       <HeartIcon
-        className={isFavorite ? 'fill-red-400 text-red-400' : 'text-gray-400 dark:text-white/60'}
+        className={isFavorite ? 'fill-red-400 text-red-400' : 'text-gray-500 dark:text-white/60'}
         width={18}
         height={18}
       />

@@ -5,7 +5,7 @@ import { Input } from './ui/input';
 import { TEAMS } from '../utils/constants';
 import { formatStadiumDisplayName } from '../utils/stadiumDisplay';
 import type { MatchInfo } from '../hooks/useMateCreateMachine';
-import { useTodayKey } from '../hooks/useTodayKey';
+import { useKstTodayKey } from '../hooks/useKstTodayKey';
 import type { PartyFormData } from '../utils/mateCreateDraft';
 import { FieldLabel } from './MateCreatePrimitives';
 
@@ -30,7 +30,7 @@ export default function MateCreateMatchStep({
   updateFormData,
   knownStadiumNames,
 }: MateCreateMatchStepProps) {
-  const todayKey = useTodayKey();
+  const todayKey = useKstTodayKey();
 
   return (
     <div className="min-w-0 space-y-6" data-testid="mate-create-match-step">
@@ -110,14 +110,14 @@ export default function MateCreateMatchStep({
                             <TeamLogo teamId={match.awayTeam} size="sm" />
                             <span className="truncate">{TEAMS.find((team) => team.id === match.awayTeam)?.name}</span>
                           </span>
-                          <span className="text-gray-400 text-body">VS</span>
+                          <span className="text-gray-500 dark:text-gray-400 text-body">VS</span>
                           <span className="flex min-w-0 items-center gap-2 text-body font-bold dark:text-white sm:text-base">
                             <span className="truncate">{TEAMS.find((team) => team.id === match.homeTeam)?.name}</span>
                             <TeamLogo teamId={match.homeTeam} size="sm" />
                           </span>
                         </div>
                       </div>
-                      <div className="min-w-0 text-left text-body text-gray-400 [overflow-wrap:anywhere] sm:ml-4 sm:min-w-[60px] sm:text-right">
+                      <div className="min-w-0 text-left text-body text-gray-500 dark:text-gray-400 [overflow-wrap:anywhere] sm:ml-4 sm:min-w-[60px] sm:text-right">
                         {formatStadiumDisplayName(match.stadium)}
                       </div>
                     </div>

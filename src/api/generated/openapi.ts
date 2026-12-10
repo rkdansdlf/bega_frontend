@@ -244,6 +244,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/mate-link-reconciliation-cases": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["list_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/mate-link-reconciliation-cases/payout-holds": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPayoutHolds"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/mates": {
         parameters: {
             query?: never;
@@ -308,6 +340,72 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/payment-intents/reconciliation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listPending"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/payment-intents/reconciliation/{intentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getReview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/payment-intents/reconciliation/{intentId}/resolution": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Records an administrator-proposed reconciliation outcome only. The evidence reference and submitted provider tuple are not independently verified or fetched from a provider. Even after a second administrator reviews the proposal, this endpoint does not bind a payment key, change payment status, cancel or refund a payment, or call a provider; trusted provider proof is still required. */
+        post: operations["resolve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/payment-intents/reconciliation/{intentId}/verify-provider": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description Looks up the held payment using its originally requested payment key. It binds that key only when the provider response exactly matches the payment key, internal order ID, expected amount, and DONE status. The lookup is audited; this endpoint does not confirm, cancel, or refund a payment. */
+        post: operations["verifyProvider"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/posts": {
         parameters: {
             query?: never;
@@ -335,6 +433,86 @@ export interface paths {
         put?: never;
         post?: never;
         delete: operations["deletePost"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/report-evidence-retention/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listReviews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/report-evidence-retention/{id}/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["listEvents"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/report-evidence-retention/{id}/extension": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["approveExtension"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/report-evidence-retention/{id}/legal-hold": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["placeLegalHold"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/report-evidence-retention/{id}/release": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["releaseForDeletion"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -385,7 +563,7 @@ export interface paths {
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        patch: operations["decideReportAppeal"];
         trace?: never;
     };
     "/api/admin/roles/audit-logs": {
@@ -1051,9 +1229,25 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["getDeletionRecoveryInfo"];
+        get?: never;
         put?: never;
         post: operations["recoverDeletedAccount"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/account/deletion/recovery/info": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["getDeletionRecoveryInfo"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1134,6 +1328,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["logout"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/logout/csrf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["issueLogoutCsrfCookie"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1630,6 +1840,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** 사용자별 체크인 기록을 페이지 단위로 조회합니다. */
         get: operations["getCheckInsByUserId"];
         put?: never;
         post?: never;
@@ -3118,6 +3329,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** 내 알림을 페이지 단위로 조회합니다. */
         get: operations["getMyNotifications"];
         put?: never;
         post?: never;
@@ -3668,6 +3880,38 @@ export interface paths {
             cookie?: never;
         };
         get: operations["getReviewsByParty"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/seat-views": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["submit"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/seat-views/{seatViewId}/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getOwnerPreview"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4367,6 +4611,10 @@ export interface components {
             adminMemo?: string;
             visibleUntil?: string;
         };
+        AdminReportAppealDecisionReq: {
+            /** @enum {string} */
+            decision: "REVIEWING" | "ACCEPTED" | "REJECTED";
+        };
         AdminReportAppealReq: {
             appealReason?: string;
         };
@@ -4410,13 +4658,16 @@ export interface components {
             aiReason?: string;
             aiSuggestedLabel?: string;
             block?: string;
+            comment?: string | null;
             diaryDate?: string;
             /** Format: int64 */
-            diaryId?: number;
+            diaryId?: number | null;
             /** Format: int64 */
             id?: number;
             moderationStatus?: string;
-            photoUrl?: string;
+            photoUrl?: string | null;
+            /** Format: int32 */
+            rating?: number | null;
             reviewedAt?: string;
             /** Format: int64 */
             reviewedBy?: number;
@@ -4427,6 +4678,7 @@ export interface components {
             sourceType?: string;
             stadium?: string;
             storagePath?: string;
+            tags?: string[];
             ticketVerified?: boolean;
             ticketVerifiedAt?: string;
             /** Format: int64 */
@@ -4452,6 +4704,15 @@ export interface components {
             /** Format: int64 */
             postCount?: number;
             role?: string;
+        };
+        ApiResponse: {
+            code?: string;
+            data?: unknown;
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
         };
         ApiResponseAccountDeletionRecoveryInfoDto: {
             code?: string;
@@ -4579,6 +4840,15 @@ export interface components {
             message?: string;
             success?: boolean;
         };
+        ApiResponseDmMessageResponse: {
+            code?: string;
+            data?: components["schemas"]["DmMessageResponse"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
         ApiResponseFinalizeMediaUploadResponse: {
             code?: string;
             data?: components["schemas"]["FinalizeMediaUploadResponse"];
@@ -4679,15 +4949,6 @@ export interface components {
             message?: string;
             success?: boolean;
         };
-        ApiResponseListAdminSeatViewDto: {
-            code?: string;
-            data?: components["schemas"]["AdminSeatViewDto"][];
-            errors?: {
-                [key: string]: string;
-            };
-            message?: string;
-            success?: boolean;
-        };
         ApiResponseListAdminUserDto: {
             code?: string;
             data?: components["schemas"]["AdminUserDto"][];
@@ -4724,6 +4985,24 @@ export interface components {
             message?: string;
             success?: boolean;
         };
+        ApiResponseListDmMessageResponse: {
+            code?: string;
+            data?: components["schemas"]["DmMessageResponse"][];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponseListEventItem: {
+            code?: string;
+            data?: components["schemas"]["EventItem"][];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
         ApiResponseListInboxItem: {
             code?: string;
             data?: components["schemas"]["InboxItem"][];
@@ -4736,15 +5015,6 @@ export interface components {
         ApiResponseListOffseasonMovementAdminDto: {
             code?: string;
             data?: components["schemas"]["OffseasonMovementAdminDto"][];
-            errors?: {
-                [key: string]: string;
-            };
-            message?: string;
-            success?: boolean;
-        };
-        ApiResponseListResponse: {
-            code?: string;
-            data?: components["schemas"]["Response"][];
             errors?: {
                 [key: string]: string;
             };
@@ -4829,6 +5099,15 @@ export interface components {
             message?: string;
             success?: boolean;
         };
+        ApiResponseMateLinkReconciliationCasePageDto: {
+            code?: string;
+            data?: components["schemas"]["MateLinkReconciliationCasePageDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
         ApiResponseMatePaymentCancelIntentResponse: {
             code?: string;
             data?: components["schemas"]["MatePaymentCancelIntentResponse"];
@@ -4885,7 +5164,16 @@ export interface components {
         };
         ApiResponsePageAdminReportDto: {
             code?: string;
-            data?: components["schemas"]["PageObject"];
+            data?: components["schemas"]["PageAdminReportDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponsePageAdminSeatViewDto: {
+            code?: string;
+            data?: components["schemas"]["PageAdminSeatViewDto"];
             errors?: {
                 [key: string]: string;
             };
@@ -4894,7 +5182,52 @@ export interface components {
         };
         ApiResponsePageAuditLogDto: {
             code?: string;
-            data?: components["schemas"]["PageObject"];
+            data?: components["schemas"]["PageAuditLogDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponsePaymentIntentProviderVerificationResultDto: {
+            code?: string;
+            data?: components["schemas"]["PaymentIntentProviderVerificationResultDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponsePaymentIntentReconciliationPageDto: {
+            code?: string;
+            data?: components["schemas"]["PaymentIntentReconciliationPageDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponsePaymentIntentReconciliationResolutionResultDto: {
+            code?: string;
+            data?: components["schemas"]["PaymentIntentReconciliationResolutionResultDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponsePaymentIntentReconciliationReviewDto: {
+            code?: string;
+            data?: components["schemas"]["PaymentIntentReconciliationReviewDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponsePayoutHoldPageDto: {
+            code?: string;
+            data?: components["schemas"]["PayoutHoldPageDto"];
             errors?: {
                 [key: string]: string;
             };
@@ -4937,9 +5270,9 @@ export interface components {
             message?: string;
             success?: boolean;
         };
-        ApiResponseResponse: {
+        ApiResponseReviewPage: {
             code?: string;
-            data?: components["schemas"]["Response"];
+            data?: components["schemas"]["ReviewPage"];
             errors?: {
                 [key: string]: string;
             };
@@ -4949,6 +5282,24 @@ export interface components {
         ApiResponseRoleChangeResponseDto: {
             code?: string;
             data?: components["schemas"]["RoleChangeResponseDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponseSeatViewPreviewDto: {
+            code?: string;
+            data?: components["schemas"]["SeatViewPreviewDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponseSeatViewSubmissionDto: {
+            code?: string;
+            data?: components["schemas"]["SeatViewSubmissionDto"];
             errors?: {
                 [key: string]: string;
             };
@@ -5254,18 +5605,18 @@ export interface components {
         CreateAssistantChatMessageRequest: {
             cached?: boolean;
             cancelled?: boolean;
-            citations?: components["schemas"]["JsonNode"];
+            citations?: unknown;
             content: string;
             errorCode?: string;
             fallbackReason?: string;
             finishReason?: string;
             intent?: string;
-            metadata?: components["schemas"]["JsonNode"];
+            metadata?: unknown;
             plannerCacheHit?: boolean;
             plannerMode?: string;
             status?: string;
             strategy?: string;
-            toolCalls?: components["schemas"]["JsonNode"];
+            toolCalls?: unknown;
             toolExecutionMode?: string;
             verified?: boolean;
         };
@@ -5418,6 +5769,18 @@ export interface components {
             /** Format: int32 */
             yearlyWins?: number;
         };
+        DmMessageResponse: {
+            clientMessageId?: string;
+            content?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: int64 */
+            id?: number;
+            /** Format: int64 */
+            roomId?: number;
+            /** Format: int64 */
+            senderId?: number;
+        };
         EmbeddedPostDto: {
             author?: string;
             authorHandle?: string;
@@ -5439,6 +5802,46 @@ export interface components {
             repostCount?: number;
             teamColor?: string;
             teamId?: string;
+        };
+        Event: {
+            /** Format: int32 */
+            candidateAmount?: number;
+            candidateOrderId?: string;
+            candidatePaymentKey?: string;
+            candidateStatus?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            eventType?: string;
+            evidenceReference?: string;
+            /** Format: int64 */
+            recordedBy?: number;
+            /** Format: int32 */
+            verifiedAmount?: number;
+            verifiedOrderId?: string;
+            verifiedPaymentKey?: string;
+            verifiedStatus?: string;
+        };
+        EventItem: {
+            actor?: string;
+            basisText?: string;
+            caseRef?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** @enum {string} */
+            eventType?: "REGISTERED" | "REVIEW_REQUIRED" | "URGENT_REVIEW_STARTED" | "DELETE_PENDING" | "RESOLVED_RESTORED" | "EXTENSION_APPROVED" | "LEGAL_HOLD_PLACED" | "RELEASED_FOR_DELETION" | "DELETED";
+            /** Format: int64 */
+            id?: number;
+            newValue?: string;
+            previousActor?: string;
+            previousBasis?: string;
+            previousValue?: string;
+            /** @enum {string} */
+            reason?: "CASE_CLOSED" | "HOLD_LAPSED" | "URGENT_GRACE_EXPIRED" | "OVER_CAP_NO_GRACE" | "OPERATOR_RELEASED";
+        };
+        ExtensionRequest: {
+            caseRef?: string;
+            /** Format: date-time */
+            until?: string;
         };
         FeaturedMateCardDto: {
             awayTeam?: string;
@@ -5464,7 +5867,7 @@ export interface components {
         FinalizeMediaUploadResponse: {
             /** Format: int64 */
             assetId?: number;
-            publicUrl?: string;
+            publicUrl?: string | null;
             storagePath?: string;
         };
         FollowCountResponse: {
@@ -5828,7 +6231,7 @@ export interface components {
             contentLength: number;
             contentType: string;
             /** @enum {string} */
-            domain: "PROFILE" | "DIARY" | "CHEER" | "CHAT";
+            domain: "PROFILE" | "DIARY" | "SEAT_VIEW" | "CHEER" | "CHAT";
             fileName: string;
             /** Format: int32 */
             height: number;
@@ -5877,6 +6280,11 @@ export interface components {
             postseasonStart?: string;
             regularSeasonStart?: string;
         };
+        LegalHoldRequest: {
+            basis?: string;
+            /** Format: date-time */
+            reviewDueAt?: string;
+        };
         LikeToggleResponse: {
             liked?: boolean;
             /** Format: int32 */
@@ -5913,6 +6321,12 @@ export interface components {
             missingItems?: components["schemas"]["ManualBaseballDataMissingItem"][];
             operatorMessage?: string;
             scope?: string;
+        };
+        MarkAllAsReadRequest: {
+            notificationIds: number[];
+        };
+        MarkAllAsReadResponse: {
+            notificationIds: number[];
         };
         MatchBoundsResponseDto: {
             /** Format: date */
@@ -6075,6 +6489,14 @@ export interface components {
             data?: number;
             success?: boolean;
         };
+        MateCheckInHistoryPageResponse: {
+            content: components["schemas"]["MateCheckInResponse"][];
+            hasNext: boolean;
+            /** Format: int32 */
+            page: number;
+            /** Format: int32 */
+            size: number;
+        };
         MateCheckInQrSessionRequest: {
             /** Format: int64 */
             partyId: number;
@@ -6138,6 +6560,31 @@ export interface components {
             requestedAt?: string;
             /** @enum {string} */
             status?: "PENDING" | "REQUESTED" | "COMPLETED" | "FAILED" | "SKIPPED" | "REFUNDED_AFTER_SETTLEMENT";
+        };
+        MateLinkReconciliationCaseDto: {
+            /** Format: int64 */
+            applicationId?: number;
+            /** Format: int64 */
+            id?: number;
+            /** Format: date-time */
+            observedAt?: string;
+            /** Format: int64 */
+            partyId?: number;
+            /** Format: int64 */
+            paymentTransactionId?: number;
+            /** @enum {string} */
+            reasonCode?: "PAYMENT_TRANSACTION_MISSING" | "PAYMENT_LINK_INCOMPLETE" | "APPLICATION_LINK_MISSING" | "APPLICATION_LINK_INCOMPLETE" | "PARTY_LINK_MISSING" | "PARTY_LINK_MISMATCH" | "PAYMENT_APPLICATION_LINK_MISMATCH" | "PAYMENT_PARTY_LINK_MISMATCH" | "PAYMENT_BUYER_LINK_MISMATCH" | "PAYMENT_ORDER_LINK_MISMATCH" | "PAYMENT_SELLER_LINK_MISMATCH" | "PAYOUT_TRANSACTION_MISSING" | "PAYOUT_PAYMENT_LINK_MISMATCH" | "PAYOUT_SELLER_LINK_MISMATCH";
+        };
+        MateLinkReconciliationCasePageDto: {
+            items?: components["schemas"]["MateLinkReconciliationCaseDto"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
         };
         MatePartyCreateRequest: {
             awayTeam: string;
@@ -6310,7 +6757,7 @@ export interface components {
             /** Format: int64 */
             intentId?: number;
             /** @enum {string} */
-            status?: "PREPARED" | "CONFIRMED" | "APPLICATION_CREATED" | "CANCEL_REQUESTED" | "CANCELED" | "CANCEL_FAILED" | "EXPIRED";
+            status?: "PREPARED" | "CONFIRMED" | "APPLICATION_CREATED" | "CANCEL_REQUESTED" | "CANCELED" | "CANCEL_FAILED" | "RECONCILIATION_REQUIRED" | "EXPIRED";
         };
         MatePaymentCapabilityResponse: {
             /** @enum {string} */
@@ -6470,7 +6917,7 @@ export interface components {
             /** Format: int32 */
             checkedCount?: number;
             /** @enum {string} */
-            domain?: "PROFILE" | "DIARY" | "CHEER" | "CHAT";
+            domain?: "PROFILE" | "DIARY" | "SEAT_VIEW" | "CHEER" | "CHAT";
             failedObjectKeys?: string[];
             /** Format: int32 */
             feedDerivativeMissingCount?: number;
@@ -6499,6 +6946,19 @@ export interface components {
             rawStatus?: string;
             reasons?: string[];
             startTime?: string;
+        };
+        NotificationResponse: {
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: int64 */
+            id?: number;
+            isRead?: boolean;
+            message?: string;
+            /** Format: int64 */
+            relatedId?: number;
+            title?: string;
+            /** @enum {string} */
+            type?: "APPLICATION_RECEIVED" | "APPLICATION_APPROVED" | "APPLICATION_REJECTED" | "PARTY_EXPIRED" | "PARTY_AUTO_COMPLETED" | "GAME_TOMORROW_REMINDER" | "GAME_DAY_REMINDER" | "HOST_RESPONSE_NUDGE" | "REVIEW_REQUEST" | "PARTY_CANCELLED_HOST_DELETED" | "PARTY_PARTICIPANT_LEFT" | "POST_COMMENT" | "COMMENT_REPLY" | "POST_LIKE" | "POST_REPOST" | "NEW_FOLLOWER" | "FOLLOWING_NEW_POST" | "NEW_DEVICE_LOGIN" | "RANKING_PREDICTION_SETTLED";
         };
         OAuthEmailChallengeConfirmDto: {
             token: string;
@@ -6585,6 +7045,60 @@ export interface components {
             /** Format: int32 */
             wins?: number;
         };
+        PageAdminReportDto: {
+            content?: components["schemas"]["AdminReportDto"][];
+            empty?: boolean;
+            first?: boolean;
+            last?: boolean;
+            /** Format: int32 */
+            number?: number;
+            /** Format: int32 */
+            numberOfElements?: number;
+            pageable?: components["schemas"]["PageableObject"];
+            /** Format: int32 */
+            size?: number;
+            sort?: components["schemas"]["SortObject"];
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        PageAdminSeatViewDto: {
+            content?: components["schemas"]["AdminSeatViewDto"][];
+            empty?: boolean;
+            first?: boolean;
+            last?: boolean;
+            /** Format: int32 */
+            number?: number;
+            /** Format: int32 */
+            numberOfElements?: number;
+            pageable?: components["schemas"]["PageableObject"];
+            /** Format: int32 */
+            size?: number;
+            sort?: components["schemas"]["SortObject"];
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        PageAuditLogDto: {
+            content?: components["schemas"]["AuditLogDto"][];
+            empty?: boolean;
+            first?: boolean;
+            last?: boolean;
+            /** Format: int32 */
+            number?: number;
+            /** Format: int32 */
+            numberOfElements?: number;
+            pageable?: components["schemas"]["PageableObject"];
+            /** Format: int32 */
+            size?: number;
+            sort?: components["schemas"]["SortObject"];
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
         PageMetadata: {
             /** Format: int64 */
             number?: number;
@@ -6596,7 +7110,7 @@ export interface components {
             totalPages?: number;
         };
         PageObject: {
-            content?: components["schemas"]["AuditLogDto"][];
+            content?: components["schemas"]["AdminSeatViewDto"][];
             empty?: boolean;
             first?: boolean;
             last?: boolean;
@@ -6668,6 +7182,90 @@ export interface components {
             /** Format: email */
             email: string;
             redirect?: string;
+        };
+        PaymentIntentProviderVerificationResultDto: {
+            /** @enum {string} */
+            outcome?: "VERIFIED" | "ALREADY_VERIFIED";
+            /** Format: int64 */
+            paymentIntentId?: number;
+        };
+        PaymentIntentReconciliationPageDto: {
+            items?: components["schemas"]["PaymentIntentReconciliationReviewDto"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
+        };
+        PaymentIntentReconciliationResolutionRequest: {
+            /** @description Opaque administrator audit reference. The server does not dereference or verify this reference. */
+            evidenceReference: string;
+            /**
+             * @description Administrator-proposed outcome only; this field does not assert a provider-verified result.
+             * @enum {string}
+             */
+            outcome: "VERIFIED_PAYMENT" | "VERIFIED_CANCELED" | "VERIFIED_REFUNDED";
+            /**
+             * Format: int32
+             * @description Administrator-submitted candidate amount; must match the internal payment intent.
+             */
+            verifiedAmount: number;
+            /** @description Administrator-submitted candidate order ID; must match the internal payment intent. */
+            verifiedOrderId: string;
+            /** @description Administrator-submitted candidate payment key; not independently verified by the server. */
+            verifiedPaymentKey: string;
+            /** @description Administrator-submitted candidate provider status; not independently verified by the server. */
+            verifiedStatus: string;
+        };
+        PaymentIntentReconciliationResolutionResultDto: {
+            /** @description True until a different administrator records the same proposal; this review does not resolve the payment. */
+            awaitingIndependentReview?: boolean;
+            /** @description Always true for this endpoint until trusted provider proof is independently obtained. */
+            awaitingTrustedProviderProof?: boolean;
+            /** @description The requested proposal type, not a verified provider outcome. */
+            outcome?: string;
+        };
+        PaymentIntentReconciliationReviewDto: {
+            /** Format: int32 */
+            candidateAmount?: number;
+            candidateOrderId?: string;
+            candidatePaymentKey?: string;
+            candidateStatus?: string;
+            currency?: string;
+            /** Format: date-time */
+            detectedAt?: string;
+            events?: components["schemas"]["Event"][];
+            /** Format: int32 */
+            expectedAmount?: number;
+            /** Format: int64 */
+            intentId?: number;
+            orderId?: string;
+            requestedPaymentKey?: string;
+        };
+        PayoutHoldDto: {
+            /** Format: int64 */
+            paymentTransactionId?: number;
+            /** Format: int64 */
+            payoutId?: number;
+            reasonCode?: string;
+            /** @enum {string} */
+            status?: "PENDING" | "REQUESTED" | "COMPLETED" | "FAILED" | "SKIPPED" | "REFUNDED_AFTER_SETTLEMENT";
+            /** Format: date-time */
+            updatedAt?: string;
+        };
+        PayoutHoldPageDto: {
+            items?: components["schemas"]["PayoutHoldDto"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
+            /** Format: int32 */
+            totalPages?: number;
         };
         PitcherDto: {
             era: string | null;
@@ -7019,6 +7617,10 @@ export interface components {
             /** Format: int32 */
             ticketPrice?: number;
         };
+        ReleaseRequest: {
+            caseRef?: string;
+            note?: string;
+        };
         ReportCaseRes: {
             adminMessage?: string;
             /** Format: int64 */
@@ -7051,17 +7653,41 @@ export interface components {
             /** Format: int64 */
             roomId: number;
         };
-        Response: {
-            clientMessageId?: string;
-            content?: string;
+        ReviewItem: {
+            /** Format: int32 */
+            attemptCount?: number;
+            /** @enum {string} */
+            deleteReason?: "CASE_CLOSED" | "HOLD_LAPSED" | "URGENT_GRACE_EXPIRED" | "OVER_CAP_NO_GRACE" | "OPERATOR_RELEASED";
             /** Format: date-time */
-            createdAt?: string;
+            extensionUntil?: string;
+            /** Format: date-time */
+            hardLimitAt?: string;
             /** Format: int64 */
             id?: number;
+            lastError?: string;
+            /** Format: date-time */
+            legalReviewDueAt?: string;
+            /** Format: date-time */
+            nextAttemptAt?: string;
             /** Format: int64 */
-            roomId?: number;
+            ownerUserId?: number;
             /** Format: int64 */
-            senderId?: number;
+            postId?: number;
+            /** Format: date-time */
+            retainUntil?: string;
+            /** @enum {string} */
+            status?: "ACTIVE" | "DELETE_PENDING" | "DELETED" | "REVIEW_REQUIRED" | "URGENT_REVIEW" | "RESOLVED_RESTORED";
+            /** Format: date-time */
+            urgentReviewDueAt?: string;
+        };
+        ReviewPage: {
+            items?: components["schemas"]["ReviewItem"][];
+            /** Format: int32 */
+            page?: number;
+            /** Format: int32 */
+            size?: number;
+            /** Format: int64 */
+            totalElements?: number;
         };
         RoleChangeRequestDto: {
             reason?: string;
@@ -7090,10 +7716,17 @@ export interface components {
         };
         SeatViewPhotoDto: {
             block?: string;
+            comment?: string;
             diaryDate?: string;
             photoUrl?: string;
+            /** Format: int32 */
+            rating?: number;
             section?: string;
             stadium?: string;
+            tags?: string[];
+        };
+        SeatViewPreviewDto: {
+            photoUrl?: string;
         };
         SeatViewRewardDto: {
             firstContribution?: boolean;
@@ -7105,6 +7738,38 @@ export interface components {
         };
         SeatViewSelectionRequest: {
             candidateIds?: number[];
+        };
+        SeatViewSubmissionDto: {
+            /** Format: double */
+            aiConfidence?: number;
+            aiSuggestedLabel?: string;
+            block?: string;
+            comment?: string;
+            /** Format: int64 */
+            id?: number;
+            moderationStatus?: string;
+            photoUrl?: string | null;
+            /** Format: int32 */
+            rating?: number;
+            seatNumber?: string;
+            seatRow?: string;
+            section?: string;
+            sourceType?: string;
+            stadium?: string;
+            storagePath?: string;
+            tags?: string[];
+        };
+        SeatViewSubmissionRequest: {
+            block?: string;
+            comment?: string;
+            /** Format: int32 */
+            rating: number;
+            seatNumber?: string;
+            seatRow?: string;
+            section?: string;
+            stadium: string;
+            storagePath: string;
+            tags?: string[];
         };
         SignedUrlDto: {
             /** Format: date-time */
@@ -7120,8 +7785,6 @@ export interface components {
             name: string;
             password: string;
             policyConsents: components["schemas"]["PolicyConsentItemDto"][];
-            provider?: string;
-            providerId?: string;
         };
         SortObject: {
             empty?: boolean;
@@ -7272,7 +7935,7 @@ export interface components {
             teamShortName?: string;
         };
         TeamUserAnswersDto: {
-            answers?: {
+            answers: {
                 [key: string]: string;
             };
         };
@@ -7318,6 +7981,9 @@ export interface components {
             sourceSnapshotType?: string;
             sourceTitle?: string;
             sourceUrl?: string;
+        };
+        UsePowerupRequest: {
+            gameId: string;
         };
         UserFollowSummaryDto: {
             favoriteTeam?: string;
@@ -7830,6 +8496,52 @@ export interface operations {
             };
         };
     };
+    list_1: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseMateLinkReconciliationCasePageDto"];
+                };
+            };
+        };
+    };
+    listPayoutHolds: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePayoutHoldPageDto"];
+                };
+            };
+        };
+    };
     getMates: {
         parameters: {
             query?: never;
@@ -7974,6 +8686,135 @@ export interface operations {
             };
         };
     };
+    listPending: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePaymentIntentReconciliationPageDto"];
+                };
+            };
+        };
+    };
+    getReview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                intentId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePaymentIntentReconciliationReviewDto"];
+                };
+            };
+        };
+    };
+    resolve: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                intentId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentIntentReconciliationResolutionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePaymentIntentReconciliationResolutionResultDto"];
+                };
+            };
+        };
+    };
+    verifyProvider: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                intentId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Provider payment matched and was bound, or was already bound. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePaymentIntentProviderVerificationResultDto"];
+                };
+            };
+            /** @description Administrator authentication is required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePaymentIntentProviderVerificationResultDto"];
+                };
+            };
+            /** @description Reconciliation intent was not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePaymentIntentProviderVerificationResultDto"];
+                };
+            };
+            /** @description The provider identity mismatched or reconciliation state changed. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePaymentIntentProviderVerificationResultDto"];
+                };
+            };
+            /** @description Provider payment lookup failed; the hold remains in place. */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePaymentIntentProviderVerificationResultDto"];
+                };
+            };
+        };
+    };
     getPosts: {
         parameters: {
             query?: never;
@@ -8004,6 +8845,129 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseVoid"];
+                };
+            };
+        };
+    };
+    listReviews: {
+        parameters: {
+            query?: {
+                page?: number;
+                size?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseReviewPage"];
+                };
+            };
+        };
+    };
+    listEvents: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseListEventItem"];
+                };
+            };
+        };
+    };
+    approveExtension: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ExtensionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseVoid"];
+                };
+            };
+        };
+    };
+    placeLegalHold: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LegalHoldRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseVoid"];
+                };
+            };
+        };
+    };
+    releaseForDeletion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReleaseRequest"];
+            };
+        };
         responses: {
             /** @description OK */
             200: {
@@ -8117,6 +9081,32 @@ export interface operations {
             };
         };
     };
+    decideReportAppeal: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                reportId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminReportAppealDecisionReq"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseAdminReportDto"];
+                };
+            };
+        };
+    };
     getAuditLogs: {
         parameters: {
             query: {
@@ -8199,6 +9189,8 @@ export interface operations {
                 aiSuggestedLabel?: string;
                 adminLabel?: string;
                 ticketVerified?: boolean;
+                page?: number;
+                size?: number;
             };
             header?: never;
             path?: never;
@@ -8212,7 +9204,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ApiResponseListAdminSeatViewDto"];
+                    "*/*": components["schemas"]["ApiResponsePageAdminSeatViewDto"];
                 };
             };
         };
@@ -9151,28 +10143,6 @@ export interface operations {
             };
         };
     };
-    getDeletionRecoveryInfo: {
-        parameters: {
-            query: {
-                token: string;
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "*/*": components["schemas"]["ApiResponseAccountDeletionRecoveryInfoDto"];
-                };
-            };
-        };
-    };
     recoverDeletedAccount: {
         parameters: {
             query?: never;
@@ -9193,6 +10163,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponseVoid"];
+                };
+            };
+        };
+    };
+    getDeletionRecoveryInfo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountDeletionRecoveryRequestDto"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseAccountDeletionRecoveryInfoDto"];
                 };
             };
         };
@@ -9302,6 +10296,24 @@ export interface operations {
                 content: {
                     "*/*": components["schemas"]["ApiResponseVoid"];
                 };
+            };
+        };
+    };
+    issueLogoutCsrfCookie: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };
@@ -10029,7 +11041,18 @@ export interface operations {
     };
     getCheckInsByUserId: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description 0부터 시작하는 페이지 번호 (page × size는 2147483647 이하)
+                 * @example 0
+                 */
+                page?: number;
+                /**
+                 * @description 페이지 크기(1~100)
+                 * @example 30
+                 */
+                size?: number;
+            };
             header?: never;
             path: {
                 userId: number;
@@ -10038,13 +11061,31 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
+            /** @description 체크인 기록 페이지 */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["MateCheckInResponse"][];
+                    "*/*": components["schemas"]["MateCheckInHistoryPageResponse"];
+                };
+            };
+            /** @description page 또는 size가 허용 범위를 벗어났습니다. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
+                };
+            };
+            /** @description 본인의 체크인 기록만 조회할 수 있습니다. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };
@@ -10227,13 +11268,22 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
+            /** @description 게시글 변경 정보 */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
                     "*/*": components["schemas"]["PostChangesResponse"];
+                };
+            };
+            /** @description 게시글 변경 폴링 요청 한도 초과 */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };
@@ -11012,7 +12062,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ApiResponseResponse"];
+                    "*/*": components["schemas"]["ApiResponseDmMessageResponse"];
                 };
             };
         };
@@ -11100,7 +12150,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ApiResponseListResponse"];
+                    "*/*": components["schemas"]["ApiResponseListDmMessageResponse"];
                 };
             };
         };
@@ -11330,6 +12380,7 @@ export interface operations {
     getBootstrap: {
         parameters: {
             query?: {
+                /** @description 1982-01-01부터 2030-12-31까지의 날짜 */
                 date?: string;
             };
             header?: never;
@@ -11352,8 +12403,10 @@ export interface operations {
     getNavigation: {
         parameters: {
             query?: {
+                /** @description 1982-01-01부터 2030-12-31까지의 날짜 */
                 date?: string;
                 scope?: string;
+                /** @description 1982년부터 2030년까지의 시즌 연도 */
                 seasonYear?: number;
             };
             header?: never;
@@ -11376,7 +12429,9 @@ export interface operations {
     getWidgets: {
         parameters: {
             query?: {
+                /** @description 1982-01-01부터 2030-12-31까지의 날짜 */
                 date?: string;
+                /** @description 1982년부터 2030년까지의 시즌 연도 */
                 seasonYear?: number;
             };
             header?: never;
@@ -11879,20 +12934,16 @@ export interface operations {
     };
     usePowerup: {
         parameters: {
-            query?: {
-                gameId?: string;
-            };
+            query?: never;
             header?: never;
             path: {
                 type: string;
             };
             cookie?: never;
         };
-        requestBody?: {
+        requestBody: {
             content: {
-                "application/json": {
-                    [key: string]: unknown;
-                };
+                "application/json": components["schemas"]["UsePowerupRequest"];
             };
         };
         responses: {
@@ -12277,27 +13328,11 @@ export interface operations {
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
-        responses: {
-            /** @description OK */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MarkAllAsReadRequest"];
             };
         };
-    };
-    getMyNotifications: {
-        parameters: {
-            query: {
-                pageable: components["schemas"]["Pageable"];
-            };
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
         responses: {
             /** @description OK */
             200: {
@@ -12305,7 +13340,46 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["Response"][];
+                    "*/*": components["schemas"]["MarkAllAsReadResponse"];
+                };
+            };
+        };
+    };
+    getMyNotifications: {
+        parameters: {
+            query?: {
+                /**
+                 * @description 기본 30건입니다. 숫자 100 초과는 거부하며 0 이하 또는 숫자가 아닌 값은 기본값을 사용합니다.
+                 * @example 30
+                 */
+                size?: number;
+                /** @description Zero-based page index (0..N) */
+                page?: number;
+                /** @description Sorting criteria in the format: property,(asc|desc). Default sort order is ascending. Multiple sort criteria are supported. */
+                sort?: string[];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 알림 목록 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NotificationResponse"][];
+                };
+            };
+            /** @description 페이지 크기가 허용 범위를 벗어났습니다. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };
@@ -13155,13 +14229,22 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
+            /** @description 팀 추천 결과 */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
                     "*/*": components["schemas"]["TeamResultDto"];
+                };
+            };
+            /** @description 내부 팀 추천 데이터가 없어 운영자 확인이 필요합니다 (MANUAL_BASEBALL_DATA_REQUIRED). */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };
@@ -13230,6 +14313,52 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["MateReviewResponse"][];
+                };
+            };
+        };
+    };
+    submit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SeatViewSubmissionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseSeatViewSubmissionDto"];
+                };
+            };
+        };
+    };
+    getOwnerPreview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                seatViewId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseSeatViewPreviewDto"];
                 };
             };
         };

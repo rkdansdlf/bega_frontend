@@ -1,15 +1,17 @@
 # Stage 1: Build
-FROM --platform=$BUILDPLATFORM node:22-slim AS builder
+FROM --platform=$BUILDPLATFORM node:22.23.4-slim AS builder
 
 WORKDIR /app
 
 ARG VITE_KAKAO_MAP_KEY
 ARG VITE_API_BASE_URL
 ARG VITE_PROXY_TARGET
+ARG VITE_SITE_URL
 
 ENV VITE_KAKAO_MAP_KEY=$VITE_KAKAO_MAP_KEY
 ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
 ENV VITE_PROXY_TARGET=$VITE_PROXY_TARGET
+ENV VITE_SITE_URL=$VITE_SITE_URL
 
 # Copy package files first for better caching
 COPY package.json package-lock.json* .npmrc ./

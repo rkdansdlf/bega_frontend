@@ -87,8 +87,8 @@ const appQueryProviderSource = readFileSync(new URL('../src/components/AppQueryP
 const uiButtonSource = readFileSync(new URL('../src/components/ui/button.tsx', import.meta.url), 'utf8');
 const uiInputSource = readFileSync(new URL('../src/components/ui/input.tsx', import.meta.url), 'utf8');
 const uiTextareaSource = readFileSync(new URL('../src/components/ui/textarea.tsx', import.meta.url), 'utf8');
-const uiPlainButtonSource = readFileSync(new URL('../src/components/ui/plain-button.tsx', import.meta.url), 'utf8');
 const uiButtonStylesSource = readFileSync(new URL('../src/components/ui/button-styles.ts', import.meta.url), 'utf8');
+const uiPlainButtonSource = readFileSync(new URL('../src/components/ui/plain-button.tsx', import.meta.url), 'utf8');
 const tailwindConfigSource = readFileSync(new URL('../tailwind.config.js', import.meta.url), 'utf8');
 const dialogShadowSources = [
   '../src/components/ui/plain-dialog.tsx',
@@ -266,7 +266,7 @@ test('keeps GA4 network loading off the initial render critical path', () => {
 test('reveals the performance prerender shell before delayed React hydration', () => {
   assert.match(
     indexHtmlSource,
-    /<script async src="\/performance-shell-init\.js"><\/script>/,
+    /<script async src="\/performance-shell-init\.js" referrerpolicy="no-referrer"><\/script>/,
   );
   assert.doesNotMatch(indexHtmlSource, /<script>\s*\(\(\) => \{/);
   assert.ok(mainEntrySource.includes("rootEl.querySelector('[data-performance-prerender=\"true\"]')"));
@@ -556,7 +556,7 @@ test('keeps the app critical path free of font requests and defers Pretendard un
   assert.ok(tailwindConfigSource.includes(`native: [${systemFontStack}]`));
   assert.ok(indexCssSource.includes("font-family: 'Pretendard Variable', Pretendard, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;"));
   // The loader lives in a self-hosted file (not an inline <script>) so CSP script-src 'self' allows it (#89).
-  assert.match(indexHtmlSource, /<script async src="\/pretendard-loader\.js"><\/script>/);
+  assert.match(indexHtmlSource, /<script async src="\/pretendard-loader\.js" referrerpolicy="no-referrer"><\/script>/);
   assert.equal(indexHtmlSource.includes('function loadPretendard()'), false);
   assert.ok(pretendardLoaderSource.includes("var events = ['scroll', 'pointerdown', 'keydown', 'touchstart'];"));
   assert.ok(pretendardLoaderSource.includes('function loadPretendard()'));

@@ -6,6 +6,20 @@ import {
   getRankingSnapshotQueryOptions,
 } from './rankings';
 
+const withTimezone = async <T>(timezone: string, run: () => Promise<T> | T): Promise<T> => {
+  const previousTimezone = process.env.TZ;
+  process.env.TZ = timezone;
+  try {
+    return await run();
+  } finally {
+    if (previousTimezone === undefined) {
+      delete process.env.TZ;
+    } else {
+      process.env.TZ = previousTimezone;
+    }
+  }
+};
+
 test('fetchRankingSnapshot은 explicit seasonYear가 있으면 exact-season 랭킹 엔드포인트를 사용한다', async (t) => {
   let requestUrl = '';
   let requestInit: RequestInit | undefined;
@@ -90,10 +104,40 @@ test('fetchRankingSnapshot은 전달받은 signal로 진행 중 요청을 취소
 });
 
 test('getRankingSnapshotQueryOptions는 auto와 explicit seasonYear를 서로 다른 캐시 키로 분리한다', () => {
-  const date = new Date('2026-03-16T12:00:00');
+  const date = new Date('2026-03-16T03:00:00.000Z');
 
   assert.deepEqual(getRankingSnapshotQueryOptions({ date }).queryKey, ['ranking-snapshot', '2026-03-16', 'auto']);
   assert.deepEqual(getRankingSnapshotQueryOptions({ seasonYear: 2025 }).queryKey, ['ranking-snapshot', 'today', 2025]);
+});
+
+test('fetchRankingSnapshot은 서부 시간대에서도 KBO 날짜와 시즌 연도를 유지한다', async (t) => {
+  await withTimezone('America/Los_Angeles', async () => {
+    let requestUrl = '';
+
+    t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
+      requestUrl = typeof input === 'string'
+        ? input
+        : input instanceof URL
+          ? input.toString()
+          : input.url;
+
+      return new Response(JSON.stringify([]), {
+        headers: { 'content-type': 'application/json' },
+        status: 200,
+      });
+    });
+
+    const date = new Date('2027-01-01T00:00:00.000Z');
+    const response = await fetchRankingSnapshot({ date });
+    const queryDate = new URL(requestUrl, 'http://localhost').searchParams.get('date');
+
+    assert.equal(queryDate, '2027-01-01');
+    assert.equal(response.rankingSeasonYear, 2027);
+    assert.deepEqual(
+      getRankingSnapshotQueryOptions({ date }).queryKey,
+      ['ranking-snapshot', '2027-01-01', 'auto'],
+    );
+  });
 });
 
 test('fetchRankingSnapshot은 legacy 배열 응답도 스냅샷 형태로 정규화한다', async (t) => {

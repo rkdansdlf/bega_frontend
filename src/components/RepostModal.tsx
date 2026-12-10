@@ -76,10 +76,10 @@ export default function RepostModal({
                                     <UndoIcon className="w-5 h-5 text-red-600 dark:text-red-400" />
                                 </div>
                                 <div className="flex-1 text-left">
-                                    <p className="font-semibold text-red-600 dark:text-red-400">
+                                    <p className="font-semibold text-red-700 dark:text-red-400">
                                         리포스트 삭제
                                     </p>
-                                    <p className="text-body font-semibold text-red-500/70 dark:text-red-400/70">
+                                    <p className="text-body font-semibold text-red-700 dark:text-red-400">
                                         내 프로필에서 제거됩니다
                                     </p>
                                 </div>

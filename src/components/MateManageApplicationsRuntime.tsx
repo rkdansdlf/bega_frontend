@@ -220,7 +220,7 @@ export default function MateManageApplicationsRuntime({
                   data-testid={`mate-manage-application-reject-${app.id}`}
                   onClick={() => onReject(app.id)}
                   variant="outline"
-                  className="flex-1 border-red-200 text-red-600 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950/30"
+                  className="flex-1 border-red-200 text-red-600 hover:text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:text-red-300 dark:hover:bg-red-950/30"
                 >
                   <MateXCircleIcon className="mr-2 h-4 w-4" />
                   거절

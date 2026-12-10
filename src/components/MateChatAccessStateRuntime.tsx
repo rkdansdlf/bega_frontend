@@ -126,7 +126,7 @@ export default function MateChatAccessStateRuntime(props: MateChatAccessStateRun
         뒤로
       </Button>
       <Card className={`min-w-0 p-5 sm:p-6 ${mateSectionCardClass}`}>
-        <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-400 dark:text-white">
+        <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-500 dark:text-white">
           Chat Access
         </p>
         <h1 className="mt-2 min-w-0 text-2xl font-black text-gray-900 [overflow-wrap:anywhere] dark:text-white">승인 전에는 채팅이 열리지 않습니다</h1>

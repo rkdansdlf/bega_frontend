@@ -112,7 +112,7 @@ export default function StadiumGuidePlacesRuntime({
         <h3 className="font-bold dark:text-white text-balance" style={{ color: titleColor }}>
           {CATEGORY_CONFIGS[selectedCategory].label} 목록
         </h3>
-        <span className="text-body text-gray-400 dark:text-white" style={{ color: mutedColor }}>
+        <span className="text-body text-gray-500 dark:text-white" style={{ color: mutedColor }}>
           {filteredPlaces.length}개
         </span>
       </div>
@@ -132,6 +132,7 @@ export default function StadiumGuidePlacesRuntime({
         <div className="relative min-w-0 max-w-[6.5rem] flex-shrink-0">
           <ArrowUpDownIcon className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-gray-400 pointer-events-none" />
           <select
+            aria-label="장소 정렬"
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value as StadiumGuideSortOrder)}
             disabled={listControlsDisabled}
@@ -194,7 +195,7 @@ export default function StadiumGuidePlacesRuntime({
                   <Button
                     size="sm"
                     variant="outline"
-                    className="text-red-600 border-red-300 hover:bg-red-50 dark:bg-transparent dark:text-red-200 dark:border-red-400/30 dark:hover:bg-red-400/10"
+                    className="text-red-700 border-red-300 hover:bg-red-50 dark:bg-transparent dark:text-red-200 dark:border-red-400/30 dark:hover:text-red-200 dark:hover:bg-red-400/10"
                     onClick={retryPlaces}
                     data-testid={testId ? `${testId}-retry` : undefined}
                   >
@@ -246,7 +247,7 @@ export default function StadiumGuidePlacesRuntime({
                         >
                           <div className="flex items-center gap-2 mb-1">
                             <Icon className="w-5 h-5 flex-shrink-0" style={{ color: placeAccent }} />
-                            <h4 className="dark:text-white text-balance" style={{ fontWeight: 700 }}>{place.name}</h4>
+                            <h4 className="min-w-0 break-keep [overflow-wrap:anywhere] dark:text-white text-balance" style={{ fontWeight: 700 }}>{place.name}</h4>
                           </div>
                           {placeDescription ? (
                             <p className={`text-gray-600 dark:text-white text-sm mb-1 text-balance ${isExpanded ? '' : 'line-clamp-1 sm:line-clamp-none'}`} style={{ color: mutedColor }}>
@@ -273,7 +274,7 @@ export default function StadiumGuidePlacesRuntime({
 
                         <div className="flex flex-col items-center gap-2 flex-shrink-0">
                           <ChevronDownIcon
-                            className={`w-4 h-4 text-gray-400 transition-transform sm:hidden ${isExpanded ? 'rotate-180' : ''}`}
+                            className={`w-4 h-4 text-gray-500 dark:text-gray-400 transition-transform sm:hidden ${isExpanded ? 'rotate-180' : ''}`}
                           />
                           {typeof place.rating === 'number' ? (
                             <div className="flex items-center gap-1">
