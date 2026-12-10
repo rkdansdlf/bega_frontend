@@ -26,6 +26,46 @@ test('unsafe markdown links are rendered as text, not href attributes', () => {
   assert.match(html, /click me \(javascript:alert\)/);
 });
 
+test('inline code nested in a safe link is restored inside the anchor', () => {
+  assert.equal(
+    renderMarkdownToHtml('[label `code`](https://example.com)'),
+    '<p><a href="https://example.com" target="_blank" rel="noreferrer">label <code>code</code></a></p>',
+  );
+});
+
+test('bold text inside a safe link label is rendered as strong inside the anchor', () => {
+  assert.equal(
+    renderMarkdownToHtml('[see **bold** label](https://example.com)'),
+    '<p><a href="https://example.com" target="_blank" rel="noreferrer">see <strong>bold</strong> label</a></p>',
+  );
+  assert.equal(
+    renderMarkdownToHtml('**[bold link](https://example.com)** and **plain**'),
+    '<p><strong><a href="https://example.com" target="_blank" rel="noreferrer">bold link</a></strong> and <strong>plain</strong></p>',
+  );
+});
+
+test('bold inside a link label stays escaped and does not leak into the href', () => {
+  const html = renderMarkdownToHtml('[**<img src=x onerror=alert(1)>** `c`](https://example.com/?a=**b**&c=1)');
+
+  assert.doesNotMatch(html, /<img/i);
+  assert.match(html, /<strong>&lt;img src=x onerror=alert\(1\)&gt;<\/strong> <code>c<\/code><\/a>/);
+  assert.match(html, /href="https:\/\/example\.com\/\?a=\*\*b\*\*&amp;c=1"/);
+});
+
+test('inline code HTML is escaped exactly once', () => {
+  assert.equal(
+    renderMarkdownToHtml('`<img src=x onerror=alert(1)>`'),
+    '<p><code>&lt;img src=x onerror=alert(1)&gt;</code></p>',
+  );
+});
+
+test('safe markdown link query parameters are escaped exactly once', () => {
+  assert.equal(
+    renderMarkdownToHtml('[link](https://example.com/?a=1&b=2)'),
+    '<p><a href="https://example.com/?a=1&amp;b=2" target="_blank" rel="noreferrer">link</a></p>',
+  );
+});
+
 test('table and list cells escape event-handler HTML payloads', () => {
   const html = renderMarkdownToHtml([
     '| 지표 | 값 |',
@@ -46,6 +86,55 @@ test('code block language is escaped before becoming an attribute', () => {
 
   assert.doesNotMatch(html, /data-language="[^"]*"\s+onmouseover=/i);
   assert.match(html, /data-language="js&quot; onmouseover=&quot;alert"/);
+});
+
+test('literal markdown token-like text is not replaced by a later inline code token', () => {
+  assert.equal(
+    renderMarkdownToHtml('___MD_TOKEN_0___ `code`'),
+    '<p>___MD_TOKEN_0___ <code>code</code></p>',
+  );
+});
+
+test('literal internal token prefix is escaped before generated tokens are inserted', () => {
+  assert.equal(
+    renderMarkdownToHtml('&__MD_TOKEN_0000000___ `code`'),
+    '<p>&amp;__MD_TOKEN_0000000___ <code>code</code></p>',
+  );
+});
+
+test('long literal token prefixes avoid repeated source checks and token split passes', () => {
+  const markerText = `${'_'.repeat(12)}MD_TOKEN_`;
+  const markdown = `${markerText} \`first\` \`second\``;
+  const originalIncludes = String.prototype.includes;
+  const originalSplit = String.prototype.split;
+  let sourceIncludesCalls = 0;
+  let tokenSplitCalls = 0;
+  let html = '';
+
+  String.prototype.includes = function includes(searchString, position) {
+    if (String(this) === markdown) sourceIncludesCalls += 1;
+    return originalIncludes.call(this, searchString, position);
+  };
+  String.prototype.split = function split(separator, limit) {
+    if (typeof separator === 'string' && /^(?:_+MD_TOKEN_\d+___|&__MD_TOKEN_[0-9a-z]{7}___)$/.test(separator)) {
+      tokenSplitCalls += 1;
+    }
+    return Reflect.apply(originalSplit, this, [separator, limit]) as string[];
+  };
+
+  try {
+    html = renderMarkdownToHtml(markdown);
+  } finally {
+    String.prototype.includes = originalIncludes;
+    String.prototype.split = originalSplit;
+  }
+
+  assert.equal(html, `<p>${markerText} <code>first</code> <code>second</code></p>`);
+  assert.ok(sourceIncludesCalls <= 1, `expected at most one source includes call, got ${sourceIncludesCalls}`);
+  assert.ok(
+    tokenSplitCalls <= 1,
+    `expected at most one token split call, got ${tokenSplitCalls}`,
+  );
 });
 
 test('headingLevelOffset moves heading levels up and keeps the original look through a class', () => {

@@ -1,10 +1,10 @@
-import { formatDateForAPI } from './home';
+import { getKstDateKey } from './kstDate';
 
 export type NavbarNavItemId = 'cheer' | 'stadium' | 'prediction' | 'mate';
 
 export const buildNavbarNavPath = (id: NavbarNavItemId, today: Date = new Date()): string => {
   if (id === 'prediction') {
-    return `/prediction?date=${encodeURIComponent(formatDateForAPI(today))}`;
+    return `/prediction?date=${encodeURIComponent(getKstDateKey(today))}`;
   }
 
   return `/${id}`;

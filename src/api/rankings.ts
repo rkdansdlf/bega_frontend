@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query';
 import type { Ranking, RankingSnapshot } from '../types/home';
-import { formatDateForAPI } from '../utils/home';
+import { getKstDateKey } from '../utils/kstDate';
 import type { OpenApiResponseBody } from './openapiTypes';
 import { publicGet } from './publicClient';
 
@@ -33,13 +33,10 @@ const inferRankingSeasonYear = (options: FetchRankingSnapshotOptions): number =>
   }
 
   if (options.date) {
-    const parsed = new Date(options.date);
-    if (!Number.isNaN(parsed.getTime())) {
-      return parsed.getFullYear();
-    }
+    return Number(getKstDateKey(options.date).slice(0, 4));
   }
 
-  return new Date().getFullYear();
+  return Number(getKstDateKey().slice(0, 4));
 };
 
 const normalizeRankingSnapshot = (
@@ -79,7 +76,7 @@ export const fetchRankingSnapshot = async (
 
   const params: Record<string, string | number> = {};
   if (options.date) {
-    params.date = formatDateForAPI(options.date);
+    params.date = getKstDateKey(options.date);
   }
 
   const data = await publicGet<RankingSnapshotWireResponse>('/kbo/rankings/snapshot', {
@@ -93,7 +90,7 @@ export const fetchRankingSnapshot = async (
 export const getRankingSnapshotQueryOptions = (
   options: FetchRankingSnapshotOptions = {},
 ) => {
-  const dateKey = options.date ? formatDateForAPI(options.date) : 'today';
+  const dateKey = options.date ? getKstDateKey(options.date) : 'today';
 
   return {
     queryKey: RANKING_SNAPSHOT_QUERY_KEY(dateKey, options.seasonYear),

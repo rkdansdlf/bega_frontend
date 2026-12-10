@@ -19,6 +19,7 @@ import {
     type LeagueTab,
 } from '../utils/homeScheduleClassification';
 import { cacheLeagueStartDates, formatDateForAPI, getFallbackLeagueStartDates } from '../utils/home';
+import { getKstDateKey } from '../utils/kstDate';
 import { readTimedMapValue, writeTimedMapValue } from '../utils/expiredMapEntries';
 import { groupGamesBySourceDate, summarizeHomeLeagueGames } from '../utils/homeGameGrouping';
 import {
@@ -193,9 +194,7 @@ type HomeScopedNavigationState = {
 const homeBootstrapCache = new Map<string, { data: HomeBootstrapData; updatedAt: number }>();
 
 const getTodayMidday = () => {
-    const today = new Date();
-    today.setHours(12, 0, 0, 0);
-    return today;
+    return toLocalMiddayDate(getKstDateKey());
 };
 
 const readCachedHomeBootstrap = (date: Date): HomeBootstrapData | null => {

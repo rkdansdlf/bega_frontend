@@ -2,6 +2,7 @@ import { AdminBadge } from './AdminPanelPrimitives';
 import { TEAM_DATA } from '../../constants/teams';
 import type { AdminOffseasonMovement } from '../../types/admin';
 import { formatDate } from '../../utils/formatters';
+import { sanitizeExternalUrl } from '../../utils/safeExternalUrl';
 import { AdminEditIcon, AdminLinkIcon } from './AdminDetailIcons';
 import TeamLogo from '../TeamLogo';
 import { Button } from '../ui/button';
@@ -184,7 +185,9 @@ export default function OffseasonMovementAdminResultsRuntime({
               </TableRow>
             </TableHeader>
             <TableBody>
-              {filteredMovements.map((movement) => (
+              {filteredMovements.map((movement) => {
+                const sourceUrl = sanitizeExternalUrl(movement.sourceUrl);
+                return (
                   <TableRow
                     key={movement.id}
                     data-testid={`admin-offseason-row-${movement.id}`}
@@ -244,9 +247,9 @@ export default function OffseasonMovementAdminResultsRuntime({
                     <TableCell className="w-[140px] max-w-[140px]">
                       <div className="space-y-1 text-caption">
                         <p title={movement.sourceLabel || '-'} className="truncate text-slate-200">{movement.sourceLabel || '-'}</p>
-                        {movement.sourceUrl ? (
+                        {sourceUrl ? (
                           <a
-                            href={movement.sourceUrl}
+                            href={sourceUrl}
                             target="_blank"
                             rel="noreferrer"
                             data-testid={`admin-offseason-source-${movement.id}`}
@@ -290,7 +293,8 @@ export default function OffseasonMovementAdminResultsRuntime({
                       </div>
                     </TableCell>
                   </TableRow>
-              ))}
+                );
+              })}
             </TableBody>
           </Table>
         </div>

@@ -9,6 +9,7 @@ import AdminRoute, { resolveAdminRouteAccess } from './AdminRoute';
 test('admin route resolves every declared permission without losing the requested location', () => {
   assert.deepEqual(resolveAdminRouteAccess({
     currentLocation: '/admin?tab=ai#release',
+    isAuthLoading: false,
     isLoggedIn: false,
   }), {
     kind: 'redirect',
@@ -16,6 +17,12 @@ test('admin route resolves every declared permission without losing the requeste
   });
   assert.deepEqual(resolveAdminRouteAccess({
     currentLocation: '/admin',
+    isLoggedIn: false,
+    isAuthLoading: true,
+  }), { kind: 'loading' });
+  assert.deepEqual(resolveAdminRouteAccess({
+    currentLocation: '/admin',
+    isAuthLoading: false,
     isLoggedIn: true,
     userRole: 'ROLE_USER',
   }), {
@@ -24,14 +31,25 @@ test('admin route resolves every declared permission without losing the requeste
   });
   assert.deepEqual(resolveAdminRouteAccess({
     currentLocation: '/admin',
+    isAuthLoading: false,
     isLoggedIn: true,
     userRole: 'ROLE_ADMIN',
   }), { kind: 'allow' });
   assert.deepEqual(resolveAdminRouteAccess({
     currentLocation: '/admin',
+    isAuthLoading: false,
     isLoggedIn: true,
     userRole: 'ROLE_SUPER_ADMIN',
   }), { kind: 'allow' });
+});
+
+test('admin route stays in loading while a persisted session bootstrap is pending', () => {
+  assert.deepEqual(resolveAdminRouteAccess({
+    currentLocation: '/admin',
+    isAuthLoading: false,
+    isLoggedIn: false,
+    shouldAttemptBootstrap: true,
+  }), { kind: 'loading' });
 });
 
 test('admin route exposes an injected outlet only for an authorized deterministic state', () => {
@@ -41,7 +59,7 @@ test('admin route exposes an injected outlet only for an authorized deterministi
         <Route
           element={(
             <AdminRoute
-              accessOverride={{ isLoggedIn: true, userRole: 'ROLE_ADMIN' }}
+              accessOverride={{ isAuthLoading: false, isLoggedIn: true, userRole: 'ROLE_ADMIN' }}
               outletOverride={<div data-testid="admin-route-outlet">관리자 화면</div>}
             />
           )}
@@ -55,6 +73,29 @@ test('admin route exposes an injected outlet only for an authorized deterministi
   assert.match(html, /data-testid="admin-route-outlet"/);
   assert.match(html, /관리자 화면/);
   assert.doesNotMatch(html, /실제 outlet/);
+});
+
+test('admin route keeps the requested page visible while authentication is bootstrapping', () => {
+  const html = renderToStaticMarkup(
+    <MemoryRouter initialEntries={['/admin']}>
+      <Routes>
+        <Route
+          element={(
+            <AdminRoute
+              accessOverride={{ isAuthLoading: true, isLoggedIn: false }}
+              outletOverride={<div data-testid="admin-route-outlet">관리자 화면</div>}
+            />
+          )}
+        >
+          <Route path="/admin" element={<div>실제 outlet</div>} />
+        </Route>
+      </Routes>
+    </MemoryRouter>,
+  );
+
+  assert.match(html, /관리자 권한을 확인하고 있습니다/);
+  assert.doesNotMatch(html, /실제 outlet/);
+  assert.doesNotMatch(html, /login\?redirect/);
 });
 
 test('AppRoutes keeps the admin page behind the lazy admin guard', async () => {

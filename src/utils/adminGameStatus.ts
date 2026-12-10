@@ -4,6 +4,7 @@ import type {
   AdminNonCanonicalCleanupTrackerStatus,
   AdminNonCanonicalGame,
 } from '../types/admin';
+import { getKstDateKey } from './kstDate';
 
 export type {
   AdminNonCanonicalCleanupTrackerRecord,
@@ -34,14 +35,14 @@ export interface AdminNonCanonicalCleanupClosureSync {
 
 const NON_CANONICAL_CLEANUP_TRACKER_STORAGE_KEY = 'admin-game-status-non-canonical-tracker:v1';
 
-export const formatInputDate = (date = new Date()) =>
-  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+export const formatInputDate = (date = new Date()) => getKstDateKey(date);
 
 export const shiftInputDate = (dateText: string, offsetDays: number) => {
   const [year, month, day] = dateText.split('-').map((value) => Number.parseInt(value, 10));
-  const shiftedDate = new Date(year, month - 1, day);
-  shiftedDate.setDate(shiftedDate.getDate() + offsetDays);
-  return formatInputDate(shiftedDate);
+  const shiftedDate = new Date(0);
+  shiftedDate.setUTCFullYear(year, month - 1, day + offsetDays);
+  shiftedDate.setUTCHours(0, 0, 0, 0);
+  return `${shiftedDate.getUTCFullYear()}-${String(shiftedDate.getUTCMonth() + 1).padStart(2, '0')}-${String(shiftedDate.getUTCDate()).padStart(2, '0')}`;
 };
 
 const formatRangeLabel = (startDate: string, endDate?: string) =>

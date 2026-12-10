@@ -1,13 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 
 import { getMatePartyListQueryOptions } from '../hooks/mateQueryOptions';
-
-const todayDateString = () => {
-  const d = new Date();
-  const month = `${d.getMonth() + 1}`.padStart(2, '0');
-  const day = `${d.getDate()}`.padStart(2, '0');
-  return `${d.getFullYear()}-${month}-${day}`;
-};
+import { getMateMinGameDate } from '../utils/mateDateLabels';
 
 /**
  * 헤더 "오늘 N건 모집 중" 배지. 오늘 PENDING 파티 수(totalElements)만 size=1로 조회.
@@ -25,7 +19,7 @@ export default function MateTodayCountBadge({
   const { data } = useQuery({
     ...getMatePartyListQueryOptions({
       status: 'PENDING',
-      gameDate: todayDateString(),
+      gameDate: getMateMinGameDate(),
       page: 0,
       size: 1,
     }),

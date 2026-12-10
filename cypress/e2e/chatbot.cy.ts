@@ -78,6 +78,7 @@ let messagesBySession: Record<number, StoredChatMessageRecord[]>;
 let nextSessionId: number;
 let nextMessageId: number;
 let timestampCursor: number;
+let nextCancelledAssistantSaveDelayMs: number;
 
 const chatSessionsPattern = /\/ai\/chat\/sessions(?:\?.*)?$/;
 const chatSessionDeletePattern = /\/ai\/chat\/sessions\/\d+(?:\?.*)?$/;
@@ -348,7 +349,14 @@ const registerChatPersistenceMocks = () => {
         upsertSessionSummary(sessionId);
         nextMessageId += 1;
 
+        const delay = storedMessage.status === 'CANCELLED'
+            ? nextCancelledAssistantSaveDelayMs
+            : 0;
+        if (delay > 0) {
+            nextCancelledAssistantSaveDelayMs = 0;
+        }
         req.reply({
+            ...(delay > 0 ? { delay } : {}),
             statusCode: 200,
             body: {
                 success: true,
@@ -545,6 +553,7 @@ describe('AI Chatbot', () => {
         nextSessionId = 1000;
         nextMessageId = 5000;
         timestampCursor = 0;
+        nextCancelledAssistantSaveDelayMs = 0;
     });
 
     describe('Guest gating', () => {
@@ -591,6 +600,65 @@ describe('AI Chatbot', () => {
 
             cy.wait('@sendMessage', { timeout: 15000 });
             cy.contains('Hello! I am the KBO AI Assistant.', { timeout: 10000 }).should('be.visible');
+        });
+
+        it('keeps untrusted assistant markup inert in the rendered transcript', () => {
+            const prompt = 'check markdown rendering';
+            const untrustedMarkdown = [
+                `<svg onload="document.documentElement.dataset.markdownXss='1'"><circle></circle></svg>`,
+                '[unsafe link](javascript:alert(1))',
+            ].join('\n');
+
+            cy.intercept('POST', '**/ai/chat/stream*', {
+                statusCode: 200,
+                headers: {
+                    'content-type': 'text/event-stream', 'X-AI-Event-Version': '2',
+                },
+                body: buildSseBody({ delta: untrustedMarkdown }),
+            }).as('untrustedMarkdownReply');
+
+            openChatbotAndWaitForGreeting();
+            typeAndSend(prompt);
+
+            cy.wait('@untrustedMarkdownReply', { timeout: 15000 });
+            cy.wait('@saveAssistantChatMessage');
+
+            const renderedReply = cy.get('[aria-label="대화 내용"] .prose').last();
+            renderedReply.should('contain.text', '<svg');
+            renderedReply.should('contain.text', 'javascript:alert(1)');
+            renderedReply.find('svg, a[href^="javascript:"]').should('not.exist');
+            cy.document().its('documentElement.dataset.markdownXss').should('be.undefined');
+        });
+
+        it('preserves literal marker text and inline code nested in a safe link', () => {
+            const prompt = 'check literal markdown token rendering';
+            const reply = '___MD_TOKEN_0___ `code` [label `nested`](https://example.com)';
+
+            cy.intercept('POST', '**/ai/chat/stream*', {
+                statusCode: 200,
+                headers: {
+                    'content-type': 'text/event-stream', 'X-AI-Event-Version': '2',
+                },
+                body: buildSseBody({ delta: reply }),
+            }).as('literalMarkdownTokenReply');
+
+            openChatbotAndWaitForGreeting();
+            typeAndSend(prompt);
+
+            cy.wait('@literalMarkdownTokenReply', { timeout: 15000 });
+            cy.wait('@saveAssistantChatMessage');
+
+            cy.get('[aria-label="대화 내용"] .prose').last().then(($renderedReply) => {
+                const $codes = $renderedReply.find('code');
+                const $link = $renderedReply.find('a[href^="https://example.com"]');
+
+                expect($renderedReply.text()).to.contain('___MD_TOKEN_0___ code');
+                expect($codes).to.have.length(2);
+                expect($codes.eq(0).text()).to.equal('code');
+                expect($link.text()).to.contain('label nested');
+                expect($link.find('code')).to.have.length(1);
+                expect($link.find('code').text()).to.equal('nested');
+            });
         });
 
         it('saves and answers a message once when it is submitted twice before the save completes', () => {
@@ -795,6 +863,76 @@ describe('AI Chatbot', () => {
             cy.get('[aria-label="대화 내용"]').invoke('text')
                 .should('include', secondReply)
                 .and('not.include', firstReply);
+        });
+
+        it('does not show a cancelled response from the previous session after switching sessions', () => {
+            const firstQuestion = '첫 번째 대화 질문';
+            const secondQuestion = '두 번째 대화 질문';
+            const standardReply = 'Hello! I am the KBO AI Assistant.';
+            const slowQuestion = '세션 전환 중 취소할 질문';
+            const staleReply = '세션 전환 뒤 늦게 저장된 취소 응답';
+            let slowStreamRequestObserved = false;
+
+            openChatbotAndWaitForGreeting();
+            typeAndSend(firstQuestion, true);
+            cy.wait('@sendMessage');
+            cy.wait('@saveAssistantChatMessage');
+            cy.contains(standardReply).should('be.visible');
+
+            openHistoryTab();
+            cy.getBySel('chatbot-history-new-session').click();
+            cy.wait('@createChatSession');
+            typeAndSend(secondQuestion);
+            cy.wait('@sendMessage');
+            cy.wait('@saveAssistantChatMessage');
+            cy.contains(standardReply).should('be.visible');
+
+            cy.intercept({
+                method: 'POST',
+                url: '**/ai/chat/stream*',
+                times: 1,
+            }, (req) => {
+                if (String(req.body?.question || '') !== slowQuestion) {
+                    req.continue();
+                    return;
+                }
+
+                slowStreamRequestObserved = true;
+                req.reply({
+                    delay: 15000,
+                    statusCode: 200,
+                    headers: {
+                        'content-type': 'text/event-stream', 'X-AI-Event-Version': '2',
+                    },
+                    body: buildSseBody({ delta: staleReply }),
+                });
+            }).as('sessionSwitchStream');
+
+            cy.then(() => {
+                nextCancelledAssistantSaveDelayMs = 5000;
+            });
+            typeAndSend(slowQuestion);
+            cy.get('[data-testid="chatbot-cancel-button"]', { timeout: 10000 }).should('exist');
+            cy.wrap(null).should(() => {
+                expect(slowStreamRequestObserved).to.equal(true);
+            });
+            openHistoryTab();
+            cy.intercept('GET', '**/ai/chat/sessions/1000/messages*').as('getFirstSessionMessages');
+            cy.get('[data-testid="chatbot-history-session-open"][data-session-id="1000"]').click();
+            cy.wait('@getFirstSessionMessages');
+
+            cy.getBySel('chatbot-session-title').should('contain', firstQuestion);
+            getChatTranscript().should('contain.text', firstQuestion);
+            getChatTranscript().should('not.contain.text', staleReply);
+
+            cy.wait('@saveAssistantChatMessage').then(({ request }) => {
+                expect(request.body.status).to.equal('CANCELLED');
+                expect(request.url).to.include('/1001/messages/assistant');
+            });
+
+            getChatTranscript().should('contain.text', standardReply);
+            getChatTranscript().should('not.contain.text', '응답을 취소했습니다.');
+            getChatTranscript().should('not.contain.text', '응답 취소됨');
         });
 
         it('favorites an answer, reuses the saved prompt, reopens the original session, and removes the favorite', () => {

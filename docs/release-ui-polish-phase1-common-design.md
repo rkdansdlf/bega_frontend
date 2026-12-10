@@ -28,7 +28,7 @@ Guard added: [state-contracts.test.tsx](../components/ui/state-contracts.test.ts
 
 Already fixed by the other session and verified present here: `bg-input-background` → `bg-background` (renders the same white, now a real token), `bg-[#173b34]` → `bg-primary-deep`, shared `button-styles.ts`.
 
-## Not fixed — exceptions with evidence
+## Follow-up findings and evidence
 
 | ID | Finding | Why not now |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ All run in the isolated worktree (`node_modules` cloned). Baseline = `cadaa985` 
 | `uiux:policy:check`, `visual-qa:inventory:check`, `visual-qa:skeleton:check` | pass / 3 unclassified (pre-existing, per the other audit) / 0 missing. |
 | Browser rendering | Real components + real `index.css` on a Vite dev server, light and dark, 800px and 320px: [before](qa/release-ui-polish-phase1/before-desktop-light-dark.jpg), [after](qa/release-ui-polish-phase1/after-desktop-light-dark.jpg), [after alerts/badges](qa/release-ui-polish-phase1/after-desktop-alerts-badges.jpg), [after 320px](qa/release-ui-polish-phase1/after-320px-light.jpg). Real-route Alert on `/mate/create`: [identical before/after](qa/release-ui-polish-phase1/real-route-mate-create-alert-before-and-after-identical.png) (also `/mate/1/chat`, light and dark). StatusBadge unchanged. |
 
-## Status: Phase 1 complete — all required gates pass; deferred items (X-1…X-8) are intentionally left for a separately scoped next phase
+## Status: Phase 1 implementation complete — release verification remained incomplete in this recorded run
 
 1. `test:unit` — **resolved** in follow-up commits (test-only; see the verification table):
    - `privateClient`/`publicClient` (11 tests): **fixed**. Root cause: `AbortSignal.timeout()` timers are unref'd, so the deadline tests left the event loop idle and the runner cancelled them and every later test in the file. The two tests now hold a ref'd keep-alive timer (test-only change).
@@ -73,3 +73,55 @@ All run in the isolated worktree (`node_modules` cloned). Baseline = `cadaa985` 
 ## Merging with the Codex branch
 
 `input.tsx`, `textarea.tsx`, `button-styles.ts`, `index.css` and one assertion in `design-tokens.test.tsx` are also touched by that branch; its test asserted the literal dead string `aria-invalid:border-destructive` and is updated here. Expect small textual conflicts only.
+
+## Independent re-audit — 2026-12-01
+
+This section supersedes the older verification snapshot above for the current working tree; historical run results remain unchanged.
+
+| Finding | Independent result |
+| --- | --- |
+| UI-1 | VERIFIED |
+| UI-2 | VERIFIED |
+| UI-3 | VERIFIED |
+| UI-4 | VERIFIED |
+| X-1 | VERIFIED |
+| X-2 | VERIFIED |
+| X-3 | VERIFIED |
+| X-4 | VERIFIED |
+| X-5 | VERIFIED |
+| X-6 | PARTIAL — current contrast regressions checked here pass, but destructive brand-color sign-off remains open. The `NoticePageRuntime` orange-text pointer in the old note is stale: that file currently uses red error text. |
+| X-7 | VERIFIED / SUPERSEDED — the unmounted legacy component was removed. |
+| X-8 | VERIFIED / SUPERSEDED — the unmounted legacy component was removed. |
+| DS-001 | VERIFIED |
+| DS-002 | VERIFIED |
+| DS-003 | VERIFIED |
+| DS-004 | VERIFIED |
+| DS-005 | VERIFIED |
+| DS-006 | VERIFIED |
+| DS-007 | VERIFIED |
+| DS-008 | VERIFIED |
+| DS-009 | VERIFIED |
+| DS-010 | VERIFIED |
+
+The source review found two remaining low-contrast orange labels in the Daejeon and Sajik seat-map debug overlays (`text-orange-600` on a mostly white overlay). They now use `text-orange-700`; `colorContrastSafeguards.test.ts` pins both source contracts and the WCAG AA color pairs. The production error fallback test in `prediction.cy.ts` also expected obsolete weather copy and a retired button label; it now checks the current `PredictionMatchesErrorView` copy and action names, matching the component and its unit test. No product error handling was suppressed.
+
+The independent security review also confirmed that password-reset email URLs previously put bearer tokens in the query string. New emails now put the encoded token in the URL fragment. The frontend reads both fragment links and legacy query links; `theme-init.js` stages and removes either token before the application module loads, and same-origin bootstrap resources use `no-referrer`. The reset hook consumes the staged token in an effect so React Strict Mode's repeated initializer does not lose it, and it remains safe during server rendering. Legacy query support is retained for existing links; the initial document request still contains the old query token, so edge access-log handling was not verified here.
+
+| Verification | Current result |
+| --- | --- |
+| `npm run test:unit` | 2,581 / 2,581 passed after the final token handoff changes. |
+| `npm run test:seo` | 63 / 63 passed. |
+| `npm run build` | Passed; 5,769 modules, all 153 bundle budgets, 19 indexable routes and 2 performance-only routes prerendered. Sitemap has 19 unique URLs, including 9 configured stadium detail pages. |
+| `npm run seo:check` | Passed. |
+| Cypress prediction specs | 95 / 95 passed across Home-to-Prediction (5), Coach Briefing (22), Lazy Load (17), and Prediction (51). One stale Vite process initially failed to serve lazy modules; the affected tests passed after a fresh forced re-optimization. |
+| Cypress auth spec | 27 / 27 passed, including fragment-token reset, legacy query-token reset, address-bar cleanup and Referer checks for same-origin boot resources. Initial runs exposed and drove fixes for Strict Mode token consumption and app-entry referrer leakage. |
+| Password reset backend tests | 3 / 3 selected `EmailServiceTest` methods passed for redirect sanitation and fragment-token encoding. |
+| Cypress visual specs | Landing 30 / 30, Cheer 1 / 1, Mate detail 16 / 16, Stadium 9 / 9 passed; desktop/mobile or light/dark screenshots were reviewed for the captured states. |
+| UI policy and inventory | `uiux-policy-check` passed; exact inventory reports 2,131 symbols in 520 files with 0 unclassified, stale, provisional, or parse-error entries. Coverage contract is valid for 2 browsers, 18 viewports and 4 state axes. |
+| Baseball-data policy / diff | Passed / `git diff --check` passed. |
+
+This does not complete repository-wide visual verification. `docs/VISUAL_QA.md` and `contracts/visual-qa-coverage-v1.json` still record 449 / 1,010 registered visual components, 561 pending and `fullGuaranteeActive: false`; browser-environment execution, final coverage audit and other enforcement stages remain pending. The removed Cypress retry helper contained no assertions, but it did remove two CI run-mode retries that had been added for previously documented slow-runner timing flakes. These local runs passed without retries; the CI runner was not available for this re-audit, so CI flake rate remains unverified. `api:types:check` also remains failed: generated frontend OpenAPI types contain report-evidence-retention operations that are absent from the checked-in backend OpenAPI contract, and no active frontend feature code uses those generated operations. Contract ownership remains unresolved.
+
+## Principal frontend review verdict — REQUEST CHANGES
+
+The inspected diffs, sampled browser screens and final regression runs show no remaining confirmed UI regression in the reviewed paths. Approval is withheld because repository-wide Visual QA remains incomplete (561 pending), `api:types:check` still detects generated-contract drift, X-6 has no design sign-off, and CI flake behavior after removing retries is unverified. No obvious AI-slop pattern or BEGA identity drift appeared in the sampled Landing, Cheer, Mate detail and Stadium renders; this does not cover the pending component/state matrix.

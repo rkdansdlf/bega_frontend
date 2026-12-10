@@ -115,6 +115,13 @@ test('session cleanup removes private query families and resets account-owned no
     PRIVATE_QUERY_KEYS.dmMessages(77, viewerA),
     PRIVATE_QUERY_KEYS.cheerBookmarks(viewerA),
     PRIVATE_QUERY_KEYS.cheerMyPosts({ size: 10 }, viewerA),
+    ['cheer-post', 44] as const,
+    ['cheer-posts', 'popular', 'all', 'default'] as const,
+    ['cheer-posts', 'search', 'bega', 'default'] as const,
+    ['cheer', 'posts', { page: 0 }] as const,
+    ['cheer', 'search', { q: 'bega' }] as const,
+    ['cheer', 'hot', 'HYBRID'] as const,
+    ['cheer-hot', 'HYBRID'] as const,
   ];
   keys.forEach((key) => sharedQueryClient.setQueryData(key, { owner: 'A' }));
   useNotificationStore.getState().setNotifications([{

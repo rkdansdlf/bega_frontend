@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useMemo, type ReactElement } from 'react';
 import type { ReactNode } from 'react';
 
 import type { Game, VoteTeam } from '../../types/prediction';
-import { useTodayKey } from '../../hooks/useTodayKey';
+import { useKstTodayKey } from '../../hooks/useKstTodayKey';
 import { buildPredictionRecoveryPath } from '../../utils/predictionDeepLink';
 import {
   hasPredictionAdditionalPastMatches,
@@ -94,7 +94,7 @@ export default function PredictionMatchInteractiveContentRuntime({
     return <>{visualQaRuntimeOverride}</>;
   }
 
-  const todayKey = useTodayKey();
+  const todayKey = useKstTodayKey();
   const predictionRecoveryPath = buildPredictionRecoveryPath({
     currentDate,
     currentGameId,

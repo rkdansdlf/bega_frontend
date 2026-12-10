@@ -109,7 +109,6 @@ import {
 } from '../components/StadiumSeatMapStates';
 import { MyPageTicketIcon } from '../components/mypage/MyPageFlowIcons';
 import PredictionMatchTabEmptyState from '../components/prediction/PredictionMatchTabEmptyState';
-import { PRIVATE_QUERY_KEYS } from '../utils/privateQueryKeys';
 import { getViewerQueryScope } from '../utils/viewerQueryScope';
 import type { SeatViewDirectUploadVisualQaStateOverride } from '../components/stadiumSeatMap/SeatViewDirectUploadModal';
 import type { SeatMapFilterGroup } from '../components/stadiumSeatMap/seatMapCommonTypes';
@@ -24722,7 +24721,7 @@ const resolveConfirmDialogRendererAdapter = (
         actionButtons.push(
           { key: 'chat', label: actionLabel('chat', '채팅방 입장'), onClick: noop, variant: 'outline', className: 'w-full h-12 border-primary text-primary' },
           { key: 'checkin', label: actionLabel('checkin', '체크인 페이지'), onClick: noop, variant: 'outline', className: 'w-full h-12 border-[#5b21b6] text-violet-800' },
-          { key: 'sale', label: actionLabel('sale', '판매 전환'), onClick: noop, variant: 'outline', className: 'w-full h-12 border-orange-400 text-orange-600' },
+          { key: 'sale', label: actionLabel('sale', '판매 전환'), onClick: noop, variant: 'outline', className: 'w-full h-12 border-orange-600 text-orange-700' },
         );
       }
     } else if (isApproved) {

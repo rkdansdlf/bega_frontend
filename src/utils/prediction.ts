@@ -2,6 +2,7 @@
 import { Game, GameDetail, DateGames } from '../types/prediction';
 import { DAYS_OF_WEEK } from '../constants/prediction';
 import { TEAM_DATA } from '../constants/teams';
+import { getKstDateKey, getKstTomorrowDateKey } from './kstDate';
 import {
   COACH_BRIEFING_DISPLAY_MESSAGE,
   COACH_BRIEFING_DISPLAY_TITLE,
@@ -626,25 +627,12 @@ export const formatDate = (dateString: string): string => {
 /**
  * 오늘 날짜 문자열 (YYYY-MM-DD) - 로컬 시간 기준 (KST)
  */
-export const getTodayString = (): string => {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
-};
+export const getTodayString = (now: Date = new Date()): string => getKstDateKey(now);
 
 /**
  * 내일 날짜 문자열 (YYYY-MM-DD) - 로컬 시간 기준 (KST)
  */
-export const getTomorrowString = (): string => {
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  const y = tomorrow.getFullYear();
-  const m = String(tomorrow.getMonth() + 1).padStart(2, '0');
-  const d = String(tomorrow.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
-};
+export const getTomorrowString = (now: Date = new Date()): string => getKstTomorrowDateKey(now);
 
 /**
  * 투표 정확도 계산

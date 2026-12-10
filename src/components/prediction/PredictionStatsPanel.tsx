@@ -145,7 +145,7 @@ export default function PredictionStatsPanel({
             </div>
 
             <div className="min-w-0 rounded-xl border border-slate-100 bg-slate-50/70 px-3 py-2.5 text-left dark:border-border dark:bg-secondary/40 sm:border-none sm:bg-transparent sm:px-0 sm:py-0">
-              <div className="flex items-center gap-1 text-orange-600 dark:text-orange-500">
+              <div className="flex items-center gap-1 text-orange-700 dark:text-orange-400">
                 <PredictionFlameIcon className="w-3.5 h-3.5" />
                 <span className="text-body sm:text-body font-bold">연속 적중</span>
               </div>
@@ -153,7 +153,7 @@ export default function PredictionStatsPanel({
                 <span className="text-xl sm:text-2xl font-bold text-orange-600 dark:text-orange-400 tabular-nums leading-none">
                   {predictionStats.streak}
                 </span>
-                <span className="text-body sm:text-body font-bold text-orange-500/70">연</span>
+                <span className="text-body sm:text-body font-bold text-orange-700 dark:text-orange-400">연</span>
               </div>
             </div>
           </div>

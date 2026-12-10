@@ -185,10 +185,17 @@ export default defineConfig({
         requestTimeout: scaledTimeout(10000),
         responseTimeout: scaledTimeout(30000),
         setupNodeEvents(on, config) {
+            config.env.blockExternalNetwork = process.env.KBO_CYPRESS_BLOCK_EXTERNAL_NETWORK === '1';
+
             on('before:browser:launch', (browser, launchOptions) => {
                 if (browser.name === 'electron' && browser.isHeadless) {
                     launchOptions.preferences.width = 1400;
                     launchOptions.preferences.height = 1200;
+                }
+
+                if (browser.name === 'chrome' && process.env.KBO_CYPRESS_BLOCK_EXTERNAL_NETWORK === '1') {
+                    launchOptions.args.push('--disable-background-networking');
+                    launchOptions.args.push('--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1');
                 }
 
                 return launchOptions;
