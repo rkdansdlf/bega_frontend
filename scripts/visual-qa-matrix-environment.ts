@@ -50,12 +50,15 @@ export function assertDesktopEnvironment(environment: MatrixEnvironment, browser
 export function monitorTrustedInput() {
   const target = window as InstrumentedWindow;
   target.__vqaLastTrustedInput = undefined;
-  const record = (mode: TrustedInput) => (event: Event) => {
-    if (event.isTrusted) target.__vqaLastTrustedInput = mode;
-  };
-  document.addEventListener('keydown', record('keyboard'), true);
-  document.addEventListener('pointermove', record('pointer'), true);
-  document.addEventListener('pointerdown', record('pointer'), true);
+  document.addEventListener('keydown', (event) => {
+    if (event.isTrusted) target.__vqaLastTrustedInput = 'keyboard';
+  }, true);
+  document.addEventListener('pointermove', (event) => {
+    if (event.isTrusted) target.__vqaLastTrustedInput = 'pointer';
+  }, true);
+  document.addEventListener('pointerdown', (event) => {
+    if (event.isTrusted) target.__vqaLastTrustedInput = 'pointer';
+  }, true);
 }
 
 export function readDesktopMetrics(): DesktopMetrics {

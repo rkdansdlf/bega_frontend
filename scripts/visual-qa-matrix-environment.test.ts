@@ -3,6 +3,8 @@ import test from 'node:test';
 import {
   assertDesktopEnvironment,
   desktopEnvironmentBlockers,
+  monitorTrustedInput,
+  readDesktopMetrics,
   type MatrixEnvironment,
   type DesktopMetrics,
 } from './visual-qa-matrix-environment';
@@ -46,4 +48,9 @@ test('requested browser settings have to match trusted input and measured media 
   assert.throws(() => assertDesktopEnvironment(environment, 'webkit', { ...metrics, lastTrustedInput: null }), /inputMode/);
   assert.throws(() => assertDesktopEnvironment(environment, 'webkit', { ...metrics, mediaReducedMotion: false }), /motionPreference/);
   assert.throws(() => assertDesktopEnvironment(environment, 'webkit', { ...metrics, safeAreaInsets: [0, 1, 0, 0] }), /safeArea/);
+});
+
+test('browser probes serialize without transpiler helpers', () => {
+  assert.doesNotMatch(monitorTrustedInput.toString(), /__name/);
+  assert.doesNotMatch(readDesktopMetrics.toString(), /__name/);
 });
