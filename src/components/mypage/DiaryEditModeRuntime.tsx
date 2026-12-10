@@ -69,7 +69,7 @@ export interface DiaryEditModeRuntimeProps {
   availableGames: Game[];
   selectedDiary: DiaryEntry | undefined;
   setIsEditMode: (value: boolean) => void;
-  handleDateSelect: (date: Date) => void;
+  handleDateSelect: (date: Date) => void | Promise<void>;
   selectedDate: Date;
   handleSaveDiary: () => void;
   saveMutation: UseMutationResult<unknown, Error, SaveDiaryRequest>;
@@ -527,8 +527,8 @@ export default function DiaryEditModeRuntime({
             variant="outline"
             className="flex-1"
             onClick={() => {
-              setIsEditMode(false);
-              handleDateSelect(selectedDate);
+              // 수정 중인 내용이 있으면 handleDateSelect가 먼저 확인한 뒤 보기 모드로 되돌린다.
+              void handleDateSelect(selectedDate);
             }}
             disabled={saveMutation.isPending || updateMutation.isPending}
           >

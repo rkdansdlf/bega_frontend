@@ -136,6 +136,7 @@ export const useDiaryView = (
 
   const {
     diaryForm,
+    isDirty: isDiaryFormDirtyState,
     resetForm,
     updateForm,
     handlePhotoUpload,
@@ -249,7 +250,28 @@ export const useDiaryView = (
   });
   const effectiveAvailableGames = visualQaStateOverride?.availableGames ?? availableGames;
 
-  const handleDateSelect = (date: Date) => {
+  // 수정 중인 내용이 있을 때 날짜 이동·취소로 입력이 사라지기 전에 한 번 확인한다.
+  const confirmDiscardDiaryChanges = async (): Promise<boolean> => {
+    if (visualQaStateOverride || !isEditMode || !isDiaryFormDirtyState) {
+      return true;
+    }
+    return confirm({
+      title: '작성 중인 내용이 있어요',
+      description: '이동하면 지금 작성한 내용이 저장되지 않고 사라집니다.',
+      confirmLabel: '저장 안 하고 이동',
+      cancelLabel: '계속 작성',
+      variant: 'destructive',
+    });
+  };
+
+  const handleDateSelect = async (date: Date) => {
+    if (!(await confirmDiscardDiaryChanges())) {
+      return;
+    }
+    selectDateImmediately(date);
+  };
+
+  const selectDateImmediately = (date: Date) => {
     setSelectedDate(date);
     setIsEditMode(false);
 

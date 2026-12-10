@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { DiaryFormData, DiaryEntry, SeatViewSourceType } from '../types/diary';
 import { DEFAULT_EMOJI, DEFAULT_EMOJI_NAME } from '../constants/diary';
 import { validateFileSize } from '../utils/diary';
+import { isDiaryFormDirty } from '../utils/diaryFormDirty';
 import { toast } from 'sonner';
 
 export const createInitialDiaryFormData = (): DiaryFormData => ({
@@ -22,33 +23,39 @@ export const createInitialDiaryFormData = (): DiaryFormData => ({
   ticketVerified: false,
 });
 
+const buildDiaryFormFromEntry = (entry?: DiaryEntry): DiaryFormData => {
+  if (!entry) {
+    return createInitialDiaryFormData();
+  }
+  return {
+    type: entry.type || 'attended',
+    emoji: entry.emoji,
+    emojiName: entry.emojiName,
+    winningName: entry.winningName || '',
+    gameId: entry.gameId || 0,
+    memo: entry.memo || '',
+    photos: entry.photos || [],
+    photoStoragePaths: entry.photoStoragePaths || [],
+    photoFiles: [],
+    section: entry.section || '',
+    block: entry.block || '',
+    seatRow: entry.seatRow || '',
+    seatNumber: entry.seatNumber || '',
+    ticketVerificationToken: undefined,
+    ticketVerified: entry.ticketVerified || false,
+  };
+};
+
 export const useDiaryForm = () => {
   const [diaryForm, setDiaryForm] = useState<DiaryFormData>(createInitialDiaryFormData());
+  // resetForm 시점의 값을 기준으로 "수정 중인 내용이 있는지"를 판단한다.
+  const baselineRef = useRef<DiaryFormData>(diaryForm);
 
   // ========== 폼 초기화 ==========
   const resetForm = (entry?: DiaryEntry) => {
-    if (entry) {
-      setDiaryForm({
-        type: entry.type || 'attended',
-        emoji: entry.emoji,
-        emojiName: entry.emojiName,
-        winningName: entry.winningName || '',
-        gameId: entry.gameId || 0,
-        memo: entry.memo || '',
-        photos: entry.photos || [],
-        photoStoragePaths: entry.photoStoragePaths || [],
-        // file: ... (existing code)
-        photoFiles: [],
-        section: entry.section || '',
-        block: entry.block || '',
-        seatRow: entry.seatRow || '',
-        seatNumber: entry.seatNumber || '',
-        ticketVerificationToken: undefined,
-        ticketVerified: entry.ticketVerified || false,
-      });
-    } else {
-      setDiaryForm(createInitialDiaryFormData());
-    }
+    const nextForm = buildDiaryFormFromEntry(entry);
+    baselineRef.current = nextForm;
+    setDiaryForm(nextForm);
   };
 
   // ========== 폼 업데이트 ==========
@@ -132,8 +139,11 @@ export const useDiaryForm = () => {
     return { valid: true };
   };
 
+  const isDirty = isDiaryFormDirty(diaryForm, baselineRef.current);
+
   return {
     diaryForm,
+    isDirty,
     setDiaryForm,
     resetForm,
     updateForm,
