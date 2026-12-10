@@ -32,7 +32,6 @@ import type {
 } from './MateDetailActionSection';
 import type { MateDetailActionDialogsVisualQaStateOverride } from './MateDetailActionDialogs';
 import type { MateDetailInfoSectionsVisualQaStateOverride } from './MateDetailInfoSections';
-import { useConfirmDialog } from './contexts/confirmDialogCore';
 import { useViewerQueryScope } from '../hooks/useViewerQueryScope';
 
 const ReviewDialog = lazy(() => import('./ReviewDialog'));
@@ -127,7 +126,6 @@ export default function MateDetailContentRuntime({
   const visualQaStateOverride = import.meta.env?.PROD === true
     ? undefined
     : requestedVisualQaStateOverride;
-  const { confirm } = useConfirmDialog();
   const queryClient = useQueryClient();
   const viewerScope = useViewerQueryScope();
   const [isCancelling, setIsCancelling] = useState(false);
@@ -174,22 +172,10 @@ export default function MateDetailContentRuntime({
       ? (isApproved ? '경기 하루 전까지 취소 가능' : '승인 전에는 자유 취소 가능')
       : (myApplication?.isRejected ? '거절된 신청입니다' : '상태에 따라 취소가 제한됩니다');
 
-  const handleCancelApplication = async () => {
+  // 사유 선택 창에 정책 안내와 최종 "취소하기" 버튼이 이미 있으므로, 앞에 별도 확인 창을 한 번 더 띄우지 않는다.
+  const handleCancelApplication = () => {
     if (!myApplication || !currentUserId) return;
-    const isApprovedApplication = myApplication.isApproved;
-    const confirmMessage = isApprovedApplication
-      ? '참여를 취소하시겠습니까?\n\n직거래는 당사자 간 채팅 조율 방식이며 플랫폼 결제/환불이 적용되지 않습니다.\n취소는 경기 하루 전까지만 가능합니다.'
-      : '신청을 취소하시겠습니까?\n\n직거래는 당사자 간 채팅 조율 방식이며 플랫폼 결제/환불이 적용되지 않습니다.';
-
-    const confirmed = await confirm({
-      title: isApprovedApplication ? '참여 취소' : '신청 취소',
-      description: confirmMessage,
-      confirmLabel: '취소하기',
-      variant: 'destructive',
-    });
-    if (!confirmed) return;
-
-    setSelectedCancelReason(isApprovedApplication ? 'BUYER_CHANGED_MIND' : 'OTHER');
+    setSelectedCancelReason(myApplication.isApproved ? 'BUYER_CHANGED_MIND' : 'OTHER');
     setCancelMemo('');
     setShowCancelDialog(true);
   };
@@ -345,6 +331,20 @@ export default function MateDetailContentRuntime({
         detail: '다른 파티를 찾아보거나 목록으로 돌아갈 수 있습니다.',
       };
     }
+    if (party.status !== 'PENDING' && party.status !== 'SELLING') {
+      const closedTitle = party.status === 'COMPLETED'
+        ? '이미 끝난 파티입니다.'
+        : party.status === 'FAILED'
+          ? '성사되지 않은 파티입니다.'
+          : party.status === 'SOLD'
+            ? '판매가 완료된 티켓입니다.'
+            : '모집이 마감된 파티입니다.';
+      return {
+        eyebrow: '모집 종료',
+        title: closedTitle,
+        detail: '비슷한 조건의 다른 파티를 찾아보세요.',
+      };
+    }
     if (party.status === 'SELLING') {
       return {
         eyebrow: '지금 구매 가능',
@@ -445,6 +445,14 @@ export default function MateDetailContentRuntime({
       label: party.status === 'SELLING' ? '직거래 신청하기' : '참여하기',
       onClick: onApply,
       className: 'w-full h-14 text-xl font-bold text-white shadow-xl hover:shadow-2xl hover:bg-primary-hover transition-all bg-primary',
+    });
+  } else {
+    actionButtons.push({
+      key: 'back',
+      label: '비슷한 파티 보기',
+      onClick: onBrowsePartyList,
+      variant: 'outline',
+      className: 'w-full h-12 border-primary text-primary hover:bg-primary/10',
     });
   }
 

@@ -1,4 +1,5 @@
 import { lazy, Suspense, useState, type ReactElement } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '../ui/button';
 import '../common/autofill-input.css';
 import {
@@ -24,6 +25,7 @@ import {
   MyPageUnlinkIcon,
 } from './MyPageFlowIcons';
 import { PRIVATE_QUERY_KEYS } from '../../utils/privateQueryKeys';
+import { clearVerificationReturnPath, getVerificationReturnPath } from '../../utils/verificationReturn';
 import { useViewerQueryScope } from '../../hooks/useViewerQueryScope';
 
 export interface AccountSettingsSectionVisualQaStateOverride {
@@ -127,6 +129,8 @@ export default function AccountSettingsSection({
     : requestedVisualQaStateOverride;
   const { setPendingLoginRedirect } = useAuthRedirectState();
   const { logout } = useAuthAccessActions();
+  const navigate = useNavigate();
+  const [verificationReturnPath, setVerificationReturnPathState] = useState<string | null>(() => getVerificationReturnPath());
 
   const [showSecurityDialog, setShowSecurityDialog] = useState(false);
   const [showLogoutDialog, setShowLogoutDialog] = useState(false);
@@ -326,6 +330,44 @@ export default function AccountSettingsSection({
         <MyPageShieldAlertIcon className="w-6 h-6 text-primary" />
         <h2 className="text-xl font-bold text-primary">계정 설정</h2>
       </div>
+
+      {verificationReturnPath && (
+        <div
+          data-testid="account-settings-verification-return"
+          className="mb-6 rounded-xl border border-primary/30 bg-primary/5 p-4"
+        >
+          <p className="text-body font-semibold text-foreground">보던 화면에서 이어서 진행할 수 있어요</p>
+          <p className="mt-1 text-body text-muted-foreground">
+            계정 연동을 마쳤다면 아래 버튼으로 돌아가 신청·작성을 이어가세요.
+          </p>
+          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+            <Button
+              type="button"
+              data-testid="account-settings-verification-return-go"
+              className="min-h-11 bg-primary text-white"
+              onClick={() => {
+                const target = verificationReturnPath;
+                clearVerificationReturnPath();
+                setVerificationReturnPathState(null);
+                navigate(target);
+              }}
+            >
+              이전 화면으로 돌아가기
+            </Button>
+            <Button
+              type="button"
+              variant="outline"
+              className="min-h-11"
+              onClick={() => {
+                clearVerificationReturnPath();
+                setVerificationReturnPathState(null);
+              }}
+            >
+              닫기
+            </Button>
+          </div>
+        </div>
+      )}
 
       <section className="mb-8">
         <h3 className="text-body font-semibold text-muted-foreground mb-4">로그인 연동 관리</h3>

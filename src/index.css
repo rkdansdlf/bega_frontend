@@ -108,6 +108,9 @@
       var(--mobile-chrome-height) + var(--mobile-chrome-bottom-offset) + env(safe-area-inset-bottom) + 2rem
     );
     --mobile-footer-safe-bottom: calc(var(--mobile-content-safe-bottom) + 12rem);
+    --mobile-dock-bottom: calc(
+      var(--mobile-chrome-height) + var(--mobile-chrome-bottom-offset) + env(safe-area-inset-bottom) + 0.5rem
+    );
     --layout-max-width: 75rem;
     --content-max-width: 45rem;
     --content-max-width-narrow: 38rem;
@@ -380,6 +383,33 @@
 }
 
 @layer components {
+  /* 같이가요: 모바일 하단 탭바 바로 위에 붙는 CTA 바·채팅 입력창 */
+  .mate-dock {
+    position: sticky;
+    bottom: var(--mobile-dock-bottom);
+  }
+  @media (min-width: 1024px) {
+    .mate-dock {
+      bottom: 0.5rem;
+    }
+  }
+  @media (max-height: 520px) {
+    .mate-dock {
+      position: static;
+    }
+  }
+  .mate-chat-scroll {
+    max-height: 55dvh;
+  }
+  @media (min-width: 640px) {
+    .mate-chat-scroll {
+      max-height: 60dvh;
+    }
+  }
+  .mate-dock-anchor {
+    scroll-margin-bottom: calc(var(--mobile-dock-bottom) + 5rem);
+  }
+
   .bf {
     display: inline-flex;
     align-items: center;

@@ -80,6 +80,7 @@ export default function MateChatApprovedRuntime({
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [messageText, setMessageText] = useState(visualQaStateOverride?.messageText ?? '');
+  const messageInputValueRef = useRef(messageText);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [imagePreviewUrl, setImagePreviewUrl] = useState<string | null>(visualQaStateOverride?.imagePreviewUrl ?? null);
   const [isUploadingImage, setIsUploadingImage] = useState(visualQaStateOverride?.isUploadingImage ?? false);
@@ -102,6 +103,8 @@ export default function MateChatApprovedRuntime({
     timer: ReturnType<typeof setTimeout>;
   }>>([]);
 
+  // 같은 메시지인지는 서버가 준 id 또는 clientMessageId 로만 판단한다.
+  // 같은 사람이 같은 문구("ㅇㅇ", "ㅋㅋ")를 연달아 보내는 것은 정상 입력이므로 내용·시간 비교로 합치지 않는다.
   const appendUniqueMessage = useCallback((base: ChatMessage[], incoming: ChatMessage): ChatMessage[] => {
     if (base.some((item) =>
       item.id === incoming.id
@@ -109,12 +112,6 @@ export default function MateChatApprovedRuntime({
         incoming.clientMessageId
         && item.clientMessageId
         && item.clientMessageId === incoming.clientMessageId
-      )
-      || (
-        Number(item.senderId) === Number(incoming.senderId)
-        && item.message === incoming.message
-        && (item.imageUrl || '') === (incoming.imageUrl || '')
-        && Math.abs(new Date(item.createdAt).getTime() - new Date(incoming.createdAt).getTime()) < 5000
       )
     )) {
       return base;
@@ -208,6 +205,10 @@ export default function MateChatApprovedRuntime({
   }, [messages]);
 
   useEffect(() => {
+    messageInputValueRef.current = messageText;
+  }, [messageText]);
+
+  useEffect(() => {
     if (visualQaStateOverride) {
       return;
     }
@@ -223,11 +224,14 @@ export default function MateChatApprovedRuntime({
       return;
     }
 
+    const lastMessage = messages[messages.length - 1];
+    const isOwnLatestMessage = Boolean(lastMessage)
+      && Number(lastMessage.senderId) === Number(currentUser.id);
     const isNearBottom = element.scrollHeight - (element.scrollTop + element.clientHeight) < 100;
-    if (isNearBottom) {
+    if (isNearBottom || isOwnLatestMessage) {
       element.scrollTop = element.scrollHeight;
     }
-  }, [messages]);
+  }, [currentUser.id, messages]);
 
   useEffect(() => {
     if (visualQaStateOverride) {
@@ -433,6 +437,24 @@ export default function MateChatApprovedRuntime({
       updateMessageCache((prev) => appendUniqueMessage(prev, savedMessage));
     };
 
+    const countOwnSameMessages = (list: ChatMessage[]) => list.filter((item) =>
+      Number(item.senderId) === Number(currentUserIdRef.current)
+      && item.message === newMessage.message
+      && (item.imageUrl || '') === (newMessage.imageUrl || '')
+    ).length;
+    const sameMessageCountAtSend = countOwnSameMessages(messagesRef.current);
+    // 전송 실패 시 입력창이 비어 있으면 사용자가 쓴 글을 되돌려 준다(사진만 보낸 경우는 제외).
+    const restoreTypedText = (): boolean => {
+      if (!messageText.trim()) {
+        return false;
+      }
+      if (messageInputValueRef.current.trim()) {
+        return false;
+      }
+      setMessageText(messageText);
+      return true;
+    };
+
     const wsSent = isConnected && sendWebSocketMessage(newMessage);
     if (wsSent) {
       const pendingEntry = {
@@ -444,23 +466,24 @@ export default function MateChatApprovedRuntime({
           }
           pendingWsSendsRef.current.splice(pendingIndex, 1);
 
-          const hasSameRecentOwnMessage = messagesRef.current.some((item) =>
+          // 서버 에코가 도착했는지는 clientMessageId 일치 또는 "같은 내용의 내 메시지 수가 늘었는지"로 본다.
+          // (예전 메시지와 내용이 같다는 이유만으로 에코가 온 것으로 착각하면 전송이 조용히 사라진다.)
+          const hasEcho = messagesRef.current.some((item) =>
             item.clientMessageId === pendingEntry.payload.clientMessageId
-            || (
-              Number(item.senderId) === Number(currentUserIdRef.current)
-              && item.message === pendingEntry.payload.message
-              && (item.imageUrl || '') === (pendingEntry.payload.imageUrl || '')
-              && Date.now() - new Date(item.createdAt).getTime() < 7000
-            )
-          );
-          if (hasSameRecentOwnMessage) {
+          ) || countOwnSameMessages(messagesRef.current) > sameMessageCountAtSend;
+          if (hasEcho) {
             return;
           }
 
           try {
             await persistViaHttp();
           } catch {
-            toast.error('메시지 전송에 실패했습니다. 잠시 후 다시 시도해주세요.');
+            const restored = restoreTypedText();
+            toast.error('메시지 전송에 실패했습니다.', {
+              description: restored
+                ? '입력창에 내용을 되돌려 두었어요. 잠시 후 다시 보내주세요.'
+                : '잠시 후 다시 보내주세요.',
+            });
           }
         }, 1500),
       };
@@ -469,7 +492,9 @@ export default function MateChatApprovedRuntime({
       try {
         await persistViaHttp();
       } catch {
-        toast.error('메시지 전송에 실패했습니다. 잠시 후 다시 시도해주세요.');
+        toast.error('메시지 전송에 실패했습니다.', {
+          description: '입력한 내용은 그대로 두었어요. 잠시 후 다시 보내주세요.',
+        });
         return;
       }
     }

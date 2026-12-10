@@ -1,4 +1,4 @@
-import { lazy, useEffect, useMemo, useState, type ComponentType, type SVGProps } from 'react';
+import { lazy, useEffect, useMemo, useRef, useState, type ComponentType, type SVGProps } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -151,6 +151,8 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
   });
   const [descriptionError, setDescriptionError] = useState('');
   const [applicationActionError, setApplicationActionError] = useState('');
+  const [processingApplicationId, setProcessingApplicationId] = useState<string | number | null>(null);
+  const applicationActionLockRef = useRef(false);
 
   useEffect(() => {
     if (visualQaStateOverride) {
@@ -199,7 +201,22 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
   const [activeApplicationTab, setActiveApplicationTab] = useState<MateManageApplicationTabKey | null>(null);
   const selectedApplicationTab = activeApplicationTab ?? defaultApplicationTab;
 
+  const remainingSlots = resolvedParty
+    ? Math.max(0, resolvedParty.maxParticipants - resolvedParty.currentParticipants)
+    : null;
+
   const handleApprove = async (applicationId: string | number) => {
+    if (applicationActionLockRef.current) {
+      return;
+    }
+    if (remainingSlots !== null && remainingSlots <= 0) {
+      toast.warning('모집 인원이 모두 찼습니다.', {
+        description: '남은 자리가 없어 더 이상 승인할 수 없습니다. 나머지 신청은 거절해 주세요.',
+      });
+      return;
+    }
+    applicationActionLockRef.current = true;
+    setProcessingApplicationId(applicationId);
     setApplicationActionError('');
     try {
       const approvedApplication = await approveApplication(applicationId);
@@ -230,12 +247,30 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
       const errorMessage = getApiErrorMessage(error, '신청 승인에 실패했습니다.');
       setApplicationActionError(errorMessage);
       toast.error(errorMessage);
+    } finally {
+      applicationActionLockRef.current = false;
+      setProcessingApplicationId(null);
     }
   };
 
   const handleReject = async (applicationId: string | number) => {
-    setApplicationActionError('');
+    if (applicationActionLockRef.current) {
+      return;
+    }
+    applicationActionLockRef.current = true;
     try {
+      const confirmed = await confirm({
+        title: '신청 거절',
+        description: '이 신청을 거절하시겠습니까?\n\n거절하면 되돌릴 수 없습니다.',
+        confirmLabel: '거절하기',
+        variant: 'destructive',
+      });
+      if (!confirmed) {
+        return;
+      }
+
+      setProcessingApplicationId(applicationId);
+      setApplicationActionError('');
       const rejectedApplication = await rejectApplication(applicationId);
       updateMatePartyApplicationQueryData(
         queryClient,
@@ -250,6 +285,9 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
       const errorMessage = getApiErrorMessage(error, '신청 거절에 실패했습니다.');
       setApplicationActionError(errorMessage);
       toast.error(errorMessage);
+    } finally {
+      applicationActionLockRef.current = false;
+      setProcessingApplicationId(null);
     }
   };
 
@@ -466,6 +504,8 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
     onSaveEdit: handleSaveEdit,
     onCancelEdit: () => setIsEditing(false),
     onDeleteParty: handleDeleteParty,
+    processingApplicationId,
+    remainingSlots,
     onApprove: handleApprove,
     onReject: handleReject,
     onOpenChat: handleOpenChat,

@@ -1,7 +1,8 @@
-import { lazy, Suspense, type ChangeEvent, type FormEvent, type MutableRefObject } from 'react';
+import { lazy, Suspense, useEffect, type ChangeEvent, type FormEvent, type MutableRefObject } from 'react';
 
 import {
   MateAlertCircleIcon,
+  MateInfoIcon,
   MateUsersIcon,
   MateWifiIcon,
   MateWifiOffIcon,
@@ -56,7 +57,7 @@ function ChatEmptyState({
   description: string;
 }) {
   return (
-    <div className={`${mateSubtlePanelClass} flex min-h-[360px] flex-col items-center justify-center px-6 py-10 text-center`}>
+    <div className={`${mateSubtlePanelClass} flex min-h-[240px] flex-col items-center justify-center px-6 py-10 text-center`}>
       <div className="rounded-full bg-gray-100 p-4 dark:bg-secondary/80">
         <MateUsersIcon className="h-8 w-8 text-gray-400 dark:text-white" />
       </div>
@@ -93,6 +94,18 @@ export default function MateChatConversationPanel({
   formatMessageTime,
   visualQaComposerPhase,
 }: MateChatConversationPanelProps) {
+  // 입장 시 최신 메시지가 보이도록 대화 영역을 맨 아래로 맞추고,
+  // 모바일에서는 길게 늘어선 상단 요약을 건너뛰어 대화 카드가 화면에 오게 한다.
+  useEffect(() => {
+    const scrollArea = scrollAreaRef.current;
+    if (!scrollArea) return;
+    scrollArea.scrollTop = scrollArea.scrollHeight;
+    if (typeof window === 'undefined' || window.scrollY > 80) return;
+    if (!window.matchMedia?.('(max-width: 1023px)').matches) return;
+    scrollArea.closest('[data-testid="mate-chat-shell"]')?.scrollIntoView({ block: 'end' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const composerPhase = import.meta.env?.PROD === true
     ? 'runtime'
     : visualQaComposerPhase ?? 'runtime';
@@ -141,11 +154,11 @@ export default function MateChatConversationPanel({
         </Alert>
       )}
 
-      <Card className={`mt-4 flex-1 overflow-hidden p-3 sm:p-4 ${mateSectionCardClass}`} data-testid="mate-chat-shell">
+      <Card className={`mt-4 flex-1 mate-dock-anchor overflow-hidden p-3 sm:p-4 ${mateSectionCardClass}`} data-testid="mate-chat-shell">
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-500 dark:text-white">
-              Conversation
+              대화
             </p>
             <h2 className="mt-2 text-lg font-black text-gray-900 dark:text-white">대화 기록</h2>
             <p className="mt-1 text-body text-gray-600 dark:text-white">
@@ -174,7 +187,7 @@ export default function MateChatConversationPanel({
           </span>
         </div>
 
-        <div ref={scrollAreaRef} className="min-h-[360px] flex-1 overflow-y-auto pr-2 sm:min-h-[420px] sm:pr-4">
+        <div ref={scrollAreaRef} className="mate-chat-scroll min-h-[240px] flex-1 overflow-y-auto pr-2 sm:pr-4">
           {hasOlderMessages && (
             <div className="mb-4 flex justify-center">
               <Button
@@ -277,7 +290,10 @@ export default function MateChatConversationPanel({
         </div>
       </Card>
 
-      <div className="mt-4">
+      <div
+        data-testid="mate-chat-composer-dock"
+        className="mate-dock z-30 mt-4"
+      >
         {composerPhase === 'fallback' ? composerFallback : (
           <Suspense fallback={composerFallback}>
             <MateChatComposerPanel
@@ -296,6 +312,16 @@ export default function MateChatConversationPanel({
           </Suspense>
         )}
       </div>
+      <Alert className={`mt-4 ${mateSectionCardClass}`}>
+        <MateInfoIcon className="h-4 w-4" />
+        <AlertDescription className="text-body">
+          <ul className="list-disc space-y-1 pl-5">
+            <li>경기 당일까지 채팅에서 만날 위치와 시간을 확정해두세요.</li>
+            <li>개인정보나 결제 민감 정보는 과도하게 공유하지 마세요.</li>
+            <li>체크인 단계가 열리면 이 화면 위의 체크인 버튼으로 바로 이어질 수 있습니다.</li>
+          </ul>
+        </AlertDescription>
+      </Alert>
     </div>
   );
 }

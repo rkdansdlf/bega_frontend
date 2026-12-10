@@ -253,7 +253,7 @@ export default function MateDetailActionSection({
       </aside>
 
       {primaryMobileAction && visualQaLayout !== 'desktop' && (
-        <div data-testid="mate-mobile-action-bar" data-layout="mobile" className={`${mateMobileBarClass} min-w-0 overflow-x-hidden pb-[calc(0.75rem_+_env(safe-area-inset-bottom))] lg:hidden`}>
+        <div data-testid="mate-mobile-action-bar" data-layout="mobile" className={`${mateMobileBarClass} min-w-0 overflow-x-hidden lg:hidden`}>
           <div className="mx-auto max-w-3xl">
             <button
               type="button"

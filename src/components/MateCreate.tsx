@@ -84,6 +84,8 @@ export default function MateCreate({
     updateFormData,
     goNext,
     goPrev,
+    goToStep,
+    isSocialVerificationMissing,
     confirmSubmit,
     cancelSubmit,
     retry,
@@ -158,6 +160,52 @@ export default function MateCreate({
             />
           </div>
         </div>
+
+        {phase === undefined && isSocialVerificationMissing && !showVerificationDialog && (
+          <div
+            data-testid="mate-create-verification-notice"
+            role="status"
+            className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-body text-amber-800 dark:border-amber-900 dark:bg-amber-950/25 dark:text-amber-200"
+          >
+            <p className="font-semibold">파티를 만들려면 소셜 계정 연동이 필요해요.</p>
+            <p className="mt-1 [overflow-wrap:anywhere]">
+              연동하지 않으면 마지막 단계에서 파티를 만들 수 없어요. 입력한 내용은 임시 저장돼요.
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              size="touch"
+              data-testid="mate-create-verification-notice-action"
+              onClick={() => setShowVerificationDialog(true)}
+              className="mt-3"
+            >
+              계정 연동 안내 보기
+            </Button>
+          </div>
+        )}
+
+        {phase === undefined && createStep > 1 && !formData.ticketFile && (
+          <div
+            data-testid="mate-create-ticket-reupload-notice"
+            role="status"
+            className="mb-4 rounded-xl border border-amber-200 bg-amber-50 p-4 text-body text-amber-800 dark:border-amber-900 dark:bg-amber-950/25 dark:text-amber-200"
+          >
+            <p className="font-semibold">임시저장한 내용을 불러왔어요.</p>
+            <p className="mt-1 [overflow-wrap:anywhere]">
+              티켓 사진은 저장되지 않아 다시 올려야 파티를 만들 수 있어요. 지금 입력한 내용은 그대로 유지됩니다.
+            </p>
+            <Button
+              type="button"
+              variant="outline"
+              size="touch"
+              data-testid="mate-create-ticket-reupload-action"
+              onClick={() => goToStep(1)}
+              className="mt-3"
+            >
+              1단계에서 티켓 다시 올리기
+            </Button>
+          </div>
+        )}
 
         <Card className="min-w-0 p-5 sm:p-8">
           {createStep === 1 && (
@@ -327,6 +375,7 @@ export default function MateCreate({
             <VerificationRequiredDialog
               isOpen={showVerificationDialog}
               onClose={() => setShowVerificationDialog(false)}
+              returnPath="/mate/create"
             />
           </Suspense>
         )
