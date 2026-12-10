@@ -221,7 +221,7 @@ export default function CoachBriefing({
     }
 
     if (briefingMeta?.cacheState === 'FAILED_LOCKED') {
-      return '현재 브리핑 캐시가 잠겨 있습니다. 운영 갱신 후 다시 확인해 주세요.';
+      return 'AI 브리핑을 일시적으로 준비하지 못했어요. 잠시 후 다시 확인해 주세요.';
     }
 
     if (
@@ -354,7 +354,7 @@ export default function CoachBriefing({
           ? '이 브리핑 카드를 확인하면 경기 데이터 브리핑을 불러옵니다.'
           : effectiveAutoEnabled
             ? ((briefingMeta?.cacheState === 'FAILED_LOCKED'
-              ? '현재 브리핑 캐시가 잠겨 있습니다. 운영 갱신 후 다시 확인해 주세요.'
+              ? 'AI 브리핑을 일시적으로 준비하지 못했어요. 잠시 후 다시 확인해 주세요.'
               : isRefreshingBriefing
                 ? (aiBriefing?.displayText ?? aiBriefing?.message)
                 : aiLoading

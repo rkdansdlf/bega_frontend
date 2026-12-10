@@ -58,7 +58,7 @@ export interface CoachBriefingStructuredData {
 export const COACH_BRIEFING_SESSION_STORAGE_KEY = 'prediction:coachBriefing:v2';
 export const COACH_BRIEFING_CACHE_TTL_MS = 5 * 60 * 1000;
 export const COACH_BRIEFING_FALLBACK_MESSAGES = {
-  locked: '현재 브리핑 캐시가 잠겨 있습니다. 운영 갱신 후 다시 확인해 주세요.',
+  locked: 'AI 브리핑을 일시적으로 준비하지 못했어요. 잠시 후 다시 확인해 주세요.',
   year: '경기 연도 정보를 확인하는 중입니다. 잠시 후 다시 시도해주세요.',
   error: 'AI 분석을 가져오지 못했습니다. 잠시 후 다시 시도해 주세요.',
 } as const;
