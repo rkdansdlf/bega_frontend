@@ -1,8 +1,13 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Stadium, Place, CategoryType } from '../types/stadium';
-import { loadKakaoMapScript, searchNearbyPlaces, updateMapMarkers } from '../utils/kakaoMap';
+import {
+  loadKakaoMapScript,
+  searchNearbyPlaces,
+  updateMapMarkers,
+  type KakaoMapLoadFailureReason,
+} from '../utils/kakaoMap';
 import { useKakaoMap } from './useKakaoMap';
 import {
   AsyncStatus,
@@ -30,7 +35,9 @@ export const useStadiumGuide = () => {
   const [mapStatus, setMapStatus] = useState<AsyncStatus>('idle');
   const [nearbyError, setNearbyError] = useState<string | null>(null);
   const [mapError, setMapError] = useState<string | null>(null);
+  const [mapFailureReason, setMapFailureReason] = useState<KakaoMapLoadFailureReason | null>(null);
   const [isMapReady, setIsMapReady] = useState(false);
+  const nearbyRequestIdRef = useRef(0);
   const stadiumsQuery = useQuery(getStadiumGuideStadiumsQueryOptions());
   const stadiums = stadiumsQuery.data ?? EMPTY_STADIUMS;
   const stadiumId = selectedStadium?.stadiumId ?? '';
@@ -55,9 +62,11 @@ export const useStadiumGuide = () => {
       () => {
         setIsMapReady(true);
         setMapStatus('success');
+        setMapFailureReason(null);
       },
-      (message) => {
+      (message, reason) => {
         setMapStatus('error');
+        setMapFailureReason(reason ?? 'unavailable');
         setMapError(sanitizeStadiumGuideErrorMessage(
           message,
           '지도를 불러오는데 실패했습니다. 잠시 후 다시 시도해주세요.',
@@ -68,6 +77,9 @@ export const useStadiumGuide = () => {
 
   // Kakao 기반 카테고리(store/parking) 주변 검색: 지도 준비 완료 시에만 실행
   const loadNearbyPlaces = useCallback(() => {
+    const requestId = nearbyRequestIdRef.current + 1;
+    nearbyRequestIdRef.current = requestId;
+
     if (!selectedStadium || (selectedCategory !== 'store' && selectedCategory !== 'parking')) {
       return;
     }
@@ -98,10 +110,12 @@ export const useStadiumGuide = () => {
       selectedStadium,
       map,
       (data) => {
+        if (requestId !== nearbyRequestIdRef.current) return;
         setPlaces(data);
         setNearbyStatus(data.length > 0 ? 'success' : 'empty');
       },
       (errorMessage) => {
+        if (requestId !== nearbyRequestIdRef.current) return;
         console.error('주변 시설 검색 실패:', errorMessage);
         setPlaces([]);
         setNearbyStatus('error');
@@ -114,6 +128,14 @@ export const useStadiumGuide = () => {
   useEffect(() => {
     loadMapSdk();
   }, [loadMapSdk]);
+
+  // 오프라인이라 실패했다면 연결이 돌아왔을 때 한 번 더 불러옵니다.
+  useEffect(() => {
+    if (mapFailureReason !== 'offline') return undefined;
+
+    window.addEventListener('online', loadMapSdk);
+    return () => window.removeEventListener('online', loadMapSdk);
+  }, [mapFailureReason, loadMapSdk]);
 
   useEffect(() => {
     if (stadiumsQuery.isError) {
@@ -148,9 +170,11 @@ export const useStadiumGuide = () => {
       initializeMap();
       setMapStatus('success');
       setMapError(null);
+      setMapFailureReason(null);
     } catch (error) {
       console.error('지도 초기화 실패:', error);
       setMapStatus('error');
+      setMapFailureReason('unavailable');
       setMapError(sanitizeStadiumGuideErrorMessage(
         error,
         '지도를 불러오는데 실패했습니다. 잠시 후 다시 시도해주세요.',
@@ -202,6 +226,9 @@ export const useStadiumGuide = () => {
   // ========== 주변 검색 (지도 준비 완료 후) ==========
   useEffect(() => {
     loadNearbyPlaces();
+    return () => {
+      nearbyRequestIdRef.current += 1;
+    };
   }, [loadNearbyPlaces]);
 
   // ========== 마커 업데이트 ==========
@@ -320,6 +347,7 @@ export const useStadiumGuide = () => {
     placesError,
     nearbyError,
     mapError,
+    mapFailureReason,
 
     // Map
     mapContainer,

@@ -159,7 +159,7 @@ export default function PublicNavbarDesktopAuthControls({
           variant="outline"
           aria-label="관리자 페이지로 이동"
           data-testid={import.meta.env?.DEV ? 'public-navbar-desktop-admin' : undefined}
-          className="rounded-full h-[40px] min-h-[40px] sm:min-h-[40px] flex items-center justify-center gap-0 overflow-hidden p-0 text-red-600 border-red-500/80 transition-[width,padding,font-size] duration-150 ease-out dark:text-red-400 dark:border-red-400 hover:bg-red-50 dark:hover:bg-red-950/30"
+          className="rounded-full h-[40px] min-h-[40px] sm:min-h-[40px] flex items-center justify-center gap-0 overflow-hidden p-0 text-red-600 border-red-500/80 transition-[width,padding,font-size] duration-150 ease-out hover:text-red-700 dark:text-red-400 dark:hover:text-red-400 dark:border-red-400 hover:bg-red-50 dark:hover:bg-red-950/30"
           style={authButtonStyle(98)}
         >
           <ShieldAlertIcon className="size-[16px] shrink-0" />

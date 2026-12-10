@@ -946,7 +946,7 @@ export default function SajikSeatMapSvg({
             <span className="text-emerald-600 dark:text-emerald-300">sections {SAJIK_CANONICAL_SEATMAP_SUMMARY.activeSeatSections}</span>
             <span className="text-sky-600 dark:text-sky-300">markers {SAJIK_CANONICAL_SEATMAP_SUMMARY.accessibilityMarkers}</span>
             <span className="text-sky-600 dark:text-sky-300">linked {SAJIK_CANONICAL_SEATMAP_SUMMARY.linkedAccessibilityMarkers}</span>
-            <span className="text-orange-600 dark:text-orange-300">legacy {SAJIK_CANONICAL_SEATMAP_SUMMARY.legacyAliasOnlyBlocks}</span>
+            <span className="text-orange-700 dark:text-orange-300">legacy {SAJIK_CANONICAL_SEATMAP_SUMMARY.legacyAliasOnlyBlocks}</span>
           </div>
           <div className="mt-1 text-slate-500 dark:text-white">single runtime source: operator-reference 1151x1367</div>
         </div>

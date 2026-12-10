@@ -18,7 +18,7 @@ npm run visual-qa:contract:test
 npm run visual-qa:contract:check
 ```
 
-현재 완료된 것은 1단계 **범위 계약**, 2단계 **AST exact-match 인벤토리**, 3단계 **근거 기반 분류 레지스트리**, 4단계 **컴포넌트 독립 렌더 하네스·시각 기준선 기반**입니다. 5단계 **컴포넌트 상태 매니페스트**를 진행 중입니다. 아래의 기존 513개 경로·상태 스캔과 모듈 export 하네스는 계속 유효하지만, hosted 컴포넌트와 전체 상태·환경 조합이 아직 연결되지 않았으므로 전체 100% 보장이 활성화된 상태는 아닙니다. 이 사실은 계약의 `implementation.fullGuaranteeActive`가 `false`인 것으로도 명시합니다. 이후 단계가 완료될 때마다 `pendingStages`를 제거하며, 모든 출시 게이트에 실제 실행 증거가 연결된 뒤에만 이 값을 `true`로 바꿉니다.
+범위 계약, AST exact-match 인벤토리, 근거 기반 분류 레지스트리, 컴포넌트 상태 선언 매니페스트는 각각 검사할 수 있습니다. 현재 상태 검사는 시각 컴포넌트 1,010개와 94,932개 유효 상태 조합이 선언됐는지 확인하지만, 이 조합이 브라우저에서 실행되거나 현재 소스와 일치하는 스크린샷이 있다는 뜻은 아닙니다. hosted 컴포넌트의 상태 실행, 전체 상태·환경 조합, 실행 출처 추적과 CI 출시 강제 게이트가 아직 완료되지 않았으므로 `implementation.fullGuaranteeActive`는 `false`이며 계약의 `pendingStages`도 유지합니다. 모든 필수 조합에 현재 소스 기준의 실행 증거가 연결된 뒤에만 이 값을 `true`로 바꿉니다.
 
 조합 제외는 단순한 시나리오 수 제한으로 허용하지 않습니다. 각 제약에는 사유, 담당자, 해당 불가능성을 검증하는 테스트 증거가 필요합니다. 컴포넌트 자체를 제외할 때도 사유, 담당자, 만료일, 추적 이슈가 모두 필요합니다.
 
@@ -40,7 +40,7 @@ npm run visual-qa:inventory:reviewed-check
 
 인벤토리를 생성하는 명령 자체는 분류 전 현황을 조사할 수 있도록 성공합니다. `:check`는 소스와 매니페스트의 exact-match를 검증하고, `:reviewed-check`는 여기에 더해 `conservative-visual-default`가 하나도 남지 않았는지 확인합니다. 의미 검토가 끝나기 전에는 엄격 게이트가 의도적으로 실패합니다.
 
-현재 `contracts/visual-qa-component-classifications-v1.json`에는 508개 파일의 후보 심볼 2,081개가 명시적으로 등록되어 있습니다. 이 중 JSX·React wrapper·class 근거가 있는 `visual` 1,002개, `grouped-gallery` 725개, DOM을 만들지 않는 `behavior-only` 9개, 정적 분석으로 React 컴포넌트가 아님을 확인한 `nonvisual` 345개입니다. `behavior-only`와 `nonvisual`은 사유·담당자·테스트 증거가 모두 있어야 하며, 근거 없이 자동으로 검사 범위에서 빠지는 심볼은 없습니다. 모듈 export로 직접 접근 가능한 시각 컴포넌트는 513개이고, 부모 안에만 존재하는 hosted 시각 컴포넌트는 489개입니다. 보수적 기본 분류는 0개이며 `visual-qa:inventory:reviewed-check`가 통과합니다.
+현재 AST 인벤토리는 520개 파일의 심볼 2,131개를 확인했습니다. 이 중 JSX·React wrapper·class 근거가 있는 `visual` 1,010개(모듈 export direct 510개, 부모 내부 hosted 500개), `grouped-gallery` 733개, DOM을 만들지 않는 `behavior-only` 11개, 정적 분석으로 React 컴포넌트가 아님을 확인한 `nonvisual` 377개이며, 제외 0개·미분류 0개입니다. `behavior-only`와 `nonvisual`은 사유·담당자·테스트 증거가 모두 있어야 하며, 근거 없이 자동으로 검사 범위에서 빠지는 심볼은 없습니다. 이 수치는 인벤토리·선언 검증 결과이고, 브라우저 상태 실행 수나 최신 시각 증거 수를 뜻하지 않습니다. 보수적 기본 분류는 0개이며 `visual-qa:inventory:reviewed-check`가 통과합니다.
 
 ### 테스트 전용 컴포넌트 하네스
 

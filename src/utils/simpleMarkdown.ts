@@ -6,47 +6,56 @@ const escapeHtml = (value: string): string =>
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
 
-const sanitizeUrl = (value: string): string | null => {
+const sanitizeEscapedUrl = (value: string): string | null => {
   const trimmed = value.trim();
   if (!trimmed) {
     return null;
   }
 
   if (/^(https?:|mailto:)/i.test(trimmed)) {
-    return escapeHtml(trimmed);
+    return trimmed;
   }
 
   return null;
 };
 
+const INLINE_TOKEN_PREFIX = '&__MD_TOKEN_';
+const INLINE_TOKEN_PATTERN = /&__MD_TOKEN_([0-9a-z]{7})___/g;
+
+const restoreInlineTokens = (html: string, tokens: string[]): string => html.replace(
+  INLINE_TOKEN_PATTERN,
+  (match, tokenId: string) => tokens[Number.parseInt(tokenId, 36)] ?? match,
+);
+
+const applyBold = (html: string): string => html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+
 const renderInline = (value: string): string => {
   const tokens: string[] = [];
   const tokenFor = (html: string) => {
-    const token = `___MD_TOKEN_${tokens.length}___`;
+    const token = `${INLINE_TOKEN_PREFIX}${tokens.length.toString(36).padStart(7, '0')}___`;
     tokens.push(html);
     return token;
   };
 
-  const withCodeTokens = value.replace(/`([^`]+)`/g, (_match, code: string) =>
-    tokenFor(`<code>${escapeHtml(code)}</code>`),
+  // Escaping first makes the ampersand-led placeholder prefix impossible in source text.
+  const withCodeTokens = escapeHtml(value).replace(/`([^`]+)`/g, (_match, code: string) =>
+    tokenFor(`<code>${code}</code>`),
   );
 
   const withLinkTokens = withCodeTokens.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_match, text: string, url: string) => {
-    const sanitizedUrl = sanitizeUrl(url);
+    const sanitizedUrl = sanitizeEscapedUrl(url);
     if (!sanitizedUrl) {
       return `${text} (${url})`;
     }
 
-    return tokenFor(`<a href="${sanitizedUrl}" target="_blank" rel="noreferrer">${escapeHtml(text)}</a>`);
+    // Links become opaque tokens, so bold inside the link text must be applied here.
+    const restoredText = applyBold(restoreInlineTokens(text, tokens));
+    return tokenFor(`<a href="${sanitizedUrl}" target="_blank" rel="noreferrer">${restoredText}</a>`);
   });
 
-  const escaped = escapeHtml(withLinkTokens)
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  const formatted = applyBold(withLinkTokens);
 
-  return tokens.reduce(
-    (html, token, index) => html.split(`___MD_TOKEN_${index}___`).join(token),
-    escaped,
-  );
+  return restoreInlineTokens(formatted, tokens);
 };
 
 const isListLine = (line: string) => /^(\s*)([-*]|\d+\.)\s+/.test(line);
@@ -195,7 +204,17 @@ export const stripLeadingMarkdownHeading = (content: string): string => {
     .replace(/^(?:[ \t]*\r?\n)+/, '');
 };
 
-export const renderMarkdownToHtml = (content: string): string => {
+export type RenderMarkdownOptions = {
+  /**
+   * 제목 단계를 이만큼 옮긴다 (예: 최상위 h1 을 빼고 쓰는 문서의 ### 를 h2 로 올릴 때 -1).
+   * 단계를 건너뛰는 제목은 스크린리더 탐색을 어렵게 한다 (WCAG 1.3.1).
+   * 옮긴 제목은 원래 단계의 모양을 유지하도록 md-h{원래 단계} 클래스를 단다.
+   */
+  headingLevelOffset?: number;
+};
+
+export const renderMarkdownToHtml = (content: string, options: RenderMarkdownOptions = {}): string => {
+  const headingLevelOffset = options.headingLevelOffset ?? 0;
   const lines = content.replace(/\r\n/g, '\n').split('\n');
   const blocks: string[] = [];
   let index = 0;
@@ -218,8 +237,10 @@ export const renderMarkdownToHtml = (content: string): string => {
 
     const headingMatch = trimmed.match(/^(#{1,6})\s+(.+)$/);
     if (headingMatch) {
-      const level = headingMatch[1].length;
-      blocks.push(`<h${level}>${renderInline(headingMatch[2])}</h${level}>`);
+      const sourceLevel = headingMatch[1].length;
+      const level = Math.min(6, Math.max(1, sourceLevel + headingLevelOffset));
+      const levelClass = level === sourceLevel ? '' : ` class="md-h${sourceLevel}"`;
+      blocks.push(`<h${level}${levelClass}>${renderInline(headingMatch[2])}</h${level}>`);
       index += 1;
       continue;
     }

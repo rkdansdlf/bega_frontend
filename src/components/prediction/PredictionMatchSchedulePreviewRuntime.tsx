@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import type { DateGames, Game, MatchBounds } from '../../types/prediction';
 import type { RangeLoadState } from '../../hooks/predictionHookShared';
-import { useTodayKey } from '../../hooks/useTodayKey';
+import { useKstTodayKey } from '../../hooks/useKstTodayKey';
 import {
   hasPredictionAdditionalPastMatches,
   resolvePredictionNearestNavigationDate,
@@ -74,7 +74,7 @@ export default function PredictionMatchSchedulePreviewRuntime({
     return <>{visualQaRuntimeOverride}</>;
   }
 
-  const todayKey = useTodayKey();
+  const todayKey = useKstTodayKey();
   const canMovePrevDate = currentDateIndex > 0 || canLoadMorePast;
   const canMoveNextDate = currentDateIndex < allDatesData.length - 1 || canLoadMoreFuture;
 

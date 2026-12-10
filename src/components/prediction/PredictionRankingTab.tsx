@@ -1,6 +1,6 @@
 import { lazy, Suspense } from 'react';
 import type { ReactNode } from 'react';
-import { useTodayKey } from '../../hooks/useTodayKey';
+import { useKstTodayKey } from '../../hooks/useKstTodayKey';
 import { Card } from '../ui/card';
 import { PredictionLoaderIcon } from './PredictionShellIcons';
 import {
@@ -31,7 +31,7 @@ export default function PredictionRankingTab({
     return <>{visualQaRuntimeOverride}</>;
   }
 
-  const seasonYear = useTodayKey().slice(0, 4);
+  const seasonYear = useKstTodayKey().slice(0, 4);
 
   return (
     <>

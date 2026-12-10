@@ -158,7 +158,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
                 <button
                   type="button"
                   onClick={() => onToggleToolCalls(index)}
-                  className="flex min-h-11 items-center gap-1 text-body font-semibold text-gray-400 transition-colors hover:text-gray-600 dark:text-white dark:hover:text-gray-300"
+                  className="flex min-h-11 items-center gap-1 text-body font-semibold text-gray-500 transition-colors hover:text-gray-600 dark:text-white dark:hover:text-gray-300"
                 >
                   <ChatBotChevronDownIcon
                     className={`h-3 w-3 transition-transform duration-150 ${isExpanded ? 'rotate-180' : ''}`}
@@ -181,7 +181,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
                               {label}
                             </span>
                             {params && (
-                              <span className="ml-1 text-gray-400 dark:text-white">
+                              <span className="ml-1 text-gray-500 dark:text-white">
                                 {params}
                               </span>
                             )}
@@ -400,7 +400,7 @@ export default function ChatBotConversationPanel({
             placeholder={isProcessing ? '답변을 기다리는 중...' : '메시지를 입력하세요...'}
             inputMode="text"
             autoComplete="off"
-            className="flex-1 border-none bg-transparent px-1 py-2 text-body text-gray-900 outline-none placeholder:text-gray-400 dark:text-white dark:placeholder:text-gray-500"
+            className="min-w-0 flex-1 border-none bg-transparent px-1 py-2 text-body text-gray-900 outline-none placeholder:text-gray-400 dark:text-white dark:placeholder:text-gray-500"
           />
           {isProcessing && (
             <button

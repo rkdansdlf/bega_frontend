@@ -10,7 +10,7 @@ import {
   MateRefreshIcon,
   MateUsersIcon,
 } from './icons/MateFlowIcons';
-import { useTodayKey } from '../hooks/useTodayKey';
+import { useKstTodayKey } from '../hooks/useKstTodayKey';
 import type { Party } from '../types/mate';
 
 const MatePartyCard = lazy(() => import('./MatePartyCard'));
@@ -64,7 +64,7 @@ function MateResultsRuntime({
   favoriteUpdatingPartyId = null,
   viewMode = 'grid',
 }: MateResultsRuntimeProps) {
-  const todayKey = useTodayKey();
+  const todayKey = useKstTodayKey();
 
   const renderSkeletonGrid = () => (
     <div className="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3 xl:gap-5 2xl:gap-6">

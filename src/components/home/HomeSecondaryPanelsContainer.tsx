@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 
 import { getHomeWidgetsQueryOptions } from '../../api/home';
 import { seedMatePartyQueryData } from '../../hooks/mateList';
-import { useTodayKey } from '../../hooks/useTodayKey';
+import { useKstTodayKey } from '../../hooks/useKstTodayKey';
 import type { FeaturedMateCard, HomeWidgetsResponse } from '../../types/home';
 import { buildDisplayableRankings } from '../../utils/homeDashboard';
 import { getRankingDisplayName } from '../../utils/homeTeamNameResolution';
@@ -62,7 +62,7 @@ export default function HomeSecondaryPanelsContainer({
   visualQaStateOverride,
 }: HomeSecondaryPanelsContainerProps) {
   const queryClient = useQueryClient();
-  const todayKey = useTodayKey();
+  const todayKey = useKstTodayKey();
   const [rankingSeasonOverride, setRankingSeasonOverride] = useState<number | null>(null);
   const homeSecondaryPanelsFallback = (
     <div

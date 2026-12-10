@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 
 import { getMateMyPartiesQueryOptions } from '../hooks/mateQueryOptions';
-import { useTodayKey } from '../hooks/useTodayKey';
+import { useKstTodayKey } from '../hooks/useKstTodayKey';
 import { useAuthStore } from '../store/authStore';
 import { isPartyHostedByUser } from '../utils/mate';
 import { getMateDDayLabel } from '../utils/mateDateLabels';
@@ -41,7 +41,7 @@ export default function MateMyPartiesPanel({
   const user = useAuthStore((state) => state.user);
   const userId = visualQaStateOverride ? visualQaStateOverride.userId : user?.id ?? null;
   const userHandle = visualQaStateOverride ? visualQaStateOverride.userHandle : user?.handle;
-  const todayKey = useTodayKey();
+  const todayKey = useKstTodayKey();
   const partiesQuery = useQuery({
     ...getMateMyPartiesQueryOptions(userId),
     enabled: Boolean(!visualQaStateOverride && userId),

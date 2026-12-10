@@ -3,11 +3,34 @@ import test from 'node:test';
 
 import { buildNavbarNavPath } from './navbarNavigation';
 
+const withTimezone = <T>(timezone: string, run: () => T): T => {
+  const previousTimezone = process.env.TZ;
+  process.env.TZ = timezone;
+  try {
+    return run();
+  } finally {
+    if (previousTimezone === undefined) {
+      delete process.env.TZ;
+    } else {
+      process.env.TZ = previousTimezone;
+    }
+  }
+};
+
 test('buildNavbarNavPath는 전력분석실을 오늘 날짜 prediction 목록 경로로 만든다', () => {
   assert.equal(
     buildNavbarNavPath('prediction', new Date(2026, 5, 25)),
     '/prediction?date=2026-06-25',
   );
+});
+
+test('buildNavbarNavPath는 KST 연초에도 예측 날짜를 Seoul 기준으로 전달한다', () => {
+  withTimezone('America/Los_Angeles', () => {
+    assert.equal(
+      buildNavbarNavPath('prediction', new Date('2027-01-01T00:00:00.000Z')),
+      '/prediction?date=2027-01-01',
+    );
+  });
 });
 
 test('buildNavbarNavPath는 일반 nav item을 기존 루트 경로로 유지한다', () => {

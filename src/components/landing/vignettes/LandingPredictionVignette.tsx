@@ -38,6 +38,7 @@ export default function LandingPredictionVignette() {
 
       <div
         className="landing-prediction-track"
+        role="img"
         aria-label={`${LANDING_PREDICTION_DATA.firstLabel} 승리 확률 ${LANDING_PREDICTION_DATA.firstProbability}%`}
       >
         <i data-bar={`${LANDING_PREDICTION_DATA.firstProbability}%`} />

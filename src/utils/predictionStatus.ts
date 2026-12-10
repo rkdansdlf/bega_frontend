@@ -1,5 +1,6 @@
 import type { Game, GameDetail } from '../types/prediction';
 import { hasRenderableInningScoreData } from './inningScoreParser';
+import { getKstDateKey, parseKstDateTime } from './kstDate';
 
 export type GameStatusCode = 'SCHEDULED' | 'LIVE' | 'COMPLETED' | 'POSTPONED' | 'CANCELLED' | 'DRAW' | 'UNKNOWN';
 
@@ -19,7 +20,6 @@ export interface GameStatusResult {
 
 const NEUTRAL_GAME_STATUSES = new Set(['', 'UNKNOWN', 'TBD', 'PENDING', 'READY', 'NOT_STARTED', 'NONE']);
 const SCHEDULED_GAME_STATUSES = new Set([...NEUTRAL_GAME_STATUSES, 'SCHEDULED']);
-
 const resolveGameStatusCode = (normalizedStatus: string): GameStatusCode => {
   if (normalizedStatus === 'POSTPONED') return 'POSTPONED';
   if (normalizedStatus === 'CANCELLED') return 'CANCELLED';
@@ -79,17 +79,15 @@ export const getGameStatus = (
     };
   }
 
-  const year = currentDate.getFullYear();
-  const month = String(currentDate.getMonth() + 1).padStart(2, '0');
-  const day = String(currentDate.getDate()).padStart(2, '0');
-  const todayKey = `${year}-${month}-${day}`;
+  const todayKey = getKstDateKey(currentDate);
   const normalizedStatus = (options?.gameStatus || options?.status || '').toUpperCase();
   const rawStatusCode = resolveGameStatusCode(normalizedStatus);
 
   const matchDate = options?.gameDate || game.gameDate || null;
+  const matchDateKey = matchDate?.slice(0, 10) ?? null;
   const normalizedStartTime = options?.startTime ? options.startTime.slice(0, 5) : null;
-  const startDateTime = matchDate && normalizedStartTime
-    ? new Date(`${matchDate}T${normalizedStartTime}`)
+  const startDateTime = matchDateKey && normalizedStartTime
+    ? parseKstDateTime(matchDateKey, normalizedStartTime)
     : null;
   const hasValidStartTime = startDateTime != null && !Number.isNaN(startDateTime.getTime());
   const resolvedHomeScore = options?.homeScore ?? game.homeScore;
@@ -97,9 +95,9 @@ export const getGameStatus = (
   const hasKnownScore = (resolvedHomeScore !== null && resolvedHomeScore !== undefined)
     && (resolvedAwayScore !== null && resolvedAwayScore !== undefined);
   const hasProgressData = options?.hasProgressData === true || hasKnownScore;
-  const isDatePast = matchDate ? matchDate < todayKey : false;
-  const isDateFuture = matchDate ? matchDate > todayKey : false;
-  const isToday = matchDate ? matchDate === todayKey : false;
+  const isDatePast = matchDateKey ? matchDateKey < todayKey : false;
+  const isDateFuture = matchDateKey ? matchDateKey > todayKey : false;
+  const isToday = matchDateKey ? matchDateKey === todayKey : false;
 
   let hasStarted = false;
   if (hasValidStartTime && startDateTime) {

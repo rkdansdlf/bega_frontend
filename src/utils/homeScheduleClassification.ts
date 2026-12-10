@@ -1,4 +1,5 @@
 import { normalizePredictionDate } from './dateKey';
+import { getKstDateKey } from './kstDate';
 
 export type LeagueTab = 'regular' | 'postseason' | 'koreanseries' | 'scheduled';
 
@@ -42,13 +43,7 @@ const toDateKey = (value?: string | null): string | null => {
   return normalizePredictionDate(primary);
 };
 
-const getTodayKey = () => {
-  const now = new Date();
-  const year = now.getFullYear();
-  const month = String(now.getMonth() + 1).padStart(2, '0');
-  const day = String(now.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-};
+const getTodayKey = (now: Date = new Date()) => getKstDateKey(now);
 
 const hasKnownScore = (value?: number | string | null) => {
   if (value === null || value === undefined) {
@@ -82,20 +77,20 @@ const isPrimaryScheduledGame = <T extends GameWithStatus>(game: T, todayKey: str
 
 export const hasPrimaryScheduledGame = <T extends GameWithStatus>(
   games: T[],
-  options?: { todayKey?: string }
+  options?: { todayKey?: string; now?: Date }
 ) => {
-  const todayKey = options?.todayKey || getTodayKey();
+  const todayKey = options?.todayKey || getTodayKey(options?.now);
   return games.some((game) => isPrimaryScheduledGame(game, todayKey));
 };
 
 export const partitionScheduledGames = <T extends GameWithStatus>(
   games: T[],
-  options?: { todayKey?: string }
+  options?: { todayKey?: string; now?: Date }
 ) => {
   const primary: T[] = [];
   const secondary: T[] = [];
   const excluded: T[] = [];
-  const todayKey = options?.todayKey || getTodayKey();
+  const todayKey = options?.todayKey || getTodayKey(options?.now);
 
   games.forEach((game) => {
     const status = (game.gameStatus || '').toUpperCase();

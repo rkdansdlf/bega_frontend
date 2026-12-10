@@ -5,6 +5,16 @@
 
 import './commands';
 
+beforeEach(() => {
+    cy.env(['blockExternalNetwork']).then(({ blockExternalNetwork }) => {
+        if (blockExternalNetwork !== true) return;
+
+        cy.intercept({
+            url: /^https?:\/\/(?!(?:localhost|127\.0\.0\.1)(?::\d+)?(?:\/|$)).+/
+        }, { forceNetworkError: true });
+    });
+});
+
 // Hide fetch/XHR requests from command log
 const app = window.top;
 if (app && !app.document.head.querySelector('[data-hide-command-log-request]')) {

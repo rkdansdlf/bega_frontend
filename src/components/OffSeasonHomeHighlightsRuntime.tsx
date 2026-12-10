@@ -36,7 +36,7 @@ export default function OffSeasonHomeHighlightsRuntime({
           <div className="bg-primary p-1.5 md:p-2 rounded-lg md:rounded-xl">
             <AwardIcon className="w-5 h-5 md:w-6 md:h-6 text-white" />
           </div>
-          <h3 className="text-xl md:text-2xl font-black text-primary">시상식 결과</h3>
+          <h2 className="text-xl md:text-2xl font-black text-primary">시상식 결과</h2>
         </div>
 
         {featuredAward ? (
@@ -48,7 +48,7 @@ export default function OffSeasonHomeHighlightsRuntime({
                     <TeamLogo team={featuredAward.team} size={46} className="md:h-14 md:w-14" />
                   </div>
                   <div className="min-w-0">
-                    <h4 className="mb-1 break-words text-13 font-semibold text-primary/80 [overflow-wrap:anywhere]">{featuredAward.award}</h4>
+                    <h3 className="mb-1 break-words text-13 font-semibold text-primary/80 [overflow-wrap:anywhere]">{featuredAward.award}</h3>
                     <p className="break-words text-2xl font-black tracking-tight text-gray-900 [overflow-wrap:anywhere] dark:text-white md:text-3xl">
                       {featuredAward.playerName}
                     </p>
@@ -72,7 +72,7 @@ export default function OffSeasonHomeHighlightsRuntime({
                       </div>
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                          <h4 className="min-w-0 break-words text-13 font-semibold text-primary/80 [overflow-wrap:anywhere]">{award.award}</h4>
+                          <h3 className="min-w-0 break-words text-13 font-semibold text-primary/80 [overflow-wrap:anywhere]">{award.award}</h3>
                           <p className="min-w-0 break-words font-bold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{award.playerName}</p>
                         </div>
                         <p className="mt-2 break-words text-15 font-semibold leading-relaxed text-gray-600 [overflow-wrap:anywhere] dark:text-white">
@@ -93,7 +93,7 @@ export default function OffSeasonHomeHighlightsRuntime({
           <div className="bg-primary p-1.5 md:p-2 rounded-lg md:rounded-xl">
             <TrophyIcon className="w-5 h-5 md:w-6 md:h-6 text-white" />
           </div>
-          <h3 className="text-xl md:text-2xl font-black text-primary">2025 포스트시즌 결과</h3>
+          <h2 className="text-xl md:text-2xl font-black text-primary">2025 포스트시즌 결과</h2>
         </div>
 
         <Card className="p-4 md:p-10 overflow-x-auto bg-white dark:bg-card border border-gray-200 dark:border-border shadow-xl rounded-2xl md:rounded-3xl">
@@ -101,7 +101,7 @@ export default function OffSeasonHomeHighlightsRuntime({
             <div className="flex flex-col gap-4 py-2">
               <div className="relative pl-8 pb-4 border-l-2 border-gray-300 dark:border-border">
                 <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-gray-300 dark:bg-border"></div>
-                <span className="text-15 font-bold text-gray-400 dark:text-white mb-2 block">와일드카드</span>
+                <span className="text-15 font-bold text-gray-500 dark:text-white mb-2 block">와일드카드</span>
                 <div className="space-y-2">
                   <div className="flex items-center gap-3 px-3 py-2 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border">
                     <span className="text-caption font-bold text-gray-500 dark:text-white w-6">5위</span>
@@ -119,7 +119,7 @@ export default function OffSeasonHomeHighlightsRuntime({
 
               <div className="relative pl-8 pb-4 border-l-2 border-primary">
                 <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-primary"></div>
-                <span className="text-15 font-bold text-gray-400 dark:text-white mb-2 block">준플레이오프</span>
+                <span className="text-15 font-bold text-gray-500 dark:text-white mb-2 block">준플레이오프</span>
                 <div className="space-y-2">
                   <div className="flex items-center gap-3 px-3 py-2 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border">
                     <span className="text-caption font-bold text-gray-500 dark:text-white w-6">3위</span>
@@ -137,7 +137,7 @@ export default function OffSeasonHomeHighlightsRuntime({
 
               <div className="relative pl-8 pb-4 border-l-2 border-primary">
                 <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-primary"></div>
-                <span className="text-15 font-bold text-gray-400 dark:text-white mb-2 block">플레이오프</span>
+                <span className="text-15 font-bold text-gray-500 dark:text-white mb-2 block">플레이오프</span>
                 <div className="space-y-2">
                   <div className="flex items-center gap-3 px-3 py-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg border-2 border-primary">
                     <span className="text-caption font-bold text-primary w-6">2위</span>
@@ -178,7 +178,7 @@ export default function OffSeasonHomeHighlightsRuntime({
             <div className="min-w-[680px] sm:min-w-[760px] md:min-w-[800px] flex items-center justify-center relative h-[340px] sm:h-[380px] md:h-[400px] gap-6 sm:gap-9 md:gap-12">
               <div className="flex flex-col gap-4 relative z-10 translate-y-20">
                 <div className="flex flex-col gap-2">
-                <span className="text-caption font-bold text-gray-400 dark:text-white text-center">와일드카드</span>
+                <span className="text-caption font-bold text-gray-500 dark:text-white text-center">와일드카드</span>
                   <div className="flex flex-col gap-3 relative">
                     <div className="absolute right-[-48px] top-1/2 -translate-y-[1px] w-[48px] h-[2px] bg-gray-300 dark:bg-border"></div>
                     <div className="absolute right-[-48px] top-[-46px] bottom-[50%] w-[2px] bg-gray-300 dark:bg-border"></div>
@@ -199,7 +199,7 @@ export default function OffSeasonHomeHighlightsRuntime({
               </div>
 
               <div className="flex flex-col gap-4 relative z-10 translate-y-8">
-                <span className="text-caption font-bold text-gray-400 dark:text-white text-center">준플레이오프</span>
+                <span className="text-caption font-bold text-gray-500 dark:text-white text-center">준플레이오프</span>
                 <div className="flex flex-col gap-8 relative">
                   <div className="absolute left-[-48px] bottom-[26px] w-[48px] h-[2px] bg-primary"></div>
                   <div className="absolute right-[-48px] top-1/2 -translate-y-[1px] w-[48px] h-[2px] bg-gray-300 dark:bg-border"></div>
@@ -221,7 +221,7 @@ export default function OffSeasonHomeHighlightsRuntime({
               </div>
 
               <div className="flex flex-col gap-4 relative z-10 -translate-y-4">
-                <span className="text-caption font-bold text-gray-400 dark:text-white text-center">플레이오프</span>
+                <span className="text-caption font-bold text-gray-500 dark:text-white text-center">플레이오프</span>
                 <div className="flex flex-col gap-8 relative">
                   <div className="absolute left-[-48px] bottom-[26px] w-[48px] h-[2px] bg-primary"></div>
                   <div className="absolute right-[-48px] top-1/2 -translate-y-[1px] w-[48px] h-[2px] bg-gray-300 dark:bg-border"></div>
@@ -273,7 +273,7 @@ export default function OffSeasonHomeHighlightsRuntime({
           <div className="bg-primary p-1.5 md:p-2 rounded-lg md:rounded-xl">
             <TrendingUpIcon className="w-5 h-5 md:w-6 md:h-6 text-white" />
           </div>
-          <h3 className="text-xl md:text-2xl font-black text-primary">최종 순위</h3>
+          <h2 className="text-xl md:text-2xl font-black text-primary">최종 순위</h2>
         </div>
 
         <Card className="overflow-hidden shadow-2xl border border-gray-200 dark:border-border bg-white dark:bg-card rounded-2xl md:rounded-3xl">

@@ -25,6 +25,6 @@ test('legal pages keep one semantic page title by omitting the Markdown title', 
   const terms = await readFile(new URL('./TermsOfService.tsx', import.meta.url), 'utf8');
   const privacy = await readFile(new URL('./PrivacyPolicy.tsx', import.meta.url), 'utf8');
 
-  assert.match(terms, /<SimpleMarkdownContent content=\{termsContent\} omitFirstHeading \/>/);
-  assert.match(privacy, /<SimpleMarkdownContent content=\{privacyContent\} omitFirstHeading \/>/);
+  assert.match(terms, /<SimpleMarkdownContent content=\{termsContent\} omitFirstHeading headingLevelOffset=\{-1\} \/>/);
+  assert.match(privacy, /<SimpleMarkdownContent content=\{privacyContent\} omitFirstHeading headingLevelOffset=\{-1\} \/>/);
 });

@@ -543,15 +543,24 @@ describe('Mate Page Accuracy', () => {
     cy.contains('검색 조건에 맞는 파티가 없습니다').should('be.visible');
     cy.contains('button', '필터 초기화').click();
 
-    cy.wait('@getPartiesPage0').then((interception) => {
-      const requestUrl = new URL(interception.request.url);
-      expect(requestUrl.searchParams.get('page')).to.eq('0');
-      expect(requestUrl.searchParams.has('searchQuery')).to.eq(false);
-      expect(requestUrl.searchParams.has('date')).to.eq(false);
-      expect(requestUrl.searchParams.has('teamId')).to.eq(false);
-    });
+    // The default first-page query is already cached from the initial visit (staleTime 30s),
+    // so whether the reset triggers a 2nd network request depends on timing. Assert the
+    // user-visible restore instead of a 2nd cy.wait on the same alias.
     cy.contains('잠실야구장').should('be.visible');
+    cy.contains('검색 조건에 맞는 파티가 없습니다').should('not.exist');
     cy.get('#mate-search').should('have.value', '');
+    cy.location('search').should('not.include', 'q=');
+
+    // Any default-list request that did occur must be an unfiltered first page.
+    cy.get('@getPartiesPage0.all').then((interceptions) => {
+      (interceptions as unknown as Array<{ request: { url: string } }>).forEach(({ request }) => {
+        const requestUrl = new URL(request.url);
+        expect(requestUrl.searchParams.get('page')).to.eq('0');
+        expect(requestUrl.searchParams.has('searchQuery')).to.eq(false);
+        expect(requestUrl.searchParams.has('date')).to.eq(false);
+        expect(requestUrl.searchParams.has('teamId')).to.eq(false);
+      });
+    });
   });
 
   it('loads detail, manage, and checkin pages from deep links with URL id', () => {

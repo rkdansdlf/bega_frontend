@@ -433,7 +433,7 @@ export default function Navbar(props: NavbarProps) {
         {/* 1. 로고 */}
         <Link
           to="/home"
-          aria-label="BEGA 홈"
+          aria-label="BEGA BASEBALL GUIDE 홈"
           className="navbar-home-link flex min-h-11 items-center gap-2 shrink-0 group rounded-full px-1 lg:justify-self-start"
         >
           <img
@@ -451,6 +451,9 @@ export default function Navbar(props: NavbarProps) {
             <span className="font-black text-17 tracking-widest text-primary dark:text-primary-light leading-none">
               BEGA
             </span>
+            {/* 공백 텍스트: 링크의 보이는 글자가 "BEGA BASEBALL GUIDE" 로 읽히게 해
+                aria-label 이 보이는 글자를 포함하도록 한다 (WCAG 2.5.3). flex 컨테이너라 화면에는 영향 없음. */}
+            {' '}
             <p
               className="hidden overflow-hidden text-10 font-bold text-muted-foreground dark:text-white tracking-tight transition-all duration-150 ease-out lg:block"
               style={logoSubtitleStyle}
@@ -494,7 +497,7 @@ export default function Navbar(props: NavbarProps) {
                       'relative z-10 transform-gpu rounded-full font-bold transition-all duration-[220ms] ease-out whitespace-nowrap motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45',
                       isActive
                         ? 'text-primary dark:text-white'
-                        : 'text-muted-foreground hover:text-foreground hover:shadow-navbar-pill-hover dark:text-white dark:hover:text-gray-100',
+                        : 'text-slate-600 hover:text-foreground hover:shadow-navbar-pill-hover dark:text-white dark:hover:text-gray-100',
                     )}
                     style={navItemStyle}
                   >
@@ -635,7 +638,7 @@ export default function Navbar(props: NavbarProps) {
                 <div className="mb-4 flex items-center justify-between gap-2 px-4">
                   <p
                     id="mobile-menu-title"
-                    className="text-body font-semibold text-gray-400 dark:text-white uppercase tracking-wider"
+                    className="text-body font-semibold text-gray-500 dark:text-white uppercase tracking-wider"
                   >
                     메뉴
                   </p>
@@ -690,7 +693,7 @@ export default function Navbar(props: NavbarProps) {
 
               {/* 사용자 영역 */}
               <div className="px-6 pb-6" data-mobile-menu-section="account">
-                <p className="text-body font-semibold text-gray-400 dark:text-white uppercase tracking-wider mb-3 px-4">
+                <p className="text-body font-semibold text-gray-500 dark:text-white uppercase tracking-wider mb-3 px-4">
                   계정
                 </p>
                 {isLoggedIn ? (
@@ -754,7 +757,7 @@ export default function Navbar(props: NavbarProps) {
                         setIsMenuOpen(false);
                         handleLogout();
                       }}
-                      className="flex items-center justify-center gap-2 w-full py-4 px-4 rounded-xl text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all duration-200 font-semibold"
+                      className="flex items-center justify-center gap-2 w-full py-4 px-4 rounded-xl text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 transition-all duration-200 font-semibold"
                       aria-label="로그아웃"
                       data-testid={import.meta.env.DEV ? 'navbar-menu-logout' : undefined}
                     >
@@ -812,9 +815,9 @@ export default function Navbar(props: NavbarProps) {
                 )}
               >
                 <Icon className="w-5 h-5 shrink-0" />
-                <span data-mobile-chrome-label className="mobile-chrome-label max-w-full truncate text-[10.5px] font-bold leading-none">{item.label}</span>
+                <span data-mobile-chrome-label className="mobile-chrome-label max-w-full truncate text-xs font-bold leading-none tracking-tight">{item.label}</span>
                 {item.id === 'mate' && chatUnreadCount > 0 && (
-                  <span className="absolute top-1 right-2 inline-flex min-w-[14px] h-3.5 items-center justify-center rounded-full bg-red-600 px-1 text-9 font-bold leading-none text-white">
+                  <span className="absolute top-1 right-2 inline-flex min-w-4 h-4 items-center justify-center rounded-full bg-red-600 px-1 text-11 font-bold leading-none text-white">
                     {chatUnreadCount > 99 ? '99+' : chatUnreadCount}
                   </span>
                 )}
@@ -829,7 +832,7 @@ export default function Navbar(props: NavbarProps) {
             data-testid="auth-mobile-chatbot-tab"
           >
             <img src={baseballLogo} alt="" aria-hidden="true" className="h-5 w-5 object-contain" />
-            <span data-mobile-chrome-label className="mobile-chrome-label text-[10.5px] font-bold leading-none">BEGA</span>
+            <span data-mobile-chrome-label className="mobile-chrome-label text-xs font-bold leading-none tracking-tight">BEGA</span>
           </button>
         </div>
       </nav>

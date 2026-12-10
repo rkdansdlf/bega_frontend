@@ -96,7 +96,7 @@ export default function BlockButton({
                 variant="outline"
                 disabled={isLoading}
                 data-testid="profile-unblock-button"
-                className={`${buttonSize} border-red-500 text-red-600 dark:text-red-500 hover:bg-red-50`}
+                className={`${buttonSize} border-red-500 text-red-600 hover:text-red-700 dark:text-red-500 dark:hover:text-red-500 hover:bg-red-50`}
             >
                 {isLoading ? (
                     <ProfileLoaderIcon className="h-4 w-4 animate-spin" />

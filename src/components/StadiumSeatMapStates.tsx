@@ -61,9 +61,9 @@ export function StadiumSeatMapManualRequired({ stadiumName }: StadiumSeatMapStat
       <p className="rounded-full bg-amber-100 px-3 py-1 text-11 font-black text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">
         좌석도 준비 중
       </p>
-      <h4 className="mt-3 text-lg font-black text-slate-900 dark:text-white">
+      <h3 className="mt-3 text-lg font-black text-slate-900 dark:text-white">
         {stadiumName || '선택한 구장'} 좌석도는 준비 중입니다
-      </h4>
+      </h3>
       <p className="mt-2 max-w-md text-sm font-semibold leading-relaxed text-slate-600 dark:text-white">
         공식 좌석도와 선택 영역 검수가 끝나면 이 자리에서 바로 확인할 수 있습니다.
       </p>
@@ -84,9 +84,9 @@ export function StadiumSeatMapErrorFallback({
       <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300">
         <WarningTriangleIcon className="h-6 w-6" />
       </div>
-      <h4 className="max-w-full break-words text-lg font-black text-slate-900 [overflow-wrap:anywhere] dark:text-white">
+      <h3 className="max-w-full break-words text-lg font-black text-slate-900 [overflow-wrap:anywhere] dark:text-white">
         {stadiumName || '선택한 구장'} 좌석도를 불러오지 못했습니다
-      </h4>
+      </h3>
       <p className="mt-2 max-w-md text-sm font-semibold leading-relaxed text-slate-600 dark:text-white">
         공식 좌석도 모듈을 다시 불러올 수 있습니다. 반복되면 공식 좌석도 asset과 hit-area 데이터를 확인해야 합니다.
       </p>

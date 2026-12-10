@@ -1,11 +1,18 @@
 import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { chromium, type Browser, type Page } from 'playwright';
 import { createServer, type Plugin, type ViteDevServer } from 'vite';
-import { createViteCacheDir } from './viteTestCacheDir';
 
 const frontendRoot = fileURLToPath(new URL('../../', import.meta.url));
+const fixtureCacheDir = await mkdtemp(join(tmpdir(), 'global-error-dialog-vite-'));
+const browserDiagnostics = new WeakMap<Page, string[]>();
+const browserRequestCounts = new WeakMap<Page, { total: number; phosphor: number }>();
+const browserPendingRequests = new WeakMap<Page, Set<string>>();
+test.after(() => rm(fixtureCacheDir, { recursive: true, force: true }));
 const testPagePath = '/__global-error-dialog-test.html';
 const testEntryPath = '/__global-error-dialog-test.tsx';
 const testModuleId = '\0virtual:global-error-dialog-test';
@@ -326,24 +333,59 @@ const withActualBrowser = async (
 ) => {
   let server: ViteDevServer | undefined;
   let browser: Browser | undefined;
+  const startedAt = Date.now();
+  const stages: string[] = [];
+  const diagnostic = (stage: string) => stages.push(`${stage}: ${Date.now() - startedAt}ms`);
   try {
+    diagnostic('create-server');
     server = await createServer({
-      cacheDir: createViteCacheDir('global-error-dialog'),
       configFile: fileURLToPath(new URL('../../vite.visual-qa.config.ts', import.meta.url)),
       logLevel: 'silent',
+      cacheDir: fixtureCacheDir,
       plugins: [createGlobalErrorDialogTestPlugin()],
       root: frontendRoot,
       server: { host: '127.0.0.1', port: 0, strictPort: false },
     });
+    diagnostic('server-created');
     await server.listen();
+    diagnostic('server-listening');
     const address = server.httpServer?.address();
     assert.ok(address && typeof address !== 'string');
     browser = await chromium.launch({ headless: true });
+    diagnostic('browser-launched');
     const page = await browser.newPage({ viewport: { width: 320, height: 844 } });
+    const diagnostics: string[] = [];
+    const record = (message: string) => { if (diagnostics.length < 20) diagnostics.push(message); };
+    browserDiagnostics.set(page, diagnostics);
+    const requestCounts = { total: 0, phosphor: 0 };
+    browserRequestCounts.set(page, requestCounts);
+    const pendingRequests = new Set<string>();
+    browserPendingRequests.set(page, pendingRequests);
+    page.on('requestfinished', (request) => pendingRequests.delete(request.url()));
+    page.on('request', (request) => {
+      requestCounts.total += 1;
+      pendingRequests.add(request.url());
+      if (request.url().includes('@phosphor-icons')) requestCounts.phosphor += 1;
+    });
+    page.on('pageerror', (error) => record(error.message));
+    page.on('requestfailed', (request) => {
+      pendingRequests.delete(request.url());
+      record(`${request.url()}: ${request.failure()?.errorText}`);
+    });
+    page.on('response', (response) => {
+      if (response.status() >= 400) record(`${response.status()} ${response.url()}`);
+    });
+    diagnostic('page-created');
     await run({ browser, page, port: address.port });
+  } catch (error) {
+    console.info(`[global-error-fixture] ${stages.join(', ')}`);
+    throw error;
   } finally {
-    await browser?.close();
-    await server?.close();
+    try {
+      await browser?.close();
+    } finally {
+      await server?.close();
+    }
   }
 };
 

@@ -10,7 +10,7 @@ const baseGame: Game = {
   stadium: '잠실',
 };
 
-const fixedNow = new Date('2026-02-20T12:00:00');
+const fixedNow = new Date('2026-02-20T12:00:00+09:00');
 
 test('getGameStatus: POSTPONED는 경기 연기로 표기하고 상세/투표를 막는다', () => {
   const status = getGameStatus(baseGame, fixedNow, {
@@ -140,6 +140,28 @@ test('getGameStatus: 오늘 시작 시간이 지난 SCHEDULED 경기는 점수�
   assert.equal(status.statusLabel, '경기 진행중');
   assert.equal(status.isVoteOpen, false);
   assert.equal(status.canShowDetails, true);
+});
+
+test('getGameStatus: 브라우저가 UTC여도 KBO 시작 시각을 KST 기준으로 판정한다', () => {
+  const originalTimezone = process.env.TZ;
+  process.env.TZ = 'UTC';
+
+  try {
+    const status = getGameStatus(baseGame, new Date('2026-02-20T10:00:00+09:00'), {
+      gameStatus: 'SCHEDULED',
+      gameDate: '2026-02-20',
+      startTime: '09:00',
+    });
+
+    assert.equal(status.statusCode, 'LIVE');
+    assert.equal(status.isVoteOpen, false);
+  } finally {
+    if (originalTimezone === undefined) {
+      delete process.env.TZ;
+    } else {
+      process.env.TZ = originalTimezone;
+    }
+  }
 });
 
 test('hasGameDetailProgressData: 점수나 이닝 데이터가 있으면 true를 반환한다', () => {
