@@ -17,6 +17,10 @@ export const interceptGuestSession = () => {
     statusCode: 401,
     body: { success: false, message: 'Unauthorized' },
   }).as('getMeUnauthorized');
+  cy.intercept('POST', '**/api/auth/reissue*', {
+    statusCode: 401,
+    body: { success: false, message: 'Unauthorized' },
+  }).as('reissueUnauthorized');
 };
 
 export const TEST_AUTH_PROFILE = {

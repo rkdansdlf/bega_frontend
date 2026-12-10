@@ -4,7 +4,7 @@ import { DEFAULT_EMOJI, DEFAULT_EMOJI_NAME } from '../constants/diary';
 import { validateFileSize } from '../utils/diary';
 import { toast } from 'sonner';
 
-const getInitialFormData = (): DiaryFormData => ({
+export const createInitialDiaryFormData = (): DiaryFormData => ({
   type: 'attended',
   emoji: DEFAULT_EMOJI,
   emojiName: DEFAULT_EMOJI_NAME,
@@ -23,7 +23,7 @@ const getInitialFormData = (): DiaryFormData => ({
 });
 
 export const useDiaryForm = () => {
-  const [diaryForm, setDiaryForm] = useState<DiaryFormData>(getInitialFormData());
+  const [diaryForm, setDiaryForm] = useState<DiaryFormData>(createInitialDiaryFormData());
 
   // ========== 폼 초기화 ==========
   const resetForm = (entry?: DiaryEntry) => {
@@ -47,7 +47,7 @@ export const useDiaryForm = () => {
         ticketVerified: entry.ticketVerified || false,
       });
     } else {
-      setDiaryForm(getInitialFormData());
+      setDiaryForm(createInitialDiaryFormData());
     }
   };
 
@@ -114,17 +114,17 @@ export const useDiaryForm = () => {
   };
 
   // ========== 폼 검증 ==========
-  const validateForm = (): { valid: boolean; error?: string } => {
+  const validateForm = (formData: DiaryFormData = diaryForm): { valid: boolean; error?: string } => {
 
-    if (!diaryForm.gameId) {
+    if (!formData.gameId) {
       return { valid: false, error: '경기를 선택해주세요.' };
     }
 
-    if (diaryForm.type === 'attended') {
-      if (!diaryForm.winningName) {
+    if (formData.type === 'attended') {
+      if (!formData.winningName) {
         return { valid: false, error: '승패를 선택해주세요.' };
       }
-      if (!diaryForm.emojiName) {
+      if (!formData.emojiName) {
         return { valid: false, error: '감정을 선택해주세요.' };
       }
     }

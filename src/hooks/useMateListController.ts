@@ -8,6 +8,7 @@ import { useAuthProfileSnapshot } from '../store/authStore';
 import type { Party, PartyStatus } from '../types/mate';
 import { MATE_SEARCH_DEBOUNCE_MS } from '../utils/constants';
 import { buildMateRouteLocationState } from '../utils/mate';
+import { buildMateDateItems } from '../utils/mateDateLabels';
 import {
   buildMateListReturnPath,
   canonicalizeMateListSearchParams,
@@ -23,6 +24,7 @@ import { MATE_SORT_OPTIONS, type MateSortOptionKey } from '../utils/mateSortOpti
 import { getMatePartyListQueryOptions } from './mateQueryOptions';
 import { seedMatePartyQueryData, updateMatePartyCollectionQueryData } from './mateQueryCache';
 import { useDebounce } from './useDebounce';
+import { useKstTodayKey } from './useKstTodayKey';
 import { useMediaQuery } from './useMediaQuery';
 import { useViewerQueryScope } from './useViewerQueryScope';
 
@@ -49,6 +51,7 @@ export function useMateListController() {
   const queryClient = useQueryClient();
   const [searchParams, setSearchParams] = useSearchParams();
   const isDesktopListLayout = useMediaQuery('(min-width: 1280px)');
+  const todayKey = useKstTodayKey();
   const rawLegacyPartyId = searchParams.get('party');
   const legacyPartyId = normalizeLegacyPartyId(rawLegacyPartyId);
   const { userFavoriteTeam: favoriteTeam, userId: authUserId } = useAuthProfileSnapshot();
@@ -214,16 +217,7 @@ export function useMateListController() {
     }
   }, [legacyPartyId, navigate]);
 
-  const dateItems = useMemo(() => {
-    const items: Date[] = [];
-    const today = new Date();
-    for (let i = 0; i < 14; i += 1) {
-      const nextDate = new Date(today);
-      nextDate.setDate(today.getDate() + i);
-      items.push(nextDate);
-    }
-    return items;
-  }, []);
+  const dateItems = useMemo(() => buildMateDateItems(todayKey), [todayKey]);
 
   const activeSeatFilterCount = useMemo(
     () => countActiveMateSeatFilters(inputValue || ''),

@@ -15,6 +15,10 @@ export const SESSION_SCOPED_QUERY_KEY_ROOTS = [
   ['dmRoomBootstrap'],
   ['dmMessages'],
   ['cheer-bookmarks'],
+  ['cheer'],
+  ['cheer-post'],
+  ['cheer-posts'],
+  ['cheer-hot'],
   ['cheer', 'my-posts'],
 ] as const;
 

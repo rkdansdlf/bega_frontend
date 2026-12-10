@@ -1,20 +1,34 @@
 // utils/formatters.ts
+import { getCalendarDateParts } from './dateKey';
+
+const getDateParts = (dateString: string) => {
+  const calendarDate = getCalendarDateParts(dateString);
+  if (calendarDate) {
+    return calendarDate;
+  }
+
+  const date = new Date(dateString);
+  return {
+    year: date.getFullYear(),
+    month: date.getMonth() + 1,
+    day: date.getDate(),
+    weekday: date.getDay(),
+  };
+};
+
 /**
  * 날짜를 "YYYY-MM-DD" 형식으로 포맷
  */
 export const formatDate = (dateString: string): string => {
-  const date = new Date(dateString);
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+  const { year, month, day } = getDateParts(dateString);
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 };
 
 /**
  * 날짜를 "YYYY년 MM월 DD일" 형식으로 포맷
  */
 export const formatGameDate = (dateString: string): string => {
-  const date = new Date(dateString);
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
+  const { year, month, day } = getDateParts(dateString);
   return `${year}년 ${month}월 ${day}일`;
 };
 
@@ -43,9 +57,9 @@ export const getTimeAgo = (createdAt: string): string => {
  * 날짜 포맷팅 (YYYY년 MM월 DD일 요일)
  */
 export const formatDateWithDay = (dateString: string): string => {
-  const date = new Date(dateString);
   const days = ['일', '월', '화', '수', '목', '금', '토'];
-  return `${date.getFullYear()}년 ${date.getMonth() + 1}월 ${date.getDate()}일 ${days[date.getDay()]}요일`;
+  const { year, month, day, weekday } = getDateParts(dateString);
+  return `${year}년 ${month}월 ${day}일 ${days[weekday]}요일`;
 };
 
 /**

@@ -40140,6 +40140,56 @@
       ]
     },
     {
+      "id": "src/components/common/ErrorBoundary.tsx#ErrorBoundaryFallback",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/common/ErrorBoundary.tsx#ErrorBoundary:data=single|variant.outcome=default-fallback",
+          "state:src/components/common/ErrorBoundary.tsx#ErrorBoundary:data=long-korean|variant.outcome=default-fallback"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The hosted lazy wrapper is mounted by direct parent src/components/common/ErrorBoundary.tsx#ErrorBoundary; payload coverage belongs to the parent and direct ErrorBoundaryFallback contracts.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/common/ErrorBoundary.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted lazy wrapper does not make an independent authorization decision.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/common/ErrorBoundary.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership remains with the direct ErrorBoundaryFallback and ErrorFeedbackPanel contracts.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/common/ErrorBoundaryFallback.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted lazy wrapper performs no independent transport request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/common/ErrorBoundary.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Fallback branch coverage is provided by the referenced ErrorBoundary parent scenarios and the direct ErrorBoundaryFallback contract.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/common/ErrorBoundary.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/common/ErrorBoundaryFallback.tsx#ErrorBoundaryFallback",
       "status": "registered",
       "renderAccess": "module-export",
@@ -116109,6 +116159,56 @@
           "reason": "A deterministic non-resolving mutation proves the disabled busy state without external requests.",
           "owner": "frontend-platform",
           "testEvidence": "src/components/AuthenticatedStadiumFavoriteToggle.mobile.test.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/StadiumGuideRuntime.tsx#NotFound",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/NotFound.tsx#NotFound:data=single|interactions=default|variant.theme=light",
+          "state:src/components/NotFound.tsx#NotFound:data=single|interactions=default|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "StadiumGuideRuntime mounts this lazy NotFound wrapper when the stadium route param does not match a known stadium; full surface coverage belongs to the direct NotFound contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/StadiumGuideRuntime.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The 404 recovery screen is public and makes no authorization decision.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/NotFound.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper owns no interaction; recovery actions are covered by the direct NotFound contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/NotFound.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted lazy wrapper performs no independent transport request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/StadiumGuideRuntime.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Both light and dark themes are covered by the referenced NotFound scenarios.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/NotFound.tsx"
         }
       },
       "constraints": []

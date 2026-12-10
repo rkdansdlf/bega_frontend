@@ -48,6 +48,22 @@ test('partitionScheduledGames 미래 경기 + 상태 미확정 + 점수 미입�
   assert.deepEqual(result.excluded.map((game) => game.gameId), ['past-unknown', 'future-live-like', 'future-scored']);
 });
 
+test('partitionScheduledGames는 UTC 날짜 경계에서도 KBO 오늘 날짜를 KST로 계산한다', () => {
+  const game = {
+    gameId: 'kst-today',
+    gameStatus: null,
+    sourceDate: '2027-01-01',
+    homeScore: null,
+    awayScore: null,
+  };
+
+  const result = partitionScheduledGames([game], {
+    now: new Date('2026-12-31T15:30:00Z'),
+  });
+
+  assert.deepEqual(result.primary, []);
+});
+
 test('hasPrimaryScheduledGame은 primary 배열 생성 없이 예정 경기 존재 여부를 판정한다', () => {
   const games = [
     { gameId: 'postponed', gameStatus: 'POSTPONED', sourceDate: '2026-03-23' },

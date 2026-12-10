@@ -6,7 +6,6 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { chromium, type Browser, type Page } from 'playwright';
 import { createServer, type Plugin, type ViteDevServer } from 'vite';
-import { createViteCacheDir } from './viteTestCacheDir';
 
 const frontendRoot = fileURLToPath(new URL('../../', import.meta.url));
 const fixtureCacheDir = await mkdtemp(join(tmpdir(), 'global-error-dialog-vite-'));
@@ -340,7 +339,6 @@ const withActualBrowser = async (
   try {
     diagnostic('create-server');
     server = await createServer({
-      cacheDir: createViteCacheDir('global-error-dialog'),
       configFile: fileURLToPath(new URL('../../vite.visual-qa.config.ts', import.meta.url)),
       logLevel: 'silent',
       cacheDir: fixtureCacheDir,

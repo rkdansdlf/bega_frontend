@@ -89,7 +89,7 @@ function assertSuwonFocusZoom() {
 
 describe('Stadium SeatMap — Suwon Finder UX', () => {
   beforeEach(() => {
-    cy.intercept('GET', 'https://dapi.kakao.com/**', { forceNetworkError: true }).as('kakaoSdkFail');
+    cy.intercept('https://**', { forceNetworkError: true }).as('blockedExternalHttps');
   });
 
   afterEach(() => {

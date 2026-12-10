@@ -80,17 +80,27 @@ interface CreateSeatViewCandidatesRequest {
 export async function uploadDiaryImages(
   diaryId: number,
   files: DiaryPhotoFile[],
+  isCurrent?: () => boolean,
 ): Promise<UploadDiaryImagesResponse> {
   const uploads = await uploadMediaFiles(
     'DIARY',
     files.map(({ file }) => file),
+    isCurrent,
   );
+  if (isCurrent && !isCurrent()) {
+    throw new Error('Upload cancelled because the viewer session changed.');
+  }
+
   const storagePaths = uploads.map((upload) => upload.storagePath);
   if (storagePaths.length === 0) {
     return {
       photos: [],
       candidates: [],
     };
+  }
+
+  if (isCurrent && !isCurrent()) {
+    throw new Error('Upload cancelled because the viewer session changed.');
   }
 
   const result = await privatePost<UploadDiaryImagesApiResponse, CreateSeatViewCandidatesRequest>(
@@ -100,6 +110,9 @@ export async function uploadDiaryImages(
       sourceTypes: files.map(({ sourceType }) => sourceType),
     },
   );
+  if (isCurrent && !isCurrent()) {
+    throw new Error('Upload cancelled because the viewer session changed.');
+  }
 
   return {
     photos: storagePaths,

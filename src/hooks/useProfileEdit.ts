@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { uploadProfileImage, updateProfile, checkNicknameAvailability } from '../api/profile';
 import { ProfileUpdateData, UserProfile, NicknameCheckState } from '../types/profile';
 import { toast } from 'sonner';
-import { useAuthProfileActions, useAuthProfileSnapshot } from '../store/authStore';
+import { useAuthProfileActions, useAuthProfileSnapshot, useAuthStore } from '../store/authStore';
 import { FRANCHISE_TEAM_IDS, TEAM_NAME_TO_ID } from '../constants/teams';
 import { getApiErrorMessage } from '../utils/errorUtils';
 import { invalidatePublicProfileQuery } from './profileQueryKeys';
@@ -35,6 +35,9 @@ const NICKNAME_CHECK_ERROR_MESSAGE = '닉네임 검증 중 오류가 발생했�
 
 const normalizeTrimmedText = (value: string): string => value.trim().replace(/\s+/g, ' ');
 const normalizeComparableName = (value: string): string => normalizeTrimmedText(value).toLowerCase();
+const isCurrentViewer = (viewerId: number | null | undefined): boolean => (
+  viewerId != null && useAuthStore.getState().user?.id === viewerId
+);
 
 export const useProfileEdit = ({
   initialProfileImage,
@@ -160,6 +163,7 @@ export const useProfileEdit = ({
   const imageUploadMutation = useMutation({
     mutationFn: (file: File) => uploadProfileImage(file),
     onError: (error: unknown) => {
+      if (!isCurrentViewer(userId)) return;
       setSaveMessage('저장 실패');
       toast.error(getApiErrorMessage(error, '이미지 업로드에 실패했습니다.'));
     },
@@ -171,6 +175,8 @@ export const useProfileEdit = ({
       return await updateProfile(data);
     },
     onSuccess: async (response, variables) => {
+      if (!isCurrentViewer(userId)) return;
+
       if (profileImage?.startsWith('blob:')) {
         URL.revokeObjectURL(profileImage);
       }
@@ -237,6 +243,8 @@ export const useProfileEdit = ({
         console.error('프로필 조회 동기화 실패:', error);
       }
 
+      if (!isCurrentViewer(userId)) return;
+
       queryClient.invalidateQueries({ queryKey: ['cheer-posts'] });
       queryClient.invalidateQueries({ queryKey: ['recent-posts'] });
       void invalidatePublicProfileQuery(queryClient, userHandle);
@@ -250,6 +258,7 @@ export const useProfileEdit = ({
       onSave();
     },
     onError: (error: unknown) => {
+      if (!isCurrentViewer(userId)) return;
       setSaveMessage('저장 실패');
       toast.error(getApiErrorMessage(error, '프로필 저장 중 오류가 발생했습니다.'));
     },
@@ -358,6 +367,8 @@ export const useProfileEdit = ({
 
   // ========== Save Handler ==========
   const handleSave = async () => {
+    if (!isCurrentViewer(userId)) return;
+
     const nextErrors: FieldErrors = {
       name: validateName(name),
       bio: validateBio(bio),
@@ -384,6 +395,7 @@ export const useProfileEdit = ({
 
       if (newProfileImageFile) {
         const uploadResult = await imageUploadMutation.mutateAsync(newProfileImageFile);
+        if (!isCurrentViewer(userId)) return;
         finalImageStoragePath = uploadResult.storagePath;
       }
 

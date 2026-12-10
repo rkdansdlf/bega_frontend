@@ -19,11 +19,12 @@ import {
   SeatViewCandidate,
 } from '../types/diary';
 import { formatDateString } from '../utils/diary';
-import { useDiaryForm } from './useDiaryForm';
+import { createInitialDiaryFormData, useDiaryForm } from './useDiaryForm';
 import { toast } from 'sonner';
 import { useConfirmDialog } from '../components/contexts/ConfirmDialogContext';
 import { useDiaryStore } from '../store/diaryStore';
 import { PRIVATE_QUERY_KEYS } from '../utils/privateQueryKeys';
+import { isViewerQueryScopeCurrent, type ViewerQueryScope } from '../utils/viewerQueryScope';
 import { useViewerQueryScope } from './useViewerQueryScope';
 
 const DEFAULT_IMAGE_UPLOAD_RESULT: UploadDiaryImagesResponse = {
@@ -39,6 +40,11 @@ interface SeatViewSelectionState {
   candidates: SeatViewCandidate[];
   selectedIds: number[];
   submitting: boolean;
+  viewerScope?: ViewerQueryScope;
+}
+
+interface DiaryMutationContext {
+  viewerScope: ViewerQueryScope;
 }
 
 export interface DiaryViewVisualQaStateOverride {
@@ -94,7 +100,7 @@ export const useDiaryView = (
   const clearPendingDraft = useDiaryStore((state) => state.clearPendingDraft);
   const seatViewDialogResolverRef = useRef<(() => void) | null>(null);
   const appliedDraftKeyRef = useRef<string | null>(null);
-  const previousViewerIdRef = useRef(viewerScope.viewerId);
+  const previousViewerScopeRef = useRef(viewerScope);
 
   useEffect(() => {
     const viewerId = viewerScope.viewerId;
@@ -136,17 +142,30 @@ export const useDiaryView = (
     removePhoto,
     validateForm,
   } = useDiaryForm();
-  const effectiveDiaryForm = visualQaStateOverride?.diaryForm ?? diaryForm;
+  const isDiaryFormForCurrentViewer = previousViewerScopeRef.current.viewerId === viewerScope.viewerId;
+  const isAchievementQueueForCurrentScope = previousViewerScopeRef.current.viewerId === viewerScope.viewerId
+    && previousViewerScopeRef.current.sessionEpoch === viewerScope.sessionEpoch;
+  const effectiveDiaryForm = visualQaStateOverride?.diaryForm
+    ?? (isDiaryFormForCurrentViewer ? diaryForm : createInitialDiaryFormData());
 
   useEffect(() => {
-    if (previousViewerIdRef.current === viewerScope.viewerId) {
+    const previousScope = previousViewerScopeRef.current;
+    if (previousScope.viewerId === viewerScope.viewerId
+      && previousScope.sessionEpoch === viewerScope.sessionEpoch) {
       return;
     }
 
-    previousViewerIdRef.current = viewerScope.viewerId;
-    appliedDraftKeyRef.current = null;
-    resetForm();
-  }, [resetForm, viewerScope.viewerId]);
+    previousViewerScopeRef.current = viewerScope;
+    if (previousScope.viewerId !== viewerScope.viewerId) {
+      appliedDraftKeyRef.current = null;
+      resetForm();
+    }
+
+    seatViewDialogResolverRef.current?.();
+    seatViewDialogResolverRef.current = null;
+    setSeatViewSelectionState(createEmptySeatViewSelectionState());
+    setAchievementQueue([]);
+  }, [resetForm, viewerScope]);
 
   const dateStr = useMemo(() => formatDateString(selectedDate), [selectedDate]);
 
@@ -255,7 +274,11 @@ export const useDiaryView = (
     resetSeatViewSelectionDialog();
   };
 
-  const openSeatViewSelectionDialog = async (diaryId: number, candidates: SeatViewCandidate[]) => {
+  const openSeatViewSelectionDialog = async (
+    diaryId: number,
+    candidates: SeatViewCandidate[],
+    scope: ViewerQueryScope,
+  ) => {
     const shareEligibleCandidates = candidates.filter((candidate) => candidate.shareEligible);
     if (shareEligibleCandidates.length === 0) {
       return Promise.resolve();
@@ -269,40 +292,62 @@ export const useDiaryView = (
         candidates,
         selectedIds: getAutoSelectedCandidateIds(candidates),
         submitting: false,
+        viewerScope: scope,
       });
     });
   };
 
   const handleImageUpload = async (
     diaryId: number,
-    photoFiles: typeof diaryForm.photoFiles
+    photoFiles: typeof diaryForm.photoFiles,
+    scope: ViewerQueryScope,
   ): Promise<UploadDiaryImagesResponse> => {
-    if (photoFiles.length === 0) {
+    if (photoFiles.length === 0 || !isViewerQueryScopeCurrent(scope)) {
       return DEFAULT_IMAGE_UPLOAD_RESULT;
     }
 
     try {
-      const result = await uploadDiaryImages(diaryId, photoFiles);
+      const result = await uploadDiaryImages(
+        diaryId,
+        photoFiles,
+        () => isViewerQueryScopeCurrent(scope),
+      );
+      if (!isViewerQueryScopeCurrent(scope)) {
+        return DEFAULT_IMAGE_UPLOAD_RESULT;
+      }
       toast.success(`${result.photos.length}장의 사진이 저장되었습니다.`);
       return result;
     } catch (error) {
-      toast.error('일부 사진 업로드에 실패했습니다.');
+      if (isViewerQueryScopeCurrent(scope)) {
+        toast.error('일부 사진 업로드에 실패했습니다.');
+      }
       return DEFAULT_IMAGE_UPLOAD_RESULT;
     }
   };
 
-  const refreshDiaryQueries = async () => {
+  const refreshDiaryQueries = async (scope: ViewerQueryScope) => {
     await new Promise((resolve) => setTimeout(resolve, 500));
-    await queryClient.invalidateQueries({ queryKey: ['diaries'], refetchType: 'all' });
-    await queryClient.refetchQueries({ queryKey: ['diaries'], type: 'active' });
-    await queryClient.invalidateQueries({ queryKey: ['statistics'] });
+    if (!isViewerQueryScopeCurrent(scope)) return;
+
+    await queryClient.invalidateQueries({ queryKey: PRIVATE_QUERY_KEYS.diaries(scope), refetchType: 'all' });
+    if (!isViewerQueryScopeCurrent(scope)) return;
+
+    await queryClient.refetchQueries({ queryKey: PRIVATE_QUERY_KEYS.diaries(scope), type: 'active' });
+    if (!isViewerQueryScopeCurrent(scope)) return;
+
+    await queryClient.invalidateQueries({ queryKey: PRIVATE_QUERY_KEYS.diaryStatistics(scope) });
   };
 
   const saveMutation = useMutation({
     mutationFn: (data: SaveDiaryRequest) => saveDiary(data),
-    onSuccess: async (result, variables) => {
+    onMutate: (): DiaryMutationContext => ({ viewerScope }),
+    onSuccess: async (result, variables, mutationContext) => {
+      const scope = mutationContext?.viewerScope;
+      if (!scope || !isViewerQueryScopeCurrent(scope)) return;
+
       const diaryId = Number(result.id || (result as Record<string, unknown>)['data']);
-      const uploadResult = await handleImageUpload(diaryId, diaryForm.photoFiles);
+      const uploadResult = await handleImageUpload(diaryId, diaryForm.photoFiles, scope);
+      if (!isViewerQueryScopeCurrent(scope)) return;
 
       if (uploadResult.photos.length > 0) {
         await updateDiary({
@@ -313,10 +358,13 @@ export const useDiaryView = (
             ticketVerificationToken: undefined,
           },
         });
+        if (!isViewerQueryScopeCurrent(scope)) return;
       }
 
-      await openSeatViewSelectionDialog(diaryId, uploadResult.candidates);
-      await refreshDiaryQueries();
+      await openSeatViewSelectionDialog(diaryId, uploadResult.candidates, scope);
+      if (!isViewerQueryScopeCurrent(scope)) return;
+      await refreshDiaryQueries(scope);
+      if (!isViewerQueryScopeCurrent(scope)) return;
 
       if (result.unlockedAchievements && result.unlockedAchievements.length > 0) {
         setAchievementQueue((prev) => [...prev, ...(result.unlockedAchievements ?? [])]);
@@ -325,18 +373,26 @@ export const useDiaryView = (
       toast.success('다이어리가 작성되었습니다!');
       setIsEditMode(false);
     },
-    onError: () => {
-      toast.error('다이어리 저장에 실패했습니다.');
+    onError: (_error, _variables, mutationContext) => {
+      if (mutationContext?.viewerScope
+        && isViewerQueryScopeCurrent(mutationContext.viewerScope)) {
+        toast.error('다이어리 저장에 실패했습니다.');
+      }
     },
   });
 
   const updateMutation = useMutation({
     mutationFn: (params: { id: number; data: SaveDiaryRequest }) => updateDiary(params),
-    onSuccess: async (_result, variables) => {
+    onMutate: (): DiaryMutationContext => ({ viewerScope }),
+    onSuccess: async (_result, variables, mutationContext) => {
+      const scope = mutationContext?.viewerScope;
+      if (!scope || !isViewerQueryScopeCurrent(scope)) return;
+
       const diaryId = variables.id;
 
       if (diaryForm.photoFiles.length > 0) {
-        const uploadResult = await handleImageUpload(diaryId, diaryForm.photoFiles);
+        const uploadResult = await handleImageUpload(diaryId, diaryForm.photoFiles, scope);
+        if (!isViewerQueryScopeCurrent(scope)) return;
 
         if (uploadResult.photos.length > 0) {
           const allPhotos = [...(diaryForm.photoStoragePaths || []), ...uploadResult.photos];
@@ -348,39 +404,56 @@ export const useDiaryView = (
               ticketVerificationToken: undefined,
             },
           });
+          if (!isViewerQueryScopeCurrent(scope)) return;
         }
 
-        await openSeatViewSelectionDialog(diaryId, uploadResult.candidates);
+        await openSeatViewSelectionDialog(diaryId, uploadResult.candidates, scope);
+        if (!isViewerQueryScopeCurrent(scope)) return;
       }
 
-      await refreshDiaryQueries();
+      await refreshDiaryQueries(scope);
+      if (!isViewerQueryScopeCurrent(scope)) return;
 
       toast.success('다이어리가 수정되었습니다!');
       setIsEditMode(false);
     },
-    onError: () => {
-      toast.error('다이어리 수정에 실패했습니다.');
+    onError: (_error, _variables, mutationContext) => {
+      if (mutationContext?.viewerScope
+        && isViewerQueryScopeCurrent(mutationContext.viewerScope)) {
+        toast.error('다이어리 수정에 실패했습니다.');
+      }
     },
   });
 
   const deleteMutation = useMutation({
     mutationFn: (id: number) => deleteDiary(id),
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: ['diaries'], refetchType: 'active' });
-      await queryClient.refetchQueries({ queryKey: ['diaries'] });
-      await queryClient.invalidateQueries({ queryKey: ['statistics'] });
+    onMutate: (): DiaryMutationContext => ({ viewerScope }),
+    onSuccess: async (_result, _variables, mutationContext) => {
+      const scope = mutationContext?.viewerScope;
+      if (!scope || !isViewerQueryScopeCurrent(scope)) return;
+
+      await queryClient.invalidateQueries({ queryKey: PRIVATE_QUERY_KEYS.diaries(scope), refetchType: 'active' });
+      if (!isViewerQueryScopeCurrent(scope)) return;
+      await queryClient.refetchQueries({ queryKey: PRIVATE_QUERY_KEYS.diaries(scope) });
+      if (!isViewerQueryScopeCurrent(scope)) return;
+      await queryClient.invalidateQueries({ queryKey: PRIVATE_QUERY_KEYS.diaryStatistics(scope) });
+      if (!isViewerQueryScopeCurrent(scope)) return;
 
       toast.success('다이어리가 삭제되었습니다.');
       setIsEditMode(false);
       resetForm();
     },
-    onError: () => {
-      toast.error('다이어리 삭제에 실패했습니다.');
+    onError: (_error, _variables, mutationContext) => {
+      if (mutationContext?.viewerScope
+        && isViewerQueryScopeCurrent(mutationContext.viewerScope)) {
+        toast.error('다이어리 삭제에 실패했습니다.');
+      }
     },
   });
 
   const handleSeatViewSelectionSubmit = async (candidateIds: number[]) => {
-    if (!seatViewSelectionState.diaryId) {
+    const scope = seatViewSelectionState.viewerScope ?? viewerScope;
+    if (!seatViewSelectionState.diaryId || !isViewerQueryScopeCurrent(scope)) {
       finishSeatViewSelectionDialog();
       return;
     }
@@ -388,6 +461,7 @@ export const useDiaryView = (
     setSeatViewSelectionState((prev) => ({ ...prev, submitting: true }));
     try {
       await submitSeatViewSelections(seatViewSelectionState.diaryId, candidateIds);
+      if (!isViewerQueryScopeCurrent(scope)) return;
       toast.success(
         candidateIds.length > 0
           ? '시야뷰가 검토 대기 상태로 제출되었습니다.'
@@ -395,6 +469,7 @@ export const useDiaryView = (
       );
       finishSeatViewSelectionDialog();
     } catch (error) {
+      if (!isViewerQueryScopeCurrent(scope)) return;
       toast.error('시야뷰 제출 처리에 실패했습니다.');
       setSeatViewSelectionState((prev) => ({ ...prev, submitting: false }));
     }
@@ -419,7 +494,9 @@ export const useDiaryView = (
   };
 
   const handleSaveDiary = async () => {
-    const validation = validateForm();
+    if (!isDiaryFormForCurrentViewer) return;
+
+    const validation = validateForm(effectiveDiaryForm);
     if (!validation.valid) {
       toast.error(validation.error ?? '입력값을 확인해주세요.');
       return;
@@ -462,16 +539,23 @@ export const useDiaryView = (
 
   const handleDeleteDiary = async () => {
     if (!selectedDiary) return;
+    const scope = viewerScope;
     const confirmed = await confirm({
       title: '다이어리 삭제',
       description: '정말로 이 다이어리를 삭제하시겠습니까?',
       confirmLabel: '삭제',
       variant: 'destructive',
     });
-    if (confirmed) {
+    if (confirmed && isViewerQueryScopeCurrent(scope)) {
       deleteMutation.mutate(selectedDiary.id);
     }
   };
+
+  const visibleSeatViewSelectionState = seatViewSelectionState.viewerScope
+    && (seatViewSelectionState.viewerScope.viewerId !== viewerScope.viewerId
+      || seatViewSelectionState.viewerScope.sessionEpoch !== viewerScope.sessionEpoch)
+    ? createEmptySeatViewSelectionState()
+    : seatViewSelectionState;
 
   return {
     selectedDate,
@@ -495,14 +579,14 @@ export const useDiaryView = (
     deleteMutation,
     diaryEntries: effectiveDiaryEntries,
     entriesLoading: visualQaStateOverride ? false : entriesLoading,
-    seatViewSelectionState,
+    seatViewSelectionState: visibleSeatViewSelectionState,
     toggleSeatViewCandidate,
     handleSeatViewSelectionConfirm: () =>
       handleSeatViewSelectionSubmit(seatViewSelectionState.selectedIds),
     handleSeatViewSelectionSkip: () => handleSeatViewSelectionSubmit([]),
     currentAchievement: visualQaStateOverride
       ? visualQaStateOverride.currentAchievement ?? null
-      : achievementQueue[0] ?? null,
+      : isAchievementQueueForCurrentScope ? achievementQueue[0] ?? null : null,
     dismissCurrentAchievement,
   };
 };

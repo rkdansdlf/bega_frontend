@@ -1,6 +1,5 @@
 import { lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
-import NotFound from './NotFound';
 import { useParams } from 'react-router-dom';
 import { buildStadiumDetailSeo, STADIUM_INDEX_SEO } from '../seo/stadiumDetailSeo';
 import { useStadiumDetailHead } from '../seo/useStadiumDetailHead';
@@ -36,6 +35,7 @@ const StadiumGuidePlacesRuntime = lazy(() => import('./StadiumGuidePlacesRuntime
 // 지도 SDK 를 못 쓸 때만 필요해서 첫 화면 청크에 싣지 않습니다.
 const StadiumMapFallback = lazy(() => import('./StadiumMapFallback'));
 const AdSlot = lazy(() => import('./ads/AdSlot'));
+const NotFound = lazy(() => import('./NotFound'));
 
 export type StadiumGuideRuntimeVisualQaStateOverride = Partial<ReturnType<typeof useStadiumGuide>>;
 
@@ -246,7 +246,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
           <meta name="robots" content="noindex,nofollow" />
           <title>페이지를 찾을 수 없습니다 | BEGA</title>
         </Helmet>
-        <NotFound />
+        <Suspense fallback={null}>
+          <NotFound />
+        </Suspense>
       </>
     );
   }
@@ -293,7 +295,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
             <Button
               size="sm"
               variant="outline"
-              className="text-red-600 border-red-300 hover:bg-red-50 dark:bg-transparent dark:text-red-200 dark:border-red-400/30 dark:hover:bg-red-400/10 flex-shrink-0"
+              className="text-red-700 border-red-300 hover:bg-red-50 dark:bg-transparent dark:text-red-200 dark:border-red-400/30 dark:hover:text-red-200 dark:hover:bg-red-400/10 flex-shrink-0"
               onClick={retryStadiums}
             >
               <RefreshIcon className="w-3.5 h-3.5 mr-1" />

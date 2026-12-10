@@ -41,6 +41,7 @@ import { StatusBadge } from '../ui/status-badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import { Textarea } from '../ui/textarea';
 import { getGameStatusBadgeMeta } from '../../utils/statusBadgeMeta';
+import { sanitizeExternalUrl } from '../../utils/safeExternalUrl';
 import {
   AdminAlertTriangleIcon,
   AdminClipboardIcon,
@@ -816,6 +817,7 @@ export function AdminGameStatusRepairPanel({
     )
   ), [cleanupTrackers]);
   const currentRangeCleanupTracker = allCleanupTrackers[cleanupTrackerKey] ?? null;
+  const currentRangeCleanupTicketUrl = sanitizeExternalUrl(currentRangeCleanupTracker?.ticketUrl);
   const currentRangeCleanupArtifacts = extractNonCanonicalCleanupArtifactPaths(currentRangeCleanupTracker?.note ?? '');
   const currentRangeCleanupClosureSync = extractNonCanonicalCleanupClosureSync(currentRangeCleanupTracker?.note ?? '');
   const currentRangeCleanupUserNote = extractNonCanonicalCleanupUserNote(currentRangeCleanupTracker?.note ?? '');
@@ -1290,17 +1292,17 @@ export function AdminGameStatusRepairPanel({
               </div>
               <AdminStatusBadge status={cleanupStatus} label={cleanupStatusLabel[cleanupStatus]} />
             </div>
-            {currentRangeCleanupTracker?.ticketUrl && (
+            {currentRangeCleanupTicketUrl && (
               <p className="mt-3 text-caption text-slate-400">
                 저장된 티켓:{' '}
                 <a
                   data-testid="admin-game-status-ticket-link"
-                  href={currentRangeCleanupTracker.ticketUrl}
+                  href={currentRangeCleanupTicketUrl}
                   target="_blank"
                   rel="noreferrer"
                   className="break-all text-sky-300 underline underline-offset-2"
                 >
-                  {currentRangeCleanupTracker.ticketUrl}
+                  {currentRangeCleanupTicketUrl}
                 </a>
               </p>
             )}
@@ -1518,6 +1520,7 @@ export function AdminGameStatusRepairPanel({
               const trackerClosureSync = extractNonCanonicalCleanupClosureSync(record.note);
               const trackerUserNote = extractNonCanonicalCleanupUserNote(record.note);
               const trackerClosureDisplay = trackerClosureSync ?? (isCurrentRange ? currentRangeClosureDisplay : null);
+              const ticketUrl = sanitizeExternalUrl(record.ticketUrl);
 
               return (
                 <div
@@ -1554,14 +1557,14 @@ export function AdminGameStatusRepairPanel({
                           메모: {trackerUserNote}
                         </p>
                       )}
-                      {record.ticketUrl && (
+                      {ticketUrl && (
                         <a
-                          href={record.ticketUrl}
+                          href={ticketUrl}
                           target="_blank"
                           rel="noreferrer"
                           className="block break-all text-13 text-sky-300 underline underline-offset-2"
                         >
-                          {record.ticketUrl}
+                          {ticketUrl}
                         </a>
                       )}
                       <CleanupClosureStatus

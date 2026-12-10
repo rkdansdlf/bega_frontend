@@ -55,6 +55,37 @@ test('formatInputDate는 Date를 yyyy-mm-dd 문자열로 만든다', () => {
   assert.equal(result, '2026-04-04');
 });
 
+test('formatInputDate uses the KST calendar day in western timezones', () => {
+  const previousTimezone = process.env.TZ;
+  process.env.TZ = 'America/Los_Angeles';
+
+  try {
+    assert.equal(formatInputDate(new Date('2026-12-31T15:30:00.000Z')), '2027-01-01');
+  } finally {
+    if (previousTimezone === undefined) {
+      delete process.env.TZ;
+    } else {
+      process.env.TZ = previousTimezone;
+    }
+  }
+});
+
+test('shiftInputDate preserves date-only calendar arithmetic in western timezones', () => {
+  const previousTimezone = process.env.TZ;
+  process.env.TZ = 'America/Los_Angeles';
+
+  try {
+    assert.equal(shiftInputDate('2026-12-31', 1), '2027-01-01');
+    assert.equal(shiftInputDate('2027-01-01', -1), '2026-12-31');
+  } finally {
+    if (previousTimezone === undefined) {
+      delete process.env.TZ;
+    } else {
+      process.env.TZ = previousTimezone;
+    }
+  }
+});
+
 test('shiftInputDate는 날짜를 일 단위로 이동한다', () => {
   const result = shiftInputDate('2026-04-04', -13);
 

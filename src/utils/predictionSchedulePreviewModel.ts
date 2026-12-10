@@ -3,6 +3,7 @@ import { TEAM_DATA, TEAM_NAME_TO_ID, getFullTeamName } from '../constants/teams'
 import type { Game } from '../types/prediction';
 import { resolveWinProbabilityDisplay, type WinProbabilityDisplay } from './coachWinProbability';
 import { formatTime } from './inningScoreParser';
+import { getKstDateKey } from './kstDate';
 import { getGameStatus, type GameStatusCode } from './predictionStatus';
 import { formatStadiumDisplayName } from './stadiumDisplay';
 
@@ -87,7 +88,7 @@ const getDaysInMonth = (year: number, monthIndex: number) => (
   new Date(year, monthIndex + 1, 0, 12).getDate()
 );
 
-export const getPredictionScheduleTodayKey = () => formatPredictionScheduleDateKey(new Date());
+export const getPredictionScheduleTodayKey = (now: Date = new Date()) => getKstDateKey(now);
 
 const getSafeCurrentDate = (currentDate: string) => parsePredictionScheduleDateKey(currentDate) || new Date();
 
@@ -103,7 +104,7 @@ export const buildPredictionScheduleDateRail = (
   const halfWindow = Math.floor(displayCount / 2);
   const lastStartDay = Math.max(1, daysInMonth - displayCount + 1);
   const startDay = Math.max(1, Math.min(selectedDate.getDate() - halfWindow, lastStartDay));
-  const todayKey = formatPredictionScheduleDateKey(todayDate);
+  const todayKey = getKstDateKey(todayDate);
   const selectedKey = formatPredictionScheduleDateKey(selectedDate);
 
   return Array.from({ length: displayCount }, (_, index) => {

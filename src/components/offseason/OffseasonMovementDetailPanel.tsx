@@ -6,6 +6,7 @@ import TeamLogo from '../TeamLogo';
 import { OffseasonMovement } from './offseasonListTypes';
 import { OffseasonPill, OffseasonSectionPill } from './offseasonUi';
 import { formatDateLabel, formatDateTimeLabel, formatRemarks, getDisplayAmount, getMovementSummary } from './offseasonListUtils';
+import { sanitizeExternalUrl } from '../../utils/safeExternalUrl';
 
 export function OffseasonMovementDetailPanel({
     movement,
@@ -27,7 +28,7 @@ export function OffseasonMovementDetailPanel({
     const statusLabel = movement.isBigEvent ? '주요 소식' : '일반 업데이트';
     const summary = getMovementSummary(movement);
     const remarks = movement.remarks?.trim() ?? '';
-    const sourceUrl = movement.sourceUrl?.trim() ?? '';
+    const sourceUrl = sanitizeExternalUrl(movement.sourceUrl);
     const sourceFacts = [
         { label: '출처', value: movement.sourceLabel?.trim() ?? '' },
         { label: '발표 시각', value: formatDateTimeLabel(movement.announcedAt) },

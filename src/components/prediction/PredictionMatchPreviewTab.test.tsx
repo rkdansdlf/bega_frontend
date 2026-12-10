@@ -78,7 +78,7 @@ test('Prediction schedule row model marks the completed winning side for logo em
     winner: 'away',
   };
 
-  const row = buildPredictionScheduleRowViewModel(game, '2099-05-01', new Date('2099-05-01T21:30:00'));
+  const row = buildPredictionScheduleRowViewModel(game, '2099-05-01', new Date('2099-05-01T21:30:00+09:00'));
 
   assert.equal(row.winnerSide, 'away');
 });
@@ -101,7 +101,7 @@ test('Prediction schedule row model exposes normalized scheduled AI win probabil
     },
   };
 
-  const row = buildPredictionScheduleRowViewModel(game, '2099-05-02', new Date('2099-05-02T10:00:00'));
+  const row = buildPredictionScheduleRowViewModel(game, '2099-05-02', new Date('2099-05-02T10:00:00+09:00'));
 
   assert.deepEqual(row.winProbability, {
     homePct: 42,
@@ -126,7 +126,7 @@ test('Prediction schedule row model marks live summary status as in progress', (
     winner: null,
   };
 
-  const row = buildPredictionScheduleRowViewModel(game, '2099-05-02', new Date('2099-05-02T18:30:00'));
+  const row = buildPredictionScheduleRowViewModel(game, '2099-05-02', new Date('2099-05-02T18:30:00+09:00'));
 
   assert.equal(row.status.code, 'LIVE');
   assert.equal(row.status.label, '진행중');
@@ -148,7 +148,7 @@ test('Prediction schedule row model avoids scheduled label after first pitch tim
     winner: null,
   };
 
-  const row = buildPredictionScheduleRowViewModel(game, '2099-05-02', new Date('2099-05-02T17:01:00'));
+  const row = buildPredictionScheduleRowViewModel(game, '2099-05-02', new Date('2099-05-02T17:01:00+09:00'));
 
   assert.equal(row.status.code, 'LIVE');
   assert.equal(row.status.label, '실시간 확인중');

@@ -8,6 +8,7 @@ test('today count badge exposes deterministic empty, loading, error, and count s
   assert.match(source, /countOverride\?: number/);
   assert.match(source, /stateOverride\?: 'error' \| 'loading'/);
   assert.match(source, /enabled: countOverride === undefined && stateOverride === undefined/);
+  assert.match(source, /gameDate: getMateMinGameDate\(\)/);
   assert.match(source, /data-testid="mate-today-count-badge-empty"/);
 });
 

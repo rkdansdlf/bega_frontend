@@ -9,9 +9,7 @@ import {
   visitPredictionPage,
   waitForPredictionVoteBootstrap,
 } from '../support/predictionPage';
-import { CI_FLAKE_RETRIES } from '../support/ciFlakeRetries';
-
-describe('Prediction Coach Briefing Regression', CI_FLAKE_RETRIES, () => {
+describe('Prediction Coach Briefing Regression', () => {
   type ScheduleGameMock = {
     gameId: string;
     gameDate: string;

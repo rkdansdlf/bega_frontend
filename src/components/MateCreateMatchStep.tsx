@@ -5,7 +5,7 @@ import { Input } from './ui/input';
 import { TEAMS } from '../utils/constants';
 import { formatStadiumDisplayName } from '../utils/stadiumDisplay';
 import type { MatchInfo } from '../hooks/useMateCreateMachine';
-import { useTodayKey } from '../hooks/useTodayKey';
+import { useKstTodayKey } from '../hooks/useKstTodayKey';
 import type { PartyFormData } from '../utils/mateCreateDraft';
 import { FieldLabel } from './MateCreatePrimitives';
 
@@ -30,7 +30,7 @@ export default function MateCreateMatchStep({
   updateFormData,
   knownStadiumNames,
 }: MateCreateMatchStepProps) {
-  const todayKey = useTodayKey();
+  const todayKey = useKstTodayKey();
 
   return (
     <div className="min-w-0 space-y-6" data-testid="mate-create-match-step">

@@ -266,7 +266,7 @@ test('keeps GA4 network loading off the initial render critical path', () => {
 test('reveals the performance prerender shell before delayed React hydration', () => {
   assert.match(
     indexHtmlSource,
-    /<script async src="\/performance-shell-init\.js"><\/script>/,
+    /<script async src="\/performance-shell-init\.js" referrerpolicy="no-referrer"><\/script>/,
   );
   assert.doesNotMatch(indexHtmlSource, /<script>\s*\(\(\) => \{/);
   assert.ok(mainEntrySource.includes("rootEl.querySelector('[data-performance-prerender=\"true\"]')"));
@@ -556,7 +556,7 @@ test('keeps the app critical path free of font requests and defers Pretendard un
   assert.ok(tailwindConfigSource.includes(`native: [${systemFontStack}]`));
   assert.ok(indexCssSource.includes("font-family: 'Pretendard Variable', Pretendard, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;"));
   // The loader lives in a self-hosted file (not an inline <script>) so CSP script-src 'self' allows it (#89).
-  assert.match(indexHtmlSource, /<script async src="\/pretendard-loader\.js"><\/script>/);
+  assert.match(indexHtmlSource, /<script async src="\/pretendard-loader\.js" referrerpolicy="no-referrer"><\/script>/);
   assert.equal(indexHtmlSource.includes('function loadPretendard()'), false);
   assert.ok(pretendardLoaderSource.includes("var events = ['scroll', 'pointerdown', 'keydown', 'touchstart'];"));
   assert.ok(pretendardLoaderSource.includes('function loadPretendard()'));

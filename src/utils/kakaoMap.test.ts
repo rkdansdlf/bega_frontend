@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import * as moduleApi from 'node:module';
 import test from 'node:test';
+import type { Place } from '../types/stadium';
 
 type ModuleNextLoad = (url: string, context: unknown) => unknown;
 type ModuleLoadHook = (url: string, context: unknown, nextLoad: ModuleNextLoad) => unknown;
@@ -32,7 +33,7 @@ registerHooks({
   },
 });
 
-const { loadKakaoMapScript } = await import('./kakaoMap');
+const { loadKakaoMapScript, updateMapMarkers } = await import('./kakaoMap');
 
 type FakeScript = {
   dataset: Record<string, string>;
@@ -144,4 +145,54 @@ test('retry after a script that loads without the Kakao SDK injects a fresh tag'
 
   assert.deepEqual(await secondAttempt, { outcome: 'loaded' });
   assert.equal(scripts.length, 1, 'a successfully loaded SDK tag stays in the DOM');
+});
+
+test('map InfoWindow escapes a place name before passing HTML to the Kakao SDK', () => {
+  const infoWindowContents: string[] = [];
+  const fakeMaps = {
+    LatLng: class {
+      constructor(_lat: number, _lng: number) {}
+    },
+    Marker: class {
+      constructor(_options: unknown) {}
+      setMap() {}
+    },
+    InfoWindow: class {
+      constructor(options: { content: string }) {
+        infoWindowContents.push(options.content);
+      }
+      open() {}
+      close() {}
+    },
+    event: { addListener() {} },
+  };
+  Object.defineProperty(globalThis, 'window', {
+    configurable: true,
+    writable: true,
+    value: { kakao: { maps: fakeMaps } },
+  });
+
+  const place: Place = {
+    id: 1,
+    stadiumName: 'Stadium',
+    category: 'store',
+    name: '<img src=x onerror="alert(1)">',
+    lat: 37.5,
+    lng: 127.0,
+    rating: null,
+  };
+
+  updateMapMarkers(
+    {} as Parameters<typeof updateMapMarkers>[0],
+    [place],
+    null,
+    { current: [] } as unknown as Parameters<typeof updateMapMarkers>[3],
+    { current: [] } as unknown as Parameters<typeof updateMapMarkers>[4],
+    () => undefined,
+    () => undefined,
+  );
+
+  assert.equal(infoWindowContents.length, 1);
+  assert.match(infoWindowContents[0], /&lt;img src=x onerror=&quot;alert\(1\)&quot;&gt;/);
+  assert.doesNotMatch(infoWindowContents[0], /<img\b/);
 });

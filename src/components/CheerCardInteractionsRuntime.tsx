@@ -327,10 +327,10 @@ export default function CheerCardInteractionsRuntime({
                                 <UndoIcon className="w-4 h-4 text-red-600 dark:text-red-400" />
                             </div>
                             <div>
-                                <span className="block text-body font-bold text-red-600 dark:text-red-400">
+                                <span className="block text-body font-bold text-red-700 dark:text-red-400">
                                     리포스트 삭제
                                 </span>
-                                <span className="text-body font-bold text-red-500/80 dark:text-red-400/80">
+                                <span className="text-body font-bold text-red-700 dark:text-red-400">
                                     내 프로필에서 제거됩니다
                                 </span>
                             </div>

@@ -494,20 +494,65 @@ describe('Authentication Flow', () => {
                 },
             }).as('passwordResetConfirm');
 
-            cy.visit('/password/reset/confirm?token=reset-token', {
+            cy.visit('/password/reset/confirm?redirect=%2Fprediction%3Fdate%3D2026-03-12#token=reset-token', {
                 onBeforeLoad(win) {
                     win.sessionStorage.setItem('pendingLoginRedirect', '/prediction?date=2026-03-12');
                 },
             });
 
+            cy.location('search').should('eq', '?redirect=%2Fprediction%3Fdate%3D2026-03-12');
+            cy.location('hash').should('eq', '');
+
             cy.get('input#newPassword').type('Reset1234!Ab');
             cy.get('input#confirmPassword').type('Reset1234!Ab');
             cy.contains('button', '비밀번호 변경').click();
 
-            cy.wait('@passwordResetConfirm');
+            cy.wait('@passwordResetConfirm').its('request.body.token').should('eq', 'reset-token');
             cy.contains('button', '로그인하기').click();
             cy.location('pathname').should('eq', '/login');
             cy.location('search').should('eq', '?redirect=%2Fprediction%3Fdate%3D2026-03-12');
+        });
+
+        it('should accept legacy query-token links and remove the token from the address bar', () => {
+            let appEntryRequested = false;
+            const tokenRefererPaths: string[] = [];
+            const bootResourcePaths = new Set([
+                '/theme-init.js',
+                '/favicon.png',
+                '/manifest.json',
+                '/icons/icon-192.png',
+                '/pretendard-loader.js',
+                '/performance-shell-init.js',
+                '/src/main.tsx',
+            ]);
+            cy.intercept('GET', '**/*', (request) => {
+                const path = new URL(request.url).pathname;
+                const referer = String(request.headers.referer ?? '');
+                if (path === '/src/main.tsx') appEntryRequested = true;
+                if (bootResourcePaths.has(path) && referer.includes('legacy-reset-token')) tokenRefererPaths.push(path);
+            });
+            cy.intercept('POST', '**/api/auth/password/reset/confirm', {
+                statusCode: 200,
+                body: {
+                    success: true,
+                    message: '비밀번호가 변경되었습니다.',
+                },
+            }).as('legacyPasswordResetConfirm');
+
+            cy.visit('/password/reset/confirm?token=legacy-reset-token#token=');
+            cy.location('search').should('eq', '');
+            cy.location('hash').should('eq', '');
+            cy.then(() => {
+                expect(appEntryRequested).to.equal(true);
+                expect(tokenRefererPaths).to.deep.equal([]);
+            });
+            cy.get('input#newPassword').type('Reset1234!Ab');
+            cy.get('input#confirmPassword').type('Reset1234!Ab');
+            cy.contains('button', '비밀번호 변경').click();
+
+            cy.wait('@legacyPasswordResetConfirm')
+                .its('request.body.token')
+                .should('eq', 'legacy-reset-token');
         });
     });
 

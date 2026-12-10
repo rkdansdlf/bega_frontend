@@ -128,6 +128,29 @@ test('admin game-status repair panel renders every dense owned surface without l
   assert.match(html, /admin-game-status-suggestion-2026-08-29/);
   assert.match(html, /admin-game-status-history-2026-08-29-2026-08-30/);
   assert.match(html, /admin-game-status-current-artifact-summary-path/);
+  assert.match(html, /data-testid="admin-game-status-ticket-link"[^>]*href="https:\/\/example\.invalid\/visual-qa-ticket"/);
+});
+
+test('admin game-status repair panel omits unsafe current and historical ticket links', () => {
+  const unsafeState: AdminGameStatusRepairVisualQaState = {
+    ...denseState,
+    cleanupTicketUrl: 'JaVaScRiPt:alert(1)',
+    cleanupTrackers: denseState.cleanupTrackers.map((tracker) => ({
+      ...tracker,
+      ticketUrl: 'JaVaScRiPt:alert(1)',
+    })),
+  };
+  const html = renderToStaticMarkup(createElement(
+    ConfirmDialogProvider,
+    null,
+    createElement(AdminGameStatusRepairPanel, {
+      active: true,
+      visualQaStateOverride: unsafeState,
+    }),
+  ));
+
+  assert.doesNotMatch(html, /data-testid="admin-game-status-ticket-link"/);
+  assert.doesNotMatch(html, /href="javascript:/i);
 });
 
 test('admin game-status repair panel contains tables, histories, and pressure copy on mobile', async () => {
