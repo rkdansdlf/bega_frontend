@@ -1,4 +1,4 @@
-import { memo, type FormEvent, type KeyboardEvent, type MouseEvent, type RefObject } from 'react';
+import { Fragment, memo, type FormEvent, type KeyboardEvent, type MouseEvent, type RefObject } from 'react';
 
 import DeferredMarkdown from '../DeferredMarkdown';
 import {
@@ -20,6 +20,8 @@ type RateLimitCopy = {
   guide: string;
   buttonBase: string;
 } | null;
+
+const STREAM_ERROR_FALLBACK_TEXT = '응답 중 오류가 발생했습니다. 다시 시도해주세요.';
 
 const TOOL_NAME_KO: Record<string, string | null> = {
   get_player_stats: '선수 통계',
@@ -110,7 +112,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
               fallbackClassName="whitespace-pre-wrap break-words text-body"
               content={
                 isStreamError
-                  ? '응답 중 오류가 발생했습니다. 다시 시도해주세요.'
+                  ? STREAM_ERROR_FALLBACK_TEXT
                   : message.text
               }
             />
@@ -325,18 +327,41 @@ export default function ChatBotConversationPanel({
           </div>
         ) : (
           <>
-            {messages.map((message, index) => (
-              <ChatConversationMessage
-                key={message.id ?? index}
-                message={message}
-                index={index}
-                isExpanded={expandedToolCalls.has(index)}
-                isCopied={copiedIndex === index}
-                onCopyMessage={onCopyMessage}
-                onToggleToolCalls={onToggleToolCalls}
-                onFavoriteToggle={onFavoriteToggle}
-              />
-            ))}
+            {messages.map((message, index) => {
+              const canRetryFailedMessage =
+                index === messages.length - 1 &&
+                message.sender === 'bot' &&
+                message.isError === true &&
+                !isProcessing &&
+                !rateLimitActive &&
+                pendingMessage.trim().length > 0;
+
+              return (
+                <Fragment key={message.id ?? index}>
+                  <ChatConversationMessage
+                    message={message}
+                    index={index}
+                    isExpanded={expandedToolCalls.has(index)}
+                    isCopied={copiedIndex === index}
+                    onCopyMessage={onCopyMessage}
+                    onToggleToolCalls={onToggleToolCalls}
+                    onFavoriteToggle={onFavoriteToggle}
+                  />
+                  {canRetryFailedMessage && (
+                    <div className="flex justify-start">
+                      <button
+                        type="button"
+                        onClick={onRetrySend}
+                        data-testid="chatbot-error-retry-button"
+                        className="flex min-h-11 items-center gap-1.5 rounded-xl border border-primary/40 bg-primary/10 px-4 text-body font-semibold text-primary transition-colors hover:bg-primary/20 focus:outline-none focus:ring-2 focus:ring-primary/50 dark:text-white"
+                      >
+                        같은 질문 다시 보내기
+                      </button>
+                    </div>
+                  )}
+                </Fragment>
+              );
+            })}
             {isTyping && (
               <div className="flex justify-start">
                 <div
