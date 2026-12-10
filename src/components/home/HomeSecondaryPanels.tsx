@@ -143,31 +143,23 @@ function EmptyState({ children }: { children: ReactNode }) {
 
 function WidgetErrorState({
   message,
-  suppressRecoveryActions,
   onRetry,
 }: {
   message: string;
-  suppressRecoveryActions: boolean;
   onRetry: () => void;
 }) {
   return (
     <div className="flex min-h-[190px] flex-col items-center justify-center px-4 text-center text-zinc-500 dark:text-white">
       <p className="text-lg font-bold text-zinc-700 dark:text-white">{message}</p>
-      {suppressRecoveryActions ? (
-        <p className="mt-3 text-15 font-bold text-zinc-500 dark:text-white">
-          상단 복구 버튼으로 다시 불러오세요.
-        </p>
-      ) : (
-        <Button
-          variant="outline"
-          size="touch"
-          onClick={onRetry}
-          className="mt-4"
-        >
-          <RefreshIcon className="mr-1.5 h-4 w-4" />
-          다시 시도
-        </Button>
-      )}
+      <Button
+        variant="outline"
+        size="touch"
+        onClick={onRetry}
+        className="mt-4"
+      >
+        <RefreshIcon className="mr-1.5 h-4 w-4" />
+        다시 시도
+      </Button>
     </div>
   );
 }
@@ -193,7 +185,6 @@ export default function HomeSecondaryPanels({
   calendarDialogTitleId,
   loggedIn,
   userId,
-  suppressRecoveryActions = false,
   currentYear,
   todayKey,
   isHotCheerLoading,
@@ -288,7 +279,6 @@ export default function HomeSecondaryPanels({
         ) : hotCheerError ? (
           <WidgetErrorState
             message={hotCheerError}
-            suppressRecoveryActions={suppressRecoveryActions}
             onRetry={onRetryWidgets}
           />
         ) : hotCheerPosts.length === 0 ? (
@@ -455,7 +445,6 @@ export default function HomeSecondaryPanels({
         ) : featuredMatesError ? (
           <WidgetErrorState
             message={featuredMatesError}
-            suppressRecoveryActions={suppressRecoveryActions}
             onRetry={onRetryWidgets}
           />
         ) : featuredMates.length === 0 ? (
@@ -589,7 +578,6 @@ export default function HomeSecondaryPanels({
         ) : rankingsError ? (
           <WidgetErrorState
             message="팀 순위를 불러오는 중 문제가 발생했습니다."
-            suppressRecoveryActions={suppressRecoveryActions}
             onRetry={onRetryRanking}
           />
         ) : displayedRankings.length === 0 ? (

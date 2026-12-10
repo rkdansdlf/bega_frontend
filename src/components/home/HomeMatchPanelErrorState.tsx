@@ -16,7 +16,8 @@ interface HomeMatchPanelErrorStateProps {
   style: CSSProperties;
   title: string;
   description: string;
-  suppressRecoveryActions: boolean;
+  /** 상단 복구 배너가 떠 있어도 카드 안 재시도 버튼은 항상 노출한다(스크롤로 배너가 안 보이는 모바일 대응). */
+  suppressRecoveryActions?: boolean;
   compact?: boolean;
   onRetry: () => void;
 }
@@ -25,7 +26,6 @@ export default function HomeMatchPanelErrorState({
   style,
   title,
   description,
-  suppressRecoveryActions,
   compact = false,
   onRetry,
 }: HomeMatchPanelErrorStateProps) {
@@ -43,20 +43,15 @@ export default function HomeMatchPanelErrorState({
       >
         {description}
       </p>
-      {suppressRecoveryActions ? (
-        <p className={`${compact ? 'mt-3 ' : ''}text-body font-bold text-gray-500 dark:text-white`}>
-          위의 전체 다시 시도 버튼으로 한 번에 확인하세요.
-        </p>
-      ) : (
-        <button
-          type="button"
-          onClick={onRetry}
-          className={`${HOME_MATCH_RETRY_BUTTON_CLASS} ${compact ? 'mt-3 ' : ''}border-primary/30 font-bold text-primary hover:bg-primary/5`}
-        >
-          <span className={HOME_MATCH_REFRESH_ICON_CLASS} aria-hidden="true" />
-          다시 시도
-        </button>
-      )}
+      <button
+        type="button"
+        data-testid="home-match-retry"
+        onClick={onRetry}
+        className={`${HOME_MATCH_RETRY_BUTTON_CLASS} ${compact ? 'mt-3 ' : ''}border-primary/30 font-bold text-primary hover:bg-primary/5`}
+      >
+        <span className={HOME_MATCH_REFRESH_ICON_CLASS} aria-hidden="true" />
+        다시 시도
+      </button>
     </div>
   );
 }

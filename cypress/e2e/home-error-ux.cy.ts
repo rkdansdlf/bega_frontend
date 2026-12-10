@@ -613,7 +613,8 @@ describe('Home error UX', () => {
     cy.contains('운영자 데이터가 필요합니다').should('be.visible');
     cy.contains('다음 야구 데이터가 필요합니다: 날짜=2026-04-13, 경기 날짜').should('be.visible');
     cy.contains('MANUAL_BASEBALL_DATA_REQUIRED').should('be.visible');
-    cy.contains('button', /^다시 시도$/).should('not.exist');
+    // 배너가 화면 밖일 때를 대비해 카드 안에도 로컬 재시도 버튼이 있어야 한다.
+    cy.contains('button', /^다시 시도$/).should('be.visible');
   });
 
   it('suppresses deferred mypage retry on home during recent failure cooldown', () => {
@@ -698,7 +699,8 @@ describe('Home error UX', () => {
     cy.contains('서비스 연결을 확인하지 못했습니다').should('be.visible');
     cy.contains('button', '전체 다시 시도').should('be.visible');
     cy.contains('경기 일정을 불러오지 못했습니다', { timeout: 15000 }).should('be.visible');
-    cy.contains('button', /^다시 시도$/).should('not.exist');
+    // 배너가 화면 밖일 때를 대비해 카드 안에도 로컬 재시도 버튼이 있어야 한다.
+    cy.contains('button', /^다시 시도$/).should('be.visible');
 
     cy.wait(300);
     cy.get('@getHomeBootstrapFailure.all').then((requests) => {

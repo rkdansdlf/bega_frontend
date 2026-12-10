@@ -916,6 +916,11 @@ export default function HomeRuntime() {
     const showConnectionRecoveryBanner = (
         connectionError && (loadFailureReason !== 'manual-data-required' || isAdmin)
     ) || showAdminManualDataRecoveryBanner;
+    const handleRecoveryRetry = () => {
+        setConnectionError(false);
+        setManualDataRequest(null);
+        void loadHomeBootstrap(selectedDate);
+    };
     // 4탭은 320px 폭에서 칸당 70px 안팎이라 한 줄에 들어가지 않는다(한글이 음절 중간에서 끊김).
     // 375px 미만에서는 2x2로 배치하고, 그 이상에서는 4열을 유지한다.
     const visibleLeagueTabGridClass = visibleLeagueTabs.length >= 4
@@ -1279,11 +1284,7 @@ export default function HomeRuntime() {
                     <HomeRecoveryBanner
                         loadFailureReason={loadFailureReason}
                         manualDataRequest={manualDataRequest}
-                        onRetry={() => {
-                            setConnectionError(false);
-                            setManualDataRequest(null);
-                            void loadHomeBootstrap(selectedDate);
-                        }}
+                        onRetry={handleRecoveryRetry}
                     />
                 )}
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-border/70 pb-6 animate-in fade-in slide-in-from-bottom-2 duration-700">
@@ -1441,7 +1442,7 @@ export default function HomeRuntime() {
                                     scheduledSecondaryGamesBySourceDate={scheduledSecondaryGamesBySourceDate}
                                     shouldMountTeamLogos={shouldMountHomeTeamLogos}
                                     LoadingCardComponent={HomeMatchPanelFallbackCard}
-                                    onRetry={() => void loadHomeBootstrap(selectedDate)}
+                                    onRetry={handleRecoveryRetry}
                                     onSelectPrediction={handleGameCardSelectPrediction}
                                     onToggleSecondarySection={() => setIsSecondarySectionExpanded(prev => !prev)}
                                 />

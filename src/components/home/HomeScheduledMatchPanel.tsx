@@ -113,13 +113,11 @@ function HomeScheduledErrorState({
   style,
   title,
   description,
-  suppressRecoveryActions,
   onRetry,
 }: {
   style: CSSProperties;
   title: string;
   description: string;
-  suppressRecoveryActions: boolean;
   onRetry: () => void;
 }) {
   return (
@@ -133,21 +131,15 @@ function HomeScheduledErrorState({
       <p className="text-gray-500 dark:text-white text-body font-bold mt-1">
         {description}
       </p>
-      {suppressRecoveryActions ? (
-        <p className="mt-3 text-body font-bold text-gray-500 dark:text-white">
-          위의 전체 다시 시도 버튼으로 한 번에 확인하세요.
-        </p>
-      ) : (
-        <button
-          type="button"
-          data-testid="home-scheduled-retry"
-          onClick={onRetry}
-          className={HOME_SCHEDULED_RETRY_BUTTON_CLASS}
-        >
-          <span className={HOME_SCHEDULED_REFRESH_ICON_CLASS} aria-hidden="true" />
-          다시 시도
-        </button>
-      )}
+      <button
+        type="button"
+        data-testid="home-scheduled-retry"
+        onClick={onRetry}
+        className={HOME_SCHEDULED_RETRY_BUTTON_CLASS}
+      >
+        <span className={HOME_SCHEDULED_REFRESH_ICON_CLASS} aria-hidden="true" />
+        다시 시도
+      </button>
     </div>
   );
 }
@@ -200,7 +192,6 @@ export default function HomeScheduledMatchPanel({
   isScheduledLoading,
   isScheduledError,
   loadFailureReason,
-  suppressRecoveryActions = false,
   isSecondarySectionExpanded,
   loadingMatchCardCount,
   matchSectionMinHeightStyle,
@@ -247,7 +238,6 @@ export default function HomeScheduledMatchPanel({
         description={isManualDataError
           ? '운영자가 데이터를 제공하면 다시 확인할 수 있습니다.'
           : '서비스 연결이 불안정합니다. 잠시 후 다시 시도해주세요.'}
-        suppressRecoveryActions={suppressRecoveryActions}
         onRetry={onRetry}
       />
     );
