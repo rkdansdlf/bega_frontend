@@ -24,6 +24,7 @@ import { useTheme } from '../hooks/useTheme';
 import { cn } from '../lib/utils';
 import { hasPersistedAuthBootstrapHint } from '../utils/authBootstrap';
 import { requestChatbotOpen } from '../utils/chatbotLauncher';
+import { buildLoginPath, getCurrentRelativeUrl } from '../utils/loginRedirect';
 import { buildNavbarNavPath, isNavbarNavItemActive } from '../utils/navbarNavigation';
 import { loadPredictionPage } from './lazyRouteLoaders';
 
@@ -105,6 +106,9 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
   const shouldRenderMobileMenu = !isDesktop && isMobileMenuMounted;
   const shouldShowTopThemeToggle = isDesktop;
   const shouldShowDesktopNotificationButton = isLoggedIn && isDesktop;
+  // 비로그인 모바일은 로그인 진입이 햄버거 안에만 있어 한 단계 더 걸린다. 헤더에 직접 노출한다.
+  const isAuthEntryRoute = /^\/(login|signup|oauth)(\/|$)/.test(location.pathname);
+  const shouldShowMobileLoginButton = !isLoggedIn && !isDesktop && !shouldRenderMobileMenu && !isAuthEntryRoute;
   const shouldShowMobileNotificationButton = isLoggedIn && !isDesktop && !shouldRenderMobileMenu;
   const shouldDeferMobileBottomTabbar =
     location.pathname === '/cheer'
@@ -521,6 +525,18 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
                   <Suspense fallback={null}>
                     <PublicNavbarDmUnreadBadge unreadCountOverride={visualQaStateOverride?.dmUnreadCount} />
                   </Suspense>
+                </button>
+              )}
+              {shouldShowMobileLoginButton && (
+                <button
+                  type="button"
+                  disabled={isAuthBootstrapPending}
+                  aria-busy={isAuthBootstrapPending}
+                  data-testid="public-navbar-mobile-login"
+                  onClick={() => navigate(buildLoginPath(getCurrentRelativeUrl()))}
+                  className="inline-flex h-9 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-primary-dark px-3.5 text-sm font-bold text-white transition-colors hover:bg-primary focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-60"
+                >
+                  {isAuthBootstrapPending ? '확인 중' : '로그인'}
                 </button>
               )}
               <button
