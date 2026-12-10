@@ -57,7 +57,7 @@ function ChatEmptyState({
   description: string;
 }) {
   return (
-    <div className={`${mateSubtlePanelClass} flex min-h-[240px] flex-col items-center justify-center px-6 py-10 text-center`}>
+    <div className={`${mateSubtlePanelClass} flex min-h-60 flex-col items-center justify-center px-6 py-10 text-center`}>
       <div className="rounded-full bg-gray-100 p-4 dark:bg-secondary/80">
         <MateUsersIcon className="h-8 w-8 text-gray-400 dark:text-white" />
       </div>
@@ -187,7 +187,7 @@ export default function MateChatConversationPanel({
           </span>
         </div>
 
-        <div ref={scrollAreaRef} className="mate-chat-scroll min-h-[240px] flex-1 overflow-y-auto pr-2 sm:pr-4">
+        <div ref={scrollAreaRef} className="mate-chat-scroll min-h-60 flex-1 overflow-y-auto pr-2 sm:pr-4">
           {hasOlderMessages && (
             <div className="mb-4 flex justify-center">
               <Button

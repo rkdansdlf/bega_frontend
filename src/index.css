@@ -390,7 +390,7 @@
   }
   @media (min-width: 1024px) {
     .mate-dock {
-      bottom: 0.5rem;
+      bottom: var(--space-8);
     }
   }
   @media (max-height: 520px) {
