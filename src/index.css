@@ -283,6 +283,9 @@
     -moz-osx-font-smoothing: grayscale;
     background-color: hsl(var(--background));
     color: hsl(var(--foreground));
+    /* 한글은 어절(띄어쓰기) 단위로 줄바꿈하고, 공백 없는 긴 문자열(URL 등)만 넘칠 때 강제로 끊는다. */
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   input,
