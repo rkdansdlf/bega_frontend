@@ -18,6 +18,7 @@ import {
   type MateListUrlState,
   type MateStatusTabKey,
 } from '../utils/mateListUrlState';
+import { restoreMateListScroll, saveMateListScroll, takeMateListScroll } from '../utils/mateListScroll';
 import { normalizeMateSearchText } from '../utils/mateSearchTerms';
 import { countActiveMateSeatFilters } from '../utils/mateSeatFilterCount';
 import { MATE_SORT_OPTIONS, type MateSortOptionKey } from '../utils/mateSortOptions';
@@ -159,11 +160,31 @@ export function useMateListController() {
     updateUrlState((current) => ({ ...current, queryPage: lastValidPage }));
   }, [partyListQuery.data?.totalPages, partyListQuery.isSuccess, queryPage, updateUrlState]);
 
+  // 상세에서 돌아왔을 때(브라우저 뒤로가기·화면 안 '뒤로' 버튼 모두) 보던 위치로 복원한다.
+  // undefined: 아직 확인 전, null: 복원할 위치 없음/완료
+  const pendingScrollRestoreRef = useRef<number | null | undefined>(undefined);
+  useEffect(() => {
+    if (!partyListQuery.isSuccess) return;
+    if (pendingScrollRestoreRef.current === undefined) {
+      pendingScrollRestoreRef.current = takeMateListScroll(
+        buildMateListReturnPath(canonicalizeMateListSearchParams(searchParams, { favoriteTeamId })),
+      );
+    }
+    const savedY = pendingScrollRestoreRef.current;
+    if (savedY == null) return;
+    return restoreMateListScroll(savedY, () => {
+      pendingScrollRestoreRef.current = null;
+    });
+    // 목록이 처음 로드된 시점에 한 번만 복원한다.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [partyListQuery.isSuccess]);
+
   const handlePartyClick = useCallback((party: Party) => {
     seedMatePartyQueryData(queryClient, party, viewerScope);
     const returnTo = buildMateListReturnPath(
       canonicalizeMateListSearchParams(searchParams, { favoriteTeamId }),
     );
+    saveMateListScroll(returnTo, window.scrollY);
     navigate(`/mate/${party.id}`, {
       state: buildMateRouteLocationState(party, returnTo),
     });

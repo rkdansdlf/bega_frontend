@@ -82,7 +82,7 @@ export default function MateCheckInStatusRuntime({
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
               <p className={mateMetaLabelClass}>
-                Personal Check-In
+                내 체크인
               </p>
               <h2 className="mt-2 text-xl font-black text-gray-900 [overflow-wrap:anywhere] dark:text-white">도착 인증이 아직 필요합니다</h2>
               <p className="mt-2 text-body leading-6 text-gray-600 [overflow-wrap:anywhere] dark:text-white">
@@ -91,7 +91,7 @@ export default function MateCheckInStatusRuntime({
               <ul className="mt-4 space-y-2 text-body text-gray-600 dark:text-white">
                 <li className="flex gap-2">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" />
-                  <span className="min-w-0 [overflow-wrap:anywhere]">경기장 근처에서만 체크인이 가능합니다.</span>
+                  <span className="min-w-0 [overflow-wrap:anywhere]">체크인은 경기 당일 경기장에 도착한 뒤 진행해 주세요.</span>
                 </li>
                 <li className="flex gap-2">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" />
@@ -168,7 +168,7 @@ export default function MateCheckInStatusRuntime({
                   size="touch"
                   className="mt-5 w-full border-primary text-primary hover:bg-primary/10"
                 >
-                  완료 확인
+                  목록으로 돌아가기
                 </Button>
               )}
             </div>

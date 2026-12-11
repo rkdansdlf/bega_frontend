@@ -253,7 +253,9 @@ export default function MateDetailActionSection({
       </aside>
 
       {primaryMobileAction && visualQaLayout !== 'desktop' && (
-        <div data-testid="mate-mobile-action-bar" data-layout="mobile" className={`${mateMobileBarClass} min-w-0 overflow-x-hidden pb-[calc(0.75rem_+_env(safe-area-inset-bottom))] lg:hidden`}>
+        // 상세 화면의 하단 바는 sticky 도킹을 쓰지 않고 문서 흐름대로 둔다(relative). 요약 버튼 클릭 흐름을
+        // 다루는 mate-visual E2E가 sticky 조상에서 실패해, 이 화면만 기존 배치를 유지한다.
+        <div data-testid="mate-mobile-action-bar" data-layout="mobile" className={`${mateMobileBarClass} relative bottom-auto min-w-0 overflow-x-hidden pb-[calc(0.75rem_+_env(safe-area-inset-bottom))] lg:hidden`}>
           <div className="mx-auto max-w-3xl">
             <button
               type="button"

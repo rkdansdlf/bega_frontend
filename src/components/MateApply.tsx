@@ -21,7 +21,7 @@ import { useAuthAccessActions, useAuthSession } from '../store/authStore';
 import TeamLogo from './TeamLogo';
 import { Alert, AlertDescription } from './ui/alert';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
-import { createApplication, fetchMatePaymentCapability } from '../api/mate';
+import { checkSocialVerified, createApplication, fetchMatePaymentCapability } from '../api/mate';
 import { getApiErrorStatus } from '../api/errorStatus';
 import { formatGameDate, normalizeMateListReturnTo } from '../utils/mate';
 import VerificationRequiredDialog from './VerificationRequiredDialog';
@@ -122,6 +122,16 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
     staleTime: 30 * 1000,
     retry: false,
   });
+
+  // 신청 전에 계정 연동(본인인증) 상태를 미리 확인해, 작성을 다 마친 뒤에야 거절당하는 일을 줄인다.
+  const socialVerifiedQuery = useQuery({
+    queryKey: ['mate', 'social-verified', currentUserId],
+    queryFn: () => checkSocialVerified(currentUserId as number),
+    enabled: visualQaStateOverride == null && Boolean(currentUserId && !isAuthLoading),
+    staleTime: 30 * 1000,
+    retry: false,
+  });
+  const socialVerified = socialVerifiedQuery.data?.data;
 
   const redirectToLogin = (replace = false) => {
     logout(true);
@@ -260,10 +270,10 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
     || sellingPaymentRequired
   );
   const paymentCapabilityNotice = paymentCapabilityError
-    ? '결제 모드 정보를 확인할 수 없어 판매 신청을 잠시 막았습니다.'
+    ? '구매 가능 여부를 확인하지 못해 신청을 잠시 막았어요. 새로고침 후 다시 시도해 주세요.'
     : paymentCapabilityPending
-      ? '결제 모드를 확인하는 중입니다.'
-      : '현재 서버가 앱 결제를 요구하지만 결제 화면이 아직 연결되지 않았습니다.';
+      ? '구매 가능 여부를 확인하는 중입니다.'
+      : '지금은 티켓 구매 신청을 받을 수 없어요. 앱 결제 기능을 준비하고 있습니다.';
   const reservationDepositAmount = party.reservationDepositAmount || 0;
   const ticketAmount = party.ticketPrice || 0;
   const sellingPrice = party.price || 0;
@@ -283,9 +293,8 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
     : '호스트에게 메시지를 보내고, 승인 후 채팅으로 직거래 및 관람 일정을 조율합니다.';
   const policyHighlights = isSellingPaymentBlocked
     ? [
-      '현재 서버 결제 모드가 판매 결제를 요구합니다.',
-      '결제 화면이 연결되기 전에는 판매 신청을 받을 수 없습니다.',
-      '결제 활성화 후 승인·환불·정산 흐름을 함께 검증해야 합니다.',
+      '앱 결제 기능을 준비하고 있어 지금은 구매 신청을 받지 않습니다.',
+      '준비가 끝나면 이 화면에서 바로 신청할 수 있어요.',
     ]
     : [
       '현재 베타에서는 앱 내 결제를 제공하지 않습니다.',
@@ -379,7 +388,14 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
       }
 
       if (status === 403) {
-        setShowVerificationDialog(true);
+        if (socialVerified === true) {
+          // 계정 연동은 이미 되어 있으므로 본인인증 안내 대신 일반적인 거절 안내를 보여준다.
+          toast.error('이 파티에는 신청할 수 없습니다.', {
+            description: '신청 권한이 없어 처리되지 않았어요. 계속 문제가 되면 문의해 주세요.',
+          });
+        } else {
+          setShowVerificationDialog(true);
+        }
       } else {
         console.error('신청 처리 오류:', error);
         toast.error(getApiErrorMessage(error, '신청 처리 중 오류가 발생했습니다.'));
@@ -439,6 +455,23 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
           <Alert className="mb-6 border-blue-200 bg-blue-50 dark:bg-blue-900/20">
             <AlertDescription className="text-blue-700 dark:text-blue-300 text-body">
               최신 파티 정보를 다시 확인하고 있습니다.
+            </AlertDescription>
+          </Alert>
+        )}
+        {socialVerified === false && (
+          <Alert data-testid="mate-apply-verification-notice" className="mb-6 border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/20">
+            <AlertDescription className="flex flex-col gap-3 text-amber-800 dark:text-amber-200">
+              <span>신청하려면 소셜 계정 연동(본인인증)이 필요해요. 미리 연동해 두면 신청이 거절되지 않아요.</span>
+              <Button
+                type="button"
+                size="touch"
+                variant="outline"
+                data-testid="mate-apply-verification-notice-action"
+                
+                onClick={() => setShowVerificationDialog(true)}
+              >
+                계정 연동 안내 보기
+              </Button>
             </AlertDescription>
           </Alert>
         )}
@@ -673,6 +706,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
       <VerificationRequiredDialog
         isOpen={showVerificationDialog}
         onClose={() => setShowVerificationDialog(false)}
+        returnPath={id ? `/mate/${id}/apply` : null}
       />
     </div>
   );

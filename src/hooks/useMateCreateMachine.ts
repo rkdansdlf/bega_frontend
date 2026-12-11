@@ -60,6 +60,7 @@ export interface UseMateCreateMachineReturn {
   setFormError: (field: keyof MateCreateFormErrors, error: string) => void;
   goNext: () => void;
   goPrev: () => void;
+  goToStep: (step: 1 | 2 | 3 | 4) => void;
   loadMatches: () => void;
   submit: () => void;
   confirmSubmit: () => void;
@@ -547,6 +548,7 @@ export function useMateCreateMachine(): UseMateCreateMachineReturn {
     setFormError,
     goNext,
     goPrev,
+    goToStep: setStep,
     loadMatches: () => {
       void loadMatches();
     },

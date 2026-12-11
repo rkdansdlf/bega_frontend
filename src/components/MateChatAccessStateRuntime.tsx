@@ -33,6 +33,8 @@ type MateChatAccessStateRuntimeProps =
   | {
       state: 'notApproved';
       partyId?: string;
+      /** none: 신청 안 함, pending: 승인 대기, rejected: 거절됨 */
+      applicationStatus?: 'none' | 'pending' | 'rejected';
     };
 
 function MateChatStateLayout({ children }: { children: ReactNode }) {
@@ -114,6 +116,20 @@ export default function MateChatAccessStateRuntime(props: MateChatAccessStateRun
     );
   }
 
+  const applicationStatus = props.applicationStatus ?? 'none';
+  const isRejected = applicationStatus === 'rejected';
+  const accessTitle = isRejected ? '이번 파티는 참여할 수 없어요' : '승인 전에는 채팅이 열리지 않습니다';
+  const accessDescription = applicationStatus === 'pending'
+    ? '호스트의 승인을 기다리고 있어요. 승인되면 이 화면에서 만날 시간, 장소, 체크인 준비를 바로 조율할 수 있습니다.'
+    : isRejected
+      ? '호스트가 이번 신청을 받지 않았어요. 다른 파티를 찾아보세요.'
+      : '아직 이 파티에 신청하지 않았어요. 파티 상세에서 참여를 신청하면, 호스트가 승인한 뒤 이 화면에서 채팅을 이용할 수 있습니다.';
+  const accessActionLabel = isRejected
+    ? '다른 파티 보기'
+    : applicationStatus === 'none'
+      ? '파티 상세에서 신청하기'
+      : '상세로 돌아가기';
+
   return (
     <MateChatStateLayout>
       <Button
@@ -126,18 +142,24 @@ export default function MateChatAccessStateRuntime(props: MateChatAccessStateRun
         뒤로
       </Button>
       <Card className={`min-w-0 p-5 sm:p-6 ${mateSectionCardClass}`}>
-        <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-500 dark:text-white">
-          Chat Access
+        <p className="text-body font-semibold tracking-[0.04em] text-gray-500 dark:text-white">
+          채팅 이용 안내
         </p>
-        <h1 className="mt-2 min-w-0 text-2xl font-black text-gray-900 [overflow-wrap:anywhere] dark:text-white">승인 전에는 채팅이 열리지 않습니다</h1>
+        <h1 className="mt-2 min-w-0 text-2xl font-black text-gray-900 [overflow-wrap:anywhere] dark:text-white">{accessTitle}</h1>
         <p className="mt-3 min-w-0 text-body leading-6 text-gray-600 [overflow-wrap:anywhere] dark:text-white">
-          호스트의 승인을 기다려주세요. 승인 후에는 이 화면에서 만날 시간, 장소, 체크인 준비를 바로 조율할 수 있습니다.
+          {accessDescription}
         </p>
-        <div className={`${mateInsetPanelClass} mt-4 min-w-0 p-4 text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white`}>
-          승인 전에는 채팅 기록 조회와 메시지 전송이 모두 제한됩니다.
-        </div>
-        <Button data-testid="mate-chat-not-approved-detail" onClick={() => navigate(detailPath)} className="mt-6 min-h-11 w-full sm:w-fit">
-          상세로 돌아가기
+        {!isRejected && (
+          <div className={`${mateInsetPanelClass} mt-4 min-w-0 p-4 text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white`}>
+            승인 전에는 채팅 기록 조회와 메시지 전송이 모두 제한됩니다.
+          </div>
+        )}
+        <Button
+          data-testid="mate-chat-not-approved-detail"
+          onClick={() => navigate(isRejected ? '/mate' : detailPath)}
+          className="mt-6 min-h-11 w-full sm:w-fit"
+        >
+          {accessActionLabel}
         </Button>
       </Card>
     </MateChatStateLayout>
