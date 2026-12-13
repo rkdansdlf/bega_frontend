@@ -119,15 +119,28 @@ function MateResultsRuntime({
             <p className="mx-auto mb-6 max-w-md text-body font-bold leading-6 text-gray-600 dark:text-white">
               원하는 경기와 좌석 조건으로 첫 번째 직관 메이트를 모집해보세요.
             </p>
-            <Button
-              size="touch"
-              data-testid="mate-empty-create-cta"
-              className="rounded-xl bg-primary px-5 font-black text-primary-foreground hover:bg-primary-hover"
-              onClick={onCreateParty}
-            >
-              <MatePlusIcon className="mr-1 h-4 w-4" />
-              파티 만들기
-            </Button>
+            <div className="flex flex-col items-center justify-center gap-2 sm:flex-row">
+              {activeTab !== 'all' && (
+                <Button
+                  variant="outline"
+                  size="touch"
+                  data-testid="mate-results-show-all"
+                  className="rounded-xl border-primary/25 bg-primary/10 px-5 font-black text-primary hover:bg-primary/15"
+                  onClick={onResetFilters}
+                >
+                  전체 파티 보기
+                </Button>
+              )}
+              <Button
+                size="touch"
+                data-testid="mate-empty-create-cta"
+                className="rounded-xl bg-primary px-5 font-black text-primary-foreground hover:bg-primary-hover"
+                onClick={onCreateParty}
+              >
+                <MatePlusIcon className="mr-1 h-4 w-4" />
+                파티 만들기
+              </Button>
+            </div>
           </>
         )}
       </div>

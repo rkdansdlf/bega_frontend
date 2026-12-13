@@ -47,7 +47,7 @@ export default function MateCheckInActionRuntime({
     }
     : allCheckedIn
       ? {
-        label: '완료 확인',
+        label: '목록으로 돌아가기',
         onClick: onComplete,
         disabled: false,
         className: 'bg-primary text-white',
@@ -73,7 +73,7 @@ export default function MateCheckInActionRuntime({
             {!isCheckedIn
               ? '먼저 본인 체크인을 완료하세요. 그 다음 그룹 진행률을 확인하면 됩니다.'
               : allCheckedIn
-                ? '전체 체크인이 마무리되었습니다. 완료 확인 후 목록으로 돌아갈 수 있습니다.'
+                ? '전체 체크인이 마무리되었습니다. 목록으로 돌아가 다음 파티를 찾아보세요.'
                 : isHost
                   ? '다른 참여자의 도착 상태를 확인하고 필요하면 채팅에서 위치를 조율하세요.'
                   : '다른 참여자가 도착할 때까지 채팅에서 위치와 시간을 다시 맞출 수 있습니다.'}
@@ -105,7 +105,7 @@ export default function MateCheckInActionRuntime({
                 onClick={onComplete}
                 className="w-full bg-primary text-white"
               >
-                완료 확인
+                목록으로 돌아가기
               </Button>
             ) : (
               <div className={`${mateInsetPanelClass} p-4 text-body text-gray-600 dark:text-white`}>
@@ -136,7 +136,7 @@ export default function MateCheckInActionRuntime({
               </li>
               <li className="flex gap-2">
                 <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" />
-                <span>전원 체크인 이후에는 완료 확인 단계로 넘어갑니다.</span>
+                <span>전원 체크인이 끝나면 체크인 절차가 마무리됩니다.</span>
               </li>
             </ul>
           </div>

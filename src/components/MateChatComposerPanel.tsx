@@ -3,11 +3,9 @@ import { useEffect, useState, type ChangeEvent, type FormEvent, type RefObject }
 import {
   MateCloseIcon,
   MateImageIcon,
-  MateInfoIcon,
   MateLoaderIcon,
   MateSendIcon,
 } from './icons/MateFlowIcons';
-import { Alert, AlertDescription } from './ui/alert';
 import { Button } from './ui/button';
 import { Card } from './ui/card';
 import { Input } from './ui/input';
@@ -124,7 +122,7 @@ export default function MateChatComposerPanel({
             data-testid="mate-chat-composer-input"
             value={messageText}
             onChange={(event) => onMessageTextChange(event.target.value)}
-            placeholder={isConnected ? '메시지를 입력하세요...' : '연결 중… 전송 가능'}
+            placeholder={isConnected ? '메시지를 입력하세요...' : '재연결 중이어도 보낼 수 있어요'}
             className="h-11 min-w-0 flex-1"
             disabled={isUploadingImage}
           />
@@ -133,7 +131,7 @@ export default function MateChatComposerPanel({
             data-testid="mate-chat-composer-submit"
             disabled={(!messageText.trim() && !imagePreviewUrl) || isUploadingImage}
             aria-label="메시지 전송"
-            className="shrink-0 bg-primary px-4 text-white sm:px-6"
+            className="min-h-11 min-w-11 shrink-0 bg-primary px-4 text-white sm:px-6"
           >
             {isUploadingImage ? (
               <MateLoaderIcon className="h-4 w-4 animate-spin" />
@@ -144,16 +142,6 @@ export default function MateChatComposerPanel({
         </form>
       </Card>
 
-      <Alert className={`mt-4 ${mateSectionCardClass}`}>
-        <MateInfoIcon className="h-4 w-4" />
-        <AlertDescription className="text-body">
-          <ul className="list-disc space-y-1 pl-5">
-            <li>경기 당일까지 채팅에서 만날 위치와 시간을 확정해두세요.</li>
-            <li>개인정보나 결제 민감 정보는 과도하게 공유하지 마세요.</li>
-            <li>체크인 단계가 열리면 이 화면 위의 체크인 버튼으로 바로 이어질 수 있습니다.</li>
-          </ul>
-        </AlertDescription>
-      </Alert>
     </div>
   );
 }
