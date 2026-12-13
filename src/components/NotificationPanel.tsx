@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { useNavigate, type NavigateFunction } from 'react-router-dom';
 import { useShallow } from 'zustand/react/shallow';
@@ -6,7 +6,7 @@ import { useNotificationStore } from '../store/notificationStore';
 import { getViewerQueryScope, isViewerQueryScopeCurrent } from '../utils/viewerQueryScope';
 import { useAuthSession } from '../store/authStore';
 import { notificationApi, isIgnorableNotificationError } from '../utils/notificationApi';
-import { NotificationData as Notification, NotificationType } from '../types/notification';
+import { MarkAllAsReadResponse, NotificationData as Notification, NotificationType } from '../types/notification';
 import {
   NotificationAlertTriangleIcon,
   NotificationBellIcon,
@@ -35,13 +35,15 @@ import {
   type NotificationPanelLoadState,
 } from './notificationPanelLoader';
 import { handleNotificationPanelClick } from './notificationPanelClick';
+import { runNotificationSessionAction } from './notificationSessionAction';
+import { reconcileSnapshotReads } from './notificationReadReconcile';
 
 export type TabType = 'ALL' | 'MATE' | 'CHEER';
 
 export type NotificationPanelRuntime = {
   deleteNotification?: (notificationId: number) => Promise<void>;
   getNotifications?: () => Promise<Notification[]>;
-  markAllAsRead?: (readThrough: number) => Promise<void>;
+  markAllAsRead?: (notificationIds: number[]) => Promise<MarkAllAsReadResponse>;
   markAsRead?: (notificationId: number) => Promise<void>;
   navigate?: NavigateFunction;
   requestBrowserNotificationPermission?: () => Promise<BrowserNotificationPermission>;
@@ -91,14 +93,18 @@ export default function NotificationPanel({
   const { isLoggedIn: liveIsLoggedIn, userId: liveUserId } = useAuthSession();
   const {
     notifications: liveNotifications,
+    liveSnapshotNotificationIds,
     setNotifications,
+    clearSnapshotNotificationIds,
     markAsRead,
     markAllAsRead,
     removeNotification,
   } = useNotificationStore(
     useShallow((state) => ({
       notifications: state.notifications,
+      liveSnapshotNotificationIds: state.snapshotNotificationIds,
       setNotifications: state.setNotifications,
+      clearSnapshotNotificationIds: state.clearSnapshotNotificationIds,
       markAsRead: state.markAsRead,
       markAllAsRead: state.markAllAsRead,
       removeNotification: state.removeNotification,
@@ -114,6 +120,7 @@ export default function NotificationPanel({
       : { status: 'success', notifications: [...notificationsOverride] },
   );
   const isLoggedIn = isLoggedInOverride ?? liveIsLoggedIn;
+  const renderedViewerScope = getViewerQueryScope();
   const notifications = notificationsOverride ?? liveNotifications;
   const browserPermission = browserPermissionOverride ?? liveBrowserPermission;
   const navigate = runtimeOverride?.navigate ?? liveNavigate;
@@ -126,10 +133,16 @@ export default function NotificationPanel({
     [notifications],
   );
   const usesDeterministicNotifications = notificationsOverride !== undefined;
+  const snapshotNotificationIds = notificationsOverride === undefined
+    ? liveSnapshotNotificationIds
+    : notificationsOverride.map((notification) => notification.id);
 
   const loadNotifications = useCallback(async () => {
     const shouldLoadNotifications = notificationsOverride === undefined && isLoggedIn;
     if (!shouldLoadNotifications) {
+      if (notificationsOverride === undefined) {
+        clearSnapshotNotificationIds();
+      }
       return;
     }
 
@@ -141,12 +154,15 @@ export default function NotificationPanel({
         setNotificationLoadState(state);
         if (state.status === 'success') {
           setNotifications(state.notifications);
-        } else if (state.status === 'error' && !isIgnorableNotificationError(state.error)) {
-          console.error('알림 불러오기 오류:', state.error);
+        } else {
+          if (state.status === 'error' && !isIgnorableNotificationError(state.error)) {
+            console.error('알림 불러오기 오류:', state.error);
+          }
         }
       },
     });
-  }, [isLoggedIn, liveUserId, notificationsOverride, runtimeOverride?.getNotifications, setNotifications]);
+  }, [isLoggedIn, liveUserId, notificationsOverride, runtimeOverride?.getNotifications,
+    clearSnapshotNotificationIds, setNotifications]);
 
   useEffect(() => {
     void loadNotifications();
@@ -188,34 +204,53 @@ export default function NotificationPanel({
   };
 
   const handleDelete = async (notificationId: number) => {
-    const scope = getViewerQueryScope();
-    try {
-      const deleteNotification = runtimeOverride?.deleteNotification
-        ?? (usesDeterministicNotifications ? async () => {} : notificationApi.deleteNotification);
-      await deleteNotification(notificationId);
-      if (!isViewerQueryScopeCurrent(scope)) return;
-      removeNotification(notificationId);
-    } catch (error) {
-      if (!isViewerQueryScopeCurrent(scope)) return;
-      console.error('알림 삭제 오류:', error);
-      toast.error('알림 삭제에 실패했습니다.');
-    }
+    const deleteNotification = runtimeOverride?.deleteNotification
+      ?? (usesDeterministicNotifications ? async () => {} : notificationApi.deleteNotification);
+    await runNotificationSessionAction({
+      isCurrent: () => isViewerQueryScopeCurrent(renderedViewerScope),
+      request: () => deleteNotification(notificationId),
+      apply: () => removeNotification(notificationId),
+      onError: (error) => {
+        console.error('알림 삭제 오류:', error);
+        toast.error('알림 삭제에 실패했습니다.');
+      },
+    });
   };
 
   const handleMarkAllRead = async () => {
-    const scope = getViewerQueryScope();
-    const requestStartedAt = Date.now();
-    try {
-      const markAllAsReadRequest = runtimeOverride?.markAllAsRead
-        ?? (usesDeterministicNotifications ? async () => {} : notificationApi.markAllAsRead);
-      await markAllAsReadRequest(requestStartedAt);
-      if (!isViewerQueryScopeCurrent(scope)) return;
-      markAllAsRead(requestStartedAt);
-    } catch (error) {
-      if (!isViewerQueryScopeCurrent(scope)) return;
-      console.error('일괄 읽음 처리 오류:', error);
-      toast.error('일괄 읽음 처리에 실패했습니다.');
+    if (!isViewerQueryScopeCurrent(renderedViewerScope)) return;
+    const currentSnapshotIds = [...snapshotNotificationIds];
+    if (currentSnapshotIds.length === 0) {
+      toast.error('새 알림을 읽으려면 목록을 새로고침해주세요.');
+      return;
     }
+
+    const markAllAsReadRequest = runtimeOverride?.markAllAsRead
+      ?? (usesDeterministicNotifications
+        ? async () => ({
+            notificationIds: currentSnapshotIds.filter((notificationId) =>
+              notifications.some((notification) => notification.id === notificationId && !notification.isRead)),
+          })
+        : notificationApi.markAllAsRead);
+    await runNotificationSessionAction({
+      isCurrent: () => isViewerQueryScopeCurrent(renderedViewerScope),
+      request: () => markAllAsReadRequest(currentSnapshotIds),
+      apply: (result) => {
+        markAllAsRead(result.notificationIds);
+        const getNotifications = runtimeOverride?.getNotifications
+          ?? (usesDeterministicNotifications ? async () => [...notifications] : notificationApi.getNotifications);
+        void reconcileSnapshotReads({
+          snapshotIds: currentSnapshotIds,
+          isCurrent: () => isViewerQueryScopeCurrent(renderedViewerScope),
+          getNotifications,
+          markAsRead: markAllAsRead,
+        });
+      },
+      onError: (error) => {
+        console.error('일괄 읽음 처리 오류:', error);
+        toast.error('일괄 읽음 처리에 실패했습니다.');
+      },
+    });
   };
 
   const handleEnableBrowserNotifications = async () => {
@@ -306,7 +341,7 @@ export default function NotificationPanel({
   return (
     <div data-testid="notification-panel" className="min-w-0">
       {browserPermission === 'default' && (
-        <div className="flex flex-col gap-3 border-b border-blue-100 bg-blue-50 px-4 py-3 text-body sm:flex-row sm:items-center sm:justify-between dark:border-blue-900/50 dark:bg-blue-950/30">
+        <div className="flex flex-col gap-3 border-b border-blue-100 bg-blue-50 px-[12px] py-[8px] text-body sm:flex-row sm:items-center sm:justify-between dark:border-blue-900/50 dark:bg-blue-950/30">
           <p className="min-w-0 break-words text-blue-900 dark:text-blue-100">
             브라우저 알림을 켜면 새 소식을 바로 받을 수 있습니다.
           </p>
@@ -314,16 +349,16 @@ export default function NotificationPanel({
             type="button"
             data-testid="notification-enable-browser"
             onClick={handleEnableBrowserNotifications}
-            className="min-h-11 shrink-0 rounded-lg border border-blue-300 bg-white px-3 font-bold text-blue-700 hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-blue-700 dark:bg-blue-950 dark:text-blue-100"
+            className="min-h-11 shrink-0 rounded-lg border border-blue-300 bg-white px-[8px] font-bold text-blue-700 hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-blue-700 dark:bg-blue-950 dark:text-blue-100"
           >
             알림 켜기
           </button>
         </div>
       )}
 
-      <div className="sticky top-0 z-10 border-b border-gray-100 bg-white dark:border-border dark:bg-card">
-        <div className="flex flex-col gap-1 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
-          <div data-testid="notification-tabs" className="grid w-full grid-cols-3 gap-1 sm:flex sm:w-auto sm:gap-2" role="tablist" aria-label="알림 카테고리">
+      <div className="border-b border-gray-100 bg-white dark:border-border dark:bg-card">
+        <div className="flex flex-col gap-1 px-[8px] py-[8px]">
+          <div data-testid="notification-tabs" className="grid w-full grid-cols-2 gap-1 min-[360px]:grid-cols-3" role="tablist" aria-label="알림 카테고리">
             {(['ALL', 'MATE', 'CHEER'] as TabType[]).map((tab) => (
               <button
                 type="button"
@@ -332,7 +367,7 @@ export default function NotificationPanel({
                 aria-selected={activeTab === tab}
                 data-testid={`notification-tab-${tab.toLowerCase()}`}
                 onClick={() => setActiveTab(tab)}
-                className={`min-h-11 rounded-md border-b-2 px-2 text-body font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${activeTab === tab
+                className={`min-h-11 last:col-span-2 min-[360px]:last:col-span-1 whitespace-nowrap rounded-md border-b-2 px-[8px] text-body font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${activeTab === tab
                   ? 'border-primary text-primary'
                   : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300 dark:hover:text-white'
                   }`}
@@ -346,7 +381,7 @@ export default function NotificationPanel({
               type="button"
               data-testid="notification-mark-all-read"
               onClick={handleMarkAllRead}
-              className="flex min-h-11 shrink-0 items-center justify-center gap-1 self-end rounded-md px-2 text-body text-gray-500 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:text-gray-300"
+              className="flex min-h-11 shrink-0 items-center justify-center gap-1 self-end rounded-md px-[8px] text-body text-gray-500 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:text-gray-300"
             >
               <NotificationCheckCheckIcon className="h-4 w-4" />
               모두 읽음
@@ -360,7 +395,7 @@ export default function NotificationPanel({
           <div
             data-testid="notification-loading"
             role="status"
-            className="flex min-h-[300px] items-center justify-center px-4 py-16 text-center text-body text-gray-500 dark:text-gray-300"
+            className="flex min-h-[300px] items-center justify-center px-[12px] py-16 text-center text-body text-gray-500 dark:text-gray-300"
           >
             알림을 불러오는 중입니다.
           </div>
@@ -368,7 +403,7 @@ export default function NotificationPanel({
           <div
             data-testid="notification-error"
             role="alert"
-            className="flex min-h-[300px] flex-col items-center justify-center gap-3 px-4 py-16 text-center"
+            className="flex min-h-[300px] flex-col items-center justify-center gap-3 px-[12px] py-16 text-center"
           >
             <p className="break-words text-body text-gray-600 dark:text-gray-200">
               알림을 불러오지 못했습니다.
@@ -377,13 +412,13 @@ export default function NotificationPanel({
               type="button"
               data-testid="notification-retry"
               onClick={() => void loadNotifications()}
-              className="min-h-11 rounded-lg border border-gray-300 px-4 text-body font-bold text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:border-gray-600 dark:text-gray-100"
+              className="min-h-11 rounded-lg border border-gray-300 px-[12px] text-body font-bold text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:border-gray-600 dark:text-gray-100"
             >
               다시 시도
             </button>
           </div>
         ) : filteredNotifications.length === 0 ? (
-          <div data-testid="notification-empty" className="flex flex-col items-center justify-center px-4 py-16 text-center">
+          <div data-testid="notification-empty" className="flex flex-col items-center justify-center px-[12px] py-16 text-center">
             <div className="mb-4 rounded-full bg-gray-100 p-6 dark:bg-secondary">
               <NotificationBellIcon className="h-8 w-8 text-gray-400 dark:text-white" />
             </div>
@@ -401,7 +436,7 @@ export default function NotificationPanel({
                 <section key={groupName} aria-labelledby={`notification-group-${groupName}`}>
                   <h3
                     id={`notification-group-${groupName}`}
-                    className="bg-gray-50/50 px-4 py-2 text-body font-bold uppercase tracking-wider text-gray-500 dark:bg-card/50 dark:text-gray-300"
+                    className="bg-gray-50/50 px-[12px] py-2 text-body font-bold uppercase tracking-wider text-gray-500 dark:bg-card/50 dark:text-gray-300"
                   >
                     {groupName}
                   </h3>
@@ -417,7 +452,7 @@ export default function NotificationPanel({
                         type="button"
                         data-testid={`notification-item-${notification.id}`}
                         onClick={() => handleNotificationClick(notification)}
-                        className="block min-h-[96px] w-full min-w-0 p-4 pr-16 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                        className="block min-h-[96px] w-full min-w-0 px-[12px] py-[12px] pr-[52px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                       >
                         <span className="flex min-w-0 gap-3">
                           <span className="mt-0.5 flex-shrink-0">
@@ -431,11 +466,11 @@ export default function NotificationPanel({
                           </span>
 
                           <span className="min-w-0 flex-1">
-                            <span className="mb-1 flex min-w-0 flex-col gap-0.5 sm:flex-row sm:items-start sm:justify-between">
+                            <span className="mb-1 flex min-w-0 flex-col gap-0.5">
                               <span className="min-w-0 break-words [overflow-wrap:anywhere] text-body font-bold text-gray-900 dark:text-white">
                                 {notification.title}
                               </span>
-                              <span className="shrink-0 text-body text-gray-500 dark:text-gray-300">
+                              <span className="min-w-0 break-words text-body text-gray-500 dark:text-gray-300">
                                 {formatTime(notification.createdAt)}
                               </span>
                             </span>

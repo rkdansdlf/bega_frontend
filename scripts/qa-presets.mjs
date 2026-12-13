@@ -119,6 +119,7 @@ const E2E_SPECS = {
     'cypress/e2e/mate-list-url-state.cy.ts',
     'cypress/e2e/mate-execution-flow.cy.ts',
     'cypress/e2e/mate-qr-refresh.cy.ts',
+    'cypress/e2e/mate-applications-pagination.cy.ts',
   ],
   mateCreate: [
     'cypress/e2e/mate-create.cy.ts',

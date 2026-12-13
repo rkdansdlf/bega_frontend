@@ -12,7 +12,9 @@ import { buildMateDateItems } from '../utils/mateDateLabels';
 import {
   buildMateListReturnPath,
   canonicalizeMateListSearchParams,
+  MATE_LIST_MAX_PAGE_INDEX,
   mateListDateToLocalDate,
+  normalizeMateListPageIndex,
   parseMateListUrlState,
   serializeMateListUrlState,
   type MateListUrlState,
@@ -143,7 +145,10 @@ export function useMateListController() {
     () => partyListQuery.data?.content ?? [],
     [partyListQuery.data?.content],
   );
-  const totalPages = partyListQuery.data?.totalPages ?? 0;
+  const totalPages = Math.min(
+    partyListQuery.data?.totalPages ?? 0,
+    MATE_LIST_MAX_PAGE_INDEX + 1,
+  );
   const isLoading = partyListQuery.isPending && !partyListQuery.data;
   const fetchError = Boolean(partyListQuery.error) && !partyListQuery.data;
   const hasActiveFilters = Boolean(
@@ -306,7 +311,7 @@ export function useMateListController() {
   }, [updateUrlState]);
 
   const setCurrentPage = useCallback((nextPage: number) => {
-    updateUrlState((current) => ({ ...current, queryPage: Math.max(0, nextPage) }));
+    updateUrlState((current) => ({ ...current, queryPage: normalizeMateListPageIndex(nextPage) }));
   }, [updateUrlState]);
 
   const handleRetry = useCallback(() => {

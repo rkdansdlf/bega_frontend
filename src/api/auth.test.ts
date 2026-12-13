@@ -227,8 +227,8 @@ test('logoutUser preserves the retryable revocation error contract', async (t) =
   assert.equal(fetch.mock.callCount(), 1);
 });
 
-test('logoutUser는 XSRF-TOKEN 쿠키가 없으면 보호되지 않은 POST를 보내지 않는다', async (t) => {
-  let fetchCalls = 0;
+test('logoutUser는 XSRF-TOKEN이 없으면 인증된 bootstrap 후 토큰을 실은 logout POST를 보낸다', async (t) => {
+  const requests: Array<{ url: string; init?: RequestInit }> = [];
 
   Object.defineProperty(globalThis, 'document', {
     configurable: true,
@@ -237,11 +237,81 @@ test('logoutUser는 XSRF-TOKEN 쿠키가 없으면 보호되지 않은 POST를 �
   t.after(() => {
     delete (globalThis as { document?: unknown }).document;
   });
-  t.mock.method(globalThis, 'fetch', async () => {
-    fetchCalls += 1;
+  t.mock.method(globalThis, 'fetch', async (input: string | URL | Request, init?: RequestInit) => {
+    const url = typeof input === 'string'
+      ? input
+      : input instanceof URL
+        ? input.toString()
+        : input.url;
+    requests.push({ url, init });
+    if (url.endsWith('/api/auth/logout/csrf')) {
+      Object.defineProperty(document, 'cookie', {
+        configurable: true,
+        value: 'theme=dark; XSRF-TOKEN=bootstrapped-csrf',
+      });
+    }
     return new Response(null, { status: 204 });
   });
 
-  await assert.rejects(() => logoutUser(), /CSRF 보호 토큰/);
-  assert.equal(fetchCalls, 0);
+  await logoutUser();
+
+  assert.equal(requests.length, 2);
+  assert.match(requests[0].url, /\/api\/auth\/logout\/csrf$/);
+  assert.equal(requests[0].init?.method, 'GET');
+  assert.equal(requests[0].init?.credentials, 'include');
+  assert.match(requests[1].url, /\/api\/auth\/logout$/);
+  assert.equal(requests[1].init?.method, 'POST');
+  assert.equal(requests[1].init?.credentials, 'include');
+  assert.equal(new Headers(requests[1].init?.headers).get('X-XSRF-TOKEN'), 'bootstrapped-csrf');
+});
+
+test('logoutUser는 CSRF bootstrap 실패 시 logout POST를 보내지 않고 재시도 가능한 미전송 오류를 반환한다', async (t) => {
+  Object.defineProperty(globalThis, 'document', {
+    configurable: true,
+    value: { cookie: 'theme=dark' },
+  });
+  t.after(() => { delete (globalThis as { document?: unknown }).document; });
+  const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 401 }));
+
+  await assert.rejects(() => logoutUser(), /로그아웃 CSRF 토큰/);
+  assert.equal(fetch.mock.callCount(), 1);
+  assert.match(String(fetch.mock.calls[0].arguments[0]), /\/api\/auth\/logout\/csrf$/);
+});
+
+test('logoutUser는 bootstrap 대기 중 계정이 바뀌면 이전 세션의 logout POST를 보내지 않는다', async (t) => {
+  Object.defineProperty(globalThis, 'document', {
+    configurable: true,
+    value: { cookie: 'theme=dark' },
+  });
+  t.after(() => { delete (globalThis as { document?: unknown }).document; });
+  let resolveBootstrap!: (response: Response) => void;
+  const bootstrap = new Promise<Response>((resolve) => { resolveBootstrap = resolve; });
+  let isCurrent = true;
+  let logoutPosts = 0;
+  const fetch = t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
+    const url = String(input);
+    if (url.endsWith('/api/auth/logout/csrf')) return bootstrap;
+    if (url.endsWith('/api/auth/logout')) logoutPosts += 1;
+    return new Response(null, { status: 204 });
+  });
+
+  const logout = logoutUser(() => isCurrent);
+  isCurrent = false;
+  resolveBootstrap(new Response(null, { status: 204 }));
+
+  await assert.rejects(logout, /superseded/);
+  assert.equal(fetch.mock.callCount(), 1);
+  assert.equal(logoutPosts, 0);
+});
+
+test('logoutUser는 bootstrap 뒤 브라우저에 CSRF 쿠키가 없으면 logout POST를 보내지 않는다', async (t) => {
+  Object.defineProperty(globalThis, 'document', {
+    configurable: true,
+    value: { cookie: 'theme=dark' },
+  });
+  t.after(() => { delete (globalThis as { document?: unknown }).document; });
+  const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 204 }));
+
+  await assert.rejects(() => logoutUser(), /로그아웃 CSRF 토큰/);
+  assert.equal(fetch.mock.callCount(), 1);
 });

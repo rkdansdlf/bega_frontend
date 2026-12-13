@@ -56,7 +56,7 @@ describe('Login CTA redirect preservation', () => {
     });
 
     it('preserves account settings redirect from the account deletion recovery page', () => {
-        cy.intercept('GET', '**/api/auth/account/deletion/recovery?token=recovery-token', {
+        cy.intercept('POST', '**/api/auth/account/deletion/recovery/info', {
             statusCode: 200,
             body: {
                 success: true,
@@ -75,7 +75,7 @@ describe('Login CTA redirect preservation', () => {
     });
 
     it('preserves account settings redirect after cancelling account deletion', () => {
-        cy.intercept('GET', '**/api/auth/account/deletion/recovery?token=recovery-token', {
+        cy.intercept('POST', '**/api/auth/account/deletion/recovery/info', {
             statusCode: 200,
             body: {
                 success: true,

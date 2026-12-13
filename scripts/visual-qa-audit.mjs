@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 import {
   AUTHED_ROUTES,
+  AUDIT_USER,
   DEFAULT_ROUTES as REFLOW_DEFAULT_ROUTES,
   isApiRequestUrl,
   LOGGED_OUT_ROUTES,
@@ -46,6 +47,8 @@ export const DEFAULT_VIEWPORTS = [
   { width: 844, height: 390 },
   { width: 932, height: 430 },
 ];
+export const DEFAULT_THEMES = ['system'];
+export const DEFAULT_ROOT_FONT_SIZES = [16];
 export const DEFAULT_STATE_SCENARIOS = [
   {
     id: 'public-mobile-menu',
@@ -111,7 +114,7 @@ export const DEFAULT_STATE_SCENARIOS = [
     minWidth: 320,
     maxWidth: 390,
     trigger: '[data-testid="mypage-toggle-stats"]',
-    ready: '[data-testid="mypage-monthly-visit-bars"]',
+    ready: '[data-screen-label="나의 기록"]',
     focusSelector: '[data-testid="mypage-toggle-stats"]',
   },
 ];
@@ -121,31 +124,47 @@ export const viewportForWidth = (width) => ({
   height: width <= 430 ? 844 : width <= 834 ? 1024 : 900,
 });
 
+export const buildVisualQaContextOptions = ({ viewport, storageState, allowApi = false, theme = 'system' }) => ({
+  viewport,
+  deviceScaleFactor: 1,
+  ...(theme === 'system' ? {} : { colorScheme: theme }),
+  ...(!allowApi ? { serviceWorkers: 'block' } : {}),
+  ...(storageState ? { storageState } : {}),
+});
+
 export const buildVisualQaScenarioRuns = ({
   routes,
   widths,
   viewports,
+  themes = DEFAULT_THEMES,
+  rootFontSizes = DEFAULT_ROOT_FONT_SIZES,
   stateScenarios = DEFAULT_STATE_SCENARIOS,
 }) => {
   const targetViewports = viewports ?? (widths ?? DEFAULT_WIDTHS).map(viewportForWidth);
   const targetWidths = targetViewports.map(({ width }) => width);
+  const displayVariants = themes.flatMap((theme) => rootFontSizes.map((rootFontSize) => ({
+    theme,
+    rootFontSize,
+  })));
   return [
-    ...routes.flatMap((route) => targetViewports.map((viewport) => ({
+    ...routes.flatMap((route) => targetViewports.flatMap((viewport) => displayVariants.map((display) => ({
       route,
       width: viewport.width,
       viewport,
       state: null,
-    }))),
+      ...display,
+    })))),
     ...stateScenarios.flatMap((state) => (
       routes.includes(state.route)
         ? targetWidths
           .filter((width) => width >= state.minWidth && width <= state.maxWidth)
-          .map((width) => ({
+          .flatMap((width) => displayVariants.map((display) => ({
             route: state.route,
             width,
             viewport: targetViewports.find((viewport) => viewport.width === width),
             state,
-          }))
+            ...display,
+          })))
         : []
     )),
   ];
@@ -159,6 +178,20 @@ const argumentValue = (argv, name) => {
 };
 
 const routePathname = (route) => new URL(route, 'https://visual-qa.invalid').pathname;
+const normalizeSessionRoutePath = (route) => {
+  const pathname = decodeURIComponent(routePathname(route));
+  return pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+};
+const LOGGED_OUT_ROUTE_PATHS = new Set(LOGGED_OUT_ROUTES.map(normalizeSessionRoutePath));
+
+export const selectVisualQaSession = (route, state) => {
+  if (state?.session === 'logged-out') return 'logged-out';
+  if (!state) {
+    const pathname = normalizeSessionRoutePath(route);
+    if (pathname === '/' || LOGGED_OUT_ROUTE_PATHS.has(pathname)) return 'logged-out';
+  }
+  return 'synthetic-authenticated';
+};
 
 const assertSameOriginRoute = (route) => {
   if (!/^\/(?!\/)/.test(route) || route.includes('\\')) {
@@ -175,6 +208,28 @@ const parseRoutes = (value) => {
   if (routes.length === 0) throw new Error('Provide at least one route.');
   for (const route of routes) assertSameOriginRoute(route);
   return [...new Set(routes)];
+};
+
+const parseThemes = (value) => {
+  const themes = String(value).split(',').map((theme) => theme.trim()).filter(Boolean);
+  if (themes.length === 0) throw new Error('Provide at least one theme.');
+  const invalid = themes.find((theme) => !['system', 'light', 'dark'].includes(theme));
+  if (invalid) throw new Error(`Theme must be system, light, or dark: ${invalid}`);
+  if (new Set(themes).size !== themes.length) throw new Error('Theme values must be unique.');
+  return themes;
+};
+
+const parseRootFontSizes = (value) => {
+  const parts = String(value).split(',').map((size) => size.trim()).filter(Boolean);
+  if (parts.length === 0) throw new Error('Provide at least one root font size.');
+  const rootFontSizes = parts.map((part) => {
+    if (!/^\d+$/.test(part)) throw new Error(`Root font size must be a positive integer: ${part}`);
+    const size = Number(part);
+    if (size < 12 || size > 64) throw new Error(`Root font size must be between 12 and 64: ${size}`);
+    return size;
+  });
+  if (new Set(rootFontSizes).size !== rootFontSizes.length) throw new Error('Root font sizes must be unique.');
+  return rootFontSizes;
 };
 
 export const resolveRouteUrl = (baseUrl, route) => {
@@ -210,6 +265,10 @@ export const parseArguments = (argv = process.argv.slice(2), env = process.env) 
       ? parseViewportWidths(widthValue).map(viewportForWidth)
       : DEFAULT_VIEWPORTS.map((viewport) => ({ ...viewport }));
   const widths = viewports.map(({ width }) => width);
+  const themes = parseThemes(argumentValue(argv, '--themes') || env.VISUAL_QA_THEMES || DEFAULT_THEMES.join(','));
+  const rootFontSizes = parseRootFontSizes(
+    argumentValue(argv, '--root-font-sizes') || env.VISUAL_QA_ROOT_FONT_SIZES || DEFAULT_ROOT_FONT_SIZES.join(','),
+  );
   const outputDir = resolve(PROJECT_ROOT, argumentValue(argv, '--output-dir') || env.VISUAL_QA_OUTPUT_DIR || 'visual-qa');
   const failOn = argumentValue(argv, '--fail-on') || env.VISUAL_QA_FAIL_ON || 'none';
   if (!['none', 'major', 'any'].includes(failOn)) throw new Error('--fail-on must be none, major, or any.');
@@ -230,6 +289,8 @@ export const parseArguments = (argv = process.argv.slice(2), env = process.env) 
     routes,
     widths,
     viewports,
+    themes,
+    rootFontSizes,
     outputDir,
     failOn,
     allowApi,
@@ -327,14 +388,14 @@ export const VISUAL_QA_PROBE = () => {
     if (right <= left || bottom <= top) return null;
     return { left, right, top, bottom, width: right - left, height: bottom - top };
   };
-  const visible = (element) => {
+  const rendered = (element) => {
     const style = getComputedStyle(element);
-    const rect = visibleRectOf(element);
-    return rect !== null
+    return element.getClientRects().length > 0
       && style.display !== 'none'
       && style.visibility !== 'hidden'
       && Number(style.opacity) !== 0;
   };
+  const visible = (element) => rendered(element) && visibleRectOf(element) !== null;
   if (!activeSurface) {
     const visibleModalSurfaces = [...document.querySelectorAll('[aria-modal="true"]')].filter(visible);
     activeSurface = visibleModalSurfaces.at(-1) ?? null;
@@ -596,7 +657,7 @@ export const VISUAL_QA_PROBE = () => {
   }
 
   const interactiveCandidates = [...new Set(document.querySelectorAll(interactiveQuery))]
-    .filter((element) => inActiveSurface(element) && !ignored(element) && visible(element) && !element.hasAttribute('disabled'));
+    .filter((element) => inActiveSurface(element) && !ignored(element) && rendered(element) && !element.hasAttribute('disabled'));
   const effectiveTouchTarget = (element) => {
     if (element instanceof HTMLInputElement && ['checkbox', 'radio'].includes(element.type)) {
       const associatedLabel = element.labels?.[0];
@@ -769,29 +830,70 @@ export const installLocalOnlyRoutes = async (context, baseUrl) => {
   ), (route) => route.abort());
 };
 
-const prepareAuthedContext = async (browser, options) => {
-  const context = await browser.newContext({
+export const installVisualQaDisplaySettings = async (context, { theme = 'system', rootFontSize = 16 }) => {
+  await context.addInitScript(({ selectedTheme, fontSize }) => {
+    if (selectedTheme !== 'system') {
+      try {
+        window.localStorage.setItem('kbo-theme', selectedTheme);
+      } catch { /* keep rendering with the browser color scheme */ }
+    }
+    if (fontSize !== 16 && document.documentElement) {
+      document.documentElement.style.fontSize = `${fontSize}px`;
+    }
+  }, { selectedTheme: theme, fontSize: rootFontSize });
+};
+
+const prepareAuthedContext = async (browser, options, displaySettings) => {
+  const context = await browser.newContext(buildVisualQaContextOptions({
     viewport: options.viewports?.[0] ?? viewportForWidth(options.widths[0]),
-    deviceScaleFactor: 1,
-    ...(options.storageState ? { storageState: options.storageState } : {}),
-  });
+    storageState: options.storageState,
+    allowApi: options.allowApi,
+    theme: displaySettings.theme,
+  }));
+  await installVisualQaDisplaySettings(context, displaySettings);
   if (!options.allowApi) {
     await installLocalOnlyRoutes(context, options.baseUrl);
     await stubApi(context, { allowedOrigin: new URL(options.baseUrl).origin });
+    await installSyntheticAuthProfile(context);
+  } else {
+    await context.addInitScript(() => {
+      try {
+        window.localStorage.setItem('auth-bootstrap-hint', '1');
+      } catch { /* protected routes remain gated */ }
+    });
   }
-  await context.addInitScript(() => {
-    try {
-      window.localStorage.setItem('auth-bootstrap-hint', '1');
-    } catch { /* public routes remain scannable */ }
-  });
   return context;
 };
 
-const prepareLoggedOutContext = async (browser, options) => {
-  const context = await browser.newContext({
+export const installSyntheticAuthProfile = async (context) => {
+  await context.addInitScript(({ user, accessToken }) => {
+    window.__BEGA_TEST_AUTH_PROFILE__ = { data: user };
+    try {
+      window.localStorage.setItem('auth-storage', JSON.stringify({
+        state: {
+          user,
+          isLoggedIn: true,
+          isAdmin: user.role === 'ROLE_ADMIN' || user.role === 'ROLE_SUPER_ADMIN',
+          isAuthLoading: false,
+        },
+        version: 0,
+      }));
+      window.localStorage.setItem('accessToken', accessToken);
+      window.localStorage.setItem('auth-bootstrap-hint', '1');
+      window.localStorage.setItem('bega_has_visited', 'true');
+      window.localStorage.setItem('bega_dont_show_guide', 'true');
+      window.document.cookie = `Authorization=${accessToken}; path=/`;
+    } catch { /* the explicit profile fixture still bootstraps */ }
+  }, { user: AUDIT_USER, accessToken: 'visual-qa-synthetic-token' });
+};
+
+const prepareLoggedOutContext = async (browser, options, displaySettings) => {
+  const context = await browser.newContext(buildVisualQaContextOptions({
     viewport: options.viewports?.[0] ?? viewportForWidth(options.widths[0]),
-    deviceScaleFactor: 1,
-  });
+    allowApi: options.allowApi,
+    theme: displaySettings.theme,
+  }));
+  await installVisualQaDisplaySettings(context, displaySettings);
   if (!options.allowApi) {
     await installLocalOnlyRoutes(context, options.baseUrl);
     const allowedOrigin = new URL(options.baseUrl).origin;
@@ -822,9 +924,73 @@ const normalizeRoutePathname = (pathname) => pathname === '/'
   ? '/'
   : pathname.replace(/\/+$/, '');
 
-export const routeWasReached = (requested, actual) => (
-  normalizeRoutePathname(actual) === normalizeRoutePathname(routePathname(requested))
-);
+const EXPECTED_ROUTE_REDIRECTS = new Map([
+  ['/mypage/@testuser', '/profile/@testuser'],
+]);
+
+export const routeWasReached = (requested, actual) => {
+  const requestedPathname = normalizeRoutePathname(routePathname(requested));
+  const expectedPathname = EXPECTED_ROUTE_REDIRECTS.get(requestedPathname) ?? requestedPathname;
+  return normalizeRoutePathname(actual) === expectedPathname;
+};
+
+// The runtime fallback currently has no dedicated marker. Match its heading
+// together with its runtime-specific feedback form to avoid ordinary dialogs.
+export const installRuntimeBoundaryObserver = async (page) => {
+  await page.addInitScript(() => {
+    const isVisible = (element) => {
+      if (!element.getClientRects().length) return false;
+      for (let node = element; node; node = node.parentElement) {
+        const style = getComputedStyle(node);
+        if (style.display === 'none' || style.visibility === 'hidden' || Number(style.opacity) === 0) return false;
+      }
+      return true;
+    };
+    const candidates = () => Array.from(document.querySelectorAll('#root h1')).filter((heading) => {
+      if (heading.textContent?.trim() !== '문제가 발생했습니다') return false;
+      const container = heading.parentElement;
+      const form = container?.querySelector(':scope > [data-testid="error-feedback"] #error-feedback-runtime');
+      return Boolean(form);
+    });
+    const visibleCandidates = () => candidates().filter((heading) => {
+      const form = heading.parentElement?.querySelector(':scope > [data-testid="error-feedback"] #error-feedback-runtime');
+      return Boolean(form && isVisible(heading) && isVisible(form));
+    });
+    const current = () => visibleCandidates().length > 0;
+    window.__visualQaRuntimeBoundarySeen = false;
+    window.__visualQaRuntimeBoundaryCurrent = current;
+    window.__visualQaVisibleRuntimeBoundaries = visibleCandidates;
+    window.__visualQaIgnoredRuntimeBoundaries = new WeakSet();
+    const check = (records = []) => {
+      for (const record of records) {
+        for (const node of record.removedNodes) {
+          if (node.nodeType !== Node.ELEMENT_NODE) continue;
+          if (node.matches('h1')) window.__visualQaIgnoredRuntimeBoundaries.delete(node);
+          for (const heading of node.querySelectorAll('h1')) window.__visualQaIgnoredRuntimeBoundaries.delete(heading);
+        }
+      }
+      if (visibleCandidates().some((heading) => !window.__visualQaIgnoredRuntimeBoundaries.has(heading))) {
+        window.__visualQaRuntimeBoundarySeen = true;
+      }
+    };
+    new MutationObserver(check).observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+    check();
+  });
+};
+
+export const prepareRuntimeBoundaryObservation = async (page) => {
+  await page.evaluate(() => {
+    window.__visualQaRuntimeBoundarySeen = false;
+    window.__visualQaIgnoredRuntimeBoundaries = new WeakSet(window.__visualQaVisibleRuntimeBoundaries?.() ?? []);
+  }).catch(() => {});
+};
+
+export const assertNoRuntimeBoundary = async (page) => {
+  const found = await page.evaluate(() => Boolean(
+    window.__visualQaRuntimeBoundarySeen || window.__visualQaRuntimeBoundaryCurrent?.(),
+  ));
+  if (found) throw new Error('Global runtime error boundary displayed during scan');
+};
 
 export const createVisualQaOutputStage = async (outputDir, runId = randomUUID()) => {
   const resolvedOutputDir = resolve(outputDir);
@@ -1189,9 +1355,9 @@ export const discardVisualQaOutputStage = async (stage) => {
   await rm(stage.stagingDir, { recursive: true, force: true });
 };
 
-export const closeVisualQaResources = async ({ loggedOutContext, authedContext, browser }) => {
-  const resources = [loggedOutContext, authedContext, browser].filter(Boolean);
-  await Promise.allSettled(resources.map((resource) => resource.close()));
+export const closeVisualQaResources = async ({ loggedOutContext, authedContext, contexts = [], browser }) => {
+  const resources = [...contexts, loggedOutContext, authedContext, browser].filter(Boolean);
+  await Promise.allSettled([...new Set(resources)].map((resource) => resource.close()));
 };
 
 export const launchVisualQaBrowser = async (chromium) => {
@@ -1214,7 +1380,30 @@ export const openVisualQaState = async (page, state, timeout = 5000) => {
     await focusTarget.waitFor({ state: 'visible', timeout });
     await focusTarget.focus();
   }
-  await page.waitForTimeout(300);
+  await waitForVisualQaScrollToSettle(page);
+};
+
+export const waitForVisualQaScrollToSettle = async (page, {
+  stableSamples = 4,
+  sampleIntervalMs = 50,
+  timeoutMs = 2500,
+} = {}) => {
+  await page.evaluate(async ({ stableSamples: requiredStableSamples, sampleIntervalMs: interval, timeoutMs: timeout }) => {
+    const startedAt = Date.now();
+    let previousX = window.scrollX;
+    let previousY = window.scrollY;
+    let stableCount = 0;
+
+    while (stableCount < requiredStableSamples && Date.now() - startedAt < timeout) {
+      await new Promise((resolve) => setTimeout(resolve, interval));
+      const nextX = window.scrollX;
+      const nextY = window.scrollY;
+      if (nextX === previousX && nextY === previousY) stableCount += 1;
+      else stableCount = 0;
+      previousX = nextX;
+      previousY = nextY;
+    }
+  }, { stableSamples, sampleIntervalMs, timeoutMs });
 };
 
 export const runVisualQa = async (options = parseArguments()) => {
@@ -1223,38 +1412,57 @@ export const runVisualQa = async (options = parseArguments()) => {
   try {
     const { chromium } = await loadPlaywright();
     let browser;
-    let authedContext;
-    let loggedOutContext;
+    const contexts = [];
+    const contextGroups = new Map();
     const scenarios = [];
     try {
       browser = await launchVisualQaBrowser(chromium);
 
-      authedContext = await prepareAuthedContext(browser, options);
-      loggedOutContext = await prepareLoggedOutContext(browser, options);
-      const authedPage = await authedContext.newPage();
-      const loggedOutPage = await loggedOutContext.newPage();
-
       const previousIssueSignatures = new Map();
       const scenarioRuns = buildVisualQaScenarioRuns(options);
-      for (const { route, width, viewport, state } of scenarioRuns) {
-        const pathname = routePathname(route);
-        const loggedOut = state?.session === 'logged-out'
-          || (!state && (pathname === '/' || LOGGED_OUT_ROUTES.includes(pathname)));
-        const page = loggedOut ? loggedOutPage : authedPage;
-        const scenarioKey = state ? `${route}#state=${state.id}` : route;
-        const label = `${route}${state ? ` (${state.name})` : ''} @ ${width}×${viewport.height}px`;
+      for (const { route, width, viewport, state, theme, rootFontSize } of scenarioRuns) {
+        const contextKey = `${theme}:${rootFontSize}`;
+        let contextGroup = contextGroups.get(contextKey);
+        if (!contextGroup) {
+          const displaySettings = { theme, rootFontSize };
+          const authedContext = await prepareAuthedContext(browser, options, displaySettings);
+          contexts.push(authedContext);
+          const loggedOutContext = await prepareLoggedOutContext(browser, options, displaySettings);
+          contexts.push(loggedOutContext);
+          const authedPage = await authedContext.newPage();
+          const loggedOutPage = await loggedOutContext.newPage();
+          await installRuntimeBoundaryObserver(authedPage);
+          await installRuntimeBoundaryObserver(loggedOutPage);
+          contextGroup = { authedContext, loggedOutContext, authedPage, loggedOutPage };
+          contextGroups.set(contextKey, contextGroup);
+        }
+        const loggedOut = selectVisualQaSession(route, state) === 'logged-out';
+        const page = loggedOut ? contextGroup.loggedOutPage : contextGroup.authedPage;
+        const scenarioKey = `${route}${state ? `#state=${state.id}` : ''}#theme=${theme}#root-font-size=${rootFontSize}`;
+        const label = `${route}${state ? ` (${state.name})` : ''} @ ${width}×${viewport.height}px · ${theme} · ${rootFontSize}px`;
+        let navigationCommitted = false;
+        let actualPath = null;
         try {
           await page.setViewportSize(viewport);
+          // Fragment-only navigations can reuse a document and its observer.
+          await prepareRuntimeBoundaryObservation(page);
           await page.goto(resolveRouteUrl(options.baseUrl, route), { waitUntil: 'commit' });
+          navigationCommitted = true;
           await settle(page);
-          const actualPath = await page.evaluate(() => window.location.pathname);
+          actualPath = await page.evaluate(() => window.location.pathname);
           if (!routeWasReached(route, actualPath)) throw new Error(`redirected to ${actualPath}`);
+          await assertNoRuntimeBoundary(page);
           if (state) await openVisualQaState(page, state);
+          await assertNoRuntimeBoundary(page);
           const measurement = await page.evaluate(VISUAL_QA_PROBE);
+          await assertNoRuntimeBoundary(page);
           const issues = buildIssues({ route: scenarioKey, viewport, measurement });
           const scenario = {
             route,
+            actualPath,
             viewport,
+            theme,
+            rootFontSize,
             status: issues.length ? 'issues' : 'pass',
             issues,
             ...(state ? { state: { id: state.id, name: state.name } } : {}),
@@ -1270,32 +1478,62 @@ export const runVisualQa = async (options = parseArguments()) => {
             });
             scenario.screenshot = `screenshots/${fileName}`;
           }
+          await assertNoRuntimeBoundary(page);
           previousIssueSignatures.set(scenarioKey, signature);
           scenarios.push(scenario);
           console.log(`[visual-qa] ${issues.length ? `REVIEW ${issues.length}` : 'ok'} ${label}`);
         } catch (error) {
           previousIssueSignatures.delete(scenarioKey);
-          const message = error instanceof Error ? error.message : String(error);
+          let message = error instanceof Error ? error.message : String(error);
+          if (navigationCommitted) {
+            try {
+              await assertNoRuntimeBoundary(page);
+            } catch (boundaryError) {
+              if (boundaryError instanceof Error && boundaryError.message.startsWith('Global runtime error boundary')) {
+                message = boundaryError.message;
+              }
+            }
+          }
           scenarios.push({
             route,
+            actualPath,
             viewport,
+            theme,
+            rootFontSize,
             status: 'error',
             error: message,
             issues: [],
             ...(state ? { state: { id: state.id, name: state.name } } : {}),
           });
           console.error(`[visual-qa] ERROR ${label} — ${message}`);
+          if (!navigationCommitted) {
+            // Chromium may still commit its internal error page after goto fails.
+            // Isolate the next scenario from that pending navigation.
+            await page.close().catch(() => {});
+            const replacement = await (loggedOut ? contextGroup.loggedOutContext : contextGroup.authedContext).newPage();
+            await installRuntimeBoundaryObserver(replacement);
+            if (loggedOut) contextGroup.loggedOutPage = replacement;
+            else contextGroup.authedPage = replacement;
+          }
         }
       }
     } finally {
-      await closeVisualQaResources({ loggedOutContext, authedContext, browser });
+      await closeVisualQaResources({ contexts, browser });
     }
 
     const viewports = options.viewports ?? options.widths.map(viewportForWidth);
     const states = DEFAULT_STATE_SCENARIOS
       .filter((state) => options.routes.includes(state.route))
       .map(({ id, name, route, minWidth, maxWidth }) => ({ id, name, route, minWidth, maxWidth }));
-    const report = buildReport({ baseUrl: options.baseUrl, routes: options.routes, viewports, states, scenarios });
+    const report = buildReport({
+      baseUrl: options.baseUrl,
+      routes: options.routes,
+      viewports,
+      states,
+      themes: options.themes,
+      rootFontSizes: options.rootFontSizes,
+      scenarios,
+    });
     await writeFile(outputStage.jsonPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
     await writeFile(outputStage.htmlPath, renderHtmlReport(report), 'utf8');
     await commitVisualQaOutputStage(outputStage);
@@ -1316,6 +1554,8 @@ Options:
   --routes <csv>         Routes to scan
   --widths <csv>         Viewport widths from 320 to 2560
   --viewports <csv>      Viewports as widthxheight pairs from the coverage contract
+  --themes <csv>         system, light, and/or dark
+  --root-font-sizes <csv> Root font sizes in px (12–64; default 16)
   --output-dir <path>    Report directory (default: visual-qa)
   --storage-state <path> Playwright auth state for protected live-API routes
   --fail-on <policy>     none | major | any (default: none)

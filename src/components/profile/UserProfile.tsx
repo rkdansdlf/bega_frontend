@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useQuery, useInfiniteQuery, useQueryClient } from '@tanstack/react-query';
 import { lazy, Suspense, type CSSProperties, type ReactNode, useEffect, useRef, useState } from 'react';
-import { fetchPublicUserProfileByHandle } from '../../api/profilePublic';
+import { fetchPublicUserProfileByHandle, PublicProfileError } from '../../api/profilePublic';
 import { fetchUserPostsByHandle } from '../../api/cheerPublic';
 import { getPublicFollowCounts, type FollowCountResponse, type FollowToggleResponse } from '../../api/followPublic';
 import { ProfileAvatar } from '../ui/ProfileAvatar';
@@ -83,6 +83,7 @@ export default function UserProfile({
         data: profile,
         isLoading: isProfileLoading,
         error: profileError,
+        refetch: refetchProfile,
     } = useQuery({
         queryKey: profileQueryKeys.publicProfile(normalizedHandle, viewerScope),
         queryFn: () => fetchPublicUserProfileByHandle(normalizedHandle!),
@@ -221,7 +222,25 @@ export default function UserProfile({
         );
     }
 
-    if (profileError || !profile) {
+    const profileNotFound = profileError instanceof PublicProfileError && profileError.statusCode === 404;
+    const profileErrorStatus = profileError instanceof PublicProfileError ? profileError.statusCode : null;
+    const mayShowPreviousProfile = profileErrorStatus === null || profileErrorStatus >= 500
+        || profileErrorStatus === 408 || profileErrorStatus === 429;
+    if (profileError && !profileNotFound && (!profile || !mayShowPreviousProfile)) {
+        return (
+            <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center" role="alert">
+                <UserProfileXCircleIcon className="mb-4 h-12 w-12 text-red-500" />
+                <h2 className="mb-2 text-xl font-bold text-gray-900 dark:text-white">프로필을 불러오지 못했습니다.</h2>
+                <p className="mb-6 text-gray-500 dark:text-white">잠시 후 다시 시도해 주세요.</p>
+                <button type="button" onClick={() => { void refetchProfile(); }}
+                    className="min-h-11 rounded-lg px-3 font-semibold text-primary hover:bg-primary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50">
+                    다시 시도
+                </button>
+            </div>
+        );
+    }
+
+    if (profileNotFound || !profile) {
         return (
             <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
                 <UserProfileXCircleIcon className="h-12 w-12 text-red-600 dark:text-red-500 mb-4" />
@@ -268,6 +287,15 @@ export default function UserProfile({
 
     return (
         <div className="max-w-2xl mx-auto pb-8">
+            {profileError && (
+                <div role="alert" className="mx-4 mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-red-200 p-3 text-red-700 dark:border-red-900 dark:text-red-300">
+                    <span>프로필을 다시 불러오지 못했습니다. 표시된 정보가 이전 내용일 수 있습니다.</span>
+                    <button type="button" onClick={() => { void refetchProfile(); }}
+                        className="min-h-11 rounded px-3 font-semibold underline focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50">
+                        다시 시도
+                    </button>
+                </div>
+            )}
             {/* Back Button */}
             <button
                 type="button"

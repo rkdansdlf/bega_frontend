@@ -1,3 +1,160 @@
+@media (max-width: 767px) {
+  .mate-party-card__date-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    row-gap: 6px;
+    padding-right: 0;
+  }
+
+  .mate-party-card__date-label {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  .mate-party-card__date-divider {
+    display: none;
+  }
+
+  .mate-party-card__day-label {
+    font-size: var(--font-body-size);
+  }
+
+  .mate-party-card__date-time {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    min-width: 0;
+    font-size: var(--font-caption-size);
+    overflow: visible;
+    overflow-wrap: break-word;
+    text-overflow: clip;
+    white-space: normal;
+    word-break: keep-all;
+    line-height: 1.35;
+  }
+
+  .mate-party-card__date-row .mate-party-card__status {
+    grid-column: 1;
+    grid-row: 3;
+    width: max-content;
+    max-width: 100%;
+    justify-self: start;
+    align-self: start;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .mate-party-card__status .status-badge-label {
+    max-width: 100%;
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: normal;
+  }
+
+  .mate-party-card__status {
+    font-size: var(--font-caption-size);
+    line-height: 1.25;
+  }
+
+  .mate-party-card__status > span:first-child {
+    width: 1em;
+    height: 1em;
+  }
+
+  .mate-party-card__status > span:first-child > span {
+    width: 0.35em;
+    height: 0.35em;
+  }
+
+  .mate-party-card__venue-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 8px;
+  }
+
+  .mate-party-card__venue-row .mate-party-card__venue-details {
+    grid-column: 1;
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .mate-party-card__matchup {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .mate-party-card__venue-details > p:first-child {
+    align-items: flex-start;
+    column-gap: 2px;
+  }
+
+  .mate-party-card__ticket-verified-mark {
+    width: 16px;
+    height: 16px;
+  }
+
+  .mate-party-card__venue-details > p {
+    font-size: var(--font-caption-size);
+    line-height: 1.35;
+    overflow-wrap: break-word;
+    word-break: keep-all;
+  }
+
+  .mate-party-card__venue-details > p:first-child {
+    font-size: var(--font-body-size);
+  }
+
+  .mate-party-card__host-details {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .mate-party-card__host-avatar {
+    width: min(1.5rem, 32px);
+    height: min(1.5rem, 32px);
+  }
+
+  .mate-party-card__host-metrics {
+    width: 100%;
+    justify-self: end;
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 4px;
+  }
+
+  .mate-party-card__host-identity {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mate-party-card__host-name {
+    font-size: var(--font-body-size);
+    line-height: 1.35;
+    overflow: visible;
+    overflow-wrap: break-word;
+    text-overflow: clip;
+    white-space: normal;
+    word-break: keep-all;
+  }
+
+  .mate-party-card__participant-count,
+  .mate-party-card__host-rating {
+    font-size: var(--font-caption-size);
+    line-height: 1.35;
+  }
+
+  .mate-party-card__participant-count {
+    justify-self: start;
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+}
+
 @media (max-width: 1023px) and (orientation: landscape) and (max-height: 430px) {
   .mate-list-page__content {
     padding-top: 0.75rem;

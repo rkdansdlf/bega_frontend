@@ -18,6 +18,11 @@ test('이메일 확인 링크는 공개 confirm 화면으로 라우팅한다', a
   ]);
 
   assert.match(routesSource, /path="\/oauth\/email\/confirm"/);
-  assert.match(confirmSource, /confirmOAuthEmailChallengeFromSearch/);
+  assert.match(confirmSource, /confirmOAuthEmailChallengeFromLocation/);
   assert.match(confirmSource, /replaceState/);
+  assert.match(confirmSource, /removeOAuthEmailChallengeTokenFromLocation/);
+  assert.match(confirmSource, /navigate\(safeUrl, \{ replace: true/);
+  assert.match(confirmSource, /oauth-email-confirm-retry/);
+  assert.match(confirmSource, /inFlightRef/);
+  assert.match(confirmSource, /pendingTokenRef/);
 });

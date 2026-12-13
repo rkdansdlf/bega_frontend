@@ -1,4 +1,5 @@
 import type { MateHistoryTab, MatePartySortBy, MatePartySortDir, PartyStatus } from '../types/mate';
+import type { PartyApplicationListStatus } from '../api/mate';
 import { getViewerQueryScope, viewerScopedQueryKey } from '../utils/viewerQueryScope';
 import type { ViewerQueryScope } from '../utils/viewerQueryScope';
 
@@ -70,6 +71,19 @@ export const MATE_KEYS = {
   partyReviews: (partyId: number | string) => [...matePartyBase(partyId), 'reviews'] as const,
   partyApplications: (partyId: number | string, scope: ViewerQueryScope = getViewerQueryScope()) =>
     [...MATE_KEYS.party(partyId, scope), 'applications'] as const,
+  partyApplicationPage: (
+    partyId: number | string,
+    status: PartyApplicationListStatus,
+    page: number,
+    size: number,
+    scope: ViewerQueryScope = getViewerQueryScope(),
+  ) => [...MATE_KEYS.partyApplications(partyId, scope), 'page', { status, page, size }] as const,
+  partyApplicationPages: (
+    partyId: number | string,
+    status: PartyApplicationListStatus,
+    size: number,
+    scope: ViewerQueryScope = getViewerQueryScope(),
+  ) => [...MATE_KEYS.partyApplications(partyId, scope), 'pages', { status, size }] as const,
   partyMyApplications: (partyId: number | string, scope: ViewerQueryScope = getViewerQueryScope()) =>
     [...MATE_KEYS.party(partyId, scope), 'my-application'] as const,
   partyMyApplication: (

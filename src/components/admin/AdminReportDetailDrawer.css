@@ -1,0 +1,9 @@
+.admin-report-detail-dialog[data-testid="admin-report-detail-drawer"] {
+  background-color: #0f172a !important;
+}
+
+@media (min-width: 1024px) {
+  .admin-report-detail-dialog .admin-report-detail-actions {
+    padding-right: 6rem;
+  }
+}

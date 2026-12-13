@@ -60,7 +60,7 @@ const ScheduleTeamLogo = ({ team }: { team: string }) => (
       </div>
     )}
   >
-    <TeamLogo team={team} size="full" className="h-6 w-6 shrink-0 sm:h-7 sm:w-7 lg:h-[34px] lg:w-[34px]" />
+    <TeamLogo team={team} size="full" shortFallback className="h-6 w-6 shrink-0 sm:h-7 sm:w-7 lg:h-[34px] lg:w-[34px]" />
   </Suspense>
 );
 
@@ -529,17 +529,27 @@ export default function PredictionMatchPreviewTab({
                               variant="outline"
                               size="sm"
                               data-testid="prediction-match-enter-detail-btn"
-                              className="h-11 min-h-11 min-w-11 scroll-mb-[136px] rounded-lg border-slate-200 bg-white px-2 text-12 font-black text-primary sm:h-9 sm:min-h-9 sm:px-3 sm:text-caption lg:h-10 lg:min-h-10 lg:min-w-[4.5rem] lg:px-4 lg:text-body dark:border-border dark:bg-card dark:text-primary-light dark:hover:bg-input/50 hover:bg-emerald-50"
+                              className="h-11 min-h-11 min-w-11 scroll-mb-[136px] rounded-lg border-slate-200 bg-white px-2 text-12 font-black text-primary sm:h-9 sm:min-h-9 sm:px-3 sm:text-caption lg:h-10 lg:min-h-10 lg:min-w-[4.5rem] lg:px-4 lg:text-body dark:border-border dark:bg-card dark:text-primary-light dark:hover:bg-secondary hover:bg-emerald-50"
                               onFocus={(event) => {
                                 const action = event.currentTarget;
                                 const keepActionVisible = () => {
+                                  if (!action.isConnected || document.activeElement !== action) return;
                                   const navigation = document.querySelector<HTMLElement>('[data-testid="public-mobile-bottom-nav"]');
-                                  const navigationHeight = navigation?.getBoundingClientRect().height || 0;
+                                  const header = document.querySelector<HTMLElement>('[data-testid="navbar-capsule"]');
+                                  const navigationRect = navigation?.getBoundingClientRect();
+                                  const headerRect = header?.getBoundingClientRect();
+                                  const headerBottom = headerRect?.height ? Math.max(0, headerRect.bottom) : 0;
                                   const actionRect = action.getBoundingClientRect();
-                                  const visibleBottom = window.innerHeight - navigationHeight - 8;
+                                  const visibleTop = headerBottom + 8;
+                                  const visibleBottom = navigationRect?.height && navigationRect.top < window.innerHeight
+                                    ? Math.max(0, navigationRect.top) - 8
+                                    : window.innerHeight - 8;
 
-                                  if (actionRect.top < 0 || actionRect.bottom > visibleBottom) {
-                                    const targetScrollTop = Math.max(0, actionRect.top + window.scrollY - 16);
+                                  if (actionRect.top < visibleTop || actionRect.bottom > visibleBottom) {
+                                    const offset = actionRect.top < visibleTop
+                                      ? actionRect.top - visibleTop
+                                      : actionRect.bottom - visibleBottom;
+                                    const targetScrollTop = Math.max(0, window.scrollY + offset);
                                     const root = document.documentElement;
                                     const previousScrollBehavior = root.style.scrollBehavior;
                                     root.style.scrollBehavior = 'auto';
@@ -587,7 +597,7 @@ export default function PredictionMatchPreviewTab({
             <p className="relative mb-2 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-12 font-extrabold text-emerald-100">
               {formatDate(currentDate)}
             </p>
-            <h3 className="relative mb-2 text-20 font-black tracking-normal text-white">
+            <h3 className="relative mb-2 break-keep text-20 font-black tracking-normal text-white">
               {isToday ? '오늘은 그라운드가 쉬는 날이에요' : '예정된 경기 일정이 없습니다'}
             </h3>
             <p className="relative max-w-md text-13 font-medium leading-relaxed text-white/75 sm:text-body">

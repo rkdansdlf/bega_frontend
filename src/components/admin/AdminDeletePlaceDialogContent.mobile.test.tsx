@@ -7,13 +7,13 @@ const readSource = () => readFile(
   'utf8',
 );
 
-test('admin delete-place dialog keeps its destructive copy readable in either app theme', async () => {
+test('admin delete-place dialog keeps a high-contrast dark surface across app themes', async () => {
   const source = await readSource();
 
   assert.match(source, /contentTestId="admin-delete-place-dialog"/);
-  assert.match(source, /text-foreground \[overflow-wrap:anywhere\]/);
-  assert.equal(source.match(/text-muted-foreground \[overflow-wrap:anywhere\]/g)?.length, 2);
-  assert.doesNotMatch(source, /bg-slate-900/);
+  assert.match(source, /text-slate-100 \[overflow-wrap:anywhere\]/);
+  assert.equal(source.match(/text-slate-300 \[overflow-wrap:anywhere\]/g)?.length, 2);
+  assert.match(source, /!bg-slate-900 !text-slate-100/);
 });
 
 test('admin delete-place dialog exposes three mobile-safe action targets', async () => {

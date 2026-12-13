@@ -19,7 +19,7 @@ import { StatusBadge } from './ui/status-badge';
 import type {
   MateManageContentRuntimeProps,
 } from './MateManageContentRuntime';
-import { type Application, type Party } from '../types/mate';
+import type { Party } from '../types/mate';
 import { cn } from '../lib/utils';
 import {
   getBadgeMeta,
@@ -40,8 +40,8 @@ type MateIconComponent = ComponentType<SVGProps<SVGSVGElement>>;
 
 type MateManageOverviewRuntimeProps = {
   party: Party;
-  approvedApplications: Application[];
-  pendingApplications: Application[];
+  approvedCount: number;
+  pendingCount: number;
   isPartyRevalidating: boolean;
   applicationActionError: string;
   contentProps: MateManageContentRuntimeProps;
@@ -84,8 +84,8 @@ function InlineBadge({ className, children }: { className?: string; children: Re
 
 export default function MateManageOverviewRuntime({
   party,
-  approvedApplications,
-  pendingApplications,
+  approvedCount,
+  pendingCount,
   isPartyRevalidating,
   applicationActionError,
   contentProps,
@@ -95,7 +95,7 @@ export default function MateManageOverviewRuntime({
   const hostBadgeMeta = getBadgeMeta(party.hostBadge);
   const flowLabel = getPartyFlowLabel(party.status);
   const stadiumDisplayName = formatStadiumDisplayName(party.stadium);
-  const responseSummary = pendingApplications.length > 0 ? `${pendingApplications.length}건` : '없음';
+  const responseSummary = pendingCount > 0 ? `${pendingCount}건` : '없음';
   const summaryItems = [
     {
       icon: MateWalletIcon,
@@ -112,14 +112,14 @@ export default function MateManageOverviewRuntime({
     {
       icon: MateCheckCircleIcon,
       label: '승인 완료',
-      value: `${approvedApplications.length}명`,
-      detail: approvedApplications.length > 0 ? '채팅방과 체크인 흐름을 바로 열 수 있습니다.' : '아직 확정된 참여자가 없습니다.',
+      value: `${approvedCount}명`,
+      detail: approvedCount > 0 ? '채팅방과 체크인 흐름을 바로 열 수 있습니다.' : '아직 확정된 참여자가 없습니다.',
     },
     {
       icon: MateClockIcon,
       label: '응답 필요',
       value: responseSummary,
-      detail: pendingApplications.length > 0 ? '빠른 승인/거절이 전환율에 직접 영향을 줍니다.' : '새 신청이 들어오면 여기서 바로 대응합니다.',
+      detail: pendingCount > 0 ? '빠른 승인/거절이 전환율에 직접 영향을 줍니다.' : '새 신청이 들어오면 여기서 바로 대응합니다.',
     },
   ] satisfies ReadonlyArray<SummaryItemProps>;
   const mateManageContentFallback = (
@@ -137,24 +137,24 @@ export default function MateManageOverviewRuntime({
         className="fixed bottom-0 left-0 h-24 w-full object-cover object-top opacity-30 pointer-events-none"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-6xl px-[clamp(12px,4vw,24px)] py-6 sm:px-6 lg:px-8">
         <Button
           variant="ghost"
           size="touch"
           data-testid="mate-manage-overview-back"
           onClick={onNavigateBack}
-          className="mb-3 -ml-2 sm:mb-4"
+          className="mb-3 ml-0 sm:-ml-2 sm:mb-4"
         >
           <MateChevronLeftIcon className="mr-2 h-4 w-4" />
           뒤로
         </Button>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="min-w-0 space-y-6">
             <Card className={`status-badge-hover-scope p-0 ${mateHeroCardClass}`}>
-              <div className="border-b border-gray-200/70 bg-[linear-gradient(135deg,_rgba(22,163,74,0.12),_rgba(255,255,255,0.92)_55%,_rgba(22,163,74,0.04))] px-6 py-6 dark:border-border/70 dark:bg-[linear-gradient(135deg,_rgba(16,185,129,0.18),_rgba(0,0,0,0.94)_58%,_rgba(16,185,129,0.08))] sm:px-8">
+              <div className="border-b border-gray-200/70 bg-[linear-gradient(135deg,_rgba(22,163,74,0.12),_rgba(255,255,255,0.92)_55%,_rgba(22,163,74,0.04))] px-[clamp(12px,4vw,24px)] py-6 dark:border-border/70 dark:bg-[linear-gradient(135deg,_rgba(16,185,129,0.18),_rgba(0,0,0,0.94)_58%,_rgba(16,185,129,0.08))] sm:px-8">
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-                  <div className="flex min-w-0 gap-3 sm:gap-4">
+                  <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:gap-4">
                     <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-3xl border border-white/70 bg-white/90 shadow-lg dark:border-white/10 dark:bg-white/10 sm:h-16 sm:w-16">
                       <TeamLogo teamId={getMatePartyDisplayTeamId(party)} size="md" />
                     </div>
@@ -193,8 +193,8 @@ export default function MateManageOverviewRuntime({
                   <div className={`${mateInsetPanelClass} min-w-full p-4 sm:min-w-[280px] lg:max-w-[320px]`}>
                     <div className="grid gap-3 text-body text-gray-600 dark:text-white">
                       <div className="flex items-start gap-3">
-                        <MateCalendarIcon className="mt-0.5 h-4 w-4 text-primary" />
-                        <div>
+                        <MateCalendarIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                        <div className="min-w-0">
                           <p className={mateMetaLabelClass}>일정</p>
                           <p className="mt-1 font-semibold text-gray-900 dark:text-white">
                             {formatGameDate(party.gameDate)} {party.gameTime}
@@ -202,8 +202,8 @@ export default function MateManageOverviewRuntime({
                         </div>
                       </div>
                       <div className="flex items-start gap-3">
-                        <MateMapPinIcon className="mt-0.5 h-4 w-4 text-primary" />
-                        <div>
+                        <MateMapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                        <div className="min-w-0">
                           <p className={mateMetaLabelClass}>경기장 / 좌석</p>
                           <p className="mt-1 font-semibold text-gray-900 dark:text-white">
                             {stadiumDisplayName}
@@ -212,13 +212,13 @@ export default function MateManageOverviewRuntime({
                         </div>
                       </div>
                       <div className="flex items-start gap-3">
-                        <MateUsersIcon className="mt-0.5 h-4 w-4 text-primary" />
-                        <div>
+                        <MateUsersIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                        <div className="min-w-0">
                           <p className={mateMetaLabelClass}>참여 현황</p>
                           <p className="mt-1 font-semibold text-gray-900 dark:text-white">
                             {party.currentParticipants}/{party.maxParticipants}명
                           </p>
-                          <p className="text-body text-gray-500 dark:text-white">승인 {approvedApplications.length}명, 대기 {pendingApplications.length}건</p>
+                          <p className="text-body text-gray-500 dark:text-white">승인 {approvedCount}명, 대기 {pendingCount}건</p>
                         </div>
                       </div>
                     </div>
@@ -227,7 +227,7 @@ export default function MateManageOverviewRuntime({
               </div>
             </Card>
 
-            <div className={mateSummaryGridClass} data-testid="manage-summary-strip">
+            <div className={`min-w-0 ${mateSummaryGridClass}`} data-testid="manage-summary-strip">
               {summaryItems.map((item) => (
                 <SummaryItem key={item.label} {...item} />
               ))}

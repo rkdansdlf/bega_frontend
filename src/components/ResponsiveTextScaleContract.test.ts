@@ -26,9 +26,9 @@ test('Admin console title wraps by phrase beside its icon', async () => {
 test('Mate chat hero lets the title drop below the team logo instead of squeezing it', async () => {
   const source = await read('./MateChatViewRuntime.tsx');
 
-  assert.match(source, /flex min-w-0 flex-wrap gap-3 sm:gap-4/);
-  assert.match(source, /min-w-0 flex-1 basis-\[12rem\]/);
-  assert.match(source, /<h1 className="mt-2 break-keep /);
+  assert.match(source, /flex min-w-0 flex-wrap gap-\[12px\] sm:gap-4/);
+  assert.match(source, /min-w-0 flex-1 basis-full lg:basis-0/);
+  assert.match(source, /<h1 className="mt-2 min-w-0 break-keep /);
 });
 
 test('My Page scrolling nav keeps focus rings inside the clipped row', async () => {

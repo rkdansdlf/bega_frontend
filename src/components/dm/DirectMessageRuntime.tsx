@@ -20,6 +20,7 @@ import {
   DirectMessageTrashIcon as TrashIcon,
   DirectMessageXCircleIcon as XCircleIcon,
 } from './DirectMessageIcons';
+import { sortDirectMessages } from './messageOrdering';
 
 type DmRecoveryEvent =
   | { kind: 'message'; message: DirectMessage }
@@ -37,10 +38,6 @@ const normalizeHandle = (value?: string): string | undefined => {
 
   return value.startsWith('@') ? value : `@${value}`;
 };
-
-const sortMessages = (messages: DirectMessage[]) => (
-  [...messages].sort((left, right) => new Date(left.createdAt).getTime() - new Date(right.createdAt).getTime())
-);
 
 const mergeMessage = (current: DirectMessage[], incoming: DirectMessage): DirectMessage[] => {
   let replaced = false;
@@ -69,7 +66,7 @@ const mergeMessage = (current: DirectMessage[], incoming: DirectMessage): Direct
     next.push(incoming);
   }
 
-  return sortMessages(next);
+  return sortDirectMessages(next);
 };
 
 const replayRecoveryEvents = (
@@ -369,12 +366,12 @@ export default function DirectMessageRuntime() {
   const submitDisabled = isSending || messageText.trim().length === 0 || roomId == null;
 
   return (
-    <div className="min-h-screen bg-background px-4 py-8 transition-colors duration-200 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-background px-4 pb-8 pt-8 transition-colors duration-200 sm:px-6 md:pt-14 lg:px-8">
       <div className="mx-auto max-w-4xl space-y-4">
         <button
           type="button"
           onClick={() => navigate(profilePath)}
-          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-gray-500 md:min-h-0 transition-colors hover:text-gray-700 dark:text-white dark:hover:text-gray-100"
+          className="-ml-3 inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-gray-500 transition-colors hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:text-white dark:hover:text-gray-100 md:min-h-0"
         >
           <ArrowLeftIcon className="h-4 w-4" />
           프로필로 돌아가기
@@ -429,33 +426,35 @@ export default function DirectMessageRuntime() {
                       key={`${message.id}-${message.clientMessageId || 'no-client'}`}
                       className={`group flex ${isMine ? 'justify-end' : 'justify-start'}`}
                     >
-                      <div className="relative min-w-0 max-w-[80%]">
-                        <div
-                          className={`max-w-full rounded-2xl px-4 py-3 shadow-sm ${
+                      <div className={`flex min-w-0 items-start gap-1 ${isMine ? 'w-full justify-end' : 'max-w-[80%]'}`}>
+                        <div className={`min-w-0 w-fit ${isMine ? 'max-w-[calc(100%_-_3rem)]' : 'max-w-full'}`}>
+                          <div
+                            className={`max-w-full rounded-2xl px-4 py-3 shadow-sm ${
                             isMine
                               ? 'bg-primary text-primary-foreground'
                               : 'border border-gray-100 bg-white text-gray-900 dark:border-border dark:bg-secondary/40 dark:text-white'
-                          } ${message.isPending ? 'opacity-70' : ''}`}
-                        >
-                          <div className={`mb-1 text-xs font-semibold ${isMine ? 'text-primary-foreground/80' : 'text-gray-500 dark:text-white'}`}>
-                            {authorName}
-                          </div>
-                          <p className="whitespace-pre-wrap break-words text-sm leading-6">
-                            {message.content}
-                          </p>
-                          <div className={`mt-2 text-11 ${isMine ? 'text-primary-foreground/80' : 'text-gray-500 dark:text-white'}`}>
-                            {new Date(message.createdAt).toLocaleTimeString('ko-KR', {
-                              hour: '2-digit',
-                              minute: '2-digit',
-                            })}
-                            {message.isPending ? ' · 전송 중' : ''}
+                            } ${message.isPending ? 'opacity-70' : ''}`}
+                          >
+                            <div className={`mb-1 text-xs font-semibold ${isMine ? 'text-primary-foreground/80' : 'text-gray-500 dark:text-white'}`}>
+                              {authorName}
+                            </div>
+                            <p className="whitespace-pre-wrap break-words text-sm leading-6">
+                              {message.content}
+                            </p>
+                            <div className={`mt-2 text-11 ${isMine ? 'text-primary-foreground/80' : 'text-gray-500 dark:text-white'}`}>
+                              {new Date(message.createdAt).toLocaleTimeString('ko-KR', {
+                                hour: '2-digit',
+                                minute: '2-digit',
+                              })}
+                              {message.isPending ? ' · 전송 중' : ''}
+                            </div>
                           </div>
                         </div>
                         {isMine && !message.isPending && (
                           <button
                             type="button"
                             onClick={() => void handleDeleteMessage(message.id)}
-                            className="absolute -right-4 -top-4 flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground opacity-100 transition-opacity hover:text-destructive focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary md:opacity-0 md:group-hover:opacity-100"
+                            className="absolute -right-4 -top-4 flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground opacity-100 transition-opacity hover:text-destructive focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive/40 md:opacity-0 md:group-hover:opacity-100"
                             aria-label="메시지 삭제"
                           >
                             {/* 버튼 박스는 터치 최소 44px, 눈에 보이는 원은 기존(22px)과 거의 같은 24px이다. */}

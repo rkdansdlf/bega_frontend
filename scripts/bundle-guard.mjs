@@ -109,7 +109,7 @@ const forbiddenChunkPrefixes = [
 ];
 
 const sizeBudgets = [
-  { label: 'global CSS', directory: clientAssetsDir, filePattern: /^index-.*\.css$/, maxBytes: 258_500 },
+  { label: 'global CSS', directory: clientAssetsDir, filePattern: /^index-.*\.css$/, maxBytes: 267_000 },
   { label: 'vendor-react-core', directory: clientAssetsDir, filePattern: /^vendor-react-core-.*\.js$/, maxBytes: 345_000 },
   { label: 'vendor-router', directory: clientAssetsDir, filePattern: /^vendor-router-.*\.js$/, maxBytes: 50_000 },
   { label: 'vendor-zustand', directory: clientAssetsDir, filePattern: /^vendor-zustand-.*\.js$/, maxBytes: 8_000, optionalMissing: true },
@@ -138,7 +138,7 @@ const sizeBudgets = [
   { label: 'OffSeasonHome highlights runtime', directory: clientAssetsDir, filePattern: /^OffSeasonHomeHighlightsRuntime-.*\.js$/, maxBytes: 47_000 },
   { label: 'StadiumGuide route', directory: clientAssetsDir, filePattern: /^StadiumGuide-.*\.js$/, maxBytes: 26_000 },
   { label: 'AuthenticatedStadiumFavoriteToggle route', directory: clientAssetsDir, filePattern: /^AuthenticatedStadiumFavoriteToggle-.*\.js$/, maxBytes: 4_000 },
-  { label: 'AccountDeletionRecovery route', directory: clientAssetsDir, filePattern: /^AccountDeletionRecovery-.*\.js$/, maxBytes: 6_500 },
+  { label: 'AccountDeletionRecovery route', directory: clientAssetsDir, filePattern: /^AccountDeletionRecovery-.*\.js$/, maxBytes: 7_200 },
   { label: 'Login route', directory: clientAssetsDir, filePattern: /^Login-.*\.js$/, maxBytes: 19_000 },
   { label: 'SignUp route', directory: clientAssetsDir, filePattern: /^SignUp-.*\.js$/, maxBytes: 23_000 },
   { label: 'SignUpStatusPanel route', directory: clientAssetsDir, filePattern: /^SignUpStatusPanel-.*\.js$/, maxBytes: 2_000 },
@@ -233,7 +233,7 @@ const sizeBudgets = [
   { label: 'AdminPage shell', directory: clientAssetsDir, filePattern: /^AdminPage-.*\.js$/, maxBytes: 9000 },
   { label: 'AdminPage runtime', directory: clientAssetsDir, filePattern: /^AdminPageRuntimeContent-.*\.js$/, maxBytes: 21_000 },
   { label: 'AdminPage data runtime', directory: clientAssetsDir, filePattern: /^AdminPageDataRuntime-.*\.js$/, maxBytes: 23_000 },
-  { label: 'Admin community runtime', directory: clientAssetsDir, filePattern: /^AdminCommunityRuntime-.*\.js$/, maxBytes: 8_000 },
+  { label: 'Admin community runtime', directory: clientAssetsDir, filePattern: /^AdminCommunityRuntime-.*\.js$/, maxBytes: 9_000 },
   { label: 'Admin moderation runtime', directory: clientAssetsDir, filePattern: /^AdminModerationRuntime-.*\.js$/, maxBytes: 12_000 },
   { label: 'AdminStadiums runtime', directory: clientAssetsDir, filePattern: /^AdminStadiumsRuntime-.*\.js$/, maxBytes: 6_000 },
   { label: 'AdminAiOperations runtime', directory: clientAssetsDir, filePattern: /^AdminAiOperationsRuntime-.*\.js$/, maxBytes: 6_000 },
@@ -260,8 +260,8 @@ const sizeBudgets = [
   { label: 'ChatBot session runtime', directory: clientAssetsDir, filePattern: /^ChatBotSessionRuntime-.*\.js$/, maxBytes: 6_000 },
   { label: 'ChatBot session state runtime', directory: clientAssetsDir, filePattern: /^ChatBotSessionStateRuntime-.*\.js$/, maxBytes: 37_000 },
   { label: 'ChatBot conversation runtime', directory: clientAssetsDir, filePattern: /^ChatBotConversationRuntime-.*\.js$/, maxBytes: 9_000 },
-  { label: 'auth session chunk', directory: clientAssetsDir, filePattern: /^auth-.*\.js$/, maxBytes: 3_000 },
-  { label: 'worker entry', directory: workerDistDir, filePattern: /^index\.js$/, maxBytes: 25_000 },
+  { label: 'auth session chunk', directory: clientAssetsDir, filePattern: /^auth-.*\.js$/, maxBytes: 3_200 },
+  { label: 'worker entry', directory: workerDistDir, filePattern: /^index\.js$/, maxBytes: 27_500 },
 ];
 
 const moduleFederationBudgets = [
@@ -1777,7 +1777,7 @@ const routeStaticClosureTargets = [
   {
     route: '/password/reset/confirm',
     label: '/password/reset/confirm route static closure',
-    maxJsGzipBytes: 84_200,
+    maxJsGzipBytes: 85_000,
     entrypoints: [
       'index.html',
       'src/components/PasswordResetConfirm.tsx',
@@ -1805,7 +1805,7 @@ const routeStaticClosureTargets = [
   {
     route: '/prediction',
     label: '/prediction shell first-load static closure',
-    maxJsGzipBytes: 100_000,
+    maxJsGzipBytes: 101_000,
     entrypoints: [
       'index.html',
       'src/components/Layout.tsx',
@@ -1845,7 +1845,7 @@ const routeStaticClosureTargets = [
   {
     route: '/mate',
     label: '/mate guest first-load static closure',
-    maxJsGzipBytes: 90_000,
+    maxJsGzipBytes: 91_500,
     entrypoints: [
       'index.html',
       'src/components/Layout.tsx',

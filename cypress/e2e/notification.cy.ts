@@ -96,6 +96,11 @@ describe('Notification Panel', () => {
     ]);
 
     beforeEach(() => {
+        const origin = new URL(String(Cypress.config('baseUrl'))).origin;
+        cy.intercept({ url: '**', middleware: true }, (request) => {
+            if (new URL(request.url).origin !== origin) request.reply({ forceNetworkError: true });
+        });
+
         cy.mockAPI();
         cy.intercept('GET', '**/api/auth/mypage*', {
             statusCode: 200,
@@ -160,24 +165,35 @@ describe('Notification Panel', () => {
             type: 'PARTY_CANCELLED_HOST_DELETED',
             title: '호스트 계정 삭제로 파티가 취소되었습니다',
             relatedId: 451,
+            partyStatus: 404,
+            partyError: '삭제되었거나 존재하지 않는 파티입니다.',
         },
         {
             id: 42,
             type: 'PARTY_PARTICIPANT_LEFT',
             title: '계정 삭제로 참여자가 파티에서 탈퇴했습니다',
             relatedId: 452,
+            partyStatus: 403,
+            partyError: '이 파티를 볼 권한이 없습니다.',
         },
-    ].forEach((notification) => {
-        it(`${notification.type} is categorized as Mate and opens its party`, () => {
+    ].forEach(({ partyStatus, partyError, ...notification }) => {
+        it(`${notification.type} is categorized as Mate and opens the unavailable party notice`, () => {
             cy.intercept('GET', '**/api/notifications/my', {
                 statusCode: 200,
                 body: [{
                     ...notification,
                     message: '계정 삭제로 파티 상태가 변경되었습니다.',
-                    isRead: true,
+                    isRead: false,
                     createdAt: new Date().toISOString(),
                 }],
             }).as('getNotifications');
+            cy.intercept('POST', `**/api/notifications/${notification.id}/read`, {
+                statusCode: 204,
+            }).as('markPartyNotificationRead');
+            cy.intercept({ method: 'GET', pathname: `/api/parties/${notification.relatedId}` }, {
+                statusCode: partyStatus,
+                body: { message: partyError },
+            }).as('getNotificationParty');
 
             cy.get('button[aria-label^="알림"]').click();
             cy.wait('@getNotifications');
@@ -186,7 +202,13 @@ describe('Notification Panel', () => {
                 .should('be.visible')
                 .click();
 
-            cy.location('pathname').should('eq', `/mate/${notification.relatedId}`);
+            cy.wait('@markPartyNotificationRead');
+            cy.wait('@getNotificationParty');
+            cy.get('[data-testid="mate-detail-runtime"]').contains(partyError).should('be.visible');
+            if (partyStatus === 403) {
+                cy.get('[data-testid="mate-detail-runtime"]').contains('button', '목록으로').click();
+            }
+            cy.location('pathname').should('eq', '/mate');
         });
     });
 
@@ -212,7 +234,7 @@ describe('Notification Panel', () => {
         cy.contains(/알림이 없|새로운 알림|no notification/i).should('be.visible');
     });
 
-    it('marks all notifications as read when clicking the button', () => {
+    it('submits the current notification IDs when marking the list as read', () => {
         const notifications = [
             {
                 id: 1,
@@ -232,13 +254,16 @@ describe('Notification Panel', () => {
 
         cy.intercept('POST', '**/api/notifications/mark-all-read', {
             statusCode: 200,
-            body: null,
+            body: { notificationIds: [1] },
         }).as('markAllRead');
 
         cy.get('button[aria-label^="알림"]').click();
         cy.wait('@getNotifications');
 
         cy.contains('button', /모두 읽음|전체 읽음|모두 읽기|전체 확인/i).click({ force: true });
-        cy.wait('@markAllRead');
+        cy.wait('@markAllRead').then(({ request, response }) => {
+            expect(request.body).to.deep.equal({ notificationIds: [1] });
+            expect(response?.body.notificationIds).to.deep.equal([1]);
+        });
     });
 });

@@ -19,9 +19,11 @@ type VisualQaState = {
   panelPhase: 'fallback' | 'resolved';
   dialogPhase: 'closed' | 'fallback' | 'resolved';
   stadiums: AdminStadium[];
+  stadiumsError: string | null;
   stadiumsLoading: boolean;
   selectedStadiumId: string;
   places: Place[];
+  placesError: string | null;
   placesLoading: boolean;
   stadiumError: string | null;
   placeDialog: null | 'create' | Place;
@@ -85,9 +87,11 @@ const baseState: VisualQaState = {
   panelPhase: 'resolved',
   dialogPhase: 'closed',
   stadiums: [stadium],
+  stadiumsError: null,
   stadiumsLoading: false,
   selectedStadiumId: stadium.stadiumId,
   places: [place],
+  placesError: null,
   placesLoading: false,
   stadiumError: null,
   placeDialog: null,
@@ -103,8 +107,10 @@ const renderers: VisualQaRenderers = {
     [
       props.stadiums.length,
       props.selectedStadiumId,
+      props.stadiumsError ?? 'none',
       props.stadiumsLoading,
       props.places.length,
+      props.placesError ?? 'none',
       props.placesLoading,
       props.stadiumError ?? 'none',
     ].join(':'),
@@ -170,13 +176,15 @@ test('stadiums runtime forwards every owned list state into the resolved panel',
     ...baseState,
     stadiumsLoading: true,
     placesLoading: true,
+    stadiumsError: 'MOCK 구장 목록 오류',
+    placesError: 'MOCK 장소 목록 오류',
     stadiumError: 'MOCK 장소 목록 오류',
   });
 
   assert.match(html, /data-testid="admin-stadiums-runtime"/);
   assert.match(
     html,
-    /data-testid="stadiums-panel-probe"[^>]*>1:MOCK_STADIUM_1:true:1:true:MOCK 장소 목록 오류/,
+    /data-testid="stadiums-panel-probe"[^>]*>1:MOCK_STADIUM_1:MOCK 구장 목록 오류:true:1:MOCK 장소 목록 오류:true:MOCK 장소 목록 오류/,
   );
   assert.doesNotMatch(html, /unexpected-outer-fallback/);
 });

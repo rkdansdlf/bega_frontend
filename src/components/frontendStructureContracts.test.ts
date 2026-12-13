@@ -14,9 +14,10 @@ test('auth session boundary는 라우트 provider가 아니라 앱 루트에 마
   assert.doesNotMatch(appQueryProvider, /Notification\.requestPermission/);
 });
 
-test('OAuth 성공 경로도 auth session generation을 명시적으로 갱신한다', () => {
-  const oauthCallback = readSource('./OAuthCallback.tsx');
+test('OAuth 성공 경로도 공유 refresh 오류 표식을 정리하고 auth session generation을 갱신한다', () => {
+  const oauthCallback = readSource('./OAuthCallbackContent.tsx');
 
+  assert.match(oauthCallback, /clearAuthReissueUncertaintyForNewLogin\(\)/);
   assert.match(oauthCallback, /markAuthSessionEstablished\(\)/);
   assert.match(oauthCallback, /publishAuthSessionChanged\(\)/);
 });

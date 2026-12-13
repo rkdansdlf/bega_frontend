@@ -1,4 +1,5 @@
 // CheerEdit.tsx
+import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { getTeamNameById } from '../api/cheerApi';
 import { ArrowLeftIcon, ImageIcon, MessageSquareIcon, UploadIcon, XIcon } from './icons/CheerFlowIcons';
@@ -7,8 +8,25 @@ import { useCheerEdit, type CheerEditVisualQaStateOverride } from '../hooks/useC
 import { Button } from './ui/button';
 import { Textarea } from './ui/textarea';
 import { Card } from './ui/card';
+import {
+  constrainCheerContentInput,
+  getCheerContentLength,
+  isCheerContentWithinLimits,
+} from '../utils/cheerContentLimits';
 
 export type { CheerEditVisualQaStateOverride } from '../hooks/useCheerEdit';
+
+function ExistingImage({ url, index }: { url: string; index: number }) {
+  const [failed, setFailed] = useState(!url);
+  return failed ? (
+    <div role="img" aria-label={`이미지 ${index + 1}번을 불러올 수 없습니다`} className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-gray-100 px-2 text-center text-gray-600 dark:bg-secondary dark:text-white">
+      <ImageIcon aria-hidden="true" className="h-8 w-8" />
+      <span className="break-keep text-body">이미지 오류</span>
+    </div>
+  ) : (
+    <img src={url} alt={`이미지 ${index + 1}`} className="absolute inset-0 z-0 h-full w-full select-none object-cover pointer-events-none" onError={() => setFailed(true)} />
+  );
+}
 
 export default function CheerEdit({
   visualQaStateOverride,
@@ -31,6 +49,8 @@ export default function CheerEdit({
     content,
     setContent,
     existingImages,
+    imageStatus,
+    retryImages,
     newFilePreviews,
     deletingImageId,
     isDragging,
@@ -44,6 +64,9 @@ export default function CheerEdit({
     handleDragLeave,
     handleDrop,
   } = useCheerEdit(postId, favoriteTeam, visualQaStateOverride);
+  const [contentLimitReached, setContentLimitReached] = useState(false);
+  const contentLength = getCheerContentLength(content);
+  const contentWithinLimits = isCheerContentWithinLimits(content);
 
   // Redirect if invalid postId
   if (isNaN(postId) || postId === 0) {
@@ -81,14 +104,14 @@ export default function CheerEdit({
             <Button
               onClick={handleCancel}
               variant="outline"
-              className="border-gray-300 dark:border-border"
+              className="min-h-11 border-gray-300 dark:border-border sm:min-h-11"
             >
               취소
             </Button>
             <Button
               onClick={handleSubmit}
-              className="text-white bg-primary"
-              disabled={isSubmitting || !content.trim()}
+              className="min-h-11 text-white bg-primary sm:min-h-11"
+              disabled={isSubmitting || !content.trim() || !contentWithinLimits || imageStatus !== 'ready' || !hasAccess}
             >
               {isSubmitting ? '수정 중...' : '수정 완료'}
             </Button>
@@ -136,7 +159,7 @@ export default function CheerEdit({
                 </p>
                 <Button
                   onClick={handleCancel}
-                  className="px-8 text-white bg-primary"
+                  className="min-h-11 px-8 text-white bg-primary sm:min-h-11"
                 >
                   돌아가기
                 </Button>
@@ -151,10 +174,22 @@ export default function CheerEdit({
                   </label>
                   <Textarea
                     value={content}
-                    onChange={(e) => setContent(e.target.value)}
+                    onChange={(e) => {
+                      const nextContent = constrainCheerContentInput(content, e.target.value);
+                      setContentLimitReached(nextContent !== e.target.value);
+                      setContent(nextContent);
+                    }}
                     placeholder="응원 메시지를 작성하세요"
                     className="min-h-[300px] w-full"
                   />
+                  <p className={`text-caption ${contentWithinLimits && !contentLimitReached ? 'text-slate-500 dark:text-white/60' : 'text-red-600 dark:text-red-400'}`}>
+                    {contentLength.codePoints.toLocaleString()} / 5,000자 · {contentLength.utf8Bytes.toLocaleString()} / 20,000 bytes
+                  </p>
+                  {(!contentWithinLimits || contentLimitReached) && (
+                    <p role="alert" className="text-caption text-red-600 dark:text-red-400">
+                      내용은 5,000자 및 UTF-8 20KB 이하여야 합니다.
+                    </p>
+                  )}
                 </div>
 
                 {/* Images */}
@@ -167,6 +202,14 @@ export default function CheerEdit({
                       최대 10개, 파일당 5MB 이하
                     </span>
                   </div>
+
+                  {imageStatus === 'loading' && <p role="status" className="text-body text-gray-600 dark:text-white">이미지 목록을 불러오고 있습니다.</p>}
+                  {imageStatus === 'error' && (
+                    <div role="alert" className="flex flex-wrap items-center gap-2 text-body text-red-600 dark:text-red-400">
+                      <span>이미지 목록을 불러오지 못했습니다. 다시 시도해 주세요.</span>
+                      <button type="button" onClick={retryImages} className="min-h-11 rounded px-3 font-semibold underline">다시 시도</button>
+                    </div>
+                  )}
 
                   {/* Upload Area */}
                   <label
@@ -209,27 +252,11 @@ export default function CheerEdit({
                             key={`existing-${image.id}`}
                             className="group relative h-32 w-full overflow-hidden rounded-lg border border-gray-300"
                           >
-                            {imageUrl && (
-                              <img
-                                src={imageUrl}
-                                alt={`이미지 ${idx + 1}`}
-                                className="absolute inset-0 z-0 h-full w-full select-none object-cover pointer-events-none"
-                                onError={(e) => {
-                                  e.currentTarget.style.display = 'none';
-                                }}
-                              />
-                            )}
-                            <div
-                              className={`absolute inset-0 z-0 flex flex-col items-center justify-center bg-gray-100 dark:bg-secondary text-gray-400 dark:text-white ${imageUrl ? 'hidden' : ''
-                                }`}
-                            >
-                              <ImageIcon className="h-8 w-8" />
-                              <span className="mt-1 text-body">로딩 중...</span>
-                            </div>
+                            <ExistingImage key={`${image.id}-${imageUrl}`} url={imageUrl} index={idx} />
                             <button
                               type="button"
                               onClick={() => handleDeleteExistingImage(image.id)}
-                              className="absolute right-1.5 top-1.5 z-20 flex h-6 w-6 items-center justify-center rounded-full bg-black/50 text-white shadow-sm transition-all hover:bg-black/75 disabled:opacity-60"
+                              className="absolute right-1.5 top-1.5 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-white shadow-sm transition-all hover:bg-black/75 disabled:opacity-60"
                               disabled={isSubmitting || deletingImageId === image.id}
                               aria-label={`이미지 ${idx + 1} 삭제`}
                             >
@@ -239,7 +266,7 @@ export default function CheerEdit({
                                 <XIcon className="h-4 w-4" strokeWidth={3} />
                               )}
                             </button>
-                              <div className="absolute bottom-0 left-0 right-0 z-10 bg-black/60 px-2 py-1 text-center text-body text-white">
+                              <div className="absolute bottom-0 left-0 right-0 z-0 bg-black/60 px-2 py-1 text-center text-body text-white">
                               이미지 {idx + 1}
                             </div>
                           </div>
@@ -260,7 +287,7 @@ export default function CheerEdit({
                           <button
                             type="button"
                             onClick={() => handleRemoveNewFile(index)}
-                            className="absolute right-1.5 top-1.5 z-20 flex h-6 w-6 items-center justify-center rounded-full bg-black/50 text-white shadow-sm transition-all hover:bg-black/75"
+                            className="absolute right-1.5 top-1.5 z-20 flex h-11 w-11 items-center justify-center rounded-full bg-black/50 text-white shadow-sm transition-all hover:bg-black/75"
                             disabled={isSubmitting}
                             aria-label={`새 이미지 ${index + 1} 삭제`}
                           >

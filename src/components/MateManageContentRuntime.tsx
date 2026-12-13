@@ -46,7 +46,11 @@ export type MateManageContentRuntimeProps = {
   pendingApplications: Application[];
   approvedApplications: Application[];
   rejectedApplications: Application[];
+  applicationCounts: { pending: number; approved: number; rejected: number };
   selectedApplicationTab: MateManageApplicationTabKey;
+  applicationPage: number;
+  applicationTotalPages: number;
+  onApplicationPageChange: (page: number) => void;
   canEdit: boolean;
   canReviewCheckIn: boolean;
   isDeleting: boolean;
@@ -78,7 +82,11 @@ export default function MateManageContentRuntime({
   pendingApplications,
   approvedApplications,
   rejectedApplications,
+  applicationCounts,
   selectedApplicationTab,
+  applicationPage,
+  applicationTotalPages,
+  onApplicationPageChange,
   canEdit,
   canReviewCheckIn,
   isDeleting,
@@ -158,7 +166,11 @@ export default function MateManageContentRuntime({
           pendingApplications={pendingApplications}
           approvedApplications={approvedApplications}
           rejectedApplications={rejectedApplications}
+          applicationCounts={applicationCounts}
           selectedApplicationTab={selectedApplicationTab}
+          applicationPage={applicationPage}
+          applicationTotalPages={applicationTotalPages}
+          onApplicationPageChange={onApplicationPageChange}
           onSelectApplicationTab={onSelectApplicationTab}
           onApprove={onApprove}
           onReject={onReject}
@@ -166,6 +178,17 @@ export default function MateManageContentRuntime({
           onOpenCheckIn={onOpenCheckIn}
         />
       </Suspense>
+
+      <Button
+        data-testid="mate-manage-mobile-delete"
+        onClick={onDeleteParty}
+        disabled={isDeleting}
+        variant="outline"
+        className="min-h-11 w-full min-w-0 max-w-[calc(100vw-2rem)] border-red-200 text-red-600 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950/30 sm:min-h-11 lg:hidden"
+      >
+        <MateTrashIcon className="mr-2 h-4 w-4" />
+        {isDeleting ? '삭제 중...' : '파티 삭제'}
+      </Button>
 
       <div className="space-y-4">
         <Card className={`hidden p-5 lg:flex lg:sticky lg:top-6 ${mateSectionCardClass}`}>
@@ -175,15 +198,15 @@ export default function MateManageContentRuntime({
             </p>
             <h3 className="mt-2 text-lg font-black text-gray-900 dark:text-white">지금 먼저 할 일</h3>
             <p className="mt-2 text-body leading-6 text-gray-600 dark:text-white">
-              {pendingApplications.length > 0
-                ? `응답 필요 ${pendingApplications.length}건이 있어 승인/거절이 최우선입니다.`
-                : approvedApplications.length > 0
+              {applicationCounts.pending > 0
+                ? `응답 필요 ${applicationCounts.pending}건이 있어 승인/거절이 최우선입니다.`
+                : applicationCounts.approved > 0
                   ? '승인된 참여자와 채팅을 열고 체크인 준비까지 이어서 확인하세요.'
                   : '새 신청을 기다리면서 파티 정보와 가격 구성을 점검할 수 있습니다.'}
             </p>
 
             <div className="mt-4 space-y-2">
-              {approvedApplications.length > 0 && (
+              {applicationCounts.approved > 0 && (
                 <Button data-testid="mate-manage-content-chat" onClick={onOpenChat} className="w-full bg-primary text-white">
                   <MateMessageSquareIcon className="mr-2 h-4 w-4" />
                   채팅방 입장
@@ -281,8 +304,8 @@ export default function MateManageContentRuntime({
                 관리 요약
               </p>
               <p className="mt-1 text-body font-semibold text-gray-900 dark:text-white">
-                {pendingApplications.length > 0
-                  ? `응답 필요 ${pendingApplications.length}건`
+                {applicationCounts.pending > 0
+                  ? `응답 필요 ${applicationCounts.pending}건`
                   : `다음 단계: ${nextStepSummary}`}
               </p>
             </div>

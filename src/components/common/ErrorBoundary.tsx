@@ -70,18 +70,15 @@ class ErrorBoundary extends Component<Props, State> {
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
+    const eventId = this.state.errorId ?? createClientErrorEventId();
     console.error('Uncaught error:', error, errorInfo);
     void import('../../utils/clientErrorReporter').then(({ reportRuntimeError }) => {
-      const errorId = reportRuntimeError({
-        eventId: this.state.errorId,
+      reportRuntimeError({
+        eventId,
         error,
         source: 'runtime',
         componentStack: errorInfo.componentStack ?? undefined,
       });
-
-      if (errorId !== this.state.errorId) {
-        this.setState({ errorId });
-      }
     });
   }
 

@@ -22,6 +22,23 @@ const pageResponse = (content: unknown[]) => ({
   number: 0,
 });
 
+const shiftDateKey = (dateKey: string, dayOffset: number) => {
+  const date = new Date(`${dateKey}T12:00:00`);
+  date.setDate(date.getDate() + dayOffset);
+  return [date.getFullYear(), `${date.getMonth() + 1}`.padStart(2, '0'), `${date.getDate()}`.padStart(2, '0')].join('-');
+};
+
+const installUnexpectedApiRequestGuard = () => {
+  const unexpectedRequests: string[] = [];
+  cy.intercept({ pathname: /^\/api\/(?!auth\/)/ }, (request) => {
+    unexpectedRequests.push(`${request.method} ${new URL(request.url).pathname}`);
+    request.reply({ statusCode: 599, body: { code: 'UNMOCKED_SYNTHETIC_API' } });
+  });
+  return () => cy.then(() => {
+    expect(unexpectedRequests, 'unmocked API requests').to.deep.equal([]);
+  });
+};
+
 describe('page-by-page route coverage', () => {
   beforeEach(() => {
     cy.clearCookies();
@@ -44,6 +61,7 @@ describe('page-by-page route coverage', () => {
   });
 
   it('3. renders notice posts and opens the selected notice', () => {
+    const assertNoUnexpectedApiRequests = installUnexpectedApiRequestGuard();
     cy.intercept({ method: 'GET', pathname: '/api/cheer/posts' }, {
       statusCode: 200,
       body: pageResponse([
@@ -67,6 +85,29 @@ describe('page-by-page route coverage', () => {
         },
       ]),
     }).as('getNoticePosts');
+    cy.intercept({ method: 'GET', pathname: '/api/cheer/posts/501' }, {
+      statusCode: 200,
+      body: {
+        id: 501,
+        teamId: 'HH',
+        team: 'HH',
+        content: '공지 확인용 안내\n상세 내용',
+        author: '운영팀',
+        authorId: 9001,
+        authorHandle: 'synthetic-operator',
+        createdAt: '2099-07-01T00:00:00.000Z',
+        updatedAt: '2099-07-01T00:00:00.000Z',
+        postType: 'NOTICE',
+        comments: 2,
+        likes: 3,
+        isOwner: false,
+        imageUrls: [],
+      },
+    }).as('getSelectedNotice');
+    cy.intercept({ method: 'GET', pathname: '/api/cheer/posts/501/comments' }, {
+      statusCode: 200,
+      body: pageResponse([]),
+    }).as('getSelectedNoticeComments');
 
     cy.visit('/notice');
     cy.wait('@getNoticePosts');
@@ -75,6 +116,12 @@ describe('page-by-page route coverage', () => {
     cy.contains('공지 확인용 안내').should('be.visible').click();
     cy.contains('일반 응원글은 공지 목록에서 제외').should('not.exist');
     cy.location('pathname').should('eq', '/cheer/501');
+    cy.wait('@getSelectedNotice');
+    cy.get('[data-testid="cheer-detail-article"]')
+      .should('be.visible')
+      .and('contain.text', '상세 내용');
+    cy.get('[data-testid="cheer-detail-profile-name"]').should('contain.text', '운영팀');
+    assertNoUnexpectedApiRequests();
   });
 
   it('4. shows the invalid account recovery state without a token', () => {
@@ -106,7 +153,8 @@ describe('page-by-page route coverage', () => {
     }).as('recoverAccount');
 
     cy.visit('/account/deletion/recovery?token=recovery-token');
-    cy.wait('@getRecoveryInfo');
+    cy.wait('@getRecoveryInfo').its('request.body').should('deep.equal', { token: 'recovery-token' });
+    cy.location('search').should('not.contain', 'token=');
 
     cy.contains('2026').should('be.visible');
     cy.get('[data-testid="account-recovery-submit"]')
@@ -190,10 +238,53 @@ describe('page-by-page route coverage', () => {
   });
 
   it('9. renders the not-found fallback and returns home', () => {
+    const assertNoUnexpectedApiRequests = installUnexpectedApiRequestGuard();
+    cy.intercept({ method: 'GET', pathname: '/api/home/bootstrap' }, (request) => {
+      const requestedDate = new URL(request.url).searchParams.get('date') ?? '2099-06-01';
+      const seasonYear = Number(requestedDate.slice(0, 4));
+      request.reply({
+        statusCode: 200,
+        body: {
+          selectedDate: requestedDate,
+          leagueStartDates: {
+            regularSeasonStart: `${seasonYear}-01-01`,
+            postseasonStart: `${seasonYear}-12-30`,
+            koreanSeriesStart: `${seasonYear}-12-31`,
+          },
+          navigation: {
+            hasPrev: true,
+            hasNext: true,
+            prevGameDate: shiftDateKey(requestedDate, -1),
+            nextGameDate: shiftDateKey(requestedDate, 1),
+          },
+          games: [],
+          scheduledGamesWindow: [],
+        },
+      });
+    }).as('getHomeBootstrap');
+    cy.intercept({ method: 'GET', pathname: '/api/home/widgets' }, {
+      statusCode: 200,
+      body: {
+        hotCheerPosts: [],
+        featuredMates: [],
+        rankingSnapshot: {
+          rankingSeasonYear: 2099,
+          rankingSourceMessage: '합성 빈 위젯',
+          isOffSeason: false,
+          rankings: [],
+        },
+      },
+    }).as('getHomeWidgets');
+
     cy.visit('/page-that-does-not-exist');
 
     cy.get('h1').should('contain.text', '페이지를 찾을 수 없습니다');
-    cy.contains('button', '홈으로 이동').click();
+    cy.get('[data-testid="not-found-home"]').click();
     cy.location('pathname').should('eq', '/home');
+    cy.wait('@getHomeBootstrap');
+    cy.wait('@getHomeWidgets');
+    cy.get('h1').should('contain.text', 'KBO LEAGUE');
+    cy.get('[data-testid="home-date-prev"]').should('be.enabled');
+    assertNoUnexpectedApiRequests();
   });
 });

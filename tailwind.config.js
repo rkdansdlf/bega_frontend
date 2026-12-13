@@ -1,12 +1,18 @@
 /** @type {import('tailwindcss').Config} */
+export const getTailwindContent = ({
+  includeVisualQa = process.env.NODE_ENV !== 'production'
+    || process.env.VITE_TAILWIND_INCLUDE_VISUAL_QA === 'true',
+} = {}) => [
+  "./index.html",
+  "./src/**/*.{js,ts,jsx,tsx}",
+  ...(includeVisualQa ? [] : ["!./src/visual-qa/**/*.{js,ts,jsx,tsx}"]),
+  "!./src/**/*.test.{js,ts,jsx,tsx}",
+  "!./src/**/*.spec.{js,ts,jsx,tsx}",
+];
+
 export default {
   darkMode: 'class', // 'class' 방식으로 다크모드 활성화
-  content: [
-    "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
-    "!./src/**/*.test.{js,ts,jsx,tsx}",
-    "!./src/**/*.spec.{js,ts,jsx,tsx}",
-  ],
+  content: getTailwindContent(),
   theme: {
     screens: {
       'xs': '375px',

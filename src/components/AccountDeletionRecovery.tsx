@@ -1,8 +1,11 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 
+import {
+  classifyRecoveryErrorIfCurrent,
+  isTerminalAccountDeletionRecoveryError,
+} from '../utils/accountDeletionRecoveryError';
 import { buildLoginPath, getStoredLoginRedirect } from '../utils/loginRedirect';
-import { peekInitialRecoveryToken, withoutRecoveryToken } from '../utils/accountRecoveryToken';
 import AuthLayout from './auth/AuthLayout';
 import {
   ArrowLeftIcon,
@@ -28,13 +31,14 @@ export type AccountDeletionRecoveryInitialState = {
 };
 
 export type AccountDeletionRecoveryRuntime = {
-  getRecoveryInfo: (token: string) => Promise<{ scheduledFor: string }>;
+  getRecoveryInfo: (token: string) => Promise<{ scheduledFor?: string | null; alreadyRecovered?: boolean }>;
   requestRecovery: (token: string) => Promise<void>;
   navigate?: (path: string) => void;
 };
 
 type AccountDeletionRecoveryProps = {
-  tokenOverride?: string;
+  tokenOverride: string;
+  onTokenCleared?: () => void;
   redirectPathOverride?: string;
   initialStateOverride?: AccountDeletionRecoveryInitialState;
   runtimeOverride?: AccountDeletionRecoveryRuntime;
@@ -45,6 +49,10 @@ let recoveryPublicModulePromise: Promise<typeof import('../api/accountDeletionRe
 const loadRecoveryPublicModule = () => {
   recoveryPublicModulePromise ??= import('../api/accountDeletionRecoveryPublic');
   return recoveryPublicModulePromise;
+};
+
+const isTerminalRecoveryError = async (error: unknown): Promise<boolean> => {
+  return isTerminalAccountDeletionRecoveryError(error);
 };
 
 const productionRuntime: AccountDeletionRecoveryRuntime = {
@@ -79,14 +87,18 @@ const formatSchedule = (value?: string) => {
 
 export default function AccountDeletionRecovery({
   tokenOverride,
+  onTokenCleared,
   redirectPathOverride,
   initialStateOverride,
   runtimeOverride,
-}: AccountDeletionRecoveryProps = {}) {
+}: AccountDeletionRecoveryProps) {
   const navigate = useNavigate();
-  const location = useLocation();
   const [searchParams] = useSearchParams();
-  const [token, setToken] = useState(() => tokenOverride ?? new URLSearchParams(location.hash.slice(1)).get('token') ?? searchParams.get('token') ?? peekInitialRecoveryToken() ?? '');
+  const [token, setToken] = useState(tokenOverride);
+  const clearToken = useCallback(() => {
+    setToken('');
+    onTokenCleared?.();
+  }, [onTokenCleared]);
   const redirectPath = redirectPathOverride
     ?? searchParams.get('redirect')
     ?? getStoredLoginRedirect()
@@ -101,7 +113,10 @@ export default function AccountDeletionRecovery({
   const [isRecovered, setIsRecovered] = useState(initialStateOverride?.isRecovered ?? false);
   const [error, setError] = useState(initialStateOverride?.error ?? '');
   const [retryCount, setRetryCount] = useState(0);
-  const infoRequestRef = useRef<{ token: string; promise: Promise<{ scheduledFor: string }> } | null>(null);
+  const infoRequestRef = useRef<{
+    token: string;
+    promise: Promise<{ scheduledFor?: string | null; alreadyRecovered?: boolean }>;
+  } | null>(null);
   const generationRef = useRef(0);
   const mountedRef = useRef(true);
 
@@ -112,28 +127,6 @@ export default function AccountDeletionRecovery({
       generationRef.current += 1;
     };
   }, []);
-
-  useLayoutEffect(() => {
-    const params = new URLSearchParams(location.search);
-    const fragment = new URLSearchParams(location.hash.slice(1));
-    if (!params.has('token') && !fragment.has('token')) return;
-
-    if (tokenOverride === undefined) {
-      const nextToken = fragment.get('token') ?? params.get('token') ?? '';
-      if (nextToken !== token) {
-        generationRef.current += 1;
-        setCanRecover(false);
-        setIsRecovered(false);
-        setIsRecovering(false);
-        setIsLoading(true);
-        setError('');
-      }
-      setToken(nextToken);
-    }
-    const safeUrl = withoutRecoveryToken(location.pathname, location.search, location.hash);
-    window.history.replaceState(window.history.state, '', safeUrl);
-    navigate(safeUrl, { replace: true, state: location.state });
-  }, [location.pathname, location.search, location.hash, location.state, navigate, token, tokenOverride]);
 
   useEffect(() => {
     if (initialStateOverride) return;
@@ -155,12 +148,28 @@ export default function AccountDeletionRecovery({
       try {
         const info = await pending.promise;
         if (!cancelled) {
-          setScheduledFor(info.scheduledFor);
-          setCanRecover(true);
+          if (info.alreadyRecovered) {
+            setIsRecovered(true);
+            clearToken();
+          } else {
+            setScheduledFor(info.scheduledFor ?? '');
+            setCanRecover(true);
+          }
         }
       } catch (loadError) {
         if (!cancelled) {
-          setError(loadError instanceof Error ? loadError.message : '계정 복구 정보를 확인하지 못했습니다.');
+          const stillCurrent = await classifyRecoveryErrorIfCurrent(
+            loadError,
+            () => !cancelled,
+            isTerminalRecoveryError,
+            () => {
+              clearToken();
+              setCanRecover(false);
+            },
+          );
+          if (stillCurrent) {
+            setError(loadError instanceof Error ? loadError.message : '계정 복구 정보를 확인하지 못했습니다.');
+          }
         }
       } finally {
         if (infoRequestRef.current === pending) {
@@ -176,7 +185,7 @@ export default function AccountDeletionRecovery({
     return () => {
       cancelled = true;
     };
-  }, [initialStateOverride, isRecovered, retryCount, runtime, token]);
+  }, [clearToken, initialStateOverride, isRecovered, retryCount, runtime, token]);
 
   const handleRecover = async () => {
     if (!token) {
@@ -192,11 +201,22 @@ export default function AccountDeletionRecovery({
       await runtime.requestRecovery(token);
       if (mountedRef.current && generationRef.current === generation) {
         setIsRecovered(true);
-        setToken('');
+        clearToken();
       }
     } catch (recoverError) {
       if (mountedRef.current && generationRef.current === generation) {
-        setError(recoverError instanceof Error ? recoverError.message : '계정 복구에 실패했습니다.');
+        const stillCurrent = await classifyRecoveryErrorIfCurrent(
+          recoverError,
+          () => mountedRef.current && generationRef.current === generation,
+          isTerminalRecoveryError,
+          () => {
+            clearToken();
+            setCanRecover(false);
+          },
+        );
+        if (stillCurrent) {
+          setError(recoverError instanceof Error ? recoverError.message : '계정 복구에 실패했습니다.');
+        }
       }
     } finally {
       if (mountedRef.current && generationRef.current === generation) {

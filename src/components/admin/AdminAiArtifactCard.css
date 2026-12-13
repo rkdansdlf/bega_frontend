@@ -1,0 +1,76 @@
+.admin-ai-artifact-card h4,
+.admin-ai-artifact-card p,
+.admin-ai-artifact-meta > * {
+  min-width: 0;
+  max-width: 100%;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.admin-ai-artifact-header > button,
+.admin-ai-artifact-actions > button {
+  min-width: 44px;
+  min-height: max(44px, 2.25rem);
+  height: auto;
+  max-width: 100%;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.admin-ai-artifact-header > button {
+  flex-shrink: 0;
+  padding-inline: 12px;
+}
+
+@media (max-width: 1023px) {
+  .admin-ai-artifact-card {
+    padding: 12px;
+  }
+
+  .admin-ai-artifact-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-ai-artifact-header h4 {
+    display: block;
+  }
+
+  .admin-ai-artifact-header h4 > svg {
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .admin-ai-artifact-header > button {
+    align-self: flex-end;
+  }
+
+  .admin-ai-artifact-card [data-testid="admin-ai-artifact-list"] {
+    padding-right: 0;
+  }
+
+  .admin-ai-artifact-row {
+    padding: 8px;
+  }
+
+  .admin-ai-artifact-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-ai-artifact-actions > button {
+    width: 100%;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .admin-ai-artifact-actions > button > svg {
+    align-self: center;
+    flex-shrink: 0;
+    margin-right: 0;
+  }
+}

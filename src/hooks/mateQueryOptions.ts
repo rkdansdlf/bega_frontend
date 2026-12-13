@@ -3,6 +3,7 @@ import {
   fetchMyPartyHistoryPage,
   fetchMyParties,
   fetchPopularMateSearchTerms,
+  fetchPartyApplicationPage,
   fetchPartyApplications,
   fetchPartyById,
   fetchPartyCheckIns,
@@ -11,11 +12,41 @@ import {
   fetchPartyReviews,
 } from '../api/mate';
 import type { MateHistoryTab } from '../types/mate';
+import type { PartyApplicationListStatus } from '../api/mate';
 import { MATE_KEYS, type MatePartyListKeyParams } from './mateQueryKeys';
 import { getViewerQueryScope } from '../utils/viewerQueryScope';
 import type { ViewerQueryScope } from '../utils/viewerQueryScope';
 
 export const MATE_HISTORY_PAGE_SIZE = 20;
+export const MATE_APPLICATION_PAGE_SIZE = 30;
+export const MATE_APPLICATION_COUNT_PAGE_SIZE = 1;
+export const MATE_APPLICATION_DETAIL_PAGE_SIZE = 100;
+
+export type MateApplicationStatusTab = 'pending' | 'approved' | 'rejected';
+export type MateApplicationPages = Record<MateApplicationStatusTab, number>;
+export type MateApplicationTotalPages = Partial<Record<MateApplicationStatusTab, number>>;
+
+export const clampMateApplicationPages = (
+  pages: MateApplicationPages,
+  totalPagesByTab: MateApplicationTotalPages,
+): MateApplicationPages => {
+  const next = { ...pages };
+  let changed = false;
+
+  for (const tab of ['pending', 'approved', 'rejected'] as const) {
+    const totalPages = totalPagesByTab[tab];
+    if (totalPages === undefined) continue;
+
+    const lastPage = Math.max(0, totalPages - 1);
+    const page = Math.min(Math.max(0, pages[tab]), lastPage);
+    if (page !== pages[tab]) {
+      next[tab] = page;
+      changed = true;
+    }
+  }
+
+  return changed ? next : pages;
+};
 
 export const getMatePartyListQueryOptions = (
   params: MatePartyListKeyParams,
@@ -101,7 +132,46 @@ export const getMatePartyApplicationsQueryOptions = (
   scope: ViewerQueryScope = getViewerQueryScope(),
 ) => ({
   queryKey: MATE_KEYS.partyApplications(partyId, scope),
-  queryFn: () => fetchPartyApplications(partyId),
+  queryFn: ({ signal }: { signal: AbortSignal }) => fetchPartyApplications(
+    partyId,
+    { page: 0, size: MATE_APPLICATION_DETAIL_PAGE_SIZE, signal },
+  ),
+  retry: false,
+  staleTime: 30 * 1000,
+} as const);
+
+export const getMatePartyApplicationPageQueryOptions = (
+  partyId: number | string,
+  status: PartyApplicationListStatus,
+  page = 0,
+  size = MATE_APPLICATION_PAGE_SIZE,
+  scope: ViewerQueryScope = getViewerQueryScope(),
+) => ({
+  queryKey: MATE_KEYS.partyApplicationPage(partyId, status, page, size, scope),
+  queryFn: ({ signal }: { signal: AbortSignal }) => fetchPartyApplicationPage(
+    partyId,
+    status,
+    { page, size, signal },
+  ),
+  retry: false,
+  staleTime: 30 * 1000,
+} as const);
+
+export const getMatePartyApplicationInfiniteQueryOptions = (
+  partyId: number | string,
+  status: PartyApplicationListStatus,
+  size = MATE_APPLICATION_DETAIL_PAGE_SIZE,
+  scope: ViewerQueryScope = getViewerQueryScope(),
+) => ({
+  queryKey: MATE_KEYS.partyApplicationPages(partyId, status, size, scope),
+  queryFn: ({ pageParam = 0, signal }: { pageParam?: unknown; signal: AbortSignal }) => fetchPartyApplicationPage(
+    partyId,
+    status,
+    { page: typeof pageParam === 'number' ? pageParam : 0, size, signal },
+  ),
+  initialPageParam: 0,
+  getNextPageParam: ({ last, number, totalPages }: { last?: boolean; number: number; totalPages: number }) =>
+    last || number + 1 >= totalPages ? undefined : number + 1,
   retry: false,
   staleTime: 30 * 1000,
 } as const);

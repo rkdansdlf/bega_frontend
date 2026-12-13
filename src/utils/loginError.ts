@@ -12,6 +12,8 @@ export const getLoginQueryErrorMessage = (search: string): string | null => {
   }
 
   switch (rawError) {
+    case 'oauth2_account_not_eligible':
+      return '이용이 제한되었거나 삭제 대기 중인 계정입니다. 고객센터에 문의해주세요.';
     case 'manual_link_required':
       return '기존 계정으로 로그인 후 마이페이지에서 소셜 계정을 연동해주세요.';
     case 'invalid_oauth2_request':

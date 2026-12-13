@@ -178,7 +178,16 @@ export const buildIssues = ({ route, viewport, measurement = {} }) => {
   return issues;
 };
 
-export const buildReport = ({ baseUrl, routes, viewports, states = [], scenarios, generatedAt = new Date().toISOString() }) => {
+export const buildReport = ({
+  baseUrl,
+  routes,
+  viewports,
+  states = [],
+  themes = ['system'],
+  rootFontSizes = [16],
+  scenarios,
+  generatedAt = new Date().toISOString(),
+}) => {
   const severity = {};
   const types = {};
   let issues = 0;
@@ -197,7 +206,7 @@ export const buildReport = ({ baseUrl, routes, viewports, states = [], scenarios
     schemaVersion: 1,
     generatedAt,
     baseUrl,
-    coverage: { routes, viewports, states },
+    coverage: { routes, viewports, states, themes, rootFontSizes },
     summary: {
       scenarios: scenarios.length,
       affectedScenarios,
@@ -232,13 +241,21 @@ const issueCard = (issue) => `
 export const renderHtmlReport = (report) => {
   const scenarioCards = report.scenarios.map((scenario) => {
     const stateLabel = scenario.state?.name ? ` · ${scenario.state.name}` : '';
-    const title = `${scenario.route}${stateLabel} · ${scenario.viewport.width}×${scenario.viewport.height}`;
+    const displayLabel = [
+      scenario.theme,
+      Number.isFinite(scenario.rootFontSize) ? `${scenario.rootFontSize}px` : null,
+    ].filter(Boolean).join(' · ');
+    const displaySuffix = displayLabel ? ` · ${displayLabel}` : '';
+    const title = `${scenario.route}${stateLabel} · ${scenario.viewport.width}×${scenario.viewport.height}${displaySuffix}`;
     const screenshot = scenario.screenshot
       ? `<a class="shot" href="${escapeHtml(scenario.screenshot)}"><img loading="lazy" src="${escapeHtml(scenario.screenshot)}" alt="${escapeHtml(title)} screenshot"></a>`
       : '';
     const error = scenario.error ? `<p class="error">${escapeHtml(scenario.error)}</p>` : '';
+    const actualPath = typeof scenario.actualPath === 'string'
+      ? `<p class="meta">Reached path: <code>${escapeHtml(scenario.actualPath)}</code></p>`
+      : '';
     const issues = (scenario.issues ?? []).map(issueCard).join('');
-    return `<section class="scenario"><header><h2>${escapeHtml(title)}</h2><span class="status status-${escapeHtml(scenario.status)}">${escapeHtml(scenario.status)}</span></header>${error}${screenshot}${issues}</section>`;
+    return `<section class="scenario"><header><h2>${escapeHtml(title)}</h2><span class="status status-${escapeHtml(scenario.status)}">${escapeHtml(scenario.status)}</span></header>${actualPath}${error}${screenshot}${issues}</section>`;
   }).join('\n');
 
   const types = Object.entries(report.summary.types).map(([type, count]) => `<li><code>${escapeHtml(type)}</code><strong>${count}</strong></li>`).join('');
@@ -246,7 +263,7 @@ export const renderHtmlReport = (report) => {
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BEGA Visual QA</title>
 <style>
 :root{color-scheme:light;font-family:Pretendard,Inter,system-ui,sans-serif;color:#172033;background:#f4f6fa}*{box-sizing:border-box}body{margin:0}.wrap{width:min(1180px,calc(100% - 32px));margin:32px auto 80px}h1,h2,p{margin-top:0}.meta{color:#59657a}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}.metric,.scenario{background:#fff;border:1px solid #dfe4ec;border-radius:16px;box-shadow:0 8px 24px rgba(28,39,60,.06)}.metric{padding:16px}.metric strong{display:block;font-size:28px}.types{display:flex;flex-wrap:wrap;gap:8px;padding:0;list-style:none}.types li{display:flex;gap:8px;padding:7px 10px;border-radius:999px;background:#e9edf5}.scenario{padding:18px;margin:18px 0}.scenario>header{display:flex;justify-content:space-between;gap:16px;align-items:center}.scenario h2{font-size:18px}.status{padding:5px 9px;border-radius:999px;background:#e9edf5}.status-issues,.status-error{background:#ffeadf;color:#9b3214}.shot{display:block;margin:14px 0}.shot img{display:block;max-width:min(100%,560px);max-height:620px;object-fit:contain;object-position:top;border:1px solid #dfe4ec;border-radius:12px}.issue{margin-top:12px;padding:14px;border-left:4px solid #e2a83b;background:#fffaf0;border-radius:10px}.issue-major{border-color:#d84a28;background:#fff5f2}.issue-heading{display:flex;gap:9px;align-items:center}.issue-heading span{margin-left:auto;color:#59657a}.issue dl{display:grid;grid-template-columns:110px 1fr;gap:7px 12px;margin:12px 0 0}.issue dt{font-weight:700}.issue dd{margin:0;min-width:0;overflow-wrap:anywhere}.error{padding:12px;color:#9b1c1c;background:#fff1f1;border-radius:10px}@media(max-width:600px){.wrap{width:min(100% - 20px,1180px);margin-top:18px}.scenario{padding:14px}.issue dl{grid-template-columns:1fr}.issue dd{margin-bottom:5px}}
-</style></head><body><main class="wrap"><h1>BEGA Visual QA</h1><p class="meta">${escapeHtml(report.generatedAt)} · ${escapeHtml(report.baseUrl)} · ${report.coverage.routes.map(escapeHtml).join(', ')} · ${report.coverage.states?.length ?? 0} interaction states</p>
+</style></head><body><main class="wrap"><h1>BEGA Visual QA</h1><p class="meta">${escapeHtml(report.generatedAt)} · ${escapeHtml(report.baseUrl)} · ${report.coverage.routes.map(escapeHtml).join(', ')} · ${report.coverage.states?.length ?? 0} interaction states · ${(report.coverage.themes ?? []).map(escapeHtml).join('/')} · ${(report.coverage.rootFontSizes ?? []).map((size) => `${escapeHtml(size)}px`).join('/')}</p>
 <section class="summary"><div class="metric"><span>Scenarios</span><strong>${report.summary.scenarios}</strong></div><div class="metric"><span>Affected</span><strong>${report.summary.affectedScenarios}</strong></div><div class="metric"><span>Issues</span><strong>${report.summary.issues}</strong></div><div class="metric"><span>Scan errors</span><strong>${report.summary.scanErrors}</strong></div></section>
 <ul class="types">${types}</ul>${scenarioCards}</main></body></html>`;
 };

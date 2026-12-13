@@ -23,6 +23,13 @@ test('account recovery exposes stable capture surfaces for every asynchronous br
   assert.match(source, /aria-busy=\{isLoading \|\| isRecovering\}/);
 });
 
+test('account recovery restores the completed state from an idempotency receipt', async () => {
+  const source = await readFile(new URL('./AccountDeletionRecovery.tsx', import.meta.url), 'utf8');
+
+  assert.match(source, /if \(info\.alreadyRecovered\) \{\s*setIsRecovered\(true\);\s*clearToken\(\);/);
+  assert.match(source, /scheduledFor\?: string \| null; alreadyRecovered\?: boolean/);
+});
+
 test('account recovery keeps the retry action after a recovery submission error', async () => {
   const source = await readFile(new URL('./AccountDeletionRecovery.tsx', import.meta.url), 'utf8');
 
@@ -30,6 +37,30 @@ test('account recovery keeps the retry action after a recovery submission error'
   assert.match(source, /setCanRecover\(true\)/);
   assert.match(source, /error && !canRecover/);
   assert.match(source, /error && canRecover/);
+});
+
+test('account recovery clears terminal tokens but keeps transient failures retryable', async () => {
+  const source = await readFile(new URL('./AccountDeletionRecovery.tsx', import.meta.url), 'utf8');
+
+  assert.equal((source.match(/classifyRecoveryErrorIfCurrent\(/g) ?? []).length, 2);
+  assert.equal((source.match(/clearToken\(\);\s*setCanRecover\(false\);/g) ?? []).length, 2);
+  assert.match(source, /\(\) => !cancelled/);
+  assert.match(source, /\(\) => mountedRef\.current && generationRef\.current === generation/);
+});
+
+test('account recovery clears the parent-held token after success and terminal failures', async () => {
+  const [entrySource, recoverySource] = await Promise.all([
+    readFile(new URL('./RecoveryEntry.tsx', import.meta.url), 'utf8'),
+    readFile(new URL('./AccountDeletionRecovery.tsx', import.meta.url), 'utf8'),
+  ]);
+
+  assert.match(entrySource, /const clearCapturedToken = useCallback\(\(\) => \{\s*setCapture\(clearCapturedRecoveryToken\);/);
+  assert.match(entrySource, /tokenOverride=\{capture\.token\}\s+onTokenCleared=\{clearCapturedToken\}/);
+  assert.match(recoverySource, /onTokenCleared\?: \(\) => void/);
+  assert.match(recoverySource, /const clearToken = useCallback\(\(\) => \{\s*setToken\(''\);\s*onTokenCleared\?\.\(\);/);
+  assert.equal((recoverySource.match(/clearToken\(\);/g) ?? []).length, 4);
+  assert.equal((recoverySource.match(/classifyRecoveryErrorIfCurrent\(/g) ?? []).length, 2);
+  assert.match(recoverySource, /setIsRecovered\(true\);\s*clearToken\(\);/);
 });
 
 test('account recovery contains long status content and keeps mobile controls reachable', async () => {

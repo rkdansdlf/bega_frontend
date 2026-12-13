@@ -322,9 +322,10 @@ const openPage = async (page: Page, port: number, query = '') => {
       __GLOBAL_ERROR_DIALOG_TEST__?: TestRuntime;
     }).__GLOBAL_ERROR_DIALOG_TEST__), undefined, { timeout: scaledTimeout(30_000) });
   } catch (error) {
-    // frontend-unit fails here on CI only; surface what the page saw so the cause is in the log.
     const state = await page.evaluate(() => `${document.readyState} root=${document.getElementById('root')?.innerHTML.slice(0, 200) ?? '<none>'}`).catch(() => '<page unavailable>');
-    throw new Error(`${(error as Error).message}\npage ${page.url()} state=${state}\ndiagnostics=${JSON.stringify(diagnostics)}`);
+    const wrappedError = new Error(`Global error harness did not mount: ${JSON.stringify({ page: page.url(), state, diagnostics, messages: browserDiagnostics.get(page) ?? [], requests: browserRequestCounts.get(page), pending: [...(browserPendingRequests.get(page) ?? [])] })}\n${(error as Error).message}`) as Error & { cause?: unknown };
+    wrappedError.cause = error;
+    throw wrappedError;
   }
 };
 

@@ -19,6 +19,12 @@ interface MateListUrlParseOptions {
 const KNOWN_KEYS = ['q', 'date', 'tab', 'team', 'sort', 'page'] as const;
 const VALID_TABS = new Set<MateStatusTabKey>(['recruiting', 'matched', 'selling']);
 const VALID_SORTS = new Set<MateSortOptionKey>(['dDay', 'popular']);
+export const MATE_LIST_MAX_PAGE_INDEX = 100;
+
+export const normalizeMateListPageIndex = (page: number): number => {
+  const integerPage = Number.isFinite(page) ? Math.trunc(page) : 0;
+  return Math.min(Math.max(integerPage, 0), MATE_LIST_MAX_PAGE_INDEX);
+};
 
 export const mateListDateToLocalDate = (value: string | null): Date | null => {
   if (!value || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
@@ -33,7 +39,7 @@ export const mateListDateToLocalDate = (value: string | null): Date | null => {
 const parseQueryPage = (value: string | null): number => {
   if (!value || !/^[1-9]\d*$/.test(value)) return 0;
   const page = Number(value);
-  return Number.isSafeInteger(page) ? page - 1 : 0;
+  return Number.isSafeInteger(page) ? normalizeMateListPageIndex(page - 1) : 0;
 };
 
 export const parseMateListUrlState = (
@@ -65,7 +71,8 @@ export const serializeMateListUrlState = (
   if (state.activeTab !== 'all') next.set('tab', state.activeTab);
   if (state.myTeamOnly) next.set('team', 'mine');
   if (state.activeSortKey !== 'latest') next.set('sort', state.activeSortKey);
-  if (state.queryPage > 0) next.set('page', String(state.queryPage + 1));
+  const queryPage = normalizeMateListPageIndex(state.queryPage);
+  if (queryPage > 0) next.set('page', String(queryPage + 1));
   return next;
 };
 

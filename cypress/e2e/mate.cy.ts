@@ -387,9 +387,9 @@ describe('Mate Page Accuracy', () => {
       statusCode: 200,
       body: null,
     }).as('getMyApplicationByParty');
-    cy.intercept('GET', '**/api/applications/party/777*', {
+    cy.intercept({ method: 'GET', pathname: '/api/applications/party/777' }, {
       statusCode: 200,
-      body: [],
+      body: { content: [], number: 0, size: 30, totalElements: 0, totalPages: 0, last: true },
     }).as('getPartyApplications');
 
     visitWithAuth('/mate');
@@ -572,10 +572,18 @@ describe('Mate Page Accuracy', () => {
       statusCode: 200,
       body: null,
     }).as('getMyApplicationByParty');
-    cy.intercept('GET', '**/api/applications/party/777*', {
+    cy.intercept('GET', '**/api/applications/party/777/pending*', {
       statusCode: 200,
-      body: [],
-    }).as('getPartyApplications');
+      body: { content: [], number: 0, size: 30, totalElements: 0, totalPages: 0, last: true },
+    }).as('getPartyPendingApplications');
+    cy.intercept('GET', '**/api/applications/party/777/approved*', {
+      statusCode: 200,
+      body: { content: [], number: 0, size: 30, totalElements: 0, totalPages: 0, last: true },
+    }).as('getPartyApprovedApplications');
+    cy.intercept('GET', '**/api/applications/party/777/rejected*', {
+      statusCode: 200,
+      body: { content: [], number: 0, size: 30, totalElements: 0, totalPages: 0, last: true },
+    }).as('getPartyRejectedApplications');
     cy.intercept('GET', '**/api/checkin/party/777*', {
       statusCode: 200,
       body: [],
@@ -592,7 +600,7 @@ describe('Mate Page Accuracy', () => {
     cy.contains('파티 소개').should('be.visible');
 
     visitWithAuth('/mate/777/manage');
-    cy.wait('@getPartyApplications');
+    cy.wait(['@getPartyPendingApplications', '@getPartyApprovedApplications', '@getPartyRejectedApplications']);
     cy.contains('파티 관리').should('be.visible');
 
     visitWithAuth('/mate/777/checkin');

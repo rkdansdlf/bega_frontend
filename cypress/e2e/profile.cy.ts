@@ -59,6 +59,11 @@ describe('Public User Profile Page', () => {
     };
 
     beforeEach(() => {
+        const origin = new URL(String(Cypress.config('baseUrl'))).origin;
+        cy.intercept({ url: '**', middleware: true }, (request) => {
+            if (new URL(request.url).origin !== origin) request.reply({ forceNetworkError: true });
+        });
+
         const normalizedHandle = profileHandle.trim();
         const normalizedHandleWithAt = normalizedHandle.startsWith('@')
             ? normalizedHandle
@@ -105,8 +110,9 @@ describe('Public User Profile Page', () => {
 
     });
 
-    it('refreshes the current user public profile after saving profile edits in the same SPA session', () => {
-        let profileSaved = false;
+    it('refreshes the public profile after updating and clearing the bio in the same SPA session', () => {
+        const originalBio = 'Original public profile bio';
+        let savedBio = originalBio;
         const updatedBio = 'Updated public profile bio';
 
         cy.intercept('GET', /\/api\/users\/profile\/(?:%40|@)?testuser$/, (request) => {
@@ -122,7 +128,7 @@ describe('Public User Profile Page', () => {
                         favoriteTeam: 'HH',
                         role: 'ROLE_USER',
                         profileImageUrl: null,
-                        bio: profileSaved ? updatedBio : 'Original public profile bio',
+                        bio: savedBio,
                         cheerPoints: 0,
                     },
                 },
@@ -157,13 +163,15 @@ describe('Public User Profile Page', () => {
                         role: 'ROLE_USER',
                         hasPassword: true,
                         profileImageUrl: null,
-                        bio: profileSaved ? updatedBio : 'Original public profile bio',
+                        bio: savedBio,
                     },
                 },
             });
         });
         cy.intercept('PUT', '**/api/auth/mypage', (request) => {
-            profileSaved = true;
+            if (typeof request.body.bio === 'string') {
+                savedBio = request.body.bio.trim();
+            }
             request.reply({
                 statusCode: 200,
                 body: {
@@ -172,7 +180,7 @@ describe('Public User Profile Page', () => {
                         name: 'TestUser',
                         email: 'test@example.com',
                         favoriteTeam: 'HH',
-                        bio: updatedBio,
+                        bio: savedBio,
                         profileImageUrl: null,
                     },
                 },
@@ -181,24 +189,39 @@ describe('Public User Profile Page', () => {
 
         visitProfile('/profile/@testuser');
         cy.wait('@getOwnPublicProfile');
-        cy.contains('Original public profile bio').should('be.visible');
+        cy.contains(originalBio).should('be.visible');
 
-        cy.get('[data-testid="public-navbar-desktop-profile"]').click();
-        cy.get('[data-testid="mypage-season-sidebar"]', { timeout: 20000 })
-            .contains('button', '설정')
-            .click();
-        cy.contains('button[role="tab"]', '내 정보 수정').click();
+        const openProfileEditor = () => {
+            cy.get('[data-testid="public-navbar-desktop-profile"]').click();
+            cy.get('[data-testid="mypage-season-sidebar"]', { timeout: 20000 })
+                .contains('button', '설정')
+                .click();
+            cy.contains('button[role="tab"]', '내 정보 수정').click();
+        };
+        const returnToPublicProfile = () => {
+            cy.window().then((win) => {
+                win.history.pushState({}, '', '/profile/@testuser');
+                win.dispatchEvent(new PopStateEvent('popstate'));
+            });
+            cy.wait('@getOwnPublicProfile');
+        };
+
+        openProfileEditor();
         cy.get('textarea#bio').clear().type(updatedBio);
         cy.contains('button', '저장하기').click();
-        cy.wait('@saveOwnProfile');
+        cy.wait('@saveOwnProfile').its('request.body.bio').should('eq', updatedBio);
         cy.contains('변경사항이 적용되었습니다').should('be.visible');
-
-        cy.window().then((win) => {
-            win.history.pushState({}, '', '/profile/@testuser');
-            win.dispatchEvent(new PopStateEvent('popstate'));
-        });
-        cy.wait('@getOwnPublicProfile');
+        returnToPublicProfile();
         cy.contains(updatedBio).should('be.visible');
+
+        openProfileEditor();
+        cy.get('textarea#bio').should('have.value', updatedBio).clear();
+        cy.contains('button', '저장하기').click();
+        cy.wait('@saveOwnProfile').its('request.body').should('have.property', 'bio', '');
+        cy.contains('변경사항이 적용되었습니다').should('be.visible');
+        returnToPublicProfile();
+        cy.contains('아직 자기소개가 없습니다.').should('be.visible');
+        cy.contains(updatedBio).should('not.exist');
     });
 
     it('displays user name and handle', () => {

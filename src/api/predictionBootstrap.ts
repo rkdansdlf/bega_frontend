@@ -2,6 +2,7 @@ import { publicGet } from './publicClient';
 import { toPredictionGameDetail, toPredictionMatchDayNavigation } from './predictionMappers';
 import type { OpenApiResponseBody } from './openapiTypes';
 import { parseError } from '../utils/errorUtils';
+import { createTimedMap } from '../utils/expiredMapEntries';
 import type { GameDetail, MatchDayNavigation } from '../types/prediction';
 import type { VoteStatus as PredictionVoteStatus } from './prediction';
 
@@ -52,21 +53,8 @@ export interface PredictionBootstrapFailure {
 
 export type PredictionBootstrapResult = PredictionBootstrapSuccess | PredictionBootstrapFailure;
 
-type PredictionBootstrapCacheEntry = {
-  data: PredictionBootstrapResponse;
-  fetchedAt: number;
-};
-
-const predictionBootstrapCache = new Map<string, PredictionBootstrapCacheEntry>();
+const predictionBootstrapCache = createTimedMap<string, PredictionBootstrapResponse>(PREDICTION_BOOTSTRAP_TTL_MS);
 const predictionBootstrapRequests = new Map<string, Promise<PredictionBootstrapResult>>();
-
-const removeExpiredPredictionBootstrapEntries = (now: number) => {
-  predictionBootstrapCache.forEach((entry, key) => {
-    if (now - entry.fetchedAt >= PREDICTION_BOOTSTRAP_TTL_MS) {
-      predictionBootstrapCache.delete(key);
-    }
-  });
-};
 
 const getPredictionBootstrapRuntimeScope = () => {
   if (typeof window === 'undefined') {
@@ -127,11 +115,7 @@ export const invalidatePredictionBootstrapCache = (gameId?: string | null) => {
   }
 
   const normalizedGameId = gameId.trim();
-  Array.from(predictionBootstrapCache.keys()).forEach((key) => {
-    if (key.endsWith(`:${normalizedGameId}`)) {
-      predictionBootstrapCache.delete(key);
-    }
-  });
+  predictionBootstrapCache.deleteWhere((key) => key.endsWith(`:${normalizedGameId}`));
   Array.from(predictionBootstrapRequests.keys()).forEach((key) => {
     if (key.endsWith(`:${normalizedGameId}`)) {
       predictionBootstrapRequests.delete(key);
@@ -159,13 +143,11 @@ export const fetchPredictionBootstrap = async (
   const normalizedDate = date.trim();
   const normalizedGameId = gameId?.trim() || null;
   const cacheKey = buildBootstrapCacheKey(normalizedDate, normalizedGameId);
-  const now = Date.now();
-  removeExpiredPredictionBootstrapEntries(now);
   const cached = predictionBootstrapCache.get(cacheKey);
-  if (cached && now - cached.fetchedAt < PREDICTION_BOOTSTRAP_TTL_MS) {
+  if (cached) {
     return {
       ok: true,
-      data: cached.data,
+      data: cached,
     };
   }
 
@@ -192,10 +174,7 @@ export const fetchPredictionBootstrap = async (
         voteStatus: normalizeBootstrapResource(data.voteStatus, toVoteStatus),
       };
       if (predictionBootstrapRequests.get(cacheKey) === nextRequest) {
-        predictionBootstrapCache.set(cacheKey, {
-          data: normalizedData,
-          fetchedAt: Date.now(),
-        });
+        predictionBootstrapCache.set(cacheKey, normalizedData);
       }
       return {
         ok: true,

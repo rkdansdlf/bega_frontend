@@ -80,6 +80,8 @@ interface FavoriteToggleButtonProps {
   onToggle?: () => void;
   className?: string;
   testId?: string;
+  dataVqaOverlap?: 'allowed';
+  mobileTouchTarget?: boolean;
 }
 
 function FavoriteToggleButton({
@@ -88,6 +90,8 @@ function FavoriteToggleButton({
   onToggle,
   className,
   testId,
+  dataVqaOverlap,
+  mobileTouchTarget = false,
 }: FavoriteToggleButtonProps) {
   const label = favorited ? '찜 해제' : '찜하기';
 
@@ -99,7 +103,7 @@ function FavoriteToggleButton({
       aria-pressed={favorited}
       disabled={disabled}
       // 카드 우상단에 absolute로 얹는 의도된 오버레이다(첫 줄에 pr-10으로 자리를 비워 둠). 클릭은 하트가 소유한다.
-      data-vqa-overlap="allowed"
+      data-vqa-overlap={dataVqaOverlap ?? 'allowed'}
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
@@ -111,6 +115,7 @@ function FavoriteToggleButton({
       data-vqa-touch-target="compact"
       className={cn(
         'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gray-200/90 bg-white text-gray-500 shadow-sm transition-colors before:absolute before:-inset-2 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 disabled:pointer-events-none disabled:opacity-60 dark:border-white/15 dark:bg-[#111111] dark:text-white dark:hover:bg-rose-950/35 dark:hover:text-rose-200',
+        mobileTouchTarget && 'h-[44px] w-[44px] md:h-8 md:w-8',
         favorited && 'border-rose-200 bg-rose-50 text-rose-500 dark:border-rose-400/30 dark:bg-rose-950/40 dark:text-rose-200',
         className,
       )}
@@ -160,7 +165,9 @@ function MatePartyCard({
         disabled={favoriteUpdating}
         onToggle={() => onFavoriteToggle?.(party)}
         testId="mate-party-card-favorite"
-        className="absolute right-3 top-3 z-10"
+        dataVqaOverlap="allowed"
+        mobileTouchTarget
+        className="absolute right-2 top-2 z-10 md:right-3 md:top-3"
       />
       <button
         type="button"
@@ -170,30 +177,34 @@ function MatePartyCard({
         className="flex w-full flex-col gap-[10px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/80 focus-visible:ring-offset-2 focus-visible:ring-offset-gray-50 dark:focus-visible:ring-offset-background"
       >
         {/* Row 1: D-day · date+time · status chip */}
-        <div className="flex items-center gap-2 pr-10">
-          <span className="shrink-0 text-15 font-black tracking-tight text-primary dark:text-primary-light">
-            {dDayLabel || compactDate}
-          </span>
-          <span className="h-[3px] w-[3px] shrink-0 rounded-full bg-slate-300 dark:bg-slate-600" />
-          <span className="min-w-0 flex-1 truncate text-13 font-bold text-gray-900 dark:text-white">
+        <div className="mate-party-card__date-row grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 sm:flex sm:min-h-0 sm:items-center sm:gap-2 md:pr-10">
+          <div className="mate-party-card__date-label flex min-w-0 items-center gap-2">
+            <span className="mate-party-card__day-label shrink-0 text-15 font-black tracking-tight text-primary dark:text-primary-light">
+              {dDayLabel || compactDate}
+            </span>
+            <span className="mate-party-card__date-divider h-[3px] w-[3px] shrink-0 rounded-full bg-slate-300 dark:bg-slate-600" />
+          </div>
+          <StatusBadge {...statusMeta} size="xs" className="mate-party-card__status col-start-2 row-start-1 shrink-0 sm:order-3" />
+          <span className="mate-party-card__date-time col-span-2 row-start-2 min-w-0 break-words text-13 font-bold text-gray-900 dark:text-white sm:order-2 sm:min-w-0 sm:flex-1 sm:truncate sm:whitespace-nowrap">
             {compactDate}({dow}) {party.gameTime}
           </span>
-          <StatusBadge {...statusMeta} size="xs" />
         </div>
 
         {/* Row 2: away VS home · venue */}
-        <div className="flex items-center gap-2.5">
-          <TeamLogo teamId={party.awayTeam} size={32} className="shrink-0" />
-          <span className="shrink-0 text-12 font-extrabold text-slate-400 dark:text-white">VS</span>
-          <TeamLogo teamId={party.homeTeam} size={32} className="shrink-0" />
-          <div className="ml-1 min-w-0 flex-1">
+        <div className="mate-party-card__venue-row flex min-w-0 flex-col items-start gap-[8px] sm:flex-row sm:items-center sm:gap-2.5">
+          <div className="mate-party-card__matchup flex items-center gap-2.5">
+            <TeamLogo teamId={party.awayTeam} size={32} className="shrink-0" />
+            <span className="shrink-0 text-12 font-extrabold text-slate-400 dark:text-white">VS</span>
+            <TeamLogo teamId={party.homeTeam} size={32} className="shrink-0" />
+          </div>
+          <div className="mate-party-card__venue-details ml-0 w-full min-w-0 sm:ml-1 sm:flex-1">
             <p className="flex items-center gap-1 text-13 font-bold text-gray-900 dark:text-white">
               {party.ticketVerified ? (
-                <MateShieldIcon className="h-3.5 w-3.5 shrink-0 text-primary" />
+                <MateShieldIcon className="mate-party-card__ticket-verified-mark h-3.5 w-3.5 shrink-0 text-primary" />
               ) : null}
-              <span className="truncate">{stadiumDisplayName}</span>
+              <span className="min-w-0 flex-1 break-words">{stadiumDisplayName}</span>
             </p>
-            <p className="truncate text-12 font-semibold text-gray-500 dark:text-white">
+            <p className="whitespace-normal break-words text-12 font-semibold text-gray-500 dark:text-white">
               {zoneName}
               {showPrice ? <span className="text-gray-500 dark:text-white"> · {priceLabel}</span> : null}
             </p>
@@ -202,27 +213,31 @@ function MatePartyCard({
 
         {/* Row 3: host · trust · participant count */}
         <div className="border-t border-gray-100 pt-2.5 dark:border-white/8">
-          <div className="flex items-center gap-2">
-            <span className="inline-flex h-6 w-6 shrink-0 overflow-hidden rounded-full ring-1 ring-gray-200 dark:ring-white/10">
-              <ProfileAvatar
-                src={hostAvatarSrc}
-                alt={party.hostName}
-                fallbackName={party.hostName}
-                width={24}
-                height={24}
-                className="h-full w-full"
-              />
-            </span>
-            <span className="min-w-0 flex-1 truncate text-13 font-bold text-gray-900 dark:text-white">
-              {party.hostName}
-            </span>
-            {hostBadgeIcon}
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-primary/10 px-2 py-1 text-12 font-extrabold text-primary [font-variant-numeric:tabular-nums] dark:bg-primary/15 dark:text-primary-light">
-              <MateUsersIcon className="h-3.5 w-3.5" />
-              {party.currentParticipants}/{party.maxParticipants}명
-            </span>
+          <div className="mate-party-card__host-details flex min-w-0 flex-col items-stretch gap-[8px] sm:flex-row sm:items-center">
+            <div className="mate-party-card__host-identity flex w-full min-w-0 items-center gap-2 sm:w-auto sm:flex-1">
+              <span className="mate-party-card__host-avatar inline-flex h-6 w-6 shrink-0 overflow-hidden rounded-full ring-1 ring-gray-200 dark:ring-white/10">
+                <ProfileAvatar
+                  src={hostAvatarSrc}
+                  alt={party.hostName}
+                  fallbackName={party.hostName}
+                  width={24}
+                  height={24}
+                  className="h-full w-full"
+                />
+              </span>
+              <span className="mate-party-card__host-name min-w-0 flex-1 break-words text-13 font-bold text-gray-900 [overflow-wrap:anywhere] dark:text-white sm:truncate">
+                {party.hostName}
+              </span>
+            </div>
+            <div className="mate-party-card__host-metrics inline-flex w-full min-w-0 flex-wrap items-center justify-end gap-2 sm:w-auto sm:shrink-0">
+              {hostBadgeIcon ? <span className="mate-party-card__host-badge shrink-0">{hostBadgeIcon}</span> : null}
+              <span className="mate-party-card__participant-count inline-flex shrink-0 items-center gap-1 rounded-md bg-primary/10 px-2 py-1 text-12 font-extrabold text-primary [font-variant-numeric:tabular-nums] dark:bg-primary/15 dark:text-primary-light">
+                <MateUsersIcon className="h-3.5 w-3.5" />
+                {party.currentParticipants}/{party.maxParticipants}명
+              </span>
+            </div>
           </div>
-          <div className="mt-1 pl-8 text-12 font-semibold text-gray-500 dark:text-white">
+          <div className="mate-party-card__host-rating mt-1 pl-8 text-12 font-semibold text-gray-500 dark:text-white">
             신뢰도 {hostAverageRating ?? '-'}
           </div>
         </div>
@@ -383,12 +398,12 @@ function PartyCompactBase({
         data-testid="mate-party-compact"
         aria-label={buildPartyAriaLabel(party, statusMeta)}
         onClick={() => onClick(party)}
-        className={cn(rowSurfaceClass, 'flex items-center gap-3 rounded-xl px-3.5 py-2.5 pr-12')}
+        className={cn(rowSurfaceClass, 'flex items-center gap-1.5 sm:gap-3 rounded-xl px-3.5 py-2.5 pr-12')}
       >
         <span className="w-[36px] shrink-0 text-12 font-black text-primary dark:text-primary-light">{dDayLabel || compactDate}</span>
-        <TeamLogo teamId={party.awayTeam} size={20} className="shrink-0" />
+        <TeamLogo teamId={party.awayTeam} size={24} className="shrink-0" />
         <span className="shrink-0 text-10 font-extrabold text-slate-400 dark:text-white">VS</span>
-        <TeamLogo teamId={party.homeTeam} size={20} className="shrink-0" />
+        <TeamLogo teamId={party.homeTeam} size={24} className="shrink-0" />
         <span className="min-w-0 flex-1 truncate text-12 font-bold text-gray-900 dark:text-white">{stadiumDisplayName}</span>
         <StatusBadge {...statusMeta} size="xs" />
         <span className="shrink-0 text-12 font-extrabold text-primary [font-variant-numeric:tabular-nums] dark:text-primary-light">

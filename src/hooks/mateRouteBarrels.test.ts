@@ -26,6 +26,7 @@ test('mateList public surface는 list seed helper만 노출한다', () => {
 test('mateDetailRoute public surface는 상세 화면 helper만 노출한다', () => {
   assert.deepEqual(exportKeys(mateDetailRoute), [
     'MATE_KEYS',
+    'getMatePartyApplicationInfiniteQueryOptions',
     'getMatePartyApplicationsQueryOptions',
     'getMatePartyMyApplicationQueryOptions',
     'getMatePartyReviewsQueryOptions',

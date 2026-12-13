@@ -1,6 +1,6 @@
 // hooks/usePasswordResetConfirm.ts
-import { useState, useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   sanitizeLoginPasswordText,
   validatePasswordResetField,
@@ -8,10 +8,18 @@ import {
 } from '../utils/validation';
 import {
   clearStagedPasswordResetToken,
-  readPasswordResetToken,
   readStagedPasswordResetToken,
   stripPasswordResetTokenFromUrl,
 } from '../utils/passwordResetToken';
+import {
+  getPasswordResetTokenFromLocation,
+  removePasswordResetTokenFromLocation,
+} from '../utils/passwordResetLink';
+import { peekInitialRecoveryToken } from '../utils/accountRecoveryToken';
+import {
+  clearInitialRecoveryToken,
+  recoveryTokenGeneration,
+} from '../utils/accountRecoveryTokenStage';
 import type { PasswordResetConfirmFormData, PasswordResetConfirmFieldErrors } from '../types/auth';
 
 let authPublicModulePromise: Promise<typeof import('../api/authPublic')> | null = null;
@@ -20,6 +28,8 @@ const loadAuthPublicModule = () => {
   authPublicModulePromise ??= import('../api/authPublic');
   return authPublicModulePromise;
 };
+
+const useUrlCleanupEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 const initialFormData: PasswordResetConfirmFormData = {
   newPassword: '',
@@ -33,10 +43,15 @@ const initialFieldErrors: PasswordResetConfirmFieldErrors = {
 
 export const usePasswordResetConfirm = () => {
   const location = useLocation();
+  const navigate = useNavigate();
   const [token] = useState(() => (
-    readStagedPasswordResetToken() ?? readPasswordResetToken(location.search, location.hash)
+    readStagedPasswordResetToken()
+    || getPasswordResetTokenFromLocation(
+      location.search,
+      location.hash,
+      peekInitialRecoveryToken() ?? '',
+    )
   ));
-  
   const [formData, setFormData] = useState<PasswordResetConfirmFormData>(initialFormData);
   const [fieldErrors, setFieldErrors] = useState<PasswordResetConfirmFieldErrors>(initialFieldErrors);
   const [showNewPassword, setShowNewPassword] = useState(false);
@@ -44,6 +59,22 @@ export const usePasswordResetConfirm = () => {
   const [isCompleted, setIsCompleted] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useUrlCleanupEffect(() => {
+    const stagedGeneration = recoveryTokenGeneration();
+    if (stagedGeneration) {
+      clearInitialRecoveryToken(stagedGeneration);
+    }
+
+    const safeLocation = removePasswordResetTokenFromLocation(location.search, location.hash);
+    if (safeLocation.search === location.search && safeLocation.hash === location.hash) {
+      return;
+    }
+
+    const safeUrl = `${location.pathname}${safeLocation.search}${safeLocation.hash}`;
+    window.history.replaceState(window.history.state, '', safeUrl);
+    navigate(safeUrl, { replace: true, state: location.state });
+  }, [location.hash, location.pathname, location.search, location.state, navigate]);
 
   // 토큰 없으면 에러 설정
   useEffect(() => {

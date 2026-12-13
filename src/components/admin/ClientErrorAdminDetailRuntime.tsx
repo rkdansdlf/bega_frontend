@@ -29,7 +29,8 @@ export default function ClientErrorAdminDetailRuntime({
       description="Error ID 기준 raw stack, feedback, 동일 fingerprint 최근 이벤트를 함께 봅니다."
       contentTestId="admin-client-error-detail"
       initialFocus="container"
-      className="sm:max-w-4xl border-slate-700 bg-slate-950 text-slate-100"
+      className="dark sm:max-w-4xl border-slate-700 bg-slate-950 text-slate-100"
+      contentStyle={{ backgroundColor: '#020617' }}
       bodyClassName="overflow-x-hidden overflow-y-auto"
       bodyStyle={{ maxHeight: 'calc(85dvh - 5.5rem)' }}
     >

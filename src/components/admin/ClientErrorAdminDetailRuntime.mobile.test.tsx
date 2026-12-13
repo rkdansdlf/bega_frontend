@@ -31,6 +31,7 @@ registerHooks({
             children,
             className,
             bodyClassName,
+            contentStyle,
             bodyStyle,
             contentTestId,
           }) {
@@ -39,6 +40,7 @@ registerHooks({
               'aria-label': typeof title === 'string' ? title : undefined,
               'data-testid': contentTestId,
               className,
+              style: contentStyle,
               role: 'dialog',
             }, [
               createElement('header', { key: 'header' }, title, description),
@@ -117,6 +119,7 @@ test('client error detail announces loading and missing outcomes inside an ident
   const missingHtml = await renderDetail({ selectedEvent: null });
 
   assert.match(loadingHtml, /data-testid="admin-client-error-detail"/);
+  assert.match(loadingHtml, /class="dark sm:max-w-4xl/);
   assert.match(
     loadingHtml,
     /data-testid="admin-client-error-detail-loading"[^>]+role="status"[^>]+aria-live="polite"[^>]+aria-busy="true"/,
@@ -127,6 +130,8 @@ test('client error detail announces loading and missing outcomes inside an ident
   );
   assert.match(loadingHtml, /style="max-height:calc\(85dvh - 5\.5rem\)"/);
   assert.match(loadingHtml, /overflow-x-hidden/);
+  assert.match(loadingHtml, /style="background-color:#020617"/);
+  assert.match(missingHtml, /style="background-color:#020617"/);
 });
 
 test('client error detail contains unbroken metadata and preserves nullable values', async () => {

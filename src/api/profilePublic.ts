@@ -1,11 +1,18 @@
 import type { PublicUserProfile } from '../types/profile';
-import { getApiErrorMessage } from '../utils/errorUtils';
+import { getApiErrorMessage, parseError } from '../utils/errorUtils';
 import { publicGet } from './publicClient';
 
 interface PublicProfileEnvelope {
   success: boolean;
   data: PublicUserProfile;
   message?: string;
+}
+
+export class PublicProfileError extends Error {
+  constructor(message: string, readonly statusCode: number | null) {
+    super(message);
+    this.name = 'PublicProfileError';
+  }
 }
 
 const normalizeFavoriteTeam = (value?: string | null): string | null => {
@@ -31,7 +38,7 @@ export async function fetchPublicUserProfileByHandle(handle: string): Promise<Pu
 
     return normalizePublicProfile(response.data);
   } catch (error: unknown) {
-    throw new Error(getApiErrorMessage(error, '프로필 조회 실패'));
+    throw new PublicProfileError(getApiErrorMessage(error, '프로필 조회 실패'), parseError(error).statusCode);
   }
 }
 

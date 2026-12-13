@@ -112,6 +112,13 @@ export async function consumeSseStream(
     if (sawDone) {
       await reader.cancel('SSE completed');
     }
+  } catch (error) {
+    try {
+      void reader.cancel('SSE consumption stopped').catch(() => undefined);
+    } catch {
+      // Keep the original stream error if cancellation is no longer available.
+    }
+    throw error;
   } finally {
     options.signal?.removeEventListener('abort', onAbort);
     reader.releaseLock();

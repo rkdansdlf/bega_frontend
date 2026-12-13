@@ -20,8 +20,12 @@ import {
 } from '../utils/homeScheduleClassification';
 import { cacheLeagueStartDates, formatDateForAPI, getFallbackLeagueStartDates } from '../utils/home';
 import { getKstDateKey } from '../utils/kstDate';
-import { readTimedMapValue, writeTimedMapValue } from '../utils/expiredMapEntries';
 import { groupGamesBySourceDate, summarizeHomeLeagueGames } from '../utils/homeGameGrouping';
+import {
+    beginHomeBootstrapCacheRequest,
+    readCachedHomeBootstrap,
+    writeCachedHomeBootstrap,
+} from './home/homeBootstrapCache';
 import {
     buildHomeRouteSearchParams,
     coerceHomeRouteTab,
@@ -162,7 +166,6 @@ const GAME_CARD_MIN_HEIGHT_PX = 240;
 const MIN_LOADING_CARD_COUNT = 5;
 const LOADING_CARD_COUNT_MAX = MIN_LOADING_CARD_COUNT;
 const HOME_BOOTSTRAP_SOFT_FALLBACK_DELAY_MS = 6000;
-const HOME_BOOTSTRAP_CACHE_STALE_MS = 60 * 1000;
 const HOME_BOOTSTRAP_CORE_SECTIONS = [
     'leagueStartDates',
     'navigation',
@@ -191,35 +194,14 @@ type HomeScopedNavigationState = {
     dateKey: string;
     response: HomeScopedNavigationResponse | null;
 };
-const homeBootstrapCache = new Map<string, { data: HomeBootstrapData; updatedAt: number }>();
-
 const getTodayMidday = () => {
     return toLocalMiddayDate(getKstDateKey());
 };
 
-const readCachedHomeBootstrap = (date: Date): HomeBootstrapData | null => {
-    return readTimedMapValue(
-        homeBootstrapCache,
-        formatDateForAPI(date),
-        Date.now(),
-        HOME_BOOTSTRAP_CACHE_STALE_MS,
-    );
-};
-
-const writeCachedHomeBootstrap = (date: Date, data: HomeBootstrapData) => {
-    writeTimedMapValue(
-        homeBootstrapCache,
-        formatDateForAPI(date),
-        data,
-        Date.now(),
-        HOME_BOOTSTRAP_CACHE_STALE_MS,
-    );
-};
-
-const fetchHomeBootstrapWithRetry = async (date: Date): Promise<HomeBootstrapData> => {
+const fetchHomeBootstrapWithRetry = async (date: Date, cacheRequestId: number): Promise<HomeBootstrapData> => {
     try {
         const data = await fetchHomeBootstrap(date);
-        writeCachedHomeBootstrap(date, data);
+        writeCachedHomeBootstrap(date, data, cacheRequestId);
         return data;
     } catch (error) {
         if (!shouldRetryHomeBootstrapQuery(0, error)) {
@@ -227,7 +209,7 @@ const fetchHomeBootstrapWithRetry = async (date: Date): Promise<HomeBootstrapDat
         }
 
         const data = await fetchHomeBootstrap(date);
-        writeCachedHomeBootstrap(date, data);
+        writeCachedHomeBootstrap(date, data, cacheRequestId);
         return data;
     }
 };
@@ -647,6 +629,37 @@ export default function HomeRuntime() {
         hasUserChangedTabRef.current = true;
         setSelectedDate(targetDate);
         replaceHomeRouteState(targetDate, activeLeagueTab);
+        const adjustTitleForStickyNavbar = () => {
+            if (window.location.pathname !== '/home') {
+                return;
+            }
+            const title = document.querySelector<HTMLElement>('main h1')
+                ?? document.querySelector<HTMLElement>('h1');
+            const navbar = document.querySelector<HTMLElement>('[data-testid="navbar-capsule"]')
+                ?? document.querySelector<HTMLElement>('header');
+            if (!title || !navbar) {
+                return;
+            }
+
+            const titleRect = title.getBoundingClientRect();
+            const navbarRect = navbar.getBoundingClientRect();
+            const overlapHeight = Math.min(titleRect.bottom, navbarRect.bottom)
+                - Math.max(titleRect.top, navbarRect.top);
+            if (overlapHeight > 0) {
+                const scrollBy = Math.ceil(navbarRect.bottom - titleRect.top + 8);
+                const rootStyle = document.documentElement.style;
+                const previousScrollBehavior = rootStyle.scrollBehavior;
+                rootStyle.scrollBehavior = 'auto';
+                window.scrollTo({
+                    top: Math.max(0, window.scrollY - scrollBy),
+                    left: window.scrollX,
+                    behavior: 'instant',
+                });
+                rootStyle.scrollBehavior = previousScrollBehavior;
+            }
+        };
+        window.requestAnimationFrame(() => window.requestAnimationFrame(adjustTitleForStickyNavbar));
+        window.setTimeout(adjustTitleForStickyNavbar, 120);
     };
 
     const applyHomeSnapshot = useCallback((date: Date, snapshot: HomeLoadSnapshot) => {
@@ -759,6 +772,7 @@ export default function HomeRuntime() {
 
     const loadHomeBootstrap = useCallback(async (date: Date) => {
         const requestId = ++bootstrapRequestIdRef.current;
+        const cacheRequestId = beginHomeBootstrapCacheRequest(date);
         let timedOut = false;
         let didResolve = false;
         let timeoutId: number | null = null;
@@ -810,7 +824,7 @@ export default function HomeRuntime() {
         }, HOME_BOOTSTRAP_SOFT_FALLBACK_DELAY_MS);
 
         try {
-            const data = await fetchHomeBootstrapWithRetry(date);
+            const data = await fetchHomeBootstrapWithRetry(date, cacheRequestId);
             applySnapshotIfCurrent(buildBootstrapHomeSnapshot(date, timedOut, data));
         } catch (error) {
             if (requestId !== bootstrapRequestIdRef.current) {
@@ -849,8 +863,9 @@ export default function HomeRuntime() {
      */
     const refreshHomeSilently = useCallback(async (date: Date) => {
         const requestId = ++bootstrapRequestIdRef.current;
+        const cacheRequestId = beginHomeBootstrapCacheRequest(date);
         try {
-            const data = await fetchHomeBootstrapWithRetry(date);
+            const data = await fetchHomeBootstrapWithRetry(date, cacheRequestId);
             if (requestId !== bootstrapRequestIdRef.current) {
                 return;
             }
@@ -916,13 +931,6 @@ export default function HomeRuntime() {
     const showConnectionRecoveryBanner = (
         connectionError && (loadFailureReason !== 'manual-data-required' || isAdmin)
     ) || showAdminManualDataRecoveryBanner;
-    // 4탭은 320px 폭에서 칸당 70px 안팎이라 한 줄에 들어가지 않는다(한글이 음절 중간에서 끊김).
-    // 375px 미만에서는 2x2로 배치하고, 그 이상에서는 4열을 유지한다.
-    const visibleLeagueTabGridClass = visibleLeagueTabs.length >= 4
-        ? 'grid-cols-2 xs:grid-cols-4'
-        : visibleLeagueTabs.length === 3
-            ? 'grid-cols-3'
-            : 'grid-cols-2';
     const isTodayOffSeason = useMemo(() => {
         return isOffSeasonByDate(getTodayMidday(), leagueStartDates);
     }, [leagueStartDates]);
@@ -1269,9 +1277,9 @@ export default function HomeRuntime() {
 
     return (
         <div className="min-h-screen overflow-x-clip bg-gray-50 dark:bg-background transition-colors duration-300 pb-[var(--mobile-content-safe-bottom)] lg:pb-20">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div className="max-w-7xl mx-auto px-4 py-3 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
               <HomePullToRefresh
-                contentClassName="space-y-5"
+                contentClassName="space-y-3 sm:space-y-5"
                 lastRefreshedLabel={lastRefreshedAt ? lastRefreshedAt.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) : null}
                 onRefresh={() => refreshHomeSilently(selectedDate)}
               >
@@ -1286,7 +1294,7 @@ export default function HomeRuntime() {
                         }}
                     />
                 )}
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-border/70 pb-6 animate-in fade-in slide-in-from-bottom-2 duration-700">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-border/70 pb-3 sm:pb-6 animate-in fade-in slide-in-from-bottom-2 duration-700">
                     <div>
                         <div className="flex items-center gap-3">
                             <span className="h-9 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-primary to-primary/50" aria-hidden="true" />
@@ -1299,7 +1307,7 @@ export default function HomeRuntime() {
                                 </h1>
                             </div>
                         </div>
-                        <p className="mt-2 pl-[18px] font-medium text-muted-foreground">
+                        <p className="mt-2 pl-[18px] font-medium text-muted-foreground break-keep [overflow-wrap:anywhere]">
                             {selectedDate.getFullYear()} 시즌 경기 일정 및 순위
                         </p>
                     </div>
@@ -1328,125 +1336,126 @@ export default function HomeRuntime() {
                     </div>
                 </div>
 
-                <div className="flex flex-col items-stretch gap-3 rounded-2xl border border-border bg-card px-[min(1rem,16px)] py-4 shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-700 delay-100 sm:flex-row sm:items-center sm:justify-center sm:px-6 md:w-fit md:mx-auto">
-                  <div className="flex items-center justify-center gap-[min(1rem,12px)] sm:gap-6">
-                    <button
-                      type="button"
-                      data-testid="home-date-prev"
-                      onClick={() => changeDate('prev')}
-                      disabled={isLoading || isScopedNavigationLoading || !dateNavigation.hasPrev}
-                      aria-label="이전 날짜"
-                      className={`${HOME_BUTTON_GHOST_ICON_TOUCH_CLASS} home-runtime-touch-icon home-runtime-date-control hover:bg-emerald-50 hover:text-primary disabled:opacity-30 dark:hover:bg-emerald-900/20`}
-                    >
-                        <span className={HOME_CSS_CHEVRON_LEFT_CLASS} aria-hidden="true" />
-                    </button>
-
-                    <div className="flex min-w-0 max-w-full flex-col items-center">
-                        <h2 className="mb-1 max-w-full text-center break-words break-keep text-[length:min(1.25rem,30px)] font-extrabold leading-none tracking-tight text-foreground">
-                            {formatHomeDate(displayedHomeDate).split(' ').map((part, index) => (
-                                <Fragment key={index}>
-                                    {index > 0 ? ' ' : null}
-                                    <span className="whitespace-nowrap">{part}</span>
-                                </Fragment>
-                            ))}
-                        </h2>
-                        <button
-                            type="button"
-                            onClick={() => {
-                                setShouldMountDeferredSurfaces(true);
-                                setShowCalendar(true);
-                            }}
-                            className={`${HOME_BUTTON_LINK_SM_CLASS} home-runtime-date-link min-h-[44px] px-2 py-0 text-body font-bold text-primary opacity-80 transition-opacity hover:opacity-100 dark:text-emerald-400`}
+                <div className="flex flex-col gap-6 sm:gap-8">
+                    <div className="flex justify-center">
+                        <div
+                            role="tablist"
+                            aria-label="경기 구분 선택"
+                            className="grid w-full max-w-xl rounded-xl bg-muted p-1 mx-auto"
+                            style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 8rem), 1fr))' }}
                         >
-                            날짜 변경
-                        </button>
+                            {visibleLeagueTabs.map((tab) => {
+                                const isActive = activeLeagueTab === tab.value;
+                                return (
+                                    <button
+                                        key={tab.value}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={isActive}
+                                        aria-controls={`home-tabpanel-${tab.value}`}
+                                        id={`home-tab-${tab.value}`}
+                                        className={`home-runtime-league-tab min-h-11 rounded-lg px-1 py-2 text-body font-bold break-keep transition-all sm:px-2 ${
+                                            isActive
+                                                ? 'bg-primary text-white shadow-sm'
+                                                : 'text-muted-foreground hover:text-foreground'
+                                        }`}
+                                        onClick={() => handleTabChange(tab.value)}
+                                    >
+                                        {tab.label}
+                                    </button>
+                                );
+                            })}
+                        </div>
                     </div>
 
-                    <button
-                      type="button"
-                      data-testid="home-date-next"
-                      onClick={() => changeDate('next')}
-                      disabled={isLoading || isScopedNavigationLoading || !dateNavigation.hasNext}
-                      aria-label="다음 날짜"
-                      className={`${HOME_BUTTON_GHOST_ICON_TOUCH_CLASS} home-runtime-touch-icon home-runtime-date-control hover:bg-emerald-50 hover:text-primary disabled:opacity-30 dark:hover:bg-emerald-900/20`}
-                    >
-                        <span className={HOME_CSS_CHEVRON_RIGHT_CLASS} aria-hidden="true" />
-                    </button>
-                  </div>
+                    <div className="flex flex-col items-stretch gap-3 rounded-2xl border border-border bg-card px-[min(1rem,16px)] py-4 shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-700 delay-100 sm:flex-row sm:items-center sm:justify-center sm:px-6 md:mx-auto md:w-fit">
+                        <div className="flex items-center justify-center gap-[min(1rem,12px)] sm:gap-6">
+                            <button
+                                type="button"
+                                data-testid="home-date-prev"
+                                onClick={() => changeDate('prev')}
+                                disabled={isLoading || isScopedNavigationLoading || !dateNavigation.hasPrev}
+                                aria-label="이전 날짜"
+                                className={`${HOME_BUTTON_GHOST_ICON_TOUCH_CLASS} home-runtime-touch-icon home-runtime-date-control hover:bg-emerald-50 hover:text-primary disabled:opacity-30 dark:hover:bg-emerald-900/20`}
+                            >
+                                <span className={HOME_CSS_CHEVRON_LEFT_CLASS} aria-hidden="true" />
+                            </button>
+
+                            <div className="flex min-w-0 max-w-full flex-col items-center">
+                                <h2 className="mb-1 max-w-full text-center break-words break-keep text-[length:min(1.25rem,30px)] font-extrabold leading-none tracking-tight text-foreground">
+                                    {formatHomeDate(displayedHomeDate).split(' ').map((part, index) => (
+                                        <Fragment key={index}>
+                                            {index > 0 ? ' ' : null}
+                                            <span className="whitespace-nowrap">{part}</span>
+                                        </Fragment>
+                                    ))}
+                                </h2>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        setShouldMountDeferredSurfaces(true);
+                                        setShowCalendar(true);
+                                    }}
+                                    className={`${HOME_BUTTON_LINK_SM_CLASS} home-runtime-date-link min-h-[44px] px-2 py-0 text-body font-bold text-primary opacity-80 transition-opacity hover:opacity-100 dark:text-emerald-400`}
+                                >
+                                    날짜 변경
+                                </button>
+                            </div>
+
+                            <button
+                                type="button"
+                                data-testid="home-date-next"
+                                onClick={() => changeDate('next')}
+                                disabled={isLoading || isScopedNavigationLoading || !dateNavigation.hasNext}
+                                aria-label="다음 날짜"
+                                className={`${HOME_BUTTON_GHOST_ICON_TOUCH_CLASS} home-runtime-touch-icon home-runtime-date-control hover:bg-emerald-50 hover:text-primary disabled:opacity-30 dark:hover:bg-emerald-900/20`}
+                            >
+                                <span className={HOME_CSS_CHEVRON_RIGHT_CLASS} aria-hidden="true" />
+                            </button>
+                        </div>
+                    </div>
                 </div>
 
-                <div className="flex flex-col gap-3 mt-3">
-                    <div className="w-full">
-                        <div className="flex justify-center mb-6">
-                            <div
-                                role="tablist"
-                                aria-label="경기 구분 선택"
-                                className={`grid w-full max-w-xl ${visibleLeagueTabGridClass} bg-muted p-1 rounded-xl mx-auto`}
-                            >
-                                {visibleLeagueTabs.map((tab) => {
-                                    const isActive = activeLeagueTab === tab.value;
-                                    return (
-                                        <button
-                                            key={tab.value}
-                                            type="button"
-                                            role="tab"
-                                            aria-selected={isActive}
-                                            aria-controls={`home-tabpanel-${tab.value}`}
-                                            id={`home-tab-${tab.value}`}
-                                            className={`min-h-11 break-keep rounded-lg px-1 py-2 text-caption font-bold transition-all [overflow-wrap:anywhere] sm:px-2 sm:text-body ${
-                                                isActive
-                                                    ? 'bg-primary text-white shadow-sm'
-                                                    : 'text-muted-foreground hover:text-foreground'
-                                            }`}
-                                            onClick={() => handleTabChange(tab.value)}
-                                        >
-                                            {tab.label}
-                                        </button>
-                                    );
-                                })}
-                            </div>
-                        </div>
-
-                        <div
-                            id={`home-tabpanel-${activeLeagueTab}`}
-                            role="tabpanel"
-                            aria-labelledby={`home-tab-${activeLeagueTab}`}
-                            className="animate-in fade-in duration-150"
-                            style={matchSectionMinHeightStyle}
-                        >
-                            <Suspense
-                                fallback={(
-                                    <HomeMatchPanelSuspenseFallback
-                                        loadingMatchCardCount={loadingMatchCardCount}
-                                        matchSectionMinHeightStyle={matchSectionMinHeightStyle}
-                                    />
-                                )}
-                            >
-                                <LazyHomeMatchPanel
-                                    activeLeagueTab={activeLeagueTab}
-                                    isLoading={isLoading}
-                                    isGamesError={isGamesError}
-                                    loadFailureReason={loadFailureReason}
-                                    isScheduledLoading={isScheduledLoading}
-                                    isScheduledError={isScheduledError}
-                                    suppressRecoveryActions={showConnectionRecoveryBanner}
-                                    isSecondarySectionExpanded={isSecondarySectionExpanded}
+                <div className="mt-3">
+                    <div
+                        id={`home-tabpanel-${activeLeagueTab}`}
+                        role="tabpanel"
+                        aria-labelledby={`home-tab-${activeLeagueTab}`}
+                        className="animate-in fade-in duration-150"
+                        style={matchSectionMinHeightStyle}
+                    >
+                        <Suspense
+                            fallback={(
+                                <HomeMatchPanelSuspenseFallback
                                     loadingMatchCardCount={loadingMatchCardCount}
                                     matchSectionMinHeightStyle={matchSectionMinHeightStyle}
-                                    activeStandardGames={activeStandardGames}
-                                    scheduledPrimaryGames={scheduledPrimaryGames}
-                                    scheduledSecondaryGames={scheduledSecondaryGames}
-                                    liveOrFinishedScheduledGames={liveOrFinishedScheduledGames}
-                                    scheduledPrimaryGamesBySourceDate={scheduledPrimaryGamesBySourceDate}
-                                    scheduledSecondaryGamesBySourceDate={scheduledSecondaryGamesBySourceDate}
-                                    shouldMountTeamLogos={shouldMountHomeTeamLogos}
-                                    LoadingCardComponent={HomeMatchPanelFallbackCard}
-                                    onRetry={() => void loadHomeBootstrap(selectedDate)}
-                                    onSelectPrediction={handleGameCardSelectPrediction}
-                                    onToggleSecondarySection={() => setIsSecondarySectionExpanded(prev => !prev)}
                                 />
-                            </Suspense>
-                        </div>
+                            )}
+                        >
+                            <LazyHomeMatchPanel
+                                activeLeagueTab={activeLeagueTab}
+                                isLoading={isLoading}
+                                isGamesError={isGamesError}
+                                loadFailureReason={loadFailureReason}
+                                isScheduledLoading={isScheduledLoading}
+                                isScheduledError={isScheduledError}
+                                suppressRecoveryActions={showConnectionRecoveryBanner}
+                                isSecondarySectionExpanded={isSecondarySectionExpanded}
+                                loadingMatchCardCount={loadingMatchCardCount}
+                                matchSectionMinHeightStyle={matchSectionMinHeightStyle}
+                                activeStandardGames={activeStandardGames}
+                                scheduledPrimaryGames={scheduledPrimaryGames}
+                                scheduledSecondaryGames={scheduledSecondaryGames}
+                                liveOrFinishedScheduledGames={liveOrFinishedScheduledGames}
+                                scheduledPrimaryGamesBySourceDate={scheduledPrimaryGamesBySourceDate}
+                                scheduledSecondaryGamesBySourceDate={scheduledSecondaryGamesBySourceDate}
+                                shouldMountTeamLogos={shouldMountHomeTeamLogos}
+                                LoadingCardComponent={HomeMatchPanelFallbackCard}
+                                onRetry={() => void loadHomeBootstrap(selectedDate)}
+                                onSelectPrediction={handleGameCardSelectPrediction}
+                                onToggleSecondarySection={() => setIsSecondarySectionExpanded(prev => !prev)}
+                            />
+                        </Suspense>
                     </div>
                 </div>
               </HomePullToRefresh>

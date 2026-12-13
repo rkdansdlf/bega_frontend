@@ -39,7 +39,23 @@ const RoomRow = ({ room, onClick }: { room: DmInboxRoom; onClick: () => void }) 
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full items-center gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm transition-colors hover:bg-gray-50 dark:border-border dark:bg-card dark:hover:bg-input/50"
+      onFocus={(event) => {
+        const target = event.currentTarget;
+        if (!target.matches(':focus-visible')) return;
+        const doc = target.ownerDocument;
+        doc.defaultView?.requestAnimationFrame(() => {
+          if (!target.isConnected || doc.activeElement !== target) return;
+          const header = doc.querySelector('[data-testid="navbar-capsule"]')?.closest('header');
+          if (!header) return;
+          const rect = target.getBoundingClientRect();
+          const headerRect = header.getBoundingClientRect();
+          if (headerRect.bottom > 0 && rect.top < headerRect.bottom + 4 && rect.bottom > headerRect.top
+            && rect.left < headerRect.right && rect.right > headerRect.left) {
+            target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+          }
+        });
+      }}
+      className="flex w-full flex-wrap items-center gap-2 rounded-2xl border border-gray-100 bg-white p-4 px-3 shadow-sm transition-colors hover:bg-gray-50 dark:border-border dark:bg-card dark:hover:bg-secondary/50 sm:flex-nowrap sm:gap-3 sm:p-4"
       data-testid="dm-inbox-room-row"
     >
       <div className="relative flex-shrink-0">
@@ -56,11 +72,11 @@ const RoomRow = ({ room, onClick }: { room: DmInboxRoom; onClick: () => void }) 
       </div>
 
       <div className="min-w-0 flex-1 text-left">
-        <div className="flex min-w-0 items-center gap-1">
-          <span className={`truncate text-sm ${hasUnread ? 'font-bold text-gray-900 dark:text-white' : 'font-medium text-gray-800 dark:text-gray-200'}`}>
+        <div className="flex min-w-0 flex-col items-start gap-1 sm:flex-row sm:items-center">
+          <span className={`w-full min-w-0 truncate text-sm sm:w-auto sm:flex-1 ${hasUnread ? 'font-bold text-gray-900 dark:text-white' : 'font-medium text-gray-800 dark:text-gray-200'}`}>
             {targetUser?.name ?? '알 수 없는 사용자'}
           </span>
-          <span className="truncate text-xs text-gray-500 dark:text-gray-500">
+          <span className="min-w-0 max-w-[48px] shrink truncate text-xs text-gray-500 dark:text-gray-500 sm:max-w-none">
             {targetUser?.handle ? `@${targetUser.handle.replace(/^@/, '')}` : ''}
           </span>
         </div>
@@ -73,7 +89,7 @@ const RoomRow = ({ room, onClick }: { room: DmInboxRoom; onClick: () => void }) 
         )}
       </div>
 
-      <div className="flex-shrink-0 text-right">
+      <div className="flex w-full shrink-0 items-center justify-end gap-2 text-right sm:w-auto">
         {lastMessage && (
           <span className="block text-xs text-gray-500 dark:text-gray-500">
             {formatRelativeTime(lastMessage.createdAt)}

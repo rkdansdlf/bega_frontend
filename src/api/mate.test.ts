@@ -5,12 +5,17 @@ import { PrivateApiError } from './privateClient';
 import {
   fetchMatePartiesPage,
   fetchMatePaymentCapability,
+  fetchMyApplications,
   fetchMyPartyHistoryPage,
   fetchPopularMateSearchTerms,
+  fetchHostReviews,
   fetchPartyById,
   fetchPartyApplications,
+  fetchPartyApplicationPage,
   fetchPartyMyApplication,
   fetchPartyReviews,
+  getNextHostReviewPage,
+  getChatUnreadCounts,
   recordMateSearchTerm,
   setPartyFavorite,
   updateChatReadTimestamp,
@@ -27,6 +32,54 @@ const resolveRequestUrl = (input: string | URL | Request): string =>
     : input instanceof URL
       ? input.toString()
       : input.url;
+
+test('fetchHostReviews requests bounded pages and exposes the next page only when one exists', async (t) => {
+  const requestedUrls: string[] = [];
+  const page = {
+    content: [{
+      id: 12,
+      partyId: 5,
+      reviewerHandle: '@reviewer',
+      rating: 5,
+      comment: '좋았어요',
+      createdAt: '2026-05-20T18:00:00Z',
+    }],
+    page: { number: 1, size: 30, totalElements: 61, totalPages: 3 },
+  };
+
+  t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
+    requestedUrls.push(resolveRequestUrl(input));
+    return new Response(JSON.stringify(page), {
+      headers: { 'content-type': 'application/json' },
+      status: 200,
+    });
+  });
+
+  const response = await fetchHostReviews('@host', { page: 1, size: 30 });
+  const url = new URL(requestedUrls[0] ?? '', 'http://localhost');
+
+  assert.equal(url.pathname, '/api/reviews/host/%40host');
+  assert.equal(url.searchParams.get('page'), '1');
+  assert.equal(url.searchParams.get('size'), '30');
+  assert.deepEqual(response, page);
+  assert.equal(getNextHostReviewPage(response), 2);
+  assert.equal(getNextHostReviewPage({
+    ...page,
+    page: { ...page.page, number: 2 },
+  }), undefined);
+  assert.equal(getNextHostReviewPage({
+    ...page,
+    page: { ...page.page, number: 100, totalPages: 102 },
+  }), undefined);
+});
+
+test('unread count failures are not reported as zero', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => new Response('{}', {
+    headers: { 'content-type': 'application/json' },
+    status: 500,
+  }));
+  await assert.rejects(getChatUnreadCounts(), PrivateApiError);
+});
 
 test('updateChatReadTimestamp는 API 실패를 호출자에게 전달한다', async (t) => {
   const requestedUrls: string[] = [];
@@ -374,15 +427,27 @@ test('fetchPartyMyApplication은 404가 아닌 오류를 그대로 던진다', a
   );
 });
 
-test('fetchPartyApplications와 fetchPartyReviews는 전용 endpoint fetcher를 그대로 사용한다', async (t) => {
+test('application fetchers는 페이지와 상태 필터를 API 요청에 전달한다', async (t) => {
   const requestedUrls: string[] = [];
 
   t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
     const url = resolveRequestUrl(input);
     requestedUrls.push(url);
 
-    if (url === '/api/applications/party/11') {
-      return new Response(JSON.stringify([{ id: 1, partyId: 11 }]), {
+    if (url.startsWith('/api/applications/')) {
+      const request = new URL(url, 'http://localhost');
+      const page = Number(request.searchParams.get('page'));
+      const size = Number(request.searchParams.get('size'));
+      const totalElements = 61;
+      const totalPages = Math.ceil(totalElements / size);
+      return new Response(JSON.stringify({
+        content: [{ id: 1, partyId: 11 }],
+        number: page,
+        size,
+        totalElements,
+        totalPages,
+        last: page + 1 >= totalPages,
+      }), {
         headers: { 'content-type': 'application/json' },
         status: 200,
       });
@@ -395,10 +460,26 @@ test('fetchPartyApplications와 fetchPartyReviews는 전용 endpoint fetcher를 
   });
 
   const applications = await fetchPartyApplications(11);
+  const pendingApplications = await fetchPartyApplicationPage(11, 'pending', { page: 2, size: 50 });
+  const approvedApplications = await fetchPartyApplicationPage(11, 'approved');
+  const rejectedApplications = await fetchPartyApplicationPage(11, 'rejected', { page: 0, size: 100 });
+  const myApplications = await fetchMyApplications({ page: 1, size: 25 });
   const reviews = await fetchPartyReviews('12');
 
-  assert.deepEqual(requestedUrls, ['/api/applications/party/11', '/api/reviews/party/12']);
-  assert.equal(applications[0]?.partyId, 11);
+  assert.deepEqual(requestedUrls, [
+    '/api/applications/party/11?page=0&size=30',
+    '/api/applications/party/11/pending?page=2&size=50',
+    '/api/applications/party/11/approved?page=0&size=30',
+    '/api/applications/party/11/rejected?page=0&size=100',
+    '/api/applications/my?page=1&size=25',
+    '/api/reviews/party/12',
+  ]);
+  assert.equal(applications.content[0]?.partyId, 11);
+  assert.equal(pendingApplications.number, 2);
+  assert.equal(pendingApplications.size, 50);
+  assert.equal(approvedApplications.totalElements, 61);
+  assert.equal(rejectedApplications.last, true);
+  assert.equal(myApplications.totalElements, 61);
   assert.equal(reviews[0]?.partyId, 12);
 });
 

@@ -42,6 +42,7 @@ yarn-error.log*
 /.visual-qa.commit.lock.candidate-*
 /.visual-qa.commit.lock.released-*
 /.claude
+/CLAUDE.md
 /.playwright-cli
 /.worktrees
 /.superpowers/sdd/progress.md

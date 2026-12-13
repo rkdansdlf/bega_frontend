@@ -1,9 +1,23 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import test, { type TestContext } from 'node:test';
 
+import { AUTH_REISSUE_LOCK_NAME } from './authReissueLock';
+import { getAuthOperationRevision } from './authSessionGeneration';
 import { DEV_PROXY_UPSTREAM_UNAVAILABLE } from './httpClientCore';
 import { claimAuthSessionExpiry, markAuthSessionEstablished } from './authSessionGeneration';
 import { PrivateApiError, privateDelete, privateGet, privatePost, requestPrivateReissue } from './privateClient';
+
+const installNavigatorLocks = (t: TestContext, locks: LockManager): void => {
+  const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: { locks } });
+  t.after(() => {
+    if (originalNavigator) Object.defineProperty(globalThis, 'navigator', originalNavigator);
+    else {
+      // @ts-expect-error test cleanup
+      delete globalThis.navigator;
+    }
+  });
+};
 
 test('privateGet preserves caller cancellation with default and disabled timeouts', async (t) => {
   const abortReasons = [
@@ -100,6 +114,246 @@ test('privateGet still reports an internal deadline as a timeout', async (t) => 
   });
 });
 
+test('privateGet honors caller cancellation while waiting for a shared reissue', async (t) => {
+  const controller = new AbortController();
+  const abortReason = new DOMException('Cancelled while waiting for reissue', 'AbortError');
+  let resolveReissue: ((response: Response) => void) | undefined;
+  let markReissueStarted: (() => void) | undefined;
+  const reissueStarted = new Promise<void>((resolve) => { markReissueStarted = resolve; });
+  const events: Event[] = [];
+  const abortListeners = new Set<EventListenerOrEventListenerObject>();
+  const originalWindow = globalThis.window;
+  const storedValues = new Map<string, string>();
+  installNavigatorLocks(t, {
+    request: async <T>(name: string, _options: LockOptions, callback: (lock: Lock | null) => T | PromiseLike<T>) => (
+      callback({ name, mode: 'exclusive' } as Lock)
+    ),
+    query: async () => ({ held: [], pending: [] }),
+  } as unknown as LockManager);
+
+  Object.defineProperty(globalThis, 'window', {
+    configurable: true,
+    value: {
+      localStorage: {
+        getItem: (key: string) => storedValues.get(key) ?? null,
+        setItem: (key: string, value: string) => { storedValues.set(key, value); },
+        removeItem: (key: string) => { storedValues.delete(key); },
+      },
+      location: { hostname: 'localhost', origin: 'http://localhost' },
+      dispatchEvent: (event: Event) => { events.push(event); return true; },
+    },
+  });
+  t.after(() => {
+    if (originalWindow === undefined) {
+      // @ts-expect-error test cleanup
+      delete globalThis.window;
+      return;
+    }
+    Object.defineProperty(globalThis, 'window', { configurable: true, value: originalWindow });
+  });
+
+  t.mock.method(globalThis, 'fetch', async (input: string | URL | Request, init?: RequestInit) => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+    if (url.endsWith('/api/auth/reissue')) {
+      markReissueStarted?.();
+      return new Promise<Response>((resolve) => { resolveReissue = resolve; });
+    }
+    const signal = init?.signal;
+    if (signal) {
+      const originalAdd = signal.addEventListener.bind(signal);
+      const originalRemove = signal.removeEventListener.bind(signal);
+      Object.defineProperties(signal, {
+        addEventListener: {
+          configurable: true,
+          value: (type: string, listener: EventListenerOrEventListenerObject | null, options?: boolean | AddEventListenerOptions) => {
+            if (type === 'abort' && listener) abortListeners.add(listener);
+            return Reflect.apply(originalAdd, signal, [type, listener, options]);
+          },
+        },
+        removeEventListener: {
+          configurable: true,
+          value: (type: string, listener: EventListenerOrEventListenerObject | null, options?: boolean | EventListenerOptions) => {
+            if (type === 'abort' && listener) abortListeners.delete(listener);
+            return Reflect.apply(originalRemove, signal, [type, listener, options]);
+          },
+        },
+      });
+    }
+    return new Response('{"message":"Unauthorized"}', {
+      headers: { 'content-type': 'application/json' },
+      status: 401,
+    });
+  });
+
+  const request = privateGet('/users/profile', { signal: controller.signal });
+  await reissueStarted;
+  assert.equal(abortListeners.size, 2);
+  controller.abort(abortReason);
+
+  await assert.rejects(request, (error: unknown) => {
+    assert.equal(error, abortReason);
+    return true;
+  });
+  const abortListenerCountAfterCancellation = abortListeners.size;
+  resolveReissue?.(new Response('{"success":true}', {
+    headers: { 'content-type': 'application/json' },
+    status: 200,
+  }));
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(abortListenerCountAfterCancellation, 0);
+  assert.deepEqual(events, []);
+});
+
+test('one cancelled caller does not cancel a queued reissue still awaited by another caller', async (t) => {
+  let releaseLock: (() => void) | undefined;
+  let markLockQueued: (() => void) | undefined;
+  const lockQueued = new Promise<void>((resolve) => { markLockQueued = resolve; });
+  const lockReleased = new Promise<void>((resolve) => { releaseLock = resolve; });
+  let lockSignal: AbortSignal | undefined;
+  let reissueCalls = 0;
+  t.after(() => releaseLock?.());
+
+  installNavigatorLocks(t, {
+    request: async <T>(name: string, options: LockOptions, callback: (lock: Lock | null) => T | PromiseLike<T>) => {
+      lockSignal = options.signal;
+      markLockQueued?.();
+      await lockReleased;
+      if (lockSignal?.aborted) throw lockSignal.reason;
+      return callback({ name, mode: 'exclusive' } as Lock);
+    },
+    query: async () => ({ held: [], pending: [] }),
+  } as unknown as LockManager);
+  t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+    if (url.endsWith('/api/auth/reissue')) {
+      reissueCalls += 1;
+      return new Response('{"success":true}', { status: 200 });
+    }
+    return new Response('', { status: 200 });
+  });
+
+  const controller = new AbortController();
+  const revision = getAuthOperationRevision();
+  const cancelledWaiter = requestPrivateReissue(revision, controller.signal);
+  const remainingWaiter = requestPrivateReissue(revision);
+  await lockQueued;
+  await new Promise<void>((resolve) => setImmediate(resolve));
+  await new Promise<void>((resolve) => setTimeout(resolve, 10));
+  controller.abort(new DOMException('One caller stopped waiting', 'AbortError'));
+
+  await assert.rejects(cancelledWaiter, { name: 'AbortError' });
+  assert.equal(lockSignal?.aborted, false);
+  releaseLock?.();
+  assert.equal(await remainingWaiter, true);
+  assert.equal(reissueCalls, 1);
+});
+
+test('a timed out caller cancels its queued reissue before it can mutate the refresh cookie', { timeout: 5_000 }, async (t) => {
+  let releaseLock: (() => void) | undefined;
+  let markLockQueued: (() => void) | undefined;
+  const lockQueued = new Promise<void>((resolve) => { markLockQueued = resolve; });
+  const lockReleased = new Promise<void>((resolve) => { releaseLock = resolve; });
+  let lockSignal: AbortSignal | undefined;
+  const urls: string[] = [];
+  const requestHandle = setInterval(() => {}, 1_000);
+  t.after(() => clearInterval(requestHandle));
+  t.after(() => releaseLock?.());
+
+  installNavigatorLocks(t, {
+    request: async <T>(name: string, options: LockOptions, callback: (lock: Lock | null) => T | PromiseLike<T>) => {
+      lockSignal = options.signal;
+      markLockQueued?.();
+      await lockReleased;
+      if (lockSignal?.aborted) throw lockSignal.reason;
+      return callback({ name, mode: 'exclusive' } as Lock);
+    },
+    query: async () => ({ held: [], pending: [] }),
+  } as unknown as LockManager);
+  t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+    urls.push(url);
+    return new Response('{"message":"Unauthorized"}', {
+      headers: { 'content-type': 'application/json' },
+      status: url.endsWith('/api/auth/reissue') ? 200 : 401,
+    });
+  });
+
+  await assert.rejects(privateGet('/users/profile', { timeoutMs: 25 }), (error: unknown) => {
+    assert.equal((error as Error).message, 'Request timed out after 25ms');
+    return true;
+  });
+  await lockQueued;
+  assert.equal(lockSignal?.aborted, true);
+  releaseLock?.();
+  await new Promise<void>((resolve) => setImmediate(resolve));
+  assert.equal(urls.some((url) => url.endsWith('/api/auth/reissue')), false);
+});
+
+test('privateGet deadline includes time spent waiting for reissue and prevents replay', { timeout: 5_000 }, async (t) => {
+  const requestUrls: string[] = [];
+  let resolveReissue: ((response: Response) => void) | undefined;
+  let markReissueStarted: (() => void) | undefined;
+  const reissueStarted = new Promise<void>((resolve) => { markReissueStarted = resolve; });
+  const requestHandle = setInterval(() => {}, 1_000);
+  t.after(() => clearInterval(requestHandle));
+
+  t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+    requestUrls.push(url);
+    if (url.endsWith('/api/auth/reissue')) {
+      markReissueStarted?.();
+      return new Promise<Response>((resolve) => { resolveReissue = resolve; });
+    }
+    return new Response('{"message":"Unauthorized"}', {
+      headers: { 'content-type': 'application/json' },
+      status: 401,
+    });
+  });
+
+  await assert.rejects(privateGet('/users/profile', { timeoutMs: 25 }), (error: unknown) => {
+    assert.equal((error as Error).message, 'Request timed out after 25ms');
+    return true;
+  });
+  await reissueStarted;
+  resolveReissue?.(new Response('{"success":true}', {
+    headers: { 'content-type': 'application/json' },
+    status: 200,
+  }));
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(requestUrls.filter((url) => url.endsWith('/api/users/profile')).length, 1);
+});
+
+test('malformed JSON 401 still reissues and retries while preserving the final HTTP status', async (t) => {
+  let profileRequests = 0;
+  t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
+    const url = typeof input === 'string' ? input : input instanceof URL ? input.toString() : input.url;
+    if (url.endsWith('/api/auth/reissue')) {
+      return new Response('{"success":true}', {
+        headers: { 'content-type': 'application/json' },
+        status: 200,
+      });
+    }
+    profileRequests += 1;
+    if (profileRequests === 1) {
+      return new Response('{"message":', {
+        headers: { 'content-type': 'application/json' },
+        status: 401,
+      });
+    }
+    return new Response('{"message":', {
+      headers: { 'content-type': 'application/json' },
+      status: 401,
+    });
+  });
+
+  await assert.rejects(privateGet('/users/profile'), (error: unknown) => {
+    assert.ok(error instanceof PrivateApiError);
+    assert.equal(error.status, 401);
+    return true;
+  });
+  assert.equal(profileRequests, 2);
+});
+
 test('privatePost는 401 후 reissue 성공 시 원 요청을 한 번 재시도한다', async (t) => {
   const urls: string[] = [];
   let requestCount = 0;
@@ -156,6 +410,46 @@ test('reissue 성공은 새 인증 세대를 열어 이후 만료를 다시 알�
 
   await requestPrivateReissue();
   assert.equal(claimAuthSessionExpiry(), true);
+});
+
+test('requestPrivateReissue holds the shared browser lock while sending the refresh request', async (t) => {
+  const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  const lockRequests: string[] = [];
+  let lockHeld = false;
+
+  const locks = {
+    request: async <T>(name: string, _options: LockOptions, callback: (lock: Lock | null) => T | PromiseLike<T>) => {
+      lockRequests.push(name);
+      lockHeld = true;
+      try {
+        return await callback({ name, mode: 'exclusive' } as Lock);
+      } finally {
+        lockHeld = false;
+      }
+    },
+    query: async () => ({ held: [], pending: [] }),
+  } as unknown as LockManager;
+
+  Object.defineProperty(globalThis, 'navigator', {
+    configurable: true,
+    value: { locks },
+  });
+  t.after(() => {
+    if (originalNavigator) {
+      Object.defineProperty(globalThis, 'navigator', originalNavigator);
+    } else {
+      // @ts-expect-error test cleanup
+      delete globalThis.navigator;
+    }
+  });
+
+  t.mock.method(globalThis, 'fetch', async () => {
+    assert.equal(lockHeld, true);
+    return new Response('{"success":true}', { status: 200 });
+  });
+
+  await requestPrivateReissue();
+  assert.deepEqual(lockRequests, [AUTH_REISSUE_LOCK_NAME]);
 });
 
 test('privatePost는 reissue 실패 시 auth-session-expired를 dispatch하고 에러를 던진다', async (t) => {

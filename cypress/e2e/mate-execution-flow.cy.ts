@@ -68,6 +68,18 @@ describe('Mate execution flow UI', () => {
     responseDeadline: '2099-03-21T09:00:00Z',
     ...overrides,
   });
+  const buildApplicationPage = (
+    content: ReturnType<typeof buildApplication>[],
+    totalElements = content.length,
+    size = 30,
+  ) => ({
+    content,
+    number: 0,
+    size,
+    totalElements,
+    totalPages: Math.ceil(totalElements / size),
+    last: true,
+  });
 
   beforeEach(() => {
     cy.clearCookies();
@@ -96,14 +108,22 @@ describe('Mate execution flow UI', () => {
       body: party,
     }).as('getManageParty');
 
-    cy.intercept('GET', '**/api/applications/party/920*', {
+    cy.intercept('GET', '**/api/applications/party/920/pending*', {
       statusCode: 200,
-      body: [pendingApplication, approvedApplication],
-    }).as('getManageApplications');
+      body: buildApplicationPage([pendingApplication]),
+    }).as('getManagePendingApplications');
+    cy.intercept('GET', '**/api/applications/party/920/approved*', {
+      statusCode: 200,
+      body: buildApplicationPage([approvedApplication]),
+    }).as('getManageApprovedApplications');
+    cy.intercept('GET', '**/api/applications/party/920/rejected*', {
+      statusCode: 200,
+      body: buildApplicationPage([]),
+    }).as('getManageRejectedApplications');
 
     visitWithAuth('/mate/920/manage');
     cy.wait('@getManageParty');
-    cy.wait('@getManageApplications');
+    cy.wait(['@getManagePendingApplications', '@getManageApprovedApplications', '@getManageRejectedApplications']);
 
     cy.contains('Host Control').should('be.visible');
     cy.get('[data-testid="manage-summary-strip"]').within(() => {
@@ -120,6 +140,7 @@ describe('Mate execution flow UI', () => {
     });
 
     cy.contains('button', '승인 (1)').click();
+    cy.get('[data-testid="mate-manage-applications-tab-approved"]').click();
     cy.get('[data-testid="manage-application-approved"]').first().within(() => {
       cy.contains('승인 참여자').should('be.visible');
       cy.contains('button', '채팅방 입장').should('be.visible');
@@ -346,10 +367,18 @@ describe('Mate execution flow UI', () => {
       statusCode: 404,
       body: {},
     }).as('getMyApplication');
-    cy.intercept('GET', '**/api/applications/party/940*', {
-      statusCode: 200,
-      body: [pendingApplication, approvedApplication],
-    }).as('getPartyApplications');
+    cy.intercept('GET', '**/api/applications/party/940/pending*', (request) => {
+      const size = Number(new URL(request.url).searchParams.get('size') ?? 30);
+      request.reply({ statusCode: 200, body: buildApplicationPage([pendingApplication], 1, size) });
+    }).as('getPartyPendingApplications');
+    cy.intercept('GET', '**/api/applications/party/940/approved*', (request) => {
+      const size = Number(new URL(request.url).searchParams.get('size') ?? 30);
+      request.reply({ statusCode: 200, body: buildApplicationPage([approvedApplication], 1, size) });
+    }).as('getPartyApprovedApplications');
+    cy.intercept('GET', '**/api/applications/party/940/rejected*', (request) => {
+      const size = Number(new URL(request.url).searchParams.get('size') ?? 30);
+      request.reply({ statusCode: 200, body: buildApplicationPage([], 0, size) });
+    }).as('getPartyRejectedApplications');
     cy.intercept('GET', '**/api/chat/party/940*', {
       statusCode: 200,
       body: [],
@@ -449,14 +478,22 @@ describe('Mate execution flow UI', () => {
       statusCode: 200,
       body: party,
     }).as('getDirectManageParty');
-    cy.intercept('GET', '**/api/applications/party/942*', {
+    cy.intercept('GET', '**/api/applications/party/942/pending*', {
       statusCode: 200,
-      body: [pendingApplication],
-    }).as('getDirectManageApplications');
+      body: buildApplicationPage([pendingApplication]),
+    }).as('getDirectManagePendingApplications');
+    cy.intercept('GET', '**/api/applications/party/942/approved*', {
+      statusCode: 200,
+      body: buildApplicationPage([]),
+    }).as('getDirectManageApprovedApplications');
+    cy.intercept('GET', '**/api/applications/party/942/rejected*', {
+      statusCode: 200,
+      body: buildApplicationPage([]),
+    }).as('getDirectManageRejectedApplications');
 
     visitWithAuth('/mate/942/manage');
     cy.wait('@getDirectManageParty');
-    cy.wait('@getDirectManageApplications');
+    cy.wait(['@getDirectManagePendingApplications', '@getDirectManageApprovedApplications', '@getDirectManageRejectedApplications']);
     cy.contains('Host Control').should('be.visible');
 
     cy.reload();

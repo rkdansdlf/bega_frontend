@@ -21,12 +21,12 @@ export default function ClientErrorAdminInsightsRuntime({
       <section
         data-testid="admin-client-error-feedback-section"
         aria-labelledby="admin-client-error-feedback-heading"
-        className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5"
+        className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-[12px] sm:p-4"
       >
-        <div className="mb-4 flex items-center gap-3">
-          <AdminLinkIcon className="h-5 w-5 shrink-0 text-amber-300" />
+        <div className="mb-4 flex min-w-0 flex-col items-start gap-[8px] sm:flex-row sm:items-center sm:gap-3">
+          <AdminLinkIcon className="h-[20px] w-[20px] shrink-0 text-amber-300" />
           <div className="min-w-0">
-            <h3 id="admin-client-error-feedback-heading" className="text-lg font-bold text-white">
+            <h3 id="admin-client-error-feedback-heading" className="text-lg font-bold text-white [overflow-wrap:anywhere]">
               Recent Feedback
             </h3>
             <p className="text-caption text-slate-400 [overflow-wrap:anywhere]">
@@ -45,11 +45,11 @@ export default function ClientErrorAdminInsightsRuntime({
             <div
               key={`${item.eventId}-${item.occurredAt}`}
               data-testid="admin-client-error-feedback-card"
-              className="min-w-0 rounded-2xl border border-slate-800 bg-slate-950/60 p-4 [overflow-wrap:anywhere]"
+              className="min-w-0 rounded-2xl border border-slate-800 bg-slate-950/60 p-[12px] [overflow-wrap:anywhere] sm:p-4"
             >
               <div
                 data-testid="admin-client-error-feedback-card-header"
-                className="mb-2 flex min-w-0 flex-wrap items-start justify-between gap-3"
+                className="mb-2 flex min-w-0 flex-wrap items-start justify-between gap-[8px] sm:gap-3"
               >
                 <AdminBadge className={bucketBadgeClass.feedback}>FEEDBACK</AdminBadge>
                 <span className="ml-auto min-w-0 text-caption text-slate-500 [overflow-wrap:anywhere]">
@@ -68,7 +68,7 @@ export default function ClientErrorAdminInsightsRuntime({
               data-testid="admin-client-error-feedback-empty"
               role="status"
               aria-live="polite"
-              className="rounded-2xl border border-dashed border-slate-800 px-4 py-10 text-center text-caption text-slate-500"
+              className="rounded-2xl border border-dashed border-slate-800 px-[12px] py-10 text-center text-caption text-slate-500 sm:px-4"
             >
               최근 피드백이 없습니다.
             </div>
@@ -79,12 +79,12 @@ export default function ClientErrorAdminInsightsRuntime({
       <section
         data-testid="admin-client-error-alerts-section"
         aria-labelledby="admin-client-error-alerts-heading"
-        className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5"
+        className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-[12px] sm:p-4"
       >
-        <div className="mb-4 flex items-center gap-3">
-          <AdminSirenIcon className="h-5 w-5 shrink-0 text-rose-300" />
+        <div className="mb-4 flex min-w-0 flex-col items-start gap-[8px] sm:flex-row sm:items-center sm:gap-3">
+          <AdminSirenIcon className="h-[20px] w-[20px] shrink-0 text-rose-300" />
           <div className="min-w-0">
-            <h3 id="admin-client-error-alerts-heading" className="text-lg font-bold text-white">
+            <h3 id="admin-client-error-alerts-heading" className="text-lg font-bold text-white [overflow-wrap:anywhere]">
               Recent Alerts
             </h3>
             <p className="text-caption text-slate-400 [overflow-wrap:anywhere]">
@@ -103,15 +103,15 @@ export default function ClientErrorAdminInsightsRuntime({
             <div
               key={item.id}
               data-testid="admin-client-error-alert-card"
-              className="min-w-0 rounded-2xl border border-slate-800 bg-slate-950/60 p-4 [overflow-wrap:anywhere]"
+              className="min-w-0 rounded-2xl border border-slate-800 bg-slate-950/60 p-[12px] [overflow-wrap:anywhere] sm:p-4"
             >
               <div
                 data-testid="admin-client-error-alert-card-header"
-                className="mb-2 flex min-w-0 flex-wrap items-start justify-between gap-3"
+                className="mb-2 flex min-w-0 flex-wrap items-start justify-between gap-[8px] sm:gap-3"
               >
                 <div
                   data-testid="admin-client-error-alert-badges"
-                  className="flex min-w-0 max-w-full flex-wrap items-center gap-2"
+                  className="flex min-w-0 max-w-full flex-wrap items-center gap-[8px] sm:gap-2"
                 >
                   <AdminBadge className={bucketBadgeClass[item.bucket]}>{item.bucket.toUpperCase()}</AdminBadge>
                   <AdminBadge className={channelBadgeClass[item.channel]}>{item.channel.toUpperCase()}</AdminBadge>
@@ -136,7 +136,7 @@ export default function ClientErrorAdminInsightsRuntime({
               data-testid="admin-client-error-alerts-empty"
               role="status"
               aria-live="polite"
-              className="rounded-2xl border border-dashed border-slate-800 px-4 py-10 text-center text-caption text-slate-500"
+              className="rounded-2xl border border-dashed border-slate-800 px-[12px] py-10 text-center text-caption text-slate-500 sm:px-4"
             >
               최근 알림 이력이 없습니다.
             </div>

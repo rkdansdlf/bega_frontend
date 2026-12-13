@@ -76,7 +76,7 @@ type SubmitModalDraft = (options: {
   linked: boolean;
   onSubmit: (payload: CheerWritePayload) => Promise<void>;
   onSuccess: () => void;
-}) => Promise<'blank' | 'missing-external-source' | 'submitted'>;
+}) => Promise<'blank' | 'missing-external-source' | 'submitted' | 'too-long'>;
 
 let viteServer: ViteDevServer;
 let CheerWriteModalContent: ComponentType<ModalContentProps>;
@@ -398,6 +398,21 @@ test('blank linked bodies never submit after trimming', async () => {
   });
 
   assert.equal(result, 'blank');
+  assert.equal(submitCalls, 0);
+  assert.equal(successCalls, 0);
+});
+
+test('content beyond the Unicode and UTF-8 limit never reaches submission', async () => {
+  let submitCalls = 0;
+  let successCalls = 0;
+  const result = await submitCheerWriteModalDraft({
+    draft: { content: '😀'.repeat(5_001), files: [], shareMode: 'INTERNAL_REPOST' },
+    linked: false,
+    onSubmit: async () => { submitCalls += 1; },
+    onSuccess: () => { successCalls += 1; },
+  });
+
+  assert.equal(result, 'too-long');
   assert.equal(submitCalls, 0);
   assert.equal(successCalls, 0);
 });

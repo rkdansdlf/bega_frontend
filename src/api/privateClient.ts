@@ -36,11 +36,41 @@ interface PrivateRequestOptions {
   body?: unknown;
   headers?: Record<string, string>;
   method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  onResponseHeaders?: (headers: Headers) => void;
   params?: Record<string, PrivateApiParamValue>;
   signal?: AbortSignal;
   skipAuthSessionHandling?: boolean;
   timeoutMs?: number | null;
 }
+
+interface PrivateRequestTimeout {
+  cleanup: () => void;
+  isTimedOut: () => boolean;
+  signal?: AbortSignal;
+  timeoutMs: number | null;
+}
+
+const waitForPromiseWithAbort = <T>(promise: Promise<T>, signal?: AbortSignal): Promise<T> => {
+  if (!signal) {
+    return promise;
+  }
+  if (signal.aborted) {
+    return Promise.reject(signal.reason);
+  }
+
+  return new Promise<T>((resolve, reject) => {
+    const cleanup = () => signal.removeEventListener('abort', onAbort);
+    const onAbort = () => {
+      cleanup();
+      reject(signal.reason);
+    };
+    signal.addEventListener('abort', onAbort, { once: true });
+    promise.then(
+      (value) => { cleanup(); resolve(value); },
+      (error: unknown) => { cleanup(); reject(error); },
+    );
+  });
+};
 
 const dispatchAuthSessionExpired = (
   detail: Record<string, unknown>,
@@ -58,9 +88,12 @@ const dispatchAuthSessionExpired = (
   window.dispatchEvent(new CustomEvent('auth-session-expired', { detail }));
 };
 
-export const requestPrivateReissue = async (revision = getAuthOperationRevision()): Promise<boolean> => {
+export const requestPrivateReissue = async (
+  revision = getAuthOperationRevision(),
+  signal?: AbortSignal,
+): Promise<boolean> => {
   const { requestAuthReissue } = await import('./authReissue');
-  return requestAuthReissue(revision);
+  return requestAuthReissue(revision, signal);
 };
 
 const privateRequest = async <T>(
@@ -69,10 +102,12 @@ const privateRequest = async <T>(
   hasRetried = false,
   sessionGeneration = getAuthSessionGeneration(),
   operationRevision = getAuthOperationRevision(),
+  timeoutContext?: PrivateRequestTimeout,
 ): Promise<T> => {
-  const timeout = options.timeoutMs === null
+  const ownsTimeout = timeoutContext === undefined;
+  const timeout = timeoutContext ?? (options.timeoutMs === null
     ? { signal: options.signal, timeoutMs: null, cleanup: () => {}, isTimedOut: () => false }
-    : createTimeoutController(options.timeoutMs ?? DEFAULT_API_TIMEOUT_MS, options.signal);
+    : createTimeoutController(options.timeoutMs ?? DEFAULT_API_TIMEOUT_MS, options.signal));
   const method = options.method ?? 'GET';
   const url = buildApiUrl(endpoint, options.params);
   const requestBody = toRequestBody(options.body);
@@ -85,14 +120,28 @@ const privateRequest = async <T>(
       body: requestBody,
       signal: timeout.signal,
     });
+    options.onResponseHeaders?.(response.headers);
     const responseBody = await parseResponseBody(response);
 
     if (response.status === 401 && !hasRetried && !options.skipAuthSessionHandling) {
       try {
-        await requestPrivateReissue(operationRevision);
+        await waitForPromiseWithAbort(requestPrivateReissue(operationRevision, timeout.signal), timeout.signal);
+        if (timeout.signal?.aborted) {
+          throw timeout.signal.reason;
+        }
         assertAuthOperationCurrent(operationRevision);
-        return privateRequest<T>(endpoint, options, true, getAuthSessionGeneration(), operationRevision);
+        return await privateRequest<T>(
+          endpoint,
+          options,
+          true,
+          getAuthSessionGeneration(),
+          operationRevision,
+          timeout,
+        );
       } catch (reissueError) {
+        if (timeout.signal?.aborted) {
+          throw timeout.signal.reason;
+        }
         if (reissueError instanceof AuthOperationSupersededError) throw reissueError;
         assertAuthOperationCurrent(operationRevision);
         dispatchAuthSessionExpired({
@@ -136,7 +185,7 @@ const privateRequest = async <T>(
 
     throw error;
   } finally {
-    timeout.cleanup();
+    if (ownsTimeout) timeout.cleanup();
   }
 };
 

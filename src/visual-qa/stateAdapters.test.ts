@@ -13,6 +13,40 @@ import {
   type ComponentStateAdapterContext,
 } from './stateAdapters';
 
+test('PowerupGameSelector Visual QA adapter is bounded to manual-data-required synthetic states', () => {
+  const componentId = 'src/components/retro/PowerupGameSelector.tsx#PowerupGameSelector';
+  assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('retro.powerup-game-selector'), true);
+
+  const result = resolveComponentStateAdapter('retro.powerup-game-selector', {
+    componentId,
+    states: { data: 'manual-required', interactions: 'default', system: 'online' },
+    variants: {},
+  });
+  assert.equal(result.captureSelector, '[data-testid="retro-powerup-game-selector"]');
+  assert.equal(result.theme, 'dark');
+  assert.equal(typeof result.props.onSelectGame, 'function');
+  assert.equal(result.props.selectedGameId, '');
+
+  for (const interaction of ['hover', 'focus-visible', 'pressed']) {
+    assert.equal(typeof resolveComponentStateAdapter('retro.powerup-game-selector', {
+      componentId,
+      states: { data: 'manual-required', interactions: interaction, system: 'online' },
+      variants: {},
+    }).props.onSelectGame, 'function');
+  }
+
+  assert.throws(() => resolveComponentStateAdapter('retro.powerup-game-selector', {
+    componentId: 'src/components/retro/PowerupGameSelector.tsx#WrongComponent',
+    states: { data: 'manual-required', interactions: 'default', system: 'online' },
+    variants: {},
+  }));
+  assert.throws(() => resolveComponentStateAdapter('retro.powerup-game-selector', {
+    componentId,
+    states: { data: 'populated', interactions: 'default', system: 'online' },
+    variants: {},
+  }));
+});
+
 test('SeatMapLegend resolves its fourteen literal synthetic direct props and fails closed', () => {
   const componentId = 'src/components/stadiumSeatMap/SeatMapLegend.tsx#SeatMapLegend';
   const categories = {
@@ -686,6 +720,9 @@ test('HomeSecondaryPanels adapter binds local widgets, failures, calendar, and c
     interactionTargetId: 'featured-mate',
   });
   assert.equal(populated.captureSelector, '[data-testid="home-secondary-panels"]');
+  assert.match(String(populated.surfaceClassName), /w-\[calc\(100%_\+_3rem\)\]/);
+  assert.match(String(populated.surfaceClassName), /-mx-6/);
+  assert.match(String(populated.surfaceClassName), /min-\[1008px\]:mx-auto/);
   assert.equal(populated.theme, 'light');
   assert.equal(populated.props.loggedIn, true);
   assert.equal((populated.props.featuredMates as Array<{ id: number }>)[0]?.id, 9301);
@@ -924,6 +961,17 @@ test('CheerEdit adapter isolates edit query, permission, and copy-pressure branc
   assert.equal(populated.props.visualQaStateOverride.isError, false);
   assert.equal(populated.props.visualQaStateOverride.hasAccess, true);
   assert.match(populated.props.visualQaStateOverride.content, /긴 한국어/);
+
+  const brokenImage = resolveComponentStateAdapter('cheer.edit', {
+    componentId,
+    states: { data: 'broken-image', permissions: 'user', interactions: 'default', system: 'idle' },
+    variants: { theme: 'light' },
+  });
+  const brokenImageOverride = brokenImage.props.visualQaStateOverride as {
+    existingImages: Array<{ url: string }>;
+  };
+  assert.equal(brokenImageOverride.existingImages.length, 1);
+  assert.equal(brokenImageOverride.existingImages[0].url, 'data:image/png;base64,bm90LXZhbGlk');
 
   const anonymous = resolveComponentStateAdapter('cheer.edit', {
     componentId,
@@ -2281,6 +2329,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'retro.pixel-number',
     'retro.pixel-progress-bar',
     'retro.power-up-inventory',
+    'retro.powerup-game-selector',
     'retro.rank-badge',
     'retro.retro-button',
     'retro.retro-card',
@@ -4430,6 +4479,8 @@ test('cheer runtime adapter composes auth, URL surface, lazy children, and recov
   assert.equal(ready.captureSelector, '[data-testid="cheer-runtime-route"]');
   assert.equal(ready.initialPathname, '/cheer');
   assert.equal(ready.theme, 'dark');
+  assert.match(String(ready.surfaceClassName), /(?:^|\s)w-screen(?:\s|$)/);
+  assert.match(String(ready.surfaceClassName), /(?:^|\s)-mx-6(?:\s|$)/);
   assert.equal((ready.props.visualQaStateOverride as { isLoggedIn: boolean }).isLoggedIn, true);
   assert.equal((ready.props.visualQaStateOverride as { shouldRenderFeedRuntime: boolean }).shouldRenderFeedRuntime, true);
   assert.equal(typeof (ready.props.visualQaStateOverride as { feed: { onRetry: () => void } }).feed.onRetry, 'function');
@@ -5078,6 +5129,24 @@ test('seat view gallery adapter isolates loading, photo, lightbox, and empty act
   assert.deepEqual(loadingOverride.photos, []);
   assert.equal(loading.captureSelector, '[data-testid="seat-view-gallery"]');
   assert.equal(loading.theme, 'dark');
+
+  const brokenImage = resolveComponentStateAdapter('seat-view.gallery', {
+    componentId: 'src/components/SeatViewGallery.tsx#SeatViewGallery',
+    states: { data: 'broken-image', interactions: 'default', permissions: 'anonymous', system: 'online' },
+    variants: { compact: 'compact', presentation: 'gallery', theme: 'dark' },
+  });
+  const brokenImageOverride = brokenImage.props.visualQaStateOverride as {
+    photos: Array<{ photoUrl: string }>;
+  };
+  assert.equal(brokenImageOverride.photos.length, 1);
+  assert.equal(brokenImageOverride.photos[0].photoUrl, 'data:image/png;base64,bm90LXZhbGlk');
+
+  const brokenLightbox = resolveComponentStateAdapter('seat-view.gallery', {
+    componentId: 'src/components/SeatViewGallery.tsx#SeatViewGallery',
+    states: { data: 'broken-image', interactions: 'default', permissions: 'anonymous', system: 'online' },
+    variants: { compact: 'compact', presentation: 'lightbox', theme: 'light' },
+  });
+  assert.ok((brokenLightbox.props.visualQaStateOverride as { lightboxPhoto: unknown }).lightboxPhoto);
 
   const gallery = resolveComponentStateAdapter('seat-view.gallery', {
     componentId: 'src/components/SeatViewGallery.tsx#SeatViewGallery',
@@ -6804,6 +6873,15 @@ test('admin seat-views panel adapter covers filters, list pressure, lifecycle, a
       });
       const seatViews = result.props.seatViews as unknown[];
       assert.equal(seatViews.length, data === 'empty' ? 0 : data === 'maximum-supported' ? 50 : 1);
+      const page = result.props.seatViewsPage as {
+        content: unknown[];
+        totalElements: number;
+        totalPages: number;
+      } | undefined;
+      assert.ok(page, `seatViewsPage is required for ${data}`);
+      assert.equal(page.content.length, seatViews.length);
+      assert.equal(page.totalElements, seatViews.length);
+      assert.equal(page.totalPages, seatViews.length === 0 ? 0 : 1);
       assert.equal(
         (result.props.seatViewFilters as { moderationStatus: string }).moderationStatus,
         filters === 'active' ? 'PENDING' : 'all',
@@ -6906,6 +6984,8 @@ test('admin stadiums panel adapter covers selection, lifecycle, place pressure, 
   assert.equal(base.props.selectedStadiumId, 'MOCK_STADIUM_1');
   assert.equal(base.props.stadiumsLoading, false);
   assert.equal(base.props.placesLoading, false);
+  assert.equal(base.props.stadiumsError, null);
+  assert.equal(base.props.placesError, null);
   assert.equal(base.props.stadiumError, null);
   assert.equal(typeof base.props.openCreateDialog, 'function');
   assert.equal(base.captureSelector, '[data-testid="admin-stadiums-panel"]');
@@ -6921,7 +7001,9 @@ test('admin stadiums panel adapter covers selection, lifecycle, place pressure, 
       });
       const places = result.props.places as unknown[];
       assert.equal(places.length, data === 'empty' ? 0 : data === 'maximum-supported' ? 50 : 1);
-      assert.equal(result.props.stadiumError === null, system === 'idle');
+      assert.equal(result.props.stadiumError, null);
+      assert.equal(result.props.stadiumsError, null);
+      assert.equal(Boolean(result.props.placesError), system === 'panel-error');
     }
   }
 
@@ -6938,6 +7020,8 @@ test('admin stadiums panel adapter covers selection, lifecycle, place pressure, 
     });
     assert.equal(unselected.props.selectedStadiumId, '');
     assert.deepEqual(unselected.props.places, []);
+    assert.equal(Boolean(unselected.props.stadiumsError), system === 'panel-error');
+    assert.equal(unselected.props.placesError, null);
   }
 
   const stadiumsLoading = resolveComponentStateAdapter('admin.stadiums-panel', {
@@ -6952,6 +7036,7 @@ test('admin stadiums panel adapter covers selection, lifecycle, place pressure, 
   });
   assert.equal(stadiumsLoading.props.stadiumsLoading, true);
   assert.equal(stadiumsLoading.props.placesLoading, false);
+  assert.equal(stadiumsLoading.props.stadiumsError, null);
 
   const placesLoading = resolveComponentStateAdapter('admin.stadiums-panel', {
     componentId,
@@ -6965,6 +7050,7 @@ test('admin stadiums panel adapter covers selection, lifecycle, place pressure, 
   });
   assert.equal(placesLoading.props.stadiumsLoading, false);
   assert.equal(placesLoading.props.placesLoading, true);
+  assert.equal(placesLoading.props.placesError, null);
 
   const interactionTargets = {
     hover: ['add', 'row', 'edit', 'delete'],
@@ -7055,6 +7141,8 @@ test('admin stadiums runtime adapter covers panel lifecycle and every lazy dialo
   assert.equal(baseState.dialogPhase, 'closed');
   assert.equal((baseState.stadiums as unknown[]).length, 1);
   assert.equal((baseState.places as unknown[]).length, 1);
+  assert.equal(baseState.stadiumsError, null);
+  assert.equal(baseState.placesError, null);
   assert.equal(baseState.selectedStadiumId, 'MOCK_STADIUM_1');
   assert.equal(typeof (base.props.visualQaRenderers as Record<string, unknown>).panel, 'function');
 
@@ -7077,6 +7165,8 @@ test('admin stadiums runtime adapter covers panel lifecycle and every lazy dialo
   assert.equal(fallbackState.panelPhase, 'fallback');
   assert.deepEqual(fallbackState.stadiums, []);
   assert.deepEqual(fallbackState.places, []);
+  assert.equal(fallbackState.stadiumsError, null);
+  assert.equal(fallbackState.placesError, null);
 
   for (const [dialogPhase, expected] of Object.entries({
     'create-fallback': { phase: 'fallback', mode: 'create' },
@@ -8320,6 +8410,22 @@ test('app routes adapter renders the public Home route without inventing route-o
   assert.equal(home.semanticHost, 'suspense');
   assert.equal(home.theme, 'dark');
   assert.equal(home.harnessAuthState, undefined);
+});
+
+test('app routes adapter renders the account recovery path with a synthetic no-token fixture', () => {
+  const recovery = resolveComponentStateAdapter('app.routes', {
+    componentId: 'src/components/AppRoutes.tsx#AppRoutes',
+    states: { data: 'single' },
+    variants: { route: 'account-recovery', theme: 'light' },
+  });
+
+  assert.deepEqual(recovery.props, {});
+  assert.equal(recovery.captureSelector, '[data-testid="auth-shell"]');
+  assert.equal(recovery.expectedPathname, '/account/deletion/recovery');
+  assert.equal(recovery.initialPathname, '/account/deletion/recovery');
+  assert.equal(recovery.expectedSearch, '');
+  assert.equal(recovery.semanticHost, 'suspense');
+  assert.equal(recovery.harnessAuthState, undefined);
 });
 
 test('navbar shell adapter maps permission, menu, route, badge, scroll, and theme branches', () => {
@@ -10446,6 +10552,9 @@ test('ui-kit-preview-scenarios pin both themes and validate every toggle interac
   assert.equal(light.theme, 'light');
   assert.equal(light.captureSelector, '[data-testid="ui-kit-preview"]');
   assert.match(light.surfaceClassName ?? '', /max-w-\[1024px\]/);
+  assert.match(String(light.surfaceClassName), /w-\[calc\(100%_\+_3rem\)\]/);
+  assert.match(String(light.surfaceClassName), /-mx-6/);
+  assert.match(String(light.surfaceClassName), /min-\[1072px\]:mx-auto/);
 
   const darkToLight = resolveComponentStateAdapter('ui.ui-kit-preview', {
     componentId: 'src/components/ui/UIKitPreview.tsx#UIKitPreview',
@@ -10593,7 +10702,7 @@ test('the base skeleton adapter gives the otherwise size-less primitive a visibl
   const grid = resolveComponentStateAdapter('ui.skeleton.loading', {
     componentId: 'src/components/ui/skeleton.tsx#Skeleton',
     states: { data: 'loading' },
-    variants: { usage: 'usage-56546e2d7373' },
+    variants: { usage: 'usage-43c068675605' },
   });
   assert.match(grid.surfaceClassName ?? '', /grid-cols-2/);
 
@@ -12275,6 +12384,10 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
     scenarioKey: 'selected:recruiting:all:light',
   });
   assert.equal(status.captureSelector, '[data-testid="mate-status-tabs"]');
+  assert.match(String(status.surfaceClassName), /w-\[calc\(100%_\+_3rem\)\]/);
+  assert.match(String(status.surfaceClassName), /max-w-\[320px\]/);
+  assert.match(String(status.surfaceClassName), /-mx-6/);
+  assert.match(String(status.surfaceClassName), /min-\[368px\]:mx-auto/);
 
   const sort = resolveComponentStateAdapter('mate.sort-dropdown', {
     componentId: 'src/components/MateSortDropdown.tsx#MateSortDropdown',
@@ -12359,6 +12472,9 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   });
   assert.equal(partyCompact.captureSelector, '[data-testid="mate-party-compact"]');
   assert.equal(partyCompact.theme, 'light');
+  assert.equal((partyCompact.props.party as { status: string }).status, 'SELLING');
+  assert.equal((partyCompact.props.party as { favorited: boolean }).favorited, false);
+  assert.equal((partyCompact.props.party as { maxParticipants: number }).maxParticipants, 4);
 
   const partyCard = resolveComponentStateAdapter('mate.party-card', {
     componentId: 'src/components/MatePartyCard.tsx#$default',

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import baseballLogo from '../assets/d8ca714d95aedcc16fe63c80cbc299c6e3858c70.png';
 
-const footerLinkClass = 'inline-flex min-h-11 min-w-11 items-center py-2 hover:text-primary dark:hover:text-white';
+const footerLinkClass = 'inline-flex min-h-11 min-w-11 items-center break-keep py-2 hover:text-primary dark:hover:text-white';
 
 export default function Footer() {
   return (
@@ -21,7 +21,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-6 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-6">
           <div>
             <h4 className="mb-2 text-base font-bold">서비스</h4>
             <ul className="space-y-1 text-body text-zinc-600 dark:text-white">
@@ -77,7 +77,7 @@ export default function Footer() {
               </li>
             </ul>
           </div>
-          <div className="col-span-2 md:col-span-1">
+          <div className="col-span-full md:col-span-1">
             <h4 className="mb-2 text-base font-bold">고객센터</h4>
             <ul className="space-y-1 text-body text-zinc-600 dark:text-white">
               <li>

@@ -447,9 +447,11 @@ test('loads React Query only for the authenticated /mate runtime', () => {
 
 test('keeps the /mate guest LCP heading on a native font without adding a global utility', () => {
   assert.ok(tailwindConfigSource.includes("native: ['system-ui', '-apple-system', 'BlinkMacSystemFont', '\"Segoe UI\"', 'sans-serif']"));
-  assert.match(
-    matePageSource,
-    /className="text-2xl font-black tracking-tight text-foreground sm:text-3xl"/,
+  const mateGuestHeadingClasses = matePageSource.match(/<h1\b[\s\S]*?\bclassName="([^"]+)"/)?.[1].split(/\s+/) ?? [];
+  assert.ok(
+    ['text-2xl', 'font-black', 'tracking-tight', 'text-foreground', 'sm:text-3xl']
+      .every((className) => mateGuestHeadingClasses.includes(className)),
+    'mate guest heading retains its responsive typography classes',
   );
   assert.match(matePageSource, /fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'/);
   assert.doesNotMatch(matePageSource, /font-native/);

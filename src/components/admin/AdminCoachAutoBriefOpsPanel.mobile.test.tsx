@@ -88,6 +88,17 @@ const renderPanel = (options: RenderPanelOptions = {}) => {
   }));
 };
 
+test('custom window companions mirror actual dates including cleared values without replacing native inputs', () => {
+  const html = renderPanel({ selectedWindow: 'custom', startDate: '2099-02-04', endDate: '2099-02-06' });
+  assert.match(html, /data-testid="admin-ai-auto-brief-window-value"[^>]+aria-hidden="true"[^>]*>현재 선택: custom</);
+  assert.match(html, /data-testid="admin-ai-auto-brief-start-date-value"[^>]+aria-hidden="true"[^>]*>2099-02-04</);
+  assert.match(html, /data-testid="admin-ai-auto-brief-end-date-value"[^>]+aria-hidden="true"[^>]*>2099-02-06</);
+  assert.match(html, /data-testid="admin-ai-auto-brief-start-date"[^>]+type="date"[^>]+value="2099-02-04"/);
+  const empty = renderPanel({ selectedWindow: 'custom', startDate: '', endDate: '' });
+  assert.equal((empty.match(/>날짜 미선택</g) ?? []).length, 2);
+  assert.match(empty, /data-testid="admin-ai-auto-brief-apply-custom"[^>]+disabled/);
+});
+
 test('coach auto brief ops panel contains loading, error, custom dates, and icon actions on mobile', () => {
   const pressureError = `OPS-ERROR-${'E'.repeat(260)}`;
   const html = renderPanel({
@@ -109,6 +120,61 @@ test('coach auto brief ops panel contains loading, error, custom dates, and icon
   assert.match(html, /data-testid="admin-ai-auto-brief-end-date"[^>]+min-w-0[^>]+w-full/);
   assert.match(html, /data-testid="admin-ai-auto-brief-error"[^>]+role="alert"[^>]+overflow-wrap:anywhere/);
   assert.match(html, new RegExp(pressureError));
+});
+
+test('coach auto brief ops panel keeps unknown health separate from a successful empty response', () => {
+  const countIds = [
+    'admin-ai-auto-brief-count-unresolved',
+    'admin-ai-auto-brief-count-selected',
+    'admin-ai-auto-brief-count-failed-locked',
+    'admin-ai-auto-brief-count-pending-wait',
+    'admin-ai-auto-brief-count-insufficient',
+  ];
+  const loading = renderPanel({ health: null, loading: true });
+  assert.match(loading, /data-testid="admin-ai-auto-brief-unresolved-loading"[^>]+role="status"/);
+  assert.doesNotMatch(loading, /data-testid="admin-ai-auto-brief-unresolved-empty"/);
+  for (const id of countIds) {
+    assert.match(loading, new RegExp(`data-testid="${id}"[^>]*>(?:<span[^>]*>)?—(?:<\/span>)?<`));
+  }
+
+  const failed = renderPanel({ health: null, loading: false, error: '합성 조회 실패' });
+  assert.match(failed, /data-testid="admin-ai-auto-brief-unresolved-error"[^>]+role="status"/);
+  assert.doesNotMatch(failed, /data-testid="admin-ai-auto-brief-unresolved-empty"/);
+  for (const id of countIds) {
+    assert.match(failed, new RegExp(`data-testid="${id}"[^>]*>(?:<span[^>]*>)?—(?:<\/span>)?<`));
+  }
+
+  const successfulEmpty = renderPanel({ health: buildHealth(), loading: false, error: null });
+  assert.match(successfulEmpty, /data-testid="admin-ai-auto-brief-unresolved-empty"/);
+  for (const [id, expected] of countIds.map((countId) => [
+    countId,
+    countId === 'admin-ai-auto-brief-count-selected' ? '1' : '0',
+  ] as const)) {
+    assert.match(successfulEmpty, new RegExp(`data-testid="${id}"[^>]*>(?:<span[^>]*>)?${expected}(?:<\/span>)?<`));
+  }
+});
+
+test('coach auto brief summary labels keep preferred breaks without changing status copy', () => {
+  const html = renderPanel();
+  const expectedLabels = [
+    ['Unre<wbr/>solved', 'Unresolved'],
+    ['FAILED_<wbr/>LOCKED', 'FAILED_LOCKED'],
+    ['PENDING_<wbr/>WAIT', 'PENDING_WAIT'],
+    ['Insuf<wbr/>ficient', 'Insufficient'],
+  ] as const;
+
+  for (const [preferredBreak, originalLabel] of expectedLabels) {
+    assert.ok(html.includes(preferredBreak), `expected ${originalLabel} to expose its preferred break`);
+    assert.ok(html.replace(/<wbr\s*\/?>/g, '').includes(originalLabel));
+  }
+});
+
+test('coach auto brief gate explanation reserves the fixed chatbot launcher area on desktop', () => {
+  const html = renderPanel();
+  const explanation = html.match(/<p[^>]*data-testid="admin-ai-auto-brief-gate-explanation"[^>]*>/)?.[0];
+
+  assert.ok(explanation, 'expected the gate explanation paragraph to be targetable');
+  assert.match(explanation ?? '', /lg:pr-\[5\.75rem\]/);
 });
 
 test('coach auto brief ops panel bounds maximum inventories and unbroken operational copy', () => {

@@ -19,6 +19,7 @@ import {
   SeatViewCandidate,
 } from '../types/diary';
 import { formatDateString } from '../utils/diary';
+import { diaryDeleteErrorMessage, diaryUpdateErrorMessage } from '../utils/diaryDeleteError';
 import { createInitialDiaryFormData, useDiaryForm } from './useDiaryForm';
 import { toast } from 'sonner';
 import { useConfirmDialog } from '../components/contexts/ConfirmDialogContext';
@@ -417,10 +418,10 @@ export const useDiaryView = (
       toast.success('다이어리가 수정되었습니다!');
       setIsEditMode(false);
     },
-    onError: (_error, _variables, mutationContext) => {
+    onError: (error, _variables, mutationContext) => {
       if (mutationContext?.viewerScope
         && isViewerQueryScopeCurrent(mutationContext.viewerScope)) {
-        toast.error('다이어리 수정에 실패했습니다.');
+        toast.error(diaryUpdateErrorMessage(error));
       }
     },
   });
@@ -443,10 +444,10 @@ export const useDiaryView = (
       setIsEditMode(false);
       resetForm();
     },
-    onError: (_error, _variables, mutationContext) => {
+    onError: (error, _variables, mutationContext) => {
       if (mutationContext?.viewerScope
         && isViewerQueryScopeCurrent(mutationContext.viewerScope)) {
-        toast.error('다이어리 삭제에 실패했습니다.');
+        toast.error(diaryDeleteErrorMessage(error));
       }
     },
   });

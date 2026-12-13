@@ -91,6 +91,8 @@ test('report summary counts severities, types, and affected scenarios', () => {
     baseUrl: 'http://127.0.0.1:5180',
     routes: ['/home'],
     viewports: [{ width: 390, height: 844 }, { width: 768, height: 1024 }],
+    themes: ['light', 'dark'],
+    rootFontSizes: [16, 32],
     states: [{ id: 'public-mobile-menu', name: '공개 모바일 메뉴', route: '/home' }],
     scenarios: [
       {
@@ -109,6 +111,8 @@ test('report summary counts severities, types, and affected scenarios', () => {
   assert.deepEqual(report.coverage.states, [
     { id: 'public-mobile-menu', name: '공개 모바일 메뉴', route: '/home' },
   ]);
+  assert.deepEqual(report.coverage.themes, ['light', 'dark']);
+  assert.deepEqual(report.coverage.rootFontSizes, [16, 32]);
   assert.deepEqual(report.summary, {
     scenarios: 2,
     affectedScenarios: 1,
@@ -127,8 +131,11 @@ test('HTML report is self-contained, escaped, and links only captured problem sc
     generatedAt: '2026-08-09T00:00:00.000Z',
     scenarios: [{
       route: '/<unsafe>',
+      actualPath: '/<destination>',
       state: { id: 'unsafe-state', name: '<열린 메뉴>' },
       viewport: { width: 390, height: 844 },
+      theme: 'dark',
+      rootFontSize: 32,
       status: 'issues',
       screenshot: 'screenshots/unsafe-390.png',
       issues: [{
@@ -148,7 +155,9 @@ test('HTML report is self-contained, escaped, and links only captured problem sc
   const html = renderHtmlReport(report);
   assert.match(html, /<!doctype html>/i);
   assert.match(html, /&lt;unsafe&gt;/);
+  assert.match(html, /Reached path: <code>\/&lt;destination&gt;<\/code>/);
   assert.match(html, /&lt;열린 메뉴&gt;/);
+  assert.match(html, /dark · 32px/);
   assert.doesNotMatch(html, /<잘림>/);
   assert.match(html, /screenshots\/unsafe-390\.png/);
   assert.match(html, /content-clipping/);

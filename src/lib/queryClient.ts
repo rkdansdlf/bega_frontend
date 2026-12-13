@@ -3,6 +3,8 @@ import {
   registerSessionScopedQueryCleanup,
   registerUserProfileQueryPrimer,
 } from './queryClientRegistry';
+import { useCheerRecentSearchStore } from '../store/cheerRecentSearchStore';
+import { useMateRecentSearchStore } from '../store/mateRecentSearchStore';
 import { useNotificationStore } from '../store/notificationStore';
 import { SESSION_SCOPED_QUERY_KEY_ROOTS } from '../utils/privateQueryKeys';
 
@@ -57,6 +59,8 @@ export const clearSessionScopedQueries = () => {
     queryClient.removeQueries({ queryKey });
   }
   useNotificationStore.getState().reset();
+  useMateRecentSearchStore.getState().clearRecentSearches();
+  useCheerRecentSearchStore.getState().clearRecentSearches();
 };
 
 registerSessionScopedQueryCleanup(clearSessionScopedQueries);

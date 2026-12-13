@@ -1,37 +1,70 @@
-export type TimedMapEntry<T> = {
+type TimedMapEntry<T> = {
   data: T;
-  updatedAt: number;
+  storedAt: number;
 };
 
-const removeExpiredEntries = <K, T>(
-  entries: Map<K, TimedMapEntry<T>>,
-  now: number,
-  ttlMs: number,
-) => {
-  entries.forEach((entry, key) => {
-    if (now - entry.updatedAt > ttlMs) {
-      entries.delete(key);
+const monotonicNow = () => {
+  const value = globalThis.performance?.now?.();
+  return Number.isFinite(value) ? value : Date.now();
+};
+
+export function createTimedMap<K, T>(ttlMs: number) {
+  const entries = new Map<K, TimedMapEntry<T>>();
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let scheduledExpiry = Infinity;
+
+  const cancelTimer = () => {
+    if (timer !== undefined) clearTimeout(timer);
+    timer = undefined;
+    scheduledExpiry = Infinity;
+  };
+
+  const prune = (now: number) => {
+    let nextExpiry = Infinity;
+    for (const [key, entry] of entries) {
+      const ageMs = now - entry.storedAt;
+      if (ageMs < 0 || ageMs >= ttlMs) {
+        entries.delete(key);
+      } else {
+        nextExpiry = Math.min(nextExpiry, entry.storedAt + ttlMs);
+      }
     }
-  });
-};
 
-export const readTimedMapValue = <K, T>(
-  entries: Map<K, TimedMapEntry<T>>,
-  key: K,
-  now: number,
-  ttlMs: number,
-): T | null => {
-  removeExpiredEntries(entries, now, ttlMs);
-  return entries.get(key)?.data ?? null;
-};
+    if (nextExpiry === scheduledExpiry) return;
+    cancelTimer();
+    if (nextExpiry === Infinity) return;
 
-export const writeTimedMapValue = <K, T>(
-  entries: Map<K, TimedMapEntry<T>>,
-  key: K,
-  data: T,
-  now: number,
-  ttlMs: number,
-) => {
-  removeExpiredEntries(entries, now, ttlMs);
-  entries.set(key, { data, updatedAt: now });
-};
+    scheduledExpiry = nextExpiry;
+    timer = setTimeout(() => {
+      timer = undefined;
+      scheduledExpiry = Infinity;
+      prune(monotonicNow());
+    }, nextExpiry - now);
+    if (typeof timer === 'object') timer.unref();
+  };
+
+  return {
+    get size() {
+      return entries.size;
+    },
+    get(key: K): T | undefined {
+      prune(monotonicNow());
+      return entries.get(key)?.data;
+    },
+    set(key: K, data: T) {
+      const now = monotonicNow();
+      entries.set(key, { data, storedAt: now });
+      prune(now);
+    },
+    deleteWhere(matches: (key: K) => boolean) {
+      for (const key of entries.keys()) {
+        if (matches(key)) entries.delete(key);
+      }
+      prune(monotonicNow());
+    },
+    clear() {
+      entries.clear();
+      cancelTimer();
+    },
+  };
+}

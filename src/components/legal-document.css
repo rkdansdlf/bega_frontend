@@ -1,0 +1,6 @@
+@media (max-width: 639px) {
+  .legal-document-content ul,
+  .legal-document-content ol {
+    padding-left: 24px;
+  }
+}

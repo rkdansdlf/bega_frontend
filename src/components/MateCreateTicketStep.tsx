@@ -166,7 +166,7 @@ export default function MateCreateTicketStep({
             onClick={retry}
             disabled={isScanning}
             data-testid="mate-create-ticket-retry"
-            className="min-h-11 w-full sm:w-auto"
+            className="!min-h-11 w-full sm:w-auto"
           >
             다시 시도
           </Button>

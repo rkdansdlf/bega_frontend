@@ -1,7 +1,10 @@
 import { useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { confirmOAuthEmailChallengeFromSearch } from '../utils/oauthEmailChallenge';
+import {
+  confirmOAuthEmailChallengeFromLocation,
+  removeOAuthEmailChallengeTokenFromLocation,
+} from '../utils/oauthEmailChallenge';
 import AuthLayout from './auth/AuthLayout';
 import { AuthHeader, AuthStatusPanel } from './ui/auth-primitives';
 import { Button } from './ui/button';
@@ -20,56 +23,136 @@ interface OAuthEmailChallengeConfirmProps {
 export default function OAuthEmailChallengeConfirm(props: OAuthEmailChallengeConfirmProps) {
   const location = useLocation();
   const navigate = useNavigate();
-  const hasStarted = useRef(false);
+  const safeLocation = removeOAuthEmailChallengeTokenFromLocation(location.search, location.hash);
+  const routeKey = `${location.pathname}${safeLocation.search}${safeLocation.hash}`;
+  const pendingTokenRef = useRef<string | null>(null);
+  const inFlightRef = useRef<string | null>(null);
+  const activeRouteKeyRef = useRef(routeKey);
+  const startedRouteKeyRef = useRef<string | null>(null);
+  const mountedRef = useRef(true);
   const [livePhase, setPhase] = useState<ConfirmationPhase>('confirming');
   const [liveError, setError] = useState<string | null>(null);
+  const [canRetry, setCanRetry] = useState(false);
   const visualQaStateOverride = import.meta.env?.PROD === true
     ? undefined
     : props.visualQaStateOverride;
   const phase = visualQaStateOverride?.phase ?? livePhase;
   const error = visualQaStateOverride?.error ?? liveError;
 
+  activeRouteKeyRef.current = routeKey;
+
+  const runConfirmation = async (token: string, requestRouteKey: string) => {
+    if (
+      !mountedRef.current
+      || inFlightRef.current === requestRouteKey
+      || activeRouteKeyRef.current !== requestRouteKey
+    ) {
+      return;
+    }
+
+    inFlightRef.current = requestRouteKey;
+    setCanRetry(false);
+    setError(null);
+    setPhase('confirming');
+    try {
+      const { confirmOAuthEmailChallenge } = await import('../api/authPublic');
+      await confirmOAuthEmailChallenge(token);
+      if (mountedRef.current && activeRouteKeyRef.current === requestRouteKey) {
+        pendingTokenRef.current = null;
+        setPhase('verified');
+      }
+    } catch (confirmationError: unknown) {
+      if (!mountedRef.current || activeRouteKeyRef.current !== requestRouteKey) {
+        return;
+      }
+
+      const { parseError } = await import('../utils/errorUtils');
+      const parsed = parseError(confirmationError);
+      if (parsed.responseCode === 'OAUTH_EMAIL_CHALLENGE_EXPIRED') {
+        pendingTokenRef.current = null;
+        setPhase('expired');
+        return;
+      }
+
+      const { isRetryableOAuthEmailChallengeError } = await import('../utils/oauthEmailChallengeRetry');
+      const retryable = isRetryableOAuthEmailChallengeError(confirmationError);
+      if (!retryable) {
+        pendingTokenRef.current = null;
+      }
+      setCanRetry(retryable);
+      setError(parsed.message || '이메일 확인을 완료하지 못했습니다.');
+      setPhase('error');
+    } finally {
+      if (inFlightRef.current === requestRouteKey) {
+        inFlightRef.current = null;
+      }
+    }
+  };
+
+  useLayoutEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      queueMicrotask(() => {
+        if (mountedRef.current) {
+          return;
+        }
+        pendingTokenRef.current = null;
+        inFlightRef.current = null;
+        activeRouteKeyRef.current = '';
+      });
+    };
+  }, []);
+
   useLayoutEffect(() => {
     if (visualQaStateOverride) {
       return;
     }
 
-    if (hasStarted.current) {
+    if (startedRouteKeyRef.current === routeKey) {
       return;
     }
-    hasStarted.current = true;
+    pendingTokenRef.current = null;
+    activeRouteKeyRef.current = routeKey;
+    startedRouteKeyRef.current = routeKey;
+    setCanRetry(false);
+    setError(null);
+    setPhase('confirming');
 
-    void confirmOAuthEmailChallengeFromSearch(
+    void confirmOAuthEmailChallengeFromLocation(
       location.search,
-      (nextSearch) => {
-        const safeUrl = `${location.pathname}${nextSearch}${location.hash}`;
+      location.hash,
+      (nextLocation) => {
+        const safeUrl = `${location.pathname}${nextLocation.search}${nextLocation.hash}`;
         window.history.replaceState(window.history.state, '', safeUrl);
+        navigate(safeUrl, { replace: true, state: location.state });
       },
       async (token) => {
-        const { confirmOAuthEmailChallenge } = await import('../api/authPublic');
-        return confirmOAuthEmailChallenge(token);
+        pendingTokenRef.current = token;
+        await runConfirmation(token, routeKey);
       },
-    )
-      .then(() => setPhase('verified'))
-      .catch(async (confirmationError: unknown) => {
-        const { parseError } = await import('../utils/errorUtils');
-        const parsed = parseError(confirmationError);
-        if (parsed.responseCode === 'OAUTH_EMAIL_CHALLENGE_EXPIRED') {
-          setPhase('expired');
-          return;
-        }
-
-        setError(parsed.message || '이메일 확인을 완료하지 못했습니다.');
-        setPhase('error');
-      });
-  }, [location.hash, location.pathname, location.search, visualQaStateOverride]);
+    ).catch(async (confirmationError: unknown) => {
+      if (
+        !mountedRef.current
+        || activeRouteKeyRef.current !== routeKey
+        || pendingTokenRef.current
+      ) {
+        return;
+      }
+      const { parseError } = await import('../utils/errorUtils');
+      const parsed = parseError(confirmationError);
+      setError(parsed.message || '이메일 확인을 완료하지 못했습니다.');
+      setPhase('error');
+    });
+  }, [routeKey, visualQaStateOverride]);
 
   return (
     <AuthLayout showHomeButton={true}>
       <div className="space-y-6" data-testid="oauth-email-confirm-page">
         <AuthHeader
+          className="oauth-email-confirm-header"
           title="이메일 확인"
-          description="소셜 가입에 사용할 이메일을 안전하게 확인합니다."
+          description="소셜 가입 이메일을 안전하게 확인합니다."
         />
 
         {phase === 'confirming' ? (
@@ -108,13 +191,35 @@ export default function OAuthEmailChallengeConfirm(props: OAuthEmailChallengeCon
           </AuthStatusPanel>
         ) : null}
 
+        {phase === 'error' && canRetry && pendingTokenRef.current ? (
+          <Button
+            type="button"
+            variant="brand"
+            size="touchLg"
+            className="w-full"
+            disabled={inFlightRef.current === routeKey}
+            onClick={() => {
+              const token = pendingTokenRef.current;
+              if (token) {
+                void runConfirmation(token, routeKey);
+              }
+            }}
+            data-testid="oauth-email-confirm-retry"
+          >
+            다시 시도
+          </Button>
+        ) : null}
+
         {phase !== 'confirming' ? (
           <Button
             type="button"
             variant="brand"
             size="touchLg"
             className="w-full"
-            onClick={() => navigate('/login', { replace: true })}
+            onClick={() => {
+              pendingTokenRef.current = null;
+              navigate('/login', { replace: true });
+            }}
             data-testid="oauth-email-confirm-return-login"
           >
             로그인으로 돌아가기

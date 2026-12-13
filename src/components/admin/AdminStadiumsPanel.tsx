@@ -33,9 +33,11 @@ interface StadiumDto {
 
 interface AdminStadiumsPanelProps {
   stadiumError: string | null;
+  stadiumsError: string | null;
   selectedStadiumId: string;
   stadiumsLoading: boolean;
   stadiums: StadiumDto[];
+  placesError: string | null;
   placesLoading: boolean;
   places: Place[];
   setSelectedStadiumId: (stadiumId: string) => void;
@@ -49,14 +51,16 @@ export type AdminStadiumsPanelVisualQaStateOverride = {
   interactive: boolean;
 };
 
-const stadiumSelectClassName = `${adminNativeSelectClassName} min-h-11 sm:min-h-9`;
-const stadiumRowActionClassName = 'min-h-11 min-w-11 sm:min-h-8 sm:min-w-8';
+const stadiumSelectClassName = `${adminNativeSelectClassName} min-h-11`;
+const stadiumRowActionClassName = 'min-h-11 min-w-11 sm:!min-h-11';
 
 export function AdminStadiumsPanel({
   stadiumError,
+  stadiumsError,
   selectedStadiumId,
   stadiumsLoading,
   stadiums,
+  placesError,
   placesLoading,
   places,
   setSelectedStadiumId,
@@ -88,7 +92,7 @@ export function AdminStadiumsPanel({
     <div data-testid="admin-stadiums-panel" className="min-w-0 px-1">
       {stadiumError && (
         <div
-          className="mb-4 line-clamp-3 rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-caption text-red-300 [overflow-wrap:anywhere]"
+          className="mb-4 max-w-full rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-caption text-red-300 break-keep [overflow-wrap:anywhere]"
           role="alert"
           title={stadiumError}
         >
@@ -104,12 +108,18 @@ export function AdminStadiumsPanel({
             data-testid="admin-stadium-select-trigger"
             value={effectiveSelectedStadiumId}
             onChange={(e) => selectStadium(e.target.value)}
-            disabled={stadiumsLoading}
+            disabled={stadiumsLoading || Boolean(stadiumsError) || stadiums.length === 0}
             className={stadiumSelectClassName}
           >
             {!effectiveSelectedStadiumId && (
               <option value="">
-                {stadiumsLoading ? '로딩 중...' : '구장을 선택하세요'}
+                {stadiumsLoading
+                  ? '로딩 중...'
+                  : stadiumsError
+                    ? '조회 실패'
+                    : stadiums.length === 0
+                      ? '등록된 구장이 없습니다.'
+                      : '구장을 선택하세요'}
               </option>
             )}
             {stadiums.map((stadium) => (
@@ -124,7 +134,7 @@ export function AdminStadiumsPanel({
           onClick={openCreateDialog}
           data-testid="admin-stadium-add-place"
           disabled={!effectiveSelectedStadiumId}
-          className="min-h-11 w-full rounded-xl bg-amber-500 text-slate-950 shadow-sm hover:bg-amber-400 disabled:bg-slate-700 disabled:text-slate-500 sm:min-h-9 sm:w-auto"
+          className="min-h-11 w-full rounded-xl bg-amber-500 text-slate-950 shadow-sm hover:bg-amber-400 disabled:bg-slate-700 disabled:text-slate-500 sm:w-auto sm:!min-h-11"
         >
           <AdminPlusIcon className="mr-2 h-4 w-4" />
           장소 추가
@@ -138,7 +148,7 @@ export function AdminStadiumsPanel({
       >
         {stadiumsLoading ? (
           <div
-            className="flex min-h-40 items-center justify-center gap-3 px-4 text-center text-slate-500"
+            className="flex min-h-40 items-center justify-center gap-3 px-4 text-center text-slate-500 max-[360px]:flex-col"
             role="status"
             aria-live="polite"
           >
@@ -146,11 +156,11 @@ export function AdminStadiumsPanel({
               className="h-8 w-8 shrink-0 animate-spin rounded-full border-2 border-amber-500 border-t-transparent motion-reduce:animate-none"
               aria-hidden="true"
             />
-            구장 목록 로딩 중...
+            <span className="min-w-0 break-keep">구장 목록 로딩 중...</span>
           </div>
         ) : placesLoading ? (
           <div
-            className="flex min-h-40 items-center justify-center gap-3 px-4 text-center text-slate-500"
+            className="flex min-h-40 items-center justify-center gap-3 px-4 text-center text-slate-500 max-[360px]:flex-col"
             role="status"
             aria-live="polite"
           >
@@ -158,11 +168,33 @@ export function AdminStadiumsPanel({
               className="h-8 w-8 shrink-0 animate-spin rounded-full border-2 border-amber-500 border-t-transparent motion-reduce:animate-none"
               aria-hidden="true"
             />
-            장소 목록 로딩 중...
+            <span className="min-w-0 break-keep">장소 목록 로딩 중...</span>
+          </div>
+        ) : stadiumsError ? (
+          <div
+            className="flex min-h-40 items-center justify-center px-4 text-center text-red-300 break-keep [overflow-wrap:anywhere]"
+            role="alert"
+          >
+            {stadiumsError}
+          </div>
+        ) : stadiums.length === 0 ? (
+          <div
+            className="flex min-h-40 flex-col items-center justify-center px-4 text-center text-slate-500 break-keep [overflow-wrap:anywhere]"
+            role="status"
+          >
+            <AdminMapPinIcon className="mb-3 h-12 w-12 opacity-30" />
+            등록된 구장이 없습니다.
+          </div>
+        ) : placesError ? (
+          <div
+            className="flex min-h-40 items-center justify-center px-4 text-center text-red-300 break-keep [overflow-wrap:anywhere]"
+            role="alert"
+          >
+            {placesError}
           </div>
         ) : places.length === 0 ? (
           <div
-            className="flex min-h-40 flex-col items-center justify-center px-4 text-center text-slate-500"
+            className="flex min-h-40 flex-col items-center justify-center px-4 text-center text-slate-500 break-keep [overflow-wrap:anywhere]"
             role="status"
           >
             <AdminMapPinIcon className="mb-3 h-12 w-12 opacity-30" />

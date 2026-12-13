@@ -9,6 +9,14 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-XSS-Protection: 1; mode=block
 
+/account/deletion/recovery*
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+
+/password/reset/confirm*
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+
 # CSP for HTML pages — allow inline styles, Google Fonts,
 # Cloudflare Insights, GA4/GTM (gtag.js + collect beacons), Kakao Map SDK,
 # and backend API for connect-src.

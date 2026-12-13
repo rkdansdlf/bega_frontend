@@ -120,18 +120,18 @@ export default function MateChatConversationPanel({
 
   return (
     <div
-      className="min-w-0 overflow-x-clip"
+      className="min-w-0 max-w-full overflow-x-clip"
       data-testid="mate-chat-conversation-panel"
     >
       {chatLoadError && (
-        <Alert className="mt-4 border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/20">
+        <Alert className="mt-4 min-w-0 border-amber-200 bg-amber-50 px-[12px] py-[12px] dark:border-amber-900 dark:bg-amber-950/20 sm:px-4 sm:py-3">
           <MateAlertCircleIcon className="h-4 w-4 text-amber-700 dark:text-amber-300" />
-          <AlertDescription className="flex flex-wrap items-center justify-between gap-2 text-amber-800 dark:text-amber-200">
-            <span className="min-w-0 [overflow-wrap:anywhere]">{chatLoadError}</span>
+          <AlertDescription className="flex min-w-0 flex-wrap items-center justify-between gap-[8px] text-amber-800 [overflow-wrap:anywhere] dark:text-amber-200 sm:gap-2">
+            <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{chatLoadError}</span>
             <Button
               variant="outline"
               size="sm"
-              className="border-amber-300 text-amber-800 hover:bg-amber-100 dark:border-amber-900 dark:text-amber-200 dark:hover:bg-amber-950/40"
+              className="h-auto min-h-[44px] min-w-[44px] max-w-full whitespace-normal border-amber-300 px-[12px] py-2 text-amber-800 [overflow-wrap:anywhere] hover:bg-amber-100 dark:border-amber-900 dark:text-amber-200 dark:hover:bg-amber-950/40 sm:min-h-[44px]"
               onClick={onRefetchMessages}
               data-testid="mate-chat-retry"
             >
@@ -141,20 +141,20 @@ export default function MateChatConversationPanel({
         </Alert>
       )}
 
-      <Card className={`mt-4 flex-1 overflow-hidden p-3 sm:p-4 ${mateSectionCardClass}`} data-testid="mate-chat-shell">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-500 dark:text-white">
+      <Card className={`mt-4 min-w-0 max-w-full flex-1 overflow-hidden p-[12px] sm:p-4 ${mateSectionCardClass}`} data-testid="mate-chat-shell">
+        <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-[12px] sm:gap-3">
+          <div className="min-w-0 flex-1">
+            <p className="break-words text-body font-semibold uppercase tracking-normal text-gray-500 [overflow-wrap:anywhere] dark:text-white sm:tracking-[0.16em]">
               Conversation
             </p>
-            <h2 className="mt-2 text-lg font-black text-gray-900 dark:text-white">대화 기록</h2>
-            <p className="mt-1 text-body text-gray-600 dark:text-white">
+            <h2 className="mt-2 min-w-0 break-keep text-lg font-black text-gray-900 [overflow-wrap:anywhere] dark:text-white">대화 기록</h2>
+            <p className="mt-1 min-w-0 break-keep text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white">
               공용 일정, 전달 시간, 체크인 준비는 이 대화 흐름을 기준으로 정리합니다.
             </p>
           </div>
           <span
             className={cn(
-              'inline-flex items-center rounded-full border px-2.5 py-1 text-body font-semibold',
+              'inline-flex max-w-full shrink-0 items-center rounded-full border px-[8px] py-[4px] text-body font-semibold [overflow-wrap:anywhere] sm:px-2.5 sm:py-1',
               isConnected
                 ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/35 dark:text-emerald-300'
                 : 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900/60 dark:bg-amber-950/35 dark:text-amber-300',
@@ -174,7 +174,7 @@ export default function MateChatConversationPanel({
           </span>
         </div>
 
-        <div ref={scrollAreaRef} className="min-h-[360px] flex-1 overflow-y-auto pr-2 sm:min-h-[420px] sm:pr-4">
+        <div ref={scrollAreaRef} className="min-h-[360px] min-w-0 max-w-full flex-1 overflow-y-auto pr-[8px] sm:min-h-[420px] sm:pr-4">
           {hasOlderMessages && (
             <div className="mb-4 flex justify-center">
               <Button

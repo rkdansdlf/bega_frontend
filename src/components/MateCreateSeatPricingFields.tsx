@@ -60,7 +60,7 @@ export default function MateCreateSeatPricingFields({
             onChange={(event) => effectiveUpdateFormData({ ticketPrice: parseInt(event.target.value, 10) || 0 })}
             placeholder="예: 12000"
             aria-describedby="ticket-price-help"
-            className="h-12 pr-12 text-base sm:text-lg"
+            className="h-12 pr-12 text-base sm:text-lg sm:!min-h-11"
           />
           <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 font-bold dark:text-white">
             원
@@ -92,7 +92,7 @@ export default function MateCreateSeatPricingFields({
             onChange={(event) => effectiveUpdateFormData({ reservationDepositAmount: parseInt(event.target.value, 10) || 0 })}
             placeholder="예: 5000"
             aria-describedby="reservation-deposit-help"
-            className="h-12 pr-12 text-base sm:text-lg"
+            className="h-12 pr-12 text-base sm:text-lg sm:!min-h-11"
           />
           <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 font-bold dark:text-white">
             원

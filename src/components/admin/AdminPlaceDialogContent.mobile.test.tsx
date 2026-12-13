@@ -18,7 +18,7 @@ test('admin place dialog delegates viewport containment to PlainDialog and stack
   assert.match(source, /className="min-w-0 \[overflow-wrap:anywhere\]"/);
   assert.match(source, /role="alert"/);
   assert.match(source, /aria-live="polite"/);
-  assert.match(source, /description=\{\([\s\S]*line-clamp-3[\s\S]*title=\{dialogDescription\}/);
+  assert.match(source, /description=\{\([\s\S]*break-keep text-slate-300 \[overflow-wrap:anywhere\][\s\S]*title=\{dialogDescription\}/);
   assert.ok(
     source.indexOf('{stadiumError &&') < source.indexOf('<div className="grid gap-4 py-2">'),
     'the save error must be visible before the scrollable form fields',
@@ -49,7 +49,7 @@ test('admin place dialog keeps every field labelled and every mobile action full
   assert.match(source, /data-testid="admin-place-cancel"/);
   assert.match(source, /data-testid="admin-place-submit"/);
   assert.equal(source.match(/w-full[^"\n]*sm:w-auto/g)?.length, 2);
-  assert.match(source, /h-11 min-w-0[^'\n]*text-base[^'\n]*sm:h-9[^'\n]*sm:text-body/);
+  assert.match(source, /const selectClassName = 'h-11 min-h-11 min-w-0[^']*text-base[^']*sm:text-body'/);
 });
 
 test('admin place dialog allows deterministic input only outside production', async () => {

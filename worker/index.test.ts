@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { runInNewContext } from 'node:vm';
 
 import worker, {
   buildCanonicalRedirect,
@@ -20,6 +21,60 @@ test('redirects bare domain to canonical www host with path and query intact', a
 
   assert.equal(response.status, 301);
   assert.equal(response.headers.get('location'), 'https://www.begabaseball.xyz/auth/callback?code=123');
+});
+
+test('bridges legacy recovery query tokens without losing a browser fragment', async () => {
+  let assetFetchCount = 0;
+  const response = await worker.fetch(
+    new Request('https://begabaseball.xyz/account/deletion/recovery?token=token%2Bwith%26reserved%3Dchars&redirect=%2Fhome#view=1'),
+    { ASSETS: { fetch: async () => {
+      assetFetchCount += 1;
+      return new Response('unexpected');
+    } } },
+  );
+  const html = await response.text();
+  const inlineScript = html.match(/<script nonce="[a-f0-9]+">([\s\S]*?)<\/script>/)?.[1];
+
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
+  assert.match(response.headers.get('content-security-policy') ?? '', /script-src 'nonce-[a-f0-9]+'/);
+  assert.equal(html.includes('token+with&reserved=chars'), false);
+  assert.equal(html.includes('token%2Bwith%26reserved%3Dchars'), false);
+  assert.equal(html.includes('fragment-secret'), false);
+  assert.ok(inlineScript);
+  assert.equal(assetFetchCount, 0);
+
+  const destinations: string[] = [];
+  const browserLocation = {
+    href: 'https://begabaseball.xyz/account/deletion/recovery?token=query-secret&redirect=%2Fhome#token=fragment-secret&view=1',
+    replace: (destination: string) => destinations.push(destination),
+  };
+  runInNewContext(inlineScript, { location: browserLocation, URL, URLSearchParams });
+  const destination = new URL(destinations[0]);
+  assert.equal(destination.origin, 'https://www.begabaseball.xyz');
+  assert.equal(destination.search, '?redirect=%2Fhome');
+  assert.equal(destination.hash, '#token=fragment-secret&view=1');
+  assert.doesNotMatch(destinations[0], /query-secret/);
+
+  destinations.length = 0;
+  browserLocation.href = 'https://begabaseball.xyz/account/deletion/recovery?token=query-secret#/step?view=1';
+  runInNewContext(inlineScript, { location: browserLocation, URL, URLSearchParams });
+  const routeFragmentDestination = new URL(destinations[0]);
+  assert.equal(routeFragmentDestination.hash, '#/step?view=1&token=query-secret');
+
+  destinations.length = 0;
+  browserLocation.href = 'https://begabaseball.xyz/account/deletion/recovery?token=query-valid#token=&view=1';
+  runInNewContext(inlineScript, { location: browserLocation, URL, URLSearchParams });
+  const emptyFragmentTokenDestination = new URL(destinations[0]);
+  assert.equal(emptyFragmentTokenDestination.hash, '#token=query-valid&view=1');
+
+  destinations.length = 0;
+  browserLocation.href = 'https://begabaseball.xyz/account/deletion/recovery?token=&token=query-only&redirect=%2Fhome';
+  runInNewContext(inlineScript, { location: browserLocation, URL, URLSearchParams });
+  const queryOnlyDestination = new URL(destinations[0]);
+  assert.equal(queryOnlyDestination.search, '?redirect=%2Fhome');
+  assert.equal(queryOnlyDestination.hash, '#token=query-only');
 });
 
 test('redirects every non-canonical production origin to www HTTPS', () => {
@@ -365,4 +420,110 @@ test('worker SPA fallback uses "/" (not /index.html, which assets 307 to "/") an
     'https://www.begabaseball.xyz/oauth/callback?code=x',
     'https://www.begabaseball.xyz/?code=x',
   ]);
+});
+
+test('recovery document and its canonicalization bridge use no-referrer', async () => {
+  let assetFetchCount = 0;
+  const assets = { ASSETS: { fetch: async () => {
+    assetFetchCount += 1;
+    return new Response('<html>ok</html>', {
+      headers: { 'content-type': 'text/html', 'referrer-policy': 'strict-origin-when-cross-origin' },
+    });
+  } } };
+  for (const path of ['/account/deletion/recovery', '/Account/Deletion/Recovery/', '/account/deletion/%72ecovery', '/account/deletion/recovery//']) {
+    const response = await worker.fetch(new Request(`https://www.begabaseball.xyz${path}?token=synthetic`, {
+      headers: { accept: 'text/html' },
+    }), assets);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('cache-control'), 'no-store');
+    assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
+  }
+  const other = await worker.fetch(new Request('https://www.begabaseball.xyz/login'), assets);
+  assert.equal(other.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
+  const post = await worker.fetch(new Request('https://www.begabaseball.xyz/account/deletion/recovery', { method: 'POST' }), assets);
+  assert.equal(post.headers.get('referrer-policy'), 'strict-origin-when-cross-origin');
+  assert.equal(assetFetchCount, 2);
+});
+
+test('recovery HEAD and fallback preserve status and response metadata', async () => {
+  let calls = 0;
+  const response = await worker.fetch(new Request('https://www.begabaseball.xyz/account/deletion/recovery', {
+    method: 'HEAD', headers: { accept: 'text/html' },
+  }), { ASSETS: { fetch: async () => {
+    calls += 1;
+    return calls === 1 ? new Response(null, { status: 404 }) : new Response(null, {
+      status: 200, headers: { 'content-type': 'text/html', 'x-test': 'preserved' },
+    });
+  } } });
+  assert.equal(calls, 2);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
+  assert.equal(response.headers.get('x-test'), 'preserved');
+  assert.equal(await response.text(), '');
+});
+
+test('legacy recovery HEAD requests do not redirect the token in a Location header', async () => {
+  const response = await worker.fetch(new Request(
+    'https://begabaseball.xyz/account/deletion/recovery?token=synthetic',
+    { method: 'HEAD' },
+  ), { ASSETS: { fetch: async () => new Response('unexpected') } });
+
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('location'), null);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
+  assert.equal(await response.text(), '');
+});
+
+test('token-bearing recovery POST requests are rejected without a token redirect', async () => {
+  let assetFetchCount = 0;
+  const response = await worker.fetch(new Request(
+    'https://begabaseball.xyz/account/deletion/recovery?token=synthetic',
+    { method: 'POST' },
+  ), { ASSETS: { fetch: async () => {
+    assetFetchCount += 1;
+    return new Response('unexpected');
+  } } });
+
+  assert.equal(response.status, 405);
+  assert.equal(response.headers.get('allow'), 'GET, HEAD');
+  assert.equal(response.headers.get('location'), null);
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
+  assert.equal(assetFetchCount, 0);
+});
+
+test('canonical-host recovery query tokens use the no-store bridge before assets', async () => {
+  let assetFetchCount = 0;
+  const assetBinding = { ASSETS: { fetch: async () => {
+    assetFetchCount += 1;
+    return new Response('unexpected');
+  } } };
+  const getResponse = await worker.fetch(new Request(
+    'https://www.begabaseball.xyz/account/deletion/recovery?token=synthetic',
+    { headers: { accept: 'text/html' } },
+  ), assetBinding);
+  const headResponse = await worker.fetch(new Request(
+    'https://www.begabaseball.xyz/account/deletion/recovery?token=synthetic',
+    { method: 'HEAD' },
+  ), assetBinding);
+
+  assert.equal(getResponse.status, 200);
+  assert.equal(getResponse.headers.get('cache-control'), 'no-store');
+  assert.equal(getResponse.headers.get('referrer-policy'), 'no-referrer');
+  assert.equal((await getResponse.text()).includes('synthetic'), false);
+  assert.equal(headResponse.status, 200);
+  assert.equal(headResponse.headers.get('cache-control'), 'no-store');
+  assert.equal(headResponse.headers.get('referrer-policy'), 'no-referrer');
+  assert.equal(await headResponse.text(), '');
+  assert.equal(assetFetchCount, 0);
+});
+
+test('recovery asset redirect preserves location and no-referrer', async () => {
+  const response = await worker.fetch(new Request('https://www.begabaseball.xyz/account/deletion/recovery/'), {
+    ASSETS: { fetch: async () => new Response(null, { status: 302, headers: { location: '/account/deletion/recovery' } }) },
+  });
+  assert.equal(response.status, 302);
+  assert.equal(response.headers.get('location'), '/account/deletion/recovery');
+  assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
 });

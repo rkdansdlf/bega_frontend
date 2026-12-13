@@ -182,7 +182,7 @@ function MateResultsRuntime({
 
   const renderPartyCompact = (items: Party[]) => (
     <Suspense fallback={renderSkeletonGrid()}>
-      <div className="grid grid-cols-1 gap-2 2xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-2 2xl:grid-cols-[repeat(auto-fit,minmax(min(100%,32rem),1fr))]">
         {items.map((party) => (
           <PartyCompact
             key={party.id}

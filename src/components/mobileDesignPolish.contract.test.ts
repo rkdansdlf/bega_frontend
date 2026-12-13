@@ -87,6 +87,7 @@ test('mobile bottom navigation owns the chatbot entry point while the floating l
 
 test('mobile badge cards remain compact and readable', () => {
   assert.match(badgeShowcaseSource, /className="h-6 w-6 md:h-7 md:w-7"/);
+  assert.match(myPageSeasonStyles, /\.mypage-season-badge-desc\s*{[^}]*word-break:\s*keep-all;/s);
 
   const mobileStylesStart = myPageSeasonStyles.indexOf('@media (max-width: 600px)');
   const mobileStylesEnd = myPageSeasonStyles.indexOf('@media (max-width: 360px)');
