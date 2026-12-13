@@ -3867,6 +3867,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /** List host reviews */
         get: operations["getReviewsByHost"];
         put?: never;
         post?: never;
@@ -7811,8 +7812,6 @@ export interface components {
             name: string;
             password: string;
             policyConsents: components["schemas"]["PolicyConsentItemDto"][];
-            provider?: string;
-            providerId?: string;
         };
         SortObject: {
             empty?: boolean;
@@ -13640,6 +13639,7 @@ export interface operations {
                 date?: string;
                 searchQuery?: string;
                 status?: string;
+                /** @description 0부터 시작하는 페이지 번호 (최대 100) */
                 page?: number;
                 size?: number;
                 sortBy?: string;
@@ -13658,6 +13658,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PagedModelMatePartyPublicResponse"];
+                };
+            };
+            /** @description page는 0부터 100 사이여야 합니다. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
+                };
+            };
+            /** @description IP별 분당 60회 한도를 초과했습니다. */
+            429: {
+                headers: {
+                    /** @description 재시도 대기 시간(초) */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };
@@ -13733,7 +13753,7 @@ export interface operations {
     getPartiesByHostHandle: {
         parameters: {
             query?: {
-                /** @description 0부터 시작하는 페이지 번호 */
+                /** @description 0부터 시작하는 페이지 번호 (최대 100) */
                 page?: number;
                 /** @description 페이지 크기 (기본 30, 최대 100) */
                 size?: number;
@@ -13755,6 +13775,15 @@ export interface operations {
                     "*/*": components["schemas"]["PagedModelMatePartyPublicResponse"];
                 };
             };
+            /** @description page는 0부터 100 사이여야 합니다. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
+                };
+            };
             /** @description IP별 분당 60회 한도를 초과했습니다. */
             429: {
                 headers: {
@@ -13772,7 +13801,7 @@ export interface operations {
         parameters: {
             query: {
                 query: string;
-                /** @description 0부터 시작하는 페이지 번호 */
+                /** @description 0부터 시작하는 페이지 번호 (최대 100) */
                 page?: number;
                 /** @description 페이지 크기 (기본 30, 최대 100) */
                 size?: number;
@@ -13792,7 +13821,7 @@ export interface operations {
                     "*/*": components["schemas"]["PagedModelMatePartyPublicResponse"];
                 };
             };
-            /** @description 검색어는 비어 있을 수 없습니다. */
+            /** @description 검색어가 비어 있거나 page가 0~100 범위를 벗어났습니다. */
             400: {
                 headers: {
                     [name: string]: unknown;
@@ -13861,7 +13890,7 @@ export interface operations {
     getPartiesByStatus: {
         parameters: {
             query?: {
-                /** @description 0부터 시작하는 페이지 번호 */
+                /** @description 0부터 시작하는 페이지 번호 (최대 100) */
                 page?: number;
                 /** @description 페이지 크기 (기본 30, 최대 100) */
                 size?: number;
@@ -13883,6 +13912,15 @@ export interface operations {
                     "*/*": components["schemas"]["PagedModelMatePartyPublicResponse"];
                 };
             };
+            /** @description page는 0부터 100 사이여야 합니다. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
+                };
+            };
             /** @description IP별 분당 60회 한도를 초과했습니다. */
             429: {
                 headers: {
@@ -13899,7 +13937,7 @@ export interface operations {
     getUpcomingParties: {
         parameters: {
             query?: {
-                /** @description 0부터 시작하는 페이지 번호 */
+                /** @description 0부터 시작하는 페이지 번호 (최대 100) */
                 page?: number;
                 /** @description 페이지 크기 (기본 30, 최대 100) */
                 size?: number;
@@ -13917,6 +13955,15 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PagedModelMatePartyPublicResponse"];
+                };
+            };
+            /** @description page는 0부터 100 사이여야 합니다. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
             /** @description IP별 분당 60회 한도를 초과했습니다. */
@@ -14545,7 +14592,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
+            /** @description Paged host reviews */
             200: {
                 headers: {
                     [name: string]: unknown;
@@ -14560,18 +14607,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ApiResponse"];
+                    "*/*": components["schemas"]["PagedModelMateReviewResponse"];
                 };
             };
             /** @description Public request rate limit exceeded */
             429: {
                 headers: {
-                    /** @description Seconds to wait before retrying */
-                    "Retry-After"?: string;
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["ApiResponse"];
+                    "*/*": components["schemas"]["PagedModelMateReviewResponse"];
                 };
             };
         };
