@@ -134,9 +134,23 @@ describe('Authentication Flow', () => {
             });
         });
 
-        it('should keep the user signed in after reloading a protected page while bootstrap reissues the session', () => {
+        it.only('should keep the user signed in after reloading a protected page while bootstrap reissues the session', () => {
             cy.fixture('user').then((user) => {
                 let profileRequestCount = 0;
+                const diag: string[] = [];
+                const t0 = Date.now();
+                cy.on('window:before:load', (win) => {
+                    (['log', 'warn', 'error'] as const).forEach((level) => {
+                        const original = win.console[level].bind(win.console);
+                        win.console[level] = (...args: unknown[]) => {
+                            diag.push(`${Date.now() - t0}ms console.${level} ${args.map((x) => { try { return typeof x === 'string' ? x : JSON.stringify(x); } catch { return String(x); } }).join(' ').slice(0, 300)}`);
+                            original(...args);
+                        };
+                    });
+                    win.addEventListener('beforeunload', () => {
+                        try { diag.push(`${Date.now() - t0}ms beforeunload pendingKey=${win.localStorage.getItem('kbo-platform-auth-reissue-pending')}`); } catch { /* ignore */ }
+                    });
+                });
 
                 cy.intercept('POST', '**/api/auth/login', {
                     statusCode: 200,
@@ -184,6 +198,7 @@ describe('Authentication Flow', () => {
                     body: { success: true },
                 }).as('reissueAfterReload');
 
+                cy.intercept('**/auth/**', (req) => { diag.push(`${Date.now() - t0}ms ${req.method} ${req.url.replace(/^https?:\/\/[^/]+/, '')}`); });
                 cy.visit('/login?redirect=%2Fmypage');
                 cy.get('input[type="email"], input[name="email"]').type(user.testUser.email);
                 cy.get('input[type="password"], input[name="password"]').type(user.testUser.password);
@@ -197,6 +212,14 @@ describe('Authentication Flow', () => {
 
                 cy.location('pathname').should('eq', '/mypage');
                 cy.wait('@getMeExpiredAfterReload');
+                cy.wait(3000);
+                cy.window().then((win) => {
+                    const locks = (win.navigator as Navigator & { locks?: { query: () => Promise<unknown> } }).locks;
+                    return cy.wrap(locks ? locks.query() : Promise.resolve('no navigator.locks'), { log: false }).then((q) => {
+                        diag.push(`${Date.now() - t0}ms locks=${JSON.stringify(q)} pendingKey=${win.localStorage.getItem('kbo-platform-auth-reissue-pending')} secure=${String(win.isSecureContext)} origin=${win.location.origin} ua=${win.navigator.userAgent}`);
+                        throw new Error(`DIAG\n${diag.join('\n')}`);
+                    });
+                });
                 cy.wait('@reissueAfterReload');
                 cy.wait('@getMeRecoveredAfterReload');
                 cy.location('pathname').should('eq', '/mypage');
