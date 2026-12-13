@@ -15,6 +15,7 @@ const scheduleHookSource = readSource('../../hooks/usePredictionSchedule.ts');
 const deepLinkSource = readSource('../../utils/predictionDeepLink.ts');
 const appRoutesSource = readSource('../AppRoutes.tsx');
 const previewSource = readSource('./PredictionMatchPreviewTab.tsx');
+const mobileActionsSource = readSource('./PredictionMobileScheduleActions.tsx');
 
 test('PredictionMatchScheduleReadyView는 gameId 없는 prediction 진입에서 날짜별 목록 런타임을 렌더링한다', () => {
   assert.match(readyViewSource, /PredictionMatchSchedulePreviewRuntime/);
@@ -197,35 +198,34 @@ test('PredictionMatchPreviewTab renders winner logo emphasis without schedule pr
 });
 
 test('Prediction schedule preview keeps desktop rail and adds mobile date sheet controls', () => {
-  assert.match(previewSource, /useState\(false\)/);
-  assert.match(previewSource, /MOBILE_DATE_SHEET_SIZE = 7/);
+  assert.match(mobileActionsSource, /useState\(false\)/);
+  assert.match(mobileActionsSource, /MOBILE_DATE_SHEET_SIZE = 7/);
   assert.match(previewSource, /data-testid="prediction-schedule-date-rail"/);
   assert.match(previewSource, /hidden sm:-mx-6 md:block/);
-  assert.match(previewSource, /data-testid="prediction-schedule-mobile-date-button"/);
-  assert.match(previewSource, /prediction-schedule-mobile-today-btn/);
+  assert.match(mobileActionsSource, /data-testid="prediction-schedule-mobile-date-button"/);
+  assert.match(mobileActionsSource, /prediction-schedule-mobile-today-btn/);
 });
 
 test('Prediction mobile date sheet exposes dialog semantics and restores focus', () => {
-  assert.match(previewSource, /aria-haspopup="dialog"/);
-  assert.match(previewSource, /aria-expanded=\{isDateSheetOpen\}/);
-  assert.match(previewSource, /role="dialog"/);
-  assert.match(previewSource, /aria-modal="true"/);
-  assert.match(previewSource, /aria-labelledby="prediction-mobile-date-sheet-title"/);
-  assert.match(previewSource, /mobileDateTriggerRef\.current\?\.focus\(\)/);
-  assert.match(previewSource, /event\.key === 'Escape'/);
-  assert.match(previewSource, /handleDateSheetKeyDown/);
+  assert.match(mobileActionsSource, /aria-haspopup="dialog"/);
+  assert.match(mobileActionsSource, /aria-expanded=\{isDateSheetOpen\}/);
+  assert.match(mobileActionsSource, /role="dialog"/);
+  assert.match(mobileActionsSource, /aria-modal="true"/);
+  assert.match(mobileActionsSource, /aria-labelledby="prediction-mobile-date-sheet-title"/);
+  assert.match(mobileActionsSource, /mobileDateTriggerRef\.current\?\.focus\(\)/);
+  assert.match(mobileActionsSource, /event\.key === 'Escape'/);
+  assert.match(mobileActionsSource, /handleDateSheetKeyDown/);
 });
 
 test('Prediction compact schedule keeps row and date-toolbar geometry independent of root rem scaling', () => {
   assert.match(previewSource, /grid-cols-\[44px_minmax\(0,1fr\)_44px\]/);
   assert.match(previewSource, /grid-cols-\[minmax\(0,1fr\)_40px_minmax\(0,1fr\)\]/);
   assert.match(previewSource, /h-11 min-h-11 min-w-11/);
-  assert.match(previewSource, /className="h-11 min-h-11.*px-3/);
-  assert.match(previewSource, /min-h-11 shrink-0 items-center gap-1\.5 rounded-xl px-3/);
+  assert.match(mobileActionsSource, /className=\{mobilePageActionClass\}/);
 });
 
 test('Prediction compact detail actions keep keyboard focus in the visible area', () => {
-  assert.match(previewSource, /public-mobile-bottom-nav/);
+  assert.match(previewSource, /prediction-mobile-bottom-nav/);
   assert.match(
     previewSource,
     /scroll-mb-\[136px\]/,

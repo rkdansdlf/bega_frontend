@@ -1,4 +1,5 @@
 import baseballLogo from '../assets/d8ca714d95aedcc16fe63c80cbc299c6e3858c70.png';
+import { MOBILE_MENU_OPEN_EVENT, reservesMobileActionSpace } from './mobilePageActionRoutes';
 import './NavigationMenu.css';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { type CSSProperties, useEffect, useRef, useState } from 'react';
@@ -131,10 +132,7 @@ export default function Navbar(props: NavbarProps) {
   const shouldShowTopThemeToggle = isDesktop;
   const shouldShowDesktopNotificationButton = authenticatedShell && isDesktop;
   const shouldShowMobileNotificationButton = authenticatedShell && !isDesktop && !shouldShowMobileMenuThemeToggle;
-  const shouldDeferMobileBottomTabbar =
-    location.pathname === '/cheer'
-    || location.pathname === '/cheer/write'
-    || location.pathname === '/cheer/bookmarks';
+  const shouldDeferMobileBottomTabbar = reservesMobileActionSpace(location.pathname);
   const liveScrollMetrics = useScrollMetrics();
   const liveViewportFitProgress = useNavbarViewportCompactProgress();
   const shrinkProgress = visualQaStateOverride?.shrinkProgress ?? liveScrollMetrics.shrinkProgress;
@@ -248,15 +246,29 @@ export default function Navbar(props: NavbarProps) {
   }, [isDesktop, liveIsMenuOpen, visualQaStateOverride]);
 
   useEffect(() => {
+    if (isDesktop || visualQaStateOverride !== undefined) {
+      return;
+    }
+
+    const openMobileMenu = (event: Event) => {
+      preMenuFocusRef.current = (event as CustomEvent<HTMLButtonElement>).detail;
+      setLiveIsMenuOpen(true);
+    };
+    window.addEventListener(MOBILE_MENU_OPEN_EVENT, openMobileMenu);
+    return () => window.removeEventListener(MOBILE_MENU_OPEN_EVENT, openMobileMenu);
+  }, [isDesktop, visualQaStateOverride]);
+
+  useEffect(() => {
     if (!shouldShowMobileMenuThemeToggle) {
       const returnFocusElement = preMenuFocusRef.current;
+      preMenuFocusRef.current = null;
       if (returnFocusElement) {
         returnFocusElement.focus();
       }
       return;
     }
 
-    preMenuFocusRef.current = document.activeElement instanceof HTMLElement
+    preMenuFocusRef.current ??= document.activeElement instanceof HTMLElement
       ? document.activeElement
       : null;
 
@@ -686,6 +698,20 @@ export default function Navbar(props: NavbarProps) {
                       </Link>
                     );
                   })}
+                  {authenticatedShell && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        requestChatbotOpen(window, location.pathname, Date.now(), preMenuFocusRef.current);
+                        setIsMenuOpen(false);
+                      }}
+                      className="flex min-h-11 w-full items-center gap-4 rounded-xl px-4 py-3 text-left text-lg font-semibold text-gray-700 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-secondary"
+                      aria-label="BEGA 챗봇 열기"
+                    >
+                      <img src={baseballLogo} alt="" className="h-5 w-5 object-contain" />
+                      BEGA 챗봇
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -786,6 +812,7 @@ export default function Navbar(props: NavbarProps) {
     {!shouldShowMobileMenuThemeToggle && !shouldDeferMobileBottomTabbar && (
       <nav
         data-testid="auth-mobile-bottom-nav"
+        data-mobile-global-nav
         data-vqa-content-overlay="allowed"
         className="lg:hidden fixed z-50"
         style={{
@@ -796,7 +823,7 @@ export default function Navbar(props: NavbarProps) {
         aria-label="하단 탭바"
       >
         <div
-          className="grid h-[var(--mobile-chrome-height)] grid-cols-5 gap-0.5 rounded-3xl border border-border bg-card p-1.5 shadow-sm dark:border-white/10 dark:bg-[hsl(var(--surface-raised))]"
+          className="mobile-bottom-bar grid h-[var(--mobile-chrome-height)] grid-cols-5 gap-0.5 rounded-3xl border border-border bg-card p-1.5 shadow-sm"
           style={{ columnGap: 2, paddingInline: 4 }}
         >
           {navItems.map((item) => {

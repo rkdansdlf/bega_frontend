@@ -676,7 +676,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
         </Card>
       </div>
 
-      <div className={`${mateMobileBarClass} mx-4 sm:mx-auto sm:max-w-3xl lg:hidden`}>
+      <div className={`mobile-bottom-bar ${mateMobileBarClass} mx-4 sm:mx-auto sm:max-w-3xl lg:hidden`}>
         <div className="mx-auto flex max-w-3xl flex-wrap items-center gap-2.5 sm:gap-3">
           <div className="min-w-0 flex-1 basis-[180px]">
             <p className={mateMetaLabelClass}>
