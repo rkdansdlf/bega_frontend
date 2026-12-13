@@ -492,7 +492,7 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
           )}
 
           {isDesktop && (
-            <Suspense fallback={<div className="h-8 w-24 rounded-full bg-gray-100 dark:bg-secondary animate-pulse ml-1" />}>
+            <Suspense fallback={<div className="h-8 w-24 rounded-full bg-gray-100 dark:bg-white/10 animate-pulse ml-1" />}>
               <div data-testid="navbar-auth-controls" className="flex items-center" style={desktopAuthWrapperStyle}>
                 <PublicNavbarDesktopAuthControls
                   isAuthBootstrapPending={isAuthBootstrapPending}
@@ -577,7 +577,7 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
               tabIndex={-1}
               className="mobile-menu-popup bg-white dark:bg-background"
             >
-              <Suspense fallback={<div className="px-6 py-6"><div className="h-28 rounded-2xl bg-gray-100 dark:bg-secondary animate-pulse" /></div>}>
+              <Suspense fallback={<div className="px-6 py-6"><div className="h-28 rounded-2xl bg-gray-100 dark:bg-white/10 animate-pulse" /></div>}>
                 <PublicNavbarMenuPanel
                   isAuthBootstrapPending={isAuthBootstrapPending}
                   onClose={() => setIsMenuOpen(false)}
