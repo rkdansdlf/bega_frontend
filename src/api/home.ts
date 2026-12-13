@@ -8,7 +8,7 @@ import {
     HomeWidgetsResponse,
     LeagueStartDates,
 } from '../types/home';
-import { cacheLeagueStartDates, formatDateForAPI, getFallbackLeagueStartDates } from '../utils/home';
+import { cacheLeagueStartDates, formatDateForAPI } from '../utils/home';
 import { publicGet } from './publicClient';
 import type { OpenApiResponseBody } from './openapiTypes';
 import { toHomeGames, toHomeGamesFromRange } from './homeMappers';
@@ -101,17 +101,13 @@ export const fetchGamesRangeData = async (startDate: string, endDate: string): P
 };
 
 /**
- * 리그 시작 날짜 조회 
+ * 리그 시작 날짜 조회.
+ * 실패(MANUAL_BASEBALL_DATA_REQUIRED 포함)는 기본 날짜로 바꾸지 않고 호출자에게 그대로 전달한다.
  */
 export const fetchLeagueStartDates = async (): Promise<LeagueStartDates> => {
-    try {
-        const data = await publicGet<LeagueStartDates>('/kbo/league-start-dates');
-        cacheLeagueStartDates(data);
-        return data;
-
-    } catch (error) {
-        return getFallbackLeagueStartDates();
-    }
+    const data = await publicGet<LeagueStartDates>('/kbo/league-start-dates');
+    cacheLeagueStartDates(data);
+    return data;
 };
 
 export const fetchHomeWidgets = async (date: Date, seasonYear?: number): Promise<HomeWidgetsResponse> => {

@@ -1,5 +1,5 @@
 // utils/home.ts
-import { DAYS_OF_WEEK, DEFAULT_LEAGUE_START_DATES } from '../constants/home';
+import { DAYS_OF_WEEK } from '../constants/home';
 import { Game, LeagueStartDates } from '../types/home';
 
 const LEAGUE_START_DATES_STORAGE_KEY = 'kbo:leagueStartDates';
@@ -11,14 +11,17 @@ const isValidDateString = (value: unknown): value is string => {
     return !Number.isNaN(new Date(value).getTime());
 };
 
+// 포스트시즌·한국시리즈 시작일은 해당 일정이 정해지기 전까지 백엔드가 null로 내려준다.
+const isOptionalDateString = (value: unknown): boolean => value == null || isValidDateString(value);
+
 const isValidLeagueStartDates = (value: unknown): value is LeagueStartDates => {
     if (!value || typeof value !== 'object') {
         return false;
     }
     const candidate = value as Record<string, unknown>;
     return isValidDateString(candidate.regularSeasonStart)
-        && isValidDateString(candidate.postseasonStart)
-        && isValidDateString(candidate.koreanSeriesStart);
+        && isOptionalDateString(candidate.postseasonStart)
+        && isOptionalDateString(candidate.koreanSeriesStart);
 };
 
 export const cacheLeagueStartDates = (dates: LeagueStartDates): void => {
@@ -55,26 +58,24 @@ export const formatDate = (date: Date): string => {
 };
 
 /**
- * 리그 시작 날짜 fallback 반환
+ * 이전에 서버에서 받아 저장해 둔 리그 시작 날짜를 반환한다.
+ * 저장된 값이 없으면 null을 반환하며, 날짜를 추정해 만들지 않는다.
  */
-export const getFallbackLeagueStartDates = (): LeagueStartDates => {
-    if (typeof window !== 'undefined') {
-        try {
-            const cached = window.localStorage.getItem(LEAGUE_START_DATES_STORAGE_KEY);
-            if (cached) {
-                const parsed: unknown = JSON.parse(cached);
-                if (isValidLeagueStartDates(parsed)) {
-                    return parsed;
-                }
-            }
-        } catch {
-            // no-op
-        }
+export const getCachedLeagueStartDates = (): LeagueStartDates | null => {
+    if (typeof window === 'undefined') {
+        return null;
     }
 
-    return {
-        ...DEFAULT_LEAGUE_START_DATES,
-    };
+    try {
+        const cached = window.localStorage.getItem(LEAGUE_START_DATES_STORAGE_KEY);
+        if (!cached) {
+            return null;
+        }
+        const parsed: unknown = JSON.parse(cached);
+        return isValidLeagueStartDates(parsed) ? parsed : null;
+    } catch {
+        return null;
+    }
 };
 
 /**

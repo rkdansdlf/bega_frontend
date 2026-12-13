@@ -15,7 +15,7 @@
   - glow blob, 정적 아이콘의 pulse
   - 근거 없는 "Breaking" 배지, 이모지
 - **남은 위험**:
-  - `fetchLeagueStartDates`의 silent fallback (OPEN-1)
+  - `fetchLeagueStartDates`의 silent fallback (OPEN-1, 후속 커밋에서 FIXED)
   - 프로덕션에서 쓰이지 않는 중복 카드 컴포넌트 (OPEN-2)
 - **판정**: APPROVE WITH CONDITIONS. 코드 수정과 로컬 검증은 끝났다. 변경은 worktree 브랜치에 커밋하지 않은 상태로 있고, push·PR·배포는 하지 않았다.
 
@@ -46,7 +46,7 @@
 | F-06 | P2 | Visual/Content Slop | `OffSeasonHomePrimaryRuntime.tsx`, `OffSeasonHomeNewsRuntime.tsx`, `OffSeasonList.tsx` | blur-3xl glow, 정적 아이콘 pulse, ⚾ 이모지가 있었다. 비어 있는 목록에도 고정 "Breaking" 배지가 붙었다. 영문 "Stove League Tracker"는 연도도 틀렸다. | 스크린샷 | FIXED |
 | F-07 | P2 | Accessibility | `HomeGameCard.tsx` | LIVE 경기 aria-label이 "1 패, 2 승"으로 승패를 읽었다. 기존 결함이다. | 신규 테스트 | FIXED |
 | F-08 | P3 | Domain Consistency | `HomeGameCard.tsx` | `gameStatusKr`가 원본 코드("SUSPENDED")와 같으면 그대로 노출될 수 있다. 백엔드 main은 한글로 매핑하므로 방어 코드로만 넣었다. | 신규 테스트 | FIXED |
-| OPEN-1 | P1 | API Contract / Priority 0 | `src/api/home.ts:106-114`, `src/utils/home.ts:60` | `/kbo/league-start-dates`가 `MANUAL_BASEBALL_DATA_REQUIRED`(현재 로컬 백엔드 응답)를 돌려줘도 `DEFAULT_LEAGUE_START_DATES`로 조용히 대체한다. | curl 응답과 코드 | OPEN (홈 시즌 판정 계약 변경이므로 오퍼레이터 결정 필요) |
+| OPEN-1 | P1 | API Contract / Priority 0 | `src/api/home.ts`, `src/utils/home.ts`, `src/components/HomeRuntime.tsx` | 리그 시작일 조회가 실패하면(`MANUAL_BASEBALL_DATA_REQUIRED` 포함) 연도만 바꾼 기본 날짜(03-22·10-06·10-26)로 대체했다. 홈 bootstrap이 409로 실패하면 이 추정 날짜로 포스트시즌·한국시리즈 탭을 띄웠고, 이 값을 서버 데이터처럼 localStorage에 저장했다. 또 서버가 포스트시즌 시작일을 null로 주면 실제 값도 캐시에 저장되지 않았다. | 실제 로컬 백엔드(league-start-dates 409)로 수정 전: 탭 4개, 저장값 `2026-03-22/10-06/10-26` → 수정 후: 탭 2개(정규시즌·예정경기), 저장값 없음, manual-data 안내 유지. 신규 테스트 7건(API 2건은 수정 전 코드에서 실패 확인) | FIXED |
 | OPEN-2 | P3 | Code Slop | `src/components/GameCard.tsx`, `src/components/ScheduledGameCard.tsx` | 프로덕션 importer가 없다. 테스트와 visual-qa에서만 참조한다. FE #135는 이 미사용 `GameCard`만 고쳤다. | import 스캔 | OPEN (visual-qa 계약 참조가 있고, 다른 작업자가 `ScheduledGameCard`를 수정 중) |
 | OPEN-3 | P3 | Code Slop | `src/utils/prediction.ts:668-826`, `src/utils/homeSeasonLogic.ts` | 중복 `getGameStatus`(KST 미적용)와 `resolveRankingSeasonYear`가 남아 있다. 둘 다 importer가 없다. `resolveRankingSeasonYear`는 11~12월에 전년도를 반환한다. | grep | OPEN |
 | OPEN-4 | P3 | Design System | 여러 파일 | `uiux:policy:check`가 style drift 159건으로 실패한다. origin/main과 똑같은 159건이고, 이번 변경으로 늘지 않았다. | 로그 diff 동일 | OPEN (기존) |
@@ -109,7 +109,6 @@ unit 실패 3건:
 
 | 우선순위 | 항목 | 원인 | 후속 작업 | 소유 | 완료 조건 |
 |---|---|---|---|---|---|
-| P1 | OPEN-1 | 계약 변경에는 승인이 필요하다 | manual-data 응답을 홈 시즌 판정까지 전파하는 설계 | FE + 오퍼레이터 | 기본 날짜 대체가 사라지고 manual-data 상태가 화면에 표시됨 |
 | P1 | 2027 개막일 | 데이터가 없다 | 확정되면 `KBO_VERIFIED_OPENING_DAYS`에 추가 | 오퍼레이터 | D-day 표시 |
 | P2 | E2E·다중 브라우저 | 이번 세션에서 실행하지 않음 | `test:e2e:*`, Playwright 실행 | FE | CI 통과 |
 | P3 | OPEN-2/3 미사용 중복 코드 | visual-qa 참조, 다른 작업자 진행 중 | 하네스를 `HomeGameCard`로 옮긴 뒤 삭제 | FE | importer 0, 하네스 유지 |
@@ -122,4 +121,4 @@ unit 실패 3건:
 - 코드 수정: 완료
 - 독립 검증: 별도 리뷰 에이전트가 수행했다. 7건을 지적했고, 그중 1건(백엔드 라벨 누락)은 오래된 로컬 백엔드 브랜치를 근거로 한 오탐이었다(방어 코드만 F-08로 추가). 5건을 수정했고, 1건(중복 `getGameStatus`)은 OPEN-3으로 기록했다.
 - 배포: 하지 않았다.
-- 조건: OPEN-1 결정, 그리고 CI의 E2E·브라우저 매트릭스 통과.
+- 조건: CI의 E2E·브라우저 매트릭스 통과. (OPEN-1은 사용자 승인 후 수정 완료)
