@@ -70,6 +70,19 @@ describe('MateDetail state coverage', () => {
     ...overrides,
   });
 
+  const buildApplicationPage = (
+    content: Array<Record<string, unknown>>,
+    totalElements = content.length,
+    size = 1,
+  ) => ({
+    content,
+    number: 0,
+    size,
+    totalElements,
+    totalPages: Math.ceil(totalElements / size),
+    last: true,
+  });
+
   const visitWithAuth = (path: string) => {
     cy.failOnUnexpectedApi401();
     cy.visit(path, {
@@ -119,14 +132,31 @@ describe('MateDetail state coverage', () => {
       body: party,
     }).as('getPartyById');
 
-    cy.intercept('GET', `**/api/applications/party/${party.id}/mine`, myApplication === undefined
-      ? { statusCode: 404, body: {} }
-      : { statusCode: 200, body: myApplication }).as('getMyApplicationByParty');
+    const pendingApplications = applications.filter(
+      (application) => !application.isApproved && !application.isRejected,
+    );
+    const approvedApplications = applications.filter(
+      (application) => Boolean(application.isApproved),
+    );
 
     cy.intercept('GET', `**/api/applications/party/${party.id}*`, {
       statusCode: 200,
-      body: applications,
+      body: buildApplicationPage(applications),
     }).as('getPartyApplications');
+
+    cy.intercept('GET', `**/api/applications/party/${party.id}/pending*`, {
+      statusCode: 200,
+      body: buildApplicationPage(pendingApplications),
+    }).as('getPartyPendingApplications');
+
+    cy.intercept('GET', `**/api/applications/party/${party.id}/approved*`, {
+      statusCode: 200,
+      body: buildApplicationPage(approvedApplications),
+    }).as('getPartyApprovedApplications');
+
+    cy.intercept('GET', `**/api/applications/party/${party.id}/mine`, myApplication === undefined
+      ? { statusCode: 404, body: {} }
+      : { statusCode: 200, body: myApplication }).as('getMyApplicationByParty');
 
     cy.intercept('GET', '**/api/diary/seat-views*', {
       statusCode: 200,
@@ -289,7 +319,7 @@ describe('MateDetail state coverage', () => {
 
     visitWithAuth(`/mate/${party.id}`);
     cy.wait('@getPartyById');
-    cy.wait('@getPartyApplications');
+    cy.wait(['@getPartyPendingApplications', '@getPartyApprovedApplications']);
     cy.get('@getMyApplicationByParty.all').should('have.length', 0);
 
     getDesktopActionCard().scrollIntoView().within(() => {
@@ -512,14 +542,22 @@ describe('MateDetail state coverage', () => {
       delay: 1200,
       body: party,
     }).as('getDelayedDetailParty');
+    cy.intercept('GET', `**/api/applications/party/${party.id}*`, {
+      statusCode: 200,
+      body: buildApplicationPage([]),
+    }).as('getListPartyApplications');
+    cy.intercept('GET', `**/api/applications/party/${party.id}/pending*`, {
+      statusCode: 200,
+      body: buildApplicationPage([]),
+    }).as('getListPartyPendingApplications');
+    cy.intercept('GET', `**/api/applications/party/${party.id}/approved*`, {
+      statusCode: 200,
+      body: buildApplicationPage([]),
+    }).as('getListPartyApprovedApplications');
     cy.intercept('GET', `**/api/applications/party/${party.id}/mine`, {
       statusCode: 404,
       body: {},
     }).as('getListMyApplication');
-    cy.intercept('GET', `**/api/applications/party/${party.id}*`, {
-      statusCode: 200,
-      body: [],
-    }).as('getListPartyApplications');
     cy.intercept('GET', '**/api/diary/seat-views*', {
       statusCode: 200,
       body: [],
@@ -568,14 +606,22 @@ describe('MateDetail state coverage', () => {
       delay: 1200,
       body: party,
     }).as('getHistoryDetailParty');
+    cy.intercept('GET', `**/api/applications/party/${party.id}*`, {
+      statusCode: 200,
+      body: buildApplicationPage([]),
+    }).as('getHistoryApplications');
+    cy.intercept('GET', `**/api/applications/party/${party.id}/pending*`, {
+      statusCode: 200,
+      body: buildApplicationPage([]),
+    }).as('getHistoryPendingApplications');
+    cy.intercept('GET', `**/api/applications/party/${party.id}/approved*`, {
+      statusCode: 200,
+      body: buildApplicationPage([]),
+    }).as('getHistoryApprovedApplications');
     cy.intercept('GET', `**/api/applications/party/${party.id}/mine`, {
       statusCode: 404,
       body: {},
     }).as('getHistoryMyApplication');
-    cy.intercept('GET', `**/api/applications/party/${party.id}*`, {
-      statusCode: 200,
-      body: [],
-    }).as('getHistoryApplications');
     cy.intercept('GET', '**/api/diary/seat-views*', {
       statusCode: 200,
       body: [],
