@@ -38,7 +38,7 @@ test('mate detail content runtime forwards both complete dialog form states', as
 test('cancel and sale actions can reach their respective lazy dialog mounts', async () => {
   const source = await readFile(sourceUrl, 'utf8');
 
-  assert.match(source, /const handleCancelApplication = async \(\) => \{/);
+  assert.match(source, /const handleCancelApplication = \(\) => \{/);
   assert.match(source, /setShowCancelDialog\(true\)/);
   assert.match(source, /const handleOpenSaleDialog = \(\) => \{/);
   assert.match(source, /setShowSaleDialog\(true\)/);

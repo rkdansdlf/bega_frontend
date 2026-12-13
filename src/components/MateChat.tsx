@@ -204,7 +204,17 @@ export default function MateChat({ visualQaStateOverride: visualQaStateOverrideP
   if (!isHost && !myApplication?.isApproved) {
     return (
       <Suspense fallback={null}>
-        <LazyMateChatAccessStateRuntime state="notApproved" partyId={id} />
+        <LazyMateChatAccessStateRuntime
+          state="notApproved"
+          partyId={id}
+          applicationStatus={
+            !myApplication
+              ? 'none'
+              : (myApplication as { isRejected?: boolean }).isRejected
+                ? 'rejected'
+                : 'pending'
+          }
+        />
       </Suspense>
     );
   }
