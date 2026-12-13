@@ -16,7 +16,7 @@
   - 근거 없는 "Breaking" 배지, 이모지
 - **남은 위험**:
   - `fetchLeagueStartDates`의 silent fallback (OPEN-1, 후속 커밋에서 FIXED)
-  - 프로덕션에서 쓰이지 않는 중복 카드 컴포넌트 (OPEN-2)
+  - 프로덕션에서 쓰이지 않는 중복 카드 컴포넌트 (OPEN-2, 후속 커밋에서 FIXED)
 - **판정**: APPROVE WITH CONDITIONS. 코드 수정과 로컬 검증은 끝났다. 변경은 worktree 브랜치에 커밋하지 않은 상태로 있고, push·PR·배포는 하지 않았다.
 
 ## 2. 저장소 검증
@@ -47,7 +47,7 @@
 | F-07 | P2 | Accessibility | `HomeGameCard.tsx` | LIVE 경기 aria-label이 "1 패, 2 승"으로 승패를 읽었다. 기존 결함이다. | 신규 테스트 | FIXED |
 | F-08 | P3 | Domain Consistency | `HomeGameCard.tsx` | `gameStatusKr`가 원본 코드("SUSPENDED")와 같으면 그대로 노출될 수 있다. 백엔드 main은 한글로 매핑하므로 방어 코드로만 넣었다. | 신규 테스트 | FIXED |
 | OPEN-1 | P1 | API Contract / Priority 0 | `src/api/home.ts`, `src/utils/home.ts`, `src/components/HomeRuntime.tsx` | 리그 시작일 조회가 실패하면(`MANUAL_BASEBALL_DATA_REQUIRED` 포함) 연도만 바꾼 기본 날짜(03-22·10-06·10-26)로 대체했다. 홈 bootstrap이 409로 실패하면 이 추정 날짜로 포스트시즌·한국시리즈 탭을 띄웠고, 이 값을 서버 데이터처럼 localStorage에 저장했다. 또 서버가 포스트시즌 시작일을 null로 주면 실제 값도 캐시에 저장되지 않았다. | 실제 로컬 백엔드(league-start-dates 409)로 수정 전: 탭 4개, 저장값 `2026-03-22/10-06/10-26` → 수정 후: 탭 2개(정규시즌·예정경기), 저장값 없음, manual-data 안내 유지. 신규 테스트 7건(API 2건은 수정 전 코드에서 실패 확인) | FIXED |
-| OPEN-2 | P3 | Code Slop | `src/components/GameCard.tsx`, `src/components/ScheduledGameCard.tsx` | 프로덕션 importer가 없다. 테스트와 visual-qa에서만 참조한다. FE #135는 이 미사용 `GameCard`만 고쳤다. | import 스캔 | OPEN (visual-qa 계약 참조가 있고, 다른 작업자가 `ScheduledGameCard`를 수정 중) |
+| OPEN-2 | P3 | Code Slop | `src/components/GameCard.tsx`, `src/components/ScheduledGameCard.tsx` | 프로덕션 importer가 없다. 테스트와 visual-qa에서만 참조한다. FE #135는 이 미사용 `GameCard`만 고쳤다. | 두 파일과 `GameCard.test.tsx` 삭제. visual-qa 어댑터 2개(`home.game-card-default`, `home.scheduled-game-card`), 상태 계약 5건, 분류 6건, page profile glob, `mobileUiuxBatch` 단언 1개를 같이 지웠다. 홈 카드 하네스는 이미 `HomeGameCard`에 있다. 시나리오 수 기대값 93857→93605, 컴포넌트 수 511→509는 지운 두 컴포넌트 몫(252개, 2개)과 정확히 일치함을 이전 커밋 기준으로 확인했다. tsc 0, unit 2946/2944(실패 2건은 기존 경로 문제), visual-qa inventory·states·contract, build, bundle:guard 통과 | FIXED |
 | OPEN-3 | P3 | Code Slop | `src/utils/prediction.ts`, `src/utils/homeSeasonLogic.ts` | `prediction.ts` 아래쪽에 `predictionStatus.ts`·`predictionDates.ts`와 중복된 경기 상태·날짜 함수 10개(KST 미적용 `getGameStatus` 포함)가 남아 있었고, `resolveRankingSeasonYear`·`getInitialRankingSeasonYear`(11~12월에 전년도 반환)도 importer가 없었다. | 전부 제거(356줄). 유일한 타입 import(`AdvancedMatchCard`의 `GameStatusCode`)는 동일한 `predictionStatus` 타입으로 교체. tsc 0, unit 2960/2958(실패 2건은 기존 경로 문제), inventory·build·bundle:guard 통과 | FIXED |
 | OPEN-4 | P3 | Design System | 여러 파일 | `uiux:policy:check`가 style drift 159건으로 실패한다. origin/main과 똑같은 159건이고, 이번 변경으로 늘지 않았다. | 로그 diff 동일 | OPEN (기존) |
 
@@ -111,7 +111,6 @@ unit 실패 3건:
 |---|---|---|---|---|---|
 | P1 | 2027 개막일 | 데이터가 없다 | 확정되면 `KBO_VERIFIED_OPENING_DAYS`에 추가 | 오퍼레이터 | D-day 표시 |
 | P2 | E2E·다중 브라우저 | 이번 세션에서 실행하지 않음 | `test:e2e:*`, Playwright 실행 | FE | CI 통과 |
-| P3 | OPEN-2/3 미사용 중복 코드 | visual-qa 참조, 다른 작업자 진행 중 | 하네스를 `HomeGameCard`로 옮긴 뒤 삭제 | FE | importer 0, 하네스 유지 |
 | P3 | 테스트 환경 경로 | worktree에서 백엔드 경로를 찾지 못함 | `BACKEND_ROOT` env 등으로 경로 주입 | FE | worktree에서 통과 |
 
 ## 8. 최종 판정
