@@ -613,13 +613,27 @@ test('privateDelete는 delete body와 query params를 함께 전송한다', asyn
   assert.equal(requestInit?.body, JSON.stringify({ password: 'Secret123!' }));
 });
 
-const captureAuthExpiryEvents = (t: { after: (fn: () => void) => void }) => {
+const captureAuthExpiryEvents = (t: TestContext) => {
   const events: Array<Record<string, unknown> | undefined> = [];
   const originalWindow = globalThis.window;
+  const storedValues = new Map<string, string>();
+
+  // 재발급은 Web Locks 와 localStorage 를 전제로 하므로 가짜 window 에도 함께 제공한다.
+  installNavigatorLocks(t, {
+    request: async <T>(name: string, _options: LockOptions, callback: (lock: Lock | null) => T | PromiseLike<T>) => (
+      callback({ name, mode: 'exclusive' } as Lock)
+    ),
+    query: async () => ({ held: [], pending: [] }),
+  } as unknown as LockManager);
 
   Object.defineProperty(globalThis, 'window', {
     configurable: true,
     value: {
+      localStorage: {
+        getItem: (key: string) => storedValues.get(key) ?? null,
+        setItem: (key: string, value: string) => { storedValues.set(key, value); },
+        removeItem: (key: string) => { storedValues.delete(key); },
+      },
       location: {
         hostname: 'localhost',
         origin: 'http://localhost',

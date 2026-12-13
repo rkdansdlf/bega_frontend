@@ -9,6 +9,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom';
 import { chromium, type Browser } from 'playwright';
 import { createServer, type Plugin, type ViteDevServer } from 'vite';
+import { newScaledPage, scaledTimeout } from './browserTestTimeouts';
 
 type ModuleNextLoad = (url: string, context: unknown) => unknown;
 type ModuleLoadHook = (url: string, context: unknown, nextLoad: ModuleNextLoad) => unknown;
@@ -144,7 +145,7 @@ const callbackServerAddress = (server: ViteDevServer) => {
 };
 
 test('OAuth callback retries transient state consumption with the in-memory state after URL cleanup', {
-  timeout: 90_000,
+  timeout: scaledTimeout(90_000),
 }, async () => {
   const resources: { browser?: Browser; server?: ViteDevServer; cacheDir?: string } = {};
   const externalRequests: string[] = [];
@@ -154,7 +155,7 @@ test('OAuth callback retries transient state consumption with the in-memory stat
     resources.server = started.server;
     resources.cacheDir = started.cacheDir;
     resources.browser = await chromium.launch({ headless: true });
-    const page = await resources.browser.newPage();
+    const page = await newScaledPage(resources.browser);
     const address = callbackServerAddress(started.server);
     const origin = new URL(address).origin;
     await page.route('**/*', async (route) => {
