@@ -150,6 +150,9 @@ describe('Mate list URL state', () => {
 
     visitWithAuth('/mate?page=2');
     cy.wait('@getUrlParties');
+    // 날짜 필터는 lazy 청크라 목록 응답보다 늦게 붙을 수 있다. 느린 러너에서 기본 10초 안에 못 붙어 실패하던
+    // 것을 막으려고, 필터가 뜰 때까지 먼저 넉넉히 기다린 뒤 날짜 버튼을 고른다.
+    cy.get('[data-testid="mate-date-rail-filter"]', { timeout: 30000 }).should('be.visible');
     cy.get('button[aria-label*="날짜 필터"]:visible').not('[aria-label^="전체 날짜"]').first().click();
     cy.wait('@getUrlParties').then((call) => {
       const params = new URL(call.request.url).searchParams;
