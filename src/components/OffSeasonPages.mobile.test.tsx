@@ -154,6 +154,35 @@ test('offseason home owns deterministic query states and never renders a negativ
   assert.doesNotMatch(startedHtml, /D--152/);
 });
 
+test('offseason home shows an unconfirmed opening day as 미정 instead of a fabricated date or season status', () => {
+  const html = renderAt(
+    OffSeasonHomePrimaryRuntime as ComponentType<Record<string, unknown>>,
+    {
+      isLoading: false,
+      daysUntilOpening: null,
+      openingDateLabel: null,
+      completedSeasonYear: 2026,
+      upcomingSeasonYear: 2027,
+      stoveLeagueLabel: '2026-27 스토브리그',
+      statusDateLabel: '2026. 12. 14.',
+      movementsCount: 0,
+      bigEvents: [],
+      awards: [],
+      rankings: [],
+      isLargeScreen: false,
+      getTeamName: (team: string) => team,
+      formatRemarks: (remarks: string) => remarks,
+      onNavigateHome: () => {},
+      onNavigateList: () => {},
+    },
+  );
+
+  assert.match(html, /2026-27 스토브리그/);
+  assert.match(html, /2027 시즌 개막까지/);
+  assert.match(html, /개막일 미정/);
+  assert.doesNotMatch(html, /시즌 진행 중|D-\d|2025-26|2026년 3월 28일/);
+});
+
 test('offseason home replaces unverified award and postseason claims with a manual-data state', () => {
   const html = renderAt(
     OffSeasonHomeHighlightsRuntime as unknown as ComponentType<Record<string, unknown>>,

@@ -25,7 +25,12 @@ type OffseasonMovement = {
 
 type OffSeasonHomePrimaryRuntimeProps = {
   isLoading: boolean;
-  daysUntilOpening: number;
+  /** null while the upcoming season's opening day is unconfirmed. */
+  daysUntilOpening: number | null;
+  openingDateLabel?: string | null;
+  completedSeasonYear?: number;
+  upcomingSeasonYear?: number;
+  stoveLeagueLabel?: string;
   statusDateLabel: string;
   movementsCount: number;
   bigEvents: OffseasonMovement[];
@@ -45,6 +50,10 @@ const OffSeasonHomeNewsRuntime = lazy(() => import('./OffSeasonHomeNewsRuntime')
 export default function OffSeasonHomePrimaryRuntime({
   isLoading,
   daysUntilOpening,
+  openingDateLabel = null,
+  completedSeasonYear,
+  upcomingSeasonYear,
+  stoveLeagueLabel = '스토브리그',
   statusDateLabel,
   movementsCount,
   bigEvents,
@@ -57,7 +66,22 @@ export default function OffSeasonHomePrimaryRuntime({
   onNavigateHome,
   onNavigateList,
 }: OffSeasonHomePrimaryRuntimeProps) {
-  const isOpeningUpcoming = daysUntilOpening > 0;
+  const isOpeningKnown = daysUntilOpening !== null;
+  const isOpeningUpcoming = isOpeningKnown && daysUntilOpening > 0;
+  const upcomingSeasonLabel = upcomingSeasonYear ? `${upcomingSeasonYear} 시즌` : '새 시즌';
+  const openingTitle = isOpeningUpcoming || !isOpeningKnown
+    ? `${upcomingSeasonLabel} 개막까지`
+    : upcomingSeasonLabel;
+  const openingValue = !isOpeningKnown
+    ? '개막일 미정'
+    : isOpeningUpcoming
+      ? `D-${daysUntilOpening}`
+      : '시즌 진행 중';
+  const openingCaption = !isOpeningKnown
+    ? '개막 일정이 확정되면 남은 날짜를 표시합니다.'
+    : isOpeningUpcoming
+      ? openingDateLabel ? `${openingDateLabel} 개막 예정` : `개막까지 ${daysUntilOpening}일 남았습니다.`
+      : '새 시즌 경기가 진행 중입니다.';
   const highlightsFallback = (
     <div className="space-y-8">
       <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
@@ -117,7 +141,7 @@ export default function OffSeasonHomePrimaryRuntime({
         <div className="relative z-10 px-4 py-4 sm:px-6 sm:py-8 md:px-8 md:py-12">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div className="min-w-0">
-              <OffseasonPill className="mb-3 border-none bg-yellow-400 px-3 py-1 text-15 font-bold text-gray-900 dark:text-white md:mb-4">2025-26 스토브리그</OffseasonPill>
+              <OffseasonPill className="mb-3 border-none bg-yellow-400 px-3 py-1 text-15 font-bold text-gray-900 dark:text-white md:mb-4">{stoveLeagueLabel}</OffseasonPill>
               <h1 className="mb-2 text-xl text-white sm:text-2xl md:text-4xl" style={{ fontWeight: 900 }}>스토브리그 하이라이트</h1>
               <p className="text-base text-emerald-100/80 md:text-lg">다가오는 새로운 시즌을 준비하는 뜨거운 기록들</p>
             </div>
@@ -132,24 +156,21 @@ export default function OffSeasonHomePrimaryRuntime({
       </section>
 
       <Card className="overflow-hidden rounded-2xl border-none bg-white shadow-2xl md:rounded-3xl dark:bg-background">
-        <div className="relative overflow-hidden bg-gradient-to-br from-[#1a3c34] to-primary px-4 py-8 text-center sm:px-6 sm:py-10 md:px-6 md:py-12">
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute top-1/2 left-1/2 h-[300px] w-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-white blur-3xl md:h-[500px] md:w-[500px]" />
-          </div>
+        <div className="relative overflow-hidden bg-primary-deep px-4 py-8 text-center sm:px-6 sm:py-10 md:px-6 md:py-12">
           <div className="relative z-10">
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-white/10 backdrop-blur-md md:h-20 md:w-20">
-              <ClockIcon className="h-8 w-8 animate-pulse text-yellow-400 md:h-10 md:w-10" />
+            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-white/10 md:h-20 md:w-20">
+              <ClockIcon className="h-8 w-8 text-yellow-400 md:h-10 md:w-10" aria-hidden="true" />
             </div>
             <h2 className="mb-6 text-xl font-black tracking-tight text-white md:mb-8 md:text-3xl">
-              {isOpeningUpcoming ? '2026 시즌 개막까지' : '2026 시즌'}
+              {openingTitle}
             </h2>
             <div className="mb-6 inline-block max-w-full rounded-30 border border-white/20 px-6 py-3 shadow-2xl sm:px-8 sm:py-4 md:mb-8 md:rounded-40 md:px-12 md:py-8" style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }}>
               <div className="break-words text-4xl font-black tracking-tighter text-white [overflow-wrap:anywhere] sm:text-5xl md:text-8xl">
-                {isOpeningUpcoming ? `D-${daysUntilOpening}` : '시즌 진행 중'}
+                {openingValue}
               </div>
             </div>
             <p className="break-words text-base font-semibold text-emerald-100/90 [overflow-wrap:anywhere] md:text-xl">
-              {isOpeningUpcoming ? '2026년 3월 28일 개막 예정 ⚾' : '새 시즌 경기가 진행 중입니다. ⚾'}
+              {openingCaption}
             </p>
           </div>
         </div>
@@ -158,6 +179,7 @@ export default function OffSeasonHomePrimaryRuntime({
       <Suspense fallback={newsFallback}>
         <OffSeasonHomeNewsRuntime
           isLoading={isLoading}
+          stoveLeagueLabel={stoveLeagueLabel}
           movementsCount={movementsCount}
           bigEvents={bigEvents}
           getTeamName={getTeamName}
@@ -170,6 +192,7 @@ export default function OffSeasonHomePrimaryRuntime({
         <OffSeasonHomeHighlightsRuntime
           awards={awards}
           rankings={rankings}
+          completedSeasonYear={completedSeasonYear}
           manualDataRequired={manualDataRequired}
           isLargeScreen={isLargeScreen}
         />
