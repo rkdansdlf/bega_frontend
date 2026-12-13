@@ -101,10 +101,27 @@ describe('Mate Selling Flow', () => {
       statusCode: 200,
       body: null,
     }).as('getMyApplication');
-    cy.intercept('GET', '**/api/applications/party/777', {
+    // 호스트 신청 조회는 상태별 페이지네이션 경로(/pending, /approved, /rejected)를 사용한다.
+    const emptyApplicationPage = {
+      content: [],
+      number: 0,
+      size: 30,
+      totalElements: 0,
+      totalPages: 0,
+      last: true,
+    };
+    cy.intercept('GET', '**/api/applications/party/777/pending*', {
       statusCode: 200,
-      body: [],
-    }).as('getPartyApplications');
+      body: emptyApplicationPage,
+    }).as('getPartyPendingApplications');
+    cy.intercept('GET', '**/api/applications/party/777/approved*', {
+      statusCode: 200,
+      body: emptyApplicationPage,
+    }).as('getPartyApprovedApplications');
+    cy.intercept('GET', '**/api/applications/party/777/rejected*', {
+      statusCode: 200,
+      body: emptyApplicationPage,
+    }).as('getPartyRejectedApplications');
     cy.intercept('PATCH', '**/api/parties/777', (req) => {
       expect(req.body).to.deep.include({
         status: 'SELLING',
@@ -121,7 +138,7 @@ describe('Mate Selling Flow', () => {
 
     visitAsLoggedIn('/mate/777');
     cy.wait('@getParty');
-    cy.wait('@getPartyApplications');
+    cy.wait(['@getPartyPendingApplications', '@getPartyApprovedApplications']);
 
     revealDeferredMateDetailContent();
     cy.contains('button', '판매 전환').scrollIntoView().should('be.visible').click();
