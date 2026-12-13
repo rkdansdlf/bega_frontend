@@ -101,10 +101,23 @@ describe('Mate Selling Flow', () => {
       statusCode: 200,
       body: null,
     }).as('getMyApplication');
-    cy.intercept('GET', '**/api/applications/party/777', {
+    // 호스트 상세는 상태별 건수 조회(`/pending`, `/approved`, page/size 쿼리 포함)만 요청한다.
+    const emptyApplicationPage = {
+      content: [],
+      totalElements: 0,
+      totalPages: 0,
+      number: 0,
+      size: 1,
+      last: true,
+    };
+    cy.intercept('GET', '**/api/applications/party/777/pending*', {
       statusCode: 200,
-      body: [],
+      body: emptyApplicationPage,
     }).as('getPartyApplications');
+    cy.intercept('GET', '**/api/applications/party/777/approved*', {
+      statusCode: 200,
+      body: emptyApplicationPage,
+    });
     cy.intercept('PATCH', '**/api/parties/777', (req) => {
       expect(req.body).to.deep.include({
         status: 'SELLING',
