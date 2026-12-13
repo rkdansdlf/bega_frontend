@@ -108,6 +108,8 @@ type NormalizedGameStatus =
   | 'COMPLETED'
   | 'POSTPONED'
   | 'CANCELLED'
+  | 'SUSPENDED'
+  | 'DELAYED'
   | 'DRAW'
   | 'UNKNOWN';
 
@@ -137,6 +139,15 @@ const resolveGameStatus = (status?: string): NormalizedGameStatus => {
 
   if (normalized === 'CANCELLED' || normalized === 'CANCEL') {
     return 'CANCELLED';
+  }
+
+  // Backend GameStatusResolver passes these through unchanged; neither is a final result.
+  if (normalized === 'SUSPENDED') {
+    return 'SUSPENDED';
+  }
+
+  if (normalized === 'DELAYED') {
+    return 'DELAYED';
   }
 
   if (normalized === 'DRAW') {
@@ -200,6 +211,18 @@ const getHomeStatusTone = (status: NormalizedGameStatus, isResultPending = false
         label: '경기 취소',
         badge: 'border-gray-200 bg-white text-gray-500 dark:border-white/10 dark:bg-white/[0.06] dark:text-white',
         dot: 'bg-gray-400',
+      };
+    case 'SUSPENDED':
+      return {
+        label: '경기 중단',
+        badge: 'border-amber-200 bg-white text-amber-700 dark:border-amber-700/40 dark:bg-white/[0.06] dark:text-amber-200',
+        dot: 'bg-amber-500',
+      };
+    case 'DELAYED':
+      return {
+        label: '경기 지연',
+        badge: 'border-amber-200 bg-white text-amber-700 dark:border-amber-700/40 dark:bg-white/[0.06] dark:text-amber-200',
+        dot: 'bg-amber-500',
       };
     case 'DRAW':
       return {
@@ -403,7 +426,8 @@ const resolveMeaningfulStatusLabel = (statusKr?: string, status?: string) => {
   const trimmed = statusKr?.trim();
   const normalizedStatus = status?.trim().toUpperCase();
 
-  if (trimmed && trimmed !== '정보 없음') {
+  // A label that only echoes the raw status code (e.g. "SUSPENDED") is not user-facing copy.
+  if (trimmed && trimmed !== '정보 없음' && trimmed.toUpperCase() !== normalizedStatus) {
     return isUnresolvedMissingStatus(trimmed) ? '결과 확인 중' : trimmed;
   }
 
@@ -480,9 +504,15 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
 
   const rawStatus = game.gameStatus || game.status;
   const isResultPending = isUnresolvedMissingStatus(game.gameStatusKr) || isUnresolvedMissingStatus(rawStatus);
+  // Scores are only a result for finished or live games. Suspended, delayed or unrecognised
+  // statuses may carry a partial score, which must not be announced as a win or loss.
   const hasOutcome = !isResultPending && (isResultViewable
-    ? statusCode !== 'POSTPONED' && statusCode !== 'CANCELLED' && statusCode !== 'SCHEDULED'
+    ? isCompleted || statusCode === 'LIVE'
     : isCompleted && winnerSide !== null);
+  const isScheduleDisrupted = statusCode === 'POSTPONED'
+    || statusCode === 'CANCELLED'
+    || statusCode === 'SUSPENDED'
+    || statusCode === 'DELAYED';
   const isTie = resultScores !== null && resultScores.home === resultScores.away;
   const isAwayLeading = resultScores !== null && resultScores.away > resultScores.home;
   const isHomeLeading = resultScores !== null && resultScores.home > resultScores.away;
@@ -530,7 +560,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
         ? '실시간 진행'
         : statusCode === 'COMPLETED' || statusCode === 'DRAW'
           ? '최종 스코어'
-          : statusCode === 'POSTPONED' || statusCode === 'CANCELLED'
+          : isScheduleDisrupted
             ? '일정 변동'
             : '상태 확인 중';
   const desktopDetailLabel = pitcherMatchupLabel || meaningfulGameInfo || leagueLabel || defaultDetailLabel;
@@ -550,7 +580,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
         : '종료'
     : isResultPending
       ? '결과 대기'
-      : statusCode === 'POSTPONED' || statusCode === 'CANCELLED'
+      : isScheduleDisrupted
         ? '변동'
         : outcomeSummary || 'VS';
   const matchupMarkerClass = showTeamScores
@@ -561,7 +591,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
       ? 'border-slate-200 bg-slate-50 text-11 text-slate-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-white'
       : outcomeSummary
         ? 'border-red-200 bg-red-50/60 text-12 text-red-700 dark:border-red-700/40 dark:bg-red-950/15 dark:text-red-200'
-        : statusCode === 'POSTPONED' || statusCode === 'CANCELLED'
+        : isScheduleDisrupted
           ? 'border-amber-200 bg-amber-50 text-11 text-amber-700 dark:border-amber-700/40 dark:bg-amber-950/15 dark:text-amber-200'
           : 'border-transparent text-body text-gray-500 dark:text-white';
   const actionLabel = isResultPending
@@ -570,11 +600,14 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
       ? 'LIVE 보기'
       : showTeamScores || isCompleted
         ? '결과 보기'
-        : statusCode === 'POSTPONED' || statusCode === 'CANCELLED'
+        : isScheduleDisrupted
           ? '경기 보기'
           : '승부예측';
+  // Live scores are announced without 승/패: the game is not decided yet.
   const accessibleResultLabel = showTeamScores && resultScores
-    ? `${awayTeamName} ${resultScores.away} ${awayOutcomeLabel}, ${homeTeamName} ${resultScores.home} ${homeOutcomeLabel}`
+    ? showOutcomeLabels
+      ? `${awayTeamName} ${resultScores.away} ${awayOutcomeLabel}, ${homeTeamName} ${resultScores.home} ${homeOutcomeLabel}`
+      : `${awayTeamName} ${resultScores.away}, ${homeTeamName} ${resultScores.home}`
     : outcomeSummary;
   const accessibleCardLabel = [
     displayTime,

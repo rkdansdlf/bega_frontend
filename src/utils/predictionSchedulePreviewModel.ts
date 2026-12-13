@@ -19,7 +19,7 @@ export type PredictionScheduleStatusTone = 'scheduled' | 'live' | 'closed' | 'un
 
 export type PredictionScheduleStatusModel = {
   code: GameStatusCode;
-  label: '예정' | '진행중' | '실시간 확인중' | '종료' | '연기' | '취소';
+  label: '예정' | '진행중' | '실시간 확인중' | '종료' | '연기' | '취소' | '결과 확인 중' | '중단' | '지연';
   tone: PredictionScheduleStatusTone;
   isUnavailable: boolean;
   hasScore: boolean;
@@ -153,6 +153,13 @@ const getScheduleStatusLabel = (statusCode: GameStatusCode): PredictionScheduleS
   return '예정';
 };
 
+// Backend passes these through unchanged; they are neither scheduled nor final.
+const UNSETTLED_SCHEDULE_STATUS_LABELS: Record<string, PredictionScheduleStatusModel['label']> = {
+  UNRESOLVED_MISSING: '결과 확인 중',
+  SUSPENDED: '중단',
+  DELAYED: '지연',
+};
+
 const getScheduleStatusTone = (statusCode: GameStatusCode): PredictionScheduleStatusTone => {
   if (statusCode === 'LIVE') {
     return 'live';
@@ -196,6 +203,18 @@ export const resolvePredictionScheduleStatus = (
       isUnavailable: false,
       hasScore,
       scoreLabel: null,
+    };
+  }
+
+  const unsettledLabel = UNSETTLED_SCHEDULE_STATUS_LABELS[sourceStatus];
+  if (unsettledLabel) {
+    return {
+      code: runtimeStatus.statusCode,
+      label: unsettledLabel,
+      tone: 'unavailable',
+      isUnavailable: false,
+      hasScore,
+      scoreLabel: hasScore ? `${game.awayScore} : ${game.homeScore}` : null,
     };
   }
 
