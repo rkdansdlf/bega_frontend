@@ -26,6 +26,9 @@ export const mateSubtlePanelClass =
 export const mateMobileBarClass =
   'mate-dock z-20 mt-4 min-h-[74px] rounded-xl border border-gray-200/90 bg-white px-4 pb-3 pt-3 shadow-[0_8px_24px_rgba(15,23,42,0.08)] dark:border-border dark:bg-card';
 
+// 상세 화면 전용: sticky 대신 화면 기준 fixed 도킹. 스타일은 mateMobileBarClass와 같고 도킹 토큰만 다르다.
+export const mateFixedDockBarClass = mateMobileBarClass.replace('mate-dock ', 'mate-dock-fixed ');
+
 export const getPartyStatusMeta = (status: PartyStatus): { label: string; className: string } => {
   const meta = getMateStatusBadgeMeta(status);
 
