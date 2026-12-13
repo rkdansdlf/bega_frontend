@@ -88,16 +88,16 @@ type SummaryItemProps = {
 
 function SummaryItem({ icon: Icon, label, value, detail }: SummaryItemProps) {
   return (
-    <div className={`${mateInsetPanelClass} p-4`}>
-      <div className="flex items-start gap-3">
-        <div className="rounded-2xl border border-gray-200/80 bg-white p-2.5 shadow-sm dark:border-border/70 dark:bg-card/80">
+    <div className={`${mateInsetPanelClass} min-w-0 p-[12px] sm:p-4`}>
+      <div className="flex min-w-0 items-start gap-[8px] sm:gap-3">
+        <div className="shrink-0 rounded-xl border border-gray-200/80 bg-white p-[6px] shadow-sm dark:border-border/70 dark:bg-card/80">
           <Icon className="h-4 w-4 text-primary" />
         </div>
-        <div className="min-w-0">
-          <p className={mateMetaLabelClass}>
+        <div className="min-w-0 flex-1">
+          <p className={`${mateMetaLabelClass} [overflow-wrap:anywhere]`}>
             {label}
           </p>
-          <p className="mt-2 text-base font-bold text-gray-900 dark:text-white [overflow-wrap:anywhere]">{value}</p>
+          <p className="mt-2 break-keep text-base font-bold text-gray-900 dark:text-white [overflow-wrap:anywhere]">{value}</p>
           <p className="mt-1 text-body text-gray-500 dark:text-white [overflow-wrap:anywhere]">{detail}</p>
         </div>
       </div>
@@ -107,7 +107,7 @@ function SummaryItem({ icon: Icon, label, value, detail }: SummaryItemProps) {
 
 function MatePill({ className = '', children }: { className?: string; children: ReactNode }) {
   return (
-    <span className={`inline-flex items-center rounded-full border px-2.5 py-1 text-body font-semibold ${className}`}>
+    <span className={`inline-flex max-w-full items-center rounded-full border px-[8px] py-[4px] text-body font-semibold [overflow-wrap:anywhere] sm:px-2.5 sm:py-1 ${className}`}>
       {children}
     </span>
   );
@@ -200,7 +200,7 @@ export default function MateChatViewRuntime({
   return (
     <div
       data-testid="mate-chat-view"
-      className={`${matePageShellClass} min-h-dvh min-w-0 overflow-x-clip flex flex-col`}
+      className={`${matePageShellClass} min-h-dvh min-w-0 overflow-x-clip flex flex-col pb-[var(--mobile-content-safe-bottom)] lg:pb-6`}
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(circle_at_top,_rgba(22,163,74,0.10),_transparent_55%)] dark:bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.18),_transparent_48%)]" />
       <img
@@ -209,8 +209,8 @@ export default function MateChatViewRuntime({
         className="fixed bottom-0 left-0 h-24 w-full object-cover object-top opacity-30 pointer-events-none"
       />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col px-4 py-4 pb-6 sm:px-6 lg:px-8">
-        <div className="mb-4">
+      <div className="relative z-10 mx-auto flex w-full min-w-0 max-w-5xl flex-1 flex-col px-[12px] pt-4 pb-4 sm:px-6 lg:px-8">
+        <div className="mb-4 min-w-0">
           <Button
             data-testid="mate-chat-view-back"
             variant="ghost"
@@ -222,24 +222,24 @@ export default function MateChatViewRuntime({
             뒤로
           </Button>
 
-          <Card className={`status-badge-hover-scope p-0 ${mateHeroCardClass}`}>
-            <div className="border-b border-gray-200/70 bg-[linear-gradient(135deg,_rgba(22,163,74,0.12),_rgba(255,255,255,0.92)_55%,_rgba(22,163,74,0.04))] px-5 py-5 dark:border-border/70 dark:bg-[linear-gradient(135deg,_rgba(16,185,129,0.18),_rgba(0,0,0,0.94)_58%,_rgba(16,185,129,0.08))] sm:px-6 sm:py-6">
-              <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-                <div className="flex min-w-0 flex-wrap gap-3 sm:gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-3xl border border-white/70 bg-white/90 shadow-lg dark:border-white/10 dark:bg-white/10 sm:h-16 sm:w-16">
+          <Card className={`status-badge-hover-scope min-w-0 p-0 ${mateHeroCardClass}`}>
+            <div className="min-w-0 border-b border-gray-200/70 bg-[linear-gradient(135deg,_rgba(22,163,74,0.12),_rgba(255,255,255,0.92)_55%,_rgba(22,163,74,0.04))] px-[12px] py-5 dark:border-border/70 dark:bg-[linear-gradient(135deg,_rgba(16,185,129,0.18),_rgba(0,0,0,0.94)_58%,_rgba(16,185,129,0.08))] sm:px-6 sm:py-6">
+              <div className="flex min-w-0 flex-col gap-[12px] lg:flex-row lg:items-start lg:justify-between lg:gap-5">
+                <div className="flex min-w-0 flex-wrap gap-[12px] sm:gap-4">
+                  <div className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-3xl border border-white/70 bg-white/90 shadow-lg dark:border-white/10 dark:bg-white/10 sm:h-16 sm:w-16">
                     <TeamLogo teamId={getMatePartyDisplayTeamId(party)} size="md" />
                   </div>
-                  <div className="min-w-0 flex-1 basis-[12rem]">
-                    <p className="text-13 font-semibold text-primary/80 dark:text-emerald-300">
+                  <div className="min-w-0 flex-1 basis-full lg:basis-0">
+                    <p className="text-13 font-semibold text-primary/80 dark:text-emerald-300 [overflow-wrap:anywhere]">
                       {headerTitle}
                     </p>
-                    <h1 className="mt-2 break-keep text-2xl font-black tracking-tight text-gray-900 dark:text-white sm:text-3xl">
+                    <h1 className="mt-2 min-w-0 break-keep text-2xl font-black tracking-tight text-gray-900 dark:text-white [overflow-wrap:anywhere] sm:text-3xl">
                       {heroHeading}
                     </h1>
-                    <p className="mt-3 max-w-2xl text-body leading-6 text-gray-600 dark:text-white">
+                    <p className="mt-3 min-w-0 max-w-2xl break-keep text-body leading-6 text-gray-600 dark:text-white [overflow-wrap:anywhere]">
                       {headerDescription}
                     </p>
-                    <div className="mt-4 flex flex-wrap gap-2">
+                    <div className="mt-4 flex min-w-0 flex-wrap gap-[8px] sm:gap-2">
                       <StatusBadge {...statusMeta} size="md" />
                       <MatePill className="border border-primary/20 bg-primary/10 text-primary dark:border-primary/30 dark:bg-primary/15 dark:text-emerald-300">
                         {flowLabel}
@@ -259,32 +259,32 @@ export default function MateChatViewRuntime({
                   </div>
                 </div>
 
-                <div className={`${mateInsetPanelClass} min-w-full p-4 sm:min-w-[280px] lg:max-w-[320px]`}>
-                  <div className="grid gap-3 text-body text-gray-600 dark:text-white">
-                    <div className="flex items-start gap-3">
+                <div className={`${mateInsetPanelClass} min-w-0 w-full p-[12px] sm:min-w-[280px] sm:p-4 lg:max-w-[320px]`}>
+                  <div className="grid min-w-0 gap-3 text-body text-gray-600 dark:text-white">
+                    <div className="flex min-w-0 items-start gap-[8px] sm:gap-3">
                       <MateCalendarIcon className="mt-0.5 h-4 w-4 text-primary" />
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p className={mateMetaLabelClass}>일정</p>
                         <p className="mt-1 font-semibold text-gray-900 dark:text-white [overflow-wrap:anywhere]">
                           {formatGameDate(party.gameDate)} {party.gameTime}
                         </p>
                       </div>
                     </div>
-                    <div className="flex items-start gap-3">
+                    <div className="flex min-w-0 items-start gap-[8px] sm:gap-3">
                       <MateMapPinIcon className="mt-0.5 h-4 w-4 text-primary" />
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p className={mateMetaLabelClass}>경기장 / 좌석</p>
                         <p className="mt-1 font-semibold text-gray-900 dark:text-white [overflow-wrap:anywhere]">{stadiumDisplayName}</p>
                         <p className="text-body text-gray-500 dark:text-white [overflow-wrap:anywhere]">{party.section}</p>
                       </div>
                     </div>
-                    <div className="flex items-start gap-3">
+                    <div className="flex min-w-0 items-start gap-[8px] sm:gap-3">
                       {isConnected ? (
                         <MateWifiIcon className="mt-0.5 h-4 w-4 text-emerald-500" />
                       ) : (
                         <MateWifiOffIcon className="mt-0.5 h-4 w-4 text-amber-500" />
                       )}
-                      <div className="min-w-0">
+                      <div className="min-w-0 flex-1">
                         <p className={mateMetaLabelClass}>실시간 상태</p>
                         <p className="mt-1 font-semibold text-gray-900 dark:text-white [overflow-wrap:anywhere]">
                           {isConnected ? '실시간 연결됨' : '재연결 중'}
@@ -296,7 +296,7 @@ export default function MateChatViewRuntime({
                     </div>
                   </div>
 
-                  <div className="mt-4 grid gap-2 sm:flex sm:flex-wrap">
+                  <div className="mt-4 grid gap-[8px] sm:flex sm:flex-wrap sm:gap-2">
                     <Button
                       data-testid="mate-chat-view-detail"
                       variant="outline"
@@ -336,7 +336,7 @@ export default function MateChatViewRuntime({
           </Card>
         </div>
 
-        <div className={mateSummaryGridClass} data-testid="chat-summary-strip">
+        <div className={`${mateSummaryGridClass} min-w-0`} data-testid="chat-summary-strip">
           {summaryItems.map((item) => (
             <SummaryItem key={item.label} {...item} />
           ))}

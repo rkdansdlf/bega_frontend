@@ -126,13 +126,38 @@ const leaderboardRowStyles = `
 
   @media (max-width: 640px) {
     .retro-leaderboard-row {
-      grid-template-columns: 50px minmax(0, 1fr) minmax(80px, max-content);
+      grid-template-columns: 50px minmax(0, 1fr);
+      align-items: start;
       gap: 8px;
       padding: 8px 4px;
     }
 
+    .retro-leaderboard-rank-cell {
+      grid-column: 1;
+      grid-row: 1 / span 2;
+      align-self: center;
+    }
+
+    .retro-leaderboard-user-cell {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .retro-leaderboard-name {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+      overflow-wrap: anywhere;
+    }
+
     .retro-leaderboard-score-cell {
+      grid-column: 2;
+      grid-row: 2;
+      justify-self: stretch;
+      width: 100%;
       font-size: 14px;
+      overflow: visible;
+      text-overflow: clip;
     }
 
     .retro-leaderboard-streak-cell {

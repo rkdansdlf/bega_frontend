@@ -207,7 +207,8 @@ test('community runtime surfaces the backend reason when mate deletion is blocke
   assert.doesNotMatch(source, /onErrorChange\('메이트 삭제에 실패했습니다\.'\)/);
 });
 
-test('community runtime renders an announced modal shell while the role dialog chunk loads', () => {
+test('community role dialog fallback uses the shared modal lifecycle and can stay closed after lazy resolution', async () => {
+  const source = await readFile(new URL('./AdminCommunityRuntime.tsx', import.meta.url), 'utf8');
   const html = renderRuntime('users', {
     ...baseState,
     roleDialogPhase: 'fallback',
@@ -220,10 +221,12 @@ test('community runtime renders an announced modal shell while the role dialog c
     },
   }, renderers);
 
-  assert.match(html, /data-testid="admin-community-role-dialog-fallback"/);
-  assert.match(html, /role="dialog"[^>]+aria-modal="true"[^>]+aria-busy="true"/);
-  assert.match(html, /role="status"[^>]+aria-live="polite"/);
-  assert.doesNotMatch(html, /community-role-dialog-probe/);
+  assert.match(source, /const AdminCommunityRoleDialogFallback = \(\{ onClose \}:[\s\S]*?<PlainDialog[\s\S]*?contentTestId="admin-community-role-dialog-fallback"[\s\S]*?ariaBusy/);
+  assert.match(source, /admin-role-change-fallback-cancel[\s\S]*?onClick=\{onClose\}/);
+  assert.match(source, /className="!min-h-11 w-full[^"]*sm:!min-h-11 sm:w-auto"/);
+  assert.match(source, /const roleDialogContent = pendingRoleChange === null\s*\? null/);
+  assert.match(source, /<Suspense fallback=\{<AdminCommunityRoleDialogFallback onClose=\{\(\) => setPendingRoleChange\(null\)\} \/>\}>/);
+  assert.doesNotMatch(html, /admin-community-role-dialog-fallback|community-role-dialog-probe/);
 });
 
 test('community runtime forwards pending role state into the resolved dialog renderer', () => {

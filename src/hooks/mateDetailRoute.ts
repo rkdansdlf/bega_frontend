@@ -9,6 +9,7 @@ export {
   updateMatePartyCollectionQueryData,
 } from './mateQueryCache';
 export {
+  getMatePartyApplicationInfiniteQueryOptions,
   getMatePartyApplicationsQueryOptions,
   getMatePartyMyApplicationQueryOptions,
   getMatePartyReviewsQueryOptions,

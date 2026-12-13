@@ -5,6 +5,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import postcss from 'postcss';
 import tailwindcss from 'tailwindcss';
+import type { Config } from 'tailwindcss';
 
 import config from '../../../tailwind.config.js';
 import { Input } from './input';
@@ -32,7 +33,7 @@ test('form controls emit a supported light surface utility and keep dark/focus/i
   assert.equal((html.match(/(?:\s|\")bg-background(?:\s|\")/g) ?? []).length, 2);
   assert.equal((html.match(/dark:bg-input\/30/g) ?? []).length, 2);
   assert.equal((html.match(/aria-\[invalid=true\]:border-destructive/g) ?? []).length, 2);
-  const generated = await postcss([tailwindcss({ ...config, content: [{ raw: html }] })])
+  const generated = await postcss([tailwindcss({ ...(config as Config), content: [{ raw: html }] })])
     .process('@tailwind utilities;', { from: undefined });
   assert.match(generated.css, /\.bg-background\s*\{[^}]*background-color:\s*hsl\(var\(--background\)\)/s);
 });

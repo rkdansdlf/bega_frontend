@@ -12,6 +12,7 @@ import {
   getAuthSessionGeneration,
   markAuthSessionEstablished,
 } from '../api/authSessionGeneration';
+import { AUTH_REISSUE_PENDING_STORAGE_KEY } from '../api/authReissueLock';
 import {
   AUTH_SESSION_CHANGED_STORAGE_KEY,
   publishAuthSessionChanged,
@@ -62,6 +63,8 @@ installGlobalLocalStorage(initialStorage);
 
 const { queryClient } = await import('../lib/queryClient');
 const { authStoreApi, useAuthStore } = await import('./authStore');
+const { useCheerRecentSearchStore } = await import('./cheerRecentSearchStore');
+const { useMateRecentSearchStore } = await import('./mateRecentSearchStore');
 const { refreshSessionFromSharedCookie } = await import('../utils/authSessionSyncRuntime');
 
 const installPersistStorage = (storage: ReturnType<typeof createStorage>) => {
@@ -75,6 +78,8 @@ installPersistStorage(initialStorage);
 test.afterEach(() => {
   queryClient.clear();
   useAuthStore.getState().reset();
+  useMateRecentSearchStore.getState().clearRecentSearches();
+  useCheerRecentSearchStore.getState().clearRecentSearches();
   delete (globalThis as { window?: unknown }).window;
   delete (globalThis as { localStorage?: unknown }).localStorage;
   installPersistStorage(createStorage());
@@ -151,6 +156,16 @@ test('login and initial guest profile bootstrap establish a new session generati
   assert.equal(claimAuthSessionExpiry(), true);
 });
 
+test('a fresh credential login clears the shared uncertain refresh marker', () => {
+  const storage = createStorage();
+  withWindowLocalStorage(storage);
+  storage.setItem(AUTH_REISSUE_PENDING_STORAGE_KEY, 'pending');
+
+  useAuthStore.getState().login('fresh-login@example.invalid', 'Fresh Login', null, 'ROLE_USER', undefined, 901);
+
+  assert.equal(storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY), null);
+});
+
 test('a successful login clears a stale login-required dialog from the previous session', async () => {
   const storage = createStorage();
   withWindowLocalStorage(storage, '/mate/create');
@@ -197,7 +212,8 @@ const withWindowLocalStorage = (
 };
 
 test('다른 탭의 계정 변경은 사용자 캐시를 먼저 비우고 공유 쿠키로 재인증한다', async (t) => {
-  withWindowLocalStorage(createStorage(), '/mypage');
+  const localStorage = createStorage();
+  withWindowLocalStorage(localStorage, '/mypage');
   const tabBEvents = new EventTarget();
   let syncRequest: Promise<boolean> | null = null;
   const stopListening = subscribeToAuthSessionChanges(() => {
@@ -206,6 +222,8 @@ test('다른 탭의 계정 변경은 사용자 캐시를 먼저 비우고 공유
   t.after(stopListening);
 
   useAuthStore.getState().login('viewer-a@example.invalid', 'Viewer A', null, 'ROLE_USER', undefined, 101);
+  useMateRecentSearchStore.getState().addRecentSearch('viewer A mate search');
+  useCheerRecentSearchStore.getState().addRecentSearch('viewer A cheer search');
   queryClient.setQueryData(['userProfile', 101], { id: 101, email: 'viewer-a@example.invalid' });
 
   let stateAtProfileRequest: { userId: number | null; isAuthLoading: boolean; staleProfile: unknown } | null = null;
@@ -248,6 +266,10 @@ test('다른 탭의 계정 변경은 사용자 캐시를 먼저 비우고 공유
   assert.equal(useAuthStore.getState().user, null);
   assert.equal(useAuthStore.getState().isAuthLoading, true);
   assert.equal(queryClient.getQueryData(['userProfile', 101]), undefined);
+  assert.deepEqual(useMateRecentSearchStore.getState().recentSearches, []);
+  assert.deepEqual(useCheerRecentSearchStore.getState().recentSearches, []);
+  assert.ok(!localStorage.getItem('mate-recent-search')?.includes('viewer A mate search'));
+  assert.ok(!localStorage.getItem('cheer-recent-search')?.includes('viewer A cheer search'));
   assert.ok(syncRequest, 'the other tab should begin a cookie-backed profile check');
 
   assert.equal(await syncRequest, true);
@@ -260,7 +282,8 @@ test('다른 탭의 계정 변경은 사용자 캐시를 먼저 비우고 공유
 });
 
 test('다른 탭의 로그아웃은 재인증 실패 뒤에도 이전 사용자와 캐시를 복구하지 않는다', async (t) => {
-  withWindowLocalStorage(createStorage(), '/mypage');
+  const localStorage = createStorage();
+  withWindowLocalStorage(localStorage, '/mypage');
   const tabBEvents = new EventTarget();
   let syncRequest: Promise<boolean> | null = null;
   const stopListening = subscribeToAuthSessionChanges(() => {
@@ -269,6 +292,8 @@ test('다른 탭의 로그아웃은 재인증 실패 뒤에도 이전 사용자�
   t.after(stopListening);
 
   useAuthStore.getState().login('viewer-a@example.invalid', 'Viewer A', null, 'ROLE_USER', undefined, 101);
+  useMateRecentSearchStore.getState().addRecentSearch('viewer A mate search');
+  useCheerRecentSearchStore.getState().addRecentSearch('viewer A cheer search');
   queryClient.setQueryData(['userProfile', 101], { id: 101, email: 'viewer-a@example.invalid' });
   t.mock.method(authStoreApi, 'fetchCurrentUserProfile', async () => {
     throw Object.assign(new Error('session expired'), { status: 401 });
@@ -287,6 +312,10 @@ test('다른 탭의 로그아웃은 재인증 실패 뒤에도 이전 사용자�
   assert.equal(useAuthStore.getState().user, null);
   assert.equal(useAuthStore.getState().isAuthLoading, false);
   assert.equal(queryClient.getQueryData(['userProfile', 101]), undefined);
+  assert.deepEqual(useMateRecentSearchStore.getState().recentSearches, []);
+  assert.deepEqual(useCheerRecentSearchStore.getState().recentSearches, []);
+  assert.ok(!localStorage.getItem('mate-recent-search')?.includes('viewer A mate search'));
+  assert.ok(!localStorage.getItem('cheer-recent-search')?.includes('viewer A cheer search'));
 });
 
 for (const transition of ['account-switch', 'local-logout', 'server-logout'] as const) {
@@ -1016,6 +1045,86 @@ test('public-optional bootstrap 401 실패는 사용자 state를 비우지 않�
     lastSuccessAt: null,
     lastFailureAt: getAuthBootstrapMeta()?.lastFailureAt ?? null,
   });
+});
+
+test('protected bootstrap은 진행 중인 public-optional 요청과 분리되고 늦은 401은 결과를 덮지 않는다', async (t) => {
+  const storage = createStorage();
+  withWindowLocalStorage(storage, '/home');
+  setAuthBootstrapHint(storage, true);
+  const optional = deferredProfile();
+  const protectedRequest = deferredProfile();
+  const options: Array<{ retryOn401?: boolean } | undefined> = [];
+
+  t.mock.method(authStoreApi, 'fetchCurrentUserProfile', (requestOptions?: { retryOn401?: boolean }) => {
+    options.push(requestOptions);
+    return options.length === 1 ? optional.promise : protectedRequest.promise;
+  });
+
+  const optionalResult = useAuthStore.getState().fetchProfileAndAuthenticate({ mode: 'public-optional' });
+  const protectedResult = useAuthStore.getState().fetchProfileAndAuthenticate();
+  assert.equal(options.length, 2);
+  assert.equal(options[0]?.retryOn401, false);
+  assert.equal(options[1]?.retryOn401, true);
+
+  protectedRequest.resolve({ id: 81, email: 'protected@example.com', name: 'Protected' });
+  assert.equal(await protectedResult, true);
+  const successfulMeta = getAuthBootstrapMeta();
+  assert.equal(hasAuthBootstrapHint(storage), true);
+
+  optional.reject({ response: { status: 401 } });
+  assert.equal(await optionalResult, false);
+  assert.equal(useAuthStore.getState().user?.email, 'protected@example.com');
+  assert.equal(useAuthStore.getState().isAuthLoading, false);
+  assert.equal(useAuthStore.getState().publicAuthBootstrapPhase, 'idle');
+  assert.equal(hasAuthBootstrapHint(storage), true);
+  assert.deepEqual(getAuthBootstrapMeta(), successfulMeta);
+});
+
+test('default bootstrap in flight is shared with a public-optional caller', async (t) => {
+  const storage = createStorage();
+  withWindowLocalStorage(storage, '/home');
+  setAuthBootstrapHint(storage, true);
+  const profileRequest = deferredProfile();
+  const options: Array<{ retryOn401?: boolean } | undefined> = [];
+
+  t.mock.method(authStoreApi, 'fetchCurrentUserProfile', (requestOptions?: { retryOn401?: boolean }) => {
+    options.push(requestOptions);
+    return profileRequest.promise;
+  });
+
+  const defaultResult = useAuthStore.getState().fetchProfileAndAuthenticate();
+  const optionalResult = useAuthStore.getState().fetchProfileAndAuthenticate({ mode: 'public-optional' });
+  assert.equal(options.length, 1);
+  assert.equal(options[0]?.retryOn401, true);
+
+  profileRequest.resolve({ id: 82, email: 'shared@example.com', name: 'Shared' });
+  assert.equal(await defaultResult, true);
+  assert.equal(await optionalResult, true);
+  assert.equal(useAuthStore.getState().user?.email, 'shared@example.com');
+});
+
+test('오래된 public-optional 성공은 최신 보호 프로필을 덮지 않는다', async (t) => {
+  const storage = createStorage();
+  withWindowLocalStorage(storage, '/home');
+  setAuthBootstrapHint(storage, true);
+  const optional = deferredProfile();
+  const protectedRequest = deferredProfile();
+  let calls = 0;
+
+  t.mock.method(authStoreApi, 'fetchCurrentUserProfile', () => (
+    ++calls === 1 ? optional.promise : protectedRequest.promise
+  ));
+
+  const optionalResult = useAuthStore.getState().fetchProfileAndAuthenticate({ mode: 'public-optional' });
+  const protectedResult = useAuthStore.getState().fetchProfileAndAuthenticate();
+  protectedRequest.resolve({ id: 83, email: 'current@example.com', name: 'Current' });
+  assert.equal(await protectedResult, true);
+  const successfulMeta = getAuthBootstrapMeta();
+
+  optional.resolve({ id: 84, email: 'stale@example.com', name: 'Stale' });
+  assert.equal(await optionalResult, false);
+  assert.equal(useAuthStore.getState().user?.email, 'current@example.com');
+  assert.deepEqual(getAuthBootstrapMeta(), successfulMeta);
 });
 
 test('cheer public-optional bootstrap 401 실패는 공개 페이지 사용자 state를 비우지 않는다', async (t) => {

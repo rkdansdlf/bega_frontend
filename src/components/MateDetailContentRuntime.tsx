@@ -57,6 +57,7 @@ export interface MateDetailContentRuntimeProps {
   canAccessCheckIn: boolean;
   myApplication: Application | null;
   hostApplications: Application[];
+  hostApplicationCounts?: { pending: number; approved: number };
   onApply: () => void;
   onOpenCheckInPage: () => void;
   onManageParty: () => void;
@@ -112,6 +113,7 @@ export default function MateDetailContentRuntime({
   canAccessCheckIn,
   myApplication,
   hostApplications,
+  hostApplicationCounts,
   onApply,
   onOpenCheckInPage,
   onManageParty,
@@ -150,6 +152,8 @@ export default function MateDetailContentRuntime({
     applications.filter((application) => application.isApproved),
     applications.filter((application) => !application.isApproved && !application.isRejected),
   ], [applications]);
+  const approvedApplicationCount = hostApplicationCounts?.approved ?? approvedApplications.length;
+  const pendingApplicationCount = hostApplicationCounts?.pending ?? pendingApplications.length;
 
   const canCancelApplication = useMemo(() => {
     if (!myApplication) return false;
@@ -316,8 +320,8 @@ export default function MateDetailContentRuntime({
     if (isHost) {
       return {
         eyebrow: '호스트 모드',
-        title: pendingApplications.length > 0 ? '신청을 검토하고 파티를 관리하세요.' : '현재 파티 상태를 관리할 수 있습니다.',
-        detail: approvedApplications.length > 0
+        title: pendingApplicationCount > 0 ? '신청을 검토하고 파티를 관리하세요.' : '현재 파티 상태를 관리할 수 있습니다.',
+        detail: approvedApplicationCount > 0
           ? '승인된 참여자와 채팅을 열고 체크인 준비를 진행할 수 있습니다.'
           : (canConvertToSale ? '경기 임박 시 판매 전환도 가능합니다.' : '새 신청이 들어오면 이 영역에서 바로 대응할 수 있습니다.'),
       };
@@ -364,11 +368,11 @@ export default function MateDetailContentRuntime({
   if (isHost) {
     actionButtons.push({
       key: 'manage',
-      label: `신청 관리 (${pendingApplications.length})`,
+      label: `신청 관리 (${pendingApplicationCount})`,
       onClick: onManageParty,
       className: 'w-full h-14 text-lg font-bold text-white shadow-xl hover:shadow-2xl transition-all bg-primary',
     });
-    if (approvedApplications.length > 0) {
+    if (approvedApplicationCount > 0) {
       actionButtons.push({
         key: 'chat',
         label: '채팅방 입장',

@@ -24,7 +24,8 @@ export type AdminPlaceDialogVisualQaStateOverride = {
   interactive: boolean;
 };
 
-const selectClassName = 'h-11 min-w-0 w-full rounded-lg border border-slate-700 bg-slate-800/50 px-3 py-2 text-base text-slate-200 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 sm:h-9 sm:text-body';
+const selectClassName = 'h-11 min-h-11 min-w-0 w-full rounded-lg border border-slate-700 bg-slate-800/50 px-3 py-2 text-base text-slate-200 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 sm:text-body';
+const placeInputClassName = 'min-h-11 rounded-lg border-slate-700 bg-slate-800/50 text-slate-100 placeholder:text-slate-500';
 
 export default function AdminPlaceDialogContent({
   open,
@@ -69,12 +70,12 @@ export default function AdminPlaceDialogContent({
         </span>
       )}
       description={(
-        <span className="line-clamp-3 [overflow-wrap:anywhere]" title={dialogDescription}>
+        <span className="break-keep text-slate-300 [overflow-wrap:anywhere]" title={dialogDescription}>
           {dialogDescription}
         </span>
       )}
       contentTestId="admin-place-dialog"
-      className="max-w-lg border-slate-800 bg-slate-900 text-slate-100 focus:outline-none"
+      className="max-w-lg !border-slate-800 !bg-slate-900 !text-slate-100 focus:outline-none"
       footer={(
         <>
           <Button
@@ -82,7 +83,7 @@ export default function AdminPlaceDialogContent({
             data-testid="admin-place-cancel"
             variant="ghost"
             onClick={() => onOpenChange(false)}
-            className="w-full min-h-11 border-slate-700 text-slate-300 hover:bg-slate-800 sm:min-h-9 sm:w-auto"
+            className="w-full min-h-11 border-slate-700 text-slate-300 hover:bg-slate-800 sm:w-auto sm:!min-h-11"
           >
             취소
           </Button>
@@ -91,7 +92,7 @@ export default function AdminPlaceDialogContent({
             data-testid="admin-place-submit"
             onClick={onSubmit}
             disabled={placeSubmitting || !effectivePlaceForm.name || !effectivePlaceForm.category}
-            className="w-full min-h-11 bg-amber-500 text-slate-950 shadow-sm hover:bg-amber-400 disabled:bg-slate-700 disabled:text-slate-500 sm:min-h-9 sm:w-auto"
+            className="w-full min-h-11 bg-amber-500 text-slate-950 shadow-sm hover:bg-amber-400 disabled:bg-slate-700 disabled:text-slate-500 sm:w-auto sm:!min-h-11"
           >
             {placeSubmitting ? '저장 중...' : (isCreate ? '추가' : '저장')}
           </Button>
@@ -117,7 +118,7 @@ export default function AdminPlaceDialogContent({
               value={effectivePlaceForm.name}
               onChange={(e) => updatePlaceForm((form) => ({ ...form, name: e.target.value }))}
               placeholder="장소 이름"
-              className="bg-slate-800/50 border-slate-700 text-slate-100 placeholder:text-slate-500 rounded-lg"
+              className={placeInputClassName}
             />
           </div>
 
@@ -146,7 +147,7 @@ export default function AdminPlaceDialogContent({
               value={effectivePlaceForm.description ?? ''}
               onChange={(e) => updatePlaceForm((form) => ({ ...form, description: e.target.value }))}
               placeholder="장소 설명"
-              className="bg-slate-800/50 border-slate-700 text-slate-100 placeholder:text-slate-500 rounded-lg"
+              className={placeInputClassName}
             />
           </div>
 
@@ -157,7 +158,7 @@ export default function AdminPlaceDialogContent({
               value={effectivePlaceForm.address ?? ''}
               onChange={(e) => updatePlaceForm((form) => ({ ...form, address: e.target.value }))}
               placeholder="도로명 주소"
-              className="bg-slate-800/50 border-slate-700 text-slate-100 placeholder:text-slate-500 rounded-lg"
+              className={placeInputClassName}
             />
           </div>
 
@@ -169,7 +170,7 @@ export default function AdminPlaceDialogContent({
               value={effectivePlaceForm.phone ?? ''}
               onChange={(e) => updatePlaceForm((form) => ({ ...form, phone: e.target.value }))}
               placeholder="대표 전화번호"
-              className="bg-slate-800/50 border-slate-700 text-slate-100 placeholder:text-slate-500 rounded-lg"
+              className={placeInputClassName}
             />
           </div>
 
@@ -183,7 +184,7 @@ export default function AdminPlaceDialogContent({
                 value={effectivePlaceForm.lat}
                 onChange={(e) => updatePlaceForm((form) => ({ ...form, lat: parseFloat(e.target.value) || 0 }))}
                 placeholder="37.5121"
-                className="bg-slate-800/50 border-slate-700 text-slate-100 placeholder:text-slate-500 rounded-lg"
+                className={placeInputClassName}
               />
             </div>
             <div className="grid gap-1.5">
@@ -195,7 +196,7 @@ export default function AdminPlaceDialogContent({
                 value={effectivePlaceForm.lng}
                 onChange={(e) => updatePlaceForm((form) => ({ ...form, lng: parseFloat(e.target.value) || 0 }))}
                 placeholder="127.0719"
-                className="bg-slate-800/50 border-slate-700 text-slate-100 placeholder:text-slate-500 rounded-lg"
+                className={placeInputClassName}
               />
             </div>
           </div>
@@ -214,7 +215,7 @@ export default function AdminPlaceDialogContent({
                 updatePlaceForm((form) => ({ ...form, rating: value === '' ? undefined : parseFloat(value) }));
               }}
               placeholder="4.3"
-              className="bg-slate-800/50 border-slate-700 text-slate-100 placeholder:text-slate-500 rounded-lg"
+              className={placeInputClassName}
             />
           </div>
 
@@ -226,7 +227,7 @@ export default function AdminPlaceDialogContent({
                 value={effectivePlaceForm.openTime ?? ''}
                 onChange={(e) => updatePlaceForm((form) => ({ ...form, openTime: e.target.value }))}
                 placeholder="09:00"
-                className="bg-slate-800/50 border-slate-700 text-slate-100 placeholder:text-slate-500 rounded-lg"
+                className={placeInputClassName}
               />
             </div>
             <div className="grid gap-1.5">
@@ -236,7 +237,7 @@ export default function AdminPlaceDialogContent({
                 value={effectivePlaceForm.closeTime ?? ''}
                 onChange={(e) => updatePlaceForm((form) => ({ ...form, closeTime: e.target.value }))}
                 placeholder="22:00"
-                className="bg-slate-800/50 border-slate-700 text-slate-100 placeholder:text-slate-500 rounded-lg"
+                className={placeInputClassName}
               />
             </div>
           </div>

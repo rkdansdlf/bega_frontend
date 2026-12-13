@@ -70,19 +70,21 @@ function StadiumGuideCategorySelector({
   compact?: boolean;
 }) {
   const gridClass = compact
-    ? 'grid grid-cols-4 gap-2'
+    ? 'grid grid-cols-2 gap-2 sm:grid-cols-4'
     : `grid grid-cols-2 gap-3 sm:gap-4 ${columns === 'four' ? 'lg:grid-cols-4' : ''}`;
   const buttonClass = compact
-    ? 'stadium-guide-category-button flex min-h-20 flex-col items-center justify-center gap-2.5 rounded-xl border px-2 py-2 shadow-sm transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:hover:translate-y-0'
+    ? 'stadium-guide-category-button flex h-auto min-h-[86px] flex-col items-center justify-center gap-2.5 rounded-xl border px-2 py-3 shadow-sm transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:hover:translate-y-0'
     : 'stadium-guide-category-button flex min-h-[108px] flex-col items-center justify-center gap-2.5 rounded-2xl border-2 px-3 py-5 shadow-sm transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:hover:translate-y-0 sm:min-h-[132px] sm:gap-3 sm:py-8';
   const iconWrapClass = compact
     ? 'rounded-full p-2.5'
     : 'rounded-full p-2.5 sm:p-3';
   const iconClass = compact ? 'h-6 w-6' : 'h-6 w-6 sm:h-8 sm:w-8';
-  const labelClass = compact ? 'text-sm font-black leading-tight break-keep' : 'text-sm font-bold sm:text-17 break-keep';
+  const labelClass = compact
+    ? 'max-w-full text-center text-sm font-black leading-tight break-keep'
+    : 'text-sm font-bold sm:text-17 break-keep';
 
   return (
-    <div className={gridClass}>
+    <div className={gridClass} data-testid="stadium-guide-category-grid">
       {Object.values(CATEGORY_CONFIGS).map((config) => {
         const Icon = getCategoryIcon(config.iconKey);
         const isSelected = selectedCategory === config.key;
@@ -116,7 +118,7 @@ function StadiumGuideCategorySelector({
               <Icon className={iconClass} />
             </div>
             <span className={labelClass}>
-              {config.label}
+              {config.key === 'delivery' ? <>배달<wbr />픽업존</> : config.label}
             </span>
           </button>
         );
@@ -218,7 +220,6 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
       );
     }
 
-    const SeatMapComponent = seatMapEntry.Component;
     const seatMapResetKey = [
       seatMapEntry.id,
       selectedStadiumId,
@@ -228,14 +229,14 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
 
     return (
       <SeatMapRuntimeShell
+        key={shellResetKey}
         template={seatMapEntry.shellTemplate}
         usesCoordinateGeometry={seatMapEntry.usesCoordinateGeometry}
         badgeLabel={seatMapEntry.badgeLabel}
         stadiumName={selectedStadiumDisplayName}
         resetKey={shellResetKey}
-      >
-        <SeatMapComponent />
-      </SeatMapRuntimeShell>
+        createComponent={seatMapEntry.createComponent}
+      />
     );
   };
 
@@ -259,27 +260,31 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
       className="stadium-guide-page min-h-screen bg-white dark:bg-background transition-colors duration-200"
       data-testid="stadium-guide-runtime"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="stadium-guide-content-shell max-w-7xl mx-auto py-8">
         {/* Premium Hero Section */}
         <section
-          className="stadium-hero-container rounded-2xl border border-primary/30 px-5 py-5 sm:px-6 sm:py-6"
+          className="stadium-hero-container rounded-2xl border border-primary/30 py-5 sm:py-6"
           style={{
             backgroundColor: isDark ? undefined : THEME_COLORS.primaryBg,
           }}
         >
-          <div className="relative z-10 flex flex-col gap-2">
-            <div className="flex items-center gap-3">
+          <div className="relative z-10 flex min-w-0 flex-col gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-3">
               <div className="rounded-lg bg-primary/10 p-2 dark:bg-[rgba(126,211,179,0.08)]">
                 <MapPinIcon className="h-5 w-5 text-primary" style={{ color: isDark ? STADIUM_DARK_COLORS.accent : undefined }} />
               </div>
               <h1
-                className="font-bold text-xl tracking-tight text-primary sm:text-2xl text-balance"
+                data-testid="stadium-guide-title"
+                className="min-w-0 flex-1 basis-[12ch] font-bold text-left text-xl tracking-tight text-primary sm:text-2xl text-balance"
                 style={{ color: isDark ? STADIUM_DARK_COLORS.accent : undefined }}
               >
                 구장 가이드
               </h1>
             </div>
-            <p className="stadium-guide-muted w-full max-w-none text-sm leading-relaxed text-gray-700 dark:text-white/90 sm:text-base text-balance">
+            <p
+              data-testid="stadium-guide-description"
+              className="stadium-guide-muted min-w-0 w-full max-w-none text-sm leading-relaxed text-gray-700 dark:text-white/90 sm:text-base"
+            >
               전국 KBO 야구장의 상세한 위치 정보부터 명당 자리, 주변 맛집까지
               직관을 위한 모든 필수 정보를 베가(BEGA)에서 확인하세요.
             </p>
@@ -295,7 +300,8 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
             <Button
               size="sm"
               variant="outline"
-              className="text-red-700 border-red-300 hover:bg-red-50 dark:bg-transparent dark:text-red-200 dark:border-red-400/30 dark:hover:text-red-200 dark:hover:bg-red-400/10 flex-shrink-0"
+              className="min-h-11 text-red-700 border-red-300 hover:bg-red-50 dark:bg-transparent dark:text-red-200 dark:border-red-400/30 dark:hover:text-red-200 dark:hover:bg-red-400/10 flex-shrink-0"
+              style={{ minHeight: '44px' }}
               onClick={retryStadiums}
             >
               <RefreshIcon className="w-3.5 h-3.5 mr-1" />

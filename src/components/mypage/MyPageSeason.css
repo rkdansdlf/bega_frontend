@@ -514,6 +514,55 @@
   animation: mypage-season-scope-fade 0.2s ease-out both;
 }
 
+@media (max-width: 767px) {
+  .mypage-blocked-settings {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mypage-blocked-settings > .mypage-settings-content-transition {
+    min-width: 0;
+  }
+
+  .mypage-blocked-panel {
+    min-width: 0;
+    max-width: 100%;
+    padding: 12px;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+
+  .mypage-blocked-panel > div:first-child > svg {
+    flex-shrink: 0;
+  }
+
+  .mypage-blocked-row {
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .mypage-blocked-identity {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-right: 0;
+  }
+
+  .mypage-blocked-identity > .flex-col {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mypage-blocked-panel [data-testid='profile-unblock-button'] {
+    width: 100%;
+    flex-direction: column;
+    white-space: normal;
+    padding-inline: 12px;
+  }
+}
+
 .mypage-profile-team-chip-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
@@ -2004,8 +2053,9 @@ button.mypage-season-cell:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 44px;
   gap: 6px;
-  min-height: 42px;
+  min-height: 44px;
   margin-bottom: -1px;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -2086,6 +2136,7 @@ button.mypage-season-cell:focus-visible {
   color: var(--mp-fg-muted);
   font-size: 11px;
   line-height: 1.35;
+  word-break: keep-all;
 }
 
 .mypage-season-badge-state {
@@ -2111,6 +2162,9 @@ button.mypage-season-cell:focus-visible {
 .mypage-season-mate-card {
   display: flex;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   cursor: pointer;
   align-items: flex-start;
   gap: 14px;
@@ -2186,6 +2240,10 @@ button.mypage-season-cell:focus-visible {
   color: var(--mp-accent);
   font-size: 13px;
   font-weight: 800;
+}
+
+.mypage-season-mate-history-load-more {
+  min-height: 44px;
 }
 
 @media (max-width: 1080px) {
@@ -2473,13 +2531,47 @@ button.mypage-season-cell:focus-visible {
   }
 
   .mypage-season-mate-card {
-    padding: 14px;
+    min-width: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .mypage-season-mate-body {
+    width: 100%;
+    max-width: 100%;
   }
 
   .mypage-season-mate-top {
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;
+  }
+
+  .mypage-season-mate-top h3 {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+  }
+
+  .mypage-season-mate-top .status-badge {
+    max-width: 100%;
+    white-space: normal;
+  }
+
+  .mypage-season-mate-top .status-badge-label {
+    overflow: visible;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+    white-space: normal;
+    word-break: keep-all;
+  }
+
+  .mypage-season-mate-meta > span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
   }
 }
 

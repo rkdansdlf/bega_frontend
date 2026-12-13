@@ -167,11 +167,13 @@ test('fetchPredictionBootstrap는 요청을 dedupe하고 gameId invalidation을 
   assert.equal(requestCount, 2);
 });
 
-test('fetchPredictionBootstrap는 새 날짜 조회 때 TTL 만료 캐시를 정리한다', async (t) => {
+test('fetchPredictionBootstrap는 TTL 경과, 시계 되돌림, 유휴 상태에서 캐시를 정리한다', async (t) => {
   clearPredictionBootstrapCacheForTests();
+  t.after(clearPredictionBootstrapCacheForTests);
   let now = 1_800_000_000_000;
   let requestCount = 0;
-  t.mock.method(Date, 'now', () => now);
+  t.mock.timers.enable({ apis: ['setTimeout'] });
+  t.mock.method(globalThis.performance, 'now', () => now);
   t.mock.method(globalThis, 'fetch', async () => {
     requestCount += 1;
     return new Response(JSON.stringify({
@@ -201,6 +203,17 @@ test('fetchPredictionBootstrap는 새 날짜 조회 때 TTL 만료 캐시를 정
 
   assert.equal(requestCount, 2);
   assert.equal(getPredictionBootstrapCacheSizeForTests(), 1);
+
+  now -= 1_000;
+  await fetchPredictionBootstrap('2026-06-08');
+
+  assert.equal(requestCount, 3);
+  assert.equal(getPredictionBootstrapCacheSizeForTests(), 1);
+
+  now += 30_000;
+  t.mock.timers.tick(30_000);
+  assert.equal(getPredictionBootstrapCacheSizeForTests(), 0);
+  assert.equal(requestCount, 3);
 });
 
 test('game invalidation prevents an older in-flight bootstrap response from repopulating the cache', async (t) => {

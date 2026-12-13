@@ -20,31 +20,76 @@ interface ApiEnvelope<T> {
   message?: string;
 }
 
-async function getImageDimensions(file: File): Promise<{ width: number; height: number }> {
+const STORAGE_UPLOAD_TIMEOUT_MS = 60_000;
+const MEDIA_PREPARATION_TIMEOUT_MS = 60_000;
+
+export interface MediaUploadOptions {
+  signal?: AbortSignal;
+  isCurrent?: () => boolean;
+}
+
+const normalizeMediaUploadOptions = (
+  optionsOrIsCurrent?: MediaUploadOptions | (() => boolean),
+  cancelSignal?: AbortSignal,
+): MediaUploadOptions => {
+  if (typeof optionsOrIsCurrent === 'function') {
+    return {
+      isCurrent: optionsOrIsCurrent,
+      signal: cancelSignal,
+    };
+  }
+  return {
+    isCurrent: optionsOrIsCurrent?.isCurrent,
+    signal: optionsOrIsCurrent?.signal ?? cancelSignal,
+  };
+};
+
+function throwIfUploadCancelled(signal?: AbortSignal): void {
+  if (signal?.aborted) throw new Error('업로드가 취소되었습니다.');
+}
+
+function waitForPreparation<T>(work: Promise<T>, signal?: AbortSignal, onTimeout?: () => void): Promise<T> {
+  throwIfUploadCancelled(signal);
+  return new Promise<T>((resolve, reject) => {
+    const cancel = () => finish(() => reject(new Error('업로드가 취소되었습니다.')));
+    const timer = setTimeout(() => {
+      onTimeout?.();
+      finish(() => reject(new Error('이미지 준비 시간이 초과되었습니다.')));
+    }, MEDIA_PREPARATION_TIMEOUT_MS);
+    const finish = (complete: () => void) => {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort', cancel);
+      complete();
+    };
+    signal?.addEventListener('abort', cancel, { once: true });
+    work.then(value => finish(() => resolve(value)), error => finish(() => reject(error)));
+  });
+}
+
+async function getImageDimensions(file: File, signal?: AbortSignal): Promise<{ width: number; height: number }> {
   if (typeof document === 'undefined') {
     throw new Error('이미지 업로드는 브라우저 환경에서만 지원됩니다.');
   }
 
   const objectUrl = URL.createObjectURL(file);
-  let probe: HTMLImageElement | null = null;
+  let nextImage: HTMLImageElement | null = null;
   try {
-    const image = await new Promise<HTMLImageElement>((resolve, reject) => {
-      const nextImage = new Image();
-      probe = nextImage;
-      nextImage.onload = () => resolve(nextImage);
-      nextImage.onerror = () => reject(new Error('이미지 크기를 확인할 수 없습니다.'));
-      nextImage.src = objectUrl;
-    });
+    nextImage = new Image();
+    const imageElement = nextImage;
+    const image = await waitForPreparation(new Promise<HTMLImageElement>((resolve, reject) => {
+      imageElement.onload = () => resolve(imageElement);
+      imageElement.onerror = () => reject(new Error('이미지 크기를 확인할 수 없습니다.'));
+      imageElement.src = objectUrl;
+    }), signal);
     return {
       width: image.naturalWidth,
       height: image.naturalHeight,
     };
   } finally {
     // Drop the handlers so the decoded image can be collected, then release the blob URL.
-    const settledProbe = probe as HTMLImageElement | null;
-    if (settledProbe) {
-      settledProbe.onload = null;
-      settledProbe.onerror = null;
+    if (nextImage) {
+      nextImage.onload = null;
+      nextImage.onerror = null;
     }
     URL.revokeObjectURL(objectUrl);
   }
@@ -54,22 +99,40 @@ async function uploadToPresignedUrl(
   uploadUrl: string,
   requiredHeaders: Record<string, string>,
   file: File,
-  signal: AbortSignal,
+  signal?: AbortSignal,
 ): Promise<void> {
-  const response = await fetch(uploadUrl, {
-    method: 'PUT',
-    headers: requiredHeaders,
-    body: file,
-    signal,
-  });
-
-  if (!response.ok) {
-    throw new Error(`스토리지 업로드 실패 (${response.status})`);
+  throwIfUploadCancelled(signal);
+  const controller = new AbortController();
+  let timedOut = false;
+  const cancel = () => controller.abort();
+  signal?.addEventListener('abort', cancel, { once: true });
+  const timer = setTimeout(() => {
+    if (!controller.signal.aborted) {
+      timedOut = true;
+      controller.abort();
+    }
+  }, STORAGE_UPLOAD_TIMEOUT_MS);
+  try {
+    const response = await fetch(uploadUrl, {
+      method: 'PUT',
+      headers: requiredHeaders,
+      body: file,
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      throw new Error(`스토리지 업로드 실패 (${response.status})`);
+    }
+  } catch (error) {
+    if (timedOut) throw new Error('스토리지 업로드 시간이 초과되었습니다.');
+    throwIfUploadCancelled(signal);
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    signal?.removeEventListener('abort', cancel);
   }
 }
 
 const UPLOAD_SESSION_CHANGED_MESSAGE = 'Upload cancelled because the viewer session changed.';
-const UPLOAD_CANCELLED_MESSAGE = 'Upload cancelled because another file in the batch failed.';
 
 const isUploadSessionCurrent = (
   sessionEpoch: number,
@@ -90,12 +153,13 @@ const assertUploadSessionCurrent = (
   }
 };
 
-export async function uploadMediaFile(
+async function uploadMediaFileInternal(
   domain: MediaDomain,
   file: File,
-  isCurrent?: () => boolean,
-  cancelSignal?: AbortSignal,
+  options: MediaUploadOptions,
+  onFailure?: (error: Error) => void,
 ): Promise<FinalizeMediaUploadResponse> {
+  const { isCurrent, signal: cancelSignal } = options;
   const sessionEpoch = getAuthSessionEpoch();
   const operationRevision = getAuthOperationRevision();
   // abortController stops in-flight requests (session change OR caller cancel);
@@ -111,25 +175,30 @@ export async function uploadMediaFile(
   });
   if (cancelSignal?.aborted) abortForCancel();
   else cancelSignal?.addEventListener('abort', abortForCancel, { once: true });
-  const assertNotCancelled = () => {
-    if (cancelSignal?.aborted) throw new Error(UPLOAD_CANCELLED_MESSAGE);
-  };
   let assetId: number | null = null;
   try {
-    assertNotCancelled();
+    throwIfUploadCancelled(cancelSignal);
     assertUploadSessionCurrent(sessionEpoch, operationRevision, isCurrent);
-    assertNotCancelled();
-    const fileToUpload = await compressImage(file, {
-      maxSizeMB: 1,
-      maxWidthOrHeight: 1920,
-      initialQuality: 0.82,
-      useWebWorker: true,
-    });
+    const compressionController = new AbortController();
+    const cancelCompression = () => compressionController.abort();
+    abortController.signal.addEventListener('abort', cancelCompression, { once: true });
+    let fileToUpload: File;
+    try {
+      fileToUpload = await waitForPreparation(compressImage(file, {
+        maxSizeMB: 1,
+        maxWidthOrHeight: 1920,
+        initialQuality: 0.82,
+        useWebWorker: true,
+        signal: compressionController.signal,
+      }), abortController.signal, cancelCompression);
+    } finally {
+      abortController.signal.removeEventListener('abort', cancelCompression);
+    }
     assertUploadSessionCurrent(sessionEpoch, operationRevision, isCurrent);
-    assertNotCancelled();
-    const dimensions = await getImageDimensions(fileToUpload);
+    throwIfUploadCancelled(cancelSignal);
+    const dimensions = await getImageDimensions(fileToUpload, abortController.signal);
     assertUploadSessionCurrent(sessionEpoch, operationRevision, isCurrent);
-    assertNotCancelled();
+    throwIfUploadCancelled(cancelSignal);
 
     const initPayload: InitMediaUploadRequest = {
       domain,
@@ -152,7 +221,7 @@ export async function uploadMediaFile(
 
     assetId = initResponse.data.assetId;
     assertUploadSessionCurrent(sessionEpoch, operationRevision, isCurrent);
-    assertNotCancelled();
+    throwIfUploadCancelled(cancelSignal);
     await uploadToPresignedUrl(
       initResponse.data.uploadUrl,
       initResponse.data.requiredHeaders || {},
@@ -160,7 +229,7 @@ export async function uploadMediaFile(
       abortController.signal,
     );
     assertUploadSessionCurrent(sessionEpoch, operationRevision, isCurrent);
-    assertNotCancelled();
+    throwIfUploadCancelled(cancelSignal);
 
     const finalizeResponse = await privatePost<ApiEnvelope<FinalizeMediaUploadResponse>>(
       `/media/uploads/${assetId}/finalize`,
@@ -168,7 +237,7 @@ export async function uploadMediaFile(
       { signal: abortController.signal },
     );
     assertUploadSessionCurrent(sessionEpoch, operationRevision, isCurrent);
-    assertNotCancelled();
+    throwIfUploadCancelled(cancelSignal);
 
     if (!finalizeResponse.success || !finalizeResponse.data) {
       throw new Error(finalizeResponse.message || '미디어 업로드 완료 처리에 실패했습니다.');
@@ -177,6 +246,10 @@ export async function uploadMediaFile(
     return finalizeResponse.data;
   } catch (error: unknown) {
     const sessionIsCurrent = isUploadSessionCurrent(sessionEpoch, operationRevision, isCurrent);
+    const uploadError = !sessionIsCurrent
+      ? new Error(UPLOAD_SESSION_CHANGED_MESSAGE)
+      : new Error(getApiErrorMessage(error, '미디어 업로드에 실패했습니다.'));
+    onFailure?.(uploadError);
     if (assetId != null && sessionIsCurrent) {
       try {
         await privateDelete(`/media/uploads/${assetId}`, { signal: cleanupController.signal });
@@ -184,27 +257,89 @@ export async function uploadMediaFile(
         // Best effort cleanup only.
       }
     }
-    if (!isUploadSessionCurrent(sessionEpoch, operationRevision, isCurrent)) {
-      throw new Error(UPLOAD_SESSION_CHANGED_MESSAGE);
-    }
-    throw new Error(getApiErrorMessage(error, '미디어 업로드에 실패했습니다.'));
+    throw uploadError;
   } finally {
     unsubscribeFromAuthOperationRevision();
     cancelSignal?.removeEventListener('abort', abortForCancel);
   }
 }
 
+export async function uploadMediaFile(
+  domain: MediaDomain,
+  file: File,
+  optionsOrIsCurrent?: MediaUploadOptions | (() => boolean),
+  cancelSignal?: AbortSignal,
+): Promise<FinalizeMediaUploadResponse> {
+  return uploadMediaFileInternal(
+    domain,
+    file,
+    normalizeMediaUploadOptions(optionsOrIsCurrent, cancelSignal),
+  );
+}
+
 export async function uploadMediaFiles(
   domain: MediaDomain,
   files: File[],
-  isCurrent?: () => boolean,
+  optionsOrIsCurrent?: MediaUploadOptions | (() => boolean),
 ): Promise<FinalizeMediaUploadResponse[]> {
-  // One failed file cancels its siblings: otherwise they keep uploading (and leaving
-  // finalized assets nobody references) after the caller has already given up.
-  const batchController = new AbortController();
-  return Promise.all(files.map((file) => uploadMediaFile(domain, file, isCurrent, batchController.signal)
-    .catch((error: unknown) => {
-      batchController.abort();
-      throw error;
-    })));
+  const options = normalizeMediaUploadOptions(optionsOrIsCurrent);
+  throwIfUploadCancelled(options.signal);
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  options.signal?.addEventListener('abort', cancel, { once: true });
+  const completedAssetIds = new Set<number>();
+  let failed = false;
+  let firstError: unknown;
+  const cleanupAsset = (assetId: number) => {
+    const canCleanup = !options.isCurrent || options.isCurrent();
+    if (!canCleanup || isAuthLogoutPending()) {
+      return Promise.resolve();
+    }
+    return privateDelete(`/media/uploads/${assetId}`).catch(() => {});
+  };
+  const cleanupCompletedAssets = async () => {
+    const ids = [...completedAssetIds];
+    completedAssetIds.clear();
+    if (ids.length === 0) return;
+    await Promise.all(ids.map(cleanupAsset));
+  };
+  try {
+    const results = await Promise.all(files.map(async (file) => {
+      try {
+        const result = await uploadMediaFileInternal(
+          domain,
+          file,
+          { signal: controller.signal, isCurrent: options.isCurrent },
+          (error) => {
+            failed = true;
+            if (firstError === undefined) firstError = error;
+            controller.abort();
+          },
+        );
+        if (failed || controller.signal.aborted) {
+          await cleanupAsset(result.assetId);
+          throw firstError ?? new Error('업로드가 취소되었습니다.');
+        }
+        completedAssetIds.add(result.assetId);
+        return result;
+      } catch (error) {
+        failed = true;
+        if (firstError === undefined) firstError = error;
+        controller.abort();
+        throw error;
+      }
+    }));
+    if (failed || controller.signal.aborted) {
+      await cleanupCompletedAssets();
+      throw firstError ?? new Error('업로드가 취소되었습니다.');
+    }
+    return results;
+  } catch (error) {
+    failed = true;
+    controller.abort();
+    await cleanupCompletedAssets();
+    throw firstError ?? error;
+  } finally {
+    options.signal?.removeEventListener('abort', cancel);
+  }
 }

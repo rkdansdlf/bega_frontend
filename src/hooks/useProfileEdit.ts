@@ -7,6 +7,7 @@ import { useAuthProfileActions, useAuthProfileSnapshot, useAuthStore } from '../
 import { FRANCHISE_TEAM_IDS, TEAM_NAME_TO_ID } from '../constants/teams';
 import { getApiErrorMessage } from '../utils/errorUtils';
 import { invalidatePublicProfileQuery } from './profileQueryKeys';
+import { buildProfileUpdatePayload } from './profileUpdatePayload';
 
 interface UseProfileEditProps {
   initialProfileImage: string | null;
@@ -400,16 +401,13 @@ export const useProfileEdit = ({
       }
 
       const normalizedFavoriteTeam = normalizeFavoriteTeam(editingFavoriteTeam);
-      const updatedProfile: ProfileUpdateData = {
-        name: name.trim(),
-        favoriteTeam: normalizedFavoriteTeam === '없음' ? null : normalizedFavoriteTeam,
+      const updatedProfile = buildProfileUpdatePayload({
+        name,
         email,
-        bio: bio.trim() || undefined,
-      };
-
-      if (finalImageStoragePath) {
-        updatedProfile.profileImageUrl = finalImageStoragePath;
-      }
+        favoriteTeam: normalizedFavoriteTeam === '없음' ? null : normalizedFavoriteTeam,
+        bio,
+        profileImageStoragePath: finalImageStoragePath,
+      });
 
       await updateMutation.mutateAsync(updatedProfile);
     } catch (error) {

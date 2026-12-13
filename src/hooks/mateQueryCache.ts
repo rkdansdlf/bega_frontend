@@ -190,9 +190,26 @@ export const updateMatePartyApplicationsQueryData = (
   scope: ViewerQueryScope = getViewerQueryScope(),
 ): void => {
   if (!isViewerQueryScopeCurrent(scope)) return;
-  queryClient.setQueryData<Application[] | undefined>(
+  queryClient.setQueryData<Application[] | PaginatedResponse<Application> | undefined>(
     MATE_KEYS.partyApplications(partyId, scope),
-    (current) => (current ? updater(current) : current),
+    (current) => {
+      if (!current) return current;
+      if (Array.isArray(current)) return updater(current);
+
+      const content = updater(current.content);
+      const totalElements = Math.max(
+        0,
+        current.totalElements + content.length - current.content.length,
+      );
+      const totalPages = Math.ceil(totalElements / current.size);
+      return {
+        ...current,
+        content,
+        totalElements,
+        totalPages,
+        last: current.number + 1 >= totalPages,
+      };
+    },
   );
 };
 

@@ -134,3 +134,27 @@ test('consumeSseStream cancels the body when a read times out', async () => {
 
   assert.equal(cancelled, true);
 });
+
+test('consumeSseStream preserves the timeout error when upstream cancellation fails', async () => {
+  let cancelled = false;
+  const body = new ReadableStream<Uint8Array>({
+    pull() {
+      return new Promise(() => undefined);
+    },
+    cancel() {
+      cancelled = true;
+      throw new Error('upstream cancellation failed');
+    },
+  });
+
+  await assert.rejects(
+    consumeSseStream(body, {
+      timeoutMs: 30,
+      acceptDoneSentinel: false,
+      onEvent() {},
+    }),
+    (error: unknown) => error instanceof Error && error.name === 'StreamReadTimeoutError',
+  );
+
+  assert.equal(cancelled, true);
+});

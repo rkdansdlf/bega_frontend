@@ -6,9 +6,11 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useAuthStore } from '../store/authStore';
 import type { Application, Party } from '../types/mate';
 import { isPartyHostedByUser, normalizeMateListReturnTo } from '../utils/mate';
+import { resolveHostApplicationCounts } from '../utils/mateApplicationCounts';
 import {
-  getMatePartyApplicationsQueryOptions,
+  getMatePartyApplicationPageQueryOptions,
   getMatePartyMyApplicationQueryOptions,
+  MATE_APPLICATION_COUNT_PAGE_SIZE,
 } from './mateQueryOptions';
 import { useMatePartyFromRoute } from './useMatePartyFromRoute';
 import { useViewerQueryScope } from './useViewerQueryScope';
@@ -92,10 +94,25 @@ export function useMateDetailController({
       : getMatePartyMyApplicationQueryOptions('unknown', currentUserId, viewerScope)),
     enabled: !visualQaStateOverride && Boolean(partyId && currentUserId && !isHost),
   });
-  const hostApplicationsQuery = useQuery({
+  const hostPendingApplicationsQuery = useQuery({
     ...(partyId != null
-      ? getMatePartyApplicationsQueryOptions(partyId, viewerScope)
-      : getMatePartyApplicationsQueryOptions('unknown', viewerScope)),
+      ? getMatePartyApplicationPageQueryOptions(
+        partyId, 'pending', 0, MATE_APPLICATION_COUNT_PAGE_SIZE, viewerScope,
+      )
+      : getMatePartyApplicationPageQueryOptions(
+        'unknown', 'pending', 0, MATE_APPLICATION_COUNT_PAGE_SIZE, viewerScope,
+      )),
+    enabled: !visualQaStateOverride && Boolean(partyId && isHost),
+    refetchOnMount: 'always',
+  });
+  const hostApprovedApplicationsQuery = useQuery({
+    ...(partyId != null
+      ? getMatePartyApplicationPageQueryOptions(
+        partyId, 'approved', 0, MATE_APPLICATION_COUNT_PAGE_SIZE, viewerScope,
+      )
+      : getMatePartyApplicationPageQueryOptions(
+        'unknown', 'approved', 0, MATE_APPLICATION_COUNT_PAGE_SIZE, viewerScope,
+      )),
     enabled: !visualQaStateOverride && Boolean(partyId && isHost),
     refetchOnMount: 'always',
   });
@@ -124,7 +141,16 @@ export function useMateDetailController({
   }, [partyId]);
 
   const myApplication = visualQaStateOverride?.myApplication ?? myApplicationQuery.data ?? null;
-  const hostApplications = visualQaStateOverride?.hostApplications ?? hostApplicationsQuery.data ?? [];
+  const hostApplications = visualQaStateOverride?.hostApplications ?? [];
+  const hostApplicationCounts = resolveHostApplicationCounts(
+    visualQaStateOverride
+      ? undefined
+      : {
+        pending: hostPendingApplicationsQuery.data,
+        approved: hostApprovedApplicationsQuery.data,
+      },
+    visualQaStateOverride?.hostApplications ?? [],
+  );
   const isApproved = visualQaStateOverride?.isApproved ?? (myApplication?.isApproved || false);
   const canAccessCheckIn = visualQaStateOverride?.canAccessCheckIn ?? (Boolean(resolvedParty) &&
     (isHost || isApproved) &&
@@ -173,7 +199,7 @@ export function useMateDetailController({
     handleManageParty,
     handleOpenChat,
     hostApplications,
-    hostApplicationsQuery,
+    hostApplicationCounts,
     id,
     isApproved,
     isHost,

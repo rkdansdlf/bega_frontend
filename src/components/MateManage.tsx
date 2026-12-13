@@ -1,4 +1,4 @@
-import { lazy, useEffect, useMemo, useState, type ComponentType, type SVGProps } from 'react';
+import { lazy, useEffect, useState, type ComponentType, type SVGProps } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -18,14 +18,18 @@ import {
 } from '../api/mate';
 import { getApiErrorStatus } from '../api/errorStatus';
 import {
-  getMatePartyApplicationsQueryOptions,
   removeMatePartyFromCollections,
   removeMatePartyQueries,
   syncMatePartyQueryData,
-  updateMatePartyApplicationQueryData,
   updateMatePartyCollectionQueryData,
   useMatePartyFromRoute,
 } from '../hooks/mateManageRoute';
+import { MATE_KEYS } from '../hooks/mateQueryKeys';
+import {
+  clampMateApplicationPages,
+  getMatePartyApplicationPageQueryOptions,
+  MATE_APPLICATION_PAGE_SIZE,
+} from '../hooks/mateQueryOptions';
 import { useAuthAccessActions, useAuthProfileSnapshot, useAuthSession } from '../store/authStore';
 import { getApiErrorMessage } from '../utils/errorUtils';
 import {
@@ -168,48 +172,127 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
   const isHost = resolvedParty
     ? isPartyHostedByUser(resolvedParty, { id: resolvedCurrentUserId, handle: resolvedCurrentUserHandle })
     : false;
-  const applicationsQuery = useQuery({
+  const [applicationPageByTab, setApplicationPageByTab] = useState<Record<MateManageApplicationTabKey, number>>({
+    pending: 0,
+    approved: 0,
+    rejected: 0,
+  });
+  const pendingApplicationsQuery = useQuery({
     ...(resolvedParty?.id != null
-      ? getMatePartyApplicationsQueryOptions(resolvedParty.id, viewerScope)
-      : getMatePartyApplicationsQueryOptions('unknown', viewerScope)),
+      ? getMatePartyApplicationPageQueryOptions(
+        resolvedParty.id,
+        'pending',
+        applicationPageByTab.pending,
+        MATE_APPLICATION_PAGE_SIZE,
+        viewerScope,
+      )
+      : getMatePartyApplicationPageQueryOptions(
+        'unknown', 'pending', applicationPageByTab.pending, MATE_APPLICATION_PAGE_SIZE, viewerScope,
+      )),
     enabled: Boolean(!visualQaStateOverride && resolvedParty?.id && resolvedCurrentUserId && isHost),
   });
-  const applications = visualQaStateOverride
-    ? visualQaStateOverride.applications
-    : applicationsQuery.data ?? [];
+  const approvedApplicationsQuery = useQuery({
+    ...(resolvedParty?.id != null
+      ? getMatePartyApplicationPageQueryOptions(
+        resolvedParty.id,
+        'approved',
+        applicationPageByTab.approved,
+        MATE_APPLICATION_PAGE_SIZE,
+        viewerScope,
+      )
+      : getMatePartyApplicationPageQueryOptions(
+        'unknown', 'approved', applicationPageByTab.approved, MATE_APPLICATION_PAGE_SIZE, viewerScope,
+      )),
+    enabled: Boolean(!visualQaStateOverride && resolvedParty?.id && resolvedCurrentUserId && isHost),
+  });
+  const rejectedApplicationsQuery = useQuery({
+    ...(resolvedParty?.id != null
+      ? getMatePartyApplicationPageQueryOptions(
+        resolvedParty.id,
+        'rejected',
+        applicationPageByTab.rejected,
+        MATE_APPLICATION_PAGE_SIZE,
+        viewerScope,
+      )
+      : getMatePartyApplicationPageQueryOptions(
+        'unknown', 'rejected', applicationPageByTab.rejected, MATE_APPLICATION_PAGE_SIZE, viewerScope,
+      )),
+    enabled: Boolean(!visualQaStateOverride && resolvedParty?.id && resolvedCurrentUserId && isHost),
+  });
+  const pendingApplications = visualQaStateOverride
+    ? visualQaStateOverride.applications.filter((app) => !app.isApproved && !app.isRejected)
+    : pendingApplicationsQuery.data?.content ?? [];
+  const approvedApplications = visualQaStateOverride
+    ? visualQaStateOverride.applications.filter((app) => app.isApproved)
+    : approvedApplicationsQuery.data?.content ?? [];
+  const rejectedApplications = visualQaStateOverride
+    ? visualQaStateOverride.applications.filter((app) => app.isRejected)
+    : rejectedApplicationsQuery.data?.content ?? [];
+  const pendingCount = visualQaStateOverride
+    ? pendingApplications.length
+    : pendingApplicationsQuery.data?.totalElements ?? 0;
+  const approvedCount = visualQaStateOverride
+    ? approvedApplications.length
+    : approvedApplicationsQuery.data?.totalElements ?? 0;
+  const rejectedCount = visualQaStateOverride
+    ? rejectedApplications.length
+    : rejectedApplicationsQuery.data?.totalElements ?? 0;
+  const applicationQueries = [pendingApplicationsQuery, approvedApplicationsQuery, rejectedApplicationsQuery];
   const isLoading = visualQaStateOverride
     ? Boolean(visualQaStateOverride.applicationsLoading)
-    : applicationsQuery.isPending;
+    : applicationQueries.some((query) => query.isPending);
   const isHostAccessDenied = visualQaStateOverride
     ? visualQaStateOverride.applicationsErrorStatus === 403
-    : getApiErrorStatus(applicationsQuery.error) === 403;
+    : applicationQueries.some((query) => getApiErrorStatus(query.error) === 403);
   const fetchError = visualQaStateOverride
     ? Boolean(visualQaStateOverride.applicationsErrorStatus && !isHostAccessDenied)
-    : Boolean(applicationsQuery.error) && !isHostAccessDenied;
-  const [pendingApplications, approvedApplications, rejectedApplications] = useMemo(() => [
-    applications.filter((app) => !app.isApproved && !app.isRejected),
-    applications.filter((app) => app.isApproved),
-    applications.filter((app) => app.isRejected),
-  ], [applications]);
+    : applicationQueries.some((query) => query.isError && getApiErrorStatus(query.error) !== 403);
   const defaultApplicationTab = resolveDefaultApplicationTab(
-    pendingApplications.length,
-    approvedApplications.length,
-    rejectedApplications.length,
+    pendingCount,
+    approvedCount,
+    rejectedCount,
   );
   const [activeApplicationTab, setActiveApplicationTab] = useState<MateManageApplicationTabKey | null>(null);
   const selectedApplicationTab = activeApplicationTab ?? defaultApplicationTab;
+  useEffect(() => {
+    setApplicationPageByTab({ pending: 0, approved: 0, rejected: 0 });
+    setActiveApplicationTab(null);
+  }, [resolvedParty?.id]);
+
+  const selectedApplicationPage = applicationPageByTab[selectedApplicationTab];
+  const selectedPageResponse = selectedApplicationTab === 'pending'
+    ? pendingApplicationsQuery.data
+    : selectedApplicationTab === 'approved'
+      ? approvedApplicationsQuery.data
+      : rejectedApplicationsQuery.data;
+  const selectedTotalPages = visualQaStateOverride
+    ? Math.ceil((selectedApplicationTab === 'pending'
+      ? pendingCount
+      : selectedApplicationTab === 'approved'
+        ? approvedCount
+        : rejectedCount) / MATE_APPLICATION_PAGE_SIZE)
+    : selectedPageResponse?.totalPages ?? 0;
+  useEffect(() => {
+    setApplicationPageByTab((current) => clampMateApplicationPages(current, {
+      pending: pendingApplicationsQuery.data?.totalPages,
+      approved: approvedApplicationsQuery.data?.totalPages,
+      rejected: rejectedApplicationsQuery.data?.totalPages,
+    }));
+  }, [
+    pendingApplicationsQuery.data?.totalPages,
+    approvedApplicationsQuery.data?.totalPages,
+    rejectedApplicationsQuery.data?.totalPages,
+  ]);
+  const handleApplicationPageChange = (page: number) => {
+    setApplicationPageByTab((current) => ({ ...current, [selectedApplicationTab]: page }));
+  };
 
   const handleApprove = async (applicationId: string | number) => {
     setApplicationActionError('');
     try {
-      const approvedApplication = await approveApplication(applicationId);
-      updateMatePartyApplicationQueryData(
-        queryClient,
-        resolvedParty!.id,
-        approvedApplication.id,
-        () => approvedApplication,
-        viewerScope,
-      );
+      await approveApplication(applicationId);
+      setApplicationPageByTab({ pending: 0, approved: 0, rejected: 0 });
+      await queryClient.invalidateQueries({ queryKey: MATE_KEYS.partyApplications(resolvedParty!.id, viewerScope) });
       updateMatePartyCollectionQueryData(queryClient, resolvedParty!.id, (currentParty) => {
         const nextParticipants = Math.min(
           currentParty.maxParticipants,
@@ -236,14 +319,9 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
   const handleReject = async (applicationId: string | number) => {
     setApplicationActionError('');
     try {
-      const rejectedApplication = await rejectApplication(applicationId);
-      updateMatePartyApplicationQueryData(
-        queryClient,
-        resolvedParty!.id,
-        rejectedApplication.id,
-        () => rejectedApplication,
-        viewerScope,
-      );
+      await rejectApplication(applicationId);
+      setApplicationPageByTab({ pending: 0, approved: 0, rejected: 0 });
+      await queryClient.invalidateQueries({ queryKey: MATE_KEYS.partyApplications(resolvedParty!.id, viewerScope) });
       toast.success('신청이 거절되었습니다.');
     } catch (error: unknown) {
       console.error('신청 거절 중 오류:', error);
@@ -262,15 +340,12 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
       return;
     }
 
-    const approvedCount = applications.filter((app) => app.isApproved).length;
     if (approvedCount > 0) {
       toast.warning('승인된 참여자가 있어 파티를 삭제할 수 없습니다.', {
         description: '참여자가 취소하거나 거절된 뒤 다시 시도해주세요.',
       });
       return;
     }
-
-    const pendingCount = applications.filter((app) => !app.isApproved && !app.isRejected).length;
 
     let confirmMessage = '파티를 삭제하시겠습니까?\n\n';
     if (pendingCount > 0) {
@@ -284,6 +359,7 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
       description: confirmMessage,
       confirmLabel: '삭제',
       variant: 'destructive',
+      touchTargets: true,
     });
     if (!confirmed) {
       return;
@@ -415,16 +491,16 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
     );
   }
 
-  const canEdit = resolvedParty.status === 'PENDING' && approvedApplications.length === 0;
-  const canReviewCheckIn = approvedApplications.length > 0 || ['MATCHED', 'CHECKED_IN', 'COMPLETED'].includes(resolvedParty.status);
-  const nextStepSummary = pendingApplications.length > 0
+  const canEdit = resolvedParty.status === 'PENDING' && approvedCount === 0;
+  const canReviewCheckIn = approvedCount > 0 || ['MATCHED', 'CHECKED_IN', 'COMPLETED'].includes(resolvedParty.status);
+  const nextStepSummary = pendingCount > 0
     ? '대기 신청 검토'
-    : approvedApplications.length > 0
+    : approvedCount > 0
       ? '채팅과 체크인 준비'
       : canEdit
         ? '파티 정보 정리'
         : '새 신청 대기';
-  const primaryMobileAction: MateManageMobileAction | null = approvedApplications.length > 0
+  const primaryMobileAction: MateManageMobileAction | null = approvedCount > 0
     ? {
       label: '채팅방 입장',
       onClick: handleOpenChat,
@@ -454,7 +530,11 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
     pendingApplications,
     approvedApplications,
     rejectedApplications,
+    applicationCounts: { pending: pendingCount, approved: approvedCount, rejected: rejectedCount },
     selectedApplicationTab,
+    applicationPage: selectedApplicationPage,
+    applicationTotalPages: selectedTotalPages,
+    onApplicationPageChange: handleApplicationPageChange,
     canEdit,
     canReviewCheckIn,
     isDeleting,
@@ -516,7 +596,11 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
               title="신청 목록을 불러오지 못했습니다"
               description="네트워크 연결을 확인한 뒤 다시 시도해주세요. 목록과 상세는 유지되고 신청 관리 데이터만 다시 불러옵니다."
             />
-            <Button variant="outline" className="mt-4 w-fit" onClick={() => void applicationsQuery.refetch()}>
+            <Button
+              variant="outline"
+              className="mt-4 w-fit"
+              onClick={() => applicationQueries.forEach((query) => void query.refetch())}
+            >
               <MateRefreshIcon className="mr-1.5 h-4 w-4" />
               다시 시도
             </Button>
@@ -529,8 +613,8 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
   return (
     <LazyMateManageOverviewRuntime
       party={resolvedParty}
-      approvedApplications={approvedApplications}
-      pendingApplications={pendingApplications}
+      approvedCount={approvedCount}
+      pendingCount={pendingCount}
       isPartyRevalidating={resolvedPartyRevalidating}
       applicationActionError={applicationActionError}
       contentProps={contentProps}

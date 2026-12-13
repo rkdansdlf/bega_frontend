@@ -1,10 +1,20 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import { peekInitialRecoveryToken, withoutRecoveryToken } from '../utils/accountRecoveryToken';
+import {
+  firstNonEmptyRecoveryToken,
+  peekInitialRecoveryToken,
+  usableRecoveryToken,
+  withoutRecoveryToken,
+} from '../utils/accountRecoveryToken';
 import { clearInitialRecoveryToken, recoveryNavigationEpoch, recoveryTokenGeneration, stageFallbackRecoveryToken } from '../utils/accountRecoveryTokenStage';
 
 const AccountDeletionRecovery = lazy(() => import('./AccountDeletionRecovery'));
+type RecoveryCapture = { token: string; version: number; epoch: number };
+
+export const clearCapturedRecoveryToken = (previous: RecoveryCapture): RecoveryCapture => (
+  previous.token ? { ...previous, token: '' } : previous
+);
 
 export default function RecoveryEntry() {
   const location = useLocation();
@@ -12,10 +22,13 @@ export default function RecoveryEntry() {
   const [capture, setCapture] = useState(() => ({ token: peekInitialRecoveryToken() ?? '', version: 0, epoch: recoveryNavigationEpoch() }));
   const [ready, setReady] = useState(false);
   const [, setTokenRevision] = useState(0);
+  const clearCapturedToken = useCallback(() => {
+    setCapture(clearCapturedRecoveryToken);
+  }, []);
   const query = new URLSearchParams(location.search);
   const fragment = new URLSearchParams(location.hash.slice(1));
   const containsToken = query.has('token') || fragment.has('token');
-  const stagedToken = peekInitialRecoveryToken();
+  const stagedToken = usableRecoveryToken(peekInitialRecoveryToken());
   const stagedGeneration = recoveryTokenGeneration();
   const epoch = recoveryNavigationEpoch();
 
@@ -44,7 +57,9 @@ export default function RecoveryEntry() {
 
   useLayoutEffect(() => {
     if (containsToken && stagedToken === null) {
-      const generation = stageFallbackRecoveryToken(fragment.get('token') ?? query.get('token') ?? '');
+      const generation = stageFallbackRecoveryToken(
+        firstNonEmptyRecoveryToken(fragment.getAll('token'), query.getAll('token')) ?? '',
+      );
       const safeUrl = withoutRecoveryToken(location.pathname, location.search, location.hash);
       window.history.replaceState(window.history.state, '', safeUrl);
       queueMicrotask(() => {
@@ -61,7 +76,9 @@ export default function RecoveryEntry() {
         setTokenRevision((value) => value + 1);
         return;
       }
-      const token = stagedToken ?? fragment.get('token') ?? query.get('token') ?? '';
+      const token = stagedToken
+        ?? firstNonEmptyRecoveryToken(fragment.getAll('token'), query.getAll('token'))
+        ?? '';
       setCapture((previous) => ({ token, version: previous.version + 1, epoch }));
     } else if (capture.epoch !== epoch) {
       setCapture((previous) => ({ token: '', version: previous.version + 1, epoch }));
@@ -75,5 +92,13 @@ export default function RecoveryEntry() {
   }, [location.pathname, location.search, location.hash, location.state, location.key, navigate, containsToken, stagedToken, stagedGeneration, capture.epoch, epoch]);
 
   if (!ready || containsToken || stagedToken !== null || capture.epoch !== epoch) return null;
-  return <Suspense fallback={null}><AccountDeletionRecovery key={capture.version} tokenOverride={capture.token} /></Suspense>;
+  return (
+    <Suspense fallback={null}>
+      <AccountDeletionRecovery
+        key={capture.version}
+        tokenOverride={capture.token}
+        onTokenCleared={clearCapturedToken}
+      />
+    </Suspense>
+  );
 }

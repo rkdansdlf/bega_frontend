@@ -1,6 +1,7 @@
 import { useCallback, useState } from 'react';
 import { fetchAllUserVotesBulk as fetchAllUserVotesBulkAPI } from '../api/prediction';
 import { parseError } from '../utils/errorUtils';
+import { createTimedMap } from '../utils/expiredMapEntries';
 import {
   applyPredictionUserVoteResolution,
   isCancelLikeError,
@@ -12,16 +13,8 @@ import {
 const USER_VOTE_BATCH_TTL_MS = 30 * 1000;
 
 const predictionUserVoteRequests = new Map<string, Promise<UserVoteRecord>>();
-const predictionUserVoteCache = new Map<string, { votes: UserVoteRecord; fetchedAt: number }>();
+const predictionUserVoteCache = createTimedMap<string, UserVoteRecord>(USER_VOTE_BATCH_TTL_MS);
 let predictionUserVoteCacheEpoch = 0;
-
-const removeExpiredPredictionUserVoteEntries = (now: number) => {
-  predictionUserVoteCache.forEach((entry, key) => {
-    if (now - entry.fetchedAt >= USER_VOTE_BATCH_TTL_MS) {
-      predictionUserVoteCache.delete(key);
-    }
-  });
-};
 
 export const invalidatePredictionUserVoteCache = () => {
   predictionUserVoteCacheEpoch += 1;
@@ -75,17 +68,15 @@ export const usePredictionUserVotes = ({ userId }: UsePredictionUserVotesParams)
     }
 
     const cacheKey = `${getPredictionUserVoteRuntimeScope()}:${currentUserVoteKey}:${requestKeySuffix}:${normalizedIds.join('|')}`;
-    const now = Date.now();
-    removeExpiredPredictionUserVoteEntries(now);
     const cachedBatch = predictionUserVoteCache.get(cacheKey);
 
-    if (cachedBatch && now - cachedBatch.fetchedAt < USER_VOTE_BATCH_TTL_MS) {
+    if (cachedBatch) {
       if (isInvalidated() || isStale()) {
         return;
       }
       setUserVote((prev) => {
         const nextVotes = { ...prev };
-        Object.entries(cachedBatch.votes).forEach(([key, value]) => {
+        Object.entries(cachedBatch).forEach(([key, value]) => {
           nextVotes[key] = value;
         });
         return nextVotes;
@@ -94,22 +85,24 @@ export const usePredictionUserVotes = ({ userId }: UsePredictionUserVotesParams)
       return;
     }
 
-    const existingRequest = predictionUserVoteRequests.get(cacheKey);
-    const inFlight = existingRequest || fetchAllUserVotesBulkAPI(normalizedIds).finally(() => {
-      predictionUserVoteRequests.delete(cacheKey);
-    });
-
-    predictionUserVoteRequests.set(cacheKey, inFlight);
+    let inFlight = predictionUserVoteRequests.get(cacheKey);
+    if (!inFlight) {
+      let request!: Promise<UserVoteRecord>;
+      request = fetchAllUserVotesBulkAPI(normalizedIds).finally(() => {
+        if (predictionUserVoteRequests.get(cacheKey) === request) {
+          predictionUserVoteRequests.delete(cacheKey);
+        }
+      });
+      inFlight = request;
+      predictionUserVoteRequests.set(cacheKey, inFlight);
+    }
 
     try {
       const userVotes = await inFlight;
       if (isInvalidated() || isStale()) {
         return;
       }
-      predictionUserVoteCache.set(cacheKey, {
-        votes: userVotes,
-        fetchedAt: Date.now(),
-      });
+      predictionUserVoteCache.set(cacheKey, userVotes);
       setUserVote((prev) => ({
         ...prev,
         ...userVotes,

@@ -3201,6 +3201,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
+        /**
+         * 경기 범위 조회
+         * @description 시작일과 종료일을 포함해 최대 31일, page 0~100 범위로 조회합니다. IP당 분당 60회 제한이 적용됩니다.
+         */
         get: operations["getMatchesByRange"];
         put?: never;
         post?: never;
@@ -4502,7 +4506,10 @@ export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
         AccountDeletionRecoveryInfoDto: {
-            scheduledFor?: string;
+            /** @description 15분 이내 복구 완료 영수증이 있으면 true */
+            alreadyRecovered?: boolean;
+            /** @description 계정 삭제 예약 시각. 이미 복구된 경우 null */
+            scheduledFor?: string | null;
         };
         AccountDeletionRecoveryRequestDto: {
             token: string;
@@ -5624,6 +5631,7 @@ export interface components {
             content: string;
         };
         CreatePostReq: {
+            /** @description 최대 5,000 Unicode code point 및 UTF-8 20KB */
             content: string;
             /** Format: int64 */
             diaryId?: number;
@@ -6415,6 +6423,18 @@ export interface components {
             ticketVerified?: boolean;
             verificationToken?: string | null;
         };
+        MateApplicationPageResponse: {
+            content: components["schemas"]["MateApplicationResponse"][];
+            last: boolean;
+            /** Format: int32 */
+            number: number;
+            /** Format: int32 */
+            size: number;
+            /** Format: int64 */
+            totalElements: number;
+            /** Format: int32 */
+            totalPages: number;
+        };
         MateApplicationResponse: {
             /** @enum {string} */
             applicantBadge?: "NEW" | "VERIFIED" | "TRUSTED";
@@ -7161,6 +7181,10 @@ export interface components {
             content?: components["schemas"]["MatePartyPublicResponse"][];
             page?: components["schemas"]["PageMetadata"];
         };
+        PagedModelMateReviewResponse: {
+            content?: components["schemas"]["MateReviewResponse"][];
+            page?: components["schemas"]["PageMetadata"];
+        };
         PagedModelPostSummaryRes: {
             content?: components["schemas"]["PostSummaryRes"][];
             page?: components["schemas"]["PageMetadata"];
@@ -7659,6 +7683,8 @@ export interface components {
             /** @enum {string} */
             deleteReason?: "CASE_CLOSED" | "HOLD_LAPSED" | "URGENT_GRACE_EXPIRED" | "OVER_CAP_NO_GRACE" | "OPERATOR_RELEASED";
             /** Format: date-time */
+            deleteStartedAt?: string;
+            /** Format: date-time */
             extensionUntil?: string;
             /** Format: date-time */
             hardLimitAt?: string;
@@ -7785,6 +7811,8 @@ export interface components {
             name: string;
             password: string;
             policyConsents: components["schemas"]["PolicyConsentItemDto"][];
+            provider?: string;
+            providerId?: string;
         };
         SortObject: {
             empty?: boolean;
@@ -7970,6 +7998,7 @@ export interface components {
             os?: string;
         };
         UpdatePostReq: {
+            /** @description 최대 5,000 Unicode code point 및 UTF-8 20KB */
             content: string;
             images?: string[];
             /** @enum {string} */
@@ -9901,7 +9930,18 @@ export interface operations {
     };
     getMyApplications: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description Zero-based page index; must be 0 or greater
+                 * @example 0
+                 */
+                page?: number;
+                /**
+                 * @description Page size from 1 to 100; defaults to 30
+                 * @example 30
+                 */
+                size?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -9914,14 +9954,34 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["MateApplicationResponse"][];
+                    "*/*": components["schemas"]["MateApplicationPageResponse"];
+                };
+            };
+            /** @description page 또는 size가 허용 범위를 벗어났습니다. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };
     };
     getApplicationsByPartyId: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description Zero-based page index; must be 0 or greater
+                 * @example 0
+                 */
+                page?: number;
+                /**
+                 * @description Page size from 1 to 100; defaults to 30
+                 * @example 30
+                 */
+                size?: number;
+            };
             header?: never;
             path: {
                 partyId: number;
@@ -9936,14 +9996,34 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["MateApplicationResponse"][];
+                    "*/*": components["schemas"]["MateApplicationPageResponse"];
+                };
+            };
+            /** @description page 또는 size가 허용 범위를 벗어났습니다. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };
     };
     getApprovedApplications: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description Zero-based page index; must be 0 or greater
+                 * @example 0
+                 */
+                page?: number;
+                /**
+                 * @description Page size from 1 to 100; defaults to 30
+                 * @example 30
+                 */
+                size?: number;
+            };
             header?: never;
             path: {
                 partyId: number;
@@ -9958,7 +10038,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["MateApplicationResponse"][];
+                    "*/*": components["schemas"]["MateApplicationPageResponse"];
+                };
+            };
+            /** @description page 또는 size가 허용 범위를 벗어났습니다. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };
@@ -9987,7 +10076,18 @@ export interface operations {
     };
     getPendingApplications: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description Zero-based page index; must be 0 or greater
+                 * @example 0
+                 */
+                page?: number;
+                /**
+                 * @description Page size from 1 to 100; defaults to 30
+                 * @example 30
+                 */
+                size?: number;
+            };
             header?: never;
             path: {
                 partyId: number;
@@ -10002,14 +10102,34 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["MateApplicationResponse"][];
+                    "*/*": components["schemas"]["MateApplicationPageResponse"];
+                };
+            };
+            /** @description page 또는 size가 허용 범위를 벗어났습니다. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };
     };
     getRejectedApplications: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description Zero-based page index; must be 0 or greater
+                 * @example 0
+                 */
+                page?: number;
+                /**
+                 * @description Page size from 1 to 100; defaults to 30
+                 * @example 30
+                 */
+                size?: number;
+            };
             header?: never;
             path: {
                 partyId: number;
@@ -10024,7 +10144,16 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["MateApplicationResponse"][];
+                    "*/*": components["schemas"]["MateApplicationPageResponse"];
+                };
+            };
+            /** @description page 또는 size가 허용 범위를 벗어났습니다. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };
@@ -11254,6 +11383,24 @@ export interface operations {
                     "*/*": components["schemas"]["PostDetailRes"];
                 };
             };
+            /** @description 내용이 비어 있거나 길이 제한을 초과함 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
+                };
+            };
+            /** @description 요청 본문이 64KiB를 초과함 */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
+                };
+            };
         };
     };
     checkChanges: {
@@ -11417,13 +11564,31 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description 내용이 비어 있거나 길이 제한을 초과함 */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["PostDetailRes"];
+                    "*/*": components["schemas"]["ApiResponse"];
+                };
+            };
+            /** @description 요청 본문이 64KiB를 초과함 */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
+                };
+            };
+            /** @description 게시글 수정 요청 한도 초과 */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };
@@ -11854,6 +12019,7 @@ export interface operations {
             query: {
                 stadium: string;
                 section?: string;
+                /** @description 1–100; 기본값 9; 범위 밖은 400 */
                 limit?: number;
             };
             header?: never;
@@ -13170,13 +13336,31 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
+            /** @description 경기 목록 또는 페이지 메타데이터 */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["MatchDto"][] | components["schemas"]["MatchRangePageResponseDto"];
+                    "application/json": components["schemas"]["MatchDto"][] | components["schemas"]["MatchRangePageResponseDto"];
+                };
+            };
+            /** @description 날짜 범위가 잘못되었거나 page가 0~100 범위를 벗어났습니다. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
+                };
+            };
+            /** @description IP당 분당 60회 요청 제한을 초과했습니다. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };
@@ -13548,7 +13732,12 @@ export interface operations {
     };
     getPartiesByHostHandle: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description 0부터 시작하는 페이지 번호 */
+                page?: number;
+                /** @description 페이지 크기 (기본 30, 최대 100) */
+                size?: number;
+            };
             header?: never;
             path: {
                 handle: string;
@@ -13563,7 +13752,18 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["MatePartyPublicResponse"][];
+                    "*/*": components["schemas"]["PagedModelMatePartyPublicResponse"];
+                };
+            };
+            /** @description IP별 분당 60회 한도를 초과했습니다. */
+            429: {
+                headers: {
+                    /** @description 재시도 대기 시간(초) */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };
@@ -13572,6 +13772,10 @@ export interface operations {
         parameters: {
             query: {
                 query: string;
+                /** @description 0부터 시작하는 페이지 번호 */
+                page?: number;
+                /** @description 페이지 크기 (기본 30, 최대 100) */
+                size?: number;
             };
             header?: never;
             path?: never;
@@ -13585,7 +13789,27 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["MatePartyPublicResponse"][];
+                    "*/*": components["schemas"]["PagedModelMatePartyPublicResponse"];
+                };
+            };
+            /** @description 검색어는 비어 있을 수 없습니다. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
+                };
+            };
+            /** @description IP별 분당 60회 한도를 초과했습니다. */
+            429: {
+                headers: {
+                    /** @description 재시도 대기 시간(초) */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };
@@ -13636,7 +13860,12 @@ export interface operations {
     };
     getPartiesByStatus: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description 0부터 시작하는 페이지 번호 */
+                page?: number;
+                /** @description 페이지 크기 (기본 30, 최대 100) */
+                size?: number;
+            };
             header?: never;
             path: {
                 status: string;
@@ -13651,14 +13880,30 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["MatePartyPublicResponse"][];
+                    "*/*": components["schemas"]["PagedModelMatePartyPublicResponse"];
+                };
+            };
+            /** @description IP별 분당 60회 한도를 초과했습니다. */
+            429: {
+                headers: {
+                    /** @description 재시도 대기 시간(초) */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };
     };
     getUpcomingParties: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description 0부터 시작하는 페이지 번호 */
+                page?: number;
+                /** @description 페이지 크기 (기본 30, 최대 100) */
+                size?: number;
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -13671,7 +13916,18 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["MatePartyPublicResponse"][];
+                    "*/*": components["schemas"]["PagedModelMatePartyPublicResponse"];
+                };
+            };
+            /** @description IP별 분당 60회 한도를 초과했습니다. */
+            429: {
+                headers: {
+                    /** @description 재시도 대기 시간(초) */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };
@@ -14275,7 +14531,12 @@ export interface operations {
     };
     getReviewsByHost: {
         parameters: {
-            query?: never;
+            query?: {
+                /** @description Zero-based page index from 0 to 100 */
+                page?: number;
+                /** @description Page size from 1 to 100; defaults to 30 */
+                size?: number;
+            };
             header?: never;
             path: {
                 handle: string;
@@ -14290,7 +14551,27 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "*/*": components["schemas"]["MateReviewResponse"][];
+                    "*/*": components["schemas"]["PagedModelMateReviewResponse"];
+                };
+            };
+            /** @description page must be 0 to 100 and size must be 1 to 100 */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
+                };
+            };
+            /** @description Public request rate limit exceeded */
+            429: {
+                headers: {
+                    /** @description Seconds to wait before retrying */
+                    "Retry-After"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponse"];
                 };
             };
         };

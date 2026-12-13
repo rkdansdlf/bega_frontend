@@ -24,3 +24,11 @@
 .home-runtime-date-control {
   scroll-margin-top: calc(var(--mobile-chrome-height) + 7rem);
 }
+
+@media (max-width: 767px) {
+  .home-runtime-league-tab {
+    scroll-margin-bottom: calc(
+      var(--mobile-chrome-height) + var(--mobile-chrome-bottom-offset) + env(safe-area-inset-bottom) + 1rem
+    );
+  }
+}

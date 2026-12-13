@@ -1,5 +1,5 @@
 import { type UseMutationResult } from '@tanstack/react-query';
-import { type CSSProperties, type ReactNode, useState } from 'react';
+import { type CSSProperties, type FocusEvent, type ReactNode, useState } from 'react';
 import { toast } from 'sonner';
 
 import { analyzeTicket } from '../../api/ticket';
@@ -88,6 +88,20 @@ export interface DiaryEditModeRuntimeProps {
 
 const joinClassNames = (...classes: Array<string | false | null | undefined>) =>
   classes.filter(Boolean).join(' ');
+
+const keepFocusedEmojiVisible = (event: FocusEvent<HTMLButtonElement>) => {
+  const button = event.currentTarget;
+  const rail = button.parentElement;
+  if (!rail || !button.matches(':focus-visible')) return;
+  const buttonRect = button.getBoundingClientRect();
+  const railRect = rail.getBoundingClientRect();
+  const inset = 4;
+  if (buttonRect.left < railRect.left + inset) {
+    rail.scrollLeft += buttonRect.left - railRect.left - inset;
+  } else if (buttonRect.right > railRect.right - inset) {
+    rail.scrollLeft += buttonRect.right - railRect.right + inset;
+  }
+};
 
 function InlineBadge({
   className,
@@ -313,6 +327,7 @@ export default function DiaryEditModeRuntime({
               <button
                 key={index}
                 type="button"
+                onFocus={keepFocusedEmojiVisible}
                 onClick={() => updateForm({ emoji: item.emoji, emojiName: item.name })}
                 className={`flex min-w-[80px] flex-col items-center gap-2 rounded-xl px-3 py-2 transition-all ${
                   diaryForm.emojiName === item.name

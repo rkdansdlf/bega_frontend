@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 
 const RING_CLASS_MAP = {
   default: 'p-px bg-black/5 dark:bg-white/10',
@@ -8,6 +8,53 @@ const RING_CLASS_MAP = {
 
 type RingVariant = keyof typeof RING_CLASS_MAP;
 type ProfileAvatarDimension = 24 | 26 | 30 | 32 | 40 | 48 | 56 | 64 | 80 | 96;
+
+interface ProfileAvatarImageProps {
+  src: string;
+  srcSet?: string;
+  sizes?: string;
+  alt: string;
+  width?: number;
+  height?: number;
+  style: CSSProperties;
+  className: string;
+  fallbackElement: ReactNode;
+}
+
+function ProfileAvatarImage({
+  src,
+  srcSet,
+  sizes,
+  alt,
+  width,
+  height,
+  style,
+  className,
+  fallbackElement,
+}: ProfileAvatarImageProps) {
+  const [imageError, setImageError] = useState(false);
+
+  if (imageError) {
+    return fallbackElement;
+  }
+
+  return (
+    <img
+      src={src}
+      srcSet={srcSet}
+      sizes={sizes}
+      alt={alt}
+      width={width}
+      height={height}
+      style={style}
+      decoding="async"
+      loading="lazy"
+      data-testid="profile-avatar-image"
+      className={className}
+      onError={() => setImageError(true)}
+    />
+  );
+}
 
 interface ProfileAvatarProps {
   src?: string | null | undefined;
@@ -38,12 +85,6 @@ export function ProfileAvatar({
   ringClassName,
   ringVariant = 'default',
 }: ProfileAvatarProps) {
-  const [imageError, setImageError] = useState(false);
-
-  useEffect(() => {
-    setImageError(false);
-  }, [src]);
-
   const sizeClasses = {
     sm: 'h-10 w-10',
     md: 'h-12 w-12',
@@ -135,25 +176,6 @@ export function ProfileAvatar({
   const imageClassName = `${innerSizeClass} avatar-edge-smooth object-cover object-center block rounded-full ${className}`.trim();
   const fallbackClassName = `${innerSizeClass} rounded-full ${fallbackClassByName} text-white font-semibold flex items-center justify-center ${className}`.trim();
   const ringWrapperClassName = `${ringClass} rounded-full inline-flex items-center justify-center ${!hasFixedSize ? containerClass : ''}`.trim();
-  const imageElement = src && !imageError
-    ? (
-      <img
-        src={src}
-        srcSet={srcSet}
-        sizes={resolvedSizes}
-        alt={alt}
-        width={hasFixedSize ? imageWidthAttr : undefined}
-        height={hasFixedSize ? imageHeightAttr : undefined}
-        style={imageElementStyle}
-        decoding="async"
-        loading="lazy"
-        data-testid="profile-avatar-image"
-        className={imageClassName}
-        onError={() => setImageError(true)}
-      />
-    )
-    : null;
-
   const fallbackElement = (
     <div
       data-testid="profile-avatar-fallback"
@@ -168,6 +190,23 @@ export function ProfileAvatar({
       </span>
     </div>
   );
+
+  const imageElement = src
+    ? (
+      <ProfileAvatarImage
+        key={src}
+        src={src}
+        srcSet={srcSet}
+        sizes={resolvedSizes}
+        alt={alt}
+        width={hasFixedSize ? imageWidthAttr : undefined}
+        height={hasFixedSize ? imageHeightAttr : undefined}
+        style={imageElementStyle}
+        className={imageClassName}
+        fallbackElement={fallbackElement}
+      />
+    )
+    : null;
 
   const contentElement = imageElement || fallbackElement;
 

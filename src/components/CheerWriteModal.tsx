@@ -15,6 +15,11 @@ import type { CheerPostType, LinkedContent, ShareMode } from '../api/cheerApi';
 import LazyEmojiPicker from './LazyEmojiPicker';
 import PlainDialog from './ui/plain-dialog';
 import CheerLinkedContentCard from './cheer/CheerLinkedContentCard';
+import {
+    constrainCheerContentInput,
+    getCheerContentLength,
+    isCheerContentWithinLimits,
+} from '../utils/cheerContentLimits';
 
 export interface CheerWritePayload {
     content: string;
@@ -83,7 +88,8 @@ export async function submitCheerWriteModalDraft({
     linked: boolean;
     onSubmit: (payload: CheerWritePayload) => Promise<void>;
     onSuccess: () => void;
-}): Promise<'blank' | 'missing-external-source' | 'submitted'> {
+}): Promise<'blank' | 'missing-external-source' | 'submitted' | 'too-long'> {
+    if (!isCheerContentWithinLimits(draft.content)) return 'too-long';
     const trimmedContent = draft.content.trim();
     if (!trimmedContent) return 'blank';
     if (!linked && EXTERNAL_SHARE_MODES.includes(draft.shareMode) && !draft.sourceUrl?.trim()) {
@@ -155,6 +161,9 @@ export function CheerWriteModalContent({
     const [sourceLicenseUrl, setSourceLicenseUrl] = useState(visualQaStateOverride?.sourceLicenseUrl ?? '');
     const [sourceChangedNote, setSourceChangedNote] = useState(visualQaStateOverride?.sourceChangedNote ?? '');
     const [sourceSnapshotType, setSourceSnapshotType] = useState(visualQaStateOverride?.sourceSnapshotType ?? '');
+    const [contentLimitReached, setContentLimitReached] = useState(false);
+    const contentLength = getCheerContentLength(content);
+    const contentWithinLimits = isCheerContentWithinLimits(content);
     const { theme, resolvedTheme } = useTheme();
     const isDarkMode = resolvedTheme === 'dark' || theme === 'dark';
     const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -233,7 +242,10 @@ export function CheerWriteModalContent({
     };
 
     const handleEmojiSelect = (emoji: string) => {
-        setContent(prev => prev + emoji);
+        const candidate = content + emoji;
+        const nextContent = constrainCheerContentInput(content, candidate);
+        setContentLimitReached(nextContent !== candidate);
+        setContent(nextContent);
     };
 
     const handleSubmit = async () => {
@@ -272,6 +284,8 @@ export function CheerWriteModalContent({
             });
             if (result === 'missing-external-source') {
                 toast.error('외부 공유 모드에서는 출처 URL이 필요합니다.');
+            } else if (result === 'too-long') {
+                toast.error('내용은 5,000자 및 UTF-8 20KB 이하여야 합니다.');
             }
         } catch (error) {
             console.error('게시글 작성 실패:', error);
@@ -429,9 +443,21 @@ export function CheerWriteModalContent({
                                 minRows={8}
                                 maxRows={15}
                                 value={content}
-                                onChange={(e) => setContent(e.target.value)}
+                                onChange={(e) => {
+                                    const nextContent = constrainCheerContentInput(content, e.target.value);
+                                    setContentLimitReached(nextContent !== e.target.value);
+                                    setContent(nextContent);
+                                }}
                                 data-testid="cheer-write-content"
                             />
+                            <p className={`text-caption ${contentWithinLimits && !contentLimitReached ? 'text-slate-500 dark:text-white/60' : 'text-red-600 dark:text-red-400'}`}>
+                                {contentLength.codePoints.toLocaleString()} / 5,000자 · {contentLength.utf8Bytes.toLocaleString()} / 20,000 bytes
+                            </p>
+                            {(!contentWithinLimits || contentLimitReached) && (
+                                <p role="alert" className="text-caption text-red-600 dark:text-red-400">
+                                    내용은 5,000자 및 UTF-8 20KB 이하여야 합니다.
+                                </p>
+                            )}
 
                             {previews.length > 0 && (
                                 <div className="mt-4 grid grid-cols-3 gap-2">
@@ -493,7 +519,7 @@ export function CheerWriteModalContent({
                                 <Button
                                     data-testid="cheer-write-submit"
                                     onClick={handleSubmit}
-                                    disabled={!content.trim() || isSubmitting}
+                                    disabled={!content.trim() || !contentWithinLimits || isSubmitting}
                                     // 주의: cn()은 마진(ml-*)을 padding 계열로 오분류해, ml-auto가 px-6보다 앞에 있으면 지워 버린다. 순서를 바꾸지 말 것.
                                     className="rounded-full px-6 ml-auto font-bold shadow-md hover:shadow-lg transition-all"
                                     style={{ backgroundColor: teamAccent, color: teamContrastText }}

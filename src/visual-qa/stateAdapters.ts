@@ -6140,7 +6140,15 @@ const resolveMateManageOverviewAdapter = (
     pendingApplications,
     approvedApplications,
     rejectedApplications,
+    applicationCounts: {
+      pending: pendingApplications.length,
+      approved: approvedApplications.length,
+      rejected: rejectedApplications.length,
+    },
     selectedApplicationTab: selectedTab,
+    applicationPage: 0,
+    applicationTotalPages: count > 0 ? 1 : 0,
+    onApplicationPageChange: (page) => emit(`page:${page}`)(),
     canEdit: permission === 'host',
     canReviewCheckIn: hostCanReview,
     isDeleting: false,
@@ -6326,7 +6334,15 @@ const resolveMateManageContentAdapter = (
     pendingApplications,
     approvedApplications,
     rejectedApplications,
+    applicationCounts: {
+      pending: pendingApplications.length,
+      approved: approvedApplications.length,
+      rejected: rejectedApplications.length,
+    },
     selectedApplicationTab: selectedTab,
+    applicationPage: 0,
+    applicationTotalPages: count > 0 ? 1 : 0,
+    onApplicationPageChange: (page) => emit(`page:${page}`)(),
     canEdit: permission === 'host',
     canReviewCheckIn: hostCanReview,
     isDeleting: system === 'error-503',
@@ -7529,7 +7545,7 @@ const resolveMatePartyCardAdapter = (
     captureSelector: density === 'card'
       ? '[data-testid="mate-party-card"]'
       : `[data-testid="mate-party-${density}"]`,
-    surfaceClassName: 'block min-h-0 w-full max-w-[720px] overflow-visible bg-background p-3 shadow-none',
+    surfaceClassName: 'block min-h-0 w-[calc(100%_+_3rem)] max-w-[720px] -mx-6 min-[768px]:mx-auto overflow-visible bg-background p-3 shadow-none',
     theme,
   };
 };
@@ -12809,6 +12825,14 @@ const resolveConfirmDialogRendererAdapter = (
         resetSeatViewFilters: () => undefined,
         seatViewFilters,
         seatViews,
+        seatViewsPage: {
+          content: seatViews,
+          totalElements: seatViews.length,
+          totalPages: seatViews.length === 0 ? 0 : 1,
+          size: data === 'maximum-supported' ? 50 : 20,
+          number: 0,
+          last: true,
+        },
         seatViewsLoading: system === 'loading',
         updateSeatViewFilters: () => undefined,
         visualQaStateOverride: { interactive: true },
@@ -13052,7 +13076,7 @@ const resolveConfirmDialogRendererAdapter = (
     const selectedStadiumId = selection === 'selected'
       ? stadiums[0]?.stadiumId ?? 'MOCK_STADIUM_1'
       : '';
-    const stadiumError = system === 'panel-error'
+    const queryError = system === 'panel-error'
       ? data === 'long-korean'
         ? `${longKorean} ${longKorean}`
         : data === 'unbroken-token'
@@ -13063,18 +13087,22 @@ const resolveConfirmDialogRendererAdapter = (
               ? 'MOCK 구장 목록 오류'
               : 'MOCK 장소 목록 오류'
       : null;
+    const stadiumsError = selection === 'none' ? queryError : null;
+    const placesError = selection === 'selected' ? queryError : null;
 
     return {
       props: {
         openCreateDialog: () => undefined,
         openEditDialog: () => undefined,
         places,
+        placesError,
         placesLoading: system === 'loading',
         selectedStadiumId,
         setDeletingPlaceId: () => undefined,
         setSelectedStadiumId: () => undefined,
-        stadiumError,
+        stadiumError: null,
         stadiums,
+        stadiumsError,
         stadiumsLoading: system === 'initial-loading',
         visualQaStateOverride: { interactive: true },
       },
@@ -13222,9 +13250,11 @@ const resolveConfirmDialogRendererAdapter = (
               ? 'fallback'
               : 'resolved',
           stadiums: panelProps.stadiums,
+          stadiumsError: panelProps.stadiumsError,
           stadiumsLoading: panelProps.stadiumsLoading,
           selectedStadiumId: panelProps.selectedStadiumId,
           places: panelProps.places,
+          placesError: panelProps.placesError,
           placesLoading: panelProps.placesLoading,
           stadiumError: panelProps.stadiumError,
           placeDialog: dialogMode === 'create'
@@ -17767,6 +17797,7 @@ const resolveConfirmDialogRendererAdapter = (
     }
 
     const data = requireStateValueFromMap(context, 'data', {
+      'broken-image': 'broken-image',
       empty: 'empty',
       'long-korean': 'long-korean',
       loading: 'loading',
@@ -17803,10 +17834,12 @@ const resolveConfirmDialogRendererAdapter = (
 
     const photos: SeatViewPhoto[] = data === 'loading' || data === 'empty'
       ? []
-      : Array.from({ length: data === 'single' ? 1 : data === 'long-korean' ? 3 : 9 }, (_, index) => ({
+      : Array.from({ length: data === 'single' || data === 'broken-image' ? 1 : data === 'long-korean' ? 3 : 9 }, (_, index) => ({
           block: data === 'unbroken-token' ? `BLOCK-${'X'.repeat(80)}` : `${index + 1}구역`,
           diaryDate: `2026-09-${String(10 + index).padStart(2, '0')}`,
-          photoUrl: `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='480'%3E%3Crect width='640' height='480' fill='%232b5f4f'/%3E%3Ccircle cx='${160 + index * 32}' cy='240' r='90' fill='%23d8b36a'/%3E%3C/svg%3E`,
+          photoUrl: data === 'broken-image'
+            ? 'data:image/png;base64,bm90LXZhbGlk'
+            : `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='480'%3E%3Crect width='640' height='480' fill='%232b5f4f'/%3E%3Ccircle cx='${160 + index * 32}' cy='240' r='90' fill='%23d8b36a'/%3C/svg%3E`,
           section: data === 'long-korean'
             ? '모바일 화면에서 자연스럽게 줄바꿈되는 매우 긴 시야 구역 이름'
             : data === 'unbroken-token'
@@ -18737,7 +18770,9 @@ const resolveConfirmDialogRendererAdapter = (
         nowOverride: visualQaNotificationNow,
         runtimeOverride: {
           deleteNotification: async () => {},
-          markAllAsRead: async () => {},
+          markAllAsRead: async () => ({
+            notificationIds: notificationsOverride.filter((notification) => !notification.isRead).map((notification) => notification.id),
+          }),
           markAsRead: async () => {},
           navigate: () => {},
           requestBrowserNotificationPermission: async () => 'granted',
@@ -18919,7 +18954,9 @@ const resolveConfirmDialogRendererAdapter = (
         nowOverride: visualQaNotificationNow,
         runtimeOverride: {
           deleteNotification: async () => {},
-          markAllAsRead: async () => {},
+          markAllAsRead: async () => ({
+            notificationIds: notificationsOverride.filter((notification) => !notification.isRead).map((notification) => notification.id),
+          }),
           markAsRead: async () => {},
           navigate: () => {},
           requestBrowserNotificationPermission: async () => 'granted',
@@ -19794,7 +19831,7 @@ const resolveConfirmDialogRendererAdapter = (
           hasPassword: true,
         },
       },
-      surfaceClassName: 'block min-h-0 w-full max-w-[960px] overflow-visible bg-transparent p-0 shadow-none',
+      surfaceClassName: 'block min-h-0 w-[calc(100%_+_3rem)] max-w-[960px] -mx-6 min-[1008px]:mx-auto overflow-visible bg-transparent p-0 shadow-none',
       theme,
     };
   },
@@ -20281,7 +20318,7 @@ const resolveConfirmDialogRendererAdapter = (
       initialPathname: surface === 'live'
         ? '/cheer?tab=live'
         : surface === 'search' ? '/cheer?q=LG' : '/cheer',
-      surfaceClassName: 'block min-h-[844px] w-[320px] max-w-none overflow-visible bg-background p-0 shadow-none',
+      surfaceClassName: 'block min-h-[844px] w-screen max-w-none -mx-6 overflow-visible rounded-none border-0 bg-transparent p-0 shadow-none',
       theme,
     };
   },
@@ -20417,7 +20454,8 @@ const resolveConfirmDialogRendererAdapter = (
       || Object.keys(context.variants).some((key) => key !== 'theme')) {
       throw new Error('cheer.edit only supports its declared data, permissions, interaction, system, and theme axes');
     }
-    const data = requireStateValueFromMap<'empty' | 'long-korean' | 'maximum-supported' | 'single'>(context, 'data', {
+    const data = requireStateValueFromMap<'broken-image' | 'empty' | 'long-korean' | 'maximum-supported' | 'single'>(context, 'data', {
+      'broken-image': 'broken-image',
       empty: 'empty',
       'long-korean': 'long-korean',
       'maximum-supported': 'maximum-supported',
@@ -20455,7 +20493,7 @@ const resolveConfirmDialogRendererAdapter = (
       : resolveComponentStateAdapter('cheer.detail-content', {
           componentId: 'src/components/CheerDetailContent.tsx#CheerDetailContent',
           states: {
-            data: data === 'single' ? 'single' : data,
+            data: data === 'single' || data === 'broken-image' ? 'single' : data,
             permissions: permission,
             interactions: 'default',
           },
@@ -20478,7 +20516,14 @@ const resolveConfirmDialogRendererAdapter = (
       isError: isUnavailable,
       hasAccess: isAuthenticated && post !== null,
       content: post?.content ?? '',
-      existingImages: [],
+      existingImages: data === 'broken-image' ? [{
+        id: 9101,
+        storagePath: 'visual-qa/cheer-edit/broken-image.png',
+        mimeType: 'image/png',
+        bytes: 16,
+        isThumbnail: false,
+        url: 'data:image/png;base64,bm90LXZhbGlk',
+      }] : [],
       newFilePreviews: [],
       deletingImageId: null,
       isDragging: false,
@@ -21549,6 +21594,7 @@ const resolveConfirmDialogRendererAdapter = (
       'not-found': '/__visual-qa__/missing-route',
       mypage: '/mypage',
       home: '/home',
+      'account-recovery': '/account/deletion/recovery',
     });
     const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
       dark: 'dark',
@@ -21556,13 +21602,16 @@ const resolveConfirmDialogRendererAdapter = (
     });
     const isMyPageRoute = context.variants.route === 'mypage';
     const isHomeRoute = context.variants.route === 'home';
+    const isAccountRecoveryRoute = context.variants.route === 'account-recovery';
     return {
       props: {},
       captureSelector: isMyPageRoute
         ? '[data-testid="mypage-prototype-shell"]'
         : isHomeRoute
           ? '[data-vqa-harness-surface]'
-          : '[data-testid="not-found-page"]',
+          : isAccountRecoveryRoute
+            ? '[data-testid="auth-shell"]'
+            : '[data-testid="not-found-page"]',
       expectedHash: '',
       expectedPathname: pathname,
       expectedSearch: '',
@@ -26563,6 +26612,29 @@ const resolveConfirmDialogRendererAdapter = (
     '개인 랭킹을 불러오는 중입니다.',
     'AuthenticatedRetroLeaderboard 위임 경계가 준비되었습니다.',
   ),
+  'retro.powerup-game-selector': (context) => {
+    if (context.componentId !== 'src/components/retro/PowerupGameSelector.tsx#PowerupGameSelector'
+      || Object.keys(context.variants).length > 0) {
+      throw new Error('retro.powerup-game-selector only supports its declared data and interaction states');
+    }
+    requireStateValue(context, 'data', 'manual-required');
+    requireStateValueFromMap(context, 'interactions', {
+      default: 'default',
+      hover: 'hover',
+      'focus-visible': 'focus-visible',
+      pressed: 'pressed',
+    });
+    requireStateValue(context, 'system', 'online');
+    return {
+      props: {
+        onSelectGame: () => {},
+        selectedGameId: '',
+      },
+      captureSelector: '[data-testid="retro-powerup-game-selector"]',
+      surfaceClassName: 'block min-h-0 w-full max-w-[960px] overflow-visible bg-transparent p-0 shadow-none',
+      theme: 'dark',
+    };
+  },
   'retro.leaderboard': (context) => resolvePredictionRuntimeBoundary(
     context,
     'src/components/retro/RetroLeaderboard.tsx#RetroLeaderboard',
@@ -27203,7 +27275,7 @@ const resolveConfirmDialogRendererAdapter = (
         scenarioKey: `${interaction}:${target ?? 'none'}:${activeTab}:${theme}`,
       },
       captureSelector: '[data-testid="mate-status-tabs"]',
-      surfaceClassName: 'block min-h-[844px] w-[320px] max-w-none overflow-visible rounded-none border-0 bg-background p-0 shadow-none',
+      surfaceClassName: 'block min-h-[844px] w-[calc(100%_+_3rem)] max-w-[320px] -mx-6 min-[368px]:mx-auto overflow-visible rounded-none border-0 bg-background p-0 shadow-none',
       theme,
     };
   },
@@ -32300,7 +32372,7 @@ const resolveConfirmDialogRendererAdapter = (
       props: { visualQaStateOverride } satisfies DiaryViewSectionProps,
       captureSelector: '[data-testid="diary-editor-calendar-card"]',
       initialPathname: '/mypage?view=diary',
-      surfaceClassName: 'block min-h-0 w-full max-w-[960px] overflow-visible bg-background p-0 shadow-none',
+      surfaceClassName: 'block min-h-0 w-full max-w-5xl overflow-visible bg-background p-0 shadow-none',
       theme,
     };
   },
@@ -35672,7 +35744,7 @@ const resolveConfirmDialogRendererAdapter = (
     return {
       props: {},
       captureSelector: '[data-testid="ui-kit-preview"]',
-      surfaceClassName: 'block min-h-0 w-full max-w-[1024px] overflow-visible bg-transparent p-0 shadow-none',
+      surfaceClassName: 'block min-h-0 w-[calc(100%_+_3rem)] max-w-[1024px] -mx-6 min-[1072px]:mx-auto overflow-visible bg-transparent p-0 shadow-none',
       theme,
     };
   },
@@ -36121,7 +36193,7 @@ const resolveConfirmDialogRendererAdapter = (
       captureSelector: ring.showRing
         ? '[data-testid="profile-avatar-frame"]'
         : '[data-testid="profile-avatar-image"], [data-testid="profile-avatar-fallback"]',
-      surfaceClassName: 'flex min-h-32 w-full max-w-[320px] items-center justify-center overflow-visible bg-transparent p-4 shadow-none',
+      surfaceClassName: 'flex min-h-32 w-full max-w-xs items-center justify-center overflow-visible bg-transparent p-4 shadow-none',
     };
   },
   'ui.table': (context) => {

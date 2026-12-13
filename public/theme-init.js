@@ -6,6 +6,14 @@
       return /^\/account\/deletion\/recovery\/*$/i.test(decoded);
     },
   };
+  const firstNonEmptyToken = (params) => {
+    for (const token of params.getAll('token')) {
+      if (token.trim() !== '') return token;
+    }
+    return '';
+  };
+  const selectRecoveryToken = (fragment, query) =>
+    firstNonEmptyToken(fragment) || firstNonEmptyToken(query);
   const passwordResetPath = (pathname) => {
     let decoded;
     try { decoded = decodeURIComponent(pathname); } catch { decoded = pathname; }
@@ -15,7 +23,7 @@
     const query = new URLSearchParams(window.location.search);
     const fragment = new URLSearchParams(window.location.hash.slice(1));
     if (query.has('token') || fragment.has('token')) {
-      let stagedPasswordResetToken = fragment.get('token') || query.get('token') || '';
+      let stagedPasswordResetToken = selectRecoveryToken(fragment, query);
       query.delete('token');
       fragment.delete('token');
       const remainingQuery = query.toString();
@@ -85,7 +93,7 @@
     const params = new URLSearchParams(window.location.search);
     const fragment = new URLSearchParams(window.location.hash.slice(1));
     if (params.has('token') || fragment.has('token')) {
-      stageRecoveryToken(fragment.get('token') ?? params.get('token') ?? '');
+      stageRecoveryToken(selectRecoveryToken(fragment, params));
       params.delete('token');
       const hasFragmentToken = fragment.has('token');
       fragment.delete('token');
@@ -110,7 +118,7 @@
       const query = new URLSearchParams(url.search);
       const fragment = new URLSearchParams(url.hash.slice(1));
       const hasToken = recoveryPath.test(url.pathname) && (query.has('token') || fragment.has('token'));
-      const token = hasToken ? (fragment.get('token') ?? query.get('token') ?? '') : null;
+      const token = hasToken ? selectRecoveryToken(fragment, query) : null;
       if (hasToken) {
         query.delete('token');
         const hasFragmentToken = fragment.has('token');

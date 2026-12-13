@@ -51,7 +51,14 @@ export const handleAuthSessionExpiredEvent = (
 ): void => {
   const detail = (event as CustomEvent<Record<string, unknown> | undefined>).detail;
   if (detail) {
-    console.warn('[auth] session expired', detail);
+    const safeDetail: Record<string, unknown> = {};
+    if (detail.cause === 'request_unauthorized' || detail.cause === 'reissue_failed') {
+      safeDetail.cause = detail.cause;
+    }
+    if (detail.requestStatus === 401) {
+      safeDetail.requestStatus = detail.requestStatus;
+    }
+    console.warn('[auth] session expired', safeDetail);
   }
 
   logout(true);

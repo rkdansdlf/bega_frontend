@@ -79,6 +79,32 @@ export interface PaginatedResponse<T> {
   last?: boolean;
 }
 
+export interface PagedModelResponse<T> {
+  content: T[];
+  page: {
+    number: number;
+    size: number;
+    totalElements: number;
+    totalPages: number;
+  };
+}
+
+export interface FetchHostReviewsPageParams {
+  page?: number;
+  size?: number;
+  signal?: AbortSignal;
+}
+
+export const MAX_HOST_REVIEW_PAGE = 100;
+
+export type PartyApplicationListStatus = 'all' | 'pending' | 'approved' | 'rejected';
+
+export interface FetchPartyApplicationsPageParams {
+  page?: number;
+  size?: number;
+  signal?: AbortSignal;
+}
+
 interface FetchAllPartiesOptions {
   signal?: AbortSignal;
 }
@@ -270,14 +296,49 @@ export async function fetchMatePaymentCapability(): Promise<MatePaymentCapabilit
   return privateGet<MatePaymentCapability>('/payments/capability');
 }
 
-export async function fetchHostReviews(handle: string): Promise<PartyReview[]> {
-  return publicGet<PartyReview[]>(`/reviews/host/${encodeURIComponent(handle)}`);
+export async function fetchHostReviews(
+  handle: string,
+  params: FetchHostReviewsPageParams = {},
+): Promise<PagedModelResponse<PartyReview>> {
+  const query = new URLSearchParams({
+    page: String(params.page ?? 0),
+    size: String(params.size ?? 30),
+  });
+  return publicGet<PagedModelResponse<PartyReview>>(
+    `/reviews/host/${encodeURIComponent(handle)}?${query.toString()}`,
+    { signal: params.signal },
+  );
 }
+
+export const getNextHostReviewPage = (
+  lastPage: PagedModelResponse<PartyReview>,
+): number | undefined => {
+  const nextPage = lastPage.page.number + 1;
+  return nextPage <= MAX_HOST_REVIEW_PAGE && nextPage < lastPage.page.totalPages
+    ? nextPage
+    : undefined;
+};
 
 export async function fetchPartyApplications(
   partyId: number | string,
-): Promise<Application[]> {
-  return privateGet<ApplicationWireResponse[]>(`/applications/party/${partyId}`);
+  params: FetchPartyApplicationsPageParams = {},
+): Promise<PaginatedResponse<Application>> {
+  return fetchPartyApplicationPage(partyId, 'all', params);
+}
+
+export async function fetchPartyApplicationPage(
+  partyId: number | string,
+  status: PartyApplicationListStatus,
+  params: FetchPartyApplicationsPageParams = {},
+): Promise<PaginatedResponse<Application>> {
+  const page = params.page ?? 0;
+  const size = params.size ?? 30;
+  const statusPath = status === 'all' ? '' : `/${status}`;
+  const query = new URLSearchParams({ page: String(page), size: String(size) });
+  return privateGet<PaginatedResponse<Application>>(
+    `/applications/party/${encodeURIComponent(String(partyId))}${statusPath}?${query.toString()}`,
+    { signal: params.signal },
+  );
 }
 
 export async function fetchPartyCheckIns(
@@ -373,9 +434,16 @@ export async function recordMateSearchTerm(term: string): Promise<void> {
   });
 }
 
-export async function fetchMyApplications(): Promise<Application[]> {
-  const response = await privateGet<ListPayload<ApplicationWireResponse> | ApplicationWireResponse[]>('/applications/my');
-  return toList(response);
+export async function fetchMyApplications(
+  params: FetchPartyApplicationsPageParams = {},
+): Promise<PaginatedResponse<Application>> {
+  const query = new URLSearchParams({
+    page: String(params.page ?? 0),
+    size: String(params.size ?? 30),
+  });
+  return privateGet<PaginatedResponse<Application>>(`/applications/my?${query.toString()}`, {
+    signal: params.signal,
+  });
 }
 
 export async function fetchMyParties(): Promise<Party[]> {
@@ -509,7 +577,7 @@ export async function uploadChatImage(file: File): Promise<{ path: string; url?:
   const response = await uploadMediaFile('CHAT', file);
   return {
     path: response.storagePath,
-    url: response.publicUrl,
+    url: response.publicUrl ?? undefined,
   };
 }
 
@@ -520,15 +588,9 @@ export async function updateChatReadTimestamp(partyId: number | string): Promise
 export async function getChatUnreadCounts(
   requestOptions: { signal?: AbortSignal; timeoutMs?: number } = {},
 ): Promise<number> {
-  try {
-    const response = await privateGet<ChatUnreadCountWireResponse>('/chat/my/unread-counts', requestOptions);
-
-    if (response.success && typeof response.data === 'number') {
-      return response.data;
-    }
-
-    return 0;
-  } catch {
-    return 0;
+  const response = await privateGet<ChatUnreadCountWireResponse>('/chat/my/unread-counts', requestOptions);
+  if (response.success && typeof response.data === 'number' && Number.isFinite(response.data)) {
+    return response.data;
   }
+  throw new Error('Invalid unread count response');
 }

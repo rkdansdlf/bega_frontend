@@ -67,6 +67,7 @@ export default function MateDetailRuntime({
     handleManageParty,
     handleOpenChat,
     hostApplications,
+    hostApplicationCounts,
     id,
     isApproved,
     isHost,
@@ -233,6 +234,7 @@ export default function MateDetailRuntime({
               canAccessCheckIn={canAccessCheckIn}
               myApplication={myApplication}
               hostApplications={hostApplications}
+              hostApplicationCounts={hostApplicationCounts}
               onApply={handleApply}
               onOpenCheckInPage={handleCheckIn}
               onManageParty={handleManageParty}

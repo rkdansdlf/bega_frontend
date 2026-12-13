@@ -10,6 +10,8 @@ import {
 
 import { useQueryClient } from '@tanstack/react-query';
 
+import { Button } from '../ui/button';
+import PlainDialog from '../ui/plain-dialog';
 import {
   deleteAdminMate,
   deleteAdminPost,
@@ -104,21 +106,31 @@ const AdminCommunityPanelFallback = ({ activeTab }: { activeTab: CommunityActive
   </div>
 );
 
-const AdminCommunityRoleDialogFallback = () => (
-  <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4">
-    <div
-      data-testid="admin-community-role-dialog-fallback"
-      role="dialog"
-      aria-modal="true"
-      aria-busy="true"
-      aria-label="역할 변경 확인"
-      className="min-w-0 w-full max-w-md rounded-xl border border-slate-800 bg-slate-900 px-4 py-8 text-center text-slate-300 shadow-xl [overflow-wrap:anywhere]"
-    >
-      <p role="status" aria-live="polite">
-        역할 변경 확인 창 로딩 중...
-      </p>
+const AdminCommunityRoleDialogFallback = ({ onClose }: { onClose: () => void }) => (
+  <PlainDialog
+    open
+    onClose={onClose}
+    contentTestId="admin-community-role-dialog-fallback"
+    ariaBusy
+    title={<span className="text-slate-100">역할 변경 확인</span>}
+    description={<span className="text-slate-300">확인 창을 준비하고 있습니다.</span>}
+    className="max-w-md !border-slate-700 !bg-slate-900 !text-slate-100 [&>div:first-child]:!border-slate-700 [&>div:last-child]:!border-slate-700 [&_h2]:!text-slate-100 [&_p]:!text-slate-300"
+    footer={(
+      <Button
+        type="button"
+        variant="outline"
+        data-testid="admin-role-change-fallback-cancel"
+        className="!min-h-11 w-full whitespace-normal !border-slate-600 !bg-slate-800 !text-slate-100 hover:!bg-slate-700 sm:!min-h-11 sm:w-auto"
+        onClick={onClose}
+      >
+        취소
+      </Button>
+    )}
+  >
+    <div className="min-w-0 py-2 text-center text-slate-300 [overflow-wrap:anywhere]" role="status" aria-live="polite" aria-busy="true">
+      역할 변경 확인 창 로딩 중...
     </div>
-  </div>
+  </PlainDialog>
 );
 
 export default function AdminCommunityRuntime({
@@ -149,10 +161,16 @@ export default function AdminCommunityRuntime({
   const [users, setUsers] = useState<AdminUser[]>(visualQaStateOverride?.users ?? []);
   const [posts, setPosts] = useState<AdminPost[]>(visualQaStateOverride?.posts ?? []);
   const [mates, setMates] = useState<AdminMate[]>(visualQaStateOverride?.mates ?? []);
-  const [loading, setLoading] = useState(visualQaStateOverride?.loading ?? false);
+  const [usersPendingCount, setUsersPendingCount] = useState(0);
+  const loading = visualQaStateOverride?.loading ?? usersPendingCount > 0;
+  const [usersError, setUsersError] = useState<string | null>(null);
   const [usersLoaded, setUsersLoaded] = useState(false);
   const [postsLoaded, setPostsLoaded] = useState(false);
   const [matesLoaded, setMatesLoaded] = useState(false);
+  const [postsPendingCount, setPostsPendingCount] = useState(0);
+  const [matesPendingCount, setMatesPendingCount] = useState(0);
+  const [postsError, setPostsError] = useState<string | null>(null);
+  const [matesError, setMatesError] = useState<string | null>(null);
   const [pendingRoleChange, setPendingRoleChange] = useState<PendingRoleChange | null>(
     visualQaStateOverride?.pendingRoleChange ?? null,
   );
@@ -160,48 +178,109 @@ export default function AdminCommunityRuntime({
     visualQaStateOverride?.roleChangeReason ?? '',
   );
   const lastLoadedUsersSearchRef = useRef<string | undefined>(undefined);
+  const roleChangeReturnFocusRef = useRef<HTMLElement | null>(null);
+
+  const setPendingRoleChangeFromPanel = (change: PendingRoleChange | null) => {
+    if (change && typeof document !== 'undefined') {
+      const active = document.activeElement;
+      roleChangeReturnFocusRef.current = active instanceof HTMLElement ? active : null;
+    }
+    setPendingRoleChange(change);
+  };
+
+  useEffect(() => {
+    if (pendingRoleChange !== null) {
+      return undefined;
+    }
+
+    const trigger = roleChangeReturnFocusRef.current;
+    if (!trigger) {
+      return undefined;
+    }
+
+    const frame = window.requestAnimationFrame(() => {
+      if (!trigger.isConnected) {
+        roleChangeReturnFocusRef.current = null;
+        return;
+      }
+
+      trigger.focus({ preventScroll: true });
+      const header = document.querySelector('header');
+      const headerPosition = header ? window.getComputedStyle(header).position : '';
+      const headerBottom = header && (headerPosition === 'sticky' || headerPosition === 'fixed')
+        ? Math.max(0, header.getBoundingClientRect().bottom)
+        : 0;
+      const rect = trigger.getBoundingClientRect();
+      const minTop = headerBottom + 8;
+      const maxBottom = window.innerHeight - 8;
+
+      if (rect.top < minTop) {
+        window.scrollBy({ top: rect.top - minTop, behavior: 'auto' });
+      } else if (rect.bottom > maxBottom) {
+        window.scrollBy({ top: rect.bottom - maxBottom, behavior: 'auto' });
+      }
+      roleChangeReturnFocusRef.current = null;
+    });
+
+    return () => window.cancelAnimationFrame(frame);
+  }, [pendingRoleChange]);
 
   const loadUsers = async (search?: string) => {
     if (visualQaStateOverride) return;
-    setLoading(true);
+    setUsersPendingCount((count) => count + 1);
+    setUsersError(null);
     onErrorChange(null);
 
     try {
       const data = await fetchAdminUsers(search);
       setUsers(data);
+      setUsersError(null);
       setUsersLoaded(true);
       lastLoadedUsersSearchRef.current = search;
     } catch (error) {
       console.error('유저 조회 오류:', error);
+      setUsersError('사용자 조회 실패');
       onErrorChange(error instanceof Error ? error.message : '유저 목록을 불러오는데 실패했습니다.');
     } finally {
-      setLoading(false);
+      setUsersPendingCount((count) => count - 1);
     }
   };
 
   const loadPosts = async () => {
     if (visualQaStateOverride) return;
+    setPostsPendingCount((count) => count + 1);
+    setPostsError(null);
     onErrorChange(null);
     try {
       const data = await fetchAdminPosts();
       setPosts(data);
+      setPostsError(null);
       setPostsLoaded(true);
     } catch (error) {
       console.error('게시글 조회 오류:', error);
+      setPostsError('게시글 조회 실패');
       onErrorChange('게시글을 불러오는데 실패했습니다.');
+    } finally {
+      setPostsPendingCount((count) => count - 1);
     }
   };
 
   const loadMates = async () => {
     if (visualQaStateOverride) return;
+    setMatesPendingCount((count) => count + 1);
+    setMatesError(null);
     onErrorChange(null);
     try {
       const data = await fetchAdminMates();
       setMates(data);
+      setMatesError(null);
       setMatesLoaded(true);
     } catch (error) {
       console.error('메이트 조회 오류:', error);
+      setMatesError('메이트 조회 실패');
       onErrorChange('메이트를 불러오는데 실패했습니다.');
+    } finally {
+      setMatesPendingCount((count) => count - 1);
     }
   };
 
@@ -360,21 +439,26 @@ export default function AdminCommunityRuntime({
       ...user,
       favoriteTeam: user.favoriteTeam ?? undefined,
     })),
-    loading,
+    loading: visualQaStateOverride ? loading : loading || (!usersLoaded && !usersError),
+    error: usersError,
     isSuperAdmin,
     currentUserId,
     handleDeleteUser,
-    setPendingRoleChange,
+    setPendingRoleChange: setPendingRoleChangeFromPanel,
     setRoleChangeReason,
     tableClassName: 'min-w-[860px]',
   };
   const postsPanelProps: ComponentProps<typeof PostsAdminPanelComponent> = {
     posts,
+    loading: visualQaStateOverride ? visualQaStateOverride.loading : postsPendingCount > 0 || (!postsLoaded && !postsError),
+    error: postsError,
     handleDeletePost,
     tableClassName: 'min-w-[860px]',
   };
   const matesPanelProps: ComponentProps<typeof MatesAdminPanelComponent> = {
     mates,
+    loading: visualQaStateOverride ? visualQaStateOverride.loading : matesPendingCount > 0 || (!matesLoaded && !matesError),
+    error: matesError,
     handleDeleteMate,
     tableClassName: 'min-w-[860px]',
   };
@@ -395,13 +479,6 @@ export default function AdminCommunityRuntime({
     if (!isCommunityActiveTab(activeTab) || visualQaRenderers?.[activeTab] === undefined) {
       throw new Error('AdminCommunityRuntime Visual QA active panel renderer is required.');
     }
-  }
-  if (
-    visualQaStateOverride
-    && visualQaStateOverride.roleDialogPhase !== 'closed'
-    && pendingRoleChange === null
-  ) {
-    throw new Error('AdminCommunityRuntime Visual QA role dialog state is required.');
   }
   if (
     visualQaStateOverride?.roleDialogPhase === 'resolved'
@@ -434,24 +511,26 @@ export default function AdminCommunityRuntime({
         )
     : null;
 
-  const roleDialogContent = visualQaStateOverride
-    ? visualQaStateOverride.roleDialogPhase === 'closed'
-      ? null
-      : visualQaStateOverride.roleDialogPhase === 'fallback'
-        ? <AdminCommunityRoleDialogFallback />
-        : visualQaRenderers?.roleDialog(roleDialogProps)
-    : pendingRoleChange !== null
-      ? (
-        <Suspense fallback={<AdminCommunityRoleDialogFallback />}>
+  const roleDialogContent = pendingRoleChange === null
+    ? null
+    : visualQaStateOverride
+      ? visualQaStateOverride.roleDialogPhase === 'closed'
+        ? null
+        : visualQaStateOverride.roleDialogPhase === 'fallback'
+          ? <AdminCommunityRoleDialogFallback onClose={() => setPendingRoleChange(null)} />
+          : visualQaRenderers?.roleDialog(roleDialogProps)
+      : (
+        <Suspense fallback={<AdminCommunityRoleDialogFallback onClose={() => setPendingRoleChange(null)} />}>
           <AdminRoleChangeDialogContent {...roleDialogProps} />
         </Suspense>
-      )
-      : null;
+      );
 
   return (
     <section
       data-testid="admin-community-runtime"
-      aria-busy={visualQaStateOverride?.panelPhase === 'fallback' || loading || undefined}
+      aria-busy={visualQaStateOverride?.panelPhase === 'fallback'
+        || (activeTab === 'posts' ? postsPanelProps.loading : activeTab === 'parties' ? matesPanelProps.loading : activeTab === 'users' && usersPanelProps.loading)
+        || undefined}
       className="min-w-0 overflow-hidden"
     >
       {panelContent !== null ? (

@@ -33,28 +33,34 @@ const basePlace: Place = {
 
 const renderPanel = ({
   stadiumError = null,
+  stadiumsError = null,
   selectedStadiumId = baseStadium.stadiumId,
   stadiumsLoading = false,
   stadiums = [baseStadium],
+  placesError = null,
   placesLoading = false,
   places = [basePlace],
 }: {
   stadiumError?: string | null;
+  stadiumsError?: string | null;
   selectedStadiumId?: string;
   stadiumsLoading?: boolean;
   stadiums?: AdminStadium[];
+  placesError?: string | null;
   placesLoading?: boolean;
   places?: Place[];
 } = {}) => renderToStaticMarkup(createElement(AdminStadiumsPanel, {
   openCreateDialog: () => undefined,
   openEditDialog: () => undefined,
   places,
+  placesError,
   placesLoading,
   selectedStadiumId,
   setDeletingPlaceId: () => undefined,
   setSelectedStadiumId: () => undefined,
   stadiumError,
   stadiums,
+  stadiumsError,
   stadiumsLoading,
 }));
 
@@ -77,10 +83,15 @@ test('admin stadium controls expose persistent names, selection semantics, and m
   );
 });
 
-test('admin stadium loading, empty, and error states stay visible without a wide table', () => {
+test('admin stadium loading, empty, and query-error states are distinct without a wide table', () => {
   const loadingHtml = renderPanel({ placesLoading: true, places: [] });
   const selectedEmptyHtml = renderPanel({ places: [] });
   const unselectedEmptyHtml = renderPanel({
+    selectedStadiumId: '',
+    stadiums: [baseStadium],
+    places: [],
+  });
+  const emptyStadiumsHtml = renderPanel({
     selectedStadiumId: '',
     stadiums: [],
     places: [],
@@ -91,9 +102,18 @@ test('admin stadium loading, empty, and error states stay visible without a wide
     stadiums: [],
     places: [],
   });
-  const errorHtml = renderPanel({
-    stadiumError: `MOCK_${'UNBROKEN'.repeat(24)}`,
+  const stadiumsErrorHtml = renderPanel({
+    selectedStadiumId: '',
+    stadiums: [],
+    stadiumsError: '구장 목록을 불러올 수 없습니다.',
     places: [],
+  });
+  const placesErrorHtml = renderPanel({
+    placesError: '장소 목록을 불러올 수 없습니다.',
+    places: [],
+  });
+  const mutationErrorHtml = renderPanel({
+    stadiumError: `MOCK_${'UNBROKEN'.repeat(24)}`,
   });
 
   assert.match(loadingHtml, /role="status"[^>]*aria-live="polite"/);
@@ -104,12 +124,20 @@ test('admin stadium loading, empty, and error states stay visible without a wide
   assert.doesNotMatch(selectedEmptyHtml, /<table/);
   assert.match(unselectedEmptyHtml, /구장을 먼저 선택하세요/);
   assert.doesNotMatch(unselectedEmptyHtml, /<table/);
+  assert.match(emptyStadiumsHtml, /등록된 구장이 없습니다/);
+  assert.doesNotMatch(emptyStadiumsHtml, /구장을 먼저 선택하세요/);
+  assert.match(emptyStadiumsHtml, /data-testid="admin-stadium-select-trigger"[^>]*disabled/);
   assert.match(stadiumLoadingHtml, /id="admin-stadium-select-trigger"[^>]*disabled/);
   assert.match(stadiumLoadingHtml, /구장 목록 로딩 중/);
-  assert.match(errorHtml, /role="alert"/);
-  assert.match(errorHtml, /title="MOCK_UNBROKEN/);
-  assert.match(errorHtml, /line-clamp-3/);
-  assert.match(errorHtml, /\[overflow-wrap:anywhere\]/);
+  assert.match(stadiumsErrorHtml, /role="alert"[^>]*>구장 목록을 불러올 수 없습니다/);
+  assert.doesNotMatch(stadiumsErrorHtml, /등록된 구장이 없습니다|구장을 먼저 선택하세요/);
+  assert.match(stadiumsErrorHtml, /data-testid="admin-stadium-select-trigger"[^>]*disabled/);
+  assert.match(placesErrorHtml, /role="alert"[^>]*>장소 목록을 불러올 수 없습니다/);
+  assert.doesNotMatch(placesErrorHtml, /등록된 장소가 없습니다/);
+  assert.match(mutationErrorHtml, /role="alert"/);
+  assert.match(mutationErrorHtml, /title="MOCK_UNBROKEN/);
+  assert.match(mutationErrorHtml, /max-w-full[^\"]*break-keep \[overflow-wrap:anywhere\]/);
+  assert.match(mutationErrorHtml, /\[overflow-wrap:anywhere\]/);
 });
 
 test('admin stadium rows use a bounded wide table and preserve pressure originals', () => {

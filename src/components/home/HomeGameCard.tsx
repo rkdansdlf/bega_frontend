@@ -573,6 +573,18 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
         : statusCode === 'POSTPONED' || statusCode === 'CANCELLED'
           ? '경기 보기'
           : '승부예측';
+  const accessibleResultLabel = showTeamScores && resultScores
+    ? `${awayTeamName} ${resultScores.away} ${awayOutcomeLabel}, ${homeTeamName} ${resultScores.home} ${homeOutcomeLabel}`
+    : outcomeSummary;
+  const accessibleCardLabel = [
+    displayTime,
+    `${awayTeamName} 대 ${homeTeamName}`,
+    accessibleResultLabel,
+    displayStadium,
+    leagueLabel,
+    homeStatusText,
+    actionLabel,
+  ].filter(Boolean).join(' · ');
 
   return (
     <div
@@ -582,7 +594,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
       tabIndex={isCardSelectable ? 0 : undefined}
       onClick={isCardSelectable ? onSelectPrediction : undefined}
       onKeyDown={isCardSelectable ? handleCardKeyDown : undefined}
-      aria-label={isCardSelectable ? `${game.awayTeamFull} 대 ${game.homeTeamFull} ${actionLabel}` : undefined}
+      aria-label={isCardSelectable ? accessibleCardLabel : undefined}
     >
       <div className="flex h-full flex-col gap-3 p-3 sm:p-4 lg:hidden">
         <div className="flex min-w-0 items-center justify-between gap-2">
@@ -624,10 +636,10 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
           />
         </div>
 
-        <div className="flex min-w-0 items-center justify-between gap-3 border-t border-gray-100 pt-2 dark:border-white/8">
-          <span className="inline-flex min-w-0 items-center gap-1.5 text-13 font-bold text-gray-500 dark:text-white">
+        <div className="flex min-w-0 flex-col items-start gap-2 border-t border-gray-100 pt-2 dark:border-white/8 lg:flex-row lg:items-center lg:justify-between">
+          <span className="inline-flex w-full min-w-0 items-start gap-1.5 text-13 font-bold text-gray-500 dark:text-white lg:items-center">
             <span className={HOME_GAME_LOCATION_ICON_CLASS} aria-hidden="true" />
-            <span className="truncate">{mobileMetaLabel}</span>
+            <span className="min-w-0 whitespace-normal break-words">{mobileMetaLabel}</span>
           </span>
           {isCardSelectable ? (
             <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-1 text-12 font-black text-gray-700 transition-colors group-hover:border-primary/30 group-hover:text-primary dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:group-hover:text-emerald-200">
@@ -708,9 +720,9 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
         </div>
 
         <div className="flex min-w-0 flex-col items-start gap-1">
-          <span className="inline-flex min-w-0 items-center gap-1.5 text-caption font-bold text-gray-500 dark:text-white">
+          <span className="inline-flex min-w-0 items-start gap-1.5 text-caption font-bold text-gray-500 dark:text-white">
             <span className={HOME_GAME_LOCATION_ICON_CLASS} aria-hidden="true" />
-            <span className="truncate">{displayStadium}</span>
+            <span className="min-w-0 whitespace-normal break-words">{displayStadium}</span>
           </span>
           <span className="max-w-full truncate text-12 font-bold text-gray-500 dark:text-white">
             {desktopDetailLabel}

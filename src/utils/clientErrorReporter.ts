@@ -1,10 +1,12 @@
 import type { ErrorSource } from '../types/error';
 import { getApiBaseUrl } from '../api/apiBase';
 import { redactQueryTokens, withoutRecoveryToken } from './accountRecoveryToken';
+import { ClientErrorFingerprintCache } from './clientErrorReporterFingerprintCache';
 
 const CLIENT_ERROR_ENDPOINT = `${getApiBaseUrl().replace(/\/$/, '')}/client-errors`;
 const CLIENT_ERROR_FEEDBACK_ENDPOINT = `${CLIENT_ERROR_ENDPOINT}/feedback`;
 const DUPLICATE_TTL_MS = 30_000;
+const MAX_RECENT_FINGERPRINTS = 256;
 const STACK_MAX_LENGTH = 4_000;
 const MESSAGE_MAX_LENGTH = 1_000;
 const ROUTE_MAX_LENGTH = 500;
@@ -53,7 +55,10 @@ type ApiErrorReportInput = {
   shouldReport?: boolean;
 };
 
-const recentlyReportedFingerprints = new Map<string, number>();
+const recentlyReportedFingerprints = new ClientErrorFingerprintCache(
+  DUPLICATE_TTL_MS,
+  MAX_RECENT_FINGERPRINTS,
+);
 
 let currentUserId: number | null = null;
 
@@ -129,27 +134,6 @@ const buildFingerprint = (payload: AutomaticClientErrorPayload): string => {
   ].join('|');
 };
 
-const purgeExpiredFingerprints = (now: number) => {
-  recentlyReportedFingerprints.forEach((timestamp, fingerprint) => {
-    if (now - timestamp > DUPLICATE_TTL_MS) {
-      recentlyReportedFingerprints.delete(fingerprint);
-    }
-  });
-};
-
-const shouldReportFingerprint = (fingerprint: string): boolean => {
-  const now = Date.now();
-  purgeExpiredFingerprints(now);
-
-  const previousTimestamp = recentlyReportedFingerprints.get(fingerprint);
-  if (previousTimestamp && now - previousTimestamp <= DUPLICATE_TTL_MS) {
-    return false;
-  }
-
-  recentlyReportedFingerprints.set(fingerprint, now);
-  return true;
-};
-
 const sendPayload = async (url: string, payload: object, preferBeacon: boolean): Promise<boolean> => {
   const body = JSON.stringify(payload);
 
@@ -215,7 +199,7 @@ const dispatchAutomaticReport = (payload: AutomaticClientErrorPayload, shouldRep
   }
 
   const fingerprint = buildFingerprint(payload);
-  if (!shouldReportFingerprint(fingerprint)) {
+  if (!recentlyReportedFingerprints.shouldReport(fingerprint)) {
     return;
   }
 

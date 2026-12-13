@@ -40,6 +40,7 @@ const sequentialMateRegressionSpecs = new Set([
   'cypress/e2e/mate.cy.ts',
   'cypress/e2e/mate-detail-states.cy.ts',
   'cypress/e2e/mate-execution-flow.cy.ts',
+  'cypress/e2e/mate-applications-pagination.cy.ts',
   'cypress/e2e/mate-qr-refresh.cy.ts',
   'cypress/e2e/mate-create.cy.ts',
   'cypress/e2e/mate-create-session-recovery.cy.ts',

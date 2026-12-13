@@ -2,6 +2,7 @@ import { getViewerQueryScope, viewerScopedQueryKey } from './viewerQueryScope';
 import type { ViewerQueryScope } from './viewerQueryScope';
 
 export const SESSION_SCOPED_QUERY_KEY_ROOTS = [
+  ['admin'],
   ['accountSecurityEvents'],
   ['accountSessions'],
   ['connectedProviders'],
@@ -14,6 +15,8 @@ export const SESSION_SCOPED_QUERY_KEY_ROOTS = [
   ['dm', 'inbox'],
   ['dmRoomBootstrap'],
   ['dmMessages'],
+  ['chat', 'unread-count'],
+  ['stadium-favorites'],
   ['cheer-bookmarks'],
   ['cheer'],
   ['cheer-post'],

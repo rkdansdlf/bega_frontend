@@ -29,6 +29,65 @@ function shouldRedirectToCanonicalOrigin(url: URL): boolean {
     || (hostname === CANONICAL_HOST && url.protocol !== 'https:');
 }
 
+function isRecoveryPath(pathname: string): boolean {
+  let decodedPath: string;
+  try { decodedPath = decodeURIComponent(pathname); } catch { decodedPath = pathname; }
+  return /^\/account\/deletion\/recovery\/*$/i.test(decodedPath);
+}
+
+function buildRecoveryCanonicalizationPage(method: string): Response {
+  const nonceBytes = crypto.getRandomValues(new Uint8Array(16));
+  const nonce = Array.from(nonceBytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
+  const script = `(() => {
+    const target = new URL(location.href);
+    const query = new URLSearchParams(target.search);
+    const queryToken = query.getAll('token').find((token) => token.trim().length > 0) ?? null;
+    query.delete('token');
+    const fragmentText = target.hash.slice(1);
+    const fragment = new URLSearchParams(fragmentText);
+    const fragmentParts = fragmentText ? fragmentText.split('&') : [];
+    const fragmentHasToken = fragmentParts.some((part) => new URLSearchParams(part).has('token'));
+    const fragmentToken = fragment.getAll('token').find((token) => token.trim().length > 0) ?? null;
+    const recoveryToken = fragmentToken ?? queryToken;
+    if (fragmentHasToken) {
+      const tokenFragment = recoveryToken === null
+        ? null
+        : new URLSearchParams([['token', recoveryToken]]).toString();
+      const preservedParts = [];
+      let tokenWritten = false;
+      for (const part of fragmentParts) {
+        if (new URLSearchParams(part).has('token')) {
+          if (!tokenWritten && tokenFragment !== null) {
+            preservedParts.push(tokenFragment);
+            tokenWritten = true;
+          }
+        } else {
+          preservedParts.push(part);
+        }
+      }
+      if (!tokenWritten && tokenFragment !== null) preservedParts.push(tokenFragment);
+      target.hash = preservedParts.join('&');
+    } else if (recoveryToken !== null) {
+      const tokenFragment = new URLSearchParams([['token', recoveryToken]]).toString();
+      target.hash = fragmentText ? fragmentText + '&' + tokenFragment : tokenFragment;
+    }
+    target.search = query.toString();
+    target.protocol = 'https:';
+    target.hostname = '${CANONICAL_HOST}';
+    location.replace(target.toString());
+  })();`;
+  const headers = new Headers({
+    'Cache-Control': 'no-store',
+    'Content-Security-Policy': `default-src 'none'; script-src 'nonce-${nonce}'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`,
+    'Content-Type': 'text/html; charset=utf-8',
+    'X-Content-Type-Options': 'nosniff',
+  });
+  const body = method === 'HEAD'
+    ? null
+    : `<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>계정 복구</title><script nonce="${nonce}">${script}</script><body>계정 복구 링크로 이동하고 있습니다.</body></html>`;
+  return new Response(body, { status: 200, headers });
+}
+
 function buildCanonicalRedirect(url: URL): Response {
   const targetUrl = new URL(url.toString());
   targetUrl.protocol = 'https:';
@@ -38,6 +97,25 @@ function buildCanonicalRedirect(url: URL): Response {
 
 function isApiPath(pathname: string): boolean {
   return pathname === '/api' || pathname.startsWith('/api/');
+}
+
+function protectRecoveryReferrer(request: Request, pathname: string, response: Response): Response {
+  if (request.method !== 'GET' && request.method !== 'HEAD') return response;
+  if (!isRecoveryPath(pathname)) return response;
+  const headers = new Headers(response.headers);
+  headers.set('Referrer-Policy', 'no-referrer');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
+function rejectTokenBearingRecoveryMethod(): Response {
+  return new Response(null, {
+    status: 405,
+    headers: {
+      Allow: 'GET, HEAD',
+      'Cache-Control': 'no-store',
+      'Referrer-Policy': 'no-referrer',
+    },
+  });
 }
 
 function isHtmlNavigation(request: Request): boolean {
@@ -99,8 +177,21 @@ export default {
       return new Response(null, { status: 404 });
     }
 
+    const queryHasRecoveryToken = isRecoveryPath(url.pathname)
+      && new URLSearchParams(url.search).has('token');
+    if (queryHasRecoveryToken) {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return rejectTokenBearingRecoveryMethod();
+      }
+      return protectRecoveryReferrer(
+        request,
+        url.pathname,
+        buildRecoveryCanonicalizationPage(request.method),
+      );
+    }
+
     if (shouldRedirectToCanonicalOrigin(url)) {
-      return buildCanonicalRedirect(url);
+      return protectRecoveryReferrer(request, url.pathname, buildCanonicalRedirect(url));
     }
 
     if (isApiPath(pathname)) {
@@ -126,7 +217,7 @@ export default {
       return prerendered.status === 404 ? buildNotFoundResponse(request) : prerendered;
     }
 
-    return serveSpaAsset(request, env);
+    return protectRecoveryReferrer(request, url.pathname, await serveSpaAsset(request, env));
   },
 };
 

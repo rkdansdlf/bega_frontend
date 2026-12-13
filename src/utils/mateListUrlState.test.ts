@@ -25,6 +25,23 @@ test('parses defaults and converts the one-based URL page to a zero-based query 
   assert.equal(parse('page=3').queryPage, 2);
 });
 
+test('caps deep URL pages at the backend-supported zero-based index 100', () => {
+  assert.equal(parse('page=101').queryPage, 100);
+  assert.equal(parse('page=102').queryPage, 100);
+  assert.equal(
+    canonicalizeMateListSearchParams(new URLSearchParams('page=999'), { favoriteTeamId: 'HH' }).toString(),
+    'page=101',
+  );
+  assert.equal(serializeMateListUrlState({
+    searchQuery: '',
+    date: null,
+    activeTab: 'all',
+    myTeamOnly: false,
+    activeSortKey: 'latest',
+    queryPage: 999,
+  }, new URLSearchParams()).get('page'), '101');
+});
+
 test('round-trips the complete committed state and preserves unrelated parameters', () => {
   const current = new URLSearchParams('campaign=summer&party=42');
   const serialized = serializeMateListUrlState({

@@ -10,8 +10,9 @@ const storage = {
   clear: () => values.clear(),
 };
 Object.defineProperty(globalThis, 'localStorage', { configurable: true, value: storage });
+const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
 const { useAuthStore, authStoreApi } = await import('./authStore');
-const { getAuthSessionGeneration } = await import('../api/authSessionGeneration');
+const { AuthOperationSupersededError, getAuthLogoutCompletion, getAuthSessionGeneration } = await import('../api/authSessionGeneration');
 const { requestAuthReissue } = await import('../api/authReissue');
 const { privateGet } = await import('../api/privateClient');
 const deferred = <T,>() => {
@@ -40,6 +41,14 @@ const install = () => {
     dispatchEvent: (event: CustomEvent<GlobalApiErrorDetail>) => { events.push(event.detail); return true; },
   } });
   Object.defineProperty(globalThis, 'document', { configurable: true, value: { cookie: 'XSRF-TOKEN=synthetic-before' } });
+  Object.defineProperty(globalThis, 'navigator', { configurable: true, value: {
+    locks: {
+      request: async <T>(name: string, _options: LockOptions, callback: (lock: Lock | null) => T | PromiseLike<T>) => (
+        callback({ name, mode: 'exclusive' } as Lock)
+      ),
+      query: async () => ({ held: [], pending: [] }),
+    },
+  } });
   useAuthStore.getState().reset();
   useAuthStore.getState().login('race@example.invalid', 'Race', null, 'ROLE_USER', undefined, 71);
   return events;
@@ -48,6 +57,8 @@ test.afterEach(() => {
   useAuthStore.getState().reset();
   Reflect.deleteProperty(globalThis, 'window');
   Reflect.deleteProperty(globalThis, 'document');
+  if (originalNavigator) Object.defineProperty(globalThis, 'navigator', originalNavigator);
+  else Reflect.deleteProperty(globalThis, 'navigator');
 });
 
 for (const status of [200, 503]) {
@@ -58,11 +69,12 @@ for (const status of [200, 503]) {
       const started = deferred<void>();
       let logoutCalls = 0;
       let profileCalls = 0;
+      let reissueCalls = 0;
       let csrf: string | null = null;
       t.mock.method(globalThis, 'fetch', async (input: string | URL | Request, init?: RequestInit) => {
         const url = String(input);
         if (url.endsWith('/auth/mypage')) { profileCalls++; return json(401); }
-        if (url.endsWith('/auth/reissue')) { started.resolve(); return reissue.promise; }
+        if (url.endsWith('/auth/reissue')) { reissueCalls++; started.resolve(); return reissue.promise; }
         assert.ok(url.endsWith('/auth/logout'));
         csrf = new Headers(init?.headers).get('X-XSRF-TOKEN');
         return ++logoutCalls === 1 ? json(status, { code: 'LOGOUT_REVOCATION_UNAVAILABLE' }) : json(200);
@@ -92,7 +104,8 @@ for (const status of [200, 503]) {
         if (status === 503) {
           assert.equal(getAuthSessionGeneration(), generation);
           assert.equal(events.length, 1);
-          await requestAuthReissue();
+          await assert.rejects(requestAuthReissue(), AuthOperationSupersededError);
+          assert.equal(reissueCalls, 1);
           await events[0].onRetry?.();
           assert.equal(logoutCalls, 2);
         }
@@ -199,12 +212,14 @@ test('late private 401 after same-user login cannot refresh, replay or expire th
 test('known reissue rejection still drains before logout', async (t) => {
   install();
   const response = deferred<Response>();
+  const started = deferred<void>();
   let calls = 0;
   t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
-    if (String(input).endsWith('/auth/reissue')) return response.promise;
+    if (String(input).endsWith('/auth/reissue')) { started.resolve(); return response.promise; }
     calls++; return json(200);
   });
   const refresh = requestAuthReissue().catch((error: unknown) => error);
+  await started.promise;
   const logout = useAuthStore.getState().logout();
   await flush();
   assert.equal(calls, 0);
@@ -218,9 +233,15 @@ test('new-session refresh waits for older refresh and keeps its own deduplicatio
   install();
   const first = deferred<Response>();
   const second = deferred<Response>();
+  const firstStarted = deferred<void>();
   let calls = 0;
-  t.mock.method(globalThis, 'fetch', async () => ++calls === 1 ? first.promise : second.promise);
+  t.mock.method(globalThis, 'fetch', async () => {
+    calls++;
+    if (calls === 1) { firstStarted.resolve(); return first.promise; }
+    return second.promise;
+  });
   const a = requestAuthReissue().catch((error: unknown) => error);
+  await firstStarted.promise;
   useAuthStore.getState().login('new@example.invalid', 'New', null, 'ROLE_USER', undefined, 72);
   const b = requestAuthReissue();
   await flush();
@@ -236,39 +257,48 @@ test('new-session refresh waits for older refresh and keeps its own deduplicatio
   assert.equal(calls, 2);
 });
 
-test('new-session refresh waits for older logout physical completion', async (t) => {
+test('new-session refresh is rejected until older logout physically completes', async (t) => {
   install();
   const response = deferred<Response>();
+  const started = deferred<void>();
   let refreshCalls = 0;
   t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
-    if (String(input).endsWith('/auth/logout')) return response.promise;
+    if (String(input).endsWith('/auth/logout')) {
+      started.resolve();
+      return response.promise;
+    }
     refreshCalls++; return json(200);
   });
   const logout = useAuthStore.getState().logout();
-  await flush();
+  await started.promise;
+  const logoutCompletion = getAuthLogoutCompletion();
+  assert.ok(logoutCompletion);
   useAuthStore.getState().login('new@example.invalid', 'New', null, 'ROLE_USER', undefined, 72);
-  const refresh = requestAuthReissue();
-  await flush();
+  await assert.rejects(requestAuthReissue(), AuthOperationSupersededError);
   assert.equal(refreshCalls, 0);
   response.resolve(json(200));
   assert.equal(await logout, false);
-  assert.equal(await refresh, true);
+  assert.equal(await logoutCompletion, false);
+  assert.equal(await requestAuthReissue(), true);
   assert.equal(refreshCalls, 1);
   assert.equal(useAuthStore.getState().user?.id, 72);
 });
 
 test('ownership is rechecked after the lazy logout wrapper yields', async (t) => {
   const events = install();
-  let calls = 0;
+  const urls: string[] = [];
   const original = authStoreApi.logoutUser;
   t.mock.method(authStoreApi, 'logoutUser', (isCurrent?: () => boolean) => {
     const result = original(isCurrent);
     useAuthStore.getState().login('new@example.invalid', 'New', null, 'ROLE_USER', undefined, 72);
     return result;
   });
-  t.mock.method(globalThis, 'fetch', async () => { calls++; return json(200); });
+  t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
+    urls.push(String(input));
+    return json(200);
+  });
   assert.equal(await useAuthStore.getState().logout(), false);
-  assert.equal(calls, 0);
+  assert.equal(urls.length, 0);
   assert.equal(useAuthStore.getState().user?.id, 72);
   assert.equal(events.length, 0);
 });
@@ -279,12 +309,12 @@ test('missing CSRF is a recoverable pre-dispatch failure, not unknown transport'
   let calls = 0;
   t.mock.method(globalThis, 'fetch', async () => { calls++; return json(200); });
   assert.equal(await useAuthStore.getState().logout(), false);
-  assert.equal(calls, 0);
+  assert.equal(calls, 1);
   assert.equal(useAuthStore.getState().user?.id, 71);
   assert.equal(events[0].responseCode, 'AUTH_REQUEST_NOT_DISPATCHED');
   document.cookie = 'XSRF-TOKEN=synthetic-restored';
   await events[0].onRetry?.();
-  assert.equal(calls, 1);
+  assert.equal(calls, 2);
   assert.equal(useAuthStore.getState().user, null);
 });
 

@@ -664,11 +664,48 @@ describe('Authentication Flow', () => {
             cy.contains('OAuth2 인증 요청이 유효하지 않습니다. 다시 시도해주세요.').should('be.visible');
         });
 
-        it('should show an error and return to login when callback consumption fails', () => {
+        it('should keep a transient callback failure retryable after removing state from the URL', () => {
+            let consumeAttempts = 0;
+            cy.intercept('GET', '**/api/auth/oauth2/state/state-retry', (request) => {
+                consumeAttempts += 1;
+                if (consumeAttempts === 1) {
+                    request.reply({ statusCode: 503, body: { message: 'temporarily unavailable' } });
+                    return;
+                }
+                request.reply({
+                    statusCode: 200,
+                    body: {
+                        email: 'slugger@example.com',
+                        name: 'Slugger',
+                        role: 'ROLE_USER',
+                        profileImageUrl: null,
+                        favoriteTeam: 'LG',
+                        handle: 'slugger',
+                    },
+                });
+            }).as('consumeOAuthStateRetry');
+
+            cy.visit('/oauth/callback?state=state-retry&status=linked');
+
+            cy.wait('@consumeOAuthStateRetry');
+            cy.location('pathname').should('eq', '/oauth/callback');
+            cy.location('search').should('eq', '?status=linked');
+            cy.get('[data-testid="oauth-callback-retry"]').should('be.visible').then(($button) => {
+                const button = $button[0];
+                button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+                button.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+            });
+            cy.wait('@consumeOAuthStateRetry');
+            cy.location('pathname').should('eq', '/mypage');
+            cy.location('search').should('eq', '?view=accountSettings');
+            cy.wrap(null).should(() => expect(consumeAttempts).to.eq(2));
+        });
+
+        it('should clear invalid callback state and return to login without a retry action', () => {
             cy.clock();
             cy.intercept('GET', '**/api/auth/oauth2/state/state-failure', {
-                statusCode: 500,
-                body: { message: 'oauth2 state consume failed' },
+                statusCode: 404,
+                body: { code: 'OAUTH2_STATE_NOT_FOUND', message: 'State not found or already consumed' },
             }).as('consumeOAuthStateFailure');
 
             cy.visit('/oauth/callback?state=state-failure', {
@@ -679,11 +716,13 @@ describe('Authentication Flow', () => {
 
             cy.wait('@consumeOAuthStateFailure');
             cy.contains('로그인 처리에 실패했습니다.').should('be.visible');
+            cy.location('search').should('eq', '');
+            cy.get('[data-testid="oauth-callback-retry"]').should('not.exist');
             cy.tick(2000);
             cy.location('pathname').should('eq', '/login');
             cy.location('search').should('include', 'redirect=%2Fmate%2F777%2Fchat');
-            cy.location('search').should('include', 'error=oauth2_auth_failed');
-            cy.contains('소셜 로그인에 실패했습니다. 다시 시도해주세요.').should('be.visible');
+            cy.location('search').should('include', 'error=invalid_oauth2_request');
+            cy.contains('OAuth2 인증 요청이 유효하지 않습니다. 다시 시도해주세요.').should('be.visible');
         });
 
         it('should return to login with a session error when callback profile verification fails', () => {

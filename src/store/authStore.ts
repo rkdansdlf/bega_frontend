@@ -26,6 +26,7 @@ import {
   AuthOperationSupersededError, beginAuthLogout, finishAuthLogout,
   getAuthSessionEpoch, isAuthLogoutPending, markAuthSessionEstablished, trackAuthLogout,
 } from '../api/authSessionGeneration';
+import { clearAuthReissueUncertaintyForNewLogin } from '../api/authReissue';
 import type { GlobalApiErrorDetail } from '../types/error';
 
 const LEGACY_AUTH_TOKEN_KEY = 'authToken';
@@ -289,7 +290,13 @@ const getInitialState = (isAuthLoading = getInitialAuthLoadingState()): AuthStat
   pendingLoginRedirect: null,
 });
 
-let pendingAuthProfileRequest: Promise<boolean> | null = null;
+type AuthProfileRequestMode = 'default' | 'public-optional';
+type PendingAuthProfileRequest = {
+  mode: AuthProfileRequestMode;
+  promise: Promise<boolean>;
+};
+
+let pendingAuthProfileRequest: PendingAuthProfileRequest | null = null;
 let authProfileRevision = 0;
 const invalidateAuthProfileRequest = () => {
   authProfileRevision += 1;
@@ -309,11 +316,15 @@ export const useAuthStore = create<AuthStore>()(
 
       fetchProfileAndAuthenticate: async (options) => {
         const isPublicOptional = options?.mode === 'public-optional';
+        const requestMode: AuthProfileRequestMode = isPublicOptional ? 'public-optional' : 'default';
         if (isAuthLogoutPending()) {
           return false;
         }
         if (pendingAuthProfileRequest) {
-          return pendingAuthProfileRequest;
+          if (isPublicOptional || pendingAuthProfileRequest.mode === 'default') {
+            return pendingAuthProfileRequest.promise;
+          }
+          invalidateAuthProfileRequest();
         }
 
         if (isPublicOptional) {
@@ -401,11 +412,15 @@ export const useAuthStore = create<AuthStore>()(
           }
         })();
 
-        pendingAuthProfileRequest = request;
+        const pendingRequest: PendingAuthProfileRequest = {
+          mode: requestMode,
+          promise: request,
+        };
+        pendingAuthProfileRequest = pendingRequest;
         try {
-          return await request;
+          return await pendingRequest.promise;
         } finally {
-          if (pendingAuthProfileRequest === request) pendingAuthProfileRequest = null;
+          if (pendingAuthProfileRequest === pendingRequest) pendingAuthProfileRequest = null;
         }
       },
 
@@ -451,6 +466,7 @@ export const useAuthStore = create<AuthStore>()(
         clearLegacyOwnerlessDrafts();
         runSessionScopedQueryCleanup();
         markPersistedAuthBootstrapSuccess();
+        clearAuthReissueUncertaintyForNewLogin();
         markAuthSessionEstablished();
 
         set({

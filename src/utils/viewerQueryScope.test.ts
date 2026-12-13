@@ -2,9 +2,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { QueryClient } from '@tanstack/react-query';
 
+const createMemoryStorage = (): Storage => {
+  const entries = new Map<string, string>();
+  return {
+    get length() { return entries.size; },
+    clear: () => entries.clear(),
+    getItem: (key) => entries.get(key) ?? null,
+    key: (index) => [...entries.keys()][index] ?? null,
+    removeItem: (key) => { entries.delete(key); },
+    setItem: (key, value) => { entries.set(key, String(value)); },
+  };
+};
+
+Object.defineProperty(globalThis, 'localStorage', {
+  configurable: true,
+  value: createMemoryStorage(),
+});
+
 import { profileQueryKeys } from '../hooks/profileQueryKeys';
 import { getMatePartyQueryOptions, getMatePartyListQueryOptions, getMatePartyCheckInsQueryOptions } from '../hooks/mateQueryOptions';
-import { clearSessionScopedQueries, queryClient as sharedQueryClient } from '../lib/queryClient';
+const { clearSessionScopedQueries, queryClient: sharedQueryClient } = await import('../lib/queryClient');
 import { useNotificationStore } from '../store/notificationStore';
 import { PRIVATE_QUERY_KEYS } from './privateQueryKeys';
 import type { ViewerQueryScope } from './viewerQueryScope';

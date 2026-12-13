@@ -241,12 +241,16 @@ export interface PasswordResetConfirmResponse {
 
 export const logoutUser = async (isCurrentRequest?: () => boolean): Promise<void> => {
   if (isCurrentRequest && !isCurrentRequest()) throw new AuthOperationSupersededError();
-  let xsrfToken: string | null;
-  try { xsrfToken = getLogoutXsrfToken(); } catch {
-    throw new AuthRequestNotDispatchedError('로그아웃 CSRF 보호 토큰을 읽을 수 없습니다.');
-  }
+  let xsrfToken = getLogoutXsrfToken();
   if (!xsrfToken) {
-    throw new AuthRequestNotDispatchedError('로그아웃 CSRF 보호 토큰을 찾을 수 없습니다.');
+    try {
+      await privateGet<void>('/auth/logout/csrf', { skipAuthSessionHandling: true });
+    } catch {
+      throw new AuthRequestNotDispatchedError('로그아웃 CSRF 토큰을 발급받지 못했습니다. 다시 시도해주세요.');
+    }
+    if (isCurrentRequest && !isCurrentRequest()) throw new AuthOperationSupersededError();
+    xsrfToken = getLogoutXsrfToken();
+    if (!xsrfToken) throw new AuthRequestNotDispatchedError('로그아웃 CSRF 토큰을 발급받지 못했습니다. 다시 시도해주세요.');
   }
 
   await privatePost<void, undefined>('/auth/logout', undefined, {

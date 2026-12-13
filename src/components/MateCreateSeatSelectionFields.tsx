@@ -223,7 +223,7 @@ export default function MateCreateSeatSelectionFields({
                 inputMode="text"
                 autoComplete="off"
                 aria-describedby="seat-detail-help"
-                className="h-12 min-w-0 pr-12 text-base"
+                className="h-12 min-w-0 pr-12 text-base sm:!min-h-11"
               />
               <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-body text-gray-500 dark:text-gray-300">블록</span>
             </div>
@@ -241,7 +241,7 @@ export default function MateCreateSeatSelectionFields({
                 inputMode="text"
                 autoComplete="off"
                 aria-describedby="seat-detail-help"
-                className="h-12 min-w-0 pr-10 text-base"
+                className="h-12 min-w-0 pr-10 text-base sm:!min-h-11"
               />
               <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-body text-gray-500 dark:text-gray-300">열</span>
             </div>
@@ -259,7 +259,7 @@ export default function MateCreateSeatSelectionFields({
                 inputMode="text"
                 autoComplete="off"
                 aria-describedby="seat-detail-help"
-                className="h-12 min-w-0 pr-10 text-base"
+                className="h-12 min-w-0 pr-10 text-base sm:!min-h-11"
               />
               <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-body text-gray-500 dark:text-gray-300">번</span>
             </div>

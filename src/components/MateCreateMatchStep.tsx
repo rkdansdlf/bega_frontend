@@ -133,7 +133,9 @@ export default function MateCreateMatchStep({
                 data-testid="mate-create-match-manual"
               >
                 <div className="text-center py-2 text-gray-600 dark:text-white">
-                  경기 목록 조회 결과가 없습니다. 수동 입력으로 계속 진행할 수 있습니다.
+                  {matchLoadErrorMessage
+                    ? '경기 정보를 직접 입력해 진행할 수 있습니다.'
+                    : '경기 목록 조회 결과가 없습니다. 수동 입력으로 계속 진행할 수 있습니다.'}
                 </div>
                 <div className="grid gap-3 md:grid-cols-2">
                   <div className="space-y-1">

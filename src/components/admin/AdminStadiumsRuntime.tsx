@@ -33,9 +33,11 @@ export interface AdminStadiumsRuntimeVisualQaState {
   panelPhase: 'fallback' | 'resolved';
   dialogPhase: 'closed' | 'fallback' | 'resolved';
   stadiums: AdminStadium[];
+  stadiumsError: string | null;
   stadiumsLoading: boolean;
   selectedStadiumId: string;
   places: Place[];
+  placesError: string | null;
   placesLoading: boolean;
   stadiumError: string | null;
   placeDialog: null | 'create' | Place;
@@ -129,6 +131,9 @@ export default function AdminStadiumsRuntime({
   const [stadiums, setStadiums] = useState<AdminStadium[]>(
     visualQaStateOverride?.stadiums ?? [],
   );
+  const [stadiumsError, setStadiumsError] = useState<string | null>(
+    visualQaStateOverride?.stadiumsError ?? null,
+  );
   const [stadiumsLoading, setStadiumsLoading] = useState(
     visualQaStateOverride?.stadiumsLoading ?? false,
   );
@@ -136,6 +141,9 @@ export default function AdminStadiumsRuntime({
     visualQaStateOverride?.selectedStadiumId ?? '',
   );
   const [places, setPlaces] = useState<Place[]>(visualQaStateOverride?.places ?? []);
+  const [placesError, setPlacesError] = useState<string | null>(
+    visualQaStateOverride?.placesError ?? null,
+  );
   const [placesLoading, setPlacesLoading] = useState(
     visualQaStateOverride?.placesLoading ?? false,
   );
@@ -162,6 +170,7 @@ export default function AdminStadiumsRuntime({
 
     let cancelled = false;
 
+    setStadiumsError(null);
     setStadiumsLoading(true);
     fetchAdminStadiums()
       .then((data) => {
@@ -176,7 +185,7 @@ export default function AdminStadiumsRuntime({
       })
       .catch(() => {
         if (!cancelled) {
-          setStadiumError('구장 목록을 불러올 수 없습니다.');
+          setStadiumsError('구장 목록을 불러올 수 없습니다.');
         }
       })
       .finally(() => {
@@ -196,12 +205,13 @@ export default function AdminStadiumsRuntime({
     }
 
     setPlacesLoading(true);
+    setPlacesError(null);
     setStadiumError(null);
     try {
       const data = await fetchAdminPlaces(stadiumId);
       setPlaces(data);
     } catch {
-      setStadiumError('장소 목록을 불러올 수 없습니다.');
+      setPlacesError('장소 목록을 불러올 수 없습니다.');
     } finally {
       setPlacesLoading(false);
     }
@@ -289,9 +299,11 @@ export default function AdminStadiumsRuntime({
 
   const panelProps: ComponentProps<typeof AdminStadiumsPanelComponent> = {
     stadiumError,
+    stadiumsError,
     selectedStadiumId,
     stadiumsLoading,
     stadiums,
+    placesError,
     placesLoading,
     places,
     setSelectedStadiumId,

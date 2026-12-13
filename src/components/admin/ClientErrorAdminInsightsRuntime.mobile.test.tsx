@@ -82,8 +82,10 @@ test('client error insights identifies both sections and announces empty outcome
     assert.match(root, /min-w-0/);
     assert.ok(feedbackSection);
     assert.match(feedbackSection, /aria-labelledby="admin-client-error-feedback-heading"/);
+    assert.match(feedbackSection, /p-\[12px\]/);
     assert.ok(alertsSection);
     assert.match(alertsSection, /aria-labelledby="admin-client-error-alerts-heading"/);
+    assert.match(alertsSection, /p-\[12px\]/);
     assert.match(html, /id="admin-client-error-feedback-heading"/);
     assert.match(html, /id="admin-client-error-alerts-heading"/);
     assert.match(
@@ -123,6 +125,9 @@ test('client error insights contains unbroken content and lets compact header ro
   const feedbackHeader = html.match(
     /<div[^>]*data-testid="admin-client-error-feedback-card-header"[^>]*>/,
   )?.[0];
+  const sectionHeaders = html.match(
+    /<div[^>]*class="mb-4 flex min-w-0 flex-col items-start gap-\[8px\] sm:flex-row sm:items-center sm:gap-3"[^>]*>/g,
+  ) ?? [];
   const alertHeader = html.match(
     /<div[^>]*data-testid="admin-client-error-alert-card-header"[^>]*>/,
   )?.[0];
@@ -139,13 +144,16 @@ test('client error insights contains unbroken content and lets compact header ro
   assert.ok(feedbackHeader);
   assert.match(feedbackHeader, /flex-wrap/);
   assert.match(feedbackHeader, /items-start/);
+  assert.match(feedbackHeader, /gap-\[8px\]/);
   assert.ok(alertHeader);
   assert.match(alertHeader, /flex-wrap/);
   assert.match(alertHeader, /items-start/);
+  assert.match(alertHeader, /gap-\[8px\]/);
   assert.ok(alertBadges);
   assert.match(alertBadges, /min-w-0/);
   assert.match(alertBadges, /max-w-full/);
   assert.match(alertBadges, /flex-wrap/);
+  assert.equal(sectionHeaders.length, 2);
   assert.match(html, new RegExp(unbroken));
 });
 

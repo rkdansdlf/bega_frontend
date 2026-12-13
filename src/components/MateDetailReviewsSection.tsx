@@ -1,5 +1,5 @@
 import { type ReactNode, useEffect } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { toast } from 'sonner';
 
 import { Button } from './ui/plain-button';
@@ -7,7 +7,7 @@ import { Card } from './ui/card';
 import { MateDetailStarIcon as MateStarIcon } from './icons/MateDetailIcons';
 import { getApiErrorStatus } from '../api/errorStatus';
 import {
-  getMatePartyApplicationsQueryOptions,
+  getMatePartyApplicationInfiniteQueryOptions,
   getMatePartyReviewsQueryOptions,
 } from '../hooks/mateDetailRoute';
 import { hasSameMateUserIdentity } from '../utils/mate';
@@ -90,10 +90,10 @@ export default function MateDetailReviewsSection({
       && !visualQaStateOverride,
     ),
   });
-  const applicationsQuery = useQuery({
+  const applicationsQuery = useInfiniteQuery({
     ...(partyId != null
-      ? getMatePartyApplicationsQueryOptions(partyId)
-      : getMatePartyApplicationsQueryOptions('unknown')),
+      ? getMatePartyApplicationInfiniteQueryOptions(partyId, 'approved')
+      : getMatePartyApplicationInfiniteQueryOptions('unknown', 'approved')),
     enabled: Boolean(
       partyId
       && isHost
@@ -115,7 +115,8 @@ export default function MateDetailReviewsSection({
   const reviews = visualQaStateOverride?.reviews
     ?? (Array.isArray(reviewsQuery.data) ? reviewsQuery.data : []);
   const applications = visualQaStateOverride?.applications
-    ?? (Array.isArray(applicationsQuery.data) ? applicationsQuery.data : []);
+    ?? applicationsQuery.data?.pages.flatMap((page) => page.content)
+    ?? [];
   const reviewsIsLoading = visualQaStateOverride?.reviewsIsLoading ?? reviewsQuery.isLoading;
   const applicationsIsLoading = visualQaStateOverride?.applicationsIsLoading
     ?? applicationsQuery.isLoading;
@@ -259,6 +260,19 @@ export default function MateDetailReviewsSection({
             </div>
           );
           })}
+          {isHost && applicationsQuery.hasNextPage && (
+            <Button
+              data-testid="mate-detail-review-targets-more"
+              type="button"
+              variant="outline"
+              size="touch"
+              className="min-h-11 w-full"
+              disabled={applicationsQuery.isFetchingNextPage}
+              onClick={() => void applicationsQuery.fetchNextPage()}
+            >
+              {applicationsQuery.isFetchingNextPage ? '불러오는 중…' : '승인된 신청자 더 보기'}
+            </Button>
+          )}
         </div>
       )}
     </Card>

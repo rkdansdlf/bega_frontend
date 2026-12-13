@@ -5,6 +5,7 @@ import { useConfirmDialog } from '../components/contexts/ConfirmDialogContext';
 import { useCheerMutations, useCheerPost } from './useCheerQueries';
 import * as cheerApi from '../api/cheerApi';
 import { parseError } from '../utils/errorUtils';
+import { isCheerContentWithinLimits } from '../utils/cheerContentLimits';
 
 export type CheerEditVisualQaStateOverride = {
     postId?: number;
@@ -51,6 +52,10 @@ export const useCheerEdit = (
     const [existingImages, setExistingImages] = useState<cheerApi.PostImageDto[]>(
         () => visualQaStateOverride?.existingImages ?? [],
     );
+    const [imageLoad, setImageLoad] = useState<{ postId: number; status: 'loading' | 'ready' | 'error' }>({ postId, status: 'loading' });
+    const [imageRetry, setImageRetry] = useState(0);
+    const imageStatus = visualQaStateOverride ? 'ready' : imageLoad.postId === postId && post?.id === postId
+        ? imageLoad.status : 'loading';
     const [newFiles, setNewFiles] = useState<File[]>([]);
     const [newFilePreviews, setNewFilePreviews] = useState<{ file: File; url: string }[]>(
         () => visualQaStateOverride?.newFilePreviews ?? [],
@@ -69,15 +74,26 @@ export const useCheerEdit = (
 
         if (post.isOwner) {
             setHasAccess(true);
-            // Load images for editing - separating side-effect fetching
-            cheerApi.fetchPostImages(postId).then(setExistingImages).catch((err) => {
-                console.error('Failed to fetch post images:', err);
-            });
         } else {
             setHasAccess(false);
         }
 
     }, [post, postId, visualQaStateOverride]);
+
+    useEffect(() => {
+        if (visualQaStateOverride || !post || post.id !== postId || !post.isOwner) return;
+        let active = true;
+        setImageLoad({ postId, status: 'loading' });
+        setExistingImages([]);
+        cheerApi.fetchPostImages(postId).then((images) => {
+            if (!active) return;
+            setExistingImages(images);
+            setImageLoad({ postId, status: 'ready' });
+        }).catch(() => {
+            if (active) setImageLoad({ postId, status: 'error' });
+        });
+        return () => { active = false; };
+    }, [postId, post?.id, post?.isOwner, imageRetry, visualQaStateOverride]);
 
     // Error handling
     useEffect(() => {
@@ -141,10 +157,15 @@ export const useCheerEdit = (
 
 
     const handleSubmit = async () => {
+        if (!isCheerContentWithinLimits(content)) {
+            toast.error('내용은 5,000자 및 UTF-8 20KB 이하여야 합니다.');
+            return;
+        }
         if (visualQaStateOverride) {
             await visualQaStateOverride.onSubmit?.();
             return;
         }
+        if (imageStatus !== 'ready' || !post?.isOwner || post.id !== postId) return;
         try {
             await updatePostMutation.mutateAsync({
                 id: postId,
@@ -181,6 +202,8 @@ export const useCheerEdit = (
         content,
         setContent,
         existingImages,
+        imageStatus,
+        retryImages: () => setImageRetry((value) => value + 1),
         newFilePreviews,
         deletingImageId,
         isDragging,

@@ -31,7 +31,11 @@ interface MateManageApplicationsRuntimeProps {
   pendingApplications: Application[];
   approvedApplications: Application[];
   rejectedApplications: Application[];
+  applicationCounts: { pending: number; approved: number; rejected: number };
   selectedApplicationTab: MateManageApplicationTabKey;
+  applicationPage: number;
+  applicationTotalPages: number;
+  onApplicationPageChange: (page: number) => void;
   onSelectApplicationTab: (tab: MateManageApplicationTabKey) => void;
   onApprove: (applicationId: string | number) => void;
   onReject: (applicationId: string | number) => void;
@@ -107,7 +111,11 @@ export default function MateManageApplicationsRuntime({
   pendingApplications,
   approvedApplications,
   rejectedApplications,
+  applicationCounts,
   selectedApplicationTab,
+  applicationPage,
+  applicationTotalPages,
+  onApplicationPageChange,
   onSelectApplicationTab,
   onApprove,
   onReject,
@@ -212,7 +220,7 @@ export default function MateManageApplicationsRuntime({
 
             {tabKey === 'pending' ? (
               <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-                <Button data-testid={`mate-manage-application-approve-${app.id}`} onClick={() => onApprove(app.id)} className="flex-1 bg-primary text-white">
+                <Button data-testid={`mate-manage-application-approve-${app.id}`} onClick={() => onApprove(app.id)} style={{ minHeight: 44 }} className="flex-1 bg-primary text-white">
                   <MateCheckCircleIcon className="mr-2 h-4 w-4" />
                   승인
                 </Button>
@@ -220,6 +228,7 @@ export default function MateManageApplicationsRuntime({
                   data-testid={`mate-manage-application-reject-${app.id}`}
                   onClick={() => onReject(app.id)}
                   variant="outline"
+                  style={{ minHeight: 44 }}
                   className="flex-1 border-red-200 text-red-600 hover:text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:text-red-300 dark:hover:bg-red-950/30"
                 >
                   <MateXCircleIcon className="mr-2 h-4 w-4" />
@@ -228,7 +237,7 @@ export default function MateManageApplicationsRuntime({
               </div>
             ) : tabKey === 'approved' ? (
               <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-                <Button data-testid="mate-manage-application-chat" onClick={onOpenChat} className="flex-1 bg-primary text-white">
+                <Button data-testid="mate-manage-application-chat" onClick={onOpenChat} style={{ minHeight: 44 }} className="flex-1 bg-primary text-white">
                   <MateMessageSquareIcon className="mr-2 h-4 w-4" />
                   채팅방 입장
                 </Button>
@@ -236,6 +245,7 @@ export default function MateManageApplicationsRuntime({
                   data-testid="mate-manage-application-checkin"
                   onClick={onOpenCheckIn}
                   variant="outline"
+                  style={{ minHeight: 44 }}
                   className="flex-1 border-violet-300 text-violet-700 hover:bg-violet-50 dark:border-violet-900 dark:text-violet-300 dark:hover:bg-violet-950/30"
                 >
                   <MateArrowRightCircleIcon className="mr-2 h-4 w-4" />
@@ -254,7 +264,7 @@ export default function MateManageApplicationsRuntime({
   };
 
   return (
-    <Card className={`p-5 sm:p-6 ${mateSectionCardClass}`} data-testid="mate-manage-applications-runtime">
+    <Card className={`p-[clamp(12px,4vw,24px)] sm:p-6 ${mateSectionCardClass}`} data-testid="mate-manage-applications-runtime">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className={mateMetaLabelClass}>
@@ -268,9 +278,9 @@ export default function MateManageApplicationsRuntime({
         <div className={`${mateInsetPanelClass} p-4 text-body text-gray-600 dark:text-white`}>
           <p className="font-semibold text-gray-900 dark:text-white">지금 우선순위</p>
           <p className="mt-1">
-            {pendingApplications.length > 0
-              ? `대기 신청 ${pendingApplications.length}건을 먼저 처리하세요.`
-              : approvedApplications.length > 0
+            {applicationCounts.pending > 0
+              ? `대기 신청 ${applicationCounts.pending}건을 먼저 처리하세요.`
+              : applicationCounts.approved > 0
                 ? '승인된 참여자와 채팅/체크인 준비로 넘어갈 수 있습니다.'
                 : '새 신청을 기다리는 상태입니다.'}
           </p>
@@ -281,10 +291,10 @@ export default function MateManageApplicationsRuntime({
         <div className="grid h-auto w-full grid-cols-3 gap-1 rounded-xl border border-gray-200/70 bg-white p-1.5 dark:border-white/5 dark:bg-card">
           {APPLICATION_TABS.map((tab) => {
             const count = tab.key === 'pending'
-              ? pendingApplications.length
+              ? applicationCounts.pending
               : tab.key === 'approved'
-                ? approvedApplications.length
-                : rejectedApplications.length;
+                ? applicationCounts.approved
+                : applicationCounts.rejected;
             const isActive = selectedApplicationTab === tab.key;
 
             return (
@@ -294,6 +304,7 @@ export default function MateManageApplicationsRuntime({
                 data-testid={`mate-manage-applications-tab-${tab.key}`}
                 onClick={() => onSelectApplicationTab(tab.key)}
                 aria-pressed={isActive}
+                style={{ minHeight: 44 }}
                 className={cn(
                   'rounded-lg px-2 py-2 text-body font-semibold transition-colors',
                   isActive
@@ -344,6 +355,37 @@ export default function MateManageApplicationsRuntime({
             )
           )}
         </div>
+        {applicationTotalPages > 1 && (
+          <nav
+            aria-label="신청 페이지 이동"
+            data-testid="mate-manage-application-pagination"
+            className="mt-5 flex items-center justify-between gap-3"
+          >
+            <Button
+              type="button"
+              variant="outline"
+              size="touch"
+              aria-label="이전 신청 페이지"
+              disabled={applicationPage === 0}
+              onClick={() => onApplicationPageChange(applicationPage - 1)}
+            >
+              이전
+            </Button>
+            <span data-testid="mate-manage-application-page-count" className="text-body text-gray-600 dark:text-white">
+              {applicationPage + 1} / {applicationTotalPages}
+            </span>
+            <Button
+              type="button"
+              variant="outline"
+              size="touch"
+              aria-label="다음 신청 페이지"
+              disabled={applicationPage + 1 >= applicationTotalPages}
+              onClick={() => onApplicationPageChange(applicationPage + 1)}
+            >
+              다음
+            </Button>
+          </nav>
+        )}
       </div>
     </Card>
   );

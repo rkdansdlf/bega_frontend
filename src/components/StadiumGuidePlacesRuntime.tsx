@@ -195,7 +195,8 @@ export default function StadiumGuidePlacesRuntime({
                   <Button
                     size="sm"
                     variant="outline"
-                    className="text-red-700 border-red-300 hover:bg-red-50 dark:bg-transparent dark:text-red-200 dark:border-red-400/30 dark:hover:text-red-200 dark:hover:bg-red-400/10"
+                    className="min-h-11 text-red-700 border-red-300 hover:bg-red-50 dark:bg-transparent dark:text-red-200 dark:border-red-400/30 dark:hover:text-red-200 dark:hover:bg-red-400/10"
+                    style={{ minHeight: '44px' }}
                     onClick={retryPlaces}
                     data-testid={testId ? `${testId}-retry` : undefined}
                   >
@@ -235,9 +236,10 @@ export default function StadiumGuidePlacesRuntime({
                           : (isDark ? STADIUM_DARK_COLORS.border : THEME_COLORS.border),
                       }}
                     >
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
                         <div
                           className="flex-1 min-w-0 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2"
+                          style={{ minWidth: 'min(100%, 8rem)' }}
                           role="button"
                           tabIndex={0}
                           aria-expanded={isExpanded}
@@ -272,7 +274,7 @@ export default function StadiumGuidePlacesRuntime({
                           ) : null}
                         </div>
 
-                        <div className="flex flex-col items-center gap-2 flex-shrink-0">
+                        <div className="ml-auto flex flex-col items-center gap-2 flex-shrink-0">
                           <ChevronDownIcon
                             className={`w-4 h-4 text-gray-500 dark:text-gray-400 transition-transform sm:hidden ${isExpanded ? 'rotate-180' : ''}`}
                           />

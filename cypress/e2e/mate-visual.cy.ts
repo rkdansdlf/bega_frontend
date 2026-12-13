@@ -133,6 +133,15 @@ describe('Mate Visual QA', () => {
       createdAt: '2026-03-05T11:00:00Z',
     },
   ];
+  const manageApplicationsByStatus = {
+    pending: manageApplications.filter((application) => !application.isApproved && !application.isRejected),
+    approved: manageApplications.filter((application) => application.isApproved),
+    rejected: manageApplications.filter((application) => application.isRejected),
+  };
+  const applicationPage = (content: typeof manageApplications) => ({
+    content, number: 0, size: 30, totalElements: content.length,
+    totalPages: content.length === 0 ? 0 : 1, last: true,
+  });
 
   const chatMessages = [
     {
@@ -184,6 +193,31 @@ describe('Mate Visual QA', () => {
 
   const captureViewport = (name: string) => {
     cy.screenshot(name, { capture: 'viewport' });
+  };
+
+  const assertDesktopFavoriteDimensions = () => {
+    cy.get<HTMLElement>('[data-testid="mate-party-card"]')
+      .should('have.length', 2)
+      .each(($card) => {
+        const dateRow = $card[0].querySelector<HTMLElement>('.mate-party-card__date-row');
+        const venueRow = $card[0].querySelector<HTMLElement>('.mate-party-card__venue-row');
+        const hostDetails = $card[0].querySelector<HTMLElement>('.mate-party-card__host-details');
+
+        expect(dateRow, 'desktop card date row exists').not.to.be.null;
+        expect(venueRow, 'desktop card venue row exists').not.to.be.null;
+        expect(hostDetails, 'desktop card host row exists').not.to.be.null;
+        expect(getComputedStyle(dateRow!).display, 'desktop date row remains flex').to.eq('flex');
+        expect(getComputedStyle(venueRow!).display, 'desktop venue row remains flex').to.eq('flex');
+        expect(getComputedStyle(hostDetails!).display, 'desktop host row remains flex').to.eq('flex');
+      });
+
+    cy.get('[data-testid="mate-party-card-favorite"]')
+      .should('have.length', 2)
+      .each(($button) => {
+        const rect = $button[0].getBoundingClientRect();
+        expect(Math.round(rect.width), 'desktop favorite width remains unchanged').to.eq(32);
+        expect(Math.round(rect.height), 'desktop favorite height remains unchanged').to.eq(32);
+      });
   };
 
   const visitWithTheme = (path: string, theme: 'light' | 'dark') => {
@@ -269,9 +303,9 @@ describe('Mate Visual QA', () => {
       body: null,
     }).as('getMyMateApplication');
 
-    cy.intercept('GET', '**/api/applications/party/777*', {
+    cy.intercept({ method: 'GET', pathname: '/api/applications/party/777' }, {
       statusCode: 200,
-      body: [],
+      body: { content: [], number: 0, size: 30, totalElements: 0, totalPages: 0, last: true },
     }).as('getMateApplications');
 
     cy.intercept('GET', '**/api/parties/779*', {
@@ -279,10 +313,18 @@ describe('Mate Visual QA', () => {
       body: manageParty,
     }).as('getMateManageParty');
 
-    cy.intercept('GET', '**/api/applications/party/779*', {
+    cy.intercept('GET', '**/api/applications/party/779/pending*', {
       statusCode: 200,
-      body: manageApplications,
-    }).as('getMateManageApplications');
+      body: applicationPage(manageApplicationsByStatus.pending),
+    }).as('getMateManagePendingApplications');
+    cy.intercept('GET', '**/api/applications/party/779/approved*', {
+      statusCode: 200,
+      body: applicationPage(manageApplicationsByStatus.approved),
+    }).as('getMateManageApprovedApplications');
+    cy.intercept('GET', '**/api/applications/party/779/rejected*', {
+      statusCode: 200,
+      body: applicationPage(manageApplicationsByStatus.rejected),
+    }).as('getMateManageRejectedApplications');
 
     cy.intercept('GET', '**/api/parties/780*', {
       statusCode: 200,
@@ -345,6 +387,7 @@ describe('Mate Visual QA', () => {
     cy.contains('비주얼 호스트').should('be.visible');
     cy.contains('4.7').should('be.visible');
     cy.contains(/2\s*\/\s*4명/).should('be.visible');
+    assertDesktopFavoriteDimensions();
     captureViewport('mate-visual-list-desktop-light');
   });
 
@@ -357,6 +400,7 @@ describe('Mate Visual QA', () => {
     cy.contains('판매 호스트').should('be.visible');
     cy.contains('판매 중').should('be.visible');
     cy.contains('54,000').should('be.visible');
+    assertDesktopFavoriteDimensions();
     captureViewport('mate-visual-list-desktop-dark');
   });
 
@@ -369,6 +413,237 @@ describe('Mate Visual QA', () => {
     cy.contains('비주얼 호스트').should('be.visible');
     assertNoHorizontalOverflow();
     captureViewport('mate-visual-list-mobile-light');
+  });
+
+  [
+    { width: 320, theme: 'light' as const, rootTextSize: 16 },
+    { width: 320, theme: 'light' as const, rootTextSize: 32 },
+    { width: 320, theme: 'dark' as const, rootTextSize: 16 },
+    { width: 320, theme: 'dark' as const, rootTextSize: 32 },
+    { width: 390, theme: 'light' as const, rootTextSize: 16 },
+    { width: 390, theme: 'light' as const, rootTextSize: 32 },
+    { width: 390, theme: 'dark' as const, rootTextSize: 16 },
+    { width: 390, theme: 'dark' as const, rootTextSize: 32 },
+  ].forEach(({ width, theme, rootTextSize }) => {
+    it(`keeps Mate card content readable and actions reachable at ${width}px ${theme} with ${rootTextSize}px root text`, () => {
+      const navSelector = '[data-testid="public-mobile-bottom-nav"], [data-testid="auth-mobile-bottom-nav"]';
+      const scrollAndAssertTargetIsUncovered = (selector: string, position: 'first' | 'last', label: string) => {
+        const targets = cy.get<HTMLElement>(selector);
+        const targetQuery = position === 'first' ? targets.first() : targets.last();
+        targetQuery.then(($target) => {
+          const target = $target[0];
+          const doc = target.ownerDocument;
+          doc.documentElement.style.scrollBehavior = 'auto';
+          target.scrollIntoView({ block: 'center', inline: 'nearest' });
+
+          const nav = Array.from(doc.querySelectorAll<HTMLElement>(navSelector))
+            .find((candidate) => candidate.getBoundingClientRect().height > 0);
+          expect(nav, 'visible mobile bottom navigation exists').to.not.be.undefined;
+          const targetRect = target.getBoundingClientRect();
+          const navRect = nav!.getBoundingClientRect();
+          const x = targetRect.left + targetRect.width / 2;
+          const y = targetRect.top + targetRect.height / 2;
+          const hitTarget = doc.elementFromPoint(x, y);
+
+          expect(y, `${label} center is above the fixed navigation`).to.be.lessThan(navRect.top - 4);
+          expect(
+            hitTarget === target || (hitTarget !== null && target.contains(hitTarget)),
+            `${label} center receives the pointer instead of the fixed navigation`,
+          ).to.eq(true);
+        });
+      };
+      const assertVenueCopyClearsFavorite = (position: 'first' | 'last') => {
+        const assertWordUsesSingleLine = (element: HTMLElement, word: string, label: string) => {
+          const textNode = Array.from(element.childNodes).find(
+            (node): node is Text => node.nodeType === Node.TEXT_NODE && (node.textContent ?? '').includes(word),
+          );
+          expect(textNode, `${position} ${label} includes its visible word`).not.to.be.undefined;
+          const start = textNode!.textContent!.indexOf(word);
+          const range = element.ownerDocument.createRange();
+          range.setStart(textNode!, start);
+          range.setEnd(textNode!, start + word.length);
+          expect(range.getClientRects().length, `${position} ${label} word does not break across lines`)
+            .to.eq(1);
+        };
+        const cards = cy.get<HTMLElement>('[data-testid="mate-party-card"]');
+        const cardQuery = position === 'first' ? cards.first() : cards.last();
+        cardQuery.then(($card) => {
+          const card = $card[0];
+          const favorite = card.querySelector<HTMLElement>('[data-testid="mate-party-card-favorite"]');
+          const dayLabel = card.querySelector<HTMLElement>('.mate-party-card__day-label');
+          const dateTime = card.querySelector<HTMLElement>('.mate-party-card__date-time');
+          const venueRow = card.querySelector<HTMLElement>('.mate-party-card__venue-row');
+          const venueDetails = card.querySelector<HTMLElement>('.mate-party-card__venue-details');
+          const hostIdentity = card.querySelector<HTMLElement>('.mate-party-card__host-identity');
+          const hostMetrics = card.querySelector<HTMLElement>('.mate-party-card__host-metrics');
+          const venueText = venueRow?.querySelectorAll<HTMLElement>('p');
+
+          expect(favorite, `${position} card favorite exists`).not.to.be.null;
+          expect(dayLabel, `${position} card day label exists`).not.to.be.null;
+          expect(dateTime, `${position} card date and time exists`).not.to.be.null;
+          expect(venueRow, `${position} card venue row exists`).not.to.be.null;
+          expect(venueDetails, `${position} card venue details exist`).not.to.be.null;
+          expect(hostIdentity, `${position} card host identity exists`).not.to.be.null;
+          expect(hostMetrics, `${position} card host metrics exist`).not.to.be.null;
+          expect(venueText?.length, `${position} card venue labels exist`).to.be.greaterThan(0);
+
+          const favoriteRect = favorite!.getBoundingClientRect();
+          expect(Math.round(favoriteRect.width), `${position} card favorite touch width`).to.eq(44);
+          expect(Math.round(favoriteRect.height), `${position} card favorite touch height`).to.eq(44);
+          const venueRect = venueRow!.getBoundingClientRect();
+          expect(
+            venueRect.top,
+            `${position} card venue row starts below the favorite target`,
+          ).to.be.at.least(favoriteRect.bottom + 4);
+
+          const stadiumLabel = venueText![0].querySelector<HTMLElement>('span');
+          const zoneLabel = venueText![1];
+          const statusLabel = card.querySelector<HTMLElement>('.status-badge .status-badge-label');
+          const hostName = card.querySelector<HTMLElement>('.mate-party-card__host-name');
+          expect(stadiumLabel, `${position} card stadium label exists`).not.to.be.null;
+          expect(statusLabel, `${position} card status label exists`).not.to.be.null;
+          expect(hostName, `${position} card host name exists`).not.to.be.null;
+          const expectedBodyFontSize = `${rootTextSize}px`;
+          const expectedCaptionFontSize = `${rootTextSize * 0.875}px`;
+          expect(
+            dayLabel!.ownerDocument.defaultView?.getComputedStyle(dayLabel!).fontSize,
+            `${position} day label follows enlarged text settings`,
+          ).to.eq(expectedBodyFontSize);
+          expect(
+            dateTime!.ownerDocument.defaultView?.getComputedStyle(dateTime!).fontSize,
+            `${position} date and time follow enlarged text settings`,
+          ).to.eq(expectedCaptionFontSize);
+          expect(
+            stadiumLabel!.ownerDocument.defaultView?.getComputedStyle(stadiumLabel!).fontSize,
+            `${position} stadium label follows enlarged text settings`,
+          ).to.eq(expectedBodyFontSize);
+          expect(
+            zoneLabel.ownerDocument.defaultView?.getComputedStyle(zoneLabel).fontSize,
+            `${position} seat and price labels follow enlarged text settings`,
+          ).to.eq(expectedCaptionFontSize);
+          expect(
+            statusLabel!.ownerDocument.defaultView?.getComputedStyle(statusLabel!).fontSize,
+            `${position} status label follows enlarged text settings`,
+          ).to.eq(expectedCaptionFontSize);
+          expect(
+            hostName!.ownerDocument.defaultView?.getComputedStyle(hostName!).fontSize,
+            `${position} host name follows enlarged text settings`,
+          ).to.eq(expectedBodyFontSize);
+          const hostAvatar = card.querySelector<HTMLElement>('.mate-party-card__host-avatar');
+          const hostBadge = card.querySelector<HTMLElement>('.mate-party-card__host-badge');
+          const participantCount = card.querySelector<HTMLElement>('.mate-party-card__participant-count');
+          expect(hostAvatar, `${position} host avatar exists`).not.to.be.null;
+          expect(participantCount, `${position} participant count exists`).not.to.be.null;
+          const expectedAvatarSize = Math.min(rootTextSize * 1.5, 32);
+          expect(Math.round(hostAvatar!.getBoundingClientRect().width), `${position} host avatar stays proportional`)
+            .to.eq(expectedAvatarSize);
+          expect(Math.round(hostAvatar!.getBoundingClientRect().height), `${position} host avatar stays square`)
+            .to.eq(expectedAvatarSize);
+          expect(
+            participantCount!.ownerDocument.defaultView?.getComputedStyle(participantCount!).fontSize,
+            `${position} participant count follows enlarged text settings`,
+          ).to.eq(expectedCaptionFontSize);
+          if (hostBadge) {
+            const badgeRect = hostBadge.getBoundingClientRect();
+            const countRect = participantCount!.getBoundingClientRect();
+            const centerDifference = Math.abs(
+              (badgeRect.top + badgeRect.height / 2) - (countRect.top + countRect.height / 2),
+            );
+            expect(centerDifference, `${position} host badge and count share one metadata row`)
+              .to.be.at.most(2);
+          }
+          const cardBackground = card.ownerDocument.defaultView?.getComputedStyle(card).backgroundColor;
+          const stadiumColor = stadiumLabel!.ownerDocument.defaultView?.getComputedStyle(stadiumLabel!).color;
+          const hostColor = hostName!.ownerDocument.defaultView?.getComputedStyle(hostName!).color;
+          if (theme === 'dark') {
+            expect(cardBackground, `${position} card has a dark-theme background`).not.to.eq('rgb(255, 255, 255)');
+            expect(stadiumColor, `${position} stadium text uses the dark-theme foreground`).to.eq('rgb(255, 255, 255)');
+            expect(hostColor, `${position} host text uses the dark-theme foreground`).to.eq('rgb(255, 255, 255)');
+          } else {
+            expect(cardBackground, `${position} card keeps its light-theme background`).to.eq('rgb(255, 255, 255)');
+            expect(stadiumColor, `${position} stadium text uses the light-theme foreground`).not.to.eq('rgb(255, 255, 255)');
+            expect(hostColor, `${position} host text uses the light-theme foreground`).not.to.eq('rgb(255, 255, 255)');
+          }
+          expect(
+            stadiumLabel!.scrollWidth,
+            `${position} card stadium label is not clipped`,
+          ).to.be.at.most(stadiumLabel!.clientWidth);
+          expect(
+            stadiumLabel!.clientWidth,
+            `${position} card stadium label has readable mobile width`,
+          ).to.be.at.least(card.clientWidth * 0.8);
+          expect(
+            zoneLabel.scrollWidth,
+            `${position} card zone and price are not clipped`,
+          ).to.be.at.most(zoneLabel.clientWidth);
+          expect(
+            zoneLabel.clientWidth,
+            `${position} card zone and price have readable mobile width`,
+          ).to.be.at.least(card.clientWidth * 0.8);
+          expect(
+            dateTime!.clientWidth,
+            `${position} card date and time use the available mobile row`,
+          ).to.be.at.least(card.clientWidth * 0.8);
+          expect(dateTime!.scrollWidth, `${position} card date and time are not clipped`)
+            .to.be.at.most(dateTime!.clientWidth);
+          expect(
+            venueDetails!.clientWidth,
+            `${position} card venue details use the available mobile row`,
+          ).to.be.at.least(card.clientWidth * 0.8);
+          expect(statusLabel!.clientWidth, `${position} card status label is not collapsed`).to.be.greaterThan(0);
+          expect(statusLabel!.scrollWidth, `${position} card status label is not ellipsized`)
+            .to.be.at.most(statusLabel!.clientWidth);
+          expect(
+            hostIdentity!.clientWidth,
+            `${position} host identity uses the available mobile row`,
+          ).to.be.at.least(
+            card.clientWidth
+              - Number.parseFloat(getComputedStyle(card).paddingLeft)
+              - Number.parseFloat(getComputedStyle(card).paddingRight)
+              - 4,
+          );
+          expect(hostName!.clientWidth, `${position} host name has room for enlarged text`)
+            .to.be.greaterThan(rootTextSize * 4);
+          expect(hostName!.scrollWidth, `${position} card host name is not ellipsized`)
+            .to.be.at.most(hostName!.clientWidth);
+          expect(
+            hostMetrics!.getBoundingClientRect().top,
+            `${position} participation and trust metrics follow the host identity on mobile`,
+          ).to.be.at.least(hostIdentity!.getBoundingClientRect().bottom - 1);
+          const stadiumWord = stadiumLabel!.textContent?.includes('라이온즈파크')
+            ? '라이온즈파크'
+            : '잠실야구장';
+          assertWordUsesSingleLine(stadiumLabel!, stadiumWord, 'stadium label');
+          assertWordUsesSingleLine(hostName!, '호스트', 'host name');
+        });
+      };
+
+      cy.viewport(width, 844);
+      visitWithTheme('/mate', theme);
+      cy.wait('@getMateParties');
+      cy.document().then((doc) => {
+        doc.documentElement.style.fontSize = `${rootTextSize}px`;
+      });
+      cy.get('[data-testid="mate-party-card"]').should('have.length', 2);
+      assertNoHorizontalOverflow();
+
+      scrollAndAssertTargetIsUncovered('[data-testid="mate-party-card-detail"]', 'first', 'first Mate card');
+      scrollAndAssertTargetIsUncovered('[data-testid="mate-party-card-detail"]', 'last', 'last Mate card');
+      scrollAndAssertTargetIsUncovered('[data-testid="mate-party-card-favorite"]', 'last', 'last Mate card favorite');
+      assertVenueCopyClearsFavorite('first');
+      assertVenueCopyClearsFavorite('last');
+
+      cy.get<HTMLElement>('[data-testid="mate-party-card"]').first().then(($card) => {
+        $card[0].scrollIntoView({ block: 'center', inline: 'nearest' });
+      });
+      captureViewport(`mate-visual-list-mobile-actions-reachable-${width}-${theme}-${rootTextSize}`);
+      cy.get<HTMLElement>('.mate-party-card__host-details').first().then(($hostDetails) => {
+        const target = $hostDetails[0];
+        target.ownerDocument.documentElement.style.scrollBehavior = 'auto';
+        target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+      });
+      captureViewport(`mate-visual-list-mobile-host-details-${width}-${theme}-${rootTextSize}`);
+    });
   });
 
   [
@@ -474,14 +749,35 @@ describe('Mate Visual QA', () => {
     assertViewport(390, 844);
     cy.contains('파티 참여 신청').should('be.visible');
     cy.contains('정책 안내').should('be.visible');
+    captureViewport('mate-visual-apply-mobile-light-form-top');
     cy.get('textarea#message').type('시각 QA를 위한 신청 메시지입니다.');
     cy.get('button:visible')
       .filter((_, button) => /결제하기|신청하기/.test(button.textContent ?? ''))
       .first()
-      .scrollIntoView()
-      .should('be.visible');
+      .then(($button) => {
+        const submit = $button[0];
+        const doc = submit.ownerDocument;
+        doc.documentElement.style.scrollBehavior = 'auto';
+        submit.scrollIntoView({ block: 'center', inline: 'nearest' });
+
+        const nav = Array.from(doc.querySelectorAll<HTMLElement>(
+          '[data-testid="public-mobile-bottom-nav"], [data-testid="auth-mobile-bottom-nav"]',
+        )).find((candidate) => candidate.getBoundingClientRect().height > 0);
+        expect(nav, 'visible mobile bottom navigation exists').to.not.be.undefined;
+        const buttonRect = submit.getBoundingClientRect();
+        const navRect = nav!.getBoundingClientRect();
+        const x = buttonRect.left + buttonRect.width / 2;
+        const y = buttonRect.top + buttonRect.height / 2;
+        const hitTarget = doc.elementFromPoint(x, y);
+
+        expect(y, 'application submit center is above fixed navigation').to.be.lessThan(navRect.top - 4);
+        expect(
+          hitTarget === submit || submit.contains(hitTarget),
+          'application submit center receives pointer input instead of fixed navigation',
+        ).to.eq(true);
+      });
     assertNoHorizontalOverflow();
-    captureViewport('mate-visual-apply-mobile-light');
+    captureViewport('mate-visual-apply-mobile-light-form-actions');
   });
 
   it('captures the apply page in desktop dark mode', () => {
@@ -504,7 +800,7 @@ describe('Mate Visual QA', () => {
     cy.viewport(1440, 900);
     visitWithTheme('/mate/779/manage', 'dark');
     cy.wait('@getMateManageParty');
-    cy.wait('@getMateManageApplications');
+    cy.wait(['@getMateManagePendingApplications', '@getMateManageApprovedApplications', '@getMateManageRejectedApplications']);
     assertViewport(1440, 900);
     cy.contains('Host Control').should('be.visible');
     cy.contains('응답 필요').should('be.visible');
@@ -516,7 +812,7 @@ describe('Mate Visual QA', () => {
     cy.viewport(390, 844);
     visitWithTheme('/mate/779/manage', 'light');
     cy.wait('@getMateManageParty');
-    cy.wait('@getMateManageApplications');
+    cy.wait(['@getMateManagePendingApplications', '@getMateManageApprovedApplications', '@getMateManageRejectedApplications']);
     assertViewport(390, 844);
     cy.contains('Host Control').should('be.visible');
     cy.contains('응답 필요').should('be.visible');
@@ -576,20 +872,79 @@ describe('Mate Visual QA', () => {
   });
 
   [
-    { name: 'mobile-light', width: 390, height: 844, theme: 'light' as const },
-    { name: 'mobile-dark', width: 390, height: 844, theme: 'dark' as const },
-    { name: 'desktop-light', width: 1440, height: 900, theme: 'light' as const },
-    { name: 'desktop-dark', width: 1440, height: 900, theme: 'dark' as const },
-  ].forEach(({ name, width, height, theme }) => {
+    { name: 'mobile-light', width: 390, height: 844, theme: 'light' as const, rootTextSize: 16 },
+    { name: 'mobile-dark', width: 390, height: 844, theme: 'dark' as const, rootTextSize: 16 },
+    { name: 'mobile-320-light-32px', width: 320, height: 844, theme: 'light' as const, rootTextSize: 32 },
+    { name: 'mobile-320-dark-32px', width: 320, height: 844, theme: 'dark' as const, rootTextSize: 32 },
+    { name: 'desktop-light', width: 1440, height: 900, theme: 'light' as const, rootTextSize: 16 },
+    { name: 'desktop-dark', width: 1440, height: 900, theme: 'dark' as const, rootTextSize: 16 },
+  ].forEach(({ name, width, height, theme, rootTextSize }) => {
     it(`captures the initial create page in ${name}`, () => {
       cy.viewport(width, height);
       visitWithTheme('/mate/create', theme);
+      if (rootTextSize) {
+        cy.document().then((doc) => {
+          doc.documentElement.style.fontSize = `${rootTextSize}px`;
+        });
+      }
       assertViewport(width, height);
       cy.contains('직관메이트 파티 만들기').should('be.visible');
       cy.get('[data-testid="mate-create-ticket-picker"]').should('be.visible');
       cy.get('[data-testid="mate-create-next"]').should('be.disabled');
       assertNoHorizontalOverflow();
       captureViewport(`mate-visual-create-${name}`);
+      if (width < 768) {
+        cy.get('[data-testid="auth-mobile-bottom-nav"]').should('be.visible').within(() => {
+          cy.get('[data-mobile-chrome-label]').should('have.length', 5).each(($label) => {
+            const label = $label[0] as HTMLElement;
+            const style = label.ownerDocument.defaultView?.getComputedStyle(label);
+            expect(style?.whiteSpace, 'bottom-navigation label wraps').not.to.eq('nowrap');
+            expect(style?.textOverflow, 'bottom-navigation label is not ellipsized').not.to.eq('ellipsis');
+            if (rootTextSize === 32) {
+              expect(
+                label.ownerDocument.defaultView?.getComputedStyle(label.ownerDocument.documentElement).fontSize,
+                'root text stress setting is active',
+              ).to.eq('32px');
+              expect(Number.parseFloat(style?.fontSize ?? '0'), 'bottom-navigation label follows enlarged root text')
+                .to.be.at.least(20);
+            } else {
+              expect(Number.parseFloat(style?.fontSize ?? '0'), 'baseline bottom-navigation label size remains unchanged')
+                .to.eq(10.5);
+            }
+            expect(label.scrollWidth, 'bottom-navigation label has no horizontal clipping')
+              .to.be.at.most(label.clientWidth + 1);
+            expect(label.scrollHeight, 'bottom-navigation label has no vertical clipping')
+              .to.be.at.most(label.clientHeight + 1);
+          });
+          cy.get('[data-testid="auth-mobile-chatbot-tab"]')
+            .should('have.attr', 'aria-label', 'BEGA 챗봇 열기')
+            .find('[data-mobile-chrome-label]')
+            .should('have.text', 'BEGA');
+        });
+
+        cy.get<HTMLElement>('[data-testid="mate-create-ticket-picker"]').then(($picker) => {
+          const picker = $picker[0];
+          const doc = picker.ownerDocument;
+          doc.documentElement.style.scrollBehavior = 'auto';
+          picker.scrollIntoView({ block: 'center', inline: 'nearest' });
+
+          const nav = Array.from(doc.querySelectorAll<HTMLElement>(
+            '[data-testid="public-mobile-bottom-nav"], [data-testid="auth-mobile-bottom-nav"]',
+          )).find((candidate) => candidate.getBoundingClientRect().height > 0);
+          expect(nav, 'visible mobile bottom navigation exists').to.not.be.undefined;
+          const pickerRect = picker.getBoundingClientRect();
+          const navRect = nav!.getBoundingClientRect();
+          const x = pickerRect.left + pickerRect.width / 2;
+          const y = pickerRect.top + pickerRect.height / 2;
+          const hitTarget = doc.elementFromPoint(x, y);
+
+          expect(y, 'ticket picker center is above fixed navigation').to.be.lessThan(navRect.top - 4);
+          expect(
+            hitTarget === picker || (hitTarget !== null && picker.contains(hitTarget)),
+            'ticket picker center receives pointer input instead of fixed navigation',
+          ).to.eq(true);
+        });
+      }
     });
   });
 });

@@ -10,6 +10,19 @@ type GlobalWithTestWindow = typeof globalThis & {
 
 const originalWindow = (globalThis as GlobalWithTestWindow).window;
 const originalCustomEvent = (globalThis as GlobalWithTestWindow).CustomEvent;
+const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+
+const createMemoryStorage = (): Storage => {
+  const entries = new Map<string, string>();
+  return {
+    get length() { return entries.size; },
+    clear: () => entries.clear(),
+    getItem: (key) => entries.get(key) ?? null,
+    key: (index) => [...entries.keys()][index] ?? null,
+    removeItem: (key) => { entries.delete(key); },
+    setItem: (key, value) => { entries.set(key, String(value)); },
+  };
+};
 
 const TestCustomEvent = class<T> extends Event {
   detail: T;
@@ -35,11 +48,23 @@ const installWindow = (onDispatch?: (event: Event) => void): void => {
         hostname: 'localhost',
         origin: 'http://localhost:5176',
       },
+      localStorage: createMemoryStorage(),
       dispatchEvent: (event: Event) => {
         onDispatch?.(event);
         return true;
       },
     } as Window,
+  });
+  Object.defineProperty(globalThis, 'navigator', {
+    configurable: true,
+    value: {
+      locks: {
+        request: async <T>(name: string, _options: LockOptions, callback: (lock: Lock | null) => T | PromiseLike<T>) => (
+          callback({ name, mode: 'exclusive' } as Lock)
+        ),
+        query: async () => ({ held: [], pending: [] }),
+      } as unknown as LockManager,
+    },
   });
 };
 
@@ -62,6 +87,12 @@ const restoreWindow = (): void => {
     });
   } else {
     Reflect.deleteProperty(globalThis, 'window');
+  }
+
+  if (originalNavigator) {
+    Object.defineProperty(globalThis, 'navigator', originalNavigator);
+  } else {
+    Reflect.deleteProperty(globalThis, 'navigator');
   }
 };
 

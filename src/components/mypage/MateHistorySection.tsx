@@ -69,7 +69,7 @@ function MateHistoryContent({ tab, visualQaStateOverride }: MateHistoryContentPr
             data-testid="mypage-mate-history-load-more"
             onClick={() => void resolvedFetchNextPage()}
             disabled={isFetchingNextPage}
-            className="mypage-season-ghost-button disabled:cursor-not-allowed disabled:opacity-60"
+            className="mypage-season-ghost-button mypage-season-mate-history-load-more disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isFetchingNextPage ? '불러오는 중...' : '더보기'}
           </button>
@@ -105,7 +105,7 @@ export default function MateHistorySection({
       </div>
 
       <div className="mypage-season-panel">
-        <div className="mypage-season-tabs" data-testid="mypage-mate-history-tabs">
+        <div className="mypage-season-tabs mypage-season-mate-history-tabs" data-testid="mypage-mate-history-tabs">
           {tabs.map((tab) => (
             <button
               type="button"

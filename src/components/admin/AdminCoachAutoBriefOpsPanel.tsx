@@ -1,3 +1,5 @@
+import type { FocusEvent } from 'react';
+
 import type {
   AdminCoachAutoBriefOpsHealth,
   AdminCoachAutoBriefOpsWindow,
@@ -27,7 +29,28 @@ interface AdminCoachAutoBriefOpsPanelProps {
   onCopyCommand: () => void | Promise<void>;
 }
 
-const formatCount = (value?: number) => value ?? 0;
+const formatCount = (value?: number) => value ?? '—';
+
+const summaryLabels = {
+  unresolved: <>Unre<wbr />solved</>,
+  failedLocked: <>FAILED_<wbr />LOCKED</>,
+  pendingWait: <>PENDING_<wbr />WAIT</>,
+  insufficient: <>Insuf<wbr />ficient</>,
+};
+
+const handleHealthControlFocus = (event: FocusEvent<HTMLDivElement>) => {
+  const target = event.target as HTMLElement;
+  if (!event.currentTarget.contains(target) || !target.matches('[data-testid="admin-ai-auto-brief-refresh"],[data-testid="admin-ai-auto-brief-window-trigger"],[data-testid="admin-ai-auto-brief-start-date"],[data-testid="admin-ai-auto-brief-end-date"],[data-testid="admin-ai-auto-brief-apply-custom"]')) return;
+  requestAnimationFrame(() => {
+    const doc = target.ownerDocument;
+    if (doc.activeElement !== target || !target.isConnected) return;
+    const rect = target.getBoundingClientRect();
+    const hit = doc.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    if (!hit || (hit !== target && !target.contains(hit))) {
+      target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+    }
+  });
+};
 
 const cacheStateTone = (cacheState: string): string => {
   const normalized = cacheState.toUpperCase();
@@ -80,17 +103,18 @@ export function AdminCoachAutoBriefOpsPanel({
   const latestReport = health?.latest_report;
   const gateFailures = gate?.checks.failed ?? [];
   const gateWarnings = gate?.checks.warnings ?? [];
-  const gateVerdict = gate?.verdict ?? 'WARN';
-  const failedLockedCount = gate?.failed_locked_count ?? (summary?.cache_state_breakdown?.FAILED_LOCKED ?? 0);
-  const pendingWaitCount = gate?.pending_wait_count ?? (summary?.cache_state_breakdown?.PENDING_WAIT ?? 0);
-  const insufficientCount = gate?.insufficient_count ?? (summary?.data_quality_breakdown?.insufficient ?? 0);
+  const gateVerdict = gate?.verdict ?? '—';
+  const failedLockedCount = gate?.failed_locked_count ?? summary?.cache_state_breakdown?.FAILED_LOCKED;
+  const pendingWaitCount = gate?.pending_wait_count ?? summary?.cache_state_breakdown?.PENDING_WAIT;
+  const insufficientCount = gate?.insufficient_count ?? summary?.data_quality_breakdown?.insufficient;
   const gateThresholds = gate?.thresholds;
 
   return (
     <div
       data-testid="admin-coach-auto-brief-ops-panel"
       aria-busy={loading}
-      className="min-w-0 overflow-hidden rounded-2xl border border-amber-500/20 bg-slate-900/90 p-5 shadow-sm"
+      onFocusCapture={handleHealthControlFocus}
+      className="admin-ai-health-window-panel min-w-0 overflow-hidden rounded-2xl border border-amber-500/20 bg-slate-900/90 px-[clamp(12px,4vw,20px)] py-5 shadow-sm"
     >
       <div className="flex min-w-0 items-start justify-between gap-3">
         <div className="min-w-0">
@@ -110,14 +134,14 @@ export function AdminCoachAutoBriefOpsPanel({
           aria-label="운영 상태 새로고침"
           title="운영 상태 새로고침"
           disabled={loading}
-          className="text-slate-300 hover:bg-amber-500/10 hover:text-amber-200"
+            className="min-h-11 max-w-full whitespace-normal text-slate-300 hover:bg-amber-500/10 hover:text-amber-200"
         >
           <AdminRefreshIcon className={`h-4 w-4 ${loading ? 'animate-spin' : ''}`} />
         </Button>
       </div>
 
       <div className="mt-5 space-y-4">
-        <div className="grid min-w-0 gap-3 md:grid-cols-[180px_minmax(0,1fr)]">
+        <div className="admin-ai-health-controls grid min-w-0 gap-3 md:grid-cols-[180px_minmax(0,1fr)]">
           <div className="grid min-w-0 gap-1.5">
             <label htmlFor="admin-ai-auto-brief-window" className="text-caption text-slate-400">조회 window</label>
             <select
@@ -131,10 +155,13 @@ export function AdminCoachAutoBriefOpsPanel({
               <option value="tomorrow">tomorrow</option>
               <option value="custom">custom</option>
             </select>
+            <p data-testid="admin-ai-auto-brief-window-value" aria-hidden="true" className="admin-ai-health-current-value text-caption text-slate-400">
+              현재 선택: {selectedWindow}
+            </p>
           </div>
 
           {selectedWindow === 'custom' ? (
-            <div className="grid min-w-0 gap-3 md:grid-cols-[1fr_1fr_auto]">
+            <div className="admin-ai-health-date-grid grid min-w-0 gap-3 md:grid-cols-[1fr_1fr_auto]">
               <label htmlFor="admin-ai-auto-brief-start-date" className="grid min-w-0 gap-1.5 text-caption text-slate-400">
                 시작일
                 <input
@@ -145,6 +172,9 @@ export function AdminCoachAutoBriefOpsPanel({
                   onChange={(event) => onStartDateChange(event.target.value)}
                   className="min-w-0 w-full rounded-xl border border-slate-700 bg-slate-800/50 px-3 py-2 text-caption text-slate-200 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
                 />
+                <span data-testid="admin-ai-auto-brief-start-date-value" aria-hidden="true" className="admin-ai-health-current-value">
+                  {startDate || '날짜 미선택'}
+                </span>
               </label>
               <label htmlFor="admin-ai-auto-brief-end-date" className="grid min-w-0 gap-1.5 text-caption text-slate-400">
                 종료일
@@ -156,6 +186,9 @@ export function AdminCoachAutoBriefOpsPanel({
                   onChange={(event) => onEndDateChange(event.target.value)}
                   className="min-w-0 w-full rounded-xl border border-slate-700 bg-slate-800/50 px-3 py-2 text-caption text-slate-200 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500"
                 />
+                <span data-testid="admin-ai-auto-brief-end-date-value" aria-hidden="true" className="admin-ai-health-current-value">
+                  {endDate || '날짜 미선택'}
+                </span>
               </label>
               <div className="flex items-end">
                 <Button
@@ -170,7 +203,7 @@ export function AdminCoachAutoBriefOpsPanel({
               </div>
             </div>
           ) : (
-            <div className="flex min-w-0 items-start gap-2 rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-caption text-slate-400">
+            <div className="admin-ai-health-window-summary flex min-w-0 items-start gap-2 rounded-xl border border-slate-800 bg-slate-950/60 px-4 py-3 text-caption text-slate-400">
               <AdminCalendarIcon className="h-4 w-4 shrink-0 text-amber-300" />
               <span className="min-w-0 [overflow-wrap:anywhere]">
                 {health?.date_window ?? '선택된 window를 불러오는 중입니다.'}
@@ -189,7 +222,7 @@ export function AdminCoachAutoBriefOpsPanel({
           </div>
         )}
 
-        <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+        <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/70 p-[clamp(12px,3vw,16px)]">
           <div className="flex flex-wrap items-center gap-2">
             <h4 className="font-semibold text-white">Default Gate</h4>
             <AdminStatusBadge status={gateVerdict} />
@@ -206,7 +239,10 @@ export function AdminCoachAutoBriefOpsPanel({
               insufficient≤{gateThresholds?.max_insufficient_ratio?.toFixed(2) ?? '-'}
             </AdminBadge>
           </div>
-          <p className="mt-2 text-caption text-slate-500">
+          <p
+            data-testid="admin-ai-auto-brief-gate-explanation"
+            className="mt-2 text-caption text-slate-500 lg:pr-[5.75rem]"
+          >
             AI ops health 응답이 계산한 기본 운영 gate 결과입니다. wrapper와 admin 패널이 같은 threshold와 verdict를 공유합니다.
           </p>
           {gate && (
@@ -240,30 +276,34 @@ export function AdminCoachAutoBriefOpsPanel({
           )}
         </div>
 
-        <div data-testid="admin-ai-auto-brief-summary-grid" className="grid min-w-0 grid-cols-2 gap-3">
-          <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
-            <p className="text-caption uppercase tracking-wide text-slate-500">Unresolved</p>
-            <p className="mt-3 min-w-0 break-all text-2xl font-semibold text-amber-200">
+        <div
+          data-testid="admin-ai-auto-brief-summary-grid"
+          className="grid min-w-0 gap-3"
+          style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 12rem), 1fr))' }}
+        >
+          <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/70 p-[clamp(12px,3vw,16px)]">
+            <p className="min-w-0 break-normal text-caption uppercase tracking-wide text-slate-500">{summaryLabels.unresolved}</p>
+            <p data-testid="admin-ai-auto-brief-count-unresolved" className="mt-3 min-w-0 break-all text-2xl font-semibold text-amber-200">
               {formatCount(summary?.unresolved_count)}
             </p>
-            <p className="mt-2 text-caption text-slate-500">
-              selected {formatCount(summary?.selected_target_count)}
+            <p className="mt-2 min-w-0 text-caption text-slate-500 [overflow-wrap:anywhere]">
+              selected <span data-testid="admin-ai-auto-brief-count-selected">{formatCount(summary?.selected_target_count)}</span>
             </p>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
-            <p className="text-caption uppercase tracking-wide text-slate-500">FAILED_LOCKED</p>
-            <p className="mt-3 min-w-0 break-all text-2xl font-semibold text-red-200">{failedLockedCount}</p>
-            <p className="mt-2 text-caption text-slate-500">운영 재예열 필요</p>
+          <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/70 p-[clamp(12px,3vw,16px)]">
+            <p className="min-w-0 break-normal text-caption uppercase tracking-wide text-slate-500">{summaryLabels.failedLocked}</p>
+            <p data-testid="admin-ai-auto-brief-count-failed-locked" className="mt-3 min-w-0 break-all text-2xl font-semibold text-red-200">{formatCount(failedLockedCount)}</p>
+            <p className="mt-2 min-w-0 text-caption text-slate-500 [overflow-wrap:anywhere]">운영 재예열 필요</p>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
-            <p className="text-caption uppercase tracking-wide text-slate-500">PENDING_WAIT</p>
-            <p className="mt-3 min-w-0 break-all text-2xl font-semibold text-amber-200">{pendingWaitCount}</p>
-            <p className="mt-2 text-caption text-slate-500">대기/재확인 상태</p>
+          <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/70 p-[clamp(12px,3vw,16px)]">
+            <p className="min-w-0 break-normal text-caption uppercase tracking-wide text-slate-500">{summaryLabels.pendingWait}</p>
+            <p data-testid="admin-ai-auto-brief-count-pending-wait" className="mt-3 min-w-0 break-all text-2xl font-semibold text-amber-200">{formatCount(pendingWaitCount)}</p>
+            <p className="mt-2 min-w-0 text-caption text-slate-500 [overflow-wrap:anywhere]">대기/재확인 상태</p>
           </div>
-          <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
-            <p className="text-caption uppercase tracking-wide text-slate-500">Insufficient</p>
-            <p className="mt-3 min-w-0 break-all text-2xl font-semibold text-red-200">{insufficientCount}</p>
-            <p className="mt-2 text-caption text-slate-500">근거 부족 브리핑</p>
+          <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/70 p-[clamp(12px,3vw,16px)]">
+            <p className="min-w-0 break-normal text-caption uppercase tracking-wide text-slate-500">{summaryLabels.insufficient}</p>
+            <p data-testid="admin-ai-auto-brief-count-insufficient" className="mt-3 min-w-0 break-all text-2xl font-semibold text-red-200">{formatCount(insufficientCount)}</p>
+            <p className="mt-2 min-w-0 text-caption text-slate-500 [overflow-wrap:anywhere]">근거 부족 브리핑</p>
           </div>
         </div>
 
@@ -285,7 +325,7 @@ export function AdminCoachAutoBriefOpsPanel({
                 onClick={onCopyCommand}
                 data-testid="admin-ai-auto-brief-copy-command"
                 disabled={!health?.recommended_command}
-                className="text-slate-300 hover:bg-amber-500/10 hover:text-amber-200"
+                className="!min-h-11 text-slate-300 hover:bg-amber-500/10 hover:text-amber-200"
               >
                 <AdminClipboardIcon className="mr-2 h-4 w-4" />
                 {commandCopyState === 'done' ? '복사됨' : commandCopyState === 'error' ? '복사 실패' : '명령 복사'}
@@ -340,7 +380,7 @@ export function AdminCoachAutoBriefOpsPanel({
             <AdminAlertTriangleIcon className="h-4 w-4 text-amber-300" />
             <h4 className="font-semibold">최근 unresolved 경기</h4>
           </div>
-          {(health?.unresolved_targets.length ?? 0) > 0 ? (
+          {health && health.unresolved_targets.length > 0 ? (
             <div
               data-testid="admin-ai-auto-brief-unresolved-list"
               style={{ maxHeight: '60dvh' }}
@@ -375,12 +415,39 @@ export function AdminCoachAutoBriefOpsPanel({
                 </div>
               ))}
             </div>
-          ) : (
+          ) : health ? (
             <div
               data-testid="admin-ai-auto-brief-unresolved-empty"
-              className="mt-4 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-caption text-emerald-200"
+              className="mt-4 min-w-0 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-caption text-emerald-200 [overflow-wrap:anywhere]"
             >
               현재 window 기준 unresolved 대상이 없습니다.
+            </div>
+          ) : loading ? (
+            <div
+              data-testid="admin-ai-auto-brief-unresolved-loading"
+              role="status"
+              aria-live="polite"
+              aria-busy="true"
+              className="mt-4 min-w-0 rounded-xl border border-slate-700 bg-slate-800/60 px-4 py-3 text-caption text-slate-300 [overflow-wrap:anywhere]"
+            >
+              현재 window의 unresolved 대상을 확인하고 있습니다.
+            </div>
+          ) : error ? (
+            <div
+              data-testid="admin-ai-auto-brief-unresolved-error"
+              role="status"
+              aria-live="polite"
+              className="mt-4 min-w-0 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-caption text-red-200 [overflow-wrap:anywhere]"
+            >
+              조회 실패로 현재 unresolved 대상 상태를 확인할 수 없습니다.
+            </div>
+          ) : (
+            <div
+              data-testid="admin-ai-auto-brief-unresolved-unknown"
+              role="status"
+              className="mt-4 min-w-0 rounded-xl border border-slate-700 bg-slate-800/60 px-4 py-3 text-caption text-slate-300 [overflow-wrap:anywhere]"
+            >
+              운영 상태를 확인할 수 없습니다.
             </div>
           )}
         </div>
