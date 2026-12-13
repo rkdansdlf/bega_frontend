@@ -328,17 +328,6 @@
   @media (orientation: landscape) and (max-height: 430px) {
     :root {
       --mobile-chrome-height: 3.5rem;
-  .dark .mobile-bottom-bar.border {
-    background-color: #141a18;
-    border-color: #505c57;
-  }
-
-  @media (max-width: 1023px) {
-    body:has(.mobile-menu-layer) [data-mobile-page-actions] {
-      visibility: hidden;
-    }
-  }
-
       --mobile-chrome-bottom-offset: 0.5rem;
     }
 
@@ -358,6 +347,19 @@
       clip: rect(0, 0, 0, 0);
       white-space: nowrap;
       border: 0;
+    }
+  }
+
+  /* 모바일 하단 바: 다크 모드에서 검정 배경에 묻히지 않도록 배경과 테두리를 밝힌다. */
+  .dark .mobile-bottom-bar.border {
+    background-color: #141a18;
+    border-color: #505c57;
+  }
+
+  /* 전체 메뉴가 열려 있는 동안에는 페이지별 하단 바를 숨긴다. */
+  @media (max-width: 1023px) {
+    body:has(.mobile-menu-layer) [data-mobile-page-actions] {
+      visibility: hidden;
     }
   }
 
@@ -408,23 +410,6 @@
   @media (max-height: 520px) {
     .mate-dock {
       position: static;
-    }
-  }
-  /* 상세 화면 모바일 CTA 바: 문서 길이와 무관하게 화면 기준으로 탭바 위에 고정한다.
-     높이가 낮은 화면(가로 모드 등)에서는 도킹을 풀고, 자리 확보용 spacer도 함께 숨긴다. */
-  .mate-dock-fixed {
-    position: fixed;
-    inset-inline: var(--space-16);
-    bottom: var(--mobile-dock-bottom);
-  }
-  @media (max-height: 520px) {
-    .mate-dock-fixed {
-      position: relative;
-      inset-inline: auto;
-      bottom: auto;
-    }
-    .mate-dock-fixed-spacer {
-      display: none;
     }
   }
   .mate-chat-scroll {
