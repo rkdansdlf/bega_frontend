@@ -21,6 +21,7 @@ import {
   removeMatePartyFromCollections,
   removeMatePartyQueries,
   syncMatePartyQueryData,
+  updateMatePartyApplicationQueryData,
   updateMatePartyCollectionQueryData,
   useMatePartyFromRoute,
 } from '../hooks/mateManageRoute';
