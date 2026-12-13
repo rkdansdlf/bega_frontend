@@ -229,7 +229,7 @@ export default function UserProfile({
     if (profileError && !profileNotFound && (!profile || !mayShowPreviousProfile)) {
         return (
             <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center" role="alert">
-                <UserProfileXCircleIcon className="mb-4 h-12 w-12 text-red-500" />
+                <UserProfileXCircleIcon className="mb-4 h-12 w-12 text-red-600 dark:text-red-500" />
                 <h2 className="mb-2 text-xl font-bold text-gray-900 dark:text-white">프로필을 불러오지 못했습니다.</h2>
                 <p className="mb-6 text-gray-500 dark:text-white">잠시 후 다시 시도해 주세요.</p>
                 <button type="button" onClick={() => { void refetchProfile(); }}

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { chromium, type Browser } from 'playwright';
 import { createServer, type Plugin, type ViteDevServer } from 'vite';
-import { newScaledPage } from '../browserTestTimeouts';
+import { newScaledPage, scaledTimeout } from '../browserTestTimeouts';
 
 const componentId = 'src/components/stadiumSeatMap/SeatMapRuntimeShell.tsx#SeatMapRuntimeShell';
 const pagePath = '/__seat-map-runtime-shell-test.html';
@@ -398,7 +398,7 @@ test('SeatMapRuntimeShell retries a rejected lazy module with a fresh loader', a
     resources.server = started.server;
     resources.cacheDir = started.cacheDir;
     resources.browser = await chromium.launch({ headless: true });
-    const page = await resources.browser.newPage();
+    const page = await newScaledPage(resources.browser);
     const address = serverAddress(resources.server);
     await page.goto(
       `${address}${pagePath}?data=populated&system=idle&geometry=coordinate&theme=light&retry=1&retry-import=1`,
@@ -411,7 +411,7 @@ test('SeatMapRuntimeShell retries a rejected lazy module with a fresh loader', a
     await page.waitForFunction(
       () => (window as Window & { __seatMapModuleAttempts?: number }).__seatMapModuleAttempts === 2,
       undefined,
-      { timeout: 3000 },
+      { timeout: scaledTimeout(3_000) },
     );
     await page.locator('[data-testid="seat-map-runtime-recovered"]').waitFor({ state: 'visible' });
   } finally {
@@ -426,7 +426,7 @@ test('SeatMapRuntimeShell resetKey changes replace a rejected lazy component', a
     resources.server = started.server;
     resources.cacheDir = started.cacheDir;
     resources.browser = await chromium.launch({ headless: true });
-    const page = await resources.browser.newPage();
+    const page = await newScaledPage(resources.browser);
     const address = serverAddress(resources.server);
     await page.goto(
       `${address}${pagePath}?data=populated&system=idle&geometry=coordinate&theme=light&retry-import=1&change-reset-key=1`,
@@ -439,7 +439,7 @@ test('SeatMapRuntimeShell resetKey changes replace a rejected lazy component', a
     await page.waitForFunction(
       () => (window as Window & { __seatMapModuleAttempts?: number }).__seatMapModuleAttempts === 2,
       undefined,
-      { timeout: 3000 },
+      { timeout: scaledTimeout(3_000) },
     );
     await page.locator('[data-testid="seat-map-runtime-resolved"]').waitFor({ state: 'visible' });
   } finally {
