@@ -3,9 +3,11 @@ import { useEffect, useState, type ChangeEvent, type FormEvent, type RefObject }
 import {
   MateCloseIcon,
   MateImageIcon,
+  MateInfoIcon,
   MateLoaderIcon,
   MateSendIcon,
 } from './icons/MateFlowIcons';
+import { Alert, AlertDescription } from './ui/alert';
 import { Button } from './ui/button';
 import { Card } from './ui/card';
 import { Input } from './ui/input';
