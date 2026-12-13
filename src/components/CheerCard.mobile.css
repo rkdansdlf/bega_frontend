@@ -28,14 +28,14 @@
 
   .cheer-card-mobile-interactions > button,
   .cheer-card-mobile-interactions > div > button {
-    min-width: 44px;
-    min-height: 44px;
+    min-width: var(--touch-target-min);
+    min-height: var(--touch-target-min);
   }
 
   .cheer-card-mobile-interactions > button > span.relative,
   .cheer-card-mobile-interactions > div > button > span.relative {
-    width: 44px;
-    height: 44px;
+    width: var(--touch-target-min);
+    height: var(--touch-target-min);
     flex-shrink: 0;
   }
 

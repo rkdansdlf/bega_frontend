@@ -115,7 +115,7 @@ function FavoriteToggleButton({
       data-vqa-touch-target="compact"
       className={cn(
         'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gray-200/90 bg-white text-gray-500 shadow-sm transition-colors before:absolute before:-inset-2 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 disabled:pointer-events-none disabled:opacity-60 dark:border-white/15 dark:bg-[#111111] dark:text-white dark:hover:bg-rose-950/35 dark:hover:text-rose-200',
-        mobileTouchTarget && 'h-[44px] w-[44px] md:h-8 md:w-8',
+        mobileTouchTarget && 'h-11 w-11 md:h-8 md:w-8',
         favorited && 'border-rose-200 bg-rose-50 text-rose-500 dark:border-rose-400/30 dark:bg-rose-950/40 dark:text-rose-200',
         className,
       )}
@@ -191,7 +191,7 @@ function MatePartyCard({
         </div>
 
         {/* Row 2: away VS home · venue */}
-        <div className="mate-party-card__venue-row flex min-w-0 flex-col items-start gap-[8px] sm:flex-row sm:items-center sm:gap-2.5">
+        <div className="mate-party-card__venue-row flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-2.5">
           <div className="mate-party-card__matchup flex items-center gap-2.5">
             <TeamLogo teamId={party.awayTeam} size={32} className="shrink-0" />
             <span className="shrink-0 text-12 font-extrabold text-slate-400 dark:text-white">VS</span>
@@ -213,7 +213,7 @@ function MatePartyCard({
 
         {/* Row 3: host · trust · participant count */}
         <div className="border-t border-gray-100 pt-2.5 dark:border-white/8">
-          <div className="mate-party-card__host-details flex min-w-0 flex-col items-stretch gap-[8px] sm:flex-row sm:items-center">
+          <div className="mate-party-card__host-details flex min-w-0 flex-col items-stretch gap-2 sm:flex-row sm:items-center">
             <div className="mate-party-card__host-identity flex w-full min-w-0 items-center gap-2 sm:w-auto sm:flex-1">
               <span className="mate-party-card__host-avatar inline-flex h-6 w-6 shrink-0 overflow-hidden rounded-full ring-1 ring-gray-200 dark:ring-white/10">
                 <ProfileAvatar

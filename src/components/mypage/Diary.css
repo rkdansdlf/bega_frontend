@@ -223,7 +223,7 @@
 .mypage-season-root .diary-green-surface .diary-choice-row,
 .mypage-season-root .diary-green-surface .diary-winning-row,
 .mypage-season-root .diary-green-surface .diary-form-actions {
-  gap: 8px !important;
+  gap: var(--space-8) !important;
 }
 
 .mypage-season-root .diary-green-surface .diary-choice-row button,
@@ -248,7 +248,7 @@
 
 .mypage-season-root .diary-green-surface .diary-emoji-rail {
   justify-content: flex-start !important;
-  gap: 8px !important;
+  gap: var(--space-8) !important;
   border: 1px solid var(--mp-hair) !important;
   border-radius: 12px !important;
   background: var(--mp-surface-hi) !important;
@@ -289,7 +289,7 @@
 }
 
 .mypage-season-root .diary-green-surface .diary-photo-grid {
-  gap: 8px !important;
+  gap: var(--space-8) !important;
 }
 
 .mypage-season-root .diary-green-surface .diary-photo-tile {
@@ -317,7 +317,7 @@
 .mypage-season-root .diary-green-surface .diary-seat-panel > div:first-child {
   flex-wrap: wrap;
   align-items: flex-start;
-  gap: 8px;
+  gap: var(--space-8);
 }
 
 .mypage-season-root .diary-green-surface .diary-seat-panel span {
@@ -326,7 +326,7 @@
 }
 
 .mypage-season-root .diary-green-surface .diary-seat-panel .grid {
-  gap: 8px !important;
+  gap: var(--space-8) !important;
 }
 
 .mypage-season-root .diary-green-surface .diary-edit-mode select,
@@ -626,7 +626,7 @@
   aspect-ratio: auto;
   min-height: 88px;
   flex-direction: row;
-  gap: 8px;
+  gap: var(--space-8);
   padding: 12px;
 }
 
@@ -641,5 +641,5 @@
 }
 
 .mypage-season-root .diary-green-surface .diary-form-actions [data-testid="save-diary-btn"] {
-  min-height: 44px;
+  min-height: var(--touch-target-min);
 }

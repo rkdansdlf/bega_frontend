@@ -86,8 +86,8 @@ body:has([data-admin-route-theme='dark']) {
 }
 
 .admin-ai-eval-card .admin-ai-eval-control {
-  min-height: 44px;
-  min-width: 44px;
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
 }
 
 @media (max-width: 639px) {

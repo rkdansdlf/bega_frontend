@@ -472,7 +472,7 @@ export default function RetroLeaderboard({
                         gap: '12px',
                         padding: '24px 12px',
                         color: '#fff',
-                        fontSize: '1rem',
+                        fontSize: 'var(--font-body-size)',
                         lineHeight: 1.6,
                         textAlign: 'center',
                         wordBreak: 'keep-all',

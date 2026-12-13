@@ -7,7 +7,7 @@
 
 .admin-ai-preset-card [data-testid='admin-ai-refresh-presets'],
 .admin-ai-preset-card [data-testid='admin-ai-generate-draft'] {
-  min-width: 44px;
+  min-width: var(--touch-target-min);
   min-height: max(44px, 2.25rem);
   height: auto;
   white-space: normal;
@@ -19,7 +19,7 @@
 }
 
 .admin-ai-preset-card [data-testid='admin-ai-scenario-trigger'] {
-  min-height: 44px;
+  min-height: var(--touch-target-min);
 }
 
 .admin-ai-preset-card textarea,
@@ -45,7 +45,7 @@
 
   .admin-ai-preset-card h3 > svg {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-8);
   }
 
   .admin-ai-preset-card [data-testid='admin-ai-refresh-presets'] {
@@ -54,6 +54,6 @@
 
   .admin-ai-preset-card textarea,
   .admin-ai-preset-card select {
-    padding-inline: 8px;
+    padding-inline: var(--space-8);
   }
 }

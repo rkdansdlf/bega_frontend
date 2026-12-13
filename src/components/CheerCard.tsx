@@ -330,7 +330,7 @@ function CheerCardComponent({ post, isHotItem = false, teamColor }: CheerCardPro
                     )}
                 </div>
 
-                <div className="cheer-card-mobile-content flex-1 min-w-[9rem]">
+                <div className="cheer-card-mobile-content flex-1 min-w-36">
                     <div className="flex flex-wrap items-center justify-between gap-1.5 text-body font-semibold">
                         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                             <span

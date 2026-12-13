@@ -469,7 +469,7 @@
 
 .mypage-settings-tab {
   display: inline-flex;
-  min-height: 44px;
+  min-height: var(--touch-target-min);
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
@@ -573,7 +573,7 @@
   --mp-team-color: var(--mp-accent);
   display: inline-flex;
   min-width: 0;
-  min-height: 44px;
+  min-height: var(--touch-target-min);
   align-items: center;
   gap: 8px;
   border: 1px solid var(--mp-hair-strong);
@@ -2053,9 +2053,9 @@ button.mypage-season-cell:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
+  min-width: var(--touch-target-min);
   gap: 6px;
-  min-height: 44px;
+  min-height: var(--touch-target-min);
   margin-bottom: -1px;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -2243,7 +2243,7 @@ button.mypage-season-cell:focus-visible {
 }
 
 .mypage-season-mate-history-load-more {
-  min-height: 44px;
+  min-height: var(--touch-target-min);
 }
 
 @media (max-width: 1080px) {

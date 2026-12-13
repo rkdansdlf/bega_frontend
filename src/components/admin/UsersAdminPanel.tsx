@@ -49,7 +49,7 @@ interface UsersAdminPanelProps {
   visualQaInteractive?: boolean;
 }
 
-const adminNativeSelectClassName = 'w-[168px] min-h-11 rounded-lg border border-slate-700 bg-slate-800/60 px-[6px] py-1.5 text-caption text-slate-200 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 disabled:cursor-not-allowed disabled:opacity-60';
+const adminNativeSelectClassName = 'w-[168px] min-h-11 rounded-lg border border-slate-700 bg-slate-800/60 px-1.5 py-1.5 text-caption text-slate-200 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 disabled:cursor-not-allowed disabled:opacity-60';
 
 type AdminUserRoleSelectionArgs = {
   user: Pick<AdminUser, 'id' | 'email' | 'name' | 'role'>;

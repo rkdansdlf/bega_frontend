@@ -590,8 +590,8 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
         data-vqa-content-overlay="allowed"
         className="lg:hidden fixed z-50"
         style={{
-          left: 8,
-          right: 8,
+          left: 'var(--space-8)',
+          right: 'var(--space-8)',
           bottom: 'calc(var(--mobile-chrome-bottom-offset) + env(safe-area-inset-bottom))',
         }}
         aria-label="하단 탭바"

@@ -39,7 +39,7 @@ function MyCheerPostsContent({ visualQaStateOverride }: {
         <button
           type="button"
           className="mypage-season-empty-action"
-          style={{ minHeight: 44, minWidth: 44 }}
+          style={{ minHeight: 'var(--touch-target-min)', minWidth: 'var(--touch-target-min)' }}
           data-testid="mypage-cheer-posts-retry"
           onClick={() => void refetch()}
         >
@@ -57,7 +57,7 @@ function MyCheerPostsContent({ visualQaStateOverride }: {
         <button
           type="button"
           className="mypage-season-empty-action"
-          style={{ minHeight: 44, minWidth: 44 }}
+          style={{ minHeight: 'var(--touch-target-min)', minWidth: 'var(--touch-target-min)' }}
           data-testid="mypage-cheer-posts-empty-write"
           onClick={() => navigate('/cheer/write')}
         >
@@ -87,7 +87,7 @@ function MyCheerPostsContent({ visualQaStateOverride }: {
             onClick={() => void fetchNextPage()}
             disabled={isFetchingNextPage}
             className="mypage-season-ghost-button disabled:cursor-not-allowed disabled:opacity-60"
-            style={{ minHeight: 44, minWidth: 44 }}
+            style={{ minHeight: 'var(--touch-target-min)', minWidth: 'var(--touch-target-min)' }}
           >
             {isFetchingNextPage ? '불러오는 중...' : isFetchNextPageError ? '다시 시도' : '더보기'}
           </button>
