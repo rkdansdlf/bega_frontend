@@ -759,26 +759,15 @@ export default function CheerRuntime({
                 </div>
             </div>
 
-            <Suspense fallback={null}>
-                <LazyCheerMobileBottomNav
-                    activeItem="team"
-                    userProfilePath={userProfilePath}
-                    onWriteClick={handleWriteClick}
-                    teamAccent={teamAccent}
-                    activeTextAccent={tabActiveAccentText}
-                />
-            </Suspense>
-
-            {/* 태블릿 세로(768-1023): 우하단 FAB 56px — 이 구간에서만 게시 진입점 노출 */}
-            <button
-                type="button"
-                onClick={handleWriteClick}
-                className="fixed bottom-6 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full text-white shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98] md:flex lg:hidden"
-                style={{ backgroundColor: teamAccent }}
-                aria-label="게시하기"
-            >
-                <PenSquareIcon className="h-6 w-6" />
-            </button>
+            {!openComposerOnMount && (
+                <Suspense fallback={null}>
+                    <LazyCheerMobileBottomNav
+                        activeItem="team"
+                        onWriteClick={handleWriteClick}
+                        teamAccent={tabActiveAccentText}
+                    />
+                </Suspense>
+            )}
         </div>
     );
 }

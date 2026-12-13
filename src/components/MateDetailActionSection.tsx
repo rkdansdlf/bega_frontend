@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 import { Button } from './ui/plain-button';
+import MobilePageActions from './MobilePageActions';
 import {
   MateDetailParticipationBlock,
   MateDetailPriceBox,
@@ -13,7 +14,7 @@ import {
   MateDetailShareIcon as MateShareIcon,
 } from './icons/MateDetailIcons';
 import { buildMateShareActions } from './cheer/CheerLinkedEntryActions';
-import { mateFixedDockBarClass } from '../utils/mateFlowUi';
+import { mateMobileBarClass } from '../utils/mateFlowUi';
 import type { Party } from '../types/mate';
 
 export interface MateDetailActionContext {
@@ -91,7 +92,7 @@ export default function MateDetailActionSection({
   const wasSheetOpenRef = useRef(false);
   // 모바일 CTA 바는 화면 기준 fixed 도킹이라 문서 흐름에서 빠진다. 바 높이만큼 문서 끝에 빈 공간을 두어
   // 마지막 콘텐츠가 바에 가려지지 않게 한다. 글자 크기 확대 등으로 높이가 바뀌어도 따라가도록 측정한다.
-  const [mobileBarElement, setMobileBarElement] = useState<HTMLDivElement | null>(null);
+  const [mobileBarElement, setMobileBarElement] = useState<HTMLElement | null>(null);
   const [mobileBarHeight, setMobileBarHeight] = useState(0);
   useEffect(() => {
     if (!mobileBarElement || typeof ResizeObserver === 'undefined') {
@@ -267,28 +268,35 @@ export default function MateDetailActionSection({
       </aside>
 
       {primaryMobileAction && visualQaLayout !== 'desktop' && (
+        <div data-layout="mobile" className={`${mateMobileBarClass} min-w-0 overflow-x-hidden lg:hidden`}>
+          <div className="mx-auto max-w-3xl">
+            <button
+              type="button"
+              onClick={(event) => {
+                lastTriggerRef.current = event.currentTarget;
+                setShowSheet(true);
+              }}
+              data-testid="mate-detail-mobile-summary"
+              ref={summaryTriggerRef}
+              aria-expanded={showSheetValue}
+              aria-controls="mate-detail-action-sheet"
+              className="mb-2 flex min-h-11 min-w-0 w-full items-center justify-between gap-3 rounded-lg bg-transparent px-2 py-1 text-left [overflow-wrap:anywhere] hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] motion-reduce:transform-none dark:hover:bg-white/5"
+            >
+              <span className="inline-flex min-w-0 flex-1 items-center gap-1.5 text-12 font-bold text-gray-900 dark:text-white sm:gap-2 sm:text-13">
+                <span className="min-w-0 truncate text-primary">{compactAmountLabel}</span>
+                <span className="h-[3px] w-[3px] shrink-0 rounded-full bg-gray-300 dark:bg-white/30" />
+                <span className="shrink-0 text-red-600">{view.remainingSeats}자리 남음</span>
+              </span>
+              <span className="shrink-0 text-12 font-semibold text-gray-500 dark:text-white/60">자세히</span>
+            </button>
+          </div>
+        </div>
+      )}
+
+      {visualQaLayout !== 'desktop' && (
         <>
-          <div ref={setMobileBarElement} data-testid="mate-mobile-action-bar" data-layout="mobile" className={`${mateFixedDockBarClass} min-w-0 overflow-x-hidden lg:hidden`}>
-            <div className="mx-auto max-w-3xl">
-              <button
-                type="button"
-                onClick={(event) => {
-                  lastTriggerRef.current = event.currentTarget;
-                  setShowSheet(true);
-                }}
-                data-testid="mate-detail-mobile-summary"
-                ref={summaryTriggerRef}
-                aria-expanded={showSheetValue}
-                aria-controls="mate-detail-action-sheet"
-                className="mb-2 flex min-h-11 min-w-0 w-full items-center justify-between gap-3 rounded-lg bg-transparent px-2 py-1 text-left [overflow-wrap:anywhere] hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] motion-reduce:transform-none dark:hover:bg-white/5"
-              >
-                <span className="inline-flex min-w-0 flex-1 items-center gap-1.5 text-12 font-bold text-gray-900 dark:text-white sm:gap-2 sm:text-13">
-                  <span className="min-w-0 truncate text-primary">{compactAmountLabel}</span>
-                  <span className="h-[3px] w-[3px] shrink-0 rounded-full bg-gray-300 dark:bg-white/30" />
-                  <span className="shrink-0 text-red-600">{view.remainingSeats}자리 남음</span>
-                </span>
-                <span className="shrink-0 text-12 font-semibold text-gray-500 dark:text-white/60">자세히</span>
-              </button>
+          <MobilePageActions label="같이가요 상세 하단 메뉴" testId="mate-mobile-action-bar" elementRef={setMobileBarElement}>
+            {primaryMobileAction ? (
               <Button
                 data-testid="mate-detail-mobile-primary"
                 onClick={(event) => {
@@ -300,12 +308,16 @@ export default function MateDetailActionSection({
                 aria-controls="mate-detail-action-sheet"
                 ref={primaryTriggerRef}
                 variant={primaryMobileAction.key === 'manage' || primaryMobileAction.key === 'apply' || primaryMobileAction.key === 'chat' ? 'default' : (primaryMobileAction.variant ?? 'outline')}
-                className={`min-h-11 min-w-0 w-full whitespace-normal rounded-13 px-4 py-[15px] text-body font-black [overflow-wrap:anywhere] focus-visible:ring-2 active:scale-[0.98] motion-reduce:transform-none sm:min-h-11 ${primaryMobileAction.disabled ? 'bg-gray-300 text-gray-500 dark:bg-secondary/80 dark:text-white' : getMobileActionClass(primaryMobileAction.key)}`}
+                className={`min-h-11 min-w-0 whitespace-normal rounded-18 px-2 py-2 text-13 font-black [overflow-wrap:anywhere] focus-visible:ring-2 active:scale-[0.98] motion-reduce:transform-none ${primaryMobileAction.disabled ? 'bg-gray-300 text-gray-500 dark:bg-secondary/80 dark:text-white' : getMobileActionClass(primaryMobileAction.key)}`}
               >
                 {getActionLabel(primaryMobileAction)}
               </Button>
-            </div>
-          </div>
+            ) : (
+              <Button type="button" variant="outline" onClick={onBrowsePartyList} className="min-h-11 rounded-18">
+                모집 목록
+              </Button>
+            )}
+          </MobilePageActions>
           <div aria-hidden="true" className="mate-dock-fixed-spacer lg:hidden" style={{ height: mobileBarHeight }} />
         </>
       )}

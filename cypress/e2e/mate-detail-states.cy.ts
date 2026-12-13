@@ -237,10 +237,10 @@ describe('MateDetail state coverage', () => {
     visitWithAuth(`/mate/${party.id}`);
     cy.wait('@getPartyById');
     cy.get('[data-testid="mate-detail-host-block"]').should('be.visible');
-    cy.get('[data-testid="auth-mobile-bottom-nav"]').should('be.visible');
+    cy.get('[data-testid="mate-mobile-action-bar"]').should('be.visible');
 
     cy.window().then((win) => {
-      const nav = win.document.querySelector<HTMLElement>('[data-testid="auth-mobile-bottom-nav"]');
+      const nav = win.document.querySelector<HTMLElement>('[data-testid="mate-mobile-action-bar"]');
       const navTop = nav?.getBoundingClientRect().top;
       expect(navTop, 'mobile bottom navigation top').to.be.a('number');
 
@@ -479,6 +479,19 @@ describe('MateDetail state coverage', () => {
   it('loads the apply route directly and recovers after refresh without router state', () => {
     const party = { ...baseParty, id: 904, status: 'MATCHED' as const };
 
+    cy.intercept({ method: 'GET', pathname: '/api/payments/capability' }, {
+      statusCode: 200,
+      body: {
+        paymentMode: 'DIRECT_TRADE',
+        businessMode: 'DIRECT_TRADE',
+        provider: 'TOSS',
+        environment: 'NONE',
+        tossPaymentEnabled: false,
+        sellingPaymentRequired: false,
+        payoutEnabled: false,
+        payoutProvider: 'SIM',
+      },
+    });
     cy.intercept('GET', '**/auth/mypage*', {
       statusCode: 200,
       body: {

@@ -15575,43 +15575,31 @@ const resolveConfirmDialogRendererAdapter = (
     if (context.componentId !== 'src/components/CheerMobileBottomNav.tsx#CheerMobileBottomNav') {
       throw new Error('cheer.mobile-bottom-nav only supports CheerMobileBottomNav');
     }
-    if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
-      throw new Error('cheer.mobile-bottom-nav only supports data, permissions, and interactions state axes');
+    if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
+      throw new Error('cheer.mobile-bottom-nav only supports data and interactions state axes');
     }
-    if (Object.keys(context.variants).some((key) => !['active', 'chatbot', 'team', 'theme'].includes(key))) {
-      throw new Error('cheer.mobile-bottom-nav only supports active, chatbot, team, and theme variants');
+    if (Object.keys(context.variants).some((key) => !['active', 'team', 'theme'].includes(key))) {
+      throw new Error('cheer.mobile-bottom-nav only supports active, team, and theme variants');
     }
 
     requireStateValue(context, 'data', 'single');
-    const permission = requireStateValueFromMap(context, 'permissions', {
-      anonymous: 'anonymous',
-      user: 'user',
-    });
     const interaction = requireStateValueFromMap(context, 'interactions', {
       default: 'default',
       click: 'click',
     });
-    const activeItem = resolveDeclaredVariant<'bookmarks' | 'home' | 'profile' | 'team'>(context, 'active', {
+    const activeItem = resolveDeclaredVariant<'bookmarks' | 'team'>(context, 'active', {
       bookmarks: 'bookmarks',
-      home: 'home',
-      profile: 'profile',
       team: 'team',
     });
-    const hasChatbot = resolveDeclaredVariant(context, 'chatbot', {
-      off: false,
-      on: true,
-    });
     const team = resolveDeclaredVariant(context, 'team', {
-      green: { activeTextAccent: '#2b8a6e', teamAccent: '#2b8a6e' },
-      navy: { activeTextAccent: '#17365d', teamAccent: '#17365d' },
+      green: '#2b8a6e',
+      navy: '#17365d',
     });
     const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
       dark: 'dark',
       light: 'light',
     });
-    const validTargets = hasChatbot
-      ? ['bookmarks', 'chatbot', 'home', 'profile', 'team', 'write']
-      : ['bookmarks', 'home', 'profile', 'team', 'write'];
+    const validTargets = ['home', 'write', 'menu', activeItem === 'team' ? 'bookmarks' : 'team'];
     if (interaction === 'default' && context.interactionTargetId !== undefined) {
       throw new Error('cheer.mobile-bottom-nav default state does not accept interaction targets');
     }
@@ -15621,13 +15609,11 @@ const resolveConfirmDialogRendererAdapter = (
     return {
       props: {
         activeItem,
-        userProfilePath: permission === 'user' ? '/mypage' : '/login?redirect=%2Fmypage',
         onWriteClick: () => {},
-        onChatBotClick: hasChatbot ? () => {} : undefined,
-        ...team,
+        teamAccent: team,
       },
       captureSelector: '[data-testid="cheer-mobile-bottom-nav"]',
-      initialPathname: '/cheer',
+      initialPathname: activeItem === 'team' ? '/cheer' : '/cheer/bookmarks',
       surfaceClassName: 'relative block min-h-[844px] w-full max-w-[390px] overflow-visible bg-background p-0 shadow-none',
       theme,
     };

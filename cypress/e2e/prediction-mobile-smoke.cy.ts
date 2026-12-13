@@ -254,6 +254,14 @@ const setupPredictionSmoke = (state: PredictionMobileSmokeState) => {
   cy.mockAPI({ skipRankings: true });
   cy.failOnUnexpectedApi401();
   installPredictionAuthenticatedSessionIntercept();
+  cy.intercept({ method: 'GET', pathname: '/api/leaderboard/powerups' }, {
+    statusCode: 200,
+    body: {},
+  });
+  cy.intercept({ method: 'GET', pathname: '/api/leaderboard/powerups/active' }, {
+    statusCode: 200,
+    body: [],
+  });
 
   cy.intercept('GET', '**/api/matches/day*', {
     statusCode: 200,
@@ -398,7 +406,7 @@ const visitSmokeState = (state: PredictionMobileSmokeState) => {
         }
       : undefined,
   });
-  cy.contains('전력분석실', { timeout: 20000 }).should('be.visible');
+  cy.contains('main h2', '전력분석실', { timeout: 20000 }).should('be.visible');
 };
 
 const openRankingSmokeState = (state: PredictionMobileSmokeState) => {

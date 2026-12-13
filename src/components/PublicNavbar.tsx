@@ -1,4 +1,5 @@
 import baseballLogo from '../assets/d8ca714d95aedcc16fe63c80cbc299c6e3858c70.png';
+import { MOBILE_MENU_OPEN_EVENT, reservesMobileActionSpace } from './mobilePageActionRoutes';
 import './NavigationMenu.css';
 import { type ComponentType, type CSSProperties, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
@@ -107,10 +108,7 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
   const shouldShowTopThemeToggle = isDesktop;
   const shouldShowDesktopNotificationButton = isLoggedIn && isDesktop;
   const shouldShowMobileNotificationButton = isLoggedIn && !isDesktop && !shouldRenderMobileMenu;
-  const shouldDeferMobileBottomTabbar =
-    location.pathname === '/cheer'
-    || location.pathname === '/cheer/write'
-    || location.pathname === '/cheer/bookmarks';
+  const shouldDeferMobileBottomTabbar = reservesMobileActionSpace(location.pathname);
   const shouldShowMobileChatbotTab = /^\/home\/?$/.test(location.pathname);
   const liveScrollMetrics = useScrollMetrics();
   const liveViewportFitProgress = useNavbarViewportCompactProgress();
@@ -186,15 +184,29 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
   }, [liveIsDesktop, liveIsMenuOpen, visualQaStateOverride]);
 
   useEffect(() => {
+    if (isDesktop || visualQaStateOverride !== undefined) {
+      return;
+    }
+
+    const openMobileMenu = (event: Event) => {
+      preMenuFocusRef.current = (event as CustomEvent<HTMLButtonElement>).detail;
+      setIsMenuOpen(true);
+    };
+    window.addEventListener(MOBILE_MENU_OPEN_EVENT, openMobileMenu);
+    return () => window.removeEventListener(MOBILE_MENU_OPEN_EVENT, openMobileMenu);
+  }, [isDesktop, visualQaStateOverride]);
+
+  useEffect(() => {
     if (!shouldRenderMobileMenu) {
       const returnFocusElement = preMenuFocusRef.current;
+      preMenuFocusRef.current = null;
       if (returnFocusElement) {
         returnFocusElement.focus();
       }
       return;
     }
 
-    preMenuFocusRef.current = document.activeElement instanceof HTMLElement
+    preMenuFocusRef.current ??= document.activeElement instanceof HTMLElement
       ? document.activeElement
       : null;
 
@@ -587,6 +599,7 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
     {!shouldRenderMobileMenu && !shouldDeferMobileBottomTabbar && (
       <nav
         data-testid="public-mobile-bottom-nav"
+        data-mobile-global-nav
         data-vqa-content-overlay="allowed"
         className="lg:hidden fixed z-50"
         style={{
@@ -598,7 +611,7 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
       >
         <div
           className={cn(
-            'grid h-[var(--mobile-chrome-height)] gap-0.5 rounded-3xl border border-border bg-card p-1.5 shadow-sm dark:border-white/10 dark:bg-[hsl(var(--surface-raised))]',
+            'mobile-bottom-bar grid h-[var(--mobile-chrome-height)] gap-0.5 rounded-3xl border border-border bg-card p-1.5 shadow-sm',
             shouldShowMobileChatbotTab ? 'grid-cols-5' : 'grid-cols-4',
           )}
           style={{ columnGap: 2, paddingInline: 4 }}

@@ -328,11 +328,18 @@
   @media (orientation: landscape) and (max-height: 430px) {
     :root {
       --mobile-chrome-height: 3.5rem;
-      --mobile-chrome-bottom-offset: 0.5rem;
-    }
+  .dark .mobile-bottom-bar.border {
+    background-color: #141a18;
+    border-color: #505c57;
+  }
 
-    nav[data-testid="cheer-mobile-bottom-nav"] {
-      padding-top: 0;
+  @media (max-width: 1023px) {
+    body:has(.mobile-menu-layer) [data-mobile-page-actions] {
+      visibility: hidden;
+    }
+  }
+
+      --mobile-chrome-bottom-offset: 0.5rem;
     }
 
     button[data-testid="chatbot-request-launcher"] {
