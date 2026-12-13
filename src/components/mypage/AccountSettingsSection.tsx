@@ -1,4 +1,4 @@
-import { lazy, Suspense, useState, type ReactElement } from 'react';
+import { lazy, Suspense, useState, type FocusEvent, type ReactElement } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../ui/button';
 import '../common/autofill-input.css';
