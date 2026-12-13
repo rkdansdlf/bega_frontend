@@ -118,7 +118,9 @@ describe('Mate Chat Image Upload', () => {
       );
     });
 
-    cy.get('img[alt="선택한 채팅 이미지 미리보기"]').should('be.visible');
+    // 입력창 영역은 sticky 도크라 화면 밖에 있을 수 있다. Cypress는 sticky 조상이 있으면
+    // 화면 밖 요소를 가려진 것으로 판정하므로, 먼저 스크롤해 화면에 올린 뒤 가시성을 확인한다.
+    cy.get('img[alt="선택한 채팅 이미지 미리보기"]').scrollIntoView().should('be.visible');
     cy.get('button[type="submit"]').should('be.enabled').click();
 
     cy.wait('@initChatImageUpload');

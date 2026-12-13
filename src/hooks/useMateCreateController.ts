@@ -48,6 +48,8 @@ export function useMateCreateController({
   const { isAuthLoading, userId: currentUserId } = useAuthSession();
   const { logout } = useAuthAccessActions();
   const [showVerificationDialog, setShowVerificationDialog] = useState(false);
+  // 계정 연동이 안 된 것이 확인되면, 안내 창을 닫은 뒤에도 화면에 계속 알려 준다.
+  const [isSocialVerificationMissing, setIsSocialVerificationMissing] = useState(false);
   const lastSubmitErrorRef = useRef('');
   const loadedMatchDateRef = useRef('');
 
@@ -79,6 +81,7 @@ export function useMateCreateController({
       try {
         const socialResult = await checkSocialVerified(currentUserId);
         if (isMounted && socialResult.data === false) {
+          setIsSocialVerificationMissing(true);
           setShowVerificationDialog(true);
         }
       } catch (error: unknown) {
@@ -223,6 +226,7 @@ export function useMateCreateController({
     }
 
     if (submitErrorStatus === 403) {
+      setIsSocialVerificationMissing(true);
       setShowVerificationDialog(true);
       return;
     }
@@ -325,6 +329,7 @@ export function useMateCreateController({
     handleDescriptionChange,
     handleFileUpload,
     handleSubmit,
+    isSocialVerificationMissing,
     isSubmitDisabled,
     knownStadiumNames,
     matchLoadErrorMessage,

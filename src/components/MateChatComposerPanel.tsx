@@ -3,11 +3,9 @@ import { useEffect, useState, type ChangeEvent, type FormEvent, type RefObject }
 import {
   MateCloseIcon,
   MateImageIcon,
-  MateInfoIcon,
   MateLoaderIcon,
   MateSendIcon,
 } from './icons/MateFlowIcons';
-import { Alert, AlertDescription } from './ui/alert';
 import { Button } from './ui/button';
 import { Card } from './ui/card';
 import { Input } from './ui/input';
@@ -124,8 +122,8 @@ export default function MateChatComposerPanel({
             data-testid="mate-chat-composer-input"
             value={messageText}
             onChange={(event) => onMessageTextChange(event.target.value)}
-            placeholder={isConnected ? '메시지를 입력하세요...' : '연결 중… 전송 가능'}
-            className="h-auto min-h-[44px] min-w-0 flex-1 px-[12px] py-2 max-[360px]:w-full max-[360px]:flex-none"
+            placeholder={isConnected ? '메시지를 입력하세요...' : '재연결 중이어도 보낼 수 있어요'}
+            className="h-11 min-h-[44px] min-w-0 flex-1 px-[12px] py-2 max-[360px]:w-full max-[360px]:flex-none"
             disabled={isUploadingImage}
           />
           <Button

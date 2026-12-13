@@ -8,6 +8,7 @@ import {
 } from './icons/VerificationDialogIcons';
 import { Button } from "./ui/button";
 import { useFocusTrap } from '../hooks/useFocusTrap';
+import { setVerificationReturnPath } from '../utils/verificationReturn';
 
 interface VerificationRequiredDialogProps {
     isOpen: boolean;
@@ -17,6 +18,8 @@ interface VerificationRequiredDialogProps {
     description?: ReactNode;
     confirmLabel?: string;
     onConfirm?: () => void;
+    /** 계정 연동을 마친 뒤 돌아올 화면 경로. 지정하면 계정 설정에서 되돌아가기 안내를 보여준다. */
+    returnPath?: string | null;
 }
 
 const ACCOUNT_SETTINGS_PATH = '/mypage?view=accountSettings';
@@ -24,7 +27,8 @@ const SECURITY_DEFAULT_TITLE = '본인인증 필요';
 const NORMAL_DEFAULT_DESCRIPTION = (
     <>
         안전하고 신뢰할 수 있는 메이트 문화를 위해<br />
-        <strong>카카오</strong> 또는 <strong>네이버</strong> 계정 연동이 필요합니다.
+        소셜 계정 연동이 필요합니다.<br />
+        연동할 수 있는 계정은 다음 화면에서 확인할 수 있어요.
     </>
 );
 const SECURITY_DEFAULT_INSTRUCTION = (
@@ -43,6 +47,7 @@ export default function VerificationRequiredDialog({
     description,
     confirmLabel,
     onConfirm,
+    returnPath,
 }: VerificationRequiredDialogProps) {
     const navigate = useNavigate();
     const titleId = useId();
@@ -65,6 +70,7 @@ export default function VerificationRequiredDialog({
             return;
         }
 
+        setVerificationReturnPath(returnPath);
         navigate(ACCOUNT_SETTINGS_PATH);
     };
 
@@ -130,11 +136,11 @@ export default function VerificationRequiredDialog({
                             {dialogDescription}
                         </div>
                     </div>
-                    <div className={`my-4 rounded-lg p-4 text-body ${isSecurityMode ? 'border border-slate-700 bg-slate-900/60 text-slate-100' : 'bg-gray-50 text-gray-600'}`}>
-                        <p className={`mb-1 font-semibold ${isSecurityMode ? 'text-white' : 'text-gray-900'}`}>
+                    <div className={`my-4 rounded-lg p-4 text-body ${isSecurityMode ? 'border border-slate-700 bg-slate-900/60 text-slate-100' : 'bg-muted text-muted-foreground'}`}>
+                        <p className={`mb-1 font-semibold ${isSecurityMode ? 'text-white' : 'text-foreground'}`}>
                             {isSecurityMode ? '보안 조치 안내' : '왜 필요한가요?'}
                         </p>
-                        <ul className="list-disc list-inside space-y-1">
+                        <ul className="list-disc space-y-1 pl-5">
                             {isSecurityMode ? (
                                 <>
                                     <li>등록된 인증 수단을 통해 비정상 접근을 방지합니다.</li>
