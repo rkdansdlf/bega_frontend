@@ -77,7 +77,7 @@ function PredictionSectionLoading({ ranking = false }: { ranking?: boolean } = {
       </div>
       <div
         aria-hidden="true"
-        className={`mx-auto mt-3 h-2 animate-pulse rounded-full bg-muted motion-reduce:animate-none ${ranking ? 'w-36' : 'w-32'}`}
+        className={`mx-auto mt-3 h-2 animate-pulse rounded-full bg-muted motion-reduce:animate-none dark:bg-white/10 ${ranking ? 'w-36' : 'w-32'}`}
       />
     </Card>
   );

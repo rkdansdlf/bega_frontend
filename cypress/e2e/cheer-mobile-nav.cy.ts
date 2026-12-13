@@ -139,6 +139,25 @@ describe('Cheer mobile bottom navigation', () => {
     });
   });
 
+  it('keeps the pulsing feed skeleton visible against the dark surface', () => {
+    cy.intercept('GET', /\/(?:src\/components\/CheerFeedRuntimeContent\.tsx|assets\/CheerFeedRuntimeContent-[^/?]+\.js)(?:\?.*)?$/, (req) => {
+      req.on('response', (res) => res.setDelay(5000));
+    });
+    cy.visit('/cheer', {
+      onBeforeLoad(win) {
+        seedLoggedInUser(win);
+        win.localStorage.setItem('kbo-theme', 'dark');
+      },
+    });
+    cy.contains('응원글을 불러오는 중입니다.').closest('section').find('.animate-pulse').first().then(($row) => {
+      const row = $row[0];
+      const window = row.ownerDocument.defaultView!;
+      expect(window.getComputedStyle(row).animationName).to.equal('pulse');
+      expect(window.getComputedStyle(row.querySelector('.rounded-full')!).backgroundColor)
+        .to.equal('rgba(255, 255, 255, 0.1)');
+    });
+  });
+
   it('searches cheer posts with the existing search API', () => {
     const searchResult = {
       ...makePost(),

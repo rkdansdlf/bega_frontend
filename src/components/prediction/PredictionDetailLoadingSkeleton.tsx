@@ -1,4 +1,4 @@
-const skeletonBlockClassName = 'animate-pulse rounded-md bg-slate-200/80 dark:bg-secondary/70';
+const skeletonBlockClassName = 'animate-pulse rounded-md bg-slate-200/80 dark:bg-white/10';
 
 export default function PredictionDetailLoadingSkeleton() {
   return (
