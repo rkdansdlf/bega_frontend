@@ -62,6 +62,8 @@ export type MateManageContentRuntimeProps = {
   onSaveEdit: () => void;
   onCancelEdit: () => void;
   onDeleteParty: () => void;
+  processingApplicationId?: string | number | null;
+  remainingSlots?: number | null;
   onApprove: (applicationId: string | number) => void;
   onReject: (applicationId: string | number) => void;
   onOpenChat: () => void;
@@ -98,6 +100,8 @@ export default function MateManageContentRuntime({
   onSaveEdit,
   onCancelEdit,
   onDeleteParty,
+  processingApplicationId = null,
+  remainingSlots = null,
   onApprove,
   onReject,
   onOpenChat,
@@ -172,6 +176,8 @@ export default function MateManageContentRuntime({
           applicationTotalPages={applicationTotalPages}
           onApplicationPageChange={onApplicationPageChange}
           onSelectApplicationTab={onSelectApplicationTab}
+          processingApplicationId={processingApplicationId}
+          remainingSlots={remainingSlots}
           onApprove={onApprove}
           onReject={onReject}
           onOpenChat={onOpenChat}

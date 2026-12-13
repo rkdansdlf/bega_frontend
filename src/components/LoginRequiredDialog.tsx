@@ -1,5 +1,5 @@
 // components/LoginRequiredDialog.tsx
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { buildLoginPath } from '../utils/loginRedirect';
 import { Button } from './ui/button';
 import PlainDialog from './ui/plain-dialog';
@@ -11,6 +11,16 @@ interface LoginRequiredDialogProps {
   redirectPath?: string | null;
 }
 
+// 취소 시 돌아갈 앱 내부 경로. 같이가요 하위 화면(/mate/:id 등)은 로그인 안내가 있는 목록으로 보낸다.
+const resolveCancelFallbackPath = (pathname: string) =>
+  pathname.startsWith('/mate/') ? '/mate' : '/home';
+
+// react-router 가 기록한 history idx 가 0 이면 이 앱에서 쌓은 이전 화면이 없다(공유 링크 직접 진입 등).
+const hasInAppPreviousEntry = () => {
+  const idx = (window.history.state as { idx?: unknown } | null)?.idx;
+  return typeof idx === 'number' ? idx > 0 : window.history.length > 1;
+};
+
 export const LoginRequiredDialog = ({ 
   open, 
   onOpenChange,
@@ -18,6 +28,7 @@ export const LoginRequiredDialog = ({
   redirectPath,
 }: LoginRequiredDialogProps) => {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleGoToLogin = () => {
     onOpenChange(false);
@@ -28,12 +39,12 @@ export const LoginRequiredDialog = ({
     onOpenChange(false);
     onCancel?.();
 
-    if (window.history.length > 1) {
+    if (hasInAppPreviousEntry()) {
       window.history.back();
       return;
     }
 
-    navigate('/home');
+    navigate(resolveCancelFallbackPath(location.pathname), { replace: true });
   };
 
   return (

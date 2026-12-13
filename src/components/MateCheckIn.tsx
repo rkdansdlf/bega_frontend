@@ -250,7 +250,7 @@ export default function MateCheckIn({ visualQaStateOverride: visualQaStateOverri
 
   const handleComplete = () => {
     if (visualQaStateOverride) return;
-    toast.success('경기 관람이 완료되었습니다!');
+    toast.success('체크인이 모두 마무리되었어요.');
     navigate('/mate');
   };
 

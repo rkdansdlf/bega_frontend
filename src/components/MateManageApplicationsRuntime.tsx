@@ -37,6 +37,8 @@ interface MateManageApplicationsRuntimeProps {
   applicationTotalPages: number;
   onApplicationPageChange: (page: number) => void;
   onSelectApplicationTab: (tab: MateManageApplicationTabKey) => void;
+  processingApplicationId?: string | number | null;
+  remainingSlots?: number | null;
   onApprove: (applicationId: string | number) => void;
   onReject: (applicationId: string | number) => void;
   onOpenChat: () => void;
@@ -117,6 +119,8 @@ export default function MateManageApplicationsRuntime({
   applicationTotalPages,
   onApplicationPageChange,
   onSelectApplicationTab,
+  processingApplicationId = null,
+  remainingSlots = null,
   onApprove,
   onReject,
   onOpenChat,
@@ -128,7 +132,11 @@ export default function MateManageApplicationsRuntime({
       ? approvedApplications
       : rejectedApplications;
 
+  const isPartyFull = remainingSlots !== null && remainingSlots <= 0;
+  const isProcessingAny = processingApplicationId !== null;
+
   const renderApplicationCard = (app: Application, tabKey: MateManageApplicationTabKey) => {
+    const isProcessingThis = processingApplicationId !== null && String(processingApplicationId) === String(app.id);
     const badgeMeta = getBadgeMeta(app.applicantBadge);
     const responseDeadline = getDeadlineText(app.responseDeadline);
     const createdAt = new Date(app.createdAt).toLocaleString('ko-KR');
@@ -219,14 +227,35 @@ export default function MateManageApplicationsRuntime({
             </p>
 
             {tabKey === 'pending' ? (
+              <>
+              {remainingSlots !== null && (
+                <p
+                  data-testid={`mate-manage-application-slots-${app.id}`}
+                  className={cn(
+                    'mt-3 text-body font-semibold',
+                    isPartyFull ? 'text-red-600 dark:text-red-300' : 'text-gray-700 dark:text-white',
+                  )}
+                >
+                  {isPartyFull
+                    ? '모집 인원이 모두 찼습니다. 이 신청은 승인할 수 없고 거절만 가능합니다.'
+                    : `승인하면 남은 자리가 ${remainingSlots}자리 → ${remainingSlots - 1}자리가 됩니다.`}
+                </p>
+              )}
               <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-                <Button data-testid={`mate-manage-application-approve-${app.id}`} onClick={() => onApprove(app.id)} style={{ minHeight: 44 }} className="flex-1 bg-primary text-white">
+                <Button
+                  data-testid={`mate-manage-application-approve-${app.id}`}
+                  onClick={() => onApprove(app.id)}
+                  disabled={isProcessingAny || isPartyFull}
+                  style={{ minHeight: 44 }}
+                  className="flex-1 bg-primary text-white"
+                >
                   <MateCheckCircleIcon className="mr-2 h-4 w-4" />
-                  승인
+                  {isProcessingThis ? '처리 중…' : '승인'}
                 </Button>
                 <Button
                   data-testid={`mate-manage-application-reject-${app.id}`}
                   onClick={() => onReject(app.id)}
+                  disabled={isProcessingAny}
                   variant="outline"
                   style={{ minHeight: 44 }}
                   className="flex-1 border-red-200 text-red-600 hover:text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:text-red-300 dark:hover:bg-red-950/30"
@@ -235,6 +264,7 @@ export default function MateManageApplicationsRuntime({
                   거절
                 </Button>
               </div>
+              </>
             ) : tabKey === 'approved' ? (
               <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                 <Button data-testid="mate-manage-application-chat" onClick={onOpenChat} style={{ minHeight: 44 }} className="flex-1 bg-primary text-white">
