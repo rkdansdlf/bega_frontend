@@ -55,7 +55,7 @@ const RoomRow = ({ room, onClick }: { room: DmInboxRoom; onClick: () => void }) 
           }
         });
       }}
-      className="flex w-full flex-wrap items-center gap-2 rounded-2xl border border-gray-100 bg-white p-4 px-3 shadow-sm transition-colors hover:bg-gray-50 dark:border-border dark:bg-card dark:hover:bg-secondary/50 sm:flex-nowrap sm:gap-3 sm:p-4"
+      className="flex w-full flex-wrap items-center gap-2 rounded-2xl border border-gray-100 bg-white p-4 px-3 shadow-sm transition-colors hover:bg-gray-50 dark:border-border dark:bg-card dark:hover:bg-input/50 sm:flex-nowrap sm:gap-3 sm:p-4"
       data-testid="dm-inbox-room-row"
     >
       <div className="relative flex-shrink-0">

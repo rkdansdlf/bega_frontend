@@ -525,7 +525,7 @@ test('actual modal accepts one submission when the same handler is invoked twice
 });
 
 test('unmounting during upload aborts the signal and ignores a late completion', {
-  timeout: 90_000,
+  timeout: scaledTimeout(90_000),
 }, async () => {
   const { diagnostics, page } = await openPage();
   try {
