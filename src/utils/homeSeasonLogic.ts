@@ -1,35 +1,5 @@
 import type { LeagueStartDates } from '../types/home';
 
-export const getInitialRankingSeasonYear = (date: Date, fallbackStartDates: LeagueStartDates): number => {
-    const targetDate = new Date(date);
-    targetDate.setHours(12, 0, 0, 0);
-
-    if (Number.isNaN(targetDate.getTime())) {
-        return targetDate.getFullYear();
-    }
-
-    const month = targetDate.getMonth() + 1;
-    const day = targetDate.getDate();
-
-    const regularSeasonStartDate = new Date(fallbackStartDates.regularSeasonStart);
-
-    if (Number.isNaN(regularSeasonStartDate.getTime())) {
-        return month >= 11 || month <= 2 || (month === 3 && day < 22)
-            ? targetDate.getFullYear() - 1
-            : targetDate.getFullYear();
-    }
-
-    const regularSeasonStartThisYear = new Date(regularSeasonStartDate);
-    regularSeasonStartThisYear.setFullYear(targetDate.getFullYear());
-    regularSeasonStartThisYear.setHours(12, 0, 0, 0);
-
-    const isBeforeRegularStart = targetDate < regularSeasonStartThisYear;
-
-    return month >= 11 || month <= 2 || isBeforeRegularStart
-        ? targetDate.getFullYear() - 1
-        : targetDate.getFullYear();
-};
-
 export const isOffSeasonByDate = (baseDate: Date, startDates: LeagueStartDates | null): boolean => {
     const targetDate = new Date(baseDate);
     targetDate.setHours(12, 0, 0, 0);
@@ -61,19 +31,6 @@ export const isOffSeasonByDate = (baseDate: Date, startDates: LeagueStartDates |
     const isBeforeRegularStart = targetDate < seasonStartDateThisYear;
 
     return month >= 11 || month <= 2 || isBeforeRegularStart;
-};
-
-export const resolveRankingSeasonYear = (baseDate: Date, startDates: LeagueStartDates | null): number => {
-    const targetDate = new Date(baseDate);
-    targetDate.setHours(12, 0, 0, 0);
-
-    if (Number.isNaN(targetDate.getTime())) {
-        return targetDate.getFullYear();
-    }
-
-    return isOffSeasonByDate(targetDate, startDates)
-        ? targetDate.getFullYear() - 1
-        : targetDate.getFullYear();
 };
 
 export const getSeasonShortLabel = (year: number): string => String(year).slice(-2);
