@@ -10,7 +10,7 @@
 
 .admin-ai-artifact-header > button,
 .admin-ai-artifact-actions > button {
-  min-width: 44px;
+  min-width: var(--touch-target-min);
   min-height: max(44px, 2.25rem);
   height: auto;
   max-width: 100%;
@@ -21,12 +21,12 @@
 
 .admin-ai-artifact-header > button {
   flex-shrink: 0;
-  padding-inline: 12px;
+  padding-inline: theme(spacing.3);
 }
 
 @media (max-width: 1023px) {
   .admin-ai-artifact-card {
-    padding: 12px;
+    padding: theme(spacing.3);
   }
 
   .admin-ai-artifact-header {
@@ -40,7 +40,7 @@
 
   .admin-ai-artifact-header h4 > svg {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-8);
   }
 
   .admin-ai-artifact-header > button {
@@ -52,7 +52,7 @@
   }
 
   .admin-ai-artifact-row {
-    padding: 8px;
+    padding: var(--space-8);
   }
 
   .admin-ai-artifact-actions {
@@ -63,8 +63,8 @@
   .admin-ai-artifact-actions > button {
     width: 100%;
     flex-direction: column;
-    gap: 8px;
-    padding: 8px;
+    gap: var(--space-8);
+    padding: var(--space-8);
     text-align: center;
   }
 
