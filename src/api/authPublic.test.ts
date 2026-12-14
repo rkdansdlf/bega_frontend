@@ -4,12 +4,15 @@ import test from 'node:test';
 import {
   buildSocialLoginUrl,
   checkSignUpHandleAvailability,
+  confirmEmailVerification,
   confirmOAuthEmailChallenge,
+  EmailNotVerifiedError,
   getSocialLoginUrl,
   getOAuthEmailChallenge,
   loginUser,
   confirmPasswordReset,
   consumeOAuth2State,
+  resendEmailVerification,
   resendOAuthEmailChallenge,
   resolveOAuthLoginBaseUrl,
   requestPasswordReset,
@@ -511,4 +514,160 @@ test('confirmOAuthEmailChallenge는 토큰을 URL이 아닌 POST body로만 전�
   assert.equal(requestInit?.method, 'POST');
   assert.equal(requestInit?.body, JSON.stringify({ token: 'secret-confirm-token' }));
   assert.deepEqual(response, { confirmed: true, userId: 27 });
+});
+
+const jsonResponse = (body: unknown, status: number) => new Response(JSON.stringify(body), {
+  headers: { 'content-type': 'application/json' },
+  status,
+});
+
+test('loginUser는 403 EMAIL_NOT_VERIFIED를 서버가 알려 준 이메일을 담은 전용 오류로 던진다', async (t) => {
+  // 백엔드 EmailNotVerifiedException: code=EMAIL_NOT_VERIFIED, data={email, emailVerificationRequired:true}
+  t.mock.method(globalThis, 'fetch', async () => jsonResponse({
+    success: false,
+    code: 'EMAIL_NOT_VERIFIED',
+    message: '이메일 인증이 필요합니다. 가입 시 받은 인증 메일의 링크를 열어주세요.',
+    data: { email: 'server@example.com', emailVerificationRequired: true },
+  }, 403));
+
+  await assert.rejects(
+    loginUser({ email: 'typed@example.com', password: 'Test1234!Abc' }),
+    (error: unknown) => {
+      assert.ok(error instanceof EmailNotVerifiedError);
+      assert.equal(error.email, 'server@example.com');
+      assert.equal(error.code, 'EMAIL_NOT_VERIFIED');
+      assert.match(error.message, /이메일 인증이 필요합니다/);
+      return true;
+    },
+  );
+});
+
+test('loginUser는 403 EMAIL_NOT_VERIFIED 본문에 이메일이 없으면 입력한 이메일을 쓴다', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => jsonResponse({
+    success: false,
+    code: 'EMAIL_NOT_VERIFIED',
+    message: '이메일 인증이 필요합니다.',
+  }, 403));
+
+  await assert.rejects(
+    loginUser({ email: '  typed@example.com ', password: 'Test1234!Abc' }),
+    (error: unknown) => {
+      assert.ok(error instanceof EmailNotVerifiedError);
+      assert.equal(error.email, 'typed@example.com');
+      return true;
+    },
+  );
+});
+
+test('loginUser는 EMAIL_NOT_VERIFIED가 아닌 403은 전용 오류가 아닌 일반 오류로 던진다', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => jsonResponse({
+    success: false,
+    code: 'ACCOUNT_LOCKED',
+    message: '계정이 잠겨 있습니다.',
+  }, 403));
+
+  await assert.rejects(
+    loginUser({ email: 'locked@example.com', password: 'Test1234!Abc' }),
+    (error: unknown) => {
+      assert.ok(error instanceof Error);
+      assert.ok(!(error instanceof EmailNotVerifiedError));
+      assert.equal((error as Error).message, '계정이 잠겨 있습니다.');
+      return true;
+    },
+  );
+});
+
+test('loginUser는 비밀번호가 틀리면(401) 기존 문구를 그대로 쓴다', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => jsonResponse({
+    success: false,
+    code: 'INVALID_CREDENTIALS',
+    message: '이메일 또는 비밀번호가 올바르지 않습니다.',
+  }, 401));
+
+  await assert.rejects(
+    loginUser({ email: 'a@example.com', password: 'wrong' }),
+    { message: '이메일 또는 비밀번호가 일치하지 않습니다.' },
+  );
+});
+
+test('confirmEmailVerification은 토큰을 JSON 본문으로 보내고 인증된 이메일을 돌려준다', async (t) => {
+  const calls: Array<{ url: string; body: unknown; method: string | undefined }> = [];
+  t.mock.method(globalThis, 'fetch', async (input: unknown, init?: RequestInit) => {
+    calls.push({
+      url: String(input),
+      body: typeof init?.body === 'string' ? JSON.parse(init.body) : init?.body,
+      method: init?.method,
+    });
+    return jsonResponse({
+      success: true,
+      message: '이메일 인증이 완료되었습니다. 로그인해주세요.',
+      data: { verified: true, email: 'user@example.com' },
+    }, 200);
+  });
+
+  const result = await confirmEmailVerification('token+with&chars');
+
+  assert.deepEqual(result, { verified: true, email: 'user@example.com' });
+  assert.equal(calls.length, 1);
+  assert.match(calls[0].url, /\/auth\/email-verification\/confirm$/);
+  assert.equal(calls[0].method, 'POST');
+  // 토큰은 URL 이 아니라 본문으로만 간다(서버 로그·Referer 에 남지 않게).
+  assert.deepEqual(calls[0].body, { token: 'token+with&chars' });
+  assert.doesNotMatch(calls[0].url, /token/);
+});
+
+test('confirmEmailVerification은 서버 오류 코드를 그대로 전파해 화면이 단계를 구분하게 한다', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => jsonResponse({
+    success: false,
+    code: 'EMAIL_VERIFICATION_TOKEN_EXPIRED',
+    message: '인증 링크가 만료되었습니다.',
+  }, 400));
+
+  const { parseError } = await import('../utils/errorUtils');
+  await assert.rejects(
+    confirmEmailVerification('expired-token'),
+    (error: unknown) => {
+      const parsed = parseError(error);
+      assert.equal(parsed.statusCode, 400);
+      assert.equal(parsed.responseCode, 'EMAIL_VERIFICATION_TOKEN_EXPIRED');
+      return true;
+    },
+  );
+});
+
+test('confirmEmailVerification은 인증 성공 응답이 아니면 오류로 본다', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => jsonResponse({ success: true, data: {} }, 200));
+
+  await assert.rejects(confirmEmailVerification('t'), /응답을 확인할 수 없습니다/);
+});
+
+test('resendEmailVerification은 이메일을 다듬어 보내고 서버 메시지를 돌려준다', async (t) => {
+  const bodies: unknown[] = [];
+  t.mock.method(globalThis, 'fetch', async (_input: unknown, init?: RequestInit) => {
+    bodies.push(typeof init?.body === 'string' ? JSON.parse(init.body) : init?.body);
+    return jsonResponse({
+      success: true,
+      message: '입력한 이메일로 인증이 필요한 계정이 있다면 인증 메일을 다시 보냈습니다.',
+      data: null,
+    }, 200);
+  });
+
+  const message = await resendEmailVerification('  user@example.com ');
+
+  assert.deepEqual(bodies, [{ email: 'user@example.com' }]);
+  assert.match(message, /인증 메일을 다시 보냈습니다/);
+});
+
+test('resendEmailVerification은 429를 그대로 전파한다', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => jsonResponse({
+    success: false,
+    code: 'RATE_LIMIT_EXCEEDED',
+    message: '요청이 너무 많습니다.',
+  }, 429));
+
+  const { parseError } = await import('../utils/errorUtils');
+  await assert.rejects(
+    resendEmailVerification('user@example.com'),
+    (error: unknown) => parseError(error).statusCode === 429,
+  );
 });

@@ -8,6 +8,7 @@ import {
   publicPost,
 } from './publicClient';
 import type {
+  EmailVerificationConfirmResponse,
   LoginRequest,
   LoginResponse,
   OAuth2StateData,
@@ -93,6 +94,23 @@ const LOGIN_SUBMIT_TIMEOUT_MS = 20_000;
 const SIGNUP_POLICY_TIMEOUT_MESSAGE = '필수 정책 정보를 불러오는 중 응답이 지연되고 있습니다. 잠시 후 다시 시도해주세요.';
 const SIGNUP_SUBMIT_TIMEOUT_MESSAGE = '회원가입 요청 처리에 시간이 오래 걸리고 있습니다. 잠시 후 다시 시도해주세요. 같은 이메일이 이미 가입되었는지도 확인해주세요.';
 const SIGNUP_HANDLE_CHECK_ERROR_MESSAGE = '핸들 중복 확인에 실패했습니다.';
+
+/**
+ * 비밀번호는 맞지만 이메일 인증을 마치지 않은 계정의 로그인 시도(403 EMAIL_NOT_VERIFIED).
+ * 로그인 화면이 "인증 메일 다시 받기"를 보여 주려면 이메일이 필요해서 일반 Error 와 구분한다.
+ */
+export const EMAIL_NOT_VERIFIED_CODE = 'EMAIL_NOT_VERIFIED';
+
+export class EmailNotVerifiedError extends Error {
+  email: string;
+  code = EMAIL_NOT_VERIFIED_CODE;
+
+  constructor(message: string, email: string) {
+    super(message);
+    this.name = 'EmailNotVerifiedError';
+    this.email = email;
+  }
+}
 
 export class SignUpSubmissionError extends Error {
   field?: SignUpConflictField;
@@ -382,6 +400,17 @@ export const loginUser = async (credentials: LoginRequest): Promise<LoginRespons
       throw new Error('이메일 또는 비밀번호가 일치하지 않습니다.');
     }
 
+    if (parsed.statusCode === 403 && parsed.responseCode === EMAIL_NOT_VERIFIED_CODE) {
+      // 서버는 비밀번호가 맞을 때만 이 코드를 돌려준다. 본문의 email 이 없으면 입력한 이메일을 쓴다.
+      const envelope = error instanceof PublicApiError ? getPublicErrorEnvelope(error) : null;
+      const data = envelope?.data as { email?: unknown } | null | undefined;
+      const serverEmail = typeof data?.email === 'string' && data.email.trim() ? data.email.trim() : null;
+      throw new EmailNotVerifiedError(
+        parsed.message || '이메일 인증이 필요합니다. 가입 시 받은 인증 메일의 링크를 열어주세요.',
+        serverEmail ?? credentials.email.trim(),
+      );
+    }
+
     if (parsed.statusCode === 403 && parsed.message) {
       throw new Error(parsed.message);
     }
@@ -596,6 +625,43 @@ export const confirmOAuthEmailChallenge = async (
     { token },
   );
   return normalizeOAuthEmailChallengeConfirmation(response);
+};
+
+/**
+ * 가입 인증 메일의 링크 토큰으로 이메일 인증을 마친다.
+ * 오류는 그대로 전파한다. 화면이 parseError 의 responseCode 로 만료/사용됨/무효를 구분한다
+ * (INVALID_EMAIL_VERIFICATION_TOKEN, EMAIL_VERIFICATION_TOKEN_EXPIRED, EMAIL_VERIFICATION_TOKEN_USED).
+ */
+export const confirmEmailVerification = async (
+  token: string,
+): Promise<EmailVerificationConfirmResponse> => {
+  const response = await publicPost<
+    PublicApiDataEnvelope<Partial<EmailVerificationConfirmResponse>>,
+    { token: string }
+  >(
+    '/auth/email-verification/confirm',
+    { token },
+  );
+  const data = response?.data;
+  if (!data || data.verified !== true || typeof data.email !== 'string') {
+    throw new Error('이메일 인증 응답을 확인할 수 없습니다.');
+  }
+  return { verified: true, email: data.email };
+};
+
+/**
+ * 인증 메일을 다시 받는다. 서버는 계정 존재 여부와 상관없이 항상 같은 200 을 돌려주므로(계정 존재 비노출)
+ * 성공 응답으로는 실제 발송 여부를 알 수 없다. 오류(400 형식, 429 한도)는 그대로 전파한다.
+ */
+export const resendEmailVerification = async (email: string): Promise<string> => {
+  const response = await publicPost<
+    PublicApiDataEnvelope<null> & { message?: string | null },
+    { email: string }
+  >(
+    '/auth/email-verification/resend',
+    { email: email.trim() },
+  );
+  return response?.message ?? '입력한 이메일로 인증이 필요한 계정이 있다면 인증 메일을 다시 보냈습니다.';
 };
 
 export const requestPasswordReset = async (

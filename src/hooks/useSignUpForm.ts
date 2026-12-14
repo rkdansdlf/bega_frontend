@@ -17,6 +17,7 @@ import {
   type SignUpFieldAvailability,
   type SignUpFormData,
 } from '../types/auth';
+import { getPendingVerificationEmail } from '../utils/emailVerification';
 import { buildLoginPath } from '../utils/loginRedirect';
 
 const initialFormData: SignUpFormData = {
@@ -114,6 +115,8 @@ export const useSignUpForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isSuccess, setIsSuccess] = useState(false);
+  // 서버가 이메일 인증을 요구할 때(emailVerificationRequired=true)만 값이 있다. 인증 안내와 재발송을 보여 주는 데 쓴다.
+  const [verificationEmail, setVerificationEmail] = useState<string | null>(null);
   const successRedirectTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => () => {
@@ -200,6 +203,7 @@ export const useSignUpForm = () => {
 
     setError(null);
     setIsSuccess(false);
+    setVerificationEmail(null);
 
     const errors = validateAllFields(formData);
     setFieldErrors(errors);
@@ -227,7 +231,7 @@ export const useSignUpForm = () => {
 
     try {
       const authPublic = await loadAuthPublicModule();
-      await authPublic.signupUser({
+      const signupResponse = await authPublic.signupUser({
         name: formData.name,
         handle: normalizeSignUpHandleValue(formData.handle),
         email: normalizeSignUpEmailValue(formData.email),
@@ -237,6 +241,17 @@ export const useSignUpForm = () => {
       });
 
       setIsSuccess(true);
+
+      // 인증이 필요한 계정이면 안내를 읽을 시간이 필요하다. 자동 이동하지 않고 사용자가 직접 넘어가게 한다.
+      // 서버가 emailVerificationRequired 를 주지 않거나 false 면(인증 강제가 꺼진 동안) 기존처럼 3초 뒤 이동한다.
+      const pendingVerificationEmail = getPendingVerificationEmail(
+        signupResponse,
+        normalizeSignUpEmailValue(formData.email),
+      );
+      if (pendingVerificationEmail) {
+        setVerificationEmail(pendingVerificationEmail);
+        return;
+      }
 
       successRedirectTimeoutRef.current = window.setTimeout(() => {
         navigate(buildLoginPath(new URLSearchParams(location.search).get('redirect')));
@@ -279,6 +294,7 @@ export const useSignUpForm = () => {
     isLoading,
     isSubmitDisabled,
     isSuccess,
+    verificationEmail,
     error,
     handleFieldChange,
     handleFieldBlur,

@@ -19,6 +19,7 @@ import './SignUp.css';
 
 const LazyTeamRecommendationTest = lazy(() => import('./TeamRecommendationTest'));
 const LazySignUpStatusPanel = lazy(() => import('./auth/SignUpStatusPanel'));
+const LazyEmailVerificationResend = lazy(() => import('./EmailVerificationResend'));
 
 const getAvailabilityMessageClassName = (state: 'idle' | 'checking' | 'available' | 'taken' | 'error') => {
   if (state === 'available') {
@@ -99,6 +100,7 @@ export type SignUpVisualQaStateOverride = Pick<
   | 'isSuccess'
   | 'error'
 > & {
+  verificationEmail?: string | null;
   showPassword: boolean;
   showConfirmPassword: boolean;
 };
@@ -129,6 +131,7 @@ export default function SignUp(props: SignUpProps) {
     isSuccess,
     error,
   } = visualQaStateOverride ?? liveState;
+  const verificationEmail = visualQaStateOverride?.verificationEmail ?? liveState.verificationEmail;
   const {
     handleFieldChange,
     handleFieldBlur,
@@ -151,7 +154,7 @@ export default function SignUp(props: SignUpProps) {
       <form onSubmit={handleSubmit} className="space-y-6" noValidate data-testid="signup-form">
         {isSuccess || error ? (
           <Suspense fallback={null}>
-            <LazySignUpStatusPanel error={error} isSuccess={isSuccess} />
+            <LazySignUpStatusPanel error={error} isSuccess={isSuccess} verificationEmail={verificationEmail} />
           </Suspense>
         ) : null}
 
@@ -405,6 +408,25 @@ export default function SignUp(props: SignUpProps) {
           </p>
         </AuthActionGroup>
       </form>
+
+      {isSuccess && verificationEmail ? (
+        // 재발송은 자체 <form> 이라 가입 <form> 밖에 둔다(form 중첩 방지).
+        <div className="mt-6 space-y-4" data-testid="signup-verification-actions">
+          <Suspense fallback={null}>
+            <LazyEmailVerificationResend knownEmail={verificationEmail} testIdPrefix="signup-verification-resend" />
+          </Suspense>
+          <Button
+            type="button"
+            variant="outline"
+            size="touchLg"
+            className="w-full"
+            onClick={() => navigate(loginPath)}
+            data-testid="signup-verification-go-login"
+          >
+            로그인 화면으로 이동
+          </Button>
+        </div>
+      ) : null}
     </AuthLayout>
   );
 }

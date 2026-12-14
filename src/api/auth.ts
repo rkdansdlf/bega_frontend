@@ -199,9 +199,15 @@ export interface SignUpResponse {
   success: boolean;
   message: string;
   data?: {
-    userId: number;
     email: string;
+    /** 인증 강제가 켜져 있고 아직 인증하지 않은 계정이면 true. 꺼져 있으면 false. */
+    emailVerificationRequired: boolean;
   };
+}
+
+export interface EmailVerificationConfirmResponse {
+  verified: true;
+  email: string;
 }
 
 export interface SignUpAvailabilityResponse {

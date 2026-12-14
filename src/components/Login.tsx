@@ -18,11 +18,14 @@ import { Input } from './ui/input';
 import './Login.css';
 
 const OAuthEmailChallengePanel = lazy(() => import('./auth/OAuthEmailChallengePanel'));
+const LazyEmailVerificationResend = lazy(() => import('./EmailVerificationResend'));
 
 export type LoginVisualQaStateOverride = Pick<
   ReturnType<typeof useLoginForm>,
   'formData' | 'fieldErrors' | 'showPassword' | 'isLoading' | 'error' | 'rememberEmail'
->;
+> & {
+  unverifiedEmail?: string | null;
+};
 
 interface LoginProps {
   visualQaStateOverride?: LoginVisualQaStateOverride;
@@ -45,6 +48,7 @@ export default function Login(props: LoginProps) {
     error,
     rememberEmail,
   } = visualQaStateOverride ?? liveState;
+  const unverifiedEmail = visualQaStateOverride?.unverifiedEmail ?? liveState.unverifiedEmail;
   const {
     handleFieldChange,
     handleFieldBlur,
@@ -216,6 +220,18 @@ export default function Login(props: LoginProps) {
           </p>
         </AuthActionGroup>
       </form>
+
+      {unverifiedEmail ? (
+        // 재발송은 자체 <form> 이라 로그인 <form> 밖에 둔다(form 중첩 방지).
+        <div className="mt-6 space-y-3" data-testid="login-email-verification-actions">
+          <p className="text-sm text-muted-foreground">
+            가입할 때 받은 인증 메일을 찾지 못하셨나요? 아래에서 다시 받을 수 있습니다.
+          </p>
+          <Suspense fallback={null}>
+            <LazyEmailVerificationResend knownEmail={unverifiedEmail} testIdPrefix="login-verification-resend" />
+          </Suspense>
+        </div>
+      ) : null}
 
       <div className="relative my-2">
         <div className="absolute inset-0 flex items-center">

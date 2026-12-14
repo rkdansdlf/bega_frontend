@@ -54,6 +54,8 @@ export const useLoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // 비밀번호는 맞지만 이메일 인증을 마치지 않은 계정이면 그 이메일. 로그인 화면이 "인증 메일 다시 받기"를 보여 준다.
+  const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(null);
   const [rememberEmail, setRememberEmail] = useState(!!getSavedEmail());
 
   useEffect(() => {
@@ -76,6 +78,7 @@ export const useLoginForm = () => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     setFieldErrors((prev) => ({ ...prev, [field]: '' }));
     setError(null);
+    setUnverifiedEmail(null);
   };
 
   const handleFieldBlur = (field: keyof LoginFormData) => {
@@ -96,6 +99,7 @@ export const useLoginForm = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setUnverifiedEmail(null);
 
     const errors = validateLoginForm(formData);
     const hasErrors = Object.values(errors).some((error) => error !== '');
@@ -147,6 +151,12 @@ export const useLoginForm = () => {
       navigate(redirectTarget, { replace: true });
     } catch (err: unknown) {
       console.error('로그인 실패:', err);
+      const { EmailNotVerifiedError } = await loadAuthPublicModule();
+      if (err instanceof EmailNotVerifiedError) {
+        setUnverifiedEmail(err.email);
+        setError(err.message);
+        return;
+      }
       const { getApiErrorMessage } = await loadErrorUtilsModule();
       setError(getApiErrorMessage(err, '로그인에 실패했습니다. 다시 시도해주세요.'));
     } finally {
@@ -164,6 +174,7 @@ export const useLoginForm = () => {
     showPassword,
     isLoading,
     error,
+    unverifiedEmail,
     rememberEmail,
     handleFieldChange,
     handleFieldBlur,
