@@ -23,7 +23,7 @@ import {
 } from '../utils/loginRedirect';
 import { clearLegacyOwnerlessDrafts } from '../utils/viewerScopedDraftStorage';
 import {
-  AuthOperationSupersededError, beginAuthLogout, clearAuthReissueStateForNewLogin, finishAuthLogout,
+  AuthOperationSupersededError, AuthReissueClaimLostError, beginAuthLogout, clearAuthReissueStateForNewLogin, finishAuthLogout,
   getAuthLogoutCompletion, getAuthSessionEpoch, isAuthLogoutPending, markAuthSessionEstablished, trackAuthLogout,
 } from '../api/authSessionGeneration';
 import type { GlobalApiErrorDetail } from '../types/error';
@@ -384,7 +384,9 @@ export const useAuthStore = create<AuthStore>()(
             if (!isCurrentProfileRequest()) return false;
             if (error instanceof AuthOperationSupersededError) {
               if (!isPublicOptional && !get().user && !isAuthLogoutPending() && !getAuthLogoutCompletion()) {
-                markPersistedAuthBootstrapFailure({ clearHint: true });
+                // Only a lost cross-tab claim ends the spinner by clearing the hint; reissue
+                // 5xx/network errors also arrive as superseded and keep the hint (cooldown only).
+                markPersistedAuthBootstrapFailure({ clearHint: error instanceof AuthReissueClaimLostError });
               }
               set({ isAuthLoading: false });
               return false;

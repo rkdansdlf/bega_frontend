@@ -13,12 +13,14 @@ import {
 } from './authReissueLock';
 import {
   AuthOperationSupersededError,
+  AuthReissueClaimLostError,
+  clearAuthReissueStateForNewLogin,
   markAuthSessionEstablished,
   trackAuthLogout,
 } from './authSessionGeneration';
 import { useAuthStore } from '../store/authStore';
 import { resolveProtectedRoutePresentation } from '../components/ProtectedRoute';
-import { hasPersistedAuthBootstrapHint, setPersistedAuthBootstrapHint } from '../utils/authBootstrap';
+import { getPersistedAuthBootstrapMeta, hasPersistedAuthBootstrapHint, setPersistedAuthBootstrapHint } from '../utils/authBootstrap';
 
 // Every test here runs in a browser WITHOUT `navigator.locks` (plain-HTTP origin or an
 // old webview), so requestAuthReissue exercises the in-page fallback queue end to end.
@@ -807,3 +809,202 @@ test('without Web Locks AbortSignal cancels a waiting loser immediately', async 
   await assert.rejects(attempt, (error: unknown) => error === reason);
   assert.equal(calls, 0);
 });
+
+test('without Web Locks three tabs racing on one expired session all recover without concurrent or stale reissues', async (t) => {
+  const { storage, state, dispatchStorageChange } = installBrowserWithoutWebLocks(t);
+  const tick = useControlledVerifyDelay(t);
+  useAuthStore.getState().reset();
+  setPersistedAuthBootstrapHint(true);
+  t.after(() => useAuthStore.getState().reset());
+
+  const cookies = { access: 'expired', refresh: 'rt-1' };
+  const posts: string[] = [];
+  let inFlight = 0;
+  let maxInFlight = 0;
+  let releaseWinnerPost: (() => void) | undefined;
+  const winnerGate = new Promise<void>((resolve) => { releaseWinnerPost = resolve; });
+  let markWinnerStarted: (() => void) | undefined;
+  const winnerStarted = new Promise<void>((resolve) => { markWinnerStarted = resolve; });
+
+  t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
+    const url = String(input);
+    if (url.endsWith('/api/auth/mypage')) {
+      return cookies.access === 'expired'
+        ? new Response(null, { status: 401 })
+        : new Response(JSON.stringify({ data: { id: 5, email: 'three@example.com', name: 'T', role: 'ROLE_USER' } }), {
+          status: 200,
+          headers: { 'content-type': 'application/json' },
+        });
+    }
+    if (url.endsWith('/api/auth/reissue')) {
+      inFlight += 1;
+      maxInFlight = Math.max(maxInFlight, inFlight);
+      const first = posts.length === 0;
+      posts.push(cookies.refresh);
+      if (first) {
+        markWinnerStarted?.();
+        await winnerGate;
+      }
+      cookies.refresh = 'rt-' + (posts.length + 1);
+      cookies.access = 'fresh-' + posts.length;
+      inFlight -= 1;
+      return new Response(JSON.stringify({ success: true }), { status: 200, headers: { 'content-type': 'application/json' } });
+    }
+    throw new Error('unexpected fetch: ' + url);
+  });
+
+  const lockSpecifier = (name: string) => './authReissueLock.ts?tab=' + name;
+  const winnerLock = await (import(lockSpecifier('three-winner')) as Promise<LockModule>);
+  const tabCLock = await (import(lockSpecifier('three-c')) as Promise<LockModule>);
+
+  // Tab A (real store) claims first, then the winner writes last and wins the verify.
+  state.staleReads = 1;
+  const tabA = useAuthStore.getState().fetchProfileAndAuthenticate();
+  await waitFor(() => storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY) !== null, 'tab A wrote its claim');
+  state.staleReads = 1;
+  const winner = (async () => {
+    assert.equal(await winnerLock.beginSharedAuthReissue(), true);
+    await fetch('/api/auth/reissue', { method: 'POST' });
+    winnerLock.completeSharedAuthReissue();
+  })();
+  await tick();
+  await winnerStarted;
+  await flushMicrotasks();
+  assert.deepEqual(posts, ['rt-1'], 'tab A (loser) sends nothing while the winner is in flight');
+
+  // The winner finishes. Tab C wakes first and re-claims before tab A can, so A's
+  // second claim loses and the old code threw here (login-required with fresh cookies).
+  releaseWinnerPost?.();
+  await winner;
+  // Wake tab A with the marker absent, then let tab C write its claim before A's continuation runs.
+  dispatchStorageChange({ key: AUTH_REISSUE_PENDING_STORAGE_KEY, newValue: null });
+  const tabC = (async () => {
+    assert.equal(await tabCLock.beginSharedAuthReissue(), true);
+    await fetch('/api/auth/reissue', { method: 'POST' });
+    tabCLock.completeSharedAuthReissue();
+    dispatchStorageChange({ key: AUTH_REISSUE_PENDING_STORAGE_KEY, newValue: null });
+  })();
+  await flushMicrotasks();
+  await tick();
+  await tabC;
+  await flushMicrotasks();
+  await tick();
+
+  assert.equal(await tabA, true);
+  assert.deepEqual(posts, ['rt-1', 'rt-2', 'rt-3'], 'each tab reissues exactly once, always with the cookie rotated by the previous tab');
+  assert.equal(maxInFlight, 1, 'reissues never overlap');
+  assert.equal(useAuthStore.getState().user?.id, 5);
+  assert.equal(hasPersistedAuthBootstrapHint(), true);
+});
+
+test('without Web Locks a claim that keeps losing after every wake-up ends as AuthReissueClaimLostError without sending a reissue', async (t) => {
+  const { storage, dispatchStorageChange } = installBrowserWithoutWebLocks(t);
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
+  const foreign = () => JSON.stringify({ owner: 'busy-tab-' + Math.random(), expiresAt: Date.now() + AUTH_REISSUE_MARKER_TTL_MS });
+  storage.setItem(AUTH_REISSUE_PENDING_STORAGE_KEY, foreign());
+  let calls = 0;
+  t.mock.method(globalThis, 'fetch', async () => {
+    calls += 1;
+    return new Response(null, { status: 200 });
+  });
+
+  const attempt = requestAuthReissue();
+  const settled = attempt.then(() => null, (error: unknown) => error);
+  for (let i = 0; i < 8; i += 1) {
+    await flushMicrotasks();
+    // Another tab releases and instantly re-takes the marker: the waiter wakes but loses the claim.
+    storage.removeItem(AUTH_REISSUE_PENDING_STORAGE_KEY);
+    dispatchStorageChange({ key: AUTH_REISSUE_PENDING_STORAGE_KEY, newValue: null });
+    storage.setItem(AUTH_REISSUE_PENDING_STORAGE_KEY, foreign());
+    await flushMicrotasks();
+  }
+  const error = await settled;
+  assert.ok(error instanceof AuthReissueClaimLostError, 'claim loss is reported distinctly');
+  assert.ok(error instanceof AuthOperationSupersededError, 'and still counts as superseded');
+  assert.equal(calls, 0, 'no reissue is ever sent with the old refresh token');
+});
+
+test('without Web Locks a reissue 5xx keeps the bootstrap hint and only records the failure cooldown', async (t) => {
+  installBrowserWithoutWebLocks(t);
+  useAuthStore.getState().reset();
+  setPersistedAuthBootstrapHint(true);
+  t.after(() => useAuthStore.getState().reset());
+  t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
+    if (String(input).endsWith('/api/auth/mypage')) return new Response(null, { status: 401 });
+    return new Response(null, { status: 503 });
+  });
+
+  const before = Date.now();
+  assert.equal(await useAuthStore.getState().fetchProfileAndAuthenticate(), false);
+
+  assert.equal(useAuthStore.getState().isAuthLoading, false);
+  assert.equal(useAuthStore.getState().user, null);
+  assert.equal(hasPersistedAuthBootstrapHint(), true, '5xx keeps the hint (existing policy)');
+  assert.ok((getPersistedAuthBootstrapMeta()?.lastFailureAt ?? 0) >= before, 'failure cooldown is recorded');
+});
+
+test('without Web Locks a lost claim clears the bootstrap hint and the failure cooldown is recorded', async (t) => {
+  const { storage, dispatchStorageChange } = installBrowserWithoutWebLocks(t);
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
+  useAuthStore.getState().reset();
+  setPersistedAuthBootstrapHint(true);
+  t.after(() => useAuthStore.getState().reset());
+  const foreign = () => JSON.stringify({ owner: 'busy-' + Math.random(), expiresAt: Date.now() + AUTH_REISSUE_MARKER_TTL_MS });
+  storage.setItem(AUTH_REISSUE_PENDING_STORAGE_KEY, foreign());
+  let mypage = 0;
+  t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
+    if (String(input).endsWith('/api/auth/mypage')) {
+      mypage += 1;
+      return new Response(null, { status: 401 });
+    }
+    throw new Error('no reissue expected');
+  });
+
+  const bootstrap = useAuthStore.getState().fetchProfileAndAuthenticate();
+  await waitFor(() => mypage === 1, 'initial 401');
+  for (let i = 0; i < 8; i += 1) {
+    await flushMicrotasks();
+    storage.removeItem(AUTH_REISSUE_PENDING_STORAGE_KEY);
+    dispatchStorageChange({ key: AUTH_REISSUE_PENDING_STORAGE_KEY, newValue: null });
+    storage.setItem(AUTH_REISSUE_PENDING_STORAGE_KEY, foreign());
+    await flushMicrotasks();
+  }
+
+  assert.equal(await bootstrap, false);
+  assert.equal(hasPersistedAuthBootstrapHint(), false, 'a lost claim ends the spinner by clearing the hint');
+  assert.notEqual(getPersistedAuthBootstrapMeta()?.lastFailureAt ?? null, null);
+  assert.equal(useAuthStore.getState().isAuthLoading, false);
+});
+
+test('clearAuthReissueStateForNewLogin runs the registered reissue handler (marker and uncertain transport)', async (t) => {
+  const { storage } = installBrowserWithoutWebLocks(t);
+  let calls = 0;
+  t.mock.method(globalThis, 'fetch', async () => {
+    calls += 1;
+    return new Response(null, { status: calls === 1 ? 503 : 200 });
+  });
+
+  await assert.rejects(requestAuthReissue(), AuthOperationSupersededError);
+  assert.notEqual(storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY), null, 'uncertain transport leaves the marker');
+
+  clearAuthReissueStateForNewLogin();
+  assert.equal(storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY), null);
+  assert.equal(await requestAuthReissue(), true, 'uncertain transport was cleared too, so a reissue can start');
+});
+
+test('clearAuthReissueStateForNewLogin falls back to removing the marker key when no handler is registered', async (t) => {
+  const { storage } = installBrowserWithoutWebLocks(t);
+  // A fresh module instance has no handler: authReissue.ts never registered with it.
+  const isolatedSpecifier = './authSessionGeneration.ts?isolated=no-handler';
+  const isolated = await (import(isolatedSpecifier) as Promise<typeof import('./authSessionGeneration')>);
+  storage.setItem(AUTH_REISSUE_PENDING_STORAGE_KEY, 'pending');
+
+  isolated.clearAuthReissueStateForNewLogin();
+  assert.equal(storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY), null);
+
+  // Blocked storage must not break a fresh login.
+  const blocked = installBrowserWithoutWebLocks(t, { brokenStorage: true });
+  assert.ok(blocked.storage);
+  assert.doesNotThrow(() => isolated.clearAuthReissueStateForNewLogin());
+});
+

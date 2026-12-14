@@ -17,13 +17,14 @@ import {
   withAuthReissueLock,
 } from './authReissueLock';
 import {
-  assertAuthOperationCurrent, AuthOperationSupersededError,
+  assertAuthOperationCurrent, AuthOperationSupersededError, AuthReissueClaimLostError,
   getAuthLogoutCompletion, getAuthOperationRevision, isAuthLogoutPending, markAuthSessionRefreshed,
   registerAuthReissueNewLoginHandler, subscribeAuthOperationRevision,
 } from './authSessionGeneration';
 
 const SHARED_MARKER_POLL_INTERVAL_MS = 250;
 const SHARED_MARKER_BOUND_MARGIN_MS = 50;
+const SHARED_CLAIM_MAX_ATTEMPTS = 4;
 
 interface InFlightReissue {
   lockController: AbortController;
@@ -377,13 +378,21 @@ export const requestAuthReissue = async (
           if (hasWebLocks || typeof window === 'undefined' || wasOwnSharedAuthReissueClaimExpired()) {
             throw new AuthOperationSupersededError();
           }
-          await waitForSharedMarkerRelease(revision, flight, flight.waitAbortController.signal);
-          assertAuthOperationCurrent(revision);
-          if (flight.waiters === 0 || getAuthLogoutCompletion()) {
-            throw new AuthOperationSupersededError();
+          // With 3+ tabs several losers queue behind each winner, so wait -> claim is
+          // repeated, bounded by an attempt cap and one marker TTL. Losing every claim
+          // means the shared state never settled: report that distinctly.
+          const deadlineAt = Date.now() + AUTH_REISSUE_MARKER_TTL_MS + SHARED_MARKER_BOUND_MARGIN_MS;
+          for (let attempt = 0; !canStart; attempt += 1) {
+            if (attempt >= SHARED_CLAIM_MAX_ATTEMPTS || Date.now() >= deadlineAt) {
+              throw new AuthReissueClaimLostError();
+            }
+            await waitForSharedMarkerRelease(revision, flight, flight.waitAbortController.signal);
+            assertAuthOperationCurrent(revision);
+            if (flight.waiters === 0 || getAuthLogoutCompletion()) {
+              throw new AuthOperationSupersededError();
+            }
+            canStart = await claimSharedReissue();
           }
-          canStart = await claimSharedReissue();
-          if (!canStart) throw new AuthOperationSupersededError();
         }
 
         // The claim may have waited out a verify delay; do not send the request if the

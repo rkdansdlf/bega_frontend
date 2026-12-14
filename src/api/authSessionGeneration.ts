@@ -55,6 +55,9 @@ export const trackAuthLogout = (completion: Promise<boolean>): void => {
 export class AuthOperationSupersededError extends Error {
   constructor() { super('Authentication operation superseded or pending'); }
 }
+// Thrown only when a cross-tab reissue claim stays lost after the bounded wait/claim loop
+// (not for 5xx, network errors, logout or revision changes), so the store can tell them apart.
+export class AuthReissueClaimLostError extends AuthOperationSupersededError {}
 export class AuthRequestNotDispatchedError extends Error {}
 
 export const getAuthSessionEpoch = (): number => sessionEpoch;
