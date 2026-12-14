@@ -29,10 +29,19 @@ function shouldRedirectToCanonicalOrigin(url: URL): boolean {
     || (hostname === CANONICAL_HOST && url.protocol !== 'https:');
 }
 
+function decodePathname(pathname: string): string {
+  try { return decodeURIComponent(pathname); } catch { return pathname; }
+}
+
+function isPasswordResetConfirmPath(pathname: string): boolean {
+  return /^\/password\/reset\/confirm\/*$/i.test(decodePathname(pathname));
+}
+
+// Token-bearing links (account deletion recovery, password reset confirmation) share the same
+// protections: query tokens are bridged into the fragment, never redirected, and no-referrer.
 function isRecoveryPath(pathname: string): boolean {
-  let decodedPath: string;
-  try { decodedPath = decodeURIComponent(pathname); } catch { decodedPath = pathname; }
-  return /^\/account\/deletion\/recovery\/*$/i.test(decodedPath);
+  return /^\/account\/deletion\/recovery\/*$/i.test(decodePathname(pathname))
+    || isPasswordResetConfirmPath(pathname);
 }
 
 function buildRecoveryCanonicalizationPage(method: string): Response {
@@ -177,10 +186,17 @@ export default {
       return new Response(null, { status: 404 });
     }
 
+    const isReadMethod = request.method === 'GET' || request.method === 'HEAD';
+    // The password reset confirmation page is only ever read; reject other methods before the
+    // canonical redirect so a token can never ride a POST -> GET redirect, token or not.
+    if (!isReadMethod && isPasswordResetConfirmPath(url.pathname)) {
+      return rejectTokenBearingRecoveryMethod();
+    }
+
     const queryHasRecoveryToken = isRecoveryPath(url.pathname)
       && new URLSearchParams(url.search).has('token');
     if (queryHasRecoveryToken) {
-      if (request.method !== 'GET' && request.method !== 'HEAD') {
+      if (!isReadMethod) {
         return rejectTokenBearingRecoveryMethod();
       }
       return protectRecoveryReferrer(
@@ -205,7 +221,7 @@ export default {
 
     // Soft-404 fix: unknown HTML navigations must not fall through to index.html (200).
     if (isHtmlNavigation(request) && !isKnownSpaRoute(pathname)) {
-      return buildNotFoundResponse(request);
+      return protectRecoveryReferrer(request, url.pathname, buildNotFoundResponse(request));
     }
 
     // Stadium details: only prerendered (known) ids get 200; everything else is a hard 404.
