@@ -242,13 +242,30 @@ const initialResendState: EmailVerificationResendState = {
   error: null,
 };
 
-export default function EmailVerificationConfirm() {
+export type EmailVerificationConfirmVisualQaStateOverride = {
+  phase: EmailVerificationPhase;
+  errorMessage?: string | null;
+  canRetry?: boolean;
+};
+
+interface EmailVerificationConfirmProps {
+  visualQaStateOverride?: EmailVerificationConfirmVisualQaStateOverride;
+}
+
+export default function EmailVerificationConfirm(props: EmailVerificationConfirmProps = {}) {
   const location = useLocation();
   const navigate = useNavigate();
   const [token] = useState(() => readEmailVerificationToken(location.search, location.hash));
-  const [phase, setPhase] = useState<EmailVerificationPhase>(token ? 'confirming' : 'missing');
-  const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [canRetry, setCanRetry] = useState(false);
+  const [livePhase, setPhase] = useState<EmailVerificationPhase>(token ? 'confirming' : 'missing');
+  const [liveErrorMessage, setErrorMessage] = useState<string | null>(null);
+  const [liveCanRetry, setCanRetry] = useState(false);
+  // Visual QA 하네스 전용 상태 주입. 운영 빌드에서는 무시한다.
+  const visualQaStateOverride = import.meta.env?.PROD === true
+    ? undefined
+    : props.visualQaStateOverride;
+  const phase = visualQaStateOverride?.phase ?? livePhase;
+  const errorMessage = visualQaStateOverride ? (visualQaStateOverride.errorMessage ?? null) : liveErrorMessage;
+  const canRetry = visualQaStateOverride ? (visualQaStateOverride.canRetry ?? false) : liveCanRetry;
   const [resend, setResend] = useState<EmailVerificationResendState>(initialResendState);
   // 토큰은 1회용이다. StrictMode 의 이펙트 재실행이나 리렌더로 확인 요청이 두 번 나가면
   // 두 번째가 "이미 사용됨"으로 보이므로, 시작 여부를 ref 로 막는다.
