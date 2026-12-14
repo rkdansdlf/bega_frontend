@@ -61,13 +61,9 @@ export default {
         '132': '33rem',
       },
       boxShadow: {
-        'cheer-mobile-chrome': 'var(--shadow-cheer-mobile-chrome)',
-        'cheer-mobile-chrome-dark': 'var(--shadow-cheer-mobile-chrome-dark)',
         dialog: 'var(--shadow-dialog)',
         'home-board': 'var(--shadow-home-board)',
-        'mobile-action': 'var(--shadow-mobile-action)',
         'mobile-chrome': 'var(--shadow-mobile-chrome)',
-        'mobile-tab-active': 'var(--shadow-mobile-tab-active)',
         'navbar-capsule': 'var(--shadow-navbar-capsule)',
         'navbar-capsule-dark': 'var(--shadow-navbar-capsule-dark)',
         'navbar-pill': 'var(--shadow-navbar-pill)',

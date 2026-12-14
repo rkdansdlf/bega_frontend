@@ -20891,6 +20891,34 @@ const resolveConfirmDialogRendererAdapter = (
     '예측 화면을 불러오는 중입니다.',
     'PredictionRuntime 위임 경계가 준비되었습니다.',
   ),
+  'prediction.mobile-schedule-actions': (context) => {
+    if (context.componentId !== 'src/components/prediction/PredictionMobileScheduleActions.tsx#PredictionMobileScheduleActions'
+      || Object.keys(context.states).length > 0
+      || Object.keys(context.variants).some((key) => key !== 'theme')) {
+      throw new Error('prediction.mobile-schedule-actions only supports its declared theme variant');
+    }
+    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', { dark: 'dark', light: 'light' });
+    return {
+      props: { isMatchTab: true, onMatchTab: () => {} },
+      captureSelector: '[data-testid="prediction-mobile-bottom-nav"]',
+      initialPathname: '/prediction',
+      theme,
+    };
+  },
+  'prediction.section-loading': (context) => {
+    if (context.componentId !== 'src/components/prediction/PredictionRuntime.tsx#PredictionSectionLoading'
+      || Object.keys(context.states).length > 0
+      || Object.keys(context.variants).some((key) => !['section', 'theme'].includes(key))) {
+      throw new Error('prediction.section-loading only supports its declared section and theme variants');
+    }
+    const ranking = resolveDeclaredVariant(context, 'section', { match: false, ranking: true });
+    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', { dark: 'dark', light: 'light' });
+    return {
+      props: { ranking },
+      captureSelector: '[data-testid="prediction-section-loading"]',
+      theme,
+    };
+  },
   'prediction.match-runtime': (context) => resolvePredictionRuntimeBoundary(
     context,
     'src/components/prediction/PredictionMatchRuntime.tsx#PredictionMatchRuntime',

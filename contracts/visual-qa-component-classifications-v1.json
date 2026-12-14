@@ -5703,7 +5703,8 @@
       "reason": "The callable contains JSX and is rendered by its parent mobile page.",
       "testEvidence": "visual-qa-component-inventory containsJsx=true",
       "owner": "frontend-platform",
-      "renderAccess": "hosted"
+      "renderAccess": "module-export",
+      "exportName": "default"
     },
     {
       "id": "src/components/prediction/PredictionRuntime.tsx#PredictionMobileScheduleActions",
@@ -5721,7 +5722,8 @@
       "reason": "The callable contains JSX and is rendered by its parent mobile page.",
       "testEvidence": "visual-qa-component-inventory containsJsx=true",
       "owner": "frontend-platform",
-      "renderAccess": "hosted"
+      "renderAccess": "module-export",
+      "exportName": "PredictionSectionLoading"
     },
     {
       "id": "src/components/PredictionAnimatedSections.tsx#PredictionAnimatedSections",

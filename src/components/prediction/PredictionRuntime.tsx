@@ -68,9 +68,9 @@ export function getPredictionOtherGamesLinkState(dateParam: string | null) {
   };
 }
 
-function PredictionSectionLoading({ ranking = false }: { ranking?: boolean } = {}) {
+export function PredictionSectionLoading({ ranking = false }: { ranking?: boolean } = {}) {
   return (
-    <Card className={`rounded-2xl border border-border bg-card text-center shadow-sm dark:shadow-md ${ranking ? 'p-6' : 'relative mb-4 p-4'}`}>
+    <Card data-testid="prediction-section-loading" className={`rounded-2xl border border-border bg-card text-center shadow-sm dark:shadow-md ${ranking ? 'p-6' : 'relative mb-4 p-4'}`}>
       <div className="inline-flex items-center gap-2 text-body font-bold text-muted-foreground">
         <PredictionLoaderIcon className="h-4 w-4 animate-spin" />
         {ranking ? '순위 예측 화면을 준비하고 있습니다.' : '경기 화면을 준비하고 있습니다.'}

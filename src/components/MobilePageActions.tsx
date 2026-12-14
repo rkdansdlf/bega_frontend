@@ -7,7 +7,7 @@ import { NavbarMenuIcon } from './icons/NavbarIcons';
 import { MOBILE_MENU_OPEN_EVENT } from './mobilePageActionRoutes';
 
 export const mobilePageActionClass = 'relative flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-18 px-0.5 text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50 dark:text-white';
-export const mobilePageActionLabelClass = 'mobile-chrome-label max-w-full truncate text-[10.5px] font-bold leading-none';
+export const mobilePageActionLabelClass = 'mobile-chrome-label max-w-full truncate text-11 font-bold leading-none';
 
 type MobilePageActionsProps = {
   label: string;
@@ -28,7 +28,13 @@ export default function MobilePageActions({ label, children, testId, homeTestId,
       className="fixed inset-x-3.5 z-40 lg:hidden"
       style={{ bottom: 'calc(var(--mobile-chrome-bottom-offset) + env(safe-area-inset-bottom))' }}
     >
-      <div className="mobile-bottom-bar mx-auto grid min-h-[var(--mobile-chrome-height)] max-w-3xl grid-cols-[minmax(0,1fr)_minmax(0,2.5fr)_minmax(0,1fr)] items-stretch gap-0.5 rounded-3xl border border-border bg-card p-1.5 shadow-sm">
+      <div
+        className="mobile-bottom-bar mx-auto grid max-w-3xl items-stretch gap-0.5 rounded-3xl border border-border bg-card p-1.5 shadow-sm"
+        style={{
+          gridTemplateColumns: 'minmax(0,1fr) minmax(0,2.5fr) minmax(0,1fr)',
+          minHeight: 'var(--mobile-chrome-height)',
+        }}
+      >
         <Link to="/home" aria-label="홈" className={mobilePageActionClass} data-testid={homeTestId}>
           <HomeIcon aria-hidden="true" className="h-5 w-5 shrink-0" />
           <span className={mobilePageActionLabelClass}>홈</span>

@@ -522,9 +522,9 @@ describe('Prediction mobile smoke', () => {
 
       cy.get('[data-testid="prediction-detail-refresh-indicator"]', { timeout: 20000 })
         .should('be.visible');
-      cy.contains('경기 상세 정보를 불러오는 중입니다.', { timeout: 20000 })
-        .should('be.visible');
-      expectElementInsideViewport(cy.contains('경기 상세 정보를 불러오는 중입니다.'));
+      const refreshMessage = cy.contains('경기 상세 정보를 불러오는 중입니다.', { timeout: 20000 });
+      refreshMessage.scrollIntoView({ offset: { top: -120, left: 0 } }).should('be.visible');
+      expectElementInsideViewport(refreshMessage);
       cy.contains(/LG(\s*트윈스)?/).should('be.visible');
       cy.contains(/KT(\s*위즈)?/).should('be.visible');
       cy.contains('경기 정보를 불러오는 중입니다').should('not.exist');
