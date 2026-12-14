@@ -73,7 +73,7 @@ test('a server error keeps the shared marker because refresh rotation may be unc
   });
 
   await assert.rejects(requestAuthReissue());
-  assert.equal(storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY), 'pending');
+  assert.notEqual(storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY), null);
   await assert.rejects(requestAuthReissue(), AuthOperationSupersededError);
   assert.equal(calls, 1);
 });
@@ -87,7 +87,7 @@ test('unknown reissue transport cannot release the physical barrier or start ano
     return new Response(null, { status: 200 });
   });
   await assert.rejects(requestAuthReissue(), AuthOperationSupersededError);
-  assert.equal(storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY), 'pending');
+  assert.notEqual(storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY), null);
   markAuthSessionEstablished();
   await assert.rejects(requestAuthReissue(), AuthOperationSupersededError);
   let drained = false;

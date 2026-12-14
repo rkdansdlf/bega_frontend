@@ -182,17 +182,32 @@ export const requestAuthReissue = async (
         const requestBody = toJsonRequestBody({});
         const requestUrl = buildApiUrl('/auth/reissue');
         const requestHeaders = buildApiRequestHeaders(requestBody);
-        const timeout = createTimeoutController(DEFAULT_API_TIMEOUT_MS);
         let response: Response;
+        let canStart: boolean;
         try {
-          let canStart: boolean;
-          try {
-            canStart = beginSharedAuthReissue();
-          } catch {
-            throw new Error('Authentication refresh coordination is unavailable');
-          }
-          if (!canStart) throw new AuthOperationSupersededError();
+          canStart = await beginSharedAuthReissue();
+        } catch {
+          throw new Error('Authentication refresh coordination is unavailable');
+        }
+        if (!canStart) throw new AuthOperationSupersededError();
 
+        // The claim may have waited out a verify delay; do not send the request if the
+        // session changed meanwhile, and give the claimed marker back.
+        try {
+          assertAuthOperationCurrent(revision);
+          if (getAuthLogoutCompletion()) throw new AuthOperationSupersededError();
+        } catch (error) {
+          try {
+            completeSharedAuthReissue();
+          } catch {
+            markUncertainTransport();
+          }
+          throw error;
+        }
+
+        // Created only after the claim so the verify delay does not eat the timeout.
+        const timeout = createTimeoutController(DEFAULT_API_TIMEOUT_MS);
+        try {
           try {
             response = await fetch(requestUrl, {
               credentials: 'include',
