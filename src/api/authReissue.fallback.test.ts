@@ -103,6 +103,31 @@ const waitFor = async (condition: () => boolean, description: string): Promise<v
   assert.fail(`condition never became true: ${description}`);
 };
 
+// Models a busy peer tab: every time the waiter wakes (marker released) the peer re-takes the
+// marker before the waiter's claim runs. Loops until the caller settles (no fixed iteration
+// count, so a slow cold dynamic import cannot leave the waiter parked), then advances past the
+// wait bound.
+const driveBusyPeer = async (
+  t: TestContext,
+  storage: Storage,
+  dispatchStorageChange: (event: Partial<StorageEvent>) => void,
+  isSettled: () => boolean,
+): Promise<void> => {
+  const foreign = () => JSON.stringify({ owner: 'busy-' + Math.random(), expiresAt: Date.now() + AUTH_REISSUE_MARKER_TTL_MS * 3 });
+  storage.setItem(AUTH_REISSUE_PENDING_STORAGE_KEY, foreign());
+  for (let i = 0; i < 400 && !isSettled(); i += 1) {
+    await flushMicrotasks();
+    storage.removeItem(AUTH_REISSUE_PENDING_STORAGE_KEY);
+    dispatchStorageChange({ key: AUTH_REISSUE_PENDING_STORAGE_KEY, newValue: null });
+    storage.setItem(AUTH_REISSUE_PENDING_STORAGE_KEY, foreign());
+    await flushMicrotasks();
+  }
+  for (let i = 0; i < 20 && !isSettled(); i += 1) {
+    t.mock.timers.tick(AUTH_REISSUE_MARKER_TTL_MS);
+    await flushMicrotasks();
+  }
+};
+
 // Drives the claim-verify delay by hand instead of waiting for it.
 const useControlledVerifyDelay = (t: TestContext) => {
   t.mock.timers.enable({ apis: ['setTimeout'] });
@@ -900,24 +925,15 @@ test('without Web Locks three tabs racing on one expired session all recover wit
 test('without Web Locks a claim that keeps losing after every wake-up ends as AuthReissueClaimLostError without sending a reissue', async (t) => {
   const { storage, dispatchStorageChange } = installBrowserWithoutWebLocks(t);
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
-  const foreign = () => JSON.stringify({ owner: 'busy-tab-' + Math.random(), expiresAt: Date.now() + AUTH_REISSUE_MARKER_TTL_MS });
-  storage.setItem(AUTH_REISSUE_PENDING_STORAGE_KEY, foreign());
   let calls = 0;
   t.mock.method(globalThis, 'fetch', async () => {
     calls += 1;
     return new Response(null, { status: 200 });
   });
 
-  const attempt = requestAuthReissue();
-  const settled = attempt.then(() => null, (error: unknown) => error);
-  for (let i = 0; i < 8; i += 1) {
-    await flushMicrotasks();
-    // Another tab releases and instantly re-takes the marker: the waiter wakes but loses the claim.
-    storage.removeItem(AUTH_REISSUE_PENDING_STORAGE_KEY);
-    dispatchStorageChange({ key: AUTH_REISSUE_PENDING_STORAGE_KEY, newValue: null });
-    storage.setItem(AUTH_REISSUE_PENDING_STORAGE_KEY, foreign());
-    await flushMicrotasks();
-  }
+  let done = false;
+  const settled = requestAuthReissue().then(() => null, (error: unknown) => error).finally(() => { done = true; });
+  await driveBusyPeer(t, storage, dispatchStorageChange, () => done);
   const error = await settled;
   assert.ok(error instanceof AuthReissueClaimLostError, 'claim loss is reported distinctly');
   assert.ok(error instanceof AuthOperationSupersededError, 'and still counts as superseded');
@@ -949,26 +965,14 @@ test('without Web Locks a lost claim clears the bootstrap hint and the failure c
   useAuthStore.getState().reset();
   setPersistedAuthBootstrapHint(true);
   t.after(() => useAuthStore.getState().reset());
-  const foreign = () => JSON.stringify({ owner: 'busy-' + Math.random(), expiresAt: Date.now() + AUTH_REISSUE_MARKER_TTL_MS });
-  storage.setItem(AUTH_REISSUE_PENDING_STORAGE_KEY, foreign());
-  let mypage = 0;
   t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
-    if (String(input).endsWith('/api/auth/mypage')) {
-      mypage += 1;
-      return new Response(null, { status: 401 });
-    }
+    if (String(input).endsWith('/api/auth/mypage')) return new Response(null, { status: 401 });
     throw new Error('no reissue expected');
   });
 
-  const bootstrap = useAuthStore.getState().fetchProfileAndAuthenticate();
-  await waitFor(() => mypage === 1, 'initial 401');
-  for (let i = 0; i < 8; i += 1) {
-    await flushMicrotasks();
-    storage.removeItem(AUTH_REISSUE_PENDING_STORAGE_KEY);
-    dispatchStorageChange({ key: AUTH_REISSUE_PENDING_STORAGE_KEY, newValue: null });
-    storage.setItem(AUTH_REISSUE_PENDING_STORAGE_KEY, foreign());
-    await flushMicrotasks();
-  }
+  let done = false;
+  const bootstrap = useAuthStore.getState().fetchProfileAndAuthenticate().finally(() => { done = true; });
+  await driveBusyPeer(t, storage, dispatchStorageChange, () => done);
 
   assert.equal(await bootstrap, false);
   assert.equal(hasPersistedAuthBootstrapHint(), false, 'a lost claim ends the spinner by clearing the hint');
