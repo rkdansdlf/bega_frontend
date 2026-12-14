@@ -409,6 +409,23 @@ const collectDockerPassthroughEnvArgs = () => dockerPassthroughEnvKeys.flatMap((
 
 const getDockerShmSize = () => process.env.CYPRESS_DOCKER_SHM_SIZE || DEFAULT_DOCKER_SHM_SIZE;
 
+// 컨테이너에서는 앱이 http://host.docker.internal:<port> 로 열려 보안 컨텍스트가 아니다.
+// 그러면 navigator.locks(Web Locks)가 없어 인증 재발급 흐름이 로컬(127.0.0.1)과 다르게 동작하므로,
+// 앱 origin 을 보안 컨텍스트로 취급하도록 Electron 에 알려 로컬/운영과 같은 조건으로 맞춘다.
+const buildDockerElectronLaunchArgs = (hostUrl) => {
+  const flags = [];
+  try {
+    const { protocol, origin } = new URL(hostUrl);
+    if (protocol === 'http:') {
+      flags.push(`--unsafely-treat-insecure-origin-as-secure=${origin}`);
+    }
+  } catch {
+    // hostUrl 을 해석할 수 없으면 플래그를 추가하지 않는다.
+  }
+  const extra = process.env.ELECTRON_EXTRA_LAUNCH_ARGS?.trim();
+  return [...flags, ...(extra ? [extra] : [])].join(' ');
+};
+
 const getExpectedBinaryVersion = (environment = envWithCache) => {
   const cachePath = environment.CYPRESS_CACHE_FOLDER || cacheDir;
   if (!installedCypressVersion) {
@@ -704,6 +721,9 @@ const runDocker = (statusLabel = '[local failed] fallback to Docker image') => {
     'KBO_WORKSPACE_OUTPUT_DIR=/workspace-output',
     ...(dockerBackendUrl ? ['-e', `CYPRESS_BACKEND_BASE_URL=${dockerBackendUrl}`] : []),
     ...collectDockerPassthroughEnvArgs(),
+    ...(buildDockerElectronLaunchArgs(hostUrl)
+      ? ['-e', `ELECTRON_EXTRA_LAUNCH_ARGS=${buildDockerElectronLaunchArgs(hostUrl)}`]
+      : []),
     image,
     ...dockerCommandArgs,
   ];
