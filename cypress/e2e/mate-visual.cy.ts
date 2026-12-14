@@ -720,13 +720,7 @@ describe('Mate Visual QA', () => {
     viewports.forEach(({ width, height, theme, rail }) => {
       cy.viewport(width, height);
       visitWithTheme('/mate/777', theme);
-      // 직접 진입하면 익명 스코프로 파티를 먼저 받고, /auth/mypage 로 인증이 확정되면
-      // 쿼리 키(viewer scope)가 바뀌어 상세가 스켈레톤을 거쳐 다시 마운트된다.
-      // 그 전에 시트를 열면 상태가 초기화되므로 두 번째 응답까지 기다린 뒤 진행한다.
-      cy.wait('@sessionGetMe');
       cy.wait('@getMateDetailParty');
-      cy.wait('@getMateDetailParty');
-      cy.get('[data-testid="mate-detail-runtime"]').should('have.attr', 'data-phase', 'populated');
       assertViewport(width, height);
       cy.contains('좌석 · 시야').should('be.visible');
       cy.contains('호스트에게 문의').should('be.visible');
@@ -739,8 +733,20 @@ describe('Mate Visual QA', () => {
       } else {
         cy.get('[data-testid="mate-desktop-action-rail"]').should('not.be.visible');
         cy.get('[data-testid="mate-mobile-action-bar"]').should('be.visible');
-        cy.get('[data-testid="mate-detail-mobile-summary"]').should('be.visible').click();
-        cy.get('[data-testid="mate-detail-mobile-summary"]').should('have.attr', 'aria-expanded', 'true');
+        cy.get('[data-testid="mate-detail-mobile-summary"]').should('be.visible').then(($before) => {
+          const beforeEl = $before[0];
+          cy.get('@getMateDetailParty.all').then((calls) => {
+            const reqCount = (calls as unknown as unknown[]).length;
+            cy.wrap($before).click();
+            cy.get('[data-testid="mate-detail-mobile-summary"]').should(($after) => {
+              const phase = Cypress.$('[data-testid="mate-detail-runtime"]').attr('data-phase');
+              expect(
+                $after.attr('aria-expanded'),
+                `DIAG ${width}x${height} sameNode=${$after[0] === beforeEl} connected=${beforeEl.isConnected} phase=${phase} partyReqsAtClick=${reqCount}`,
+              ).to.eq('true');
+            });
+          });
+        });
         cy.get('[data-testid="mate-detail-action-sheet"]').should('be.visible');
         cy.get('[data-testid="mate-detail-action-sheet-backdrop"]').click('topLeft');
         cy.get('[data-testid="mate-detail-action-sheet-backdrop"]').should('not.exist');
