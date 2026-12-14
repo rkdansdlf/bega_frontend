@@ -23,10 +23,9 @@ import {
 } from '../utils/loginRedirect';
 import { clearLegacyOwnerlessDrafts } from '../utils/viewerScopedDraftStorage';
 import {
-  AuthOperationSupersededError, beginAuthLogout, finishAuthLogout,
-  getAuthSessionEpoch, isAuthLogoutPending, markAuthSessionEstablished, trackAuthLogout,
+  AuthOperationSupersededError, beginAuthLogout, clearAuthReissueStateForNewLogin, finishAuthLogout,
+  getAuthLogoutCompletion, getAuthSessionEpoch, isAuthLogoutPending, markAuthSessionEstablished, trackAuthLogout,
 } from '../api/authSessionGeneration';
-import { clearAuthReissueUncertaintyForNewLogin } from '../api/authReissue';
 import type { GlobalApiErrorDetail } from '../types/error';
 
 const LEGACY_AUTH_TOKEN_KEY = 'authToken';
@@ -384,6 +383,9 @@ export const useAuthStore = create<AuthStore>()(
           } catch (error) {
             if (!isCurrentProfileRequest()) return false;
             if (error instanceof AuthOperationSupersededError) {
+              if (!isPublicOptional && !get().user && !isAuthLogoutPending() && !getAuthLogoutCompletion()) {
+                markPersistedAuthBootstrapFailure({ clearHint: true });
+              }
               set({ isAuthLoading: false });
               return false;
             }
@@ -466,7 +468,7 @@ export const useAuthStore = create<AuthStore>()(
         clearLegacyOwnerlessDrafts();
         runSessionScopedQueryCleanup();
         markPersistedAuthBootstrapSuccess();
-        clearAuthReissueUncertaintyForNewLogin();
+        clearAuthReissueStateForNewLogin();
         markAuthSessionEstablished();
 
         set({

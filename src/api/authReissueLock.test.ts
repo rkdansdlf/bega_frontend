@@ -10,6 +10,7 @@ import {
   beginSharedAuthReissue,
   clearSharedAuthReissueForNewLogin,
   completeSharedAuthReissue,
+  getSharedAuthReissueRemainingMs,
   isSharedAuthReissuePending,
   withAuthReissueLock,
 } from './authReissueLock';
@@ -499,4 +500,28 @@ test('a fresh login forgets the owned claim so a later completion cannot release
   storage.setItem(AUTH_REISSUE_PENDING_STORAGE_KEY, ownMarker);
   completeSharedAuthReissue();
   assert.equal(storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY), ownMarker);
+});
+
+test('claim verify delay is at least 50ms for async browser storage sync and remaining TTL getter tracks marker expiry', async (t) => {
+  assert.ok(AUTH_REISSUE_CLAIM_VERIFY_DELAY_MS >= 50 && AUTH_REISSUE_CLAIM_VERIFY_DELAY_MS <= 100);
+  assert.equal(getSharedAuthReissueRemainingMs(), null);
+
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'], now: 1_700_000_000_000 });
+  const { storage } = installSharedStorage(t);
+  assert.equal(getSharedAuthReissueRemainingMs(), 0);
+
+  storage.setItem(
+    AUTH_REISSUE_PENDING_STORAGE_KEY,
+    JSON.stringify({ owner: 'other-tab', expiresAt: Date.now() + 2_500 }),
+  );
+  assert.equal(getSharedAuthReissueRemainingMs(), 2_500);
+  t.mock.timers.tick(1_000);
+  assert.equal(getSharedAuthReissueRemainingMs(), 1_500);
+  t.mock.timers.tick(1_500);
+  assert.equal(getSharedAuthReissueRemainingMs(), 0);
+
+  storage.setItem(AUTH_REISSUE_PENDING_STORAGE_KEY, 'pending');
+  assert.equal(getSharedAuthReissueRemainingMs(), AUTH_REISSUE_MARKER_TTL_MS);
+  t.mock.timers.tick(AUTH_REISSUE_MARKER_TTL_MS);
+  assert.equal(getSharedAuthReissueRemainingMs(), 0);
 });

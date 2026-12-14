@@ -1,7 +1,8 @@
 import { DEFAULT_API_TIMEOUT_MS } from './httpClientCore';
+import { AUTH_REISSUE_PENDING_STORAGE_KEY } from './authSessionGeneration';
 
 export const AUTH_REISSUE_LOCK_NAME = 'kbo-platform-auth-reissue';
-export const AUTH_REISSUE_PENDING_STORAGE_KEY = 'kbo-platform-auth-reissue-pending';
+export { AUTH_REISSUE_PENDING_STORAGE_KEY };
 
 // The marker value is JSON `{ owner, expiresAt }`:
 // - `owner` is a per-claim random id so a claimant can tell, after writing, whether
@@ -15,7 +16,7 @@ export const AUTH_REISSUE_MARKER_TTL_MS = DEFAULT_API_TIMEOUT_MS + 5_000;
 // Time between writing our claim and re-reading it. Concurrent claimants from other
 // tabs write within the same task window, so after this delay the last write is the
 // stable value that every claimant observes.
-export const AUTH_REISSUE_CLAIM_VERIFY_DELAY_MS = 20;
+export const AUTH_REISSUE_CLAIM_VERIFY_DELAY_MS = 60;
 
 interface ReissueMarker {
   owner: string;
@@ -26,12 +27,11 @@ const LEGACY_MARKER_VALUE = 'pending';
 const LEGACY_MARKER_OWNER = 'legacy';
 
 let ownedClaimId: string | null = null;
+let lastClaimExpiredSelf = false;
 
-const createClaimId = (): string => {
-  const cryptoApi = typeof globalThis.crypto === 'undefined' ? undefined : globalThis.crypto;
-  if (typeof cryptoApi?.randomUUID === 'function') return cryptoApi.randomUUID();
-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
-};
+const createClaimId = (): string =>
+  globalThis.crypto?.randomUUID?.()
+  ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
 const serializeMarker = (marker: ReissueMarker): string => JSON.stringify(marker);
 
@@ -87,6 +87,7 @@ const hasWebLocks = (): boolean => typeof navigator !== 'undefined' && Boolean(n
 // write, one write is last, and only that tab sees its own id on re-read; the loser
 // returns false and must not send a reissue with the old refresh cookie.
 export const beginSharedAuthReissue = async (): Promise<boolean> => {
+  lastClaimExpiredSelf = false;
   if (typeof window === 'undefined') return true;
 
   const storage = window.localStorage;
@@ -104,11 +105,27 @@ export const beginSharedAuthReissue = async (): Promise<boolean> => {
 
     const stored = storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY);
     const marker = stored === null ? null : parseMarker(stored);
-    if (marker?.owner !== claimId || marker.expiresAt <= Date.now()) return false;
+    if (marker?.owner !== claimId) return false;
+    if (marker.expiresAt <= Date.now()) {
+      lastClaimExpiredSelf = true;
+      return false;
+    }
   }
 
   ownedClaimId = claimId;
   return true;
+};
+
+export const wasOwnSharedAuthReissueClaimExpired = (): boolean => lastClaimExpiredSelf;
+
+export const getSharedAuthReissueRemainingMs = (): number | null => {
+  if (typeof window === 'undefined') return null;
+  try {
+    const marker = readLiveMarker(window.localStorage);
+    return marker ? Math.max(0, marker.expiresAt - Date.now()) : 0;
+  } catch {
+    return null;
+  }
 };
 
 export const isSharedAuthReissuePending = (): boolean | null => {
@@ -135,6 +152,7 @@ export const completeSharedAuthReissue = (): void => {
 
 export const clearSharedAuthReissueForNewLogin = (): void => {
   ownedClaimId = null;
+  lastClaimExpiredSelf = false;
   legacyFirstObservedAt = null;
   try {
     if (typeof window !== 'undefined') {

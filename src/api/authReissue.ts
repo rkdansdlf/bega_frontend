@@ -6,20 +6,28 @@ import {
   toJsonRequestBody,
 } from './httpClientCore';
 import {
+  AUTH_REISSUE_MARKER_TTL_MS,
+  AUTH_REISSUE_PENDING_STORAGE_KEY,
   beginSharedAuthReissue,
   completeSharedAuthReissue,
   clearSharedAuthReissueForNewLogin,
+  getSharedAuthReissueRemainingMs,
   isSharedAuthReissuePending,
-  AUTH_REISSUE_PENDING_STORAGE_KEY,
+  wasOwnSharedAuthReissueClaimExpired,
   withAuthReissueLock,
 } from './authReissueLock';
 import {
   assertAuthOperationCurrent, AuthOperationSupersededError,
-  getAuthLogoutCompletion, getAuthOperationRevision, markAuthSessionRefreshed,
+  getAuthLogoutCompletion, getAuthOperationRevision, isAuthLogoutPending, markAuthSessionRefreshed,
+  registerAuthReissueNewLoginHandler, subscribeAuthOperationRevision,
 } from './authSessionGeneration';
+
+const SHARED_MARKER_POLL_INTERVAL_MS = 250;
+const SHARED_MARKER_BOUND_MARGIN_MS = 50;
 
 interface InFlightReissue {
   lockController: AbortController;
+  waitAbortController: AbortController;
   revision: number;
   result: Promise<boolean>;
   started: boolean;
@@ -60,8 +68,19 @@ const waitForUncertainTransport = (signal?: AbortSignal): Promise<void> => {
   if (!uncertainTransport) return Promise.resolve();
   if (signal?.aborted) return Promise.reject(signal.reason);
 
+  const remainingMs = getSharedAuthReissueRemainingMs();
+  if (remainingMs === 0) {
+    clearUncertainTransport();
+    return Promise.resolve();
+  }
+
   return new Promise<void>((resolve, reject) => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const cleanup = () => {
+      if (timer !== undefined) {
+        clearTimeout(timer);
+        timer = undefined;
+      }
       uncertainTransportWaiters.delete(waiter);
       signal?.removeEventListener('abort', waiter.cancel);
     };
@@ -77,7 +96,31 @@ const waitForUncertainTransport = (signal?: AbortSignal): Promise<void> => {
     };
     uncertainTransportWaiters.add(waiter);
     signal?.addEventListener('abort', waiter.cancel, { once: true });
-    if (!uncertainTransport) waiter.resume();
+    if (!uncertainTransport) {
+      waiter.resume();
+      return;
+    }
+
+    if (remainingMs !== null) {
+      let elapsedMs = 0;
+      const scheduleExpiry = (delayMs: number) => {
+        timer = setTimeout(() => {
+          timer = undefined;
+          elapsedMs += delayMs;
+          if (!uncertainTransport) {
+            waiter.resume();
+            return;
+          }
+          const left = getSharedAuthReissueRemainingMs();
+          if (left === null || left <= 0 || elapsedMs >= remainingMs + SHARED_MARKER_BOUND_MARGIN_MS) {
+            clearUncertainTransport();
+          } else {
+            scheduleExpiry(left);
+          }
+        }, delayMs);
+      };
+      scheduleExpiry(remainingMs);
+    }
   });
 };
 
@@ -87,6 +130,7 @@ export const clearAuthReissueUncertaintyForNewLogin = (): void => {
   clearSharedAuthReissueForNewLogin();
 };
 
+registerAuthReissueNewLoginHandler(clearAuthReissueUncertaintyForNewLogin);
 observeSharedAuthReissueChanges();
 
 const waitForPromiseWithAbort = <T>(promise: Promise<T>, signal?: AbortSignal): Promise<T> => {
@@ -112,9 +156,144 @@ const waitForFlight = (flight: InFlightReissue, signal?: AbortSignal): Promise<b
   flight.waiters += 1;
   return waitForPromiseWithAbort(flight.result, signal).finally(() => {
     flight.waiters -= 1;
-    if (flight.waiters === 0 && !flight.started) {
-      flight.lockController.abort();
+    if (flight.waiters === 0) {
+      if (!flight.started) flight.lockController.abort();
+      flight.waitAbortController.abort();
     }
+  });
+};
+
+const waitForSharedMarkerRelease = (
+  revision: number,
+  flight: InFlightReissue,
+  abortSignal: AbortSignal,
+): Promise<void> => {
+  if (abortSignal.aborted || flight.waiters === 0) {
+    return Promise.reject(new AuthOperationSupersededError());
+  }
+  try {
+    assertAuthOperationCurrent(revision);
+    if (getAuthLogoutCompletion()) return Promise.reject(new AuthOperationSupersededError());
+  } catch (error) {
+    return Promise.reject(error);
+  }
+
+  const initialRemainingMs = getSharedAuthReissueRemainingMs();
+  if (initialRemainingMs === null) {
+    return Promise.reject(new AuthOperationSupersededError());
+  }
+  if (initialRemainingMs === 0) {
+    return Promise.resolve();
+  }
+
+  const maxWaitMs = AUTH_REISSUE_MARKER_TTL_MS + SHARED_MARKER_BOUND_MARGIN_MS;
+  const boundMs = Math.min(initialRemainingMs + SHARED_MARKER_BOUND_MARGIN_MS, maxWaitMs);
+  const deadlineAt = Date.now() + boundMs;
+
+  return new Promise<void>((resolve, reject) => {
+    let settled = false;
+    let pollTimer: ReturnType<typeof setTimeout> | undefined;
+    let expiryTimer: ReturnType<typeof setTimeout> | undefined;
+    let unsubscribeRevision: (() => void) | undefined;
+    let elapsedScheduledMs = 0;
+
+    const cleanup = () => {
+      if (pollTimer !== undefined) {
+        clearTimeout(pollTimer);
+        pollTimer = undefined;
+      }
+      if (expiryTimer !== undefined) {
+        clearTimeout(expiryTimer);
+        expiryTimer = undefined;
+      }
+      if (typeof window !== 'undefined' && typeof window.removeEventListener === 'function') {
+        window.removeEventListener('storage', onStorage);
+      }
+      abortSignal.removeEventListener('abort', onSuperseded);
+      unsubscribeRevision?.();
+      unsubscribeRevision = undefined;
+    };
+
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      resolve();
+    };
+
+    const fail = (error: unknown = new AuthOperationSupersededError()) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      reject(error);
+    };
+
+    const onSuperseded = () => {
+      fail(new AuthOperationSupersededError());
+    };
+
+    const checkPending = () => {
+      if (settled) return;
+      if (abortSignal.aborted || flight.waiters === 0) {
+        onSuperseded();
+        return;
+      }
+      try {
+        assertAuthOperationCurrent(revision);
+        if (getAuthLogoutCompletion()) {
+          onSuperseded();
+          return;
+        }
+        if (isSharedAuthReissuePending() === false) {
+          finish();
+        }
+      } catch (error) {
+        fail(error);
+      }
+    };
+
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== AUTH_REISSUE_PENDING_STORAGE_KEY && event.key !== null) return;
+      checkPending();
+    };
+
+    const schedulePoll = () => {
+      if (settled) return;
+      pollTimer = setTimeout(() => {
+        pollTimer = undefined;
+        checkPending();
+        schedulePoll();
+      }, SHARED_MARKER_POLL_INTERVAL_MS);
+    };
+
+    const scheduleExpiry = (delayMs: number) => {
+      if (expiryTimer !== undefined) clearTimeout(expiryTimer);
+      expiryTimer = setTimeout(() => {
+        expiryTimer = undefined;
+        elapsedScheduledMs += delayMs;
+        if (settled) return;
+        const left = getSharedAuthReissueRemainingMs();
+        if (left === null || left <= 0 || Date.now() >= deadlineAt || elapsedScheduledMs >= boundMs) {
+          finish();
+          return;
+        }
+        scheduleExpiry(Math.min(left, Math.max(1, boundMs - elapsedScheduledMs)));
+      }, Math.max(0, delayMs));
+    };
+
+    abortSignal.addEventListener('abort', onSuperseded, { once: true });
+    unsubscribeRevision = subscribeAuthOperationRevision((nextRevision) => {
+      if (nextRevision !== revision || isAuthLogoutPending()) {
+        onSuperseded();
+      }
+    });
+    if (typeof window !== 'undefined' && typeof window.addEventListener === 'function') {
+      window.addEventListener('storage', onStorage);
+    }
+
+    scheduleExpiry(Math.min(initialRemainingMs, AUTH_REISSUE_MARKER_TTL_MS));
+    schedulePoll();
+    checkPending();
   });
 };
 
@@ -170,6 +349,7 @@ export const requestAuthReissue = async (
   if (!reissueInFlight) {
     const flight: InFlightReissue = {
       lockController: new AbortController(),
+      waitAbortController: new AbortController(),
       revision,
       result: Promise.resolve(false),
       started: false,
@@ -183,13 +363,28 @@ export const requestAuthReissue = async (
         const requestUrl = buildApiUrl('/auth/reissue');
         const requestHeaders = buildApiRequestHeaders(requestBody);
         let response: Response;
-        let canStart: boolean;
-        try {
-          canStart = await beginSharedAuthReissue();
-        } catch {
-          throw new Error('Authentication refresh coordination is unavailable');
+        const hasWebLocks = typeof navigator !== 'undefined' && Boolean(navigator.locks);
+        const claimSharedReissue = async (): Promise<boolean> => {
+          try {
+            return await beginSharedAuthReissue();
+          } catch {
+            throw new Error('Authentication refresh coordination is unavailable');
+          }
+        };
+
+        let canStart = await claimSharedReissue();
+        if (!canStart) {
+          if (hasWebLocks || typeof window === 'undefined' || wasOwnSharedAuthReissueClaimExpired()) {
+            throw new AuthOperationSupersededError();
+          }
+          await waitForSharedMarkerRelease(revision, flight, flight.waitAbortController.signal);
+          assertAuthOperationCurrent(revision);
+          if (flight.waiters === 0 || getAuthLogoutCompletion()) {
+            throw new AuthOperationSupersededError();
+          }
+          canStart = await claimSharedReissue();
+          if (!canStart) throw new AuthOperationSupersededError();
         }
-        if (!canStart) throw new AuthOperationSupersededError();
 
         // The claim may have waited out a verify delay; do not send the request if the
         // session changed meanwhile, and give the claimed marker back.
@@ -200,7 +395,7 @@ export const requestAuthReissue = async (
           try {
             completeSharedAuthReissue();
           } catch {
-            markUncertainTransport();
+            // Request was not sent; transport is not uncertain.
           }
           throw error;
         }
