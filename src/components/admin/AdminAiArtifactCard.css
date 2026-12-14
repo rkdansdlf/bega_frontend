@@ -21,12 +21,12 @@
 
 .admin-ai-artifact-header > button {
   flex-shrink: 0;
-  padding-inline: var(--space-12);
+  padding-inline: theme(spacing.3);
 }
 
 @media (max-width: 1023px) {
   .admin-ai-artifact-card {
-    padding: var(--space-12);
+    padding: theme(spacing.3);
   }
 
   .admin-ai-artifact-header {

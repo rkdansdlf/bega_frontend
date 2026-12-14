@@ -3,7 +3,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    row-gap: 6px;
+    row-gap: theme(spacing[1.5]);
     padding-right: 0;
   }
 
@@ -87,7 +87,7 @@
 
   .mate-party-card__venue-details > p:first-child {
     align-items: flex-start;
-    column-gap: 2px;
+    column-gap: theme(spacing[0.5]);
   }
 
   .mate-party-card__ticket-verified-mark {
@@ -124,7 +124,7 @@
     max-width: 100%;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: var(--space-4);
+    gap: theme(spacing[1]);
   }
 
   .mate-party-card__host-identity {

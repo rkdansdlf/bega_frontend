@@ -12992,26 +12992,6 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Mate.css",
-      "rule": "arbitrary-dimension-spacing",
-      "value": "row-gap:6px",
-      "disposition": "intentional-exception",
-      "reason": "Mobile party card date row gap; 6px sits between the 4 and 8 space steps and is used once.",
-      "owner": "frontend/mate",
-      "count": 1,
-      "sourceCount": 1
-    },
-    {
-      "file": "src/components/Mate.css",
-      "rule": "arbitrary-dimension-spacing",
-      "value": "column-gap:2px",
-      "disposition": "intentional-exception",
-      "reason": "Mobile venue detail line gap between icon and text; below the smallest space token.",
-      "owner": "frontend/mate",
-      "count": 1,
-      "sourceCount": 1
-    },
-    {
       "file": "src/components/mypage/Diary.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-height:88px",
