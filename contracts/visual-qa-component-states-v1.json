@@ -40623,8 +40623,53 @@
     },
     {
       "id": "src/components/MateGuestMobileActions.tsx#MateGuestMobileActions",
-      "status": "pending",
-      "renderAccess": "hosted"
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/MatePage.tsx#MatePage:variant.phase=logged-out|variant.theme=light",
+          "state:src/components/MatePage.tsx#MatePage:variant.phase=logged-out|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The guest action bar is mounted by the MatePage logged-out scenarios and holds no data, permission or system state of its own.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/MatePage.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted action bar does not make an independent authorization decision.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/MatePage.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership stays with the component test or cypress spec named as evidence.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/MatePage.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted action bar performs no independent transport request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/MatePage.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct host scenarios.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/MatePage.tsx"
+        }
+      },
+      "constraints": []
     },
     {
       "id": "src/components/MateGuestSampleList.tsx#MateGuestSampleList",
@@ -43875,8 +43920,53 @@
     },
     {
       "id": "src/components/MatePage.tsx#MateGuestMobileActions",
-      "status": "pending",
-      "renderAccess": "hosted"
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/MatePage.tsx#MatePage:variant.phase=logged-out|variant.theme=light",
+          "state:src/components/MatePage.tsx#MatePage:variant.phase=logged-out|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The lazy guest action wrapper is mounted by the MatePage logged-out scenarios; its content is owned by MateGuestMobileActions.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/MatePage.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted action bar does not make an independent authorization decision.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/MatePage.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership stays with the component test or cypress spec named as evidence.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/MatePage.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted action bar performs no independent transport request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/MatePage.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct host scenarios.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/MatePage.tsx"
+        }
+      },
+      "constraints": []
     },
     {
       "id": "src/components/MatePage.tsx#MateGuestSampleList",
@@ -46780,8 +46870,53 @@
     },
     {
       "id": "src/components/MobilePageActions.tsx#MobilePageActions",
-      "status": "pending",
-      "renderAccess": "hosted"
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/CheerMobileBottomNav.tsx#CheerMobileBottomNav:data=single|interactions=default|variant.active=team|variant.team=green|variant.theme=light",
+          "state:src/components/CheerMobileBottomNav.tsx#CheerMobileBottomNav:data=single|interactions=default|variant.active=team|variant.team=green|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The shared bottom action bar is mounted by the registered CheerMobileBottomNav scenarios; its menu-open and link states stay covered by the component test.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/MobilePageActions.test.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted action bar does not make an independent authorization decision.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/MobilePageActions.test.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership stays with the component test or cypress spec named as evidence.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/MobilePageActions.test.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted action bar performs no independent transport request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/MobilePageActions.test.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct host scenarios.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/MobilePageActions.test.tsx"
+        }
+      },
+      "constraints": []
     },
     {
       "id": "src/components/MyPage.tsx#MyPage",
@@ -61904,8 +62039,53 @@
     },
     {
       "id": "src/components/StadiumGuideRuntime.tsx#StadiumMobileActions",
-      "status": "pending",
-      "renderAccess": "hosted"
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/StadiumGuideRuntime.tsx#StadiumGuideRuntime:data=single|interactions=default|system=idle|variant.theme=light",
+          "state:src/components/StadiumGuideRuntime.tsx#StadiumGuideRuntime:data=single|interactions=default|system=idle|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The lazy wrapper is mounted by the StadiumGuideRuntime idle scenarios; its content is owned by StadiumMobileActions.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted action bar does not make an independent authorization decision.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership stays with the component test or cypress spec named as evidence.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted action bar performs no independent transport request.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct host scenarios.",
+          "owner": "frontend-stadium",
+          "testEvidence": "cypress/e2e/stadium.cy.ts"
+        }
+      },
+      "constraints": []
     },
     {
       "id": "src/components/StadiumMapFallback.tsx#StadiumMapFallback",
@@ -61989,8 +62169,53 @@
     },
     {
       "id": "src/components/StadiumMobileActions.tsx#StadiumMobileActions",
-      "status": "pending",
-      "renderAccess": "hosted"
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/StadiumGuideRuntime.tsx#StadiumGuideRuntime:data=single|interactions=default|system=idle|variant.theme=light",
+          "state:src/components/StadiumGuideRuntime.tsx#StadiumGuideRuntime:data=single|interactions=default|system=idle|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The stadium bottom actions are mounted by the StadiumGuideRuntime idle scenarios; the picker dialog and seat-map jump are interaction states covered by the cypress spec.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted action bar does not make an independent authorization decision.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership stays with the component test or cypress spec named as evidence.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted action bar performs no independent transport request.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct host scenarios.",
+          "owner": "frontend-stadium",
+          "testEvidence": "cypress/e2e/stadium.cy.ts"
+        }
+      },
+      "constraints": []
     },
     {
       "id": "src/components/StadiumSeatMapStates.tsx#StadiumSeatMapErrorBoundary",
