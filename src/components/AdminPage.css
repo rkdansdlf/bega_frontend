@@ -92,7 +92,7 @@ body:has([data-admin-route-theme='dark']) {
 
 @media (max-width: 639px) {
   .admin-ai-eval-card {
-    padding: 12px;
+    padding: var(--space-12);
   }
 
   .admin-ai-eval-header {
@@ -116,7 +116,7 @@ body:has([data-admin-route-theme='dark']) {
   }
 
   .admin-ai-eval-case-summary {
-    padding: 12px;
+    padding: var(--space-12);
   }
 
   .admin-ai-eval-case-label {

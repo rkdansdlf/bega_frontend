@@ -124,7 +124,7 @@
     max-width: 100%;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 4px;
+    gap: var(--space-4);
   }
 
   .mate-party-card__host-identity {

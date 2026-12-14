@@ -5766,10 +5766,10 @@
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[220px]",
       "disposition": "unresolved",
-      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
+      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior. The session title repeats the same cap as md:max-w-[220px].",
       "owner": "frontend/design-system",
-      "count": 1,
-      "sourceCount": 1
+      "count": 2,
+      "sourceCount": 2
     },
     {
       "file": "src/components/chatbot/ChatBotSessionStateRuntime.tsx",
@@ -6976,10 +6976,10 @@
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:10px",
       "disposition": "unresolved",
-      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
+      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior. Includes the mobile .mypage-season-mate-card gap; 10px sits between the 8 and 12 space steps.",
       "owner": "frontend/design-system",
-      "count": 4,
-      "sourceCount": 4
+      "count": 5,
+      "sourceCount": 5
     },
     {
       "file": "src/components/mypage/MyPageSeason.css",
@@ -12967,6 +12967,136 @@
       "value": "min-h-[528px]",
       "disposition": "intentional-exception",
       "reason": "Map-footprint lg height mirrors the live stadium map card (500px map + sm:p-3 padding + border-2 = 528px) so the fallback holds the same row; do not round sizes.",
+      "owner": "frontend/stadium",
+      "count": 1,
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/admin/AdminCoachAutoBriefOpsPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "pr-[5.75rem]",
+      "disposition": "intentional-exception",
+      "reason": "One-off lg right inset on the auto-brief gate explanation text; 92px has no space token. Revisit with the admin panel layout.",
+      "owner": "frontend/admin",
+      "count": 1,
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/admin/UsersAdminPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "w-[168px]",
+      "disposition": "intentional-exception",
+      "reason": "Fixed width of the native select in the users admin table; one-off control width with no token equivalent.",
+      "owner": "frontend/admin",
+      "count": 1,
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Mate.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "row-gap:6px",
+      "disposition": "intentional-exception",
+      "reason": "Mobile party card date row gap; 6px sits between the 4 and 8 space steps and is used once.",
+      "owner": "frontend/mate",
+      "count": 1,
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Mate.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "column-gap:2px",
+      "disposition": "intentional-exception",
+      "reason": "Mobile venue detail line gap between icon and text; below the smallest space token.",
+      "owner": "frontend/mate",
+      "count": 1,
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/mypage/Diary.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "min-height:88px",
+      "disposition": "intentional-exception",
+      "reason": "Minimum height of the diary photo-grid upload label; a component size, not a spacing step.",
+      "owner": "frontend/mypage",
+      "count": 1,
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/mypage/MyCheerPostsSection.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "marginTop:18px",
+      "disposition": "intentional-exception",
+      "reason": "One-off offset above the cheer posts load-more row; no space token matches 18px.",
+      "owner": "frontend/mypage",
+      "count": 1,
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Navbar.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "columnGap:2px",
+      "disposition": "intentional-exception",
+      "reason": "Mobile bottom tab bar inline geometry shared by Navbar and PublicNavbar. The style line is adjacent to lines changed in open PR #147, so it is kept as-is to avoid a merge conflict; revisit after that PR lands.",
+      "owner": "frontend/navigation",
+      "count": 1,
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Navbar.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "paddingInline:4px",
+      "disposition": "intentional-exception",
+      "reason": "Mobile bottom tab bar inline geometry shared by Navbar and PublicNavbar. The style line is adjacent to lines changed in open PR #147, so it is kept as-is to avoid a merge conflict; revisit after that PR lands.",
+      "owner": "frontend/navigation",
+      "count": 1,
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Navbar.tsx",
+      "rule": "arbitrary-typography-radius",
+      "value": "text-[0.65625rem]",
+      "disposition": "intentional-exception",
+      "reason": "Public and authenticated mobile tab labels intentionally share 10.5px compact chrome geometry (rem form of the existing text-[10.5px] exception).",
+      "owner": "frontend/navigation",
+      "count": 2,
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/PublicNavbar.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "columnGap:2px",
+      "disposition": "intentional-exception",
+      "reason": "Mobile bottom tab bar inline geometry shared by Navbar and PublicNavbar. The style line is adjacent to lines changed in open PR #147, so it is kept as-is to avoid a merge conflict; revisit after that PR lands.",
+      "owner": "frontend/navigation",
+      "count": 1,
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/PublicNavbar.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "paddingInline:4px",
+      "disposition": "intentional-exception",
+      "reason": "Mobile bottom tab bar inline geometry shared by Navbar and PublicNavbar. The style line is adjacent to lines changed in open PR #147, so it is kept as-is to avoid a merge conflict; revisit after that PR lands.",
+      "owner": "frontend/navigation",
+      "count": 1,
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/PublicNavbar.tsx",
+      "rule": "arbitrary-typography-radius",
+      "value": "text-[0.65625rem]",
+      "disposition": "intentional-exception",
+      "reason": "Public and authenticated mobile tab labels intentionally share 10.5px compact chrome geometry (rem form of the existing text-[10.5px] exception).",
+      "owner": "frontend/navigation",
+      "count": 2,
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/StadiumGuideRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "min-h-[86px]",
+      "disposition": "intentional-exception",
+      "reason": "Minimum height of the compact stadium guide category button (the full variant uses min-h-[108px]); a component size, not a spacing step.",
       "owner": "frontend/stadium",
       "count": 1,
       "sourceCount": 1

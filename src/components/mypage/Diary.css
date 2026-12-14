@@ -311,7 +311,7 @@
   border-color: var(--mp-hair) !important;
   border-radius: 12px !important;
   background: var(--mp-surface-hi) !important;
-  padding: 12px !important;
+  padding: var(--space-12) !important;
 }
 
 .mypage-season-root .diary-green-surface .diary-seat-panel > div:first-child {
@@ -627,7 +627,7 @@
   min-height: 88px;
   flex-direction: row;
   gap: var(--space-8);
-  padding: 12px;
+  padding: var(--space-12);
 }
 
 .mypage-season-root .diary-green-surface .diary-photo-grid > label svg {

@@ -36,10 +36,10 @@
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-8);
-  margin-bottom: 12px;
+  margin-bottom: var(--space-12);
   border: 1px solid var(--mp-danger-border);
-  border-radius: 12px;
-  padding: 12px;
+  border-radius: var(--radius-base);
+  padding: var(--space-12);
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
@@ -50,7 +50,7 @@
 
 @media (max-width: 1023px) {
   .mypage-account-panel {
-    padding: 12px;
+    padding: var(--space-12);
   }
 
   .mypage-account-panel .mypage-account-provider-layout,
@@ -81,7 +81,7 @@
   .mypage-account-provider-card,
   .mypage-account-session-card,
   .mypage-account-event-card {
-    padding: 12px;
+    padding: var(--space-12);
   }
 
   .mypage-account-panel .mypage-account-session-meta {
@@ -98,7 +98,7 @@
   .mypage-account-panel [data-testid^='account-settings-provider-'] {
     width: 100%;
     flex-direction: column;
-    padding-inline: 12px;
+    padding-inline: var(--space-12);
     word-break: keep-all;
     overflow-wrap: anywhere;
   }

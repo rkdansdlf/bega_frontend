@@ -469,7 +469,7 @@ export default function RetroLeaderboard({
                         display: 'flex',
                         flexDirection: 'column',
                         justifyContent: 'center',
-                        gap: '12px',
+                        gap: 'var(--space-12)',
                         padding: '24px 12px',
                         color: '#fff',
                         fontSize: 'var(--font-body-size)',
