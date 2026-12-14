@@ -250,3 +250,67 @@ test('bootstrap captures tokens and normalizes pathname on consecutive-slash rec
   assert.equal(literalWindow.__begaRecoveryToken, 'literal-backslash');
   assert.equal(replacedUrl, '/password/reset/confirm');
 });
+
+test('bootstrap handles matrix params, .html suffixes, dot segments, and case-insensitive TOKEN keys', async () => {
+  const script = await loadBootstrap();
+  const cases = [
+    {
+      href: 'https://frontend.test/password/reset/confirm?TOKEN=upper-query&redirect=%2Flogin',
+      expectedPathname: '/password/reset/confirm',
+      expectedSearch: '?redirect=%2Flogin',
+      expectedHash: '',
+      expectedToken: 'upper-query',
+    },
+    {
+      href: 'https://frontend.test/password/reset/confirm#TOKEN=upper-fragment&step=confirm',
+      expectedPathname: '/password/reset/confirm',
+      expectedSearch: '',
+      expectedHash: '#step=confirm',
+      expectedToken: 'upper-fragment',
+    },
+    {
+      href: 'https://frontend.test/password/reset/confirm;x=1?TOKEN=matrix-token&redirect=%2Fhome',
+      expectedPathname: '/password/reset/confirm',
+      expectedSearch: '?redirect=%2Fhome',
+      expectedHash: '',
+      expectedToken: 'matrix-token',
+    },
+    {
+      href: 'https://frontend.test/password/reset/confirm.html#Token=html-token',
+      expectedPathname: '/password/reset/confirm',
+      expectedSearch: '',
+      expectedHash: '',
+      expectedToken: 'html-token',
+    },
+    {
+      href: 'https://frontend.test/password/reset/confirm/index.html#TOKEN=index-html-token',
+      expectedPathname: '/password/reset/confirm',
+      expectedSearch: '',
+      expectedHash: '',
+      expectedToken: 'index-html-token',
+    },
+    {
+      href: 'https://frontend.test/account/deletion/recovery;x=1?TOKEN=recovery-upper&redirect=%2Fhome#TOKEN=recovery-frag&view=1',
+      expectedPathname: '/account/deletion/recovery',
+      expectedSearch: '?redirect=%2Fhome',
+      expectedHash: '#view=1',
+      expectedToken: 'recovery-frag',
+    },
+    {
+      href: 'https://frontend.test/account/deletion/recovery.html#TOKEN=recovery-html',
+      expectedPathname: '/account/deletion/recovery',
+      expectedSearch: '',
+      expectedHash: '',
+      expectedToken: 'recovery-html',
+    },
+  ];
+
+  for (const { href, expectedPathname, expectedSearch, expectedHash, expectedToken } of cases) {
+    const { window, replaceCount } = runBootstrap(script, href);
+    assert.equal(window.__begaRecoveryToken, expectedToken, href);
+    assert.equal(window.location.pathname, expectedPathname, href);
+    assert.equal(window.location.search, expectedSearch, href);
+    assert.equal(window.location.hash, expectedHash, href);
+    assert.equal(replaceCount, 1, href);
+  }
+});

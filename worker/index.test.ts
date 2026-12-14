@@ -635,12 +635,14 @@ test('canonical password reset documents (SPA fallback, with or without token) u
   )).text();
   assert.equal(html, '<html>spa</html>');
 
-  // Soft-404 for non-routable spellings (mixed case) still carries no-referrer.
+  // Variant spellings (mixed case) use the no-store canonicalization bridge with no-referrer instead of 404.
   const mixedCase = await worker.fetch(
     new Request('https://www.begabaseball.xyz/Password/Reset/Confirm', { headers: { accept: 'text/html' } }),
     resetAssets(),
   );
-  assert.equal(mixedCase.status, 404);
+  assert.equal(mixedCase.status, 200);
+  assert.equal(mixedCase.headers.get('location'), null);
+  assert.equal(mixedCase.headers.get('cache-control'), 'no-store');
   assert.equal(mixedCase.headers.get('referrer-policy'), 'no-referrer');
 
   const other = await worker.fetch(
@@ -863,5 +865,191 @@ test('consecutive-slash recovery paths enforce 405 on POST and no-referrer on to
       resetAssets(),
     );
     assert.equal(response.headers.get('referrer-policy'), 'no-referrer', url);
+  }
+});
+
+// --- R-1b regression: matrix params (;...), .html suffix, case-insensitive ?TOKEN= ---
+
+test('R-1b: matrix params, .html suffix, and uppercase ?TOKEN= never leak tokens in non-canonical 301 Location', async () => {
+  const cases = [
+    { path: '/password/reset/confirm;x=1', queryKey: 'token', canonicalPath: '/password/reset/confirm' },
+    { path: '/password;a=1/reset;b=2/confirm;jsessionid=1', queryKey: 'token', canonicalPath: '/password/reset/confirm' },
+    { path: '/password/reset/confirm%3Bx=1', queryKey: 'token', canonicalPath: '/password/reset/confirm' },
+    { path: '/password/foo/..;x=1/reset/confirm', queryKey: 'token', canonicalPath: '/password/reset/confirm' },
+    { path: '/password/reset/confirm.html', queryKey: 'token', canonicalPath: '/password/reset/confirm' },
+    { path: '/password/reset/confirm.HTML', queryKey: 'token', canonicalPath: '/password/reset/confirm' },
+    { path: '/password/reset/confirm/index.html', queryKey: 'token', canonicalPath: '/password/reset/confirm' },
+    { path: '/password/reset/confirm.html;x=1', queryKey: 'token', canonicalPath: '/password/reset/confirm' },
+    { path: '/password/reset/confirm;x=1.html', queryKey: 'token', canonicalPath: '/password/reset/confirm' },
+    { path: '/password/reset/confirm', queryKey: 'TOKEN', canonicalPath: '/password/reset/confirm' },
+    { path: '/password/reset/confirm', queryKey: 'Token', canonicalPath: '/password/reset/confirm' },
+    { path: '/password/reset/confirm;x=1', queryKey: 'TOKEN', canonicalPath: '/password/reset/confirm' },
+    { path: '/password/reset/confirm.html', queryKey: 'TOKEN', canonicalPath: '/password/reset/confirm' },
+    { path: '/account/deletion/recovery;x=1', queryKey: 'token', canonicalPath: '/account/deletion/recovery' },
+    { path: '/account/deletion/recovery.html', queryKey: 'token', canonicalPath: '/account/deletion/recovery' },
+    { path: '/account/deletion/recovery/index.html', queryKey: 'token', canonicalPath: '/account/deletion/recovery' },
+    { path: '/account/deletion/recovery', queryKey: 'TOKEN', canonicalPath: '/account/deletion/recovery' },
+    { path: '/account/deletion/recovery;x=1', queryKey: 'TOKEN', canonicalPath: '/account/deletion/recovery' },
+  ];
+
+  for (const origin of ['https://begabaseball.xyz', 'http://begabaseball.xyz', 'http://www.begabaseball.xyz']) {
+    for (const { path, queryKey, canonicalPath } of cases) {
+      for (const method of ['GET', 'HEAD']) {
+        const counter = { count: 0 };
+        const requestUrl = `${origin}${path}?${queryKey}=${RESET_TOKEN}&redirect=%2Fhome`;
+        const response = await worker.fetch(
+          new Request(requestUrl, { method, headers: { accept: 'text/html' } }),
+          resetAssets(counter),
+        );
+        const label = `${method} ${requestUrl}`;
+        assert.equal(response.status, 200, label);
+        assert.equal(response.headers.get('location'), null, label);
+        assert.equal(response.headers.get('cache-control'), 'no-store', label);
+        assert.equal(response.headers.get('referrer-policy'), 'no-referrer', label);
+        assert.equal(counter.count, 0, label);
+        const body = await response.text();
+        for (const [, value] of response.headers) {
+          assert.equal(value.includes(RESET_TOKEN), false, label);
+        }
+        assert.equal(body.includes(RESET_TOKEN), false, label);
+
+        if (method === 'GET') {
+          const script = body.match(/<script nonce="[a-f0-9]+">([\s\S]*?)<\/script>/)?.[1];
+          assert.ok(script, label);
+          const destinations: string[] = [];
+          runInNewContext(script, {
+            location: { href: requestUrl, replace: (destination: string) => destinations.push(destination) },
+            URL,
+            URLSearchParams,
+          });
+          const destination = new URL(destinations[0]);
+          assert.equal(destination.origin, 'https://www.begabaseball.xyz', label);
+          assert.equal(destination.pathname, canonicalPath, label);
+          assert.equal(destination.search, '?redirect=%2Fhome', label);
+          assert.equal(destination.hash, `#token=${RESET_TOKEN}`, label);
+        }
+      }
+    }
+  }
+});
+
+test('R-1b: matrix param, .html, and uppercase ?TOKEN= variants enforce 405 on POST', async () => {
+  const resetPaths = [
+    '/password/reset/confirm;x=1',
+    '/password/reset/confirm.html',
+    '/password/reset/confirm/index.html',
+    '/password/reset/confirm.html;x=1',
+    '/password/reset/confirm',
+  ];
+  for (const origin of ['https://begabaseball.xyz', 'http://www.begabaseball.xyz', 'https://www.begabaseball.xyz']) {
+    for (const path of resetPaths) {
+      for (const query of ['', `?token=${RESET_TOKEN}`, `?TOKEN=${RESET_TOKEN}`]) {
+        const counter = { count: 0 };
+        const response = await worker.fetch(
+          new Request(`${origin}${path}${query}`, { method: 'POST', body: `token=${RESET_TOKEN}` }),
+          resetAssets(counter),
+        );
+        const label = `POST ${origin}${path}${query}`;
+        assert.equal(response.status, 405, label);
+        assert.equal(response.headers.get('allow'), 'GET, HEAD', label);
+        assert.equal(response.headers.get('cache-control'), 'no-store', label);
+        assert.equal(response.headers.get('referrer-policy'), 'no-referrer', label);
+        assert.equal(counter.count, 0, label);
+        await assertNoResetToken(response);
+      }
+    }
+
+    for (const path of [
+      '/account/deletion/recovery;x=1',
+      '/account/deletion/recovery.html',
+      '/account/deletion/recovery/index.html',
+      '/account/deletion/recovery',
+    ]) {
+      for (const query of [`?token=${RESET_TOKEN}`, `?TOKEN=${RESET_TOKEN}`]) {
+        const counter = { count: 0 };
+        const response = await worker.fetch(
+          new Request(`${origin}${path}${query}`, { method: 'POST' }),
+          resetAssets(counter),
+        );
+        const label = `POST ${origin}${path}${query}`;
+        assert.equal(response.status, 405, label);
+        assert.equal(response.headers.get('allow'), 'GET, HEAD', label);
+        assert.equal(response.headers.get('cache-control'), 'no-store', label);
+        assert.equal(response.headers.get('referrer-policy'), 'no-referrer', label);
+        assert.equal(counter.count, 0, label);
+        await assertNoResetToken(response);
+      }
+    }
+  }
+});
+
+// --- R-2b regression: www fragment-only variant paths never 404 and preserve fragment to canonical SPA ---
+
+test('R-2b: www fragment-only variant paths bridge cleanly to canonical SPA while preserving fragment and no-referrer', async () => {
+  const cases = [
+    { path: '//password/reset/confirm', hash: `#token=${RESET_TOKEN}`, canonicalPath: '/password/reset/confirm' },
+    { path: '/Password/Reset/Confirm', hash: `#token=${RESET_TOKEN}`, canonicalPath: '/password/reset/confirm' },
+    { path: '/password%2Freset%2Fconfirm', hash: `#token=${RESET_TOKEN}`, canonicalPath: '/password/reset/confirm' },
+    { path: '/password%5Creset%5Cconfirm', hash: `#token=${RESET_TOKEN}`, canonicalPath: '/password/reset/confirm' },
+    { path: '/password/reset/confirm;x=1', hash: `#token=${RESET_TOKEN}`, canonicalPath: '/password/reset/confirm' },
+    { path: '/password/reset/confirm.html', hash: `#token=${RESET_TOKEN}`, canonicalPath: '/password/reset/confirm' },
+    { path: '/password/reset/confirm/index.html', hash: `#token=${RESET_TOKEN}`, canonicalPath: '/password/reset/confirm' },
+    { path: '/password/reset/confirm.html', hash: '', canonicalPath: '/password/reset/confirm' },
+    { path: '//password/reset/confirm', hash: `#TOKEN=${RESET_TOKEN}&step=confirm`, canonicalPath: '/password/reset/confirm' },
+    { path: '//account/deletion/recovery', hash: `#token=${RESET_TOKEN}`, canonicalPath: '/account/deletion/recovery' },
+    { path: '/Account/Deletion/Recovery', hash: `#token=${RESET_TOKEN}`, canonicalPath: '/account/deletion/recovery' },
+    { path: '/account%2Fdeletion%2Frecovery', hash: `#token=${RESET_TOKEN}`, canonicalPath: '/account/deletion/recovery' },
+    { path: '/account%5Cdeletion%5Crecovery', hash: `#token=${RESET_TOKEN}`, canonicalPath: '/account/deletion/recovery' },
+    { path: '/account/deletion/recovery;x=1', hash: `#token=${RESET_TOKEN}`, canonicalPath: '/account/deletion/recovery' },
+    { path: '/account/deletion/recovery.html', hash: `#TOKEN=${RESET_TOKEN}&view=1`, canonicalPath: '/account/deletion/recovery' },
+    { path: '/account/deletion/recovery.html', hash: '', canonicalPath: '/account/deletion/recovery' },
+  ];
+
+  for (const { path, hash, canonicalPath } of cases) {
+    const counter = { count: 0 };
+    const requestUrl = `https://www.begabaseball.xyz${path}`;
+    const response = await worker.fetch(
+      new Request(requestUrl, { headers: { accept: 'text/html,application/xhtml+xml' } }),
+      resetAssets(counter),
+    );
+    const label = `${requestUrl}${hash}`;
+    assert.equal(response.status, 200, label);
+    assert.equal(response.headers.get('location'), null, label);
+    assert.equal(response.headers.get('cache-control'), 'no-store', label);
+    assert.equal(response.headers.get('referrer-policy'), 'no-referrer', label);
+    assert.equal(counter.count, 0, label);
+
+    const html = await response.text();
+    const script = html.match(/<script nonce="[a-f0-9]+">([\s\S]*?)<\/script>/)?.[1];
+    assert.ok(script, label);
+
+    const destinations: string[] = [];
+    runInNewContext(script, {
+      location: { href: `${requestUrl}${hash}`, replace: (destination: string) => destinations.push(destination) },
+      URL,
+      URLSearchParams,
+    });
+    const destination = new URL(destinations[0]);
+    assert.equal(destination.origin, 'https://www.begabaseball.xyz', label);
+    assert.equal(destination.pathname, canonicalPath, label);
+    assert.equal(destination.search, '', label);
+    if (hash) {
+      const fragmentParams = new URLSearchParams(destination.hash.slice(1));
+      assert.equal(fragmentParams.get('token'), RESET_TOKEN, label);
+      assert.equal(fragmentParams.has('TOKEN'), false, label);
+    } else {
+      assert.equal(destination.hash, '', label);
+    }
+
+    // Follow-up GET on the canonical destination serves the SPA document with no-referrer.
+    const spaResponse = await worker.fetch(
+      new Request(`${destination.origin}${destination.pathname}`, {
+        headers: { accept: 'text/html,application/xhtml+xml' },
+      }),
+      resetAssets(),
+    );
+    assert.equal(spaResponse.status, 200, `spa follow-up ${label}`);
+    assert.equal(spaResponse.headers.get('referrer-policy'), 'no-referrer', `spa follow-up ${label}`);
+    assert.equal(await spaResponse.text(), '<html>spa</html>', `spa follow-up ${label}`);
   }
 });

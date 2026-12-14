@@ -34,13 +34,21 @@ const RECOVERY_PATHS = new Set([RESET_CONFIRM_PATH, '/account/deletion/recovery'
 
 function getCanonicalRecoveryPath(pathname: string): string | null {
   const segments: string[] = [];
-  for (const seg of pathname.replace(/%[0-7][0-9a-f]/gi, decodeURIComponent).replace(/\\/g, '/').split('/')) {
+  for (const raw of pathname.replace(/%[0-7][0-9a-f]/gi, decodeURIComponent).replace(/\\/g, '/').split('/')) {
+    const seg = raw.split(';', 1)[0];
     if (!seg || seg === '.') continue;
     if (seg === '..') segments.pop();
     else segments.push(seg);
   }
-  const normalized = `/${segments.join('/')}`.toLowerCase();
+  const normalized = `/${segments.join('/')}`.toLowerCase().replace(/(?:\/index)?\.html$/, '');
   return RECOVERY_PATHS.has(normalized) ? normalized : null;
+}
+
+function hasTokenParam(search: string): boolean {
+  for (const [k] of new URLSearchParams(search)) {
+    if (k.toLowerCase() === 'token') return true;
+  }
+  return false;
 }
 
 // Token-bearing links (account deletion recovery, password reset confirmation) share the same
@@ -50,7 +58,7 @@ function buildRecoveryCanonicalizationPage(method: string, canonicalPath: string
     crypto.getRandomValues(new Uint8Array(16)),
     (b) => b.toString(16).padStart(2, '0'),
   ).join('');
-  const script = `(()=>{const u=new URL(location.href),q=new URLSearchParams(u.search),pick=(p)=>p.getAll('token').find((v)=>v.trim())??null,qt=pick(q),h=u.hash.slice(1),parts=h?h.split('&'):[],t=pick(new URLSearchParams(h))??qt,tp=t===null?null:new URLSearchParams([['token',t]]).toString(),out=[];q.delete('token');let w=false;for(const p of parts){if(new URLSearchParams(p).has('token')){if(!w&&tp!==null){out.push(tp);w=true;}}else out.push(p);}if(!w&&tp!==null)out.push(tp);u.hash=out.join('&');u.pathname='${canonicalPath}';u.search=q.toString();u.protocol='https:';u.hostname='${CANONICAL_HOST}';location.replace(u.toString());})();`;
+  const script = `(()=>{const u=new URL(location.href),q=new URLSearchParams(u.search),isT=(k)=>k.toLowerCase()==='token',pick=(p)=>{for(const[k,v]of p)if(isT(k)&&v.trim())return v;return null;},qt=pick(q),h=u.hash.slice(1),parts=h?h.split('&'):[],t=pick(new URLSearchParams(h))??qt,tp=t===null?null:new URLSearchParams([['token',t]]).toString(),out=[];for(const k of[...q.keys()])if(isT(k))q.delete(k);let w=false;for(const p of parts){if([...new URLSearchParams(p).keys()].some(isT)){if(!w&&tp!==null){out.push(tp);w=true;}}else out.push(p);}if(!w&&tp!==null)out.push(tp);u.hash=out.join('&');u.pathname='${canonicalPath}';u.search=q.toString();u.protocol='https:';u.hostname='${CANONICAL_HOST}';location.replace(u.toString());})();`;
   const headers = new Headers({
     'Cache-Control': 'no-store',
     'Content-Security-Policy': `default-src 'none'; script-src 'nonce-${nonce}'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`,
@@ -161,10 +169,14 @@ export default {
       return rejectTokenBearingRecoveryMethod();
     }
 
-    if (isRecovery && new URLSearchParams(url.search).has('token')) {
+    if (isRecovery && hasTokenParam(url.search)) {
       return isRead
         ? buildRecoveryCanonicalizationPage(request.method, recoveryPath)
         : rejectTokenBearingRecoveryMethod();
+    }
+
+    if (isRead && isRecovery && pathname !== recoveryPath) {
+      return buildRecoveryCanonicalizationPage(request.method, recoveryPath);
     }
 
     if (shouldRedirectToCanonicalOrigin(url)) {
@@ -182,7 +194,7 @@ export default {
 
     // Soft-404 fix: unknown HTML navigations must not fall through to index.html (200).
     if (isHtmlNavigation(request) && !isKnownSpaRoute(pathname)) {
-      return protectRecoveryReferrer(isRead, isRecovery, buildNotFoundResponse(request));
+      return buildNotFoundResponse(request);
     }
 
     // Stadium details: only prerendered (known) ids get 200; everything else is a hard 404.
