@@ -127,25 +127,106 @@ test('an aborted queued Web Lock never runs the refresh operation', async (t) =>
   assert.equal(operationCalled, false);
 });
 
-test('browser refresh fails closed when Web Locks are unavailable', async (t) => {
+const withoutWebLocks = (t: { after: (fn: () => void) => void }) => {
   const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
   const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
   Object.defineProperty(globalThis, 'navigator', { configurable: true, value: {} });
   Object.defineProperty(globalThis, 'window', { configurable: true, value: {} });
   t.after(() => {
     if (originalNavigator) Object.defineProperty(globalThis, 'navigator', originalNavigator);
-    else {
-      // @ts-expect-error test cleanup
-      delete globalThis.navigator;
-    }
+    else Reflect.deleteProperty(globalThis, 'navigator');
     if (originalWindow) Object.defineProperty(globalThis, 'window', originalWindow);
-    else {
-      // @ts-expect-error test cleanup
-      delete globalThis.window;
-    }
+    else Reflect.deleteProperty(globalThis, 'window');
+  });
+};
+
+test('browser refresh still runs, serialized in-page, when Web Locks are unavailable', async (t) => {
+  withoutWebLocks(t);
+
+  const events: string[] = [];
+  let releaseFirst: (() => void) | undefined;
+  let markFirstStarted: (() => void) | undefined;
+  const firstStarted = new Promise<void>((resolve) => { markFirstStarted = resolve; });
+  const first = withAuthReissueLock(async () => {
+    events.push('first-started');
+    markFirstStarted?.();
+    await new Promise<void>((resolve) => { releaseFirst = resolve; });
+    events.push('first-finished');
+    return 'first';
+  });
+  await firstStarted;
+  const second = withAuthReissueLock(async () => {
+    events.push('second-started');
+    return 'second';
+  });
+  await new Promise<void>((resolve) => setImmediate(resolve));
+  assert.deepEqual(events, ['first-started']);
+
+  releaseFirst?.();
+  assert.deepEqual(await Promise.all([first, second]), ['first', 'second']);
+  assert.deepEqual(events, ['first-started', 'first-finished', 'second-started']);
+});
+
+test('without Web Locks a failed operation does not block the next one', async (t) => {
+  withoutWebLocks(t);
+
+  await assert.rejects(withAuthReissueLock(async () => { throw new Error('boom'); }), /boom/);
+  assert.equal(await withAuthReissueLock(async () => 'next'), 'next');
+});
+
+test('without Web Locks an aborted waiter never runs and never lets operations overlap', async (t) => {
+  withoutWebLocks(t);
+
+  let releaseFirst: (() => void) | undefined;
+  let markFirstStarted: (() => void) | undefined;
+  const firstStarted = new Promise<void>((resolve) => { markFirstStarted = resolve; });
+  let active = 0;
+  let maxActive = 0;
+  const track = async (body: () => Promise<void>) => {
+    active += 1;
+    maxActive = Math.max(maxActive, active);
+    try { await body(); } finally { active -= 1; }
+  };
+
+  const first = withAuthReissueLock(() => track(async () => {
+    markFirstStarted?.();
+    await new Promise<void>((resolve) => { releaseFirst = resolve; });
+  }));
+  await firstStarted;
+
+  const controller = new AbortController();
+  let abortedRan = false;
+  const aborted = withAuthReissueLock(async () => { abortedRan = true; }, controller.signal);
+  let thirdRan = false;
+  const third = withAuthReissueLock(() => track(async () => { thirdRan = true; }));
+
+  controller.abort(new DOMException('No waiters remain', 'AbortError'));
+  await assert.rejects(aborted, { name: 'AbortError' });
+  await new Promise<void>((resolve) => setImmediate(resolve));
+  assert.equal(thirdRan, false, 'third waits for the first even though the middle waiter aborted');
+
+  releaseFirst?.();
+  await Promise.all([first, third]);
+  assert.equal(abortedRan, false);
+  assert.equal(thirdRan, true);
+  assert.equal(maxActive, 1);
+
+  const preAborted = new AbortController();
+  preAborted.abort(new DOMException('already', 'AbortError'));
+  await assert.rejects(withAuthReissueLock(async () => 'x', preAborted.signal), { name: 'AbortError' });
+});
+
+test('server-side rendering without window or navigator runs the operation directly', async (t) => {
+  const originalNavigator = Object.getOwnPropertyDescriptor(globalThis, 'navigator');
+  const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  Reflect.deleteProperty(globalThis, 'navigator');
+  Reflect.deleteProperty(globalThis, 'window');
+  t.after(() => {
+    if (originalNavigator) Object.defineProperty(globalThis, 'navigator', originalNavigator);
+    if (originalWindow) Object.defineProperty(globalThis, 'window', originalWindow);
   });
 
-  assert.throws(() => withAuthReissueLock(async () => true), /Web Locks/);
+  assert.equal(await withAuthReissueLock(async () => 'ssr'), 'ssr');
 });
 
 test('shared refresh marker blocks another tab after an uncertain result and clears on a fresh login', (t) => {
