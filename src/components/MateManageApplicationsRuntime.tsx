@@ -246,7 +246,7 @@ export default function MateManageApplicationsRuntime({
                   data-testid={`mate-manage-application-approve-${app.id}`}
                   onClick={() => onApprove(app.id)}
                   disabled={isProcessingAny || isPartyFull}
-                  style={{ minHeight: 44 }}
+                  style={{ minHeight: 'var(--touch-target-min)' }}
                   className="flex-1 bg-primary text-white"
                 >
                   <MateCheckCircleIcon className="mr-2 h-4 w-4" />
@@ -257,7 +257,7 @@ export default function MateManageApplicationsRuntime({
                   onClick={() => onReject(app.id)}
                   disabled={isProcessingAny}
                   variant="outline"
-                  style={{ minHeight: 44 }}
+                  style={{ minHeight: 'var(--touch-target-min)' }}
                   className="flex-1 border-red-200 text-red-600 hover:text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:text-red-300 dark:hover:bg-red-950/30"
                 >
                   <MateXCircleIcon className="mr-2 h-4 w-4" />
@@ -267,7 +267,7 @@ export default function MateManageApplicationsRuntime({
               </>
             ) : tabKey === 'approved' ? (
               <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-                <Button data-testid="mate-manage-application-chat" onClick={onOpenChat} style={{ minHeight: 44 }} className="flex-1 bg-primary text-white">
+                <Button data-testid="mate-manage-application-chat" onClick={onOpenChat} style={{ minHeight: 'var(--touch-target-min)' }} className="flex-1 bg-primary text-white">
                   <MateMessageSquareIcon className="mr-2 h-4 w-4" />
                   채팅방 입장
                 </Button>
@@ -275,7 +275,7 @@ export default function MateManageApplicationsRuntime({
                   data-testid="mate-manage-application-checkin"
                   onClick={onOpenCheckIn}
                   variant="outline"
-                  style={{ minHeight: 44 }}
+                  style={{ minHeight: 'var(--touch-target-min)' }}
                   className="flex-1 border-violet-300 text-violet-700 hover:bg-violet-50 dark:border-violet-900 dark:text-violet-300 dark:hover:bg-violet-950/30"
                 >
                   <MateArrowRightCircleIcon className="mr-2 h-4 w-4" />
@@ -334,7 +334,7 @@ export default function MateManageApplicationsRuntime({
                 data-testid={`mate-manage-applications-tab-${tab.key}`}
                 onClick={() => onSelectApplicationTab(tab.key)}
                 aria-pressed={isActive}
-                style={{ minHeight: 44 }}
+                style={{ minHeight: 'var(--touch-target-min)' }}
                 className={cn(
                   'rounded-lg px-2 py-2 text-body font-semibold transition-colors',
                   isActive
