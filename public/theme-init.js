@@ -1,9 +1,12 @@
 (function () {
+  const normalizePathname = (pathname) => {
+    let decoded;
+    try { decoded = decodeURIComponent(pathname); } catch { decoded = pathname; }
+    return decoded.replace(/\\/g, '/').replace(/\/{2,}/g, '/');
+  };
   const recoveryPath = {
     test(pathname) {
-      let decoded;
-      try { decoded = decodeURIComponent(pathname); } catch { decoded = pathname; }
-      return /^\/account\/deletion\/recovery\/*$/i.test(decoded);
+      return /^\/account\/deletion\/recovery\/?$/i.test(normalizePathname(pathname));
     },
   };
   const firstNonEmptyToken = (params) => {
@@ -14,11 +17,7 @@
   };
   const selectRecoveryToken = (fragment, query) =>
     firstNonEmptyToken(fragment) || firstNonEmptyToken(query);
-  const passwordResetPath = (pathname) => {
-    let decoded;
-    try { decoded = decodeURIComponent(pathname); } catch { decoded = pathname; }
-    return /^\/password\/reset\/confirm\/*$/i.test(decoded);
-  };
+  const passwordResetPath = (pathname) => /^\/password\/reset\/confirm\/?$/i.test(normalizePathname(pathname));
   if (passwordResetPath(window.location.pathname)) {
     const query = new URLSearchParams(window.location.search);
     const fragment = new URLSearchParams(window.location.hash.slice(1));
@@ -31,7 +30,7 @@
       window.history.replaceState(
         window.history.state,
         '',
-        window.location.pathname + (remainingQuery ? '?' + remainingQuery : '') + (remainingFragment ? '#' + remainingFragment : ''),
+        normalizePathname(window.location.pathname) + (remainingQuery ? '?' + remainingQuery : '') + (remainingFragment ? '#' + remainingFragment : ''),
       );
       const handlePasswordResetTokenEvent = (event) => {
         const detail = event && event.detail;
@@ -103,7 +102,7 @@
       window.history.replaceState(
         window.history.state,
         '',
-        window.location.pathname + (remaining ? '?' + remaining : '') + hash,
+        normalizePathname(window.location.pathname) + (remaining ? '?' + remaining : '') + hash,
       );
     }
   }

@@ -29,66 +29,33 @@ function shouldRedirectToCanonicalOrigin(url: URL): boolean {
     || (hostname === CANONICAL_HOST && url.protocol !== 'https:');
 }
 
-function decodePathname(pathname: string): string {
-  try { return decodeURIComponent(pathname); } catch { return pathname; }
-}
+const RESET_CONFIRM_PATH = '/password/reset/confirm';
+const RECOVERY_PATHS = new Set([RESET_CONFIRM_PATH, '/account/deletion/recovery']);
 
-function isPasswordResetConfirmPath(pathname: string): boolean {
-  return /^\/password\/reset\/confirm\/*$/i.test(decodePathname(pathname));
+function getCanonicalRecoveryPath(pathname: string): string | null {
+  const segments: string[] = [];
+  for (const seg of pathname.replace(/%[0-7][0-9a-f]/gi, decodeURIComponent).replace(/\\/g, '/').split('/')) {
+    if (!seg || seg === '.') continue;
+    if (seg === '..') segments.pop();
+    else segments.push(seg);
+  }
+  const normalized = `/${segments.join('/')}`.toLowerCase();
+  return RECOVERY_PATHS.has(normalized) ? normalized : null;
 }
 
 // Token-bearing links (account deletion recovery, password reset confirmation) share the same
 // protections: query tokens are bridged into the fragment, never redirected, and no-referrer.
-function isRecoveryPath(pathname: string): boolean {
-  return /^\/account\/deletion\/recovery\/*$/i.test(decodePathname(pathname))
-    || isPasswordResetConfirmPath(pathname);
-}
-
-function buildRecoveryCanonicalizationPage(method: string): Response {
-  const nonceBytes = crypto.getRandomValues(new Uint8Array(16));
-  const nonce = Array.from(nonceBytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
-  const script = `(() => {
-    const target = new URL(location.href);
-    const query = new URLSearchParams(target.search);
-    const queryToken = query.getAll('token').find((token) => token.trim().length > 0) ?? null;
-    query.delete('token');
-    const fragmentText = target.hash.slice(1);
-    const fragment = new URLSearchParams(fragmentText);
-    const fragmentParts = fragmentText ? fragmentText.split('&') : [];
-    const fragmentHasToken = fragmentParts.some((part) => new URLSearchParams(part).has('token'));
-    const fragmentToken = fragment.getAll('token').find((token) => token.trim().length > 0) ?? null;
-    const recoveryToken = fragmentToken ?? queryToken;
-    if (fragmentHasToken) {
-      const tokenFragment = recoveryToken === null
-        ? null
-        : new URLSearchParams([['token', recoveryToken]]).toString();
-      const preservedParts = [];
-      let tokenWritten = false;
-      for (const part of fragmentParts) {
-        if (new URLSearchParams(part).has('token')) {
-          if (!tokenWritten && tokenFragment !== null) {
-            preservedParts.push(tokenFragment);
-            tokenWritten = true;
-          }
-        } else {
-          preservedParts.push(part);
-        }
-      }
-      if (!tokenWritten && tokenFragment !== null) preservedParts.push(tokenFragment);
-      target.hash = preservedParts.join('&');
-    } else if (recoveryToken !== null) {
-      const tokenFragment = new URLSearchParams([['token', recoveryToken]]).toString();
-      target.hash = fragmentText ? fragmentText + '&' + tokenFragment : tokenFragment;
-    }
-    target.search = query.toString();
-    target.protocol = 'https:';
-    target.hostname = '${CANONICAL_HOST}';
-    location.replace(target.toString());
-  })();`;
+function buildRecoveryCanonicalizationPage(method: string, canonicalPath: string): Response {
+  const nonce = Array.from(
+    crypto.getRandomValues(new Uint8Array(16)),
+    (b) => b.toString(16).padStart(2, '0'),
+  ).join('');
+  const script = `(()=>{const u=new URL(location.href),q=new URLSearchParams(u.search),pick=(p)=>p.getAll('token').find((v)=>v.trim())??null,qt=pick(q),h=u.hash.slice(1),parts=h?h.split('&'):[],t=pick(new URLSearchParams(h))??qt,tp=t===null?null:new URLSearchParams([['token',t]]).toString(),out=[];q.delete('token');let w=false;for(const p of parts){if(new URLSearchParams(p).has('token')){if(!w&&tp!==null){out.push(tp);w=true;}}else out.push(p);}if(!w&&tp!==null)out.push(tp);u.hash=out.join('&');u.pathname='${canonicalPath}';u.search=q.toString();u.protocol='https:';u.hostname='${CANONICAL_HOST}';location.replace(u.toString());})();`;
   const headers = new Headers({
     'Cache-Control': 'no-store',
     'Content-Security-Policy': `default-src 'none'; script-src 'nonce-${nonce}'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`,
     'Content-Type': 'text/html; charset=utf-8',
+    'Referrer-Policy': 'no-referrer',
     'X-Content-Type-Options': 'nosniff',
   });
   const body = method === 'HEAD'
@@ -108,9 +75,8 @@ function isApiPath(pathname: string): boolean {
   return pathname === '/api' || pathname.startsWith('/api/');
 }
 
-function protectRecoveryReferrer(request: Request, pathname: string, response: Response): Response {
-  if (request.method !== 'GET' && request.method !== 'HEAD') return response;
-  if (!isRecoveryPath(pathname)) return response;
+function protectRecoveryReferrer(isRead: boolean, isRecovery: boolean, response: Response): Response {
+  if (!isRead || !isRecovery) return response;
   const headers = new Headers(response.headers);
   headers.set('Referrer-Policy', 'no-referrer');
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
@@ -186,28 +152,23 @@ export default {
       return new Response(null, { status: 404 });
     }
 
-    const isReadMethod = request.method === 'GET' || request.method === 'HEAD';
+    const isRead = request.method === 'GET' || request.method === 'HEAD';
+    const recoveryPath = getCanonicalRecoveryPath(url.pathname);
+    const isRecovery = recoveryPath !== null;
     // The password reset confirmation page is only ever read; reject other methods before the
     // canonical redirect so a token can never ride a POST -> GET redirect, token or not.
-    if (!isReadMethod && isPasswordResetConfirmPath(url.pathname)) {
+    if (!isRead && recoveryPath === RESET_CONFIRM_PATH) {
       return rejectTokenBearingRecoveryMethod();
     }
 
-    const queryHasRecoveryToken = isRecoveryPath(url.pathname)
-      && new URLSearchParams(url.search).has('token');
-    if (queryHasRecoveryToken) {
-      if (!isReadMethod) {
-        return rejectTokenBearingRecoveryMethod();
-      }
-      return protectRecoveryReferrer(
-        request,
-        url.pathname,
-        buildRecoveryCanonicalizationPage(request.method),
-      );
+    if (isRecovery && new URLSearchParams(url.search).has('token')) {
+      return isRead
+        ? buildRecoveryCanonicalizationPage(request.method, recoveryPath)
+        : rejectTokenBearingRecoveryMethod();
     }
 
     if (shouldRedirectToCanonicalOrigin(url)) {
-      return protectRecoveryReferrer(request, url.pathname, buildCanonicalRedirect(url));
+      return protectRecoveryReferrer(isRead, isRecovery, buildCanonicalRedirect(url));
     }
 
     if (isApiPath(pathname)) {
@@ -221,7 +182,7 @@ export default {
 
     // Soft-404 fix: unknown HTML navigations must not fall through to index.html (200).
     if (isHtmlNavigation(request) && !isKnownSpaRoute(pathname)) {
-      return protectRecoveryReferrer(request, url.pathname, buildNotFoundResponse(request));
+      return protectRecoveryReferrer(isRead, isRecovery, buildNotFoundResponse(request));
     }
 
     // Stadium details: only prerendered (known) ids get 200; everything else is a hard 404.
@@ -233,7 +194,7 @@ export default {
       return prerendered.status === 404 ? buildNotFoundResponse(request) : prerendered;
     }
 
-    return protectRecoveryReferrer(request, url.pathname, await serveSpaAsset(request, env));
+    return protectRecoveryReferrer(isRead, isRecovery, await serveSpaAsset(request, env));
   },
 };
 

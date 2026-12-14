@@ -1,8 +1,9 @@
 (function () {
   var path = window.location.pathname;
   try { path = decodeURIComponent(path); } catch (_) { /* Keep the encoded path for the exact route check. */ }
-  var isAccountDeletionRecovery = /^\/(?:api\/auth\/)?account\/deletion\/recovery(?:\/info)?\/*$/i.test(path);
-  var isPasswordResetConfirmation = /^\/password\/reset\/confirm\/*$/i.test(path);
+  var normalizedPath = path.replace(/\\/g, '/').replace(/\/{2,}/g, '/');
+  var isAccountDeletionRecovery = /^\/(?:api\/auth\/)?account\/deletion\/recovery(?:\/info)?\/?$/i.test(normalizedPath);
+  var isPasswordResetConfirmation = /^\/password\/reset\/confirm\/?$/i.test(normalizedPath);
   if (!isAccountDeletionRecovery && !isPasswordResetConfirmation) return;
 
   var query = new URLSearchParams(window.location.search);
@@ -29,7 +30,7 @@
 
   var remainingQuery = query.toString();
   var remainingFragment = fragment.toString();
-  var safeUrl = window.location.pathname
+  var safeUrl = normalizedPath
     + (remainingQuery ? '?' + remainingQuery : '')
     + (remainingFragment ? '#' + remainingFragment : '');
   window.history.replaceState(window.history.state, '', safeUrl);
