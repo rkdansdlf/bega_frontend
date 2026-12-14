@@ -50,7 +50,7 @@ export default function MateChatComposerPanel({
 
   return (
     <div data-testid="mate-chat-composer-panel" className="min-w-0 max-w-full overflow-x-clip">
-      <Card className={`mt-4 min-w-0 max-w-full p-[12px] ${mateSectionCardClass} sm:p-4`}>
+      <Card className={`mt-4 min-w-0 max-w-full p-3 ${mateSectionCardClass} sm:p-4`}>
         {imagePreviewUrl && (
           <div className="relative mb-3 h-24 w-24 overflow-hidden rounded-xl border border-gray-200 bg-gray-100 dark:border-border dark:bg-secondary/80">
             {previewLoadFailed ? (
@@ -94,7 +94,7 @@ export default function MateChatComposerPanel({
           </div>
         )}
 
-        <form onSubmit={onSubmit} className="flex min-w-0 items-end gap-[8px] max-[360px]:flex-col max-[360px]:items-stretch">
+        <form onSubmit={onSubmit} className="flex min-w-0 items-end gap-2 max-[360px]:flex-col max-[360px]:items-stretch">
           <input
             id={chatImageInputId}
             type="file"
@@ -115,7 +115,7 @@ export default function MateChatComposerPanel({
             size="icon"
             disabled={isUploadingImage}
             onClick={onOpenImagePicker}
-            className="h-[44px] min-h-[44px] w-[44px] min-w-[44px] shrink-0 max-[360px]:self-start"
+            className="h-11 min-h-11 w-11 min-w-11 shrink-0 max-[360px]:self-start"
             aria-label="이미지 업로드"
           >
             <MateImageIcon className="h-4 w-4" />
@@ -125,7 +125,7 @@ export default function MateChatComposerPanel({
             value={messageText}
             onChange={(event) => onMessageTextChange(event.target.value)}
             placeholder={isConnected ? '메시지를 입력하세요...' : '재연결 중이어도 보낼 수 있어요'}
-            className="h-11 min-h-[44px] min-w-0 flex-1 px-[12px] py-2 max-[360px]:w-full max-[360px]:flex-none"
+            className="h-11 min-h-11 min-w-0 flex-1 px-3 py-2 max-[360px]:w-full max-[360px]:flex-none"
             disabled={isUploadingImage}
           />
           <Button
@@ -133,7 +133,7 @@ export default function MateChatComposerPanel({
             data-testid="mate-chat-composer-submit"
             disabled={(!messageText.trim() && !imagePreviewUrl) || isUploadingImage}
             aria-label="메시지 전송"
-            className="h-[44px] min-h-[44px] w-[44px] min-w-[44px] shrink-0 bg-primary p-0 text-white max-[360px]:self-end"
+            className="h-11 min-h-11 w-11 min-w-11 shrink-0 bg-primary p-0 text-white max-[360px]:self-end"
           >
             {isUploadingImage ? (
               <MateLoaderIcon className="h-4 w-4 animate-spin" />
@@ -144,10 +144,10 @@ export default function MateChatComposerPanel({
         </form>
       </Card>
 
-      <Alert className={`mt-4 min-w-0 max-w-full p-[12px] ${mateSectionCardClass} sm:p-4`}>
+      <Alert className={`mt-4 min-w-0 max-w-full p-3 ${mateSectionCardClass} sm:p-4`}>
         <MateInfoIcon className="h-4 w-4" />
         <AlertDescription className="min-w-0 text-body [overflow-wrap:anywhere]">
-          <ul className="list-disc space-y-[4px] pl-[20px]">
+          <ul className="list-disc space-y-1 pl-5">
             <li>경기 당일까지 채팅에서 만날 위치와 시간을 확정해두세요.</li>
             <li>개인정보나 결제 민감 정보는 과도하게 공유하지 마세요.</li>
             <li>체크인 단계가 열리면 이 화면 위의 체크인 버튼으로 바로 이어질 수 있습니다.</li>
