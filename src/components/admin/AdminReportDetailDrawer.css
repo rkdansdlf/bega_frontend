@@ -4,6 +4,6 @@
 
 @media (min-width: 1024px) {
   .admin-report-detail-dialog .admin-report-detail-actions {
-    padding-right: 6rem;
+    padding-right: var(--space-96);
   }
 }
