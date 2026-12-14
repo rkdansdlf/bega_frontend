@@ -705,7 +705,7 @@ export default function Navbar(props: NavbarProps) {
                         requestChatbotOpen(window, location.pathname, Date.now(), preMenuFocusRef.current);
                         setIsMenuOpen(false);
                       }}
-                      className="flex min-h-11 w-full items-center gap-4 rounded-xl px-4 py-3 text-left text-lg font-semibold text-gray-700 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-secondary"
+                      className="flex min-h-11 w-full items-center gap-4 rounded-xl px-4 py-3 text-left text-lg font-semibold text-gray-700 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-input/50"
                       aria-label="BEGA 챗봇 열기"
                     >
                       <img src={baseballLogo} alt="" className="h-5 w-5 object-contain" />

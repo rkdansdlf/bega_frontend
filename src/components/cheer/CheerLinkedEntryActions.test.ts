@@ -2,8 +2,9 @@ import assert from 'node:assert/strict';
 import * as moduleApi from 'node:module';
 import test from 'node:test';
 
-import { createElement } from 'react';
+import { type ComponentProps, createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { StaticRouter } from 'react-router-dom';
 
 import type { DiaryEntry, DiaryFormData } from '../../types/diary';
 import type { Party } from '../../types/mate';
@@ -361,19 +362,27 @@ test('Mate action section shows separate friend and host-pending cheer controls 
     isShareToCheerPending: false,
     onBrowsePartyList: noop,
   };
-  const hostPendingHtml = renderToStaticMarkup(createElement(MateDetailActionSection, {
+  // The mobile action bar renders router links, so the section must be rendered inside a router.
+  const renderSection = (props: ComponentProps<typeof MateDetailActionSection>) => (
+    renderToStaticMarkup(createElement(
+      StaticRouter,
+      { location: '/mate/1' },
+      createElement(MateDetailActionSection, props),
+    ))
+  );
+  const hostPendingHtml = renderSection({
     ...baseProps,
     isHost: true,
-  }));
-  const nonHostHtml = renderToStaticMarkup(createElement(MateDetailActionSection, {
+  });
+  const nonHostHtml = renderSection({
     ...baseProps,
     isHost: false,
-  }));
-  const matchedHostHtml = renderToStaticMarkup(createElement(MateDetailActionSection, {
+  });
+  const matchedHostHtml = renderSection({
     ...baseProps,
     party: createParty({ status: 'MATCHED' }),
     isHost: true,
-  }));
+  });
 
   assert.match(hostPendingHtml, /친구에게 공유/);
   assert.match(hostPendingHtml, /data-testid="mate-share-to-cheer"/);
