@@ -114,7 +114,7 @@ export default function BlockedUsersSection({
                             type="button"
                             data-testid="mypage-blocked-users-retry"
                             className="mypage-season-empty-action"
-                            style={{ minHeight: 44, minWidth: 44 }}
+                            style={{ minHeight: 'var(--touch-target-min)', minWidth: 'var(--touch-target-min)' }}
                             disabled={isFetching}
                             onClick={() => void refetch()}
                         >

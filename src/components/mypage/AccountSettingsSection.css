@@ -25,7 +25,7 @@
 .mypage-account-panel [data-testid='account-settings-other-sessions'],
 .mypage-account-panel [data-testid='account-settings-advanced-open'],
 .mypage-account-panel .mypage-account-read-retry {
-  min-height: 44px;
+  min-height: var(--touch-target-min);
   height: auto;
   white-space: normal;
 }
@@ -35,22 +35,22 @@
   min-width: 0;
   flex-direction: column;
   align-items: flex-start;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--space-8);
+  margin-bottom: theme(spacing[3]);
   border: 1px solid var(--mp-danger-border);
   border-radius: 12px;
-  padding: 12px;
+  padding: theme(spacing[3]);
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
 .mypage-account-panel .mypage-account-read-retry {
-  min-width: 44px;
+  min-width: var(--touch-target-min);
 }
 
 @media (max-width: 1023px) {
   .mypage-account-panel {
-    padding: 12px;
+    padding: theme(spacing[3]);
   }
 
   .mypage-account-panel .mypage-account-provider-layout,
@@ -63,7 +63,7 @@
     min-width: 0;
     flex-direction: column;
     align-items: stretch;
-    gap: 8px;
+    gap: var(--space-8);
   }
 
   .mypage-account-provider-copy,
@@ -81,7 +81,7 @@
   .mypage-account-provider-card,
   .mypage-account-session-card,
   .mypage-account-event-card {
-    padding: 12px;
+    padding: theme(spacing[3]);
   }
 
   .mypage-account-panel .mypage-account-session-meta {
@@ -98,7 +98,7 @@
   .mypage-account-panel [data-testid^='account-settings-provider-'] {
     width: 100%;
     flex-direction: column;
-    padding-inline: 12px;
+    padding-inline: theme(spacing[3]);
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
