@@ -2398,6 +2398,11 @@
       "constraints": []
     },
     {
+      "id": "src/components/AppRoutes.tsx#EmailVerificationConfirm",
+      "status": "pending",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/AppRoutes.tsx#GwangjuSeatMapEditor",
       "status": "registered",
       "renderAccess": "hosted",
@@ -14045,6 +14050,16 @@
       "constraints": []
     },
     {
+      "id": "src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm",
+      "status": "pending",
+      "renderAccess": "module-export"
+    },
+    {
+      "id": "src/components/EmailVerificationResend.tsx#EmailVerificationResend",
+      "status": "pending",
+      "renderAccess": "module-export"
+    },
+    {
       "id": "src/components/EmbeddedPost.tsx#EmbeddedPost",
       "status": "registered",
       "renderAccess": "module-export",
@@ -20113,6 +20128,11 @@
           "testEvidence": "src/components/LoadingSpinner.tsx"
         }
       ]
+    },
+    {
+      "id": "src/components/Login.tsx#LazyEmailVerificationResend",
+      "status": "pending",
+      "renderAccess": "hosted"
     },
     {
       "id": "src/components/Login.tsx#Login",
@@ -59856,6 +59876,11 @@
         ]
       },
       "constraints": []
+    },
+    {
+      "id": "src/components/SignUp.tsx#LazyEmailVerificationResend",
+      "status": "pending",
+      "renderAccess": "hosted"
     },
     {
       "id": "src/components/SignUp.tsx#LazySignUpStatusPanel",
