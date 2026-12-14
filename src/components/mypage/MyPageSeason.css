@@ -526,7 +526,7 @@
   .mypage-blocked-panel {
     min-width: 0;
     max-width: 100%;
-    padding: 12px;
+    padding: theme(spacing[3]);
     overflow-wrap: anywhere;
     word-break: keep-all;
   }
@@ -540,7 +540,7 @@
     flex-direction: column;
     align-items: stretch;
     gap: 12px;
-    padding: 12px;
+    padding: theme(spacing[3]);
   }
 
   .mypage-blocked-identity {
@@ -559,7 +559,7 @@
     width: 100%;
     flex-direction: column;
     white-space: normal;
-    padding-inline: 12px;
+    padding-inline: theme(spacing[3]);
   }
 }
 
@@ -2053,9 +2053,9 @@ button.mypage-season-cell:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 44px;
+  min-width: var(--touch-target-min);
   gap: 6px;
-  min-height: 44px;
+  min-height: var(--touch-target-min);
   margin-bottom: -1px;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -2243,7 +2243,7 @@ button.mypage-season-cell:focus-visible {
 }
 
 .mypage-season-mate-history-load-more {
-  min-height: 44px;
+  min-height: var(--touch-target-min);
 }
 
 @media (max-width: 1080px) {
@@ -2400,7 +2400,7 @@ button.mypage-season-cell:focus-visible {
   }
 
   .mypage-season-head {
-    gap: 12px;
+    gap: theme(spacing[3]);
     margin-bottom: 16px;
   }
 
@@ -2534,8 +2534,8 @@ button.mypage-season-cell:focus-visible {
     min-width: 0;
     flex-direction: column;
     align-items: stretch;
-    gap: 10px;
-    padding: 12px;
+    gap: theme(spacing[2.5]);
+    padding: theme(spacing[3]);
   }
 
   .mypage-season-mate-body {
