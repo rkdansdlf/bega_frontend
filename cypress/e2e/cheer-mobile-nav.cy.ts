@@ -141,7 +141,9 @@ describe('Cheer mobile bottom navigation', () => {
 
   it('keeps the pulsing feed skeleton visible against the dark surface', () => {
     cy.intercept('GET', /\/(?:src\/components\/CheerFeedRuntimeContent\.tsx|assets\/CheerFeedRuntimeContent-[^/?]+\.js)(?:\?.*)?$/, (req) => {
-      req.on('response', (res) => res.setDelay(5000));
+      req.on('response', (res) => {
+        res.setDelay(5000);
+      });
     });
     cy.visit('/cheer', {
       onBeforeLoad(win) {
@@ -208,6 +210,7 @@ describe('Cheer mobile bottom navigation', () => {
     cy.get('[data-testid="cheer-bottom-nav-write"]').should(($button) => assertMinTarget($button, 'bookmarks write nav'));
     cy.get('button[aria-label="글쓰기"]').click();
     cy.location('pathname').should('eq', '/cheer/write');
+    cy.get('[data-testid="cheer-mobile-bottom-nav"]').should('not.exist');
   });
 
   it('opens the full menu on tablets and keeps BEGA accessible', () => {
@@ -221,10 +224,9 @@ describe('Cheer mobile bottom navigation', () => {
     cy.get('[data-testid="mobile-page-actions-menu"]')
       .should('be.visible')
       .click();
-    cy.get('[data-testid="chatbot-panel"]', { timeout: 10000 }).should('be.visible');
-  });
-});
-    cy.get('[data-testid="cheer-mobile-bottom-nav"]').should('not.exist');
     cy.get('#mobile-menu-popup').should('be.visible').within(() => {
       cy.get('button[aria-label="BEGA 챗봇 열기"]').click();
     });
+    cy.get('[data-testid="chatbot-panel"]', { timeout: 10000 }).should('be.visible');
+  });
+});

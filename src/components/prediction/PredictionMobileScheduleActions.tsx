@@ -189,7 +189,7 @@ export default function PredictionMobileScheduleActions({ isMatchTab, onMatchTab
             aria-labelledby="prediction-mobile-date-sheet-title"
             aria-describedby="prediction-mobile-date-sheet-description"
             tabIndex={-1}
-            className="absolute inset-x-0 bottom-0 max-h-[calc(100dvh-1rem)] overflow-y-auto rounded-t-20 bg-white px-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_40px_rgba(0,0,0,0.25)] outline-none dark:bg-card"
+            className="absolute inset-x-0 bottom-0 max-h-[calc(100dvh-1rem)] overflow-y-auto rounded-t-20 bg-white px-4 pb-[calc(1.25rem_+_env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_40px_rgba(0,0,0,0.25)] outline-none dark:bg-card"
             onKeyDown={handleDateSheetKeyDown}
           >
             <span className="mx-auto block h-1 w-11 rounded-full bg-slate-200 dark:bg-border" />
@@ -223,7 +223,7 @@ export default function PredictionMobileScheduleActions({ isMatchTab, onMatchTab
                   data-date={item.date}
                   aria-pressed={item.isSelected}
                   aria-label={`${item.date} 경기 일정 보기${item.isToday ? ', 오늘' : ''}${item.isSelected ? ', 선택됨' : ''}`}
-                  className={`flex min-h-[58px] flex-col items-center justify-center rounded-xl border px-1 transition-colors ${
+                  className={`flex min-h-14 flex-col items-center justify-center rounded-xl border px-1 transition-colors ${
                     item.isSelected
                       ? 'border-primary bg-emerald-50 text-primary-dark'
                       : item.isToday

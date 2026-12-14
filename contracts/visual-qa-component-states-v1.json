@@ -53071,18 +53071,174 @@
     },
     {
       "id": "src/components/prediction/PredictionMobileScheduleActions.tsx#PredictionMobileScheduleActions",
-      "status": "pending",
-      "renderAccess": "hosted"
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "prediction.mobile-schedule-actions"
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The surface uses both supported color themes.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        ]
+      },
+      "interactionPlans": {},
+      "constraints": []
     },
     {
       "id": "src/components/prediction/PredictionRuntime.tsx#PredictionMobileScheduleActions",
-      "status": "pending",
-      "renderAccess": "hosted"
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/prediction/PredictionMobileScheduleActions.tsx#PredictionMobileScheduleActions:variant.theme=light",
+          "state:src/components/prediction/PredictionMobileScheduleActions.tsx#PredictionMobileScheduleActions:variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Both color themes are covered by the directly rendered action bar.",
+          "owner": "frontend-prediction",
+          "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+        }
+      },
+      "interactionPlans": {},
+      "constraints": []
     },
     {
       "id": "src/components/prediction/PredictionRuntime.tsx#PredictionSectionLoading",
-      "status": "pending",
-      "renderAccess": "hosted"
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "prediction.section-loading"
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "section",
+            "values": [
+              "match",
+              "ranking"
+            ],
+            "reason": "Match and ranking have different loading labels.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          },
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The surface uses both supported color themes.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        ]
+      },
+      "interactionPlans": {},
+      "constraints": []
     },
     {
       "id": "src/components/PredictionAnimatedSections.tsx#PredictionAnimatedSections",
