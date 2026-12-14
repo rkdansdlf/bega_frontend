@@ -32,7 +32,9 @@ describe('Offseason home synthetic state matrix', () => {
                     cy.intercept({ url: '**', middleware: true }, (req) => {
                         if (new URL(req.url).origin !== origin.origin) req.reply({ statusCode: 204, log: false });
                     });
-                    cy.intercept('**/api/**', (req) => {
+                    // Only the app's /api/ backend path: a bare **/api/** glob also catches Vite dev module
+                    // URLs such as /src/api/*.ts and breaks the app's dynamic imports.
+                    cy.intercept(`${origin.origin}/api/**`, (req) => {
                         if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) unknownWrites++;
                         req.reply({ statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
                     });
@@ -78,7 +80,7 @@ describe('Offseason home synthetic state matrix', () => {
                         cy.document().then((doc) => doc.fonts.ready);
                         if (width < 768) cy.get('[data-testid="public-mobile-bottom-nav"]').should('be.visible');
                         cy.get(primary).should('be.visible');
-                        cy.get(`${primary} > section h2`).should('be.visible').and('contain.text', '스토브리그 하이라이트');
+                        cy.get(`${primary} > section h1`).should('be.visible').and('contain.text', '스토브리그 하이라이트');
                         cy.get(primary).then(($root) => {
                             const root = $root[0], doc = root.ownerDocument, win = doc.defaultView!;
                             expect(win.getComputedStyle(doc.documentElement).fontSize).to.equal(`${font}px`);
@@ -99,7 +101,7 @@ describe('Offseason home synthetic state matrix', () => {
                             win.scrollTo({ top: 0, behavior: 'instant' });
                         });
                         cy.screenshot(`offseason-home-${id}-${state}-top`, { capture: 'viewport' });
-                        cy.get(`${primary} > section h2`).then(($el) => {
+                        cy.get(`${primary} > section h1`).then(($el) => {
                             const heading = $el[0], doc = heading.ownerDocument, intro = heading.nextElementSibling!;
                             const dock = doc.querySelector<HTMLElement>('[data-testid="public-mobile-bottom-nav"]');
                             if (dock && dock.getBoundingClientRect().height > 0) {

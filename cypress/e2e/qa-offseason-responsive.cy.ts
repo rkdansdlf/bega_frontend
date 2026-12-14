@@ -82,11 +82,11 @@ describe('offseason home empty-data responsive visual QA', () => {
         cy.wait('@offseasonMetadata');
         cy.wait('@offseasonRankings');
         cy.get('[data-testid="offseason-home-primary-runtime"]').should('be.visible');
-        cy.contains('h2', '스토브리그 하이라이트').should('be.visible');
+        cy.contains('h1', '스토브리그 하이라이트').should('be.visible');
         cy.screenshot(`offseason-home-${viewport.id}-${theme}-top`, { capture: 'viewport' });
         if (viewport.rootFontSize === 32) {
           cy.window().then((win) => win.scrollTo(0, 0));
-          cy.contains('h2', '스토브리그 하이라이트').then(($heading) => {
+          cy.contains('h1', '스토브리그 하이라이트').then(($heading) => {
             const heading = $heading[0] as HTMLElement;
             const document = heading.ownerDocument;
             const range = document.createRange();
