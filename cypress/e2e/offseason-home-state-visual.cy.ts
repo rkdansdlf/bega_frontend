@@ -8,6 +8,10 @@ const syntheticMovements = [{ id: 99301, date: '2099-11-21', section: 'FA', team
 const syntheticAwards = [{ award: '합성 검증상', playerName: '가상 수상자', team: 'QA', stats: '로컬 UI 검증용 가상 기록' }];
 const syntheticRankings = [{ rank: 1, teamId: 'QA', teamName: '합성 검증팀', wins: 0, losses: 0, draws: 0, winRate: '.000', games: 0 }];
 
+// The offseason page derives its season from the KST date. Fixing Date at 2026-01-15 KST keeps the
+// completed season at 2025, matching the 2025 fixtures below, whatever day the suite runs.
+const OFFSEASON_2025_CLOCK = Date.UTC(2026, 0, 15, 3);
+
 describe('Offseason home synthetic state matrix', () => {
     for (const width of [320, 390, 1280]) {
         for (const font of [16, 32]) {
@@ -15,6 +19,7 @@ describe('Offseason home synthetic state matrix', () => {
                 it(`${width}px / ${font}px / ${theme}`, () => {
                     const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl')));
                     expect(origin.hostname).to.equal('127.0.0.1');
+                    cy.clock(OFFSEASON_2025_CLOCK, ['Date']);
                     const findings: string[] = [], observations: Array<Record<string, unknown>> = [];
                     let mode: 'empty' | 'populated' | 'manual' | 'partial' | 'all-error' = 'empty';
                     let requests = 0, unknownWrites = 0, release!: () => void;

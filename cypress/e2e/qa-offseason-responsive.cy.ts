@@ -32,6 +32,10 @@ const scrollToCenterAndExpectHit = (element: HTMLElement) => {
   }
 };
 
+// The offseason page derives its season from the KST date. Fixing Date at 2026-01-15 KST keeps the
+// completed season at 2025, matching the 2025 fixtures below, whatever day the suite runs.
+const OFFSEASON_2025_CLOCK = Date.UTC(2026, 0, 15, 3);
+
 describe('offseason home empty-data responsive visual QA', () => {
   viewports.forEach((viewport) => {
     themes.forEach((theme) => {
@@ -61,6 +65,7 @@ describe('offseason home empty-data responsive visual QA', () => {
           body: [],
         }).as('offseasonRankings');
 
+        cy.clock(OFFSEASON_2025_CLOCK, ['Date']);
         cy.visit('/offseason', {
           onBeforeLoad(win) {
             win.localStorage.setItem('kbo-theme', theme);

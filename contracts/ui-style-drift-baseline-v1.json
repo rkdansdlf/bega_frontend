@@ -982,66 +982,6 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/GameCard.tsx",
-      "rule": "arbitrary-dimension-spacing",
-      "value": "h-[4.5rem]",
-      "disposition": "unresolved",
-      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
-      "owner": "frontend/design-system",
-      "count": 2,
-      "sourceCount": 2
-    },
-    {
-      "file": "src/components/GameCard.tsx",
-      "rule": "arbitrary-dimension-spacing",
-      "value": "min-h-[104px]",
-      "disposition": "unresolved",
-      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
-      "owner": "frontend/design-system",
-      "count": 1,
-      "sourceCount": 1
-    },
-    {
-      "file": "src/components/GameCard.tsx",
-      "rule": "arbitrary-dimension-spacing",
-      "value": "min-h-[168px]",
-      "disposition": "unresolved",
-      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
-      "owner": "frontend/design-system",
-      "count": 1,
-      "sourceCount": 1
-    },
-    {
-      "file": "src/components/GameCard.tsx",
-      "rule": "arbitrary-dimension-spacing",
-      "value": "min-w-[3rem]",
-      "disposition": "unresolved",
-      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
-      "owner": "frontend/design-system",
-      "count": 1,
-      "sourceCount": 1
-    },
-    {
-      "file": "src/components/GameCard.tsx",
-      "rule": "arbitrary-dimension-spacing",
-      "value": "w-[4.5rem]",
-      "disposition": "unresolved",
-      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
-      "owner": "frontend/design-system",
-      "count": 2,
-      "sourceCount": 2
-    },
-    {
-      "file": "src/components/GameCard.tsx",
-      "rule": "arbitrary-typography-radius",
-      "value": "rounded-[1rem]",
-      "disposition": "unresolved",
-      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
-      "owner": "frontend/design-system",
-      "count": 2,
-      "sourceCount": 2
-    },
-    {
       "file": "src/components/GlobalErrorDialog.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "left:1rem",
@@ -4785,16 +4725,6 @@
       "file": "src/components/ReviewDialog.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[80px]",
-      "disposition": "unresolved",
-      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
-      "owner": "frontend/design-system",
-      "count": 1,
-      "sourceCount": 1
-    },
-    {
-      "file": "src/components/ScheduledGameCard.tsx",
-      "rule": "arbitrary-dimension-spacing",
-      "value": "h-[224px]",
       "disposition": "unresolved",
       "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
       "owner": "frontend/design-system",

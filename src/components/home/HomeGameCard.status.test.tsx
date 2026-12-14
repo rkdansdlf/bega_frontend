@@ -87,6 +87,22 @@ test('HomeGameCard still shows final outcome labels for completed games', () => 
   assert.match(markup, />종료</);
 });
 
+test('HomeGameCard score badges carry no win/loss for live games', () => {
+  const markup = render(createGame({ gameStatus: 'LIVE', homeScore: 2, awayScore: 1 }));
+  const badgeLabels = [...markup.matchAll(/aria-label="(\d+점[^"]*)"/g)].map((match) => match[1]);
+
+  assert.ok(badgeLabels.length >= 2, `expected score badges, got ${JSON.stringify(badgeLabels)}`);
+  for (const label of badgeLabels) assert.match(label, /^\d+점$/);
+});
+
+test('HomeGameCard score badges keep win/loss for completed games', () => {
+  const markup = render(createGame({ gameStatus: 'COMPLETED', homeScore: 5, awayScore: 2 }));
+  const badgeLabels = [...markup.matchAll(/aria-label="(\d+점[^"]*)"/g)].map((match) => match[1]);
+
+  assert.ok(badgeLabels.includes('2점, 패'), JSON.stringify(badgeLabels));
+  assert.ok(badgeLabels.includes('5점, 승'), JSON.stringify(badgeLabels));
+});
+
 test('HomeGameCard shows live scores without outcome labels', () => {
   const markup = render(createGame({ gameStatus: 'LIVE', homeScore: 2, awayScore: 1 }));
 

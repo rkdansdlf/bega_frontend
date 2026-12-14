@@ -516,14 +516,16 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
   const isTie = resultScores !== null && resultScores.home === resultScores.away;
   const isAwayLeading = resultScores !== null && resultScores.away > resultScores.home;
   const isHomeLeading = resultScores !== null && resultScores.home > resultScores.away;
-  const awayOutcomeLabel = hasOutcome
+  // A live score is not decided yet, so neither the labels nor the score badges carry 승/패/무.
+  const hasDecidedOutcome = hasOutcome && statusCode !== 'LIVE';
+  const awayOutcomeLabel = hasDecidedOutcome
     ? isTie
       ? '무'
       : isAwayLeading
         ? '승'
         : '패'
     : '';
-  const homeOutcomeLabel = hasOutcome
+  const homeOutcomeLabel = hasDecidedOutcome
     ? isTie
       ? '무'
       : isHomeLeading
@@ -571,7 +573,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
     ? `${winnerSide === 'away' ? awayDisplayName : homeDisplayName} 승`
     : null;
   const showTeamScores = hasOutcome && resultScores !== null;
-  const showOutcomeLabels = hasOutcome && statusCode !== 'LIVE';
+  const showOutcomeLabels = hasDecidedOutcome;
   const matchupMarker = showTeamScores
     ? statusCode === 'LIVE'
       ? 'LIVE'
