@@ -7,7 +7,7 @@
 
 .admin-ai-preset-card [data-testid='admin-ai-refresh-presets'],
 .admin-ai-preset-card [data-testid='admin-ai-generate-draft'] {
-  min-width: 44px;
+  min-width: var(--touch-target-min);
   min-height: max(44px, 2.25rem);
   height: auto;
   white-space: normal;
@@ -15,11 +15,11 @@
 
 .admin-ai-preset-card [data-testid='admin-ai-refresh-presets'] {
   flex-shrink: 0;
-  padding-inline: 12px;
+  padding-inline: theme(spacing[3]);
 }
 
 .admin-ai-preset-card [data-testid='admin-ai-scenario-trigger'] {
-  min-height: 44px;
+  min-height: var(--touch-target-min);
 }
 
 .admin-ai-preset-card textarea,
@@ -30,13 +30,13 @@
 
 @media (max-width: 1023px) {
   .admin-ai-preset-card[data-testid='admin-ai-release-composer-card'] {
-    padding: 12px;
+    padding: theme(spacing[3]);
   }
 
   .admin-ai-preset-card .admin-ai-preset-header {
     flex-direction: column;
     align-items: stretch;
-    gap: 12px;
+    gap: theme(spacing[3]);
   }
 
   .admin-ai-preset-card h3 {
@@ -45,7 +45,7 @@
 
   .admin-ai-preset-card h3 > svg {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: var(--space-8);
   }
 
   .admin-ai-preset-card [data-testid='admin-ai-refresh-presets'] {
@@ -54,6 +54,6 @@
 
   .admin-ai-preset-card textarea,
   .admin-ai-preset-card select {
-    padding-inline: 8px;
+    padding-inline: var(--space-8);
   }
 }
