@@ -236,6 +236,13 @@ test('Docker Cypress run forwards CLI skip-verify to the container runtime', () 
       ['--shm-size', '2g'],
       'Docker Cypress run should use a larger shared memory segment by default',
     );
+    const launchArgsEntry = dockerRun.args.find((arg) => arg.startsWith('ELECTRON_EXTRA_LAUNCH_ARGS='));
+    assert.ok(launchArgsEntry, 'docker run should forward Electron launch args');
+    assert.match(
+      launchArgsEntry,
+      /--unsafely-treat-insecure-origin-as-secure=http:\/\/host\.docker\.internal:5176/,
+      'the app origin inside the container is not a secure context, so Web Locks need it to be treated as secure',
+    );
     const imageIndex = dockerRun.args.indexOf('cypress/included:15.13.0');
     assert.ok(imageIndex >= 0, 'docker run should use the Cypress included image');
     assert.equal(
