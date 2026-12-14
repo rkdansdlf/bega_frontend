@@ -7,6 +7,7 @@ const AUTH_BOOTSTRAP_FAILURE_COOLDOWN_MS = 60 * 1000;
 const AUTH_BOOTSTRAP_SKIPPED_PATHS = new Set<string>([
   '/oauth/callback',
   '/oauth/email/confirm',
+  '/signup/verify-email',
 ]);
 const AUTH_BOOTSTRAP_AUTH_PAGE_PATHS = new Set([
   '/login',

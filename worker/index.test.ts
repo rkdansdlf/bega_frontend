@@ -123,6 +123,7 @@ test('known SPA routes include static pages and stadium detail paths', () => {
   assert.equal(isKnownSpaRoute('/home'), true);
   assert.equal(isKnownSpaRoute('/stadium'), true);
   assert.equal(isKnownSpaRoute('/stadium/JAMSIL'), true);
+  assert.equal(isKnownSpaRoute('/signup/verify-email'), true);
   assert.equal(isKnownSpaRoute('/mate/abc/chat'), true);
   assert.equal(isKnownSpaRoute('/this-does-not-exist-xyz'), false);
   assert.equal(isKnownSpaRoute('/totally/missing/route'), false);
