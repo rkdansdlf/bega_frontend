@@ -75,7 +75,7 @@ function MyCheerPostsContent({ visualQaStateOverride }: {
         ))}
       </div>
       {hasNextPage && (
-        <div className="flex flex-col items-center gap-2 pt-2" style={{ marginTop: 18 }}>
+        <div className="mt-4.5 flex flex-col items-center gap-2 pt-2">
           {isFetchNextPageError && (
             <p role="alert" data-testid="mypage-cheer-posts-next-page-error" className="text-center text-body text-destructive" style={{ wordBreak: 'keep-all', overflowWrap: 'anywhere' }}>
               추가 글을 불러오지 못했습니다.

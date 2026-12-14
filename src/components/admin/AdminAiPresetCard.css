@@ -15,7 +15,7 @@
 
 .admin-ai-preset-card [data-testid='admin-ai-refresh-presets'] {
   flex-shrink: 0;
-  padding-inline: var(--space-12);
+  padding-inline: theme(spacing[3]);
 }
 
 .admin-ai-preset-card [data-testid='admin-ai-scenario-trigger'] {
@@ -30,13 +30,13 @@
 
 @media (max-width: 1023px) {
   .admin-ai-preset-card[data-testid='admin-ai-release-composer-card'] {
-    padding: var(--space-12);
+    padding: theme(spacing[3]);
   }
 
   .admin-ai-preset-card .admin-ai-preset-header {
     flex-direction: column;
     align-items: stretch;
-    gap: var(--space-12);
+    gap: theme(spacing[3]);
   }
 
   .admin-ai-preset-card h3 {

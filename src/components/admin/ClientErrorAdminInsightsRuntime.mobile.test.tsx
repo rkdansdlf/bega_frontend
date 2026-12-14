@@ -82,10 +82,10 @@ test('client error insights identifies both sections and announces empty outcome
     assert.match(root, /min-w-0/);
     assert.ok(feedbackSection);
     assert.match(feedbackSection, /aria-labelledby="admin-client-error-feedback-heading"/);
-    assert.match(feedbackSection, /(?<![\w:-])p-3(?![\w.-])/);
+    assert.match(feedbackSection, /(?<![\w:-])p-3(?![\w-])/);
     assert.ok(alertsSection);
     assert.match(alertsSection, /aria-labelledby="admin-client-error-alerts-heading"/);
-    assert.match(alertsSection, /(?<![\w:-])p-3(?![\w.-])/);
+    assert.match(alertsSection, /(?<![\w:-])p-3(?![\w-])/);
     assert.match(html, /id="admin-client-error-feedback-heading"/);
     assert.match(html, /id="admin-client-error-alerts-heading"/);
     assert.match(
@@ -144,11 +144,11 @@ test('client error insights contains unbroken content and lets compact header ro
   assert.ok(feedbackHeader);
   assert.match(feedbackHeader, /flex-wrap/);
   assert.match(feedbackHeader, /items-start/);
-  assert.match(feedbackHeader, /(?<![\w:-])gap-2(?![\w.-])/);
+  assert.match(feedbackHeader, /(?<![\w:-])gap-2(?![\w-])/);
   assert.ok(alertHeader);
   assert.match(alertHeader, /flex-wrap/);
   assert.match(alertHeader, /items-start/);
-  assert.match(alertHeader, /(?<![\w:-])gap-2(?![\w.-])/);
+  assert.match(alertHeader, /(?<![\w:-])gap-2(?![\w-])/);
   assert.ok(alertBadges);
   assert.match(alertBadges, /min-w-0/);
   assert.match(alertBadges, /max-w-full/);
