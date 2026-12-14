@@ -137,16 +137,6 @@ export const getHomeWidgetsQueryOptions = (date: Date, seasonYear?: number) => {
     } as const;
 };
 
-// ✅ React Query 훅 추가
-export const useLeagueStartDates = () => {
-    return useQuery({
-        queryKey: ['leagueStartDates'],
-        queryFn: fetchLeagueStartDates,
-        staleTime: 60 * 60 * 1000, // 1시간 (리그 날짜는 자주 안 바뀜)
-        gcTime: 24 * 60 * 60 * 1000, // 24시간
-    });
-};
-
 export const useGamesData = (date: Date, options: { enabled?: boolean } = {}) => {
     const formattedDate = formatDateForAPI(date);
 

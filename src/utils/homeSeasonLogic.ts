@@ -8,19 +8,17 @@ export const isOffSeasonByDate = (baseDate: Date, startDates: LeagueStartDates |
         return false;
     }
 
+    // Without a confirmed opening day the season state is unknown. Do not guess from the
+    // calendar; callers then keep the in-season UI instead of announcing the off-season.
     if (!startDates) {
-        const month = targetDate.getMonth() + 1;
-        const day = targetDate.getDate();
-        return month >= 11 || month <= 2 || (month === 3 && day < 22);
+        return false;
     }
 
     const regularSeasonStart = new Date(startDates.regularSeasonStart);
     regularSeasonStart.setHours(12, 0, 0, 0);
 
     if (Number.isNaN(regularSeasonStart.getTime())) {
-        const month = targetDate.getMonth() + 1;
-        const day = targetDate.getDate();
-        return month >= 11 || month <= 2 || (month === 3 && day < 22);
+        return false;
     }
 
     const seasonStartDateThisYear = new Date(regularSeasonStart);

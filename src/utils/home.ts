@@ -88,20 +88,6 @@ export const changeDate = (currentDate: Date, days: number): Date => {
 };
 
 /**
- * 비시즌 여부 확인 (11월 15일 ~ 3월 21일)
- */
-export const isOffSeasonForUI = (date: Date): boolean => {
-    const month = date.getMonth() + 1;
-    const day = date.getDate();
-
-    // 11월 15일 ~ 3월 21일은 비시즌
-    if (month >= 11 || month <= 2 || (month === 3 && day < 22)) {
-        return true;
-    }
-    return false;
-};
-
-/**
  * 리그별로 경기 필터링
  */
 export const filterGamesByLeague = (games: Game[]) => {
