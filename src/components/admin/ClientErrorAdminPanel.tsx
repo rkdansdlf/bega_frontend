@@ -535,9 +535,9 @@ export function ClientErrorAdminPanel({
     >
       <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
         <div className="min-w-0">
-          <div className="flex min-w-0 items-start gap-[8px] sm:gap-3">
-            <div className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-2xl border border-rose-500/30 bg-rose-500/10 text-rose-300">
-              <AdminBugIcon className="h-[20px] w-[20px]" />
+          <div className="flex min-w-0 items-start gap-2 sm:gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-rose-500/30 bg-rose-500/10 text-rose-300">
+              <AdminBugIcon className="h-5 w-5" />
             </div>
             <div className="min-w-0">
               <h2

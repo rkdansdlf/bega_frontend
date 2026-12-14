@@ -17,21 +17,21 @@
 .admin-ai-health-controls select,
 .admin-ai-health-controls input,
 .admin-ai-health-controls button {
-  min-width: 44px;
+  min-width: var(--touch-target-min);
   min-height: max(44px, 2.75rem);
   height: auto;
 }
 
 .admin-ai-health-window-panel [data-testid="admin-ai-auto-brief-refresh"] {
   flex-shrink: 0;
-  padding-inline: 12px;
+  padding-inline: theme(spacing[3]);
 }
 
 .admin-ai-health-controls select,
 .admin-ai-health-controls input,
 .admin-ai-health-controls button {
   max-width: 100%;
-  padding-inline: 8px;
+  padding-inline: var(--space-8);
 }
 
 .admin-ai-health-controls button {
@@ -50,7 +50,7 @@
 
 @container admin-ai-health-window (max-width: 480px) {
   .admin-ai-health-controls {
-    margin-inline: -12px;
+    margin-inline: calc(-1 * theme(spacing[3]));
   }
 
   .admin-ai-health-current-value {
@@ -59,11 +59,11 @@
 
   .admin-ai-health-window-summary {
     display: block;
-    padding: 8px;
+    padding: var(--space-8);
   }
 
   .admin-ai-health-window-summary > svg {
-    margin-bottom: 8px;
+    margin-bottom: var(--space-8);
   }
 
   .admin-ai-health-window-summary > span {
