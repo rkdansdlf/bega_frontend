@@ -2,7 +2,9 @@
 
 import { visitHomePage } from '../support/homePage';
 
-const viewportWidths = [320, 390, 1280] as const;
+// 390px was measured with injected defects and caught nothing that 320px missed: every check here
+// is fit or reachability inside the same mobile layout band (docs/design-integrity-escape-analysis.md §8-11).
+const viewportWidths = [320, 1280] as const;
 const rootTextScales = [100, 200] as const;
 const initialDate = '2026-10-07';
 
@@ -192,6 +194,10 @@ describe('Approved Home and Stadium responsive regressions', () => {
         expect(measurements.rootFontSize, '200% root text').to.equal('32px');
         expect(measurements.centerReceivesTarget, 'date-change target center must not be covered by the fixed dock')
           .to.equal(true);
+        // A target whose centre is free can still sit flush on the dock with its card edge hidden
+        // under it; keep the whole control 8px clear, the same gap theme-page-visual requires.
+        expect(measurements.buttonRect.bottom, 'date-change target clears the fixed dock by at least 8px')
+          .to.be.at.most(measurements.dockTop - 8);
       });
     });
   }
@@ -356,7 +362,7 @@ describe('Approved Home and Stadium responsive regressions', () => {
         }
       });
 
-      if (width <= 390) {
+      if (width < 768) {
         for (const route of ['Home', 'Stadium'] as const) {
           it(`${route} keeps interactive content clear of the fixed mobile dock at ${width}px / ${rootTextScale}% text`, () => {
             cy.viewport(width, 844);
