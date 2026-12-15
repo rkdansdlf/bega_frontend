@@ -545,6 +545,8 @@ const EMAIL_VERIFICATION_VISUAL_QA_STATES = {
   },
 } as const;
 
+const mobileViewportDirectSurface = 'block min-h-[844px] w-[320px] max-w-none overflow-visible bg-transparent p-0 shadow-none';
+
 const buildEmailVerificationConfirmAdapter = (
   context: ComponentStateAdapterContext,
   kind: 'container' | 'view',
@@ -577,7 +579,7 @@ const buildEmailVerificationConfirmAdapter = (
     expectedPathname: '/signup/verify-email',
     expectedSearch: '',
     initialPathname: '/signup/verify-email',
-    surfaceClassName: 'block min-h-[844px] w-[320px] max-w-none overflow-visible bg-transparent p-0 shadow-none',
+    surfaceClassName: mobileViewportDirectSurface,
     theme,
   };
 };
@@ -1887,7 +1889,7 @@ const visualQaOffseasonHomeData = (context: ComponentStateAdapterContext) => {
   };
 };
 
-const offseasonMobileSurface = 'block min-h-[844px] w-[320px] max-w-none overflow-visible bg-transparent p-0 shadow-none';
+const offseasonMobileSurface = mobileViewportDirectSurface;
 
 const requireOffseasonInteraction = (
   context: ComponentStateAdapterContext,

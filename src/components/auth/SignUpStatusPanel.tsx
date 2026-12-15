@@ -14,6 +14,9 @@ export default function SignUpStatusPanel({ error, isSuccess }: SignUpStatusPane
         <div className="space-y-1">
           <p className="font-semibold">회원가입 성공!</p>
           <p className="text-body">환영합니다! 잠시 후 로그인 화면으로 이동합니다...</p>
+          <p className="text-caption">
+            가입하신 이메일로 인증 메일을 발송했습니다. 메일함(스팸함 포함)의 인증 링크를 확인해주세요.
+          </p>
         </div>
       </AuthStatusPanel>
     );
