@@ -45,11 +45,11 @@ test('navbar exposes every mobile interaction surface and contains pressure copy
   assert.match(source, /\[overflow-wrap:anywhere\]/);
   assert.match(source, /data-mobile-chrome-label[^>]*whitespace-normal[^>]*text-center/);
   assert.doesNotMatch(source, /data-mobile-chrome-label[^>]*truncate/);
-  assert.equal((source.match(/data-mobile-chrome-label[^>]*text-\[0\.65625rem\]/g) ?? []).length, 2);
+  assert.equal((source.match(/data-mobile-chrome-label[^>]*text-10\.5/g) ?? []).length, 2);
   assert.doesNotMatch(source, /data-mobile-chrome-label[^>]*text-\[10\.5px\]/);
   assert.match(publicSource, /data-mobile-chrome-label[^>]*whitespace-normal[^>]*text-center/);
   assert.doesNotMatch(publicSource, /data-mobile-chrome-label[^>]*truncate/);
-  assert.equal((publicSource.match(/data-mobile-chrome-label[^>]*text-\[0\.65625rem\]/g) ?? []).length, 2);
+  assert.equal((publicSource.match(/data-mobile-chrome-label[^>]*text-10\.5/g) ?? []).length, 2);
   assert.doesNotMatch(publicSource, /data-mobile-chrome-label[^>]*text-\[10\.5px\]/);
 });
 
