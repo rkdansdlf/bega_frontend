@@ -527,8 +527,11 @@ describe('navbar responsive desktop boundary', () => {
   it('keeps both navbar variants contained while compact at 200% root text scale', () => {
     [
       { path: '/home', shell: 'public' },
-      { path: '/mate/create', shell: 'authenticated' },
-    ].forEach(({ path, shell }) => {
+      // The mate wizard scrolls to the top when it mounts (one per step), and its
+      // route is lazy: scrolling before it mounts gets undone and the capsule
+      // never compacts. Wait for the page, not just the navbar.
+      { path: '/mate/create', shell: 'authenticated', pageReady: '[data-testid="mate-create"]' },
+    ].forEach(({ path, shell, pageReady }) => {
       cy.viewport(1440, 900);
       visitHomePage({
         path,
@@ -541,6 +544,9 @@ describe('navbar responsive desktop boundary', () => {
         },
       });
       waitForNavbarReady({ authenticated: true });
+      if (pageReady) {
+        cy.get(pageReady, { timeout: NAVBAR_READY_TIMEOUT_MS }).should('be.visible');
+      }
       cy.document().then((document) => {
         document.documentElement.style.fontSize = '32px';
         expect(getComputedStyle(document.documentElement).fontSize, `${shell} root text scale`)
