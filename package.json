@@ -311,6 +311,8 @@
     "uiux:design-system": "node scripts/uiux-design-system.mjs",
     "uiux:policy:check": "node scripts/uiux-policy-check.mjs",
     "uiux:policy:test": "node --test scripts/uiux-policy-check.test.mjs scripts/ui-style-drift.test.mjs",
+    "uiux:slop:report": "node scripts/ui-slop-report.mjs",
+    "uiux:slop:test": "node --test scripts/ui-slop-report.test.mjs",
     "uiux:impact": "node scripts/uiux-impact.mjs",
     "uiux:impact:test": "node --import tsx --test scripts/uiux-impact.test.mjs scripts/frontend-ui-impact.test.ts",
     "uiux:design-intent": "node --import tsx scripts/visual-qa-design-intent.mjs",
