@@ -3,6 +3,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 
 import {
   firstNonEmptyRecoveryToken,
+  getAllRecoveryTokenParams,
+  hasRecoveryTokenParam,
   peekInitialRecoveryToken,
   usableRecoveryToken,
   withoutRecoveryToken,
@@ -27,7 +29,7 @@ export default function RecoveryEntry() {
   }, []);
   const query = new URLSearchParams(location.search);
   const fragment = new URLSearchParams(location.hash.slice(1));
-  const containsToken = query.has('token') || fragment.has('token');
+  const containsToken = hasRecoveryTokenParam(query) || hasRecoveryTokenParam(fragment);
   const stagedToken = usableRecoveryToken(peekInitialRecoveryToken());
   const stagedGeneration = recoveryTokenGeneration();
   const epoch = recoveryNavigationEpoch();
@@ -41,7 +43,7 @@ export default function RecoveryEntry() {
     const discardOnPopState = () => {
       const query = new URLSearchParams(window.location.search);
       const fragment = new URLSearchParams(window.location.hash.slice(1));
-      if (!query.has('token') && !fragment.has('token') && peekInitialRecoveryToken() === null) {
+      if (!hasRecoveryTokenParam(query) && !hasRecoveryTokenParam(fragment) && peekInitialRecoveryToken() === null) {
         setCapture((previous) => ({ token: '', version: previous.version + 1, epoch: recoveryNavigationEpoch() }));
       }
     };
@@ -58,7 +60,7 @@ export default function RecoveryEntry() {
   useLayoutEffect(() => {
     if (containsToken && stagedToken === null) {
       const generation = stageFallbackRecoveryToken(
-        firstNonEmptyRecoveryToken(fragment.getAll('token'), query.getAll('token')) ?? '',
+        firstNonEmptyRecoveryToken(getAllRecoveryTokenParams(fragment), getAllRecoveryTokenParams(query)) ?? '',
       );
       const safeUrl = withoutRecoveryToken(location.pathname, location.search, location.hash);
       window.history.replaceState(window.history.state, '', safeUrl);
@@ -77,7 +79,7 @@ export default function RecoveryEntry() {
         return;
       }
       const token = stagedToken
-        ?? firstNonEmptyRecoveryToken(fragment.getAll('token'), query.getAll('token'))
+        ?? firstNonEmptyRecoveryToken(getAllRecoveryTokenParams(fragment), getAllRecoveryTokenParams(query))
         ?? '';
       setCapture((previous) => ({ token, version: previous.version + 1, epoch }));
     } else if (capture.epoch !== epoch) {

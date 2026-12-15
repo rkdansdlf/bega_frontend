@@ -179,3 +179,138 @@ test('bootstrap leaves unrelated routes and their token-like query values untouc
   assert.equal(replaceCount, 0);
   assert.equal(timers.length, 0);
 });
+
+test('bootstrap captures tokens and normalizes pathname on consecutive-slash recovery paths', async () => {
+  const script = await loadBootstrap();
+  const cases = [
+    {
+      href: 'https://frontend.test//password/reset/confirm?redirect=%2Flogin#token=reset-token&step=confirm',
+      expectedPathname: '/password/reset/confirm',
+      expectedSearch: '?redirect=%2Flogin',
+      expectedHash: '#step=confirm',
+      expectedToken: 'reset-token',
+    },
+    {
+      href: 'https://frontend.test/password//reset//confirm?token=reset-query-token',
+      expectedPathname: '/password/reset/confirm',
+      expectedSearch: '',
+      expectedHash: '',
+      expectedToken: 'reset-query-token',
+    },
+    {
+      href: 'https://frontend.test//account/deletion/recovery#token=recovery-token&view=1',
+      expectedPathname: '/account/deletion/recovery',
+      expectedSearch: '',
+      expectedHash: '#view=1',
+      expectedToken: 'recovery-token',
+    },
+    {
+      href: 'https://frontend.test/password%5Creset%5Cconfirm?redirect=%2Flogin#token=reset-backslash-token',
+      expectedPathname: '/password/reset/confirm',
+      expectedSearch: '?redirect=%2Flogin',
+      expectedHash: '',
+      expectedToken: 'reset-backslash-token',
+    },
+    {
+      href: 'https://frontend.test/password%2Freset%2Fconfirm?token=reset-encoded-slash-token',
+      expectedPathname: '/password/reset/confirm',
+      expectedSearch: '',
+      expectedHash: '',
+      expectedToken: 'reset-encoded-slash-token',
+    },
+    {
+      href: 'https://frontend.test/account%5Cdeletion%5Crecovery?token=recovery-backslash-token#view=1',
+      expectedPathname: '/account/deletion/recovery',
+      expectedSearch: '',
+      expectedHash: '#view=1',
+      expectedToken: 'recovery-backslash-token',
+    },
+  ];
+
+  for (const { href, expectedPathname, expectedSearch, expectedHash, expectedToken } of cases) {
+    const { window, replaceCount } = runBootstrap(script, href);
+    assert.equal(window.__begaRecoveryToken, expectedToken, href);
+    assert.equal(window.location.pathname, expectedPathname, href);
+    assert.equal(window.location.search, expectedSearch, href);
+    assert.equal(window.location.hash, expectedHash, href);
+    assert.equal(replaceCount, 1, href);
+  }
+
+  // Also verify literal backslash pathnames (when not pre-normalized by URL parsing) are cleaned in replaceState.
+  let replacedUrl = '';
+  const literalWindow: RecoveryBootstrapWindow = {
+    location: { pathname: '/password\\reset\\confirm', search: '?token=literal-backslash', hash: '' },
+    setTimeout: () => 0,
+    history: {
+      state: {},
+      replaceState: (_state: unknown, _title: string, nextUrl: string) => { replacedUrl = nextUrl; },
+    },
+  };
+  vm.runInNewContext(script, { window: literalWindow, URLSearchParams, decodeURIComponent });
+  assert.equal(literalWindow.__begaRecoveryToken, 'literal-backslash');
+  assert.equal(replacedUrl, '/password/reset/confirm');
+});
+
+test('bootstrap handles matrix params, .html suffixes, dot segments, and case-insensitive TOKEN keys', async () => {
+  const script = await loadBootstrap();
+  const cases = [
+    {
+      href: 'https://frontend.test/password/reset/confirm?TOKEN=upper-query&redirect=%2Flogin',
+      expectedPathname: '/password/reset/confirm',
+      expectedSearch: '?redirect=%2Flogin',
+      expectedHash: '',
+      expectedToken: 'upper-query',
+    },
+    {
+      href: 'https://frontend.test/password/reset/confirm#TOKEN=upper-fragment&step=confirm',
+      expectedPathname: '/password/reset/confirm',
+      expectedSearch: '',
+      expectedHash: '#step=confirm',
+      expectedToken: 'upper-fragment',
+    },
+    {
+      href: 'https://frontend.test/password/reset/confirm;x=1?TOKEN=matrix-token&redirect=%2Fhome',
+      expectedPathname: '/password/reset/confirm',
+      expectedSearch: '?redirect=%2Fhome',
+      expectedHash: '',
+      expectedToken: 'matrix-token',
+    },
+    {
+      href: 'https://frontend.test/password/reset/confirm.html#Token=html-token',
+      expectedPathname: '/password/reset/confirm',
+      expectedSearch: '',
+      expectedHash: '',
+      expectedToken: 'html-token',
+    },
+    {
+      href: 'https://frontend.test/password/reset/confirm/index.html#TOKEN=index-html-token',
+      expectedPathname: '/password/reset/confirm',
+      expectedSearch: '',
+      expectedHash: '',
+      expectedToken: 'index-html-token',
+    },
+    {
+      href: 'https://frontend.test/account/deletion/recovery;x=1?TOKEN=recovery-upper&redirect=%2Fhome#TOKEN=recovery-frag&view=1',
+      expectedPathname: '/account/deletion/recovery',
+      expectedSearch: '?redirect=%2Fhome',
+      expectedHash: '#view=1',
+      expectedToken: 'recovery-frag',
+    },
+    {
+      href: 'https://frontend.test/account/deletion/recovery.html#TOKEN=recovery-html',
+      expectedPathname: '/account/deletion/recovery',
+      expectedSearch: '',
+      expectedHash: '',
+      expectedToken: 'recovery-html',
+    },
+  ];
+
+  for (const { href, expectedPathname, expectedSearch, expectedHash, expectedToken } of cases) {
+    const { window, replaceCount } = runBootstrap(script, href);
+    assert.equal(window.__begaRecoveryToken, expectedToken, href);
+    assert.equal(window.location.pathname, expectedPathname, href);
+    assert.equal(window.location.search, expectedSearch, href);
+    assert.equal(window.location.hash, expectedHash, href);
+    assert.equal(replaceCount, 1, href);
+  }
+});
