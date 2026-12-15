@@ -818,7 +818,7 @@ export default function Navbar(props: NavbarProps) {
                 )}
               >
                 <Icon className="w-5 h-5 shrink-0" />
-                <span data-mobile-chrome-label className="mobile-chrome-label max-w-full whitespace-normal text-center text-[0.65625rem] font-bold leading-tight [overflow-wrap:anywhere]"><MobileChromeLabelText label={item.label} /></span>
+                <span data-mobile-chrome-label className="mobile-chrome-label max-w-full whitespace-normal text-center text-10.5 font-bold leading-tight [overflow-wrap:anywhere]"><MobileChromeLabelText label={item.label} /></span>
                 {item.id === 'mate' && chatUnreadCount > 0 && (
                   <span className="absolute top-1 right-2 inline-flex min-w-4 h-4 items-center justify-center rounded-full bg-red-600 px-1 text-11 font-bold leading-none text-white">
                     {chatUnreadCount > 99 ? '99+' : chatUnreadCount}
@@ -835,7 +835,7 @@ export default function Navbar(props: NavbarProps) {
             data-testid="auth-mobile-chatbot-tab"
           >
             <img src={baseballLogo} alt="" aria-hidden="true" className="h-5 w-5 object-contain" />
-            <span data-mobile-chrome-label className="mobile-chrome-label max-w-full whitespace-normal text-center text-[0.65625rem] font-bold leading-tight [overflow-wrap:anywhere]">BEGA</span>
+            <span data-mobile-chrome-label className="mobile-chrome-label max-w-full whitespace-normal text-center text-10.5 font-bold leading-tight [overflow-wrap:anywhere]">BEGA</span>
           </button>
         </div>
       </nav>

@@ -241,7 +241,7 @@ export function AdminCoachAutoBriefOpsPanel({
           </div>
           <p
             data-testid="admin-ai-auto-brief-gate-explanation"
-            className="mt-2 text-caption text-slate-500 lg:pr-[5.75rem]"
+            className="mt-2 text-caption text-slate-500 lg:pr-23"
           >
             AI ops health 응답이 계산한 기본 운영 gate 결과입니다. wrapper와 admin 패널이 같은 threshold와 verdict를 공유합니다.
           </p>

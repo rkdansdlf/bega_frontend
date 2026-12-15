@@ -38,7 +38,7 @@
   gap: var(--space-8);
   margin-bottom: theme(spacing[3]);
   border: 1px solid var(--mp-danger-border);
-  border-radius: 12px;
+  border-radius: var(--radius-base);
   padding: theme(spacing[3]);
   word-break: keep-all;
   overflow-wrap: anywhere;

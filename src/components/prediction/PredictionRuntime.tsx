@@ -275,7 +275,7 @@ export default function PredictionRuntime({
           </div>
         </div>
 
-        <div className="px-[16px] sm:px-0">
+        <div className="px-4 sm:px-0">
           <Suspense fallback={<PredictionLoadingView topNotice={null} />}>
             <AppQueryProvider>
               {shouldRenderAnimatedSections ? (
