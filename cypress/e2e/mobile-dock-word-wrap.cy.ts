@@ -10,7 +10,7 @@ const compoundLabelParts: Record<string, readonly [string, string]> = {
   전력분석실: ['전력', '분석실'],
   같이가요: ['같이', '가요'],
 };
-// One route per dock variant. Defect injection (docs/design-integrity-escape-analysis.md §8-3)
+// One route per dock variant. Defect injection (docs/design-integrity-escape-analysis.md §8-4)
 // found that /stadium and /mypage never caught a dock defect that /home and /mate/create missed:
 // the dock is the same component on every route. The navigation test below still starts on
 // /mypage and lands on /stadium.
