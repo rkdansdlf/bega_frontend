@@ -24,9 +24,9 @@
     },
     {
       "rule": "text-contrast",
-      "target": "",
+      "target": "[data-testid=cheer-edit-route]",
       "detail": "on rgb(64, 150, 127))",
-      "reason": "Dark-theme brand primary (rgb(64,150,127)) under white/near-white text is 3.57:1 on every primary button and filled surface (45 places on 2026-12-15). Changing the brand token is a palette decision pending the product owner; tracked in docs/design-integrity-escape-analysis.md §11. Remove once the token is fixed.",
+      "reason": "Dark-theme brand primary (rgb(64,150,127)) under white/near-white text is 3.57:1 on every primary button and filled surface (45 places on 2026-12-15). Changing the brand token is a palette decision pending the product owner; tracked in docs/design-integrity-escape-analysis.md §11. Only the cheer edit submit is excepted here because text-contrast fails only under /cheer (rollout); the other 44 places stay reported as known debt. Remove once the token is fixed.",
       "owner": "frontend/design-system (decision pending)"
     }
   ]
