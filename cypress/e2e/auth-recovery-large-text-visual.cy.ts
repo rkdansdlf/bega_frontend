@@ -11,7 +11,7 @@ describe('Reset and recovery synthetic large-text states', () => {
         cy.intercept({ url: '**', middleware: true }, (request) => {
             if (new URL(request.url).origin !== origin) request.reply({ statusCode: 204, log: false });
         });
-        cy.intercept('**/api/**', { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
+        cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
     });
 
     for (const width of [320, 390, 1280] as const) {

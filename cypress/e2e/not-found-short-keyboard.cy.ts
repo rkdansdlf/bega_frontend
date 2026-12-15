@@ -25,7 +25,7 @@ describe('Actual catch-all route, synthetic guest responsive checks', () => {
                             return req.reply({ statusCode: 404, body: {} });
                         }
                     });
-                    cy.intercept('**/api/**', (req) => {
+                    cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => {
                         if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) unknownWrites++;
                         req.reply({ statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
                     });

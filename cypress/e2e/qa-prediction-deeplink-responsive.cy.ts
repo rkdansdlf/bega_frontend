@@ -40,7 +40,7 @@ describe('Prediction game deep-link responsive fallback', () => {
   cases.forEach(({ label, width, height, theme }) => {
     it(`renders the manual-data fallback at ${label}`, () => {
       cy.viewport(width, height);
-      cy.intercept('**/api/**', {
+      cy.intercept({ pathname: /^\/api(?:\/|$)/ }, {
         statusCode: 404,
         body: { code: 'NOT_FOUND', message: 'Synthetic API sink' },
       });
@@ -118,7 +118,7 @@ describe('Prediction index manual-data-required responsive acceptance', () => {
   cases.forEach(({ label, width, height, theme }) => {
     it(`shows only the manual-data-required state at ${label}`, () => {
       cy.viewport(width, height);
-      cy.intercept('**/api/**', {
+      cy.intercept({ pathname: /^\/api(?:\/|$)/ }, {
         statusCode: 404,
         body: { code: 'NOT_FOUND', message: 'Synthetic API sink' },
       });

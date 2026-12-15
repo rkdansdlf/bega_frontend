@@ -13,7 +13,7 @@ describe('Landing keyboard driver calibration', () => {
         cy.intercept({ url: '**', middleware: true }, (req) => {
             if (new URL(req.url).origin !== origin.origin) req.reply({ forceNetworkError: true, log: false });
         });
-        cy.intercept('**/api/**', { statusCode: 503, body: {} });
+        cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: {} });
         cy.visit('/', { onBeforeLoad(win) { win.localStorage.clear(); win.sessionStorage.clear(); } });
         cy.get('[data-testid="landing-page"]').should('be.visible');
         cy.document().then((doc) => {

@@ -22,7 +22,7 @@ describe('Public profile native Tab focus visibility', () => {
         cy.intercept({ url: '**', middleware: true }, (request) => {
             if (new URL(request.url).origin !== origin) request.reply({ statusCode: 204, log: false });
         });
-        cy.intercept('**/api/**', { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
+        cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
         cy.login('user');
         cy.mockAPI();
         cy.intercept('GET', /\/api\/users\/profile\/(?:%40|@)?keyboard_profile_qa(?:\?|$)/, {

@@ -41,7 +41,7 @@ const failureCases = [
 ] as const;
 
 const stubApiBoundary = () => {
-    cy.intercept('**/api/**', {
+    cy.intercept({ pathname: /^\/api(?:\/|$)/ }, {
         statusCode: 503,
         body: { success: false, code: 'SYNTHETIC_UNSTUBBED_API' },
     });

@@ -10,7 +10,7 @@ describe('Offseason list selected finding captures', () => {
                 cy.intercept({ url: '**', middleware: true }, (req) => {
                     if (new URL(req.url).origin !== origin.origin) req.reply({ statusCode: 204, log: false });
                 });
-                cy.intercept('**/api/**', { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
+                cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
                 cy.intercept('GET', '**/auth/mypage*', { statusCode: 401, body: {} });
                 cy.intercept('POST', '**/auth/reissue*', { statusCode: 401, body: {} });
                 cy.intercept('GET', '**/api/kbo/offseason/movements*', { statusCode: 200, body: [

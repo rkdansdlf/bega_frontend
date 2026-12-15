@@ -26,7 +26,7 @@ describe('Prediction ranking viewer-session isolation', () => {
       headers: { 'content-type': 'text/css' },
       body: '',
     });
-    cy.intercept('GET', '**/prediction*', (request) => {
+    cy.intercept({ method: 'GET', pathname: '/prediction' }, (request) => {
       request.continue((response) => {
         if (typeof response.body === 'string') {
           response.body = response.body.replace(

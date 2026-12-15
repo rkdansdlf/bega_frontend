@@ -25,7 +25,7 @@ describe('Clean guest Cheer feed state evidence', () => {
                 if (url.pathname !== '/cheer' && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
                     && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
             });
-            cy.intercept('**/api/**', { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
+            cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
             cy.intercept('**/auth/**', { statusCode: 401, body: {} });
             cy.intercept('GET', '**/api/auth/mypage*', { statusCode: 401, body: {} });
             cy.intercept('GET', /\/api\/cheer\/posts(?:\?.*)?$/, (req) => {
@@ -40,7 +40,7 @@ describe('Clean guest Cheer feed state evidence', () => {
             cy.intercept('GET', '**/api/cheer/posts/hot*', { statusCode: 200, body: page([]) });
             cy.intercept('GET', '**/api/cheer/posts/changes*', { statusCode: 200, body: { newCount: 0, latestId: 970102 } });
             cy.intercept('GET', '**/api/cheer/posts/following*', (req) => { followingRequests++; req.reply({ statusCode: 503, body: {} }); });
-            cy.intercept('GET', '**/api/leaderboard?*', { statusCode: 200, body: page([]) });
+            cy.intercept({ method: 'GET', pathname: '/api/leaderboard' }, { statusCode: 200, body: page([]) });
             cy.intercept('GET', '**/api/kbo/schedule*', { statusCode: 200, body: [] });
             cy.intercept('GET', '**/synthetic-cheer-good.svg', { statusCode: 200, headers: { 'content-type': 'image/svg+xml', 'cache-control': 'no-store' },
                 body: '<svg xmlns="http://www.w3.org/2000/svg" width="120" height="100"><rect width="120" height="100" fill="#375b50"/></svg>' });

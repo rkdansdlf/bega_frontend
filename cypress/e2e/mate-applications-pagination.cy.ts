@@ -69,7 +69,7 @@ describe('Mate host application pagination', () => {
         request.continue();
       }
     });
-    cy.intercept('**/api/**', { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
+    cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
     cy.intercept('GET', '**/api/auth/mypage*', { statusCode: 200, body: { success: true, data: host } });
     cy.intercept('GET', '**/api/chat/my/unread-counts', { statusCode: 200, body: { success: true, data: 0 } });
     cy.intercept('GET', '**/api/notifications/my*', { statusCode: 200, body: [] });

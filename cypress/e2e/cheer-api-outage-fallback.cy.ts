@@ -26,7 +26,7 @@ describe('Cheer API outage fallback', () => {
       });
       cy.intercept('GET', '**/api/cheer/posts*', { forceNetworkError: true })
         .as('cheerPostsUnavailable');
-      cy.intercept('GET', '**/api/leaderboard*', { forceNetworkError: true });
+      cy.intercept({ method: 'GET', pathname: '/api/leaderboard' }, { forceNetworkError: true });
       cy.intercept('GET', '**/api/kbo/schedule*', { forceNetworkError: true });
 
       cy.visit('/cheer', {

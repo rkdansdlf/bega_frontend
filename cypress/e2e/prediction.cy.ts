@@ -264,7 +264,7 @@ describe('Game Prediction', CI_FLAKE_RETRIES, () => {
 
     beforeEach(() => {
         apiRequestPaths = [];
-        cy.intercept({ middleware: true, url: '**/api/**' }, (req) => {
+        cy.intercept({ middleware: true, pathname: /^\/api(?:\/|$)/ }, (req) => {
             const { pathname } = new URL(req.url);
             if (!pathname.startsWith('/src/')) {
                 apiRequestPaths.push(pathname);

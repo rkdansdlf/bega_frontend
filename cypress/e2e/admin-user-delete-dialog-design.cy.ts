@@ -34,7 +34,7 @@ describe('Admin user delete confirmation presentation and dismissal', () => {
                 if (url.origin !== origin) { foreign++; foreignUrls.push(url.href); return req.reply({ forceNetworkError: true }); }
                 if (mutation) return req.reply({ statusCode: 503, body: {} });
             });
-            cy.intercept('**/api/**', (req) => { unknown.push(`${req.method} ${req.url}`); req.reply({ statusCode: 503, body: {} }); });
+            cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => { unknown.push(`${req.method} ${req.url}`); req.reply({ statusCode: 503, body: {} }); });
             cy.intercept('**/auth/**', (req) => { unknown.push(`${req.method} ${req.url}`); req.reply({ statusCode: 401, body: {} }); });
             cy.intercept('GET', `${origin}/api/auth/mypage`, { body: { success: true, data: toAuthApiUser(viewer) } });
             cy.intercept('GET', `${origin}/api/admin/stats`, { body: { success: true, data: { totalUsers: 3, totalPosts: 0, totalMates: 0 } } });

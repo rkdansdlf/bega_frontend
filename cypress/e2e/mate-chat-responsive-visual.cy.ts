@@ -38,7 +38,7 @@ describe('Mate party chat synthetic responsive states', () => {
                         cy.intercept({ url: '**', middleware: true }, (req) => {
                             if (new URL(req.url).origin !== origin.origin) req.reply({ statusCode: 204, log: false });
                         });
-                        cy.intercept('**/api/**', { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
+                        cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
                         cy.intercept('GET', '**/auth/mypage*', { statusCode: 200, body: { success: true, data: user } });
                         cy.intercept('GET', '**/api/chat/my/unread-counts', { statusCode: 200, body: { success: true, data: 0 } });
                         cy.intercept('GET', '**/api/notifications/my*', { statusCode: 200, body: [] });

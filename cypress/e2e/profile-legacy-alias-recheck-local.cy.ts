@@ -30,7 +30,7 @@ describe('Legacy public profile alias synthetic guest states', () => {
                     return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
                 }
             });
-            cy.intercept('**/api/**', (req) => {
+            cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => {
                 unexpectedReads.push(new URL(req.url).pathname); req.reply({ statusCode: 503, body: {} });
             });
             cy.intercept('**/auth/**', (req) => {

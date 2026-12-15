@@ -65,7 +65,7 @@ describe('My Page account read states without account actions', () => {
           unexpected.push(`route:${url.pathname}`); return req.reply({ statusCode: 503, body: {} });
         }
       });
-      cy.intercept('**/api/**', (req) => { unexpected.push(`${req.method} ${req.url}`); req.reply({ statusCode: 503, body: {} }); });
+      cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => { unexpected.push(`${req.method} ${req.url}`); req.reply({ statusCode: 503, body: {} }); });
       cy.intercept('**/auth/**', (req) => { unexpected.push(`${req.method} ${req.url}`); req.reply({ statusCode: 401, body: {} }); });
       cy.intercept('GET', `${origin}/api/auth/mypage`, (req) => { profileReads++; req.reply({ body: { success: true, data: toAuthApiUser(viewer) } }); });
       cy.intercept('GET', `${origin}/api/users/me/follow-counts`, { body: { followerCount: 0, followingCount: 0 } });

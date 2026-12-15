@@ -17,7 +17,7 @@ describe('shared footer responsive layout', () => {
               request.reply({ forceNetworkError: true, log: false });
             }
           });
-          cy.intercept('**/api/**', { statusCode: 503, body: { code: 'SYNTHETIC_UNAVAILABLE' } });
+          cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNAVAILABLE' } });
           cy.intercept('GET', '**/api/auth/mypage*', { statusCode: 401, body: {} });
           cy.intercept('POST', '**/api/auth/reissue*', { statusCode: 401, body: {} });
 

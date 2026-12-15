@@ -34,7 +34,7 @@ describe('Cheer write pre-publication synthetic design baseline', () => {
                 if (!['/cheer/write', '/login'].includes(url.pathname) && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
                     && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
             });
-            cy.intercept('**/api/**', { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
+            cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
             cy.intercept('**/auth/**', { statusCode: 401, body: {} });
             cy.intercept('GET', '**/auth/mypage*', (req) => req.reply(guest
                 ? { statusCode: 401, body: {} } : { statusCode: 200, body: { success: true, data: profile } }));

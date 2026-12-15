@@ -30,7 +30,7 @@ describe('Notice native list and pagination keyboard design', () => {
           unexpected.push(`route:${url.pathname}`); return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
         }
       });
-      cy.intercept('**/api/**', (req) => { unexpected.push(`${req.method} ${new URL(req.url).pathname}`); req.reply({ statusCode: 503, body: {} }); });
+      cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => { unexpected.push(`${req.method} ${new URL(req.url).pathname}`); req.reply({ statusCode: 503, body: {} }); });
       cy.intercept('**/auth/**', (req) => { unexpected.push(new URL(req.url).pathname); req.reply({ statusCode: 401, body: {} }); });
       cy.intercept('GET', `${origin}/api/auth/mypage`, { statusCode: 401, body: { success: false } });
       cy.intercept('GET', `${origin}/api/cheer/posts?*`, (req) => {

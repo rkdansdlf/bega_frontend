@@ -23,7 +23,7 @@ describe('Mate application synthetic responsive acceptance', () => {
         cy.intercept({ url: '**', middleware: true }, (request) => {
             if (new URL(request.url).origin !== origin) request.reply({ statusCode: 204, log: false });
         });
-        cy.intercept('**/api/**', { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
+        cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
         cy.login('user');
         cy.setCookie('XSRF-TOKEN', 'synthetic-mate-ui-csrf');
         cy.mockAPI();

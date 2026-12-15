@@ -10,7 +10,7 @@ describe('Public bottom navigation synthetic geometry', () => {
           cy.intercept({ url: '**', middleware: true }, (req) => {
             if (new URL(req.url).origin !== origin.origin) req.reply({ statusCode: 204, log: false });
           });
-          cy.intercept('**/api/**', { statusCode: 503, body: { code: 'SYNTHETIC_UNAVAILABLE' } });
+          cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNAVAILABLE' } });
           cy.intercept('GET', '**/auth/mypage*', { statusCode: 401, body: { code: 'SYNTHETIC_GUEST' } });
           cy.intercept('POST', '**/auth/reissue*', { statusCode: 401, body: { code: 'SYNTHETIC_GUEST' } });
           cy.viewport(width, 844);

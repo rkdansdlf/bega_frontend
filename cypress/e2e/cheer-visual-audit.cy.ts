@@ -171,7 +171,7 @@ const setupScenarioMocks = (scenario: CheerVisualScenario) => {
     statusCode: 200,
     body: { newCount: 0, latestId: null },
   }).as('getVisualPostChanges');
-  cy.intercept('GET', '**/api/leaderboard?*', {
+  cy.intercept({ method: 'GET', pathname: '/api/leaderboard' }, {
     statusCode: 200,
     body: {
       content: [

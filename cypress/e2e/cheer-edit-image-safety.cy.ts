@@ -22,7 +22,7 @@ describe('Cheer edit image loading safety', () => {
                     || url.pathname === '/missing-synthetic.svg') return;
                 return req.continue();
             });
-            cy.intercept('**/api/**', { statusCode: 503 });
+            cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503 });
             cy.intercept('**/api/auth/**', { statusCode: 503 });
             cy.intercept('GET', '**/auth/mypage*', { statusCode: 200, body: { success: true, data: profile } });
             cy.intercept('GET', '**/api/cheer/posts/95001', { statusCode: 200, body: { id: 95001, teamId: 'DB', team: 'DB',

@@ -13,7 +13,7 @@ describe('Public profile cached refetch failure', () => {
       if (url.origin !== origin) return req.reply({ forceNetworkError: true });
       if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) { writes++; return req.reply({ statusCode: 503 }); }
     });
-    cy.intercept('**/api/**', { statusCode: 503 });
+    cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503 });
     const viewer = { id: 95002, email: 'viewer@example.invalid', name: '합성 방문자', handle: 'synthetic_viewer', role: 'ROLE_USER', favoriteTeam: null, hasPassword: true, profileImageUrl: null };
     cy.intercept('GET', '**/auth/mypage*', { body: { success: true, data: viewer } });
     cy.intercept('GET', /\/api\/users\/profile\/(?:%40|@)?synthetic_refetch(?:\?|$)/, (req) => {

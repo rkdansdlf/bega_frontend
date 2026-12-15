@@ -18,7 +18,7 @@ describe('Diary emoji rail keyboard reachability, synthetic', () => {
         }
         if (url.origin !== origin) return req.reply({ forceNetworkError: true, log: false });
       });
-      cy.intercept('**/api/**', { statusCode: 503, body: {} });
+      cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: {} });
       cy.intercept('GET', '**/auth/mypage*', { statusCode: 200, body: { success: true, data: user } });
       cy.intercept('GET', '**/api/chat/my/unread-counts', { statusCode: 200, body: { success: true, data: 0 } });
       cy.intercept('GET', '**/api/notifications/my*', { statusCode: 200, body: [] });

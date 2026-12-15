@@ -26,7 +26,7 @@ describe('Account recovery read states and selected native focus', () => {
                 }
                 if (url.origin !== origin) { foreign++; return req.reply({ forceNetworkError: true }); }
             });
-            cy.intercept('**/api/**', (req) => { unexpected.push(`${req.method} ${req.url}`); req.reply({ statusCode: 503, body: {} }); });
+            cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => { unexpected.push(`${req.method} ${req.url}`); req.reply({ statusCode: 503, body: {} }); });
             cy.intercept('**/auth/**', (req) => { unexpected.push(`${req.method} ${req.url}`); req.reply({ statusCode: 503, body: {} }); });
             cy.intercept('POST', endpoint, (req) => {
                 expect(new URL(req.url).search).to.equal('');

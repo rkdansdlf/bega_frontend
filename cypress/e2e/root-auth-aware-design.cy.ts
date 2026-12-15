@@ -55,7 +55,7 @@ describe('Authenticated root entry responsive route', () => {
         req.continue();
       });
 
-      cy.intercept({ method: 'GET', url: '**/api/**' }, (req) => {
+      cy.intercept({ method: 'GET', pathname: /^\/api(?:\/|$)/ }, (req) => {
         unknownReads.push(req.url);
         req.reply({ statusCode: 503, body: { message: 'UNMOCKED_SYNTHETIC_READ' } });
       });

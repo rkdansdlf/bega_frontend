@@ -33,7 +33,7 @@ describe('Stadium synthetic responsive state flow', () => {
                     cy.intercept({ url: '**', middleware: true }, (req) => {
                         if (new URL(req.url).origin !== origin.origin) req.reply({ forceNetworkError: true, log: false });
                     });
-                    cy.intercept('**/api/**', (req) => {
+                    cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => {
                         if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) unknownWrites++;
                         req.reply({ statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
                     });

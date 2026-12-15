@@ -32,7 +32,7 @@ describe('OAuth callback local synthetic guidance states', () => {
                 if (!['/oauth/callback', '/login'].includes(url.pathname) && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
                     && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
             });
-            cy.intercept('**/api/**', (req) => {
+            cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => {
                 recordUnexpectedRead(req); req.reply({ statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
             });
             cy.intercept('**/auth/**', (req) => {
