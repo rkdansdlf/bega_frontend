@@ -114,8 +114,11 @@ function applyVisualCondition(fontSize: number, theme: string) {
   });
 }
 
-function visitDockRoute(path: string, authenticated: boolean) {
-  visitHomePage({ path, authenticated, resetStorage: true });
+// Seed the stored theme as well as toggling the class: on /mypage the app's ThemeProvider
+// re-applied the stored (system/light) theme after the class toggle, so "dark" cells were
+// sometimes measured in light and vice versa.
+function visitDockRoute(path: string, authenticated: boolean, theme: 'light' | 'dark') {
+  visitHomePage({ path, authenticated, resetStorage: true, theme });
 }
 
 function assertDockLabels(scenario: DockScenario, capture: boolean) {
@@ -135,6 +138,8 @@ function assertDockLabels(scenario: DockScenario, capture: boolean) {
     expect(window, 'browser window').not.to.equal(null);
     expect(capsule, 'mobile dock capsule').not.to.equal(null);
     if (!window || !capsule) throw new Error('mobile dock capsule and browser window are required');
+    expect(document.documentElement.classList.contains('dark') ? 'dark' : 'light', 'theme under test is applied')
+      .to.equal(scenario.theme);
 
     // Fixed elements anchor to the layout viewport. Desktop Electron draws a classic
     // scrollbar that window.innerWidth includes but the layout viewport does not, so
@@ -273,7 +278,7 @@ describe('Mobile dock word wrapping and reachability', () => {
         for (const theme of themes) {
           it(`keeps ${variant.id} ${route.id} dock readable at ${width}px / 32px / ${theme}`, () => {
             cy.viewport(width, 844);
-            visitDockRoute(route.path, variant.authenticated);
+            visitDockRoute(route.path, variant.authenticated, theme);
             if (route.id === 'home') cy.wait('@homeBootstrap');
             else if (route.id === 'stadium') cy.wait('@stadiums');
             applyVisualCondition(32, theme);
@@ -295,7 +300,7 @@ describe('Mobile dock word wrapping and reachability', () => {
     for (const route of variant.routes) {
       it(`preserves one-line labels in ${variant.id} ${route.id} at default text size`, () => {
         cy.viewport(320, 844);
-        visitDockRoute(route.path, variant.authenticated);
+        visitDockRoute(route.path, variant.authenticated, 'light');
         if (route.id === 'home') cy.wait('@homeBootstrap');
         else if (route.id === 'stadium') cy.wait('@stadiums');
         applyVisualCondition(16, 'light');
@@ -315,7 +320,7 @@ describe('Mobile dock word wrapping and reachability', () => {
     it(`preserves ${variant.id} dock navigation after the label reflow`, () => {
       cy.viewport(320, 844);
       const startingPath = variant.authenticated ? '/mypage' : '/home?date=2026-10-07&tab=regular';
-      visitDockRoute(startingPath, variant.authenticated);
+      visitDockRoute(startingPath, variant.authenticated, 'dark');
       if (!variant.authenticated) cy.wait('@homeBootstrap');
       applyVisualCondition(32, 'dark');
 
