@@ -103,7 +103,9 @@ describe('Cheer bookmarks responsive visual acceptance', () => {
         cy.intercept({ url: '**', middleware: true }, (request) => {
             if (new URL(request.url).origin !== origin) request.reply({ statusCode: 204, log: false });
         });
-        cy.intercept('**/api/**', { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
+        // '**/api/**' also matches Vite source modules under /src/api/ and broke the app's
+        // lazy imports; only fail unmocked requests to the real /api path.
+        cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
         cy.login('user');
         cy.mockAPI();
     });
