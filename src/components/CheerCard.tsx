@@ -254,7 +254,7 @@ function CheerCardComponent({ post, isHotItem = false, teamColor }: CheerCardPro
     // Main Feed Tweet Style
     return (
         <div
-            className="cheer-card-mobile group rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] px-4 py-3 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#cbd5e1] hover:shadow-lg dark:hover:border-[#64748b]"
+            className="cheer-card-mobile group rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] px-4 py-3 shadow-sm transition-all duration-200 hover:border-[#cbd5e1] hover:shadow-lg dark:hover:border-[#64748b]"
             data-testid="cheer-post-card"
         >
             {/* 리포스트 표시 */}
