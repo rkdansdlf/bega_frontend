@@ -435,13 +435,13 @@ export default function DirectMessageRuntime() {
                               : 'border border-gray-100 bg-white text-gray-900 dark:border-border dark:bg-secondary/40 dark:text-white'
                             } ${message.isPending ? 'opacity-70' : ''}`}
                           >
-                            <div className={`mb-1 text-xs font-semibold ${isMine ? 'text-primary-foreground/80' : 'text-gray-500 dark:text-white'}`}>
+                            <div className={`mb-1 text-xs font-semibold ${isMine ? 'text-primary-foreground' : 'text-gray-500 dark:text-white'}`}>
                               {authorName}
                             </div>
                             <p className="whitespace-pre-wrap break-words text-sm leading-6">
                               {message.content}
                             </p>
-                            <div className={`mt-2 text-11 ${isMine ? 'text-primary-foreground/80' : 'text-gray-500 dark:text-white'}`}>
+                            <div className={`mt-2 text-11 ${isMine ? 'text-primary-foreground' : 'text-gray-500 dark:text-white'}`}>
                               {new Date(message.createdAt).toLocaleTimeString('ko-KR', {
                                 hour: '2-digit',
                                 minute: '2-digit',
