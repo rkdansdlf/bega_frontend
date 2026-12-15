@@ -32,24 +32,22 @@ interface HomeMatchPanelProps {
   onToggleSecondarySection: () => void;
 }
 
-const HOME_MATCH_PANEL_COPY: Record<LeagueTab, { context: string; title: string; description: string }> = {
+type HomeBoardCopy = { title: string; description: string };
+
+const HOME_MATCH_PANEL_COPY: Record<LeagueTab, HomeBoardCopy> = {
   regular: {
-    context: 'KBO League',
     title: '오늘의 매치업',
     description: '경기 시간, 구장, 상태를 빠르게 확인하세요.',
   },
   postseason: {
-    context: 'Postseason',
     title: '포스트시즌 매치업',
-    description: '가을야구 일정을 간결하게 정리했습니다.',
+    description: '포스트시즌 일정과 결과를 확인하세요.',
   },
   koreanseries: {
-    context: 'Korean Series',
     title: '한국시리즈 매치업',
     description: '챔피언 결정전의 경기 흐름을 확인하세요.',
   },
   scheduled: {
-    context: 'Upcoming',
     title: '다가오는 경기',
     description: '예정 경기와 일정 변동을 날짜별로 확인하세요.',
   },
@@ -69,7 +67,7 @@ function HomeScheduleBoardHeader({
   detailLabel,
   tone = 'default',
 }: {
-  copy: { context: string; title: string; description: string };
+  copy: HomeBoardCopy;
   countLabel: string;
   detailLabel?: string;
   tone?: 'default' | 'warning';
@@ -81,11 +79,6 @@ function HomeScheduleBoardHeader({
   return (
     <div className="mb-4 flex flex-col gap-3 border-b border-gray-100 pb-4 dark:border-white/8 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        <div className="mb-1 flex items-center gap-2">
-          <span className="text-13 font-semibold text-primary dark:text-emerald-300">
-            {copy.context}
-          </span>
-        </div>
         <h3 className="truncate text-20 font-black tracking-tight text-gray-950 dark:text-white sm:text-2xl">
           {copy.title}
         </h3>
@@ -117,7 +110,7 @@ function HomeScheduleEmptyState({
 }: {
   children: ReactNode;
   style: CSSProperties;
-  copy?: { context: string; title: string; description: string };
+  copy?: HomeBoardCopy;
   countLabel?: string;
   detailLabel?: string;
 }) {
