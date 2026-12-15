@@ -134,7 +134,7 @@ const assertReachable = (selector: string, control = false) => {
 };
 
 const assertNoticeTitleWrapping = () => {
-  cy.get('[data-testid="notice-post-9000"] h3').should(($title) => {
+  cy.get('[data-testid="notice-post-9000"] h2').should(($title) => {
     const title = $title[0];
     const lineHeight = Number.parseFloat(title.ownerDocument.defaultView!.getComputedStyle(title).lineHeight);
     expect(title.textContent).to.equal('합성 공지 QA 01');
@@ -178,7 +178,7 @@ describe('Notice route responsive state QA', () => {
         cy.get('[data-testid="notice-page-2"]').should('have.attr', 'aria-current', 'page');
         cy.contains('합성 공지 QA 16').should('be.visible');
         assertNoHorizontalOverflow(viewport.width, viewport.rootFontSize);
-        assertReachable('[data-testid="notice-post-9015"] h3');
+        assertReachable('[data-testid="notice-post-9015"] h2');
         cy.get('[data-testid="notice-page-pagination"]').then(($pagination) => {
           $pagination[0].scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
         });
@@ -223,7 +223,7 @@ describe('Notice route responsive state QA', () => {
         cy.contains('등록된 공지사항이 없습니다.').should('be.visible');
         cy.get('[data-testid="notice-page-next"]').should('not.exist');
         assertNoHorizontalOverflow(viewport.width, viewport.rootFontSize);
-        assertReachable('[data-testid="notice-page-empty"] h3');
+        assertReachable('[data-testid="notice-page-empty"] h2');
         cy.screenshot(`notice-empty-${viewport.id}-${theme}`, { capture: 'viewport' });
       });
 
