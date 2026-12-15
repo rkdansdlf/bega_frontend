@@ -521,6 +521,67 @@ const requireStateValueFromMap = <T>(
   return values[value];
 };
 
+const EMAIL_VERIFICATION_VISUAL_QA_STATES = {
+  loading: { phase: 'confirming', errorMessage: null, canRetry: false },
+  complete: { phase: 'verified', errorMessage: null, canRetry: false },
+  'error-409': { phase: 'already-verified', errorMessage: null, canRetry: false },
+  expired: { phase: 'expired', errorMessage: null, canRetry: false },
+  'error-400': { phase: 'invalid', errorMessage: null, canRetry: false },
+  missing: { phase: 'missing', errorMessage: null, canRetry: false },
+  'error-503': {
+    phase: 'error',
+    errorMessage: '인증 서비스를 현재 사용할 수 없습니다. 잠시 후 다시 시도해주세요.',
+    canRetry: true,
+  },
+  'long-korean': {
+    phase: 'error',
+    errorMessage: '모바일 화면에서도 이메일 인증 오류 안내와 다시 시도 버튼, 로그인 이동 버튼이 서로 겹치지 않고 자연스럽게 줄바꿈되는지 확인하는 매우 긴 한국어 안내입니다. 네트워크 상태를 확인한 뒤 다시 시도해주세요.',
+    canRetry: true,
+  },
+  'unbroken-token': {
+    phase: 'error',
+    errorMessage: `EMAIL-VERIFICATION-${'UNBROKEN'.repeat(24)}`,
+    canRetry: true,
+  },
+} as const;
+
+const buildEmailVerificationConfirmAdapter = (
+  context: ComponentStateAdapterContext,
+  kind: 'container' | 'view',
+): ComponentStateAdapterResult => {
+  const state = requireStateValueFromMap(context, 'data', EMAIL_VERIFICATION_VISUAL_QA_STATES);
+  requireStateValue(context, 'permissions', 'anonymous');
+  requireStateValue(context, 'interactions', 'default');
+  const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+    dark: 'dark',
+    light: 'light',
+  });
+  const noop = () => {};
+  const props = kind === 'container'
+    ? { visualQaStateOverride: state }
+    : {
+      phase: state.phase,
+      errorMessage: state.errorMessage,
+      canRetry: state.canRetry,
+      resend: { email: '', emailError: '', status: 'idle', message: '', error: null },
+      onRetry: noop,
+      onGoLogin: noop,
+      onResendEmailChange: noop,
+      onResendEmailBlur: noop,
+      onResendSubmit: noop,
+    };
+  return {
+    props,
+    captureSelector: '[data-testid="auth-shell"]',
+    expectedHash: '',
+    expectedPathname: '/signup/verify-email',
+    expectedSearch: '',
+    initialPathname: '/signup/verify-email',
+    surfaceClassName: 'block min-h-[844px] w-[320px] max-w-none overflow-visible bg-transparent p-0 shadow-none',
+    theme,
+  };
+};
+
 const landingDirectSurface = 'block min-h-0 w-full overflow-visible bg-transparent p-0 shadow-none';
 
 // Mate party fixtures shared by the MatePartyCard direct adapters. Only the copy and
@@ -30318,6 +30379,8 @@ const resolveConfirmDialogRendererAdapter = (
       theme,
     };
   },
+  'auth.email-verification-confirm': (context) => buildEmailVerificationConfirmAdapter(context, 'container'),
+  'auth.email-verification-confirm-view': (context) => buildEmailVerificationConfirmAdapter(context, 'view'),
   'auth.protected-route': (context) => {
     const permission = requireStateValueFromMap(context, 'permissions', {
       anonymous: 'anonymous',
