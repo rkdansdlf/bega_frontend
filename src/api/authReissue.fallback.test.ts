@@ -94,9 +94,12 @@ const installBrowserWithoutWebLocks = (t: TestContext, options: { brokenStorage?
 
 const flushMicrotasks = (): Promise<void> => new Promise((resolve) => setImmediate(resolve));
 
-// Deterministic wait: yields to the event loop until `condition` holds (no wall-clock sleep).
-const waitFor = async (condition: () => boolean, description: string): Promise<void> => {
-  for (let attempt = 0; attempt < 1_000; attempt += 1) {
+// Yields to the event loop until `condition` holds without fixed wall-clock sleep.
+// Bound by monotonic elapsed time (not a small iteration count) so cold dynamic imports
+// under CI CPU load cannot trip the assertion in ~20ms.
+const waitFor = async (condition: () => boolean, description: string, timeoutMs = 5_000): Promise<void> => {
+  const deadline = process.hrtime.bigint() + BigInt(timeoutMs) * 1_000_000n;
+  while (process.hrtime.bigint() < deadline) {
     if (condition()) return;
     await flushMicrotasks();
   }
