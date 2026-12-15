@@ -597,8 +597,21 @@ const assertLargeTextCopyFit = (selector: string, label: string) => {
       }
       const range = document.createRange();
       range.selectNodeContents(textNode);
-      Array.from(range.getClientRects())
-        .filter((rect) => rect.width > 0 && rect.height > 0)
+      const fragments = Array.from(range.getClientRects()).filter((rect) => rect.width > 0 && rect.height > 0);
+      // Squeezed copy does not overflow: it stacks one or two glyphs per line (the §10-2 and
+      // header-nowrap failures). Flag text of 4+ visible characters laid out on 3+ lines that
+      // are all narrower than about two glyphs.
+      const visibleLength = text.replace(/\s/g, '').length;
+      const glyphSize = Number.parseFloat(window.getComputedStyle(parent).fontSize) || 16;
+      const lineTops = new Set(fragments.map((rect) => Math.round(rect.top)));
+      if (
+        visibleLength >= 4
+        && lineTops.size >= 3
+        && fragments.every((rect) => rect.width < glyphSize * 2.5)
+      ) {
+        issues.push(`text stacked into ${lineTops.size} lines under ${(glyphSize * 2.5).toFixed(0)}px: ${parent.tagName.toLowerCase()}.${String(parent.className).slice(0, 60)} "${text.slice(0, 40)}"`);
+      }
+      fragments
         .forEach((rect) => {
           if (rect.left < rootRect.left - 1 || rect.right > rootRect.right + 1) {
             issues.push(`text fragment ${rect.left.toFixed(1)}..${rect.right.toFixed(1)} outside ${selector}: ${parent.tagName.toLowerCase()}.${String(parent.className)} "${text.slice(0, 80)}"`);
