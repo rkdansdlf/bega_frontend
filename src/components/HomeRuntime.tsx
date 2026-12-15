@@ -1337,38 +1337,10 @@ export default function HomeRuntime() {
                 </div>
 
                 <div className="flex flex-col gap-6 sm:gap-8">
-                    <div className="flex justify-center">
-                        <div
-                            role="tablist"
-                            aria-label="경기 구분 선택"
-                            className="grid w-full max-w-xl rounded-xl bg-muted p-1 mx-auto"
-                            style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 8rem), 1fr))' }}
-                        >
-                            {visibleLeagueTabs.map((tab) => {
-                                const isActive = activeLeagueTab === tab.value;
-                                return (
-                                    <button
-                                        key={tab.value}
-                                        type="button"
-                                        role="tab"
-                                        aria-selected={isActive}
-                                        aria-controls={`home-tabpanel-${tab.value}`}
-                                        id={`home-tab-${tab.value}`}
-                                        className={`home-runtime-league-tab min-h-11 rounded-lg px-1 py-2 text-body font-bold break-keep transition-all sm:px-2 ${
-                                            isActive
-                                                ? 'bg-primary text-white shadow-sm'
-                                                : 'text-muted-foreground hover:text-foreground'
-                                        }`}
-                                        onClick={() => handleTabChange(tab.value)}
-                                    >
-                                        {tab.label}
-                                    </button>
-                                );
-                            })}
-                        </div>
-                    </div>
-
-                    <div className="flex flex-col items-stretch gap-3 rounded-2xl border border-border bg-card px-[min(1rem,16px)] py-4 shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-700 delay-100 sm:flex-row sm:items-center sm:justify-center sm:px-6 md:mx-auto md:w-fit">
+                    {/* The date control comes before the league tabs: at 320px with 200% text the tabs
+                        stack one per row and pushed "날짜 변경" under the fixed mobile dock on the first
+                        screen. The tabs now sit directly above the panel they control. */}
+                    <div className="flex flex-col items-stretch gap-3 rounded-2xl border border-border bg-card px-[min(1rem,16px)] py-[min(1rem,16px)] shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-700 delay-100 sm:flex-row sm:items-center sm:justify-center sm:px-6 md:mx-auto md:w-fit">
                         <div className="flex items-center justify-center gap-[min(1rem,12px)] sm:gap-6">
                             <button
                                 type="button"
@@ -1412,6 +1384,36 @@ export default function HomeRuntime() {
                             >
                                 <span className={HOME_CSS_CHEVRON_RIGHT_CLASS} aria-hidden="true" />
                             </button>
+                        </div>
+                    </div>
+                    <div className="flex justify-center">
+                        <div
+                            role="tablist"
+                            aria-label="경기 구분 선택"
+                            className="grid w-full max-w-xl rounded-xl bg-muted p-1 mx-auto"
+                            style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 8rem), 1fr))' }}
+                        >
+                            {visibleLeagueTabs.map((tab) => {
+                                const isActive = activeLeagueTab === tab.value;
+                                return (
+                                    <button
+                                        key={tab.value}
+                                        type="button"
+                                        role="tab"
+                                        aria-selected={isActive}
+                                        aria-controls={`home-tabpanel-${tab.value}`}
+                                        id={`home-tab-${tab.value}`}
+                                        className={`home-runtime-league-tab min-h-11 rounded-lg px-1 py-2 text-body font-bold break-keep transition-all sm:px-2 ${
+                                            isActive
+                                                ? 'bg-primary text-white shadow-sm'
+                                                : 'text-muted-foreground hover:text-foreground'
+                                        }`}
+                                        onClick={() => handleTabChange(tab.value)}
+                                    >
+                                        {tab.label}
+                                    </button>
+                                );
+                            })}
                         </div>
                     </div>
                 </div>
