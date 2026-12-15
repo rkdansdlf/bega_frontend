@@ -395,9 +395,13 @@ const assertScrolledLoggedInAuthControlsContained = (label: string) => {
 };
 
 const assertAuthenticatedNavbarAnimationHooks = (label: string) => {
+  // Retry, don't snapshot: on mount the theme provider injects
+  // `*{transition:none!important}` for two frames (useTheme
+  // disableTransitionsTemporarily), and a single read late in a long spec run
+  // can land inside that window and see 0s.
   cy.get('[data-testid="navbar-capsule"]')
     .should('be.visible')
-    .then(($capsule) => {
+    .should(($capsule) => {
       const durationMs = getComputedStyle($capsule[0]).transitionDuration
         .split(',')
         .map((duration) => duration.trim())
