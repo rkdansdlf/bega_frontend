@@ -143,3 +143,20 @@ npm run design-snapshots:update   # 의도한 변경일 때 후보 기준 이미
 | CI에서 실행되는 navbar 스펙 | 0회 (CI에서 미실행) | 매 실행, 18/18 통과 | `navbar-e2e` 잡 |
 
 누락률을 계속 재는 방법: 사람이 찾은 디자인 결함마다 (1) 그 결함을 되살리는 변형을 `MUTATIONS`에 추가하고, (2) 게이트가 실패하는지 확인한 뒤, (3) 실패하지 않으면 규칙을 고친다. 누락률 = 사람이 먼저 찾은 결함 중 게이트가 놓친 수 / 사람이 찾은 결함 수다. 사용자가 직접 본 결함 사례는 이 작업 중에 받지 못해 아직 이 표에 포함되지 않았다.
+
+## 10. CI 밖 스펙의 실제 상태 (2026-12-15 측정)
+
+템플릿 매트릭스가 가장 큰 스펙 8개를 수정 없는 코드에서 `cypress/included:15.18.0`(Electron)으로 실행했다. 통과는 1개뿐이었다. CI가 돌리지 않는 스펙은 "통과 수"에 포함될 근거가 없다.
+
+| 스펙 | 결과 | 첫 실패 | 분류 |
+|---|---|---|---|
+| auth-secondary-pages-visual-acceptance | 20/20 통과 | - | - |
+| design-responsive-regression | 36/38 | 날짜 변경 버튼 중심이 고정 모바일 독에 가려짐 | 실제 결함 후보 |
+| prediction-coach-visual | 21/31 | `coach-briefing-card` 가로 넘침(scrollWidth 114~128 / 107) | 실제 결함 후보 |
+| mate-visual | 27/32 | 32px 글자에서 즐겨찾기 터치 폭 부족 | 실제 결함 후보 |
+| mobile-dock-word-wrap | 2/22 | 독 좌우 여백 8px 기대, 15px 차이(297 vs 312) | 스크롤바 폭(15px) 추정, 미확인 |
+| screen-type-regression | 10/26 | dev 서버의 동적 import 실패 | 실행 환경 |
+| cheer-bookmarks-visual-acceptance | 0/48 (before 훅) | dev 서버의 동적 import 실패 | 실행 환경 |
+| logout-revocation | 0/13 (before 훅) | 격리된 별도 프런트 서버 전제 | 실행 환경 |
+
+`qa-notice-responsive`도 같은 이유(제목 단계 변경 미반영)로 52개 중 24개가 실패하고 있었고, 고쳐서 CI에 넣었다(§8-2). 위 표의 "실제 결함 후보" 세 건은 사용자가 말한 "몇 번만 눌러도 보이는 디자인 문제"와 같은 종류다. 매트릭스 축소는 각 스펙이 먼저 수정 없는 코드에서 통과해야 측정할 수 있으므로, 남은 스펙은 복구 → CI 편입 → 결함 주입 측정 순서로 진행해야 한다.
