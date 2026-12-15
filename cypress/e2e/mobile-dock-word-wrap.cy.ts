@@ -136,8 +136,13 @@ function assertDockLabels(scenario: DockScenario, capture: boolean) {
     expect(capsule, 'mobile dock capsule').not.to.equal(null);
     if (!window || !capsule) throw new Error('mobile dock capsule and browser window are required');
 
+    // Fixed elements anchor to the layout viewport. Desktop Electron draws a classic
+    // scrollbar that window.innerWidth includes but the layout viewport does not, so
+    // measure the inset against documentElement.clientWidth (equal to innerWidth on
+    // phones with overlay scrollbars).
+    const layoutViewportWidth = document.documentElement.clientWidth;
     expect(dockRect.left, 'dock keeps the 8px viewport inset').to.be.closeTo(8, 0.5);
-    expect(dockRect.right, 'dock keeps the 8px viewport inset').to.be.closeTo(window.innerWidth - 8, 0.5);
+    expect(dockRect.right, 'dock keeps the 8px viewport inset').to.be.closeTo(layoutViewportWidth - 8, 0.5);
     expect(dock.scrollWidth, 'dock has no horizontal overflow').to.be.at.most(dock.clientWidth + 1);
     expect(capsule.scrollWidth, 'capsule has no horizontal overflow').to.be.at.most(capsule.clientWidth + 1);
     expect(capsule.getBoundingClientRect().height, 'dock preserves its rem-scaled height')
@@ -239,7 +244,7 @@ function assertDockLabels(scenario: DockScenario, capture: boolean) {
     const measurement = {
       route: scenario.routeId,
       variant: scenario.authenticated ? 'authenticated' : 'public',
-      viewport: { width: window.innerWidth, height: window.innerHeight },
+      viewport: { width: window.innerWidth, height: window.innerHeight, layoutWidth: layoutViewportWidth },
       rootFontSize: window.getComputedStyle(document.documentElement).fontSize,
       theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
       dock: { left: dockRect.left, right: dockRect.right, width: dockRect.width },
@@ -249,7 +254,7 @@ function assertDockLabels(scenario: DockScenario, capture: boolean) {
     };
 
     expect(measurement.documentScrollWidth, 'page has no horizontal overflow')
-      .to.be.at.most(window.innerWidth);
+      .to.be.at.most(layoutViewportWidth);
 
     if (capture) {
       const fileStem = `${measurement.variant}-${scenario.routeId}-${scenario.width}-${scenario.theme}-32px`;
