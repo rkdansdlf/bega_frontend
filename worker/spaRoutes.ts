@@ -14,6 +14,7 @@ const EXACT_SPA_ROUTES = new Set([
   '/account/deletion/recovery',
   '/oauth/callback',
   '/oauth/email/confirm',
+  '/signup/verify-email',
   '/home',
   '/prediction',
   '/mate',

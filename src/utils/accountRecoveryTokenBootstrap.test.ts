@@ -44,6 +44,12 @@ const loadBootstrap = async () => {
     headers.slice(passwordResetReferrerPolicyIndex),
     /^\/password\/reset\/confirm\*\n  ! Referrer-Policy\n  Referrer-Policy: no-referrer/m,
   );
+  const signupVerifyReferrerPolicyIndex = headers.indexOf('/signup/verify-email*');
+  assert.ok(signupVerifyReferrerPolicyIndex > globalReferrerPolicyIndex, 'signup verification override must follow the global policy');
+  assert.match(
+    headers.slice(signupVerifyReferrerPolicyIndex),
+    /^\/signup\/verify-email\*\n  ! Referrer-Policy\n  Referrer-Policy: no-referrer/m,
+  );
 
   return script;
 };
