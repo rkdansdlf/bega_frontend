@@ -2,7 +2,14 @@
 
 import { visitHomePage } from '../support/homePage';
 
-const desktopBoundaryWidths = [768, 820, 920, 1024, 1100, 1180, 1279];
+// One width per layout regime, the narrowest where containment is hardest:
+// 768 (mobile chrome, 768-1023), 1024 (desktop capsule capped at 100vw-1rem)
+// and 1279 (fixed 1180px capsule, last width before the xl layout).
+// The capsule width is min(fixed, 100vw - 1rem), so it grows monotonically
+// with the viewport inside each regime. 820/920/1100/1180 were dropped after
+// injected-defect runs: across 3 real overflow defects and 2 benign controls they never
+// caught anything 768/1024/1279 missed (docs/design-integrity-escape-analysis.md §8).
+const desktopBoundaryWidths = [768, 1024, 1279];
 const spaciousDesktopWidths = [1280, 1440];
 const NAVBAR_READY_TIMEOUT_MS = 20000;
 const NAVBAR_MODULE_PREWARM_TIMEOUT_MS = 10000;
