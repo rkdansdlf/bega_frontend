@@ -32,6 +32,10 @@ const scrollToCenterAndExpectHit = (element: HTMLElement) => {
   }
 };
 
+// The offseason page derives its season from the KST date. Fixing Date at 2026-01-15 KST keeps the
+// completed season at 2025, matching the 2025 fixtures below, whatever day the suite runs.
+const OFFSEASON_2025_CLOCK = Date.UTC(2026, 0, 15, 3);
+
 describe('offseason home empty-data responsive visual QA', () => {
   viewports.forEach((viewport) => {
     themes.forEach((theme) => {
@@ -61,6 +65,7 @@ describe('offseason home empty-data responsive visual QA', () => {
           body: [],
         }).as('offseasonRankings');
 
+        cy.clock(OFFSEASON_2025_CLOCK, ['Date']);
         cy.visit('/offseason', {
           onBeforeLoad(win) {
             win.localStorage.setItem('kbo-theme', theme);
@@ -77,11 +82,11 @@ describe('offseason home empty-data responsive visual QA', () => {
         cy.wait('@offseasonMetadata');
         cy.wait('@offseasonRankings');
         cy.get('[data-testid="offseason-home-primary-runtime"]').should('be.visible');
-        cy.contains('h2', '스토브리그 하이라이트').should('be.visible');
+        cy.contains('h1', '스토브리그 하이라이트').should('be.visible');
         cy.screenshot(`offseason-home-${viewport.id}-${theme}-top`, { capture: 'viewport' });
         if (viewport.rootFontSize === 32) {
           cy.window().then((win) => win.scrollTo(0, 0));
-          cy.contains('h2', '스토브리그 하이라이트').then(($heading) => {
+          cy.contains('h1', '스토브리그 하이라이트').then(($heading) => {
             const heading = $heading[0] as HTMLElement;
             const document = heading.ownerDocument;
             const range = document.createRange();

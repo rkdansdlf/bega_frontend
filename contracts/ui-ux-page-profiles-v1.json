@@ -36,7 +36,7 @@
       "owner": "frontend-ui",
       "representativeRoute": "/home",
       "file": "design-system/bega/pages/home.md",
-      "match": ["src/components/Home*.tsx", "src/components/OffSeasonHome*.tsx", "src/components/home/**", "src/components/ScheduledGameCard.tsx", "src/components/GameCard.tsx"],
+      "match": ["src/components/Home*.tsx", "src/components/OffSeasonHome*.tsx", "src/components/home/**"],
       "recommendationQuery": "baseball fan home feed games community content discovery",
       "dials": { "variance": 4, "motion": 2, "density": 5 },
       "representativeComponents": ["src/components/Home.tsx#Home"]

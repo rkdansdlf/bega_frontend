@@ -633,26 +633,6 @@ test('static image, embedded-post, ranking-row, and landing-footer adapters pres
   });
   assert.equal(landingPhone.captureSelector, '.landing-phone-home-screen');
   assert.equal(landingPhone.theme, 'light');
-
-  const gameCard = resolveComponentStateAdapter('home.game-card-default', {
-    componentId: 'src/components/GameCard.tsx#GameCard',
-    states: { data: 'populated', interactions: 'keyboard-navigation' },
-    variants: { featured: 'yes', variant: 'home', theme: 'dark' },
-    interactionTargetId: 'card',
-  });
-  assert.equal((gameCard.props.game as { homeScore: number }).homeScore, 4);
-  assert.equal(gameCard.props.featured, true);
-  assert.equal(typeof gameCard.props.onSelectPrediction, 'function');
-
-  const scheduledCard = resolveComponentStateAdapter('home.scheduled-game-card', {
-    componentId: 'src/components/ScheduledGameCard.tsx#ScheduledGameCard',
-    states: { data: 'long-korean', interactions: 'click' },
-    variants: { league: 'postseason', status: 'postponed', theme: 'light' },
-    interactionTargetId: 'cta',
-  });
-  assert.equal((scheduledCard.props.game as { gameStatus: string }).gameStatus, 'POSTPONED');
-  assert.equal((scheduledCard.props.game as { leagueType: string }).leagueType, 'POSTSEASON');
-  assert.equal(scheduledCard.captureSelector, '[role="button"]');
 });
 
 test('HomeRuntime adapter is fail-closed and binds the real route-owned runtime surface', () => {
@@ -2066,13 +2046,11 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'gwangju.seat-map-svg',
     'home.deferred-surfaces',
     'home.game-card',
-    'home.game-card-default',
     'home.match-error-state',
     'home.match-panel',
     'home.pull-to-refresh',
     'home.recovery-banner',
     'home.runtime',
-    'home.scheduled-game-card',
     'home.scheduled-match-panel',
     'home.secondary-panels',
     'home.secondary-panels-container',

@@ -343,10 +343,14 @@ class CDPClient {
   }
 }
 
+// Cold Chrome on CI runners can take longer than 10s to expose its first page target;
+// auth-qa uses the same 30s wait for the same step.
+const CHROME_TARGET_TIMEOUT_MS = 30000;
+
 const getPageWebSocketUrl = async (port, baseUrl) => {
   const startedAt = Date.now();
   let lastPageUrls = [];
-  while (Date.now() - startedAt < 10000) {
+  while (Date.now() - startedAt < CHROME_TARGET_TIMEOUT_MS) {
     try {
       const response = await fetch(`http://127.0.0.1:${port}/json/list`, {
         signal: AbortSignal.timeout(1500),
@@ -368,7 +372,7 @@ const getPageWebSocketUrl = async (port, baseUrl) => {
   }
 
   const knownPages = lastPageUrls.length > 0 ? lastPageUrls.join(', ') : 'none';
-  throw new Error(`Failed to resolve a Chrome DevTools target for ${baseUrl}. Visible pages: ${knownPages}`);
+  throw new Error(`Failed to resolve a Chrome DevTools target for ${baseUrl} after ${CHROME_TARGET_TIMEOUT_MS}ms. Visible pages: ${knownPages}`);
 };
 
 const captureFullPageScreenshot = async (client, filepath) => {
