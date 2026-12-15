@@ -153,7 +153,7 @@ npm run design-snapshots:update   # 의도한 변경일 때 후보 기준 이미
 | auth-secondary-pages-visual-acceptance | 20/20 통과 | - | - |
 | design-responsive-regression | 36/38 | 날짜 변경 버튼이 첫 화면 밖(아래 §10-1) | 실제 결함, 디자인 결정 필요 |
 | prediction-coach-visual | 21/31 → 30/31 | `coach-briefing-card` 가로 넘침(scrollWidth 114~128 / 107), §10-2 | 이 작업의 정책 치환이 만든 회귀, 되돌림 |
-| mate-visual | 27/32 | 32px 글자에서 즐겨찾기 터치 폭 부족 | 실제 결함 후보 |
+| mate-visual | 27/32 → 32/32 | 32px 글자에서 즐겨찾기 버튼 88px, 경기장 라벨 폭 부족, §10-3 | b671742의 px→rem 치환 회귀, 되돌림 |
 | mobile-dock-word-wrap | 2/22 | 독 좌우 여백 8px 기대, 15px 차이(297 vs 312) | 스크롤바 폭(15px) 추정, 미확인 |
 | screen-type-regression | 10/26 | dev 서버의 동적 import 실패 | 실행 환경 |
 | cheer-bookmarks-visual-acceptance | 0/48 (before 훅) | dev 서버의 동적 import 실패 | 실행 환경 |
@@ -174,3 +174,11 @@ npm run design-snapshots:update   # 의도한 변경일 때 후보 기준 이미
 - `prediction-coach-visual`: 회귀 상태 21/31 → 복구 후 30/31(두 번 연속). 남은 1건은 저장소 밖 참조 파일(`/output/reference/ai-coach-prediction-card-v2-fused.html`)이 없어 생기는 실행 환경 문제다.
 - 기본 글자 크기에서는 화면이 같다(픽셀 스냅샷 10개 모두 0픽셀 차이). 예측·홈 단위 테스트 86/86, UI 정책 게이트 통과.
 - 교훈: "같은 값" 판단은 루트 글자 크기를 바꿔서도 확인해야 한다. §10 표에서 이 스펙을 "실제 결함 후보"로 분류했던 것은 사실 이 작업이 만든 회귀였다.
+
+### 10-3. Mate 카드가 200% 글자에서 무너짐 (b671742 회귀, 되돌림)
+
+b671742(#154, "Mate 영역 스타일 드리프트 39건 정확 치환")가 §10-2와 같은 실수를 했다. `h-[44px] w-[44px]` → `h-11 w-11`, `p-[14px]` → `p-3.5`, `gap-[8px]` → `gap-2` 등은 16px 루트 글자에서만 같은 값이고 200%에서는 두 배가 된다. 320px/200%에서 즐겨찾기 버튼이 88px이 되고 카드 안쪽 여백이 늘어 경기장 라벨이 읽기 어려운 폭(147px, 기준 191px)으로 줄었다. 즐겨찾기만 되돌리거나 카드 파일만 되돌려서는 부족해(175px) 커밋 전체를 되돌렸다.
+
+- `mate-visual` 27/32 → 32/32. Mate 단위 테스트·반응형 글자 계약 153/153, 픽셀 스냅샷 10개 0픽셀 차이.
+- 복구한 px 값 39건은 "의도된 고정 px" 사유로 UI 정책 기준선에 올렸다(정책 게이트 통과).
+- 같은 종류의 회귀를 막으려면 정책 게이트의 "같은 값 치환" 안내에 루트 글자 크기 조건을 넣어야 한다. 루트 글자 200%에서 px와 rem 토큰은 같은 값이 아니다.

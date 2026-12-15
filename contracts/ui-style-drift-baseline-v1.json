@@ -13560,6 +13560,396 @@
       "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
       "owner": "frontend/design-system",
       "sourceCount": 2
+    },
+    {
+      "file": "src/components/Mate.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "row-gap:6px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Mate.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "row-gap:8px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Mate.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "column-gap:2px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Mate.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "width:16px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Mate.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "height:16px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Mate.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap:8px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Mate.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap:4px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatComposerPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[12px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/MateChatComposerPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap-[8px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatComposerPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "h-[44px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/MateChatComposerPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "min-h-[44px]",
+      "count": 3,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 3
+    },
+    {
+      "file": "src/components/MateChatComposerPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "w-[44px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/MateChatComposerPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "min-w-[44px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/MateChatComposerPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatComposerPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "space-y-[4px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatComposerPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "pl-[20px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatConversationPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[12px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/MateChatConversationPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "py-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatConversationPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap-[8px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatConversationPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "min-h-[44px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/MateChatConversationPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "min-w-[44px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatConversationPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatConversationPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatConversationPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[8px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatConversationPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "py-[4px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatConversationPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "pr-[8px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatViewRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[12px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/MateChatViewRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap-[8px]",
+      "count": 6,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 6
+    },
+    {
+      "file": "src/components/MateChatViewRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[6px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatViewRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[8px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatViewRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "py-[4px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatViewRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[12px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/MateChatViewRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap-[12px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/MateChatViewRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "h-[56px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatViewRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "w-[56px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateManageApplicationsRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "minHeight:44px",
+      "count": 5,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 5
+    },
+    {
+      "file": "src/components/MatePartyCard.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "h-[44px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MatePartyCard.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "w-[44px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MatePartyCard.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap-[8px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
     }
   ],
   "sourceSummary": {
