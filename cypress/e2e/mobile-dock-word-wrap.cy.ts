@@ -10,6 +10,10 @@ const compoundLabelParts: Record<string, readonly [string, string]> = {
   전력분석실: ['전력', '분석실'],
   같이가요: ['같이', '가요'],
 };
+// One route per dock variant. Defect injection (docs/design-integrity-escape-analysis.md §8-3)
+// found that /stadium and /mypage never caught a dock defect that /home and /mate/create missed:
+// the dock is the same component on every route. The navigation test below still starts on
+// /mypage and lands on /stadium.
 const navbarVariants = [
   {
     id: 'public',
@@ -17,7 +21,6 @@ const navbarVariants = [
     dockTestId: 'public-mobile-bottom-nav',
     routes: [
       { id: 'home', path: '/home?date=2026-10-07&tab=regular' },
-      { id: 'stadium', path: '/stadium' },
     ],
   },
   {
@@ -25,7 +28,6 @@ const navbarVariants = [
     authenticated: true,
     dockTestId: 'auth-mobile-bottom-nav',
     routes: [
-      { id: 'my-page', path: '/mypage' },
       { id: 'mate-create', path: '/mate/create' },
     ],
   },
@@ -280,7 +282,6 @@ describe('Mobile dock word wrapping and reachability', () => {
             cy.viewport(width, 844);
             visitDockRoute(route.path, variant.authenticated, theme);
             if (route.id === 'home') cy.wait('@homeBootstrap');
-            else if (route.id === 'stadium') cy.wait('@stadiums');
             applyVisualCondition(32, theme);
             assertDockLabels({
               authenticated: variant.authenticated,
@@ -302,7 +303,6 @@ describe('Mobile dock word wrapping and reachability', () => {
         cy.viewport(320, 844);
         visitDockRoute(route.path, variant.authenticated, 'light');
         if (route.id === 'home') cy.wait('@homeBootstrap');
-        else if (route.id === 'stadium') cy.wait('@stadiums');
         applyVisualCondition(16, 'light');
         assertDockLabels({
           authenticated: variant.authenticated,
