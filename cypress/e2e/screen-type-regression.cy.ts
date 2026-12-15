@@ -150,7 +150,9 @@ describe('Screen type-fix behavior regressions', () => {
                         statusCode: 200,
                         body: { success: true, data: { ...user, role: 'ROLE_USER', hasPassword: true } },
                     });
-                    cy.intercept('GET', '**/api/diary*', { statusCode: 200, body: [] });
+                    // A '**/api/diary*' glob also matches the source module /src/api/diary.ts and
+                    // replaced it with JSON, so the lazy statistics chunk failed to import. Match the API path only.
+                    cy.intercept({ method: 'GET', pathname: '/api/diary/entries' }, { statusCode: 200, body: [] });
                     cy.intercept('GET', '**/api/diary/statistics*', state === 'error'
                         ? { statusCode: 503, body: { code: 'LOCAL_QA_FAILURE' } }
                         : {
