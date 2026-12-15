@@ -2,11 +2,12 @@
 
 export {};
 
+// 390px was dropped after defect injection (docs/design-integrity-escape-analysis.md §8-5): the
+// bookmarks layout has no breakpoint between 320px and 429px, these checks are overflow, touch size
+// and reachability, and 390px never caught a defect that 320px missed.
 const viewports = [
     { name: 'mobile-320', width: 320, height: 844, rootFontSize: 16 },
     { name: 'mobile-320-large-text', width: 320, height: 844, rootFontSize: 32 },
-    { name: 'mobile-390', width: 390, height: 844, rootFontSize: 16 },
-    { name: 'mobile-390-large-text', width: 390, height: 844, rootFontSize: 32 },
     { name: 'desktop', width: 1280, height: 900, rootFontSize: 16 },
     { name: 'desktop-large-text', width: 1280, height: 900, rootFontSize: 32 },
 ] as const;
