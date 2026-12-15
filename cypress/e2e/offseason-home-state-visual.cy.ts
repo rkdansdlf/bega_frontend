@@ -8,6 +8,10 @@ const syntheticMovements = [{ id: 99301, date: '2099-11-21', section: 'FA', team
 const syntheticAwards = [{ award: '합성 검증상', playerName: '가상 수상자', team: 'QA', stats: '로컬 UI 검증용 가상 기록' }];
 const syntheticRankings = [{ rank: 1, teamId: 'QA', teamName: '합성 검증팀', wins: 0, losses: 0, draws: 0, winRate: '.000', games: 0 }];
 
+// The offseason page derives its season from the KST date. Fixing Date at 2026-01-15 KST keeps the
+// completed season at 2025, matching the 2025 fixtures below, whatever day the suite runs.
+const OFFSEASON_2025_CLOCK = Date.UTC(2026, 0, 15, 3);
+
 describe('Offseason home synthetic state matrix', () => {
     for (const width of [320, 390, 1280]) {
         for (const font of [16, 32]) {
@@ -15,6 +19,7 @@ describe('Offseason home synthetic state matrix', () => {
                 it(`${width}px / ${font}px / ${theme}`, () => {
                     const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl')));
                     expect(origin.hostname).to.equal('127.0.0.1');
+                    cy.clock(OFFSEASON_2025_CLOCK, ['Date']);
                     const findings: string[] = [], observations: Array<Record<string, unknown>> = [];
                     let mode: 'empty' | 'populated' | 'manual' | 'partial' | 'all-error' = 'empty';
                     let requests = 0, unknownWrites = 0, release!: () => void;
@@ -27,7 +32,9 @@ describe('Offseason home synthetic state matrix', () => {
                     cy.intercept({ url: '**', middleware: true }, (req) => {
                         if (new URL(req.url).origin !== origin.origin) req.reply({ statusCode: 204, log: false });
                     });
-                    cy.intercept('**/api/**', (req) => {
+                    // Only the app's /api/ backend path: a bare **/api/** glob also catches Vite dev module
+                    // URLs such as /src/api/*.ts and breaks the app's dynamic imports.
+                    cy.intercept(`${origin.origin}/api/**`, (req) => {
                         if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) unknownWrites++;
                         req.reply({ statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
                     });
@@ -73,7 +80,7 @@ describe('Offseason home synthetic state matrix', () => {
                         cy.document().then((doc) => doc.fonts.ready);
                         if (width < 768) cy.get('[data-testid="public-mobile-bottom-nav"]').should('be.visible');
                         cy.get(primary).should('be.visible');
-                        cy.get(`${primary} > section h2`).should('be.visible').and('contain.text', '스토브리그 하이라이트');
+                        cy.get(`${primary} > section h1`).should('be.visible').and('contain.text', '스토브리그 하이라이트');
                         cy.get(primary).then(($root) => {
                             const root = $root[0], doc = root.ownerDocument, win = doc.defaultView!;
                             expect(win.getComputedStyle(doc.documentElement).fontSize).to.equal(`${font}px`);
@@ -94,7 +101,7 @@ describe('Offseason home synthetic state matrix', () => {
                             win.scrollTo({ top: 0, behavior: 'instant' });
                         });
                         cy.screenshot(`offseason-home-${id}-${state}-top`, { capture: 'viewport' });
-                        cy.get(`${primary} > section h2`).then(($el) => {
+                        cy.get(`${primary} > section h1`).then(($el) => {
                             const heading = $el[0], doc = heading.ownerDocument, intro = heading.nextElementSibling!;
                             const dock = doc.querySelector<HTMLElement>('[data-testid="public-mobile-bottom-nav"]');
                             if (dock && dock.getBoundingClientRect().height > 0) {

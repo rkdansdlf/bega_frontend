@@ -11,7 +11,7 @@ import {
 } from '../../types/prediction';
 import { GAME_TIME } from '../../constants/prediction';
 import { getTeamColorByAnyKey, getFullTeamName } from '../../constants/teams';
-import type { GameStatusCode } from '../../utils/prediction';
+import type { GameStatusCode } from '../../utils/predictionStatus';
 import {
   getInningTeamNameStyle,
   getTeamLabelTextStyle,

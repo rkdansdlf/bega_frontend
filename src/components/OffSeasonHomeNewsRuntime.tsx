@@ -24,6 +24,7 @@ type OffSeasonHomeNewsRuntimeProps = {
   getTeamName: (code: string) => string;
   formatRemarks: (text: string) => ReactNode;
   onNavigateList: () => void;
+  stoveLeagueLabel?: string;
 };
 
 export default function OffSeasonHomeNewsRuntime({
@@ -33,6 +34,7 @@ export default function OffSeasonHomeNewsRuntime({
   getTeamName,
   formatRemarks,
   onNavigateList,
+  stoveLeagueLabel = '스토브리그',
 }: OffSeasonHomeNewsRuntimeProps) {
   return (
     <div className="space-y-8" data-testid="offseason-home-news-runtime">
@@ -41,10 +43,7 @@ export default function OffSeasonHomeNewsRuntime({
           <div className="rounded-lg bg-primary p-1.5 md:rounded-xl md:p-2">
             <TrendingUpIcon className="h-5 w-5 text-white md:h-6 md:w-6" />
           </div>
-          <h2 className="min-w-0 text-xl font-black text-primary md:text-2xl">2025 주요 이적 소식</h2>
-          <OffseasonPill className="border-none bg-red-600 px-2 py-1 text-15 text-white md:px-3 md:text-15">
-            Breaking
-          </OffseasonPill>
+          <h2 className="min-w-0 text-xl font-black text-primary md:text-2xl">{stoveLeagueLabel} 주요 이적 소식</h2>
         </div>
 
         {isLoading ? (
@@ -73,9 +72,8 @@ export default function OffSeasonHomeNewsRuntime({
         ) : (
           <div className="grid grid-cols-1 gap-4 md:gap-6 md:grid-cols-2">
             {bigEvents.map((news) => (
-              <Card key={news.id} className="group relative overflow-hidden border-none bg-white p-4 ring-1 ring-black/5 transition-all hover:-translate-y-1 hover:shadow-xl md:p-6 dark:bg-background dark:ring-white/10">
-                <div className="absolute top-0 right-0 -mt-10 -mr-10 h-20 w-20 rounded-bl-full bg-yellow-400/10 transition-transform group-hover:scale-150" />
-                <div className="relative z-10 flex items-start gap-4 md:gap-5">
+              <Card key={news.id} className="relative overflow-hidden border-none bg-white p-4 ring-1 ring-black/5 md:p-6 dark:bg-background dark:ring-white/10">
+                <div className="flex items-start gap-4 md:gap-5">
                   <div className="flex-shrink-0">
                     <div className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-100 bg-gray-50 shadow-sm md:h-16 md:w-16 dark:border-border dark:bg-card">
                       <TeamLogo team={getTeamName(news.team)} size={36} className="md:h-11 md:w-11" />
@@ -86,7 +84,7 @@ export default function OffSeasonHomeNewsRuntime({
                       <OffseasonPill className="bg-primary px-2 py-0.5 text-15 font-bold text-white">{news.section}</OffseasonPill>
                       <span className="min-w-0 break-words text-15 font-semibold text-gray-500 [overflow-wrap:anywhere] dark:text-white">{news.date}</span>
                     </div>
-                    <p className="line-clamp-2 min-w-0 break-words text-base font-bold text-gray-900 [overflow-wrap:anywhere] transition-colors group-hover:text-primary md:text-lg dark:text-white">
+                    <p className="line-clamp-2 min-w-0 break-words text-base font-bold text-gray-900 [overflow-wrap:anywhere] md:text-lg dark:text-white">
                       {news.player} ({getTeamName(news.team)})
                     </p>
                     <div className="mt-1 line-clamp-2 min-w-0 break-words text-15 text-gray-600 [overflow-wrap:anywhere] dark:text-white">
