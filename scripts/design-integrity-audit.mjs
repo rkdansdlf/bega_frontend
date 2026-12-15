@@ -103,6 +103,23 @@ const newPage = async (browser, { baseUrl, width, theme, authed }) => {
 
 const probe = (page, options) => page.evaluate(designIntegrityProbe, options);
 
+/**
+ * Lazy chunks show full-screen "…불러오는 중" layers (e.g. /cheer/write mounts
+ * the composer over the feed). Probing while one is up reports the page as
+ * occluded. On a slow CI runner that happened in run 49474251015. Wait up to
+ * 10s for fixed/sticky loading layers and [aria-busy=true] to clear. A layer
+ * that never clears is still probed and reported.
+ */
+export const waitForTransientLoading = async (page, timeout = 10_000) => {
+  await page.waitForFunction(() => ![...document.querySelectorAll('body *')].some((el) => {
+    if (el.getAttribute('aria-busy') === 'true') return el.getClientRects().length > 0;
+    const position = getComputedStyle(el).position;
+    if (position !== 'fixed' && position !== 'sticky') return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && /불러오는 중/.test(el.textContent ?? '') && el.children.length < 4;
+  }), null, { timeout }).catch(() => {});
+};
+
 export const runDesignIntegrityAudit = async ({
   baseUrl = process.env.DESIGN_INTEGRITY_BASE_URL ?? 'http://127.0.0.1:5180',
   widths = list(process.env.DESIGN_INTEGRITY_WIDTHS, ['1280', '390']).map(Number),
@@ -124,6 +141,7 @@ export const runDesignIntegrityAudit = async ({
           try {
             await page.goto(new URL(route, baseUrl).toString(), { waitUntil: 'commit' });
             await settle(page);
+            await waitForTransientLoading(page);
             push(await probe(page), { route, width, theme, phase: 'load' });
           } catch (error) {
             errors.push({ route, width, theme, error: String(error).slice(0, 300) });
