@@ -115,7 +115,7 @@ function FavoriteToggleButton({
       data-vqa-touch-target="compact"
       className={cn(
         'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gray-200/90 bg-white text-gray-500 shadow-sm transition-colors before:absolute before:-inset-2 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 disabled:pointer-events-none disabled:opacity-60 dark:border-white/15 dark:bg-[#111111] dark:text-white dark:hover:bg-rose-950/35 dark:hover:text-rose-200',
-        mobileTouchTarget && 'h-11 w-11 md:h-8 md:w-8',
+        mobileTouchTarget && 'h-[var(--touch-target-min)] w-[var(--touch-target-min)] md:h-8 md:w-8',
         favorited && 'border-rose-200 bg-rose-50 text-rose-500 dark:border-rose-400/30 dark:bg-rose-950/40 dark:text-rose-200',
         className,
       )}
