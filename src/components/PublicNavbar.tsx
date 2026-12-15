@@ -623,7 +623,7 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
                 )}
               >
                 {Icon && <Icon className="w-5 h-5 shrink-0" />}
-                <span data-mobile-chrome-label className="mobile-chrome-label max-w-full whitespace-normal break-keep text-center text-[length:min(0.65625rem,18px)] font-bold leading-tight"><MobileChromeLabelText label={item.label} /></span>
+                <span data-mobile-chrome-label className="mobile-chrome-label max-w-full whitespace-normal break-keep text-center text-[length:min(0.65625rem,20px)] font-bold leading-tight"><MobileChromeLabelText label={item.label} /></span>
               </Link>
             );
           })}
@@ -636,7 +636,7 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
               data-testid="public-mobile-chatbot-tab"
             >
               <img src={baseballLogo} alt="" aria-hidden="true" className="h-5 w-5 object-contain" />
-              <span data-mobile-chrome-label className="mobile-chrome-label max-w-full whitespace-normal break-keep text-center text-[length:min(0.65625rem,18px)] font-bold leading-tight">BEGA</span>
+              <span data-mobile-chrome-label className="mobile-chrome-label max-w-full whitespace-normal break-keep text-center text-[length:min(0.65625rem,20px)] font-bold leading-tight">BEGA</span>
             </button>
           )}
         </div>
