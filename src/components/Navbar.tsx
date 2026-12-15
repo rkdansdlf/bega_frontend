@@ -789,15 +789,14 @@ export default function Navbar(props: NavbarProps) {
         data-vqa-content-overlay="allowed"
         className="lg:hidden fixed z-50"
         style={{
-          left: 8,
-          right: 8,
+          left: 'var(--space-8)',
+          right: 'var(--space-8)',
           bottom: 'calc(var(--mobile-chrome-bottom-offset) + env(safe-area-inset-bottom))',
         }}
         aria-label="하단 탭바"
       >
         <div
-          className="grid h-[var(--mobile-chrome-height)] grid-cols-5 gap-0.5 rounded-3xl border border-border bg-card p-1.5 shadow-sm dark:border-white/10 dark:bg-[hsl(var(--surface-raised))]"
-          style={{ columnGap: 2, paddingInline: 4 }}
+          className="grid h-[var(--mobile-chrome-height)] grid-cols-5 gap-0.5 rounded-3xl border border-border bg-card p-1.5 px-1 shadow-sm dark:border-white/10 dark:bg-[hsl(var(--surface-raised))]"
         >
           {navItems.map((item) => {
             const Icon = item.icon;
