@@ -22,7 +22,10 @@ const OAuthEmailChallengePanel = lazy(() => import('./auth/OAuthEmailChallengePa
 export type LoginVisualQaStateOverride = Pick<
   ReturnType<typeof useLoginForm>,
   'formData' | 'fieldErrors' | 'showPassword' | 'isLoading' | 'error' | 'rememberEmail'
->;
+> & Partial<Pick<
+  ReturnType<typeof useLoginForm>,
+  'unverifiedEmail' | 'resendState' | 'resendMessage'
+>>;
 
 interface LoginProps {
   visualQaStateOverride?: LoginVisualQaStateOverride;
@@ -45,10 +48,20 @@ export default function Login(props: LoginProps) {
     error,
     rememberEmail,
   } = visualQaStateOverride ?? liveState;
+  const unverifiedEmail = visualQaStateOverride
+    ? (visualQaStateOverride.unverifiedEmail ?? null)
+    : liveState.unverifiedEmail;
+  const resendState = visualQaStateOverride
+    ? (visualQaStateOverride.resendState ?? 'idle')
+    : liveState.resendState;
+  const resendMessage = visualQaStateOverride
+    ? (visualQaStateOverride.resendMessage ?? null)
+    : liveState.resendMessage;
   const {
     handleFieldChange,
     handleFieldBlur,
     handleRememberEmailChange,
+    handleResendVerification,
     handleSubmit,
     togglePasswordVisibility,
   } = liveState;
@@ -94,7 +107,32 @@ export default function Login(props: LoginProps) {
       <form onSubmit={handleSubmit} className="space-y-6" data-testid="login-form">
         {error ? (
           <AuthStatusPanel tone="error" data-testid="login-status-panel" role="alert">
-            <p className="text-body font-semibold">{error}</p>
+            <div className="space-y-2">
+              <p className="text-body font-semibold">{error}</p>
+              {unverifiedEmail ? (
+                <div className="space-y-2">
+                  <p className="text-caption">
+                    메일함(스팸함 포함)에서 인증 링크를 확인하거나 인증 메일을 다시 받을 수 있습니다.
+                  </p>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="min-h-11"
+                    onClick={handleResendVerification}
+                    disabled={isLoading || resendState === 'sending'}
+                    data-testid="login-resend-verification"
+                  >
+                    {resendState === 'sending' ? '재발송 중...' : '인증 메일 다시 보내기'}
+                  </Button>
+                  {resendMessage ? (
+                    <p className="text-caption font-medium" role="status" data-testid="login-resend-status">
+                      {resendMessage}
+                    </p>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
           </AuthStatusPanel>
         ) : null}
 

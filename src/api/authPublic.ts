@@ -93,6 +93,19 @@ const LOGIN_SUBMIT_TIMEOUT_MS = 20_000;
 const SIGNUP_POLICY_TIMEOUT_MESSAGE = '필수 정책 정보를 불러오는 중 응답이 지연되고 있습니다. 잠시 후 다시 시도해주세요.';
 const SIGNUP_SUBMIT_TIMEOUT_MESSAGE = '회원가입 요청 처리에 시간이 오래 걸리고 있습니다. 잠시 후 다시 시도해주세요. 같은 이메일이 이미 가입되었는지도 확인해주세요.';
 const SIGNUP_HANDLE_CHECK_ERROR_MESSAGE = '핸들 중복 확인에 실패했습니다.';
+export const EMAIL_NOT_VERIFIED_CODE = 'EMAIL_NOT_VERIFIED';
+const DEFAULT_EMAIL_NOT_VERIFIED_MESSAGE = '이메일 인증이 필요합니다. 가입 시 받은 인증 메일의 링크를 열어주세요.';
+
+export class LoginEmailNotVerifiedError extends Error {
+  readonly code = EMAIL_NOT_VERIFIED_CODE;
+  readonly email: string;
+
+  constructor(message: string, email: string) {
+    super(message);
+    this.name = 'LoginEmailNotVerifiedError';
+    this.email = email;
+  }
+}
 
 export class SignUpSubmissionError extends Error {
   field?: SignUpConflictField;
@@ -380,6 +393,15 @@ export const loginUser = async (credentials: LoginRequest): Promise<LoginRespons
 
     if (parsed.statusCode === 401) {
       throw new Error('이메일 또는 비밀번호가 일치하지 않습니다.');
+    }
+
+    if (parsed.statusCode === 403 && parsed.responseCode === EMAIL_NOT_VERIFIED_CODE) {
+      const envelopeData = error instanceof PublicApiError ? getPublicErrorEnvelope(error)?.data : null;
+      const payloadEmail = extractConflictNormalized(envelopeData, 'email');
+      throw new LoginEmailNotVerifiedError(
+        parsed.message || DEFAULT_EMAIL_NOT_VERIFIED_MESSAGE,
+        payloadEmail || credentials.email.trim(),
+      );
     }
 
     if (parsed.statusCode === 403 && parsed.message) {
