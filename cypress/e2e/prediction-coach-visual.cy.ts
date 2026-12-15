@@ -525,6 +525,9 @@ const openPredictionPage = ({
       if ((calls as unknown as unknown[]).length > 0) return;
       expect(attempt, 'bootstrap request scheduled within 5s of frozen time').to.be.lessThan(20);
       advanceTime(250);
+      // On a cold start the timer is only registered once the lazy route chunk has loaded, which
+      // takes real time that ticking the frozen clock cannot shorten (about 5s of real time in all).
+      cy.wait(200, { log: false });
       advanceUntilBootstrapRequested(attempt + 1);
     });
   };
