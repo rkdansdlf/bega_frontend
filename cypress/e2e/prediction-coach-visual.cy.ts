@@ -517,6 +517,18 @@ const openPredictionPage = ({
   cy.contains('전력분석실', { timeout: 20000 }).should('be.visible');
   cy.clock(fixedNow).as('appClock');
   advanceTime(100);
+  // The bootstrap request is scheduled by an app timer. If that timer was still pending when the
+  // clock froze, one 100ms tick did not always reach it and the wait timed out at random. Keep
+  // advancing the frozen clock in small steps until the request has gone out.
+  const advanceUntilBootstrapRequested = (attempt = 0): void => {
+    cy.get('@getPredictionBootstrapCoachVisual.all').then((calls) => {
+      if ((calls as unknown as unknown[]).length > 0) return;
+      expect(attempt, 'bootstrap request scheduled within 5s of frozen time').to.be.lessThan(20);
+      advanceTime(250);
+      advanceUntilBootstrapRequested(attempt + 1);
+    });
+  };
+  advanceUntilBootstrapRequested();
   cy.wait('@getPredictionBootstrapCoachVisual');
   advanceTime(100);
   if (waitForVoteBootstrap) {
