@@ -230,6 +230,34 @@ jobs:
       artifact_paths: |
         reports/design-integrity-report.json
 
+  design-snapshots:
+    needs: detect-changes
+    uses: ./.github/workflows/_frontend-node-suite.yml
+    permissions:
+      contents: read
+    with:
+      timeout_minutes: 25
+      env_exports: |
+        VITE_API_BASE_URL=/api
+        VITE_PROXY_TARGET=http://127.0.0.1:9
+        VITE_SITE_URL=http://127.0.0.1:5180
+        VITE_ENABLE_CLOUDFLARE_PLUGIN=false
+      run_script: |
+        npm run design-snapshots:test
+        npm run design-snapshots:deps
+        docker pull mcr.microsoft.com/playwright:v1.63.0-noble
+        npx start-server-and-test "npx vite --host 127.0.0.1 --port 5180 --strictPort" http://127.0.0.1:5180/ \
+          "npm run design-snapshots"
+      summary_script: |
+        echo "### Design Snapshots" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Baselines: contracts/design-snapshots (approved in PR review; regenerate with npm run design-snapshots:update)" >> "${GITHUB_STEP_SUMMARY}"
+        if compgen -G "reports/design-snapshots/*.diff.png" > /dev/null; then
+          for f in reports/design-snapshots/*.diff.png; do echo "- differs: $(basename "$f" .diff.png)" >> "${GITHUB_STEP_SUMMARY}"; done
+        fi
+      artifact_name: design-snapshots-report
+      artifact_paths: |
+        reports/design-snapshots/**
+
   navbar-e2e:
     needs: detect-changes
     uses: ./.github/workflows/_frontend-node-suite.yml

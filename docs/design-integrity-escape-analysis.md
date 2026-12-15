@@ -68,9 +68,31 @@ npm run design-integrity:mutation    # 검출률/오탐 측정
 
 CI: `.github/workflows/frontend-ui-qa.yml`의 `design-integrity` 잡이 위 세 단계를 실행하고, `navbar-e2e` 잡이 `navbar-responsive.cy.ts`를 실행한다. 수동 실행은 workflow_dispatch의 `suite=design-integrity`로 한다.
 
-## 6. 남은 일과 한계
+## 6. 픽셀 비교 (`scripts/design-snapshots.mjs`)
 
-- 스크린샷의 픽셀 비교(사람이 승인한 기준 이미지)는 아직 도입하지 않았다. 이번 규칙은 계산된 레이아웃과 색으로 판정하며, 그림 자체가 달라진 것은 보지 못한다.
-- 조건 조합만 늘리는 Cypress 매트릭스 축소는 하지 않았다. 이 세션 환경에서 Cypress 바이너리를 내려받을 수 없어(download.cypress.io 차단) 줄인 결과를 실행해 검증할 수 없기 때문이다. `navbar-responsive.cy.ts`에 추가한 글자 중앙 단언도 같은 이유로 Cypress에서는 실행하지 못했다. 같은 판정을 Playwright 게이트에서 실행해 확인했다.
-- `uiux:policy:check`가 main에서 이미 실패하는 문제(62건)는 이번 범위 밖이다.
-- 규칙은 한 줄 라벨, 초록 계열 브랜드 색 등 범위를 좁혀 오탐을 막았다. 여러 줄 카드의 정렬이나 중립색 일관성은 아직 판정하지 않는다.
+계산된 값으로 판정하는 규칙이 못 보는 "그림 자체의 변화"는 사람이 승인한 기준 이미지와 픽셀로 비교한다.
+
+- 대상: 클릭 한두 번이면 닿는 화면 10개(`SCREENS`). 홈·메이트·응원석·구장·로그인·마이페이지·DM 대화·404와, 스텁에 데이터가 없어 오류 상태로 고정되는 전력분석실(`prediction-error-desktop-dark`)이다. 데스크톱 1280과 모바일 390, 라이트와 다크를 섞었다.
+- 결정성: 고정된 Playwright 이미지(`mcr.microsoft.com/playwright:v1.63.0-noble`) 안에서만 실행한다. 시계는 `2026-07-26 10:00 KST`, 시간대와 로케일은 고정하고, API는 스텁, 외부 요청은 차단, 애니메이션·트랜지션·캐럿은 끈다. 지연 로드되는 청크를 기다리려고 DOM이 1초간 조용해지고 로딩 자리표시가 화면에 없을 때 찍는다.
+- 폰트: 앱은 Pretendard를 첫 상호작용 뒤 jsDelivr에서 불러온다. 기존 검사는 외부 요청을 막아 대체 폰트로 렌더링되고 있었다. 스냅샷에서는 같은 버전(npm `pretendard@1.3.9`)을 로컬에서 제공하고, 실제로 로드된 뒤에 찍는다.
+- 판정: 채널 차이가 4를 넘는 픽셀이 화면당 25개를 넘으면 실패한다. 같은 이미지에서 두 번 연속 실행하면 모든 화면이 0픽셀 차이였다. 비율 기준(0.2%)과 채널 24로 시작했지만, E-3(green-900과 primary-dark의 채널 차이 16, 56px 버튼으로 화면의 0.17%)이 통과해서 기준을 좁혔다.
+- 빨강 확인: E-1(네비 라벨 클래스)과 E-3(챗봇 버튼 색)을 되돌리면 5개 화면이 실패했다(2,930~5,680픽셀). diff 이미지에 네비 라벨과 챗봇 버튼만 빨갛게 표시됐다. 원복 후 다시 0픽셀이다.
+- 승인 절차: `npm run design-snapshots:update`는 `contracts/design-snapshots/`에 후보만 쓴다. 기준 이미지는 PR 리뷰에서 PNG 변경을 사람이 보고 승인해야 기준이 된다. CI의 `design-snapshots` 잡은 비교만 하고, 실패하면 `reports/design-snapshots/*.diff.png`를 아티팩트로 올린다.
+- 이번에 올린 기준 이미지는 수정(E-1~E-4) 이후 화면이다. 리뷰 시 함께 확인할 점: 모바일 DM 대화 화면은 처음 열었을 때 입력창 아래쪽이 하단 탭바에 가려진다(스크롤하면 드러나므로 `chrome-occlusion` 규칙은 잡지 않는다). 의도한 배치인지 결정이 필요하다.
+
+실행:
+
+```bash
+npm run design-snapshots:deps
+npx vite --host 127.0.0.1 --port 5180 --strictPort   # VITE_API_BASE_URL=/api VITE_PROXY_TARGET=http://127.0.0.1:9 VITE_ENABLE_CLOUDFLARE_PLUGIN=false
+npm run design-snapshots          # 비교 (Docker 필요)
+npm run design-snapshots:update   # 의도한 변경일 때 후보 기준 이미지 갱신
+```
+
+## 7. 남은 일과 한계
+
+- 조건 조합만 늘리는 Cypress 매트릭스 축소는 하지 않았다. 이 세션 환경에서 Cypress 바이너리를 내려받을 수 없어(download.cypress.io 차단) 줄인 결과를 실행해 검증할 수 없기 때문이다.
+- `navbar-responsive.cy.ts`는 이번에 처음 CI에서 돌렸다. 26개 중 2개가 실패했고(200% 글자 크기에서 축소된 캡슐 폭, 활성 캡슐 transition duration), 둘 다 새로 넣은 라벨 중앙 단언보다 앞에서 실패해 그 단언은 아직 CI에서 실행되지 않았다. 같은 조건을 Playwright로 재현하면 수정 전후 모두 통과해, 이번 변경이 아니라 CI 환경에서 원래 깨져 있던 것으로 보이지만 CI에서 증명하지는 못했다.
+- CI는 Cypress 스펙 246개 중 약 22개만 실행한다. 통과 수 2천여 건이 화면 범위를 대표하지 않는 이유다.
+- `uiux:policy:check`가 main에서 실패하던 62건은 같은 값의 Tailwind 토큰으로 바꾸거나 사유와 담당을 적어 기준선에 올려 해결했다.
+- 규칙은 한 줄 라벨, 초록 계열 브랜드 색 등 범위를 좁혀 오탐을 막았다. 여러 줄 카드의 정렬이나 중립색 일관성은 아직 판정하지 않는다. 이 공백은 픽셀 비교가 일부 메우지만, 기준 이미지에 없는 화면과 상태는 여전히 보지 못한다.
