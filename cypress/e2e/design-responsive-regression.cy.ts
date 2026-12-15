@@ -248,6 +248,15 @@ describe('Approved Home and Stadium responsive regressions', () => {
             Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
             'Home has no horizontal overflow',
           ).to.be.at.most(document.defaultView!.innerWidth);
+          // main clips overflow, so the document width cannot reveal a clipped header.
+          // Check the title and subtitle boxes against the layout viewport directly.
+          const layoutWidth = document.documentElement.clientWidth;
+          const subtitle = Array.from(document.querySelectorAll<HTMLElement>('main p'))
+            .find((paragraph) => paragraph.textContent?.includes('시즌 경기 일정 및 순위'));
+          expect(subtitle, 'Home subtitle').to.exist;
+          expect(titleRect.right, 'Home title is not clipped at the right edge').to.be.at.most(layoutWidth);
+          expect(subtitle!.getBoundingClientRect().right, 'Home subtitle is not clipped at the right edge')
+            .to.be.at.most(layoutWidth);
         });
 
         if (rootTextScale === 200) {

@@ -1302,7 +1302,7 @@ export default function HomeRuntime() {
                                 <span className="block text-13 font-semibold text-muted-foreground">
                                     Scoreboard
                                 </span>
-                                <h1 className="text-3xl font-extrabold tracking-tight text-primary dark:text-emerald-400">
+                                <h1 className="text-[length:min(1.875rem,12vw)] font-extrabold tracking-tight text-primary dark:text-emerald-400">
                                     KBO LEAGUE
                                 </h1>
                             </div>
