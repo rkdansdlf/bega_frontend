@@ -11,6 +11,7 @@ Cypress 통과 건수가 2천 건을 넘는데도, 몇 번만 클릭하면 보�
 | 판정은 박스 기하 위주 | `findings`: overflow, 44px, 부모 기준 잘림, 포커스 순서, pill과 박스의 left/width 차이 | 박스는 맞아도 박스 안의 **내용**(글자 위치, 색)은 검사하지 않는다. |
 | 단위 테스트 일부가 소스 문자열 검사 | `src/**/*.test.*` 중 47개 파일이 `readFile(new URL('./X.tsx'))`로 class 문자열을 정규식 비교 | 렌더링 결과가 아니라 코드에 특정 문자열이 있는지를 확인한다. |
 | 겹침 허용 표식 | 하단 탭바에 `data-vqa-content-overlay="allowed"` | 탭바가 내용을 가리는 상황이 일괄 허용된다. |
+| CI가 실제로 돌리는 스펙은 일부 | 워크플로와 preset이 지정하는 Cypress 스펙은 246개 중 약 22개(약 9%). `navbar-responsive.cy.ts`도 어떤 워크플로에서도 실행되지 않았다 | 통과 건수 대부분은 로컬 실행 결과이고, PR을 막는 게이트가 아니다. |
 | 항상 빨간 게이트 | `npm run uiux:policy:check`가 main에서 이미 62건으로 실패하고, CI `frontend-unit` 잡도 실패 중 | 늘 실패하는 게이트는 아무 결함도 막지 못한다. |
 
 ## 2. 놓친 결함과 원인 분류
@@ -65,7 +66,7 @@ npm run design-integrity:audit       # 개발 서버(기본 127.0.0.1:5180)가 �
 npm run design-integrity:mutation    # 검출률/오탐 측정
 ```
 
-CI: `.github/workflows/frontend-ui-qa.yml`의 `design-integrity` 잡이 위 세 단계를 실행한다.
+CI: `.github/workflows/frontend-ui-qa.yml`의 `design-integrity` 잡이 위 세 단계를 실행하고, `navbar-e2e` 잡이 `navbar-responsive.cy.ts`를 실행한다. 수동 실행은 workflow_dispatch의 `suite=design-integrity`로 한다.
 
 ## 6. 남은 일과 한계
 

@@ -83,6 +83,7 @@ on:
           - chatbot
           - pages
           - design-intent
+          - design-integrity
 
 concurrency:
   group: frontend-ui-qa-${{ github.event.pull_request.number || github.ref }}
@@ -228,6 +229,29 @@ jobs:
       artifact_name: design-integrity-report
       artifact_paths: |
         reports/design-integrity-report.json
+
+  navbar-e2e:
+    needs: detect-changes
+    uses: ./.github/workflows/_frontend-node-suite.yml
+    permissions:
+      contents: read
+    with:
+      timeout_minutes: 25
+      env_exports: |
+        VITE_SITE_URL=http://127.0.0.1:5176
+        VITE_API_BASE_URL=/api
+        VITE_MATE_REQUIRE_SOCIAL_VERIFICATION=false
+        VITE_GA4_MEASUREMENT_ID=G-CI00000000
+        VITE_GOOGLE_SITE_VERIFICATION=ciGoogleVerificationToken2026
+        VITE_NAVER_SITE_VERIFICATION=ciNaverVerificationToken2026
+        VITE_KAKAO_MAP_KEY=ciKakaoMapKey
+      run_script: npm run test:e2e:rescue -- --spec cypress/e2e/navbar-responsive.cy.ts
+      summary_script: |
+        echo "### Frontend Navbar E2E Guard" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Cypress spec: cypress/e2e/navbar-responsive.cy.ts" >> "${GITHUB_STEP_SUMMARY}"
+      artifact_name: frontend-navbar-e2e-artifacts
+      artifact_paths: |
+        cypress/screenshots/**
 
   design-intent-qa:
     needs: detect-changes
