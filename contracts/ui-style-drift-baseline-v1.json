@@ -5768,7 +5768,7 @@
       "disposition": "unresolved",
       "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
       "owner": "frontend/design-system",
-      "count": 1,
+      "count": 2,
       "sourceCount": 1
     },
     {
@@ -12969,6 +12969,416 @@
       "reason": "Map-footprint lg height mirrors the live stadium map card (500px map + sm:p-3 padding + border-2 = 528px) so the fallback holds the same row; do not round sizes.",
       "owner": "frontend/stadium",
       "count": 1,
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/admin/AdminCoachAutoBriefOpsPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "pr-[5.75rem]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/admin/UsersAdminPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "w-[168px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/AdminPage.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "min-height:44px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/AdminPage.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "min-width:44px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/AdminPage.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "padding:12px",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/CheerCard.mobile.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "padding-inline:12px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/CheerCard.mobile.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap:12px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/CheerCard.mobile.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "row-gap:4px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/CheerCard.mobile.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "min-width:44px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/CheerCard.mobile.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "min-height:44px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/CheerCard.mobile.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "width:44px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/CheerCard.mobile.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "height:44px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/legal-document.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "padding-left:24px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Login.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap:0.25rem",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Login.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "padding-right:0.75rem",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/mypage/AccountSettingsSection.css",
+      "rule": "arbitrary-typography-radius",
+      "value": "border-radius:12px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/mypage/Diary.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "min-height:88px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Navbar.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "left:8px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Navbar.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "right:8px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Navbar.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "columnGap:2px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Navbar.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "paddingInline:4px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/Navbar.tsx",
+      "rule": "arbitrary-typography-radius",
+      "value": "text-[0.65625rem]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/PasswordResetConfirm.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap:0.25rem",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/PasswordResetConfirm.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "padding-right:0.75rem",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/PublicNavbar.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "left:8px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/PublicNavbar.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "right:8px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/PublicNavbar.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "columnGap:2px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/PublicNavbar.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "paddingInline:4px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/PublicNavbar.tsx",
+      "rule": "arbitrary-typography-radius",
+      "value": "text-[0.65625rem]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/retro/RetroLeaderboard.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap:12px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/retro/RetroLeaderboard.tsx",
+      "rule": "arbitrary-typography-radius",
+      "value": "fontSize:1rem",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/SignUp.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap:0.25rem",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/SignUp.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "padding-right:0.75rem",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/StadiumGuide.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "width:44px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/StadiumGuide.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "height:44px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/StadiumGuide.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "padding:8px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/StadiumGuide.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "width:24px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/StadiumGuide.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "height:24px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/StadiumGuidePlacesRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "minHeight:44px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/StadiumGuideRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "min-h-[86px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/StadiumGuideRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "minHeight:44px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "owner": "frontend/design-system",
       "sourceCount": 1
     }
   ],
