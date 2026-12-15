@@ -13950,6 +13950,26 @@
       "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
       "owner": "frontend/design-system",
       "sourceCount": 2
+    },
+    {
+      "file": "src/components/CheerMobileBottomNav.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "-mt-[20px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/CheerMobileBottomNav.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "-mt-[24px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Same-value rem tokens collapsed the prediction coach card (109px) and doubled the Mate favourite touch target (88px) at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
     }
   ],
   "sourceSummary": {

@@ -1,6 +1,12 @@
 {
   "version": 1,
   "description": "Reviewed exceptions for scripts/design-integrity-audit.mjs. Every entry needs a reason and an owner scope. The audit fails when an entry stops matching, so remove entries once the exception is gone; never add one to make a new defect pass.",
+  "rollout": {
+    "text-contrast": [
+      "/cheer"
+    ]
+  },
+  "rolloutReason": "text-contrast was added 2026-12-15 and found 180 low-contrast texts app-wide. It fails on the routes listed here (fixed first); other routes are reported as known debt. Add a prefix once its screens pass; never remove one.",
   "exceptions": [
     {
       "rule": "brand-palette",
@@ -15,6 +21,13 @@
       "detail": "rgb(31, 92, 74)",
       "reason": "Jamsil seat map palette (#1F5C4A) belongs to the stadium seat-map presentation, an intentional exception in docs/design-consistency-audit.md (stadiumSeatMap/, stadium geometry modules).",
       "owner": "Stadium maintainers"
+    },
+    {
+      "rule": "text-contrast",
+      "target": "",
+      "detail": "on rgb(64, 150, 127))",
+      "reason": "Dark-theme brand primary (rgb(64,150,127)) under white/near-white text is 3.57:1 on every primary button and filled surface (45 places on 2026-12-15). Changing the brand token is a palette decision pending the product owner; tracked in docs/design-integrity-escape-analysis.md §11. Remove once the token is fixed.",
+      "owner": "frontend/design-system (decision pending)"
     }
   ]
 }

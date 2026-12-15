@@ -63,16 +63,31 @@ export const matchException = (finding, exceptions) => exceptions.find((entry) =
   && finding.target.includes(entry.target)
   && (!entry.detail || finding.detail.includes(entry.detail)));
 
+/**
+ * A rule listed in `contract.rollout` fails only on routes under the listed
+ * prefixes; elsewhere its findings are counted as known debt (reported, not
+ * failing) until those screens are fixed and the prefix list grows. Rules not
+ * listed fail everywhere.
+ */
+export const isEnforced = (finding, rollout = {}) => {
+  const prefixes = rollout[finding.rule];
+  if (!prefixes) return true;
+  return prefixes.some((prefix) => finding.route === prefix || finding.route.startsWith(`${prefix}/`) || finding.route.startsWith(`${prefix}?`));
+};
+
 export const compareWithContract = (findings, contract) => {
   const exceptions = contract.exceptions ?? [];
   const used = new Set();
   const unexpected = [];
+  const debt = [];
   for (const finding of findings) {
     const entry = matchException(finding, exceptions);
-    if (entry) used.add(entry); else unexpected.push(finding);
+    if (entry) used.add(entry);
+    else if (isEnforced(finding, contract.rollout)) unexpected.push(finding);
+    else debt.push(finding);
   }
   const stale = exceptions.filter((entry) => !used.has(entry));
-  return { unexpected, stale, excepted: findings.length - unexpected.length };
+  return { unexpected, stale, debt, excepted: findings.length - unexpected.length - debt.length };
 };
 
 const launch = async () => {
@@ -189,11 +204,11 @@ const main = async () => {
   const reportPath = process.env.DESIGN_INTEGRITY_REPORT ?? path.join(ROOT, 'reports/design-integrity-report.json');
   const { findings, errors } = await runDesignIntegrityAudit();
   const contract = loadContract();
-  const { unexpected, stale, excepted } = compareWithContract(findings, contract);
+  const { unexpected, stale, excepted, debt } = compareWithContract(findings, contract);
   mkdirSync(path.dirname(reportPath), { recursive: true });
-  writeFileSync(reportPath, JSON.stringify({ generatedAt: new Date().toISOString(), unexpected, stale, excepted, errors, findings }, null, 2));
+  writeFileSync(reportPath, JSON.stringify({ generatedAt: new Date().toISOString(), unexpected, stale, excepted, debt, errors, findings }, null, 2));
 
-  console.log(`design-integrity: ${findings.length} finding(s), ${excepted} covered by reviewed exceptions, ${unexpected.length} unexpected, ${stale.length} stale exception(s), ${errors.length} scan error(s)`);
+  console.log(`design-integrity: ${findings.length} finding(s), ${excepted} covered by reviewed exceptions, ${unexpected.length} unexpected, ${debt.length} known debt (rollout), ${stale.length} stale exception(s), ${errors.length} scan error(s)`);
   for (const f of unexpected) console.log(`  FAIL ${f.rule} ${f.route} ${f.width}px ${f.theme} [${f.phase}] ${f.target}: ${f.detail}`);
   for (const e of stale) console.log(`  STALE exception ${e.rule} ${e.route ?? '*'} ${e.target} — no longer observed; remove it`);
   for (const e of errors) console.log(`  ERROR ${e.route} ${e.width}px ${e.theme}: ${e.error}`);
