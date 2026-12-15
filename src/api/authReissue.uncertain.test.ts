@@ -5,7 +5,8 @@ import {
   requestAuthReissue,
   waitForAuthReissue,
 } from './authReissue';
-import { AUTH_REISSUE_PENDING_STORAGE_KEY } from './authReissueLock';
+import { AUTH_REISSUE_MARKER_TTL_MS, AUTH_REISSUE_PENDING_STORAGE_KEY } from './authReissueLock';
+import { PrivateApiError, privateGet } from './privateClient';
 import {
   AuthOperationSupersededError,
   markAuthSessionEstablished,
@@ -38,6 +39,12 @@ const installReissueBrowser = (t: TestContext) => {
       addEventListener: (type: string, listener: EventListenerOrEventListenerObject) => {
         if (type === 'storage' && typeof listener === 'function') {
           storageListeners.push(listener as (event: StorageEvent) => void);
+        }
+      },
+      removeEventListener: (type: string, listener: EventListenerOrEventListenerObject) => {
+        if (type === 'storage' && typeof listener === 'function') {
+          const index = storageListeners.indexOf(listener as (event: StorageEvent) => void);
+          if (index >= 0) storageListeners.splice(index, 1);
         }
       },
     },
@@ -73,7 +80,7 @@ test('a server error keeps the shared marker because refresh rotation may be unc
   });
 
   await assert.rejects(requestAuthReissue());
-  assert.equal(storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY), 'pending');
+  assert.notEqual(storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY), null);
   await assert.rejects(requestAuthReissue(), AuthOperationSupersededError);
   assert.equal(calls, 1);
 });
@@ -87,7 +94,7 @@ test('unknown reissue transport cannot release the physical barrier or start ano
     return new Response(null, { status: 200 });
   });
   await assert.rejects(requestAuthReissue(), AuthOperationSupersededError);
-  assert.equal(storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY), 'pending');
+  assert.notEqual(storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY), null);
   markAuthSessionEstablished();
   await assert.rejects(requestAuthReissue(), AuthOperationSupersededError);
   let drained = false;
@@ -174,4 +181,91 @@ test('reissue fails closed immediately while logout completion is pending', asyn
   await assert.rejects(request, AuthOperationSupersededError);
   assert.equal(outcome, 'rejected');
   await new Promise<void>((resolve) => setImmediate(resolve));
+});
+
+test('waitForAuthReissue clears uncertainTransport when the marker expires without a storage event', async (t) => {
+  t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
+  const { storage } = installReissueBrowser(t);
+  t.after(() => clearAuthReissueUncertaintyForNewLogin());
+
+  let calls = 0;
+  t.mock.method(globalThis, 'fetch', async () => {
+    calls += 1;
+    if (calls === 1) return new Response(null, { status: 503 });
+    return new Response(null, { status: 200 });
+  });
+
+  await assert.rejects(requestAuthReissue(), AuthOperationSupersededError);
+  assert.notEqual(storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY), null);
+
+  let released = false;
+  const barrier = waitForAuthReissue().then(() => { released = true; });
+  await new Promise<void>((resolve) => setImmediate(resolve));
+  assert.equal(released, false);
+
+  t.mock.timers.tick(AUTH_REISSUE_MARKER_TTL_MS - 1);
+  await new Promise<void>((resolve) => setImmediate(resolve));
+  assert.equal(released, false);
+
+  t.mock.timers.tick(1);
+  await barrier;
+  assert.equal(released, true);
+  assert.equal(await requestAuthReissue(), true);
+  assert.equal(calls, 2);
+});
+
+test('after uncertain transport is released, a retry receiving 400 REFRESH_TOKEN_REUSE_DETECTED dispatches auth-session-expired', async (t) => {
+  markAuthSessionEstablished();
+  const { storage, dispatchStorageChange } = installReissueBrowser(t);
+  t.after(() => clearAuthReissueUncertaintyForNewLogin());
+
+  const expiredEvents: Array<Record<string, unknown> | undefined> = [];
+  (window as unknown as { dispatchEvent: (event: Event) => boolean }).dispatchEvent = (event: Event) => {
+    if (event.type === 'auth-session-expired') {
+      expiredEvents.push((event as CustomEvent<Record<string, unknown> | undefined>).detail);
+    }
+    return true;
+  };
+
+  let reissueCalls = 0;
+  t.mock.method(globalThis, 'fetch', async (input: string | URL | Request) => {
+    const url = String(input);
+    if (url.endsWith('/api/auth/reissue')) {
+      reissueCalls += 1;
+      if (reissueCalls === 1) {
+        return new Response(null, { status: 503 });
+      }
+      return new Response(JSON.stringify({
+        code: 'REFRESH_TOKEN_REUSE_DETECTED',
+        message: 'Refresh token reuse detected',
+      }), {
+        status: 400,
+        headers: { 'content-type': 'application/json' },
+      });
+    }
+    return new Response(JSON.stringify({ message: 'Unauthorized' }), {
+      status: 401,
+      headers: { 'content-type': 'application/json' },
+    });
+  });
+
+  // First reissue fails with 503, leaving uncertainTransport and the shared marker.
+  await assert.rejects(requestAuthReissue(), AuthOperationSupersededError);
+  assert.notEqual(storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY), null);
+
+  // Release uncertain transport (e.g., marker cleared / expired) and wait for release.
+  storage.removeItem(AUTH_REISSUE_PENDING_STORAGE_KEY);
+  dispatchStorageChange({ key: AUTH_REISSUE_PENDING_STORAGE_KEY, newValue: null } as StorageEvent);
+  await waitForAuthReissue();
+
+  // Caller path retries reissue and gets 400 REFRESH_TOKEN_REUSE_DETECTED -> triggers login prompt event.
+  await assert.rejects(
+    () => privateGet('/protected-resource'),
+    (error: unknown) => error instanceof PrivateApiError && error.status === 401,
+  );
+  assert.equal(reissueCalls, 2);
+  assert.equal(storage.getItem(AUTH_REISSUE_PENDING_STORAGE_KEY), null);
+  assert.equal(expiredEvents.length, 1);
+  assert.equal(expiredEvents[0]?.cause, 'reissue_failed');
+  assert.match(String(expiredEvents[0]?.reissueError), /400/);
 });
