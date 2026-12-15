@@ -2398,6 +2398,90 @@
       "constraints": []
     },
     {
+      "id": "src/components/AppRoutes.tsx#EmailVerificationConfirm",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=loading|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=loading|permissions=anonymous|interactions=default|variant.theme=dark",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=complete|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=complete|permissions=anonymous|interactions=default|variant.theme=dark",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=error-409|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=error-409|permissions=anonymous|interactions=default|variant.theme=dark",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=expired|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=expired|permissions=anonymous|interactions=default|variant.theme=dark",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=error-400|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=error-400|permissions=anonymous|interactions=default|variant.theme=dark",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=missing|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=missing|permissions=anonymous|interactions=default|variant.theme=dark",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=error-503|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=error-503|permissions=anonymous|interactions=default|variant.theme=dark",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=long-korean|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=long-korean|permissions=anonymous|interactions=default|variant.theme=dark",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=unbroken-token|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=unbroken-token|permissions=anonymous|interactions=default|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "loading",
+            "complete",
+            "error-409",
+            "expired",
+            "error-400",
+            "missing",
+            "error-503",
+            "long-korean",
+            "unbroken-token"
+          ],
+          "reason": "The public route binding delegates to the verification page, which is proven against every terminal and pending surface.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/EmailVerificationConfirm.test.tsx"
+        },
+        "permissions": {
+          "values": [
+            "anonymous"
+          ],
+          "reason": "The verification link route is intentionally public before authentication.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/AppRoutes.tsx"
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The route binding owns lazy delegation only; the direct page contract owns every action state.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/EmailVerificationConfirm.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Transport outcomes are represented by deterministic direct data states rather than a separate network-source branch.",
+            "owner": "frontend-auth",
+            "testEvidence": "src/components/EmailVerificationConfirm.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The shared authentication shell and status panels are theme-aware.",
+            "owner": "frontend-auth",
+            "testEvidence": "src/components/auth/auth-layout.css"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/AppRoutes.tsx#GwangjuSeatMapEditor",
       "status": "registered",
       "renderAccess": "hosted",
@@ -14039,6 +14123,142 @@
             "reason": "The production wrapper exposes a skeleton Suspense fallback and a delegated inbox runtime phase without duplicating inbox state coverage.",
             "owner": "frontend-messaging",
             "testEvidence": "src/components/DmInboxPage.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "auth.email-verification-confirm",
+        "styles": [
+          "src/components/auth/auth-layout.css"
+        ]
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "loading",
+            "complete",
+            "error-409",
+            "expired",
+            "error-400",
+            "missing",
+            "error-503",
+            "long-korean",
+            "unbroken-token"
+          ],
+          "reason": "The verification page owns confirming, verified, already-verified, expired, invalid, missing-link and retryable transport failure surfaces plus mobile copy pressure.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/EmailVerificationConfirm.test.tsx"
+        },
+        "permissions": {
+          "values": [
+            "anonymous"
+          ],
+          "reason": "The email verification link is intentionally public before authentication.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/AppRoutes.tsx"
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The page exposes only its default rendering for visual capture; action behavior is covered by unit tests.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/EmailVerificationConfirm.test.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Transport outcomes are represented by deterministic direct data states rather than a separate network-source branch.",
+            "owner": "frontend-auth",
+            "testEvidence": "src/components/EmailVerificationConfirm.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The shared authentication shell and status panels are theme-aware.",
+            "owner": "frontend-auth",
+            "testEvidence": "src/components/auth/auth-layout.css"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirmView",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "auth.email-verification-confirm-view",
+        "styles": [
+          "src/components/auth/auth-layout.css"
+        ]
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "loading",
+            "complete",
+            "error-409",
+            "expired",
+            "error-400",
+            "missing",
+            "error-503",
+            "long-korean",
+            "unbroken-token"
+          ],
+          "reason": "The verification page owns confirming, verified, already-verified, expired, invalid, missing-link and retryable transport failure surfaces plus mobile copy pressure.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/EmailVerificationConfirm.test.tsx"
+        },
+        "permissions": {
+          "values": [
+            "anonymous"
+          ],
+          "reason": "The email verification link is intentionally public before authentication.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/AppRoutes.tsx"
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The page exposes only its default rendering for visual capture; action behavior is covered by unit tests.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/EmailVerificationConfirm.test.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Transport outcomes are represented by deterministic direct data states rather than a separate network-source branch.",
+            "owner": "frontend-auth",
+            "testEvidence": "src/components/EmailVerificationConfirm.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The shared authentication shell and status panels are theme-aware.",
+            "owner": "frontend-auth",
+            "testEvidence": "src/components/auth/auth-layout.css"
           }
         ]
       },

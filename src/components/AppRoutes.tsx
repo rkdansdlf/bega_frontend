@@ -64,6 +64,7 @@ const TermsOfService = lazy(() => import('./TermsOfService'));
 const PrivacyPolicy = lazy(() => import('./PrivacyPolicy'));
 const OAuthCallback = lazy(() => import('./OAuthCallback'));
 const OAuthEmailChallengeConfirm = lazy(() => import('./OAuthEmailChallengeConfirm'));
+const EmailVerificationConfirm = lazy(() => import('./EmailVerificationConfirm'));
 const TestError = lazy(() => import('./TestError'));
 const ModuleFederationDesignSystemProbe = import.meta.env.DEV || import.meta.env.VITE_MF_DESIGN_SYSTEM_ENTRY
   ? lazy(() => import('./moduleFederation/ModuleFederationDesignSystemProbe'))
@@ -96,6 +97,7 @@ export default function AppRoutes() {
       <Route path="/account/deletion/recovery" element={<RecoveryEntry />} />
       <Route path="/oauth/callback" element={<OAuthCallback />} />
       <Route path="/oauth/email/confirm" element={<OAuthEmailChallengeConfirm />} />
+      <Route path="/signup/verify-email" element={<EmailVerificationConfirm />} />
 
       <Route path="/" element={<RootEntryRoute />} />
 

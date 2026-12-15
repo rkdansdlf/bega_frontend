@@ -12768,8 +12768,8 @@
       "disposition": "unresolved",
       "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
       "owner": "frontend/design-system",
-      "count": 153,
-      "sourceCount": 153
+      "count": 154,
+      "sourceCount": 154
     },
     {
       "file": "src/visual-qa/stateAdapters.ts",

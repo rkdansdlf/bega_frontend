@@ -633,5 +633,45 @@ export const confirmPasswordReset = async (
   }
 };
 
+export interface EmailVerificationConfirmResult {
+  verified: boolean;
+}
+
+/**
+ * 가입 인증 메일의 토큰으로 이메일을 인증한다.
+ * 실패 사유(만료·사용됨·무효)는 호출자가 응답 코드로 구분하도록 오류를 그대로 전달한다.
+ */
+export const confirmEmailVerification = async (
+  token: string,
+): Promise<EmailVerificationConfirmResult> => {
+  const response = await publicPost<
+    PublicApiDataEnvelope<{ verified?: boolean }>,
+    { token: string }
+  >(
+    '/auth/email-verification/confirm',
+    { token },
+  );
+  return { verified: response.success !== false && response.data?.verified === true };
+};
+
+const DEFAULT_EMAIL_VERIFICATION_RESEND_MESSAGE =
+  '입력한 이메일로 인증이 필요한 계정이 있다면 인증 메일을 다시 보냈습니다.';
+
+/** 가입 인증 메일을 다시 요청한다. 계정 존재 여부와 무관하게 같은 안내가 돌아온다. */
+export const resendEmailVerification = async (email: string): Promise<string> => {
+  try {
+    const response = await publicPost<
+      PublicApiDataEnvelope<null>,
+      { email: string }
+    >(
+      '/auth/email-verification/resend',
+      { email },
+    );
+    return response.message || DEFAULT_EMAIL_VERIFICATION_RESEND_MESSAGE;
+  } catch (error) {
+    throw new Error(parseError(error).message || '인증 메일 재발송에 실패했습니다.');
+  }
+};
+
 export const consumeOAuth2State = async (stateId: string): Promise<OAuth2StateData> =>
   publicGet<OAuth2StateData>(`/auth/oauth2/state/${stateId}`);

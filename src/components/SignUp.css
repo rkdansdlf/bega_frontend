@@ -3,11 +3,11 @@
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: var(--space-4);
+    gap: theme(spacing[1]);
   }
 
   .signup-password-field input {
-    padding-right: var(--space-12);
+    padding-right: theme(spacing[3]);
   }
 
   .signup-password-field button {

@@ -1945,6 +1945,8 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'app.shell-runtime',
     'auth.account-deletion-recovery',
     'auth.bootstrap-gate',
+    'auth.email-verification-confirm',
+    'auth.email-verification-confirm-view',
     'auth.layout',
     'auth.login',
     'auth.oauth-callback',

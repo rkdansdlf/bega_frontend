@@ -2,12 +2,12 @@
   .cheer-card-mobile {
     min-width: 0;
     max-width: 100%;
-    padding-inline: var(--space-12);
+    padding-inline: theme(spacing[3]);
   }
 
   .cheer-card-mobile-layout {
     flex-direction: column;
-    gap: var(--space-12);
+    gap: theme(spacing[3]);
   }
 
   .cheer-card-mobile-content {
@@ -23,7 +23,7 @@
 
   .cheer-card-mobile-interactions {
     flex-wrap: wrap;
-    row-gap: var(--space-4);
+    row-gap: theme(spacing[1]);
   }
 
   .cheer-card-mobile-interactions > button,
