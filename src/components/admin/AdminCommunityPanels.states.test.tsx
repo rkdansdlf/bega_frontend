@@ -110,7 +110,7 @@ test('users role masks, selected values and disabled deletion contracts stay unc
     assert.equal((html.match(/disabled=""/g) ?? []).length, 2);
     assert.match(html, /min-h-11 min-w-11/);
     if (isSuperAdmin) {
-      assert.match(html, /w-\[168px\] min-h-11/);
+      assert.match(html, /w-42 min-h-11/);
       assert.match(html, /value="ROLE_USER" selected=""/);
       assert.match(html, /value="ROLE_ADMIN" selected=""/);
     }
