@@ -86,7 +86,9 @@ export const compareWithContract = (findings, contract) => {
     else if (isEnforced(finding, contract.rollout)) unexpected.push(finding);
     else debt.push(finding);
   }
-  const stale = exceptions.filter((entry) => !used.has(entry));
+  // `allowUnobserved` (with its own reason) is for findings that only appear in some
+  // runs, e.g. a submit button that is enabled or disabled depending on load timing.
+  const stale = exceptions.filter((entry) => !used.has(entry) && !entry.allowUnobserved);
   return { unexpected, stale, debt, excepted: findings.length - unexpected.length - debt.length };
 };
 

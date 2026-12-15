@@ -63,7 +63,7 @@ export default function AdminPageRuntimeContent({
         </div>
       </div>
 
-      <footer className="mt-10 text-center text-slate-600 text-caption">
+      <footer className="mt-10 text-center text-slate-400 text-caption">
         <p>BEGA 운영 콘솔 v2.0</p>
       </footer>
     </div>

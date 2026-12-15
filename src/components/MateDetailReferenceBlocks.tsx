@@ -573,7 +573,7 @@ export function MateDetailPriceBox({ party }: { party: Party }) {
         >
           <div className="min-w-0 flex-1">
             <p className="m-0 whitespace-normal text-[11.5px] font-bold tracking-[0.02em] text-primary [overflow-wrap:anywhere] dark:text-emerald-200">지금 필요한 금액 · 예약금</p>
-            <p className="m-0 mt-0.5 whitespace-normal text-11 text-[#5e8378] [overflow-wrap:anywhere] dark:text-emerald-300/80">승인 후 결제 · 노쇼 방지용</p>
+            <p className="m-0 mt-0.5 whitespace-normal text-11 text-[#4a6b61] [overflow-wrap:anywhere] dark:text-emerald-300/80">승인 후 결제 · 노쇼 방지용</p>
           </div>
           <span data-testid="mate-detail-deposit-amount" className="max-w-full self-end whitespace-normal text-right text-18 font-black text-primary [overflow-wrap:anywhere] dark:text-emerald-200 sm:shrink-0">{formatAmount(view.reservationDepositAmount)}</span>
         </div>
