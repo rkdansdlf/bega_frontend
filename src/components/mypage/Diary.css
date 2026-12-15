@@ -624,7 +624,7 @@
 .mypage-season-root .diary-green-surface .diary-photo-grid > label {
   grid-column: 1 / -1;
   aspect-ratio: auto;
-  min-height: 88px;
+  min-height: calc(var(--touch-target-min) * 2);
   flex-direction: row;
   gap: var(--space-8);
   padding: theme(spacing[3]);

@@ -196,7 +196,7 @@ export default function StadiumGuidePlacesRuntime({
                     size="sm"
                     variant="outline"
                     className="min-h-11 text-red-700 border-red-300 hover:bg-red-50 dark:bg-transparent dark:text-red-200 dark:border-red-400/30 dark:hover:text-red-200 dark:hover:bg-red-400/10"
-                    style={{ minHeight: '44px' }}
+                    style={{ minHeight: 'var(--touch-target-min)' }}
                     onClick={retryPlaces}
                     data-testid={testId ? `${testId}-retry` : undefined}
                   >

@@ -285,7 +285,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                         <div className="space-y-4">
                             <div className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/[0.08] px-3 py-1.5">
                                 <SparklesIcon className="h-3.5 w-3.5 text-yellow-300" />
-                                <span className="min-w-0 break-words text-caption font-black uppercase tracking-[0.16em] text-yellow-200 [overflow-wrap:anywhere]">2025-26 Stove League Tracker</span>
+                                <span className="min-w-0 break-words text-caption font-black text-yellow-200 [overflow-wrap:anywhere]">FA·트레이드 기록</span>
                             </div>
                             <div className="space-y-3">
                                 <h1 className="text-3xl font-black leading-none tracking-tight text-white md:text-4xl">

@@ -21,6 +21,7 @@ interface OffSeasonHomeHighlightsRuntimeProps {
   rankings: Ranking[];
   manualDataRequired?: boolean;
   isLargeScreen: boolean;
+  completedSeasonYear?: number;
 }
 
 export default function OffSeasonHomeHighlightsRuntime({
@@ -28,6 +29,7 @@ export default function OffSeasonHomeHighlightsRuntime({
   rankings,
   manualDataRequired = false,
   isLargeScreen,
+  completedSeasonYear,
 }: OffSeasonHomeHighlightsRuntimeProps) {
   if (manualDataRequired) {
     return (
@@ -113,7 +115,7 @@ export default function OffSeasonHomeHighlightsRuntime({
           <div className="bg-primary p-1.5 md:p-2 rounded-lg md:rounded-xl">
             <TrophyIcon className="w-5 h-5 md:w-6 md:h-6 text-white" />
           </div>
-          <h2 className="text-xl md:text-2xl font-black text-primary">2025 포스트시즌 결과</h2>
+          <h2 className="text-xl md:text-2xl font-black text-primary">{completedSeasonYear ? `${completedSeasonYear} ` : ''}포스트시즌 결과</h2>
         </div>
 
         <Card className="p-4 md:p-10 overflow-x-auto bg-white dark:bg-card border border-gray-200 dark:border-border shadow-xl rounded-2xl md:rounded-3xl">

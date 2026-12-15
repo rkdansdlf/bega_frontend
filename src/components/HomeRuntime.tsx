@@ -18,7 +18,7 @@ import {
     shouldAutoSwitchToScheduled,
     type LeagueTab,
 } from '../utils/homeScheduleClassification';
-import { cacheLeagueStartDates, formatDateForAPI, getFallbackLeagueStartDates } from '../utils/home';
+import { cacheLeagueStartDates, formatDateForAPI, getCachedLeagueStartDates } from '../utils/home';
 import { getKstDateKey } from '../utils/kstDate';
 import { groupGamesBySourceDate, summarizeHomeLeagueGames } from '../utils/homeGameGrouping';
 import {
@@ -345,10 +345,13 @@ const hasValidKoreanSeriesStart = (leagueStartDates: LeagueStartDates): boolean 
     return !postseasonStart || koreanSeriesStart >= postseasonStart;
 };
 
-const buildVisibleLeagueTabs = (today: Date, leagueStartDates: LeagueStartDates) => (
+const buildVisibleLeagueTabs = (today: Date, leagueStartDates: LeagueStartDates | null) => (
     HOME_LEAGUE_TABS.filter((tab) => {
         if (tab.value === 'regular' || tab.value === 'scheduled') {
             return true;
+        }
+        if (!leagueStartDates) {
+            return false;
         }
         if (tab.value === 'postseason') {
             return hasValidPostseasonStart(leagueStartDates)
@@ -382,7 +385,8 @@ const resolveAutomaticLeagueTab = (
 };
 
 interface HomeLoadSnapshot {
-    leagueStartDates: LeagueStartDates;
+    // null: 서버에서 리그 시작 날짜를 받은 적이 없다(추정한 기본 날짜를 쓰지 않는다).
+    leagueStartDates: LeagueStartDates | null;
     navigation: HomeNavigationState;
     games: Game[];
     scheduledGames: Game[];
@@ -402,7 +406,7 @@ export default function HomeRuntime() {
     const [selectedDate, setSelectedDate] = useState(() => initialHomeRouteState.date);
     const [showCalendar, setShowCalendar] = useState(false);
     const [games, setGames] = useState<Game[]>([]);
-    const [leagueStartDates, setLeagueStartDates] = useState<LeagueStartDates>(() => getFallbackLeagueStartDates());
+    const [leagueStartDates, setLeagueStartDates] = useState<LeagueStartDates | null>(() => getCachedLeagueStartDates());
 
     const [navInfo, setNavInfo] = useState<{ prev: string | null; next: string | null; hasPrev: boolean; hasNext: boolean }>({
         prev: null, next: null, hasPrev: true, hasNext: true
@@ -673,7 +677,9 @@ export default function HomeRuntime() {
             leagueBadge: game.leagueBadge || resolveLeagueBadge(game.leagueType),
         }));
 
-        cacheLeagueStartDates(snapshot.leagueStartDates);
+        if (snapshot.leagueStartDates) {
+            cacheLeagueStartDates(snapshot.leagueStartDates);
+        }
         setLeagueStartDates(snapshot.leagueStartDates);
         setNavInfo(snapshot.navigation);
         setGames(normalizedGames);

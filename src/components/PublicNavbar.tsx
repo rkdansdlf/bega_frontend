@@ -590,18 +590,17 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
         data-vqa-content-overlay="allowed"
         className="lg:hidden fixed z-50"
         style={{
-          left: 8,
-          right: 8,
+          left: 'var(--space-8)',
+          right: 'var(--space-8)',
           bottom: 'calc(var(--mobile-chrome-bottom-offset) + env(safe-area-inset-bottom))',
         }}
         aria-label="하단 탭바"
       >
         <div
           className={cn(
-            'grid h-[var(--mobile-chrome-height)] gap-0.5 rounded-3xl border border-border bg-card p-1.5 shadow-sm dark:border-white/10 dark:bg-[hsl(var(--surface-raised))]',
+            'grid h-[var(--mobile-chrome-height)] gap-0.5 rounded-3xl border border-border bg-card p-1.5 px-1 shadow-sm dark:border-white/10 dark:bg-[hsl(var(--surface-raised))]',
             shouldShowMobileChatbotTab ? 'grid-cols-5' : 'grid-cols-4',
           )}
-          style={{ columnGap: 2, paddingInline: 4 }}
         >
           {publicNavbarNavItems.map((item) => {
             const Icon = NAV_ITEM_ICONS[item.id];

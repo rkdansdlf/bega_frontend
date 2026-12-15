@@ -93,6 +93,19 @@ const LOGIN_SUBMIT_TIMEOUT_MS = 20_000;
 const SIGNUP_POLICY_TIMEOUT_MESSAGE = '필수 정책 정보를 불러오는 중 응답이 지연되고 있습니다. 잠시 후 다시 시도해주세요.';
 const SIGNUP_SUBMIT_TIMEOUT_MESSAGE = '회원가입 요청 처리에 시간이 오래 걸리고 있습니다. 잠시 후 다시 시도해주세요. 같은 이메일이 이미 가입되었는지도 확인해주세요.';
 const SIGNUP_HANDLE_CHECK_ERROR_MESSAGE = '핸들 중복 확인에 실패했습니다.';
+export const EMAIL_NOT_VERIFIED_CODE = 'EMAIL_NOT_VERIFIED';
+const DEFAULT_EMAIL_NOT_VERIFIED_MESSAGE = '이메일 인증이 필요합니다. 가입 시 받은 인증 메일의 링크를 열어주세요.';
+
+export class LoginEmailNotVerifiedError extends Error {
+  readonly code = EMAIL_NOT_VERIFIED_CODE;
+  readonly email: string;
+
+  constructor(message: string, email: string) {
+    super(message);
+    this.name = 'LoginEmailNotVerifiedError';
+    this.email = email;
+  }
+}
 
 export class SignUpSubmissionError extends Error {
   field?: SignUpConflictField;
@@ -382,6 +395,15 @@ export const loginUser = async (credentials: LoginRequest): Promise<LoginRespons
       throw new Error('이메일 또는 비밀번호가 일치하지 않습니다.');
     }
 
+    if (parsed.statusCode === 403 && parsed.responseCode === EMAIL_NOT_VERIFIED_CODE) {
+      const envelopeData = error instanceof PublicApiError ? getPublicErrorEnvelope(error)?.data : null;
+      const payloadEmail = extractConflictNormalized(envelopeData, 'email');
+      throw new LoginEmailNotVerifiedError(
+        parsed.message || DEFAULT_EMAIL_NOT_VERIFIED_MESSAGE,
+        payloadEmail || credentials.email.trim(),
+      );
+    }
+
     if (parsed.statusCode === 403 && parsed.message) {
       throw new Error(parsed.message);
     }
@@ -630,6 +652,46 @@ export const confirmPasswordReset = async (
     );
   } catch (error) {
     throw new Error(parseError(error).message || '비밀번호 변경에 실패했습니다.');
+  }
+};
+
+export interface EmailVerificationConfirmResult {
+  verified: boolean;
+}
+
+/**
+ * 가입 인증 메일의 토큰으로 이메일을 인증한다.
+ * 실패 사유(만료·사용됨·무효)는 호출자가 응답 코드로 구분하도록 오류를 그대로 전달한다.
+ */
+export const confirmEmailVerification = async (
+  token: string,
+): Promise<EmailVerificationConfirmResult> => {
+  const response = await publicPost<
+    PublicApiDataEnvelope<{ verified?: boolean }>,
+    { token: string }
+  >(
+    '/auth/email-verification/confirm',
+    { token },
+  );
+  return { verified: response.success !== false && response.data?.verified === true };
+};
+
+const DEFAULT_EMAIL_VERIFICATION_RESEND_MESSAGE =
+  '입력한 이메일로 인증이 필요한 계정이 있다면 인증 메일을 다시 보냈습니다.';
+
+/** 가입 인증 메일을 다시 요청한다. 계정 존재 여부와 무관하게 같은 안내가 돌아온다. */
+export const resendEmailVerification = async (email: string): Promise<string> => {
+  try {
+    const response = await publicPost<
+      PublicApiDataEnvelope<null>,
+      { email: string }
+    >(
+      '/auth/email-verification/resend',
+      { email },
+    );
+    return response.message || DEFAULT_EMAIL_VERIFICATION_RESEND_MESSAGE;
+  } catch (error) {
+    throw new Error(parseError(error).message || '인증 메일 재발송에 실패했습니다.');
   }
 };
 

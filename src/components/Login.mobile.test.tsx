@@ -85,3 +85,23 @@ test('login keeps password visibility and saved-email controls mobile-sized and 
   assert.match(html, /focus-visible:ring-2[^>]*data-testid="login-password-visibility"/);
   assert.match(html, /for="remember-email"[^>]*min-h-11/);
 });
+
+test('login renders verification resend guidance and status when email is unverified', () => {
+  const html = renderLogin({
+    formData: { email: 'unverified@example.com', password: 'VisualQa1!' },
+    fieldErrors: { email: '', password: '' },
+    showPassword: false,
+    isLoading: false,
+    error: '이메일 인증이 필요합니다.',
+    unverifiedEmail: 'unverified@example.com',
+    resendState: 'sent',
+    resendMessage: '인증 메일을 다시 발송했습니다.',
+    rememberEmail: false,
+  });
+
+  assert.match(html, /data-testid="login-status-panel"/);
+  assert.match(html, /data-testid="login-resend-verification"/);
+  assert.match(html, /인증 메일 다시 보내기/);
+  assert.match(html, /data-testid="login-resend-status"/);
+  assert.match(html, /인증 메일을 다시 발송했습니다\./);
+});
