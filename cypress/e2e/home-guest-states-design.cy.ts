@@ -88,15 +88,20 @@ describe('Home clean-guest manual/error/empty presentation', () => {
                 const tabs = Array.from($tabs, (tab) => tab as HTMLButtonElement);
                 const doc = tabs[0].ownerDocument;
                 const tablist = tabs[0].closest<HTMLElement>('[role="tablist"]')!;
-                const columns = doc.defaultView!.getComputedStyle(tablist).gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length;
+                // Intent (owner, 2026-12-15): at narrow width with large text the tabs stay in one row that
+                // scrolls inside itself, so the date control below them stays on the first screen.
+                const rows = new Set(tabs.map((tab) => Math.round(tab.getBoundingClientRect().top))).size;
+                const tablistRect = tablist.getBoundingClientRect();
+                const tablistInsideViewport = tablistRect.left >= -1 && tablistRect.right <= width + 1;
                 const tabMeasurements = tabs.map((tab) => {
                     const range = doc.createRange();
                     range.selectNodeContents(tab);
                     const rect = tab.getBoundingClientRect();
                     return { label: tab.innerText.trim(), lines: range.getClientRects().length, width: rect.width, height: rect.height };
                 });
-                observations.push({ state: 'season-tabs', columns, tabs: tabMeasurements });
-                if (font === 32 && width <= 390 && columns !== 1) findings.push(`season tabs: expected one column at ${width}px / ${font}px, got ${columns}`);
+                observations.push({ state: 'season-tabs', rows, tablistInsideViewport, scrolls: tablist.scrollWidth > tablist.clientWidth, tabs: tabMeasurements });
+                if (rows !== 1) findings.push(`season tabs: expected one row at ${width}px / ${font}px, got ${rows}`);
+                if (!tablistInsideViewport) findings.push(`season tabs: tablist outside viewport at ${width}px / ${font}px`);
                 tabMeasurements.forEach((measurement) => {
                     if (measurement.lines !== 1) findings.push(`season tab label split: ${measurement.label} (${measurement.lines} lines)`);
                     if (measurement.height < 43.99) findings.push(`season tab target below44px: ${measurement.label} (${measurement.height}px)`);

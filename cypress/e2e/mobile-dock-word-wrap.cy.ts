@@ -169,7 +169,10 @@ function assertDockLabels(scenario: DockScenario, capture: boolean) {
       if (scenario.fontSize === 16) {
         expect(lineTops.length, `${labelText} stays on one line at default text size`).to.equal(1);
       } else {
-        expect(lineTops.length, `${labelText} uses at most two readable lines`).to.be.at.most(2);
+        // A label may wrap only at its intended word boundary; one without a boundary
+        // ("응원석", "BEGA") must not split mid-word at 200% text.
+        const allowedLines = compoundLabelParts[labelText] ? 2 : 1;
+        expect(lineTops.length, `${labelText} wraps only at its intended word boundary`).to.be.at.most(allowedLines);
       }
       expect(label.scrollWidth, `${labelText} has no clipped horizontal text`)
         .to.be.at.most(label.clientWidth + 1);
