@@ -154,9 +154,9 @@ npm run design-snapshots:update   # 의도한 변경일 때 후보 기준 이미
 | design-responsive-regression | 36/38 | 날짜 변경 버튼이 첫 화면 밖(아래 §10-1) | 실제 결함, 디자인 결정 필요 |
 | prediction-coach-visual | 21/31 → 30/31 | `coach-briefing-card` 가로 넘침(scrollWidth 114~128 / 107), §10-2 | 이 작업의 정책 치환이 만든 회귀, 되돌림 |
 | mate-visual | 27/32 → 32/32 | 32px 글자에서 즐겨찾기 버튼 88px, 경기장 라벨 폭 부족, §10-3 | b671742의 px→rem 치환 회귀, 되돌림 |
-| mobile-dock-word-wrap | 2/22 | 독 좌우 여백 8px 기대, 15px 차이(297 vs 312) | 스크롤바 폭(15px) 추정, 미확인 |
-| screen-type-regression | 10/26 | dev 서버의 동적 import 실패 | 실행 환경 |
-| cheer-bookmarks-visual-acceptance | 0/48 (before 훅) | dev 서버의 동적 import 실패 | 실행 환경 |
+| mobile-dock-word-wrap | 2/22 → 22/22 | 독 좌우 여백 8px 기대, 15px 차이(297 vs 312) | 테스트 오류: 오른쪽 기준을 스크롤바를 포함한 `innerWidth`로 잡음. 보이는 폭 `clientWidth`로 수정 |
+| screen-type-regression | 10/26 → 26/26 | dev 서버의 동적 import 실패 | 테스트 하네스 결함, §10-5 |
+| cheer-bookmarks-visual-acceptance | 0/48 → 48/48 | dev 서버의 동적 import 실패 | 테스트 하네스 결함, §10-5 |
 | logout-revocation | 0/13 (before 훅) | 격리된 별도 프런트 서버 전제 | 실행 환경 |
 
 `qa-notice-responsive`도 같은 이유(제목 단계 변경 미반영)로 52개 중 24개가 실패하고 있었고, 고쳐서 CI에 넣었다(§8-2). 위 표의 "실제 결함 후보" 세 건은 사용자가 말한 "몇 번만 눌러도 보이는 디자인 문제"와 같은 종류다. 매트릭스 축소는 각 스펙이 먼저 수정 없는 코드에서 통과해야 측정할 수 있으므로, 남은 스펙은 복구 → CI 편입 → 결함 주입 측정 순서로 진행해야 한다.
@@ -188,6 +188,12 @@ b671742(#154, "Mate 영역 스타일 드리프트 39건 정확 치환")가 §10-
 10번 표의 `screen-type`, `cheer-bookmarks` 등에서 본 `Failed to fetch dynamically imported module`은 환경 탓으로만 적었는데, 원인은 dev 서버 두 개(5176 Cypress용, 5180 감사·스냅샷용)를 동시에 띄운 것이었다. 둘이 같은 `node_modules/.vite` 의존성 캐시를 덮어써서 한쪽이 준 `?v=` 해시가 504(Outdated Optimize Dep)가 된다. 서버를 하나만 띄우면 `cheer-mobile-nav`가 0/5 → 5/5로 통과한다. 로컬에서 두 스위트를 같이 돌릴 때는 서버를 번갈아 띄운다.
 
 `cheer-visual-audit`는 이와 별개로, CI용 `VITE_GA4_MEASUREMENT_ID`를 주면 googletagmanager 요청이 생겨 "외부 요청 0건" 단언에서 실패한다. 스펙과 CI 환경값이 서로 맞지 않는 문제이고 이번 변경과는 관계없다.
+
+### 10-5. "dev 서버 동적 import 실패"의 진짜 원인: 스텁이 소스 모듈을 가로챔
+
+10-4의 dev 서버 두 개 문제는 일부였다. 서버를 하나로 해도 두 스펙은 매번 같은 모듈에서 실패했다. 원인은 이 앱의 API 클라이언트가 `src/api/`에 있다는 점이다. dev 서버는 소스를 경로 그대로(`/src/api/cheerApi.ts`) 내주는데, 스펙의 `cy.intercept('**/api/**', 503)`과 `'**/api/diary*'`가 이 경로에도 걸려 모듈 대신 가짜 응답이 돌아갔다. 그러면 이 모듈을 import하는 지연 로딩 청크가 실패하고, 테스트는 아무것도 검사하기 전에 죽는다. 프로덕션 빌드는 해시된 `/assets/` 파일을 내주므로 빌드에 대해 돌리면 드러나지 않는다.
+
+같은 와일드카드를 쓰는 스펙이 99개다. 스펙마다 고치는 대신 `cypress/support/e2e.ts`에서 가장 먼저 등록되는 미들웨어가 dev 서버 모듈 요청(`/src/`, `/node_modules/`, `/@vite/` 등)을 그대로 통과시키게 했다. 스펙은 고치지 않은 채로 `screen-type-regression` 26/26, `cheer-bookmarks-visual-acceptance` 48/48이 됐다.
 
 ## 11. 응원석 버튼·디자인 정비 (사용자 지적, 2026-12-15)
 

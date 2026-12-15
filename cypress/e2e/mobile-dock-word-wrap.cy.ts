@@ -137,7 +137,9 @@ function assertDockLabels(scenario: DockScenario, capture: boolean) {
     if (!window || !capsule) throw new Error('mobile dock capsule and browser window are required');
 
     expect(dockRect.left, 'dock keeps the 8px viewport inset').to.be.closeTo(8, 0.5);
-    expect(dockRect.right, 'dock keeps the 8px viewport inset').to.be.closeTo(window.innerWidth - 8, 0.5);
+    // The visible width excludes a classic (non-overlay) scrollbar: innerWidth does not,
+    // so on browsers that draw a 15px scrollbar the old check was off by exactly that much.
+    expect(dockRect.right, 'dock keeps the 8px viewport inset').to.be.closeTo(document.documentElement.clientWidth - 8, 0.5);
     expect(dock.scrollWidth, 'dock has no horizontal overflow').to.be.at.most(dock.clientWidth + 1);
     expect(capsule.scrollWidth, 'capsule has no horizontal overflow').to.be.at.most(capsule.clientWidth + 1);
     expect(capsule.getBoundingClientRect().height, 'dock preserves its rem-scaled height')
