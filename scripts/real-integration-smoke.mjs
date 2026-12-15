@@ -162,6 +162,7 @@ let activeLoginEmail = signupIdentity.email;
 let activeLoginPassword = signupIdentity.password;
 let samplePartyId = null;
 let didCreateSignupUser = false;
+let canRunAuthenticatedSteps = true;
 
 const withTimeout = async (promise, timeoutMs, timeoutMessage) => {
   let timer;
@@ -684,15 +685,44 @@ const main = async () => {
   });
 
   await runStep('login', async () => {
-    const response = await requestJson('/auth/login', {
+    let response = await requestJson('/auth/login', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         email: activeLoginEmail,
         password: activeLoginPassword,
       }),
-      expectedStatuses: [200],
+      expectedStatuses: didCreateSignupUser ? [200, 403] : [200],
     });
+
+    if (didCreateSignupUser && response.status === 403 && response.data?.code === 'EMAIL_NOT_VERIFIED') {
+      if (FALLBACK_LOGIN_EMAIL && FALLBACK_LOGIN_PASSWORD) {
+        activeLoginEmail = FALLBACK_LOGIN_EMAIL;
+        activeLoginPassword = FALLBACK_LOGIN_PASSWORD;
+        didCreateSignupUser = false;
+        warnings.push('신규 가입 계정이 이메일 인증(403 EMAIL_NOT_VERIFIED)을 요구해 기존 계정으로 로그인 단계를 진행했습니다.');
+        response = await requestJson('/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: activeLoginEmail,
+            password: activeLoginPassword,
+          }),
+          expectedStatuses: [200],
+        });
+      } else {
+        canRunAuthenticatedSteps = false;
+        warnings.push('신규 가입 계정이 이메일 인증(403 EMAIL_NOT_VERIFIED)을 요구하고 SMOKE_LOGIN_EMAIL/PASSWORD가 없어 인증 후 단계를 건너뜁니다.');
+        return {
+          status: response.status,
+          code: response.data.code,
+          emailVerificationRequired: true,
+          note: 'Fresh signup account requires email verification; configure SMOKE_LOGIN_EMAIL/SMOKE_LOGIN_PASSWORD to run authenticated steps.',
+        };
+      }
+    } else if (response.status !== 200) {
+      throw new Error(response.data?.message || `로그인 실패 (status=${response.status})`);
+    }
 
     if (response.data?.success !== true) {
       throw new Error(response.data?.message || '로그인 응답 success=false');
@@ -711,6 +741,13 @@ const main = async () => {
   });
 
   await runStep('auth-mypage', async () => {
+    if (!canRunAuthenticatedSteps) {
+      return {
+        status: 'skipped',
+        reason: 'signup account requires email verification (403 EMAIL_NOT_VERIFIED)',
+      };
+    }
+
     const response = await requestJson('/auth/mypage', {
       authenticated: true,
       expectedStatuses: [200],
@@ -729,6 +766,13 @@ const main = async () => {
   });
 
   await runStep('auth-reissue-after-access-cookie-drop', async () => {
+    if (!canRunAuthenticatedSteps) {
+      return {
+        status: 'skipped',
+        reason: 'signup account requires email verification (403 EMAIL_NOT_VERIFIED)',
+      };
+    }
+
     if (!cookieJar.has('Refresh')) {
       throw new Error('refresh 쿠키가 없어 reissue smoke를 진행할 수 없습니다.');
     }
@@ -784,6 +828,13 @@ const main = async () => {
   });
 
   await runStep('chat-unread-count', async () => {
+    if (!canRunAuthenticatedSteps) {
+      return {
+        status: 'skipped',
+        reason: 'signup account requires email verification (403 EMAIL_NOT_VERIFIED)',
+      };
+    }
+
     const response = await requestJson('/chat/my/unread-counts', {
       authenticated: true,
       expectedStatuses: [200],
@@ -797,6 +848,13 @@ const main = async () => {
   });
 
   await runStep('storage-image-upload', async () => {
+    if (!canRunAuthenticatedSteps) {
+      return {
+        status: 'skipped',
+        reason: 'signup account requires email verification (403 EMAIL_NOT_VERIFIED)',
+      };
+    }
+
     const formData = new FormData();
     const tinyPng = buildTinyPng();
     const file = new File([tinyPng], `smoke-${Date.now()}.png`, { type: 'image/png' });
@@ -841,6 +899,13 @@ const main = async () => {
   });
 
   await runStep('mate-list-smoke', async () => {
+    if (!canRunAuthenticatedSteps) {
+      return {
+        status: 'skipped',
+        reason: 'signup account requires email verification (403 EMAIL_NOT_VERIFIED)',
+      };
+    }
+
     const response = await requestJson('/parties?page=0&size=20', {
       authenticated: true,
       expectedStatuses: [200],
@@ -867,6 +932,13 @@ const main = async () => {
   });
 
   await runStep('my-application-smoke', async () => {
+    if (!canRunAuthenticatedSteps) {
+      return {
+        status: 'skipped',
+        reason: 'signup account requires email verification (403 EMAIL_NOT_VERIFIED)',
+      };
+    }
+
     const response = await requestJson('/applications/my', {
       authenticated: true,
       expectedStatuses: [200],

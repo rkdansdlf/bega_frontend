@@ -172,6 +172,11 @@ describe('Security surface real smoke', () => {
           password,
         },
       }).then((response) => {
+        if (response.status === 403 && response.body?.code === 'EMAIL_NOT_VERIFIED') {
+          cy.log('Skipping authenticated probe: backend requires email verification (403 EMAIL_NOT_VERIFIED).');
+          return false;
+        }
+
         if (response.status !== 200) {
           return false;
         }
@@ -284,7 +289,20 @@ describe('Security surface real smoke', () => {
         `it_ui_security_${uniqueSuffix}@example.com`,
         fallbackLoginPassword,
         `itui${uniqueSuffix}`,
-      );
+      ).then((created) => {
+        if (!created) {
+          return undefined;
+        }
+
+        return loginWithCredentials(created.email, created.password).then((canLogin) => {
+          if (!canLogin) {
+            return undefined;
+          }
+
+          cy.clearCookies();
+          return created;
+        });
+      });
     }) as unknown as Cypress.Chainable<{ email: string; password: string } | undefined>;
   };
 
