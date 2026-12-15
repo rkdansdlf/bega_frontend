@@ -1,0 +1,178 @@
+#!/usr/bin/env node
+/**
+ * Measures whether the design integrity gate can actually see design defects.
+ *
+ * Each mutation injects one visible defect into a live page (the kind a person
+ * notices within a few clicks) and expects a specific rule to fire. Benign
+ * mutations change the page in ways that are *not* defects and must not fire
+ * anything new. The run reports detection rate and false-positive count, and
+ * fails below the thresholds.
+ *
+ *   DESIGN_INTEGRITY_BASE_URL     app origin (default http://127.0.0.1:5180)
+ *   DESIGN_INTEGRITY_MIN_DETECTION minimum detection ratio (default 0.9)
+ */
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { AUDIT_USER, installOfflineBoundary, loadPlaywright, settle, stubApi } from './reflow-320-audit.mjs';
+import { designIntegrityProbe, evaluateOverlayLeak, scrollLockState } from './lib/design-integrity-probe.mjs';
+
+const firstVisible = (selector) => `[...document.querySelectorAll(${JSON.stringify(selector)})].find((el) => el.getBoundingClientRect().width > 0)`;
+
+/** `apply` is page-side source evaluated with `new Function`, so it stays serialisable. */
+export const MUTATIONS = [
+  // label-centering
+  { name: 'nav label pinned to top of its pill', route: '/mate', width: 1280, rule: 'label-centering',
+    apply: `${firstVisible('nav[aria-label="주 메뉴"] a')}.style.alignItems = 'flex-start';` },
+  { name: 'nav label pushed down by asymmetric padding', route: '/mate', width: 1280, rule: 'label-centering',
+    apply: `const a = ${firstVisible('nav[aria-label="주 메뉴"] a')}; a.style.paddingTop = '14px'; a.style.boxSizing = 'border-box'; a.style.alignItems = 'flex-start';` },
+  { name: 'primary button label dropped to bottom', route: '/this-route-does-not-exist', width: 1280, rule: 'label-centering',
+    apply: `const b = document.querySelector('[data-testid="not-found-home"]'); b.style.display = 'flex'; b.style.alignItems = 'flex-end'; b.style.height = '56px';` },
+  { name: 'tall secondary button with label at top', route: '/this-route-does-not-exist', width: 390, rule: 'label-centering',
+    apply: `const b = document.querySelector('[data-testid="not-found-back"]'); b.style.display = 'flex'; b.style.alignItems = 'flex-start'; b.style.height = '64px';` },
+  { name: 'login submit label misaligned', route: '/login', width: 390, rule: 'label-centering', loggedOut: true,
+    apply: `const b = [...document.querySelectorAll('form button[type="submit"]')].find((el) => el.getBoundingClientRect().width > 0); b.style.display = 'flex'; b.style.alignItems = 'flex-start'; b.style.height = '60px';` },
+
+  // control-escape / document-overflow
+  { name: 'button shoved past the right edge', route: '/this-route-does-not-exist', width: 390, rule: 'control-escape',
+    apply: `document.querySelector('[data-testid="not-found-back"]').style.transform = 'translateX(260px)';` },
+  { name: 'control cut by overflow-hidden card', route: '/this-route-does-not-exist', width: 1280, rule: 'control-escape',
+    apply: `const b = document.querySelector('[data-testid="not-found-home"]'); b.parentElement.style.overflow = 'hidden'; b.parentElement.style.position = 'relative'; b.style.position = 'absolute'; b.style.left = '-120px';` },
+  { name: 'DM delete button regression (absolute outside gutter)', route: '/messages/@testuser', width: 390, rule: 'document-overflow', waitFor: '[aria-label="메시지 삭제"]',
+    apply: `const b = document.querySelector('[aria-label="메시지 삭제"]'); b.style.position = 'absolute'; b.style.right = '-16px'; b.style.top = '-16px';` },
+  { name: 'wide banner forces horizontal scroll', route: '/home', width: 390, rule: 'document-overflow',
+    apply: `const d = document.createElement('div'); d.style.width = '520px'; d.style.height = '20px'; document.querySelector('main, #root').appendChild(d);` },
+  { name: 'fixed-width table row on mobile', route: '/notice', width: 390, rule: 'document-overflow',
+    apply: `const d = document.createElement('div'); d.style.minWidth = '480px'; d.textContent = 'x'; (document.querySelector('main') ?? document.body).prepend(d);` },
+
+  // chrome-occlusion
+  { name: 'bottom tab bar taller than page padding', route: '/this-route-does-not-exist', width: 390, rule: 'chrome-occlusion',
+    apply: `const n = document.createElement('nav'); n.style.cssText = 'position:fixed;left:0;right:0;bottom:0;height:420px;background:#fff;z-index:60'; document.body.appendChild(n);` },
+  { name: 'sticky header grown over first controls', route: '/this-route-does-not-exist', width: 1280, rule: 'chrome-occlusion',
+    apply: `const h = document.createElement('header'); h.style.cssText = 'position:fixed;left:0;right:0;top:0;height:600px;background:#fff;z-index:60'; document.body.appendChild(h);` },
+  { name: 'floating action button parked on a button of a non-scrolling page', route: '/this-route-does-not-exist', width: 390, rule: 'chrome-occlusion',
+    apply: `const r = document.querySelector('[data-testid="not-found-back"]').getBoundingClientRect(); const f = document.createElement('button'); f.setAttribute('aria-label', 'floating'); f.style.cssText = 'position:fixed;z-index:9999;width:56px;height:56px;border-radius:9999px;left:' + (r.left + r.width / 2 - 28) + 'px;top:' + (r.top + r.height / 2 - 28) + 'px'; document.body.appendChild(f);` },
+
+  // brand-palette
+  { name: 'primary CTA switched to emerald-600', route: '/this-route-does-not-exist', width: 1280, rule: 'brand-palette',
+    apply: `document.querySelector('[data-testid="not-found-home"]').style.backgroundColor = '#059669';` },
+  { name: 'chatbot launcher back to green-900', route: '/mypage', width: 1280, rule: 'brand-palette',
+    apply: `document.querySelector('[data-testid="chatbot-request-launcher"], [data-testid="chatbot-floating-button"]').style.backgroundColor = '#14532d';` },
+  { name: 'near-miss primary (#245a4b)', route: '/this-route-does-not-exist', width: 390, rule: 'brand-palette',
+    apply: `document.querySelector('[data-testid="not-found-home"]').style.backgroundColor = '#245a4b';` },
+  { name: 'tailwind green-700 CTA', route: '/home', width: 1280, rule: 'brand-palette',
+    apply: `const b = [...document.querySelectorAll('button')].find((el) => el.getBoundingClientRect().width > 0 && el.innerText.trim()); b.style.backgroundColor = '#15803d';` },
+
+  // overlay-leak (journey-level)
+  { name: 'drawer closes but leaves body scroll-locked', route: '/home', width: 390, rule: 'overlay-leak', overlay: true,
+    apply: `document.body.style.overflow = 'hidden';` },
+  { name: 'drawer closes but leaves its backdrop', route: '/home', width: 390, rule: 'overlay-leak', overlay: true,
+    apply: `const d = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:70'; document.body.appendChild(d);` },
+  { name: 'html left overflow hidden after close', route: '/home', width: 390, rule: 'overlay-leak', overlay: true,
+    apply: `document.documentElement.style.overflow = 'hidden';` },
+];
+
+/** Changes that are not defects: the gate must stay quiet. */
+export const BENIGN = [
+  { name: 'CTA recoloured to another brand token', route: '/this-route-does-not-exist', width: 1280,
+    apply: `document.querySelector('[data-testid="not-found-home"]').style.backgroundColor = 'rgb(var(--brand-primary-hover))';` },
+  { name: 'button made taller but still centred', route: '/this-route-does-not-exist', width: 390,
+    apply: `const b = document.querySelector('[data-testid="not-found-home"]'); b.style.display = 'flex'; b.style.alignItems = 'center'; b.style.justifyContent = 'center'; b.style.height = '64px';` },
+  { name: 'content scrolled under sticky header mid-page', route: '/notice', width: 390,
+    apply: `window.scrollTo({ top: 200, behavior: 'instant' });` },
+  { name: 'intentional horizontal chip scroller', route: '/home', width: 390,
+    apply: `const s = document.createElement('div'); s.style.cssText = 'display:flex;gap:8px;overflow-x:auto;width:100%'; for (let i = 0; i < 12; i++) { const b = document.createElement('button'); b.textContent = 'chip ' + i; b.style.cssText = 'flex:none;min-width:80px;height:36px'; s.appendChild(b); } (document.querySelector('main') ?? document.body).prepend(s);` },
+  { name: 'modal dialog over the page', route: '/this-route-does-not-exist', width: 390,
+    apply: `const d = document.createElement('div'); d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80'; document.body.appendChild(d);` },
+];
+
+const keyOf = (f) => `${f.rule}|${f.target}|${f.detail}`;
+
+const main = async () => {
+  const baseUrl = process.env.DESIGN_INTEGRITY_BASE_URL ?? 'http://127.0.0.1:5180';
+  const minDetection = Number(process.env.DESIGN_INTEGRITY_MIN_DETECTION ?? 0.9);
+  const module = await loadPlaywright();
+  const playwright = module.chromium ? module : module.default;
+  const browser = await playwright.chromium.launch({ headless: true });
+
+  const open = async ({ route, width, loggedOut, waitFor }) => {
+    const context = await browser.newContext({ viewport: { width, height: width > 600 ? 900 : 844 } });
+    await installOfflineBoundary(context, baseUrl);
+    if (loggedOut) {
+      await context.route((url) => /^\/api(?:\/|$)/.test(new URL(url).pathname), (r) => r.fulfill({ status: 503, contentType: 'application/json', body: '{}' }));
+    } else {
+      await stubApi(context, { pageOrigin: baseUrl });
+      await context.addInitScript((user) => {
+        window.__BEGA_TEST_AUTH_PROFILE__ = { data: user };
+        try { window.localStorage.setItem('auth-bootstrap-hint', '1'); } catch { /* storage unavailable */ }
+      }, AUDIT_USER);
+    }
+    const page = await context.newPage();
+    await page.goto(new URL(route, baseUrl).toString(), { waitUntil: 'commit' });
+    await settle(page);
+    if (waitFor) await page.waitForSelector(waitFor, { timeout: 10_000 });
+    await page.waitForTimeout(400);
+    return page;
+  };
+  const inject = (page, source) => page.evaluate((code) => { new Function(code)(); }, source);
+
+  const results = [];
+  try {
+    for (const m of MUTATIONS) {
+      const page = await open(m);
+      try {
+        let fired;
+        if (m.overlay) {
+          const before = await page.evaluate(scrollLockState);
+          await page.locator('[aria-label="메뉴 열기"]').first().click();
+          await page.waitForTimeout(500);
+          await page.keyboard.press('Escape');
+          await page.waitForTimeout(700);
+          const clean = evaluateOverlayLeak(before, await page.evaluate(scrollLockState));
+          await inject(page, m.apply);
+          const leaked = evaluateOverlayLeak(before, await page.evaluate(scrollLockState));
+          fired = clean.length === 0 && leaked.length > 0 ? leaked : [];
+        } else {
+          const baseline = new Set((await page.evaluate(designIntegrityProbe)).map(keyOf));
+          await inject(page, m.apply);
+          await page.waitForTimeout(150);
+          fired = (await page.evaluate(designIntegrityProbe)).filter((f) => f.rule === m.rule && !baseline.has(keyOf(f))).map((f) => `${f.target}: ${f.detail}`);
+        }
+        results.push({ kind: 'defect', name: m.name, rule: m.rule, detected: fired.length > 0, evidence: fired.slice(0, 2) });
+      } catch (error) {
+        results.push({ kind: 'defect', name: m.name, rule: m.rule, detected: false, evidence: [`mutation could not run: ${String(error).slice(0, 160)}`] });
+      }
+      await page.context().close();
+    }
+    for (const m of BENIGN) {
+      const page = await open(m);
+      try {
+        const baseline = new Set((await page.evaluate(designIntegrityProbe)).map(keyOf));
+        await inject(page, m.apply);
+        await page.waitForTimeout(150);
+        const fresh = (await page.evaluate(designIntegrityProbe)).filter((f) => !baseline.has(keyOf(f)));
+        results.push({ kind: 'benign', name: m.name, falsePositive: fresh.length > 0, evidence: fresh.slice(0, 2).map((f) => `${f.rule} ${f.target}: ${f.detail}`) });
+      } catch (error) {
+        results.push({ kind: 'benign', name: m.name, falsePositive: true, evidence: [`benign change could not run: ${String(error).slice(0, 160)}`] });
+      }
+      await page.context().close();
+    }
+  } finally {
+    await browser.close();
+  }
+
+  const defects = results.filter((r) => r.kind === 'defect');
+  const detected = defects.filter((r) => r.detected).length;
+  const falsePositives = results.filter((r) => r.kind === 'benign' && r.falsePositive);
+  for (const r of results) {
+    const ok = r.kind === 'defect' ? r.detected : !r.falsePositive;
+    console.log(`${ok ? 'ok  ' : 'MISS'} [${r.kind}${r.rule ? `:${r.rule}` : ''}] ${r.name}${ok ? '' : ` — ${r.evidence.join(' | ') || 'nothing fired'}`}`);
+  }
+  const ratio = detected / defects.length;
+  console.log(`detection ${detected}/${defects.length} (${Math.round(ratio * 100)}%), false positives ${falsePositives.length}/${BENIGN.length}`);
+  if (ratio < minDetection || falsePositives.length > 0) process.exitCode = 1;
+};
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await main();
+}

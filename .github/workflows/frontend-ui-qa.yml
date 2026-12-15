@@ -201,6 +201,34 @@ jobs:
         echo "- Visual QA contracts and detectors: passed" >> "${GITHUB_STEP_SUMMARY}"
         echo "- UI UX Design Intent policy and routing: passed" >> "${GITHUB_STEP_SUMMARY}"
 
+  design-integrity:
+    needs: detect-changes
+    uses: ./.github/workflows/_frontend-node-suite.yml
+    permissions:
+      contents: read
+    with:
+      timeout_minutes: 30
+      install_playwright: true
+      env_exports: |
+        VITE_API_BASE_URL=/api
+        VITE_PROXY_TARGET=http://127.0.0.1:9
+        VITE_SITE_URL=http://127.0.0.1:5180
+        VITE_ENABLE_CLOUDFLARE_PLUGIN=false
+      run_script: |
+        npm run design-integrity:test
+        npx start-server-and-test "npx vite --host 127.0.0.1 --port 5180 --strictPort" http://127.0.0.1:5180/ \
+          "npm run design-integrity:audit && npm run design-integrity:mutation"
+      summary_script: |
+        echo "### Design Integrity" >> "${GITHUB_STEP_SUMMARY}"
+        if [[ -f "reports/design-integrity-report.json" ]]; then
+          node -e "const r=require('./reports/design-integrity-report.json'); console.log('- findings: ' + r.findings.length + ', reviewed exceptions: ' + r.excepted + ', unexpected: ' + r.unexpected.length + ', stale exceptions: ' + r.stale.length)" >> "${GITHUB_STEP_SUMMARY}"
+        else
+          echo "- report was not generated" >> "${GITHUB_STEP_SUMMARY}"
+        fi
+      artifact_name: design-integrity-report
+      artifact_paths: |
+        reports/design-integrity-report.json
+
   design-intent-qa:
     needs: detect-changes
     if: ${{ (github.event_name == 'pull_request' && needs.detect-changes.outputs.design_intent_changed == 'true') || (github.event_name == 'workflow_dispatch' && (github.event.inputs.suite == 'design-intent' || github.event.inputs.suite == 'all')) }}

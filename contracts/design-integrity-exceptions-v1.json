@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "description": "Reviewed exceptions for scripts/design-integrity-audit.mjs. Every entry needs a reason and an owner scope. The audit fails when an entry stops matching, so remove entries once the exception is gone; never add one to make a new defect pass.",
+  "exceptions": [
+    {
+      "rule": "brand-palette",
+      "target": "[data-testid=login-social-naver]",
+      "detail": "rgb(3, 201, 86)",
+      "reason": "Naver login button must use Naver's own brand green (third-party identity guideline), not the BEGA brand token.",
+      "owner": "Auth maintainers"
+    },
+    {
+      "rule": "brand-palette",
+      "target": "[data-testid=jamsil-",
+      "detail": "rgb(31, 92, 74)",
+      "reason": "Jamsil seat map palette (#1F5C4A) belongs to the stadium seat-map presentation, an intentional exception in docs/design-consistency-audit.md (stadiumSeatMap/, stadium geometry modules).",
+      "owner": "Stadium maintainers"
+    }
+  ]
+}

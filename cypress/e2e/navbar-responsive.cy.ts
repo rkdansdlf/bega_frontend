@@ -424,6 +424,15 @@ const assertAuthenticatedNavbarAnimationHooks = (label: string) => {
             .to.be.at.most(1);
           expect(Math.abs(pillRect.width - buttonRect.width), `${label} active pill width delta`)
             .to.be.at.most(1);
+
+          // The pill matching the link box says nothing about the label a
+          // person reads: it sat 8px above centre while every box check passed.
+          const range = $activeButton[0].ownerDocument.createRange();
+          range.selectNodeContents($activeButton[0]);
+          const textRect = range.getBoundingClientRect();
+          const labelCentreDelta = (textRect.top + textRect.bottom) / 2 - (pillRect.top + pillRect.bottom) / 2;
+          expect(Math.abs(labelCentreDelta), `${label} active label vertically centred in pill`)
+            .to.be.at.most(3);
         });
     });
 };
