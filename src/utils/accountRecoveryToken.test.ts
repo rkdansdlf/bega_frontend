@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
   firstNonEmptyRecoveryToken,
+  getAllRecoveryTokenParams,
+  hasRecoveryTokenParam,
   redactQueryTokens,
   usableRecoveryToken,
   withoutRecoveryToken,
@@ -69,4 +71,17 @@ test('recovery fragments remove tokens while preserving other parameters', () =>
 test('encoded and repeated trailing slash recovery paths are sanitized', () => {
   assert.equal(withoutRecoveryToken('/account/deletion/%72ecovery', '?token=secret'), '/account/deletion/%72ecovery');
   assert.equal(withoutRecoveryToken('/account/deletion/recovery//', '?token=secret'), '/account/deletion/recovery//');
+});
+
+test('recovery token helpers handle uppercase TOKEN keys, matrix params, and .html paths', () => {
+  assert.equal(hasRecoveryTokenParam(new URLSearchParams('?TOKEN=secret')), true);
+  assert.deepEqual(getAllRecoveryTokenParams(new URLSearchParams('?TOKEN=a&token=b&redirect=%2Fhome')), ['a', 'b']);
+  assert.equal(
+    withoutRecoveryToken('/account/deletion/recovery;x=1', '?TOKEN=secret&redirect=%2Fhome', '#Token=frag&view=1'),
+    '/account/deletion/recovery;x=1?redirect=%2Fhome#view=1',
+  );
+  assert.equal(
+    withoutRecoveryToken('/account/deletion/recovery.html', '?TOKEN=secret'),
+    '/account/deletion/recovery.html',
+  );
 });
