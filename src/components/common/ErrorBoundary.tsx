@@ -11,7 +11,7 @@ const renderMinimalErrorFallback = (onRetry: () => void) => (
         <button
           type="button"
           onClick={onRetry}
-          className="min-h-11 rounded-xl bg-emerald-600 px-4 py-2 text-body font-semibold text-white"
+          className="min-h-11 rounded-xl bg-primary px-4 py-2 text-body font-semibold text-primary-foreground"
         >
           다시 시도
         </button>
