@@ -665,11 +665,13 @@ describe('Theme visual checks for public pages', () => {
 
   captureThemeCases('offseason', '/offseason', () => {
     setupOffseasonMocks();
+    // Season follows the KST date; 2026-01-15 KST keeps the completed season at the 2025 fixtures.
+    cy.clock(new Date('2026-01-15T03:00:00.000Z').getTime(), ['Date']);
   }, () => {
     cy.wait('@getOffseasonMovements');
     cy.wait('@getOffseasonMetadata');
     cy.wait('@getOffseasonRankings');
-    cy.contains(/스토브리그 하이라이트|2025 주요 이적 소식|2026 시즌 개막까지/, { timeout: 20000 }).should('be.visible');
+    cy.contains(/스토브리그 하이라이트|2025-26 스토브리그 주요 이적 소식|2026 시즌 개막까지/, { timeout: 20000 }).should('be.visible');
     cy.contains('KBO').should('be.visible');
   });
 

@@ -1,37 +1,54 @@
 (function () {
+  const normalizePathname = (pathname) => {
+    const decoded = pathname.replace(/%[0-7][0-9a-f]/gi, (seq) => decodeURIComponent(seq));
+    const segments = [];
+    for (const raw of decoded.replace(/\\/g, '/').split('/')) {
+      const seg = raw.split(';', 1)[0];
+      if (!seg || seg === '.') continue;
+      if (seg === '..') segments.pop();
+      else segments.push(seg);
+    }
+    return ('/' + segments.join('/')).toLowerCase().replace(/(?:\/index)?\.html$/, '');
+  };
+  const isTokenKey = (key) => key.toLowerCase() === 'token';
+  const hasTokenParam = (params) => {
+    for (const [key] of params) {
+      if (isTokenKey(key)) return true;
+    }
+    return false;
+  };
+  const deleteTokenParam = (params) => {
+    for (const key of [...params.keys()]) {
+      if (isTokenKey(key)) params.delete(key);
+    }
+  };
   const recoveryPath = {
     test(pathname) {
-      let decoded;
-      try { decoded = decodeURIComponent(pathname); } catch { decoded = pathname; }
-      return /^\/account\/deletion\/recovery\/*$/i.test(decoded);
+      return normalizePathname(pathname) === '/account/deletion/recovery';
     },
   };
   const firstNonEmptyToken = (params) => {
-    for (const token of params.getAll('token')) {
-      if (token.trim() !== '') return token;
+    for (const [key, token] of params) {
+      if (isTokenKey(key) && token.trim() !== '') return token;
     }
     return '';
   };
   const selectRecoveryToken = (fragment, query) =>
     firstNonEmptyToken(fragment) || firstNonEmptyToken(query);
-  const passwordResetPath = (pathname) => {
-    let decoded;
-    try { decoded = decodeURIComponent(pathname); } catch { decoded = pathname; }
-    return /^\/password\/reset\/confirm\/*$/i.test(decoded);
-  };
+  const passwordResetPath = (pathname) => normalizePathname(pathname) === '/password/reset/confirm';
   if (passwordResetPath(window.location.pathname)) {
     const query = new URLSearchParams(window.location.search);
     const fragment = new URLSearchParams(window.location.hash.slice(1));
-    if (query.has('token') || fragment.has('token')) {
+    if (hasTokenParam(query) || hasTokenParam(fragment)) {
       let stagedPasswordResetToken = selectRecoveryToken(fragment, query);
-      query.delete('token');
-      fragment.delete('token');
+      deleteTokenParam(query);
+      deleteTokenParam(fragment);
       const remainingQuery = query.toString();
       const remainingFragment = fragment.toString();
       window.history.replaceState(
         window.history.state,
         '',
-        window.location.pathname + (remainingQuery ? '?' + remainingQuery : '') + (remainingFragment ? '#' + remainingFragment : ''),
+        normalizePathname(window.location.pathname) + (remainingQuery ? '?' + remainingQuery : '') + (remainingFragment ? '#' + remainingFragment : ''),
       );
       const handlePasswordResetTokenEvent = (event) => {
         const detail = event && event.detail;
@@ -81,7 +98,7 @@
     else {
       const query = new URLSearchParams(window.location.search);
       const fragment = new URLSearchParams(window.location.hash.slice(1));
-      if (query.has('token') || fragment.has('token')) window.history.replaceState(window.history.state, '', window.location.href);
+      if (hasTokenParam(query) || hasTokenParam(fragment)) window.history.replaceState(window.history.state, '', window.location.href);
       else if (!freshNavigationStage) leaveRecovery();
     }
   });
@@ -92,18 +109,18 @@
   if (recoveryPath.test(window.location.pathname)) {
     const params = new URLSearchParams(window.location.search);
     const fragment = new URLSearchParams(window.location.hash.slice(1));
-    if (params.has('token') || fragment.has('token')) {
+    if (hasTokenParam(params) || hasTokenParam(fragment)) {
       stageRecoveryToken(selectRecoveryToken(fragment, params));
-      params.delete('token');
-      const hasFragmentToken = fragment.has('token');
-      fragment.delete('token');
+      deleteTokenParam(params);
+      const hasFragmentToken = hasTokenParam(fragment);
+      deleteTokenParam(fragment);
       const remaining = params.toString();
       const remainingFragment = fragment.toString();
       const hash = hasFragmentToken ? (remainingFragment ? '#' + remainingFragment : '') : window.location.hash;
       window.history.replaceState(
         window.history.state,
         '',
-        window.location.pathname + (remaining ? '?' + remaining : '') + hash,
+        normalizePathname(window.location.pathname) + (remaining ? '?' + remaining : '') + hash,
       );
     }
   }
@@ -117,12 +134,13 @@
       if (url.origin !== window.location.origin) return original.call(this, state, unused, target);
       const query = new URLSearchParams(url.search);
       const fragment = new URLSearchParams(url.hash.slice(1));
-      const hasToken = recoveryPath.test(url.pathname) && (query.has('token') || fragment.has('token'));
+      const hasToken = recoveryPath.test(url.pathname) && (hasTokenParam(query) || hasTokenParam(fragment));
       const token = hasToken ? selectRecoveryToken(fragment, query) : null;
       if (hasToken) {
-        query.delete('token');
-        const hasFragmentToken = fragment.has('token');
-        fragment.delete('token');
+        deleteTokenParam(query);
+        const hasFragmentToken = hasTokenParam(fragment);
+        deleteTokenParam(fragment);
+        url.pathname = normalizePathname(url.pathname);
         url.search = query.toString();
         if (hasFragmentToken) url.hash = fragment.toString();
       }

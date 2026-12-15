@@ -322,6 +322,15 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/AppRoutes.tsx#EmailVerificationConfirm",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/AppRoutes.tsx#GwangjuSeatMapEditor",
       "classification": "visual",
       "basis": "reviewed-react-wrapper",
@@ -2039,6 +2048,35 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirmView",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "EmailVerificationConfirmView"
+    },
+    {
+      "id": "src/components/EmailVerificationConfirm.tsx#RESEND_PHASES",
+      "classification": "nonvisual",
+      "basis": "proven-static-runtime-value",
+      "reason": "The PascalCase declaration is a new-instance value, not a distinct React component definition.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=new-instance",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/EmbeddedPost.tsx#EmbeddedPost",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -2076,43 +2114,6 @@
       "owner": "frontend-platform",
       "renderAccess": "module-export",
       "exportName": "default"
-    },
-    {
-      "id": "src/components/GameCard.tsx#GameCard",
-      "classification": "visual",
-      "basis": "reviewed-jsx-callable",
-      "reason": "The callable contains JSX and is included as a visual React render unit.",
-      "testEvidence": "visual-qa-component-inventory containsJsx=true",
-      "owner": "frontend-platform",
-      "renderAccess": "module-export",
-      "exportName": "default"
-    },
-    {
-      "id": "src/components/GameCard.tsx#HomeSideLabel",
-      "classification": "visual",
-      "basis": "reviewed-jsx-callable",
-      "reason": "The callable contains JSX and is included as a visual React render unit.",
-      "testEvidence": "visual-qa-component-inventory containsJsx=true",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
-      "id": "src/components/GameCard.tsx#MobileTeamRow",
-      "classification": "visual",
-      "basis": "reviewed-jsx-callable",
-      "reason": "The callable contains JSX and is included as a visual React render unit.",
-      "testEvidence": "visual-qa-component-inventory containsJsx=true",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
-      "id": "src/components/GameCard.tsx#TeamResultBadge",
-      "classification": "visual",
-      "basis": "reviewed-jsx-callable",
-      "reason": "The callable contains JSX and is included as a visual React render unit.",
-      "testEvidence": "visual-qa-component-inventory containsJsx=true",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
     },
     {
       "id": "src/components/GlobalErrorDialog.tsx#GlobalErrorDialog",
@@ -5480,24 +5481,6 @@
       "exportName": "default"
     },
     {
-      "id": "src/components/OffSeasonHome.tsx#OFFSEASON_METADATA_YEAR",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=literal",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
-      "id": "src/components/OffSeasonHome.tsx#OFFSEASON_RANKING_YEAR",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=literal",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
       "id": "src/components/OffSeasonHome.tsx#OffSeasonHome",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -5513,15 +5496,6 @@
       "basis": "reviewed-react-wrapper",
       "reason": "The declaration is created with the React lazy component wrapper.",
       "testEvidence": "visual-qa-component-inventory wrapper=lazy",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
-      "id": "src/components/OffSeasonHome.tsx#STOVE_LEAGUE_START",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=literal",
       "owner": "frontend-platform",
       "renderAccess": "hosted"
     },
@@ -6116,25 +6090,6 @@
     },
     {
       "id": "src/components/RootEntryRouteAuthAware.tsx#RootEntryRouteAuthAware",
-      "classification": "visual",
-      "basis": "reviewed-jsx-callable",
-      "reason": "The callable contains JSX and is included as a visual React render unit.",
-      "testEvidence": "visual-qa-component-inventory containsJsx=true",
-      "owner": "frontend-platform",
-      "renderAccess": "module-export",
-      "exportName": "default"
-    },
-    {
-      "id": "src/components/ScheduledGameCard.tsx#KOREAN_DAYS",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable array-literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=array-literal",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
-      "id": "src/components/ScheduledGameCard.tsx#ScheduledGameCard",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
       "reason": "The callable contains JSX and is included as a visual React render unit.",

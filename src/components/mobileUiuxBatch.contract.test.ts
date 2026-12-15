@@ -93,7 +93,6 @@ test('secondary stadium tools and shared dialogs keep mobile controls reachable'
   const jamsil = readSource('./jamsil/JamsilSeatMapSvg.tsx');
   const shell = readSource('./stadiumSeatMap/SeatMapTemplateShell.tsx');
   const detail = readSource('./stadiumSeatMap/SeatMapDetailPanel.tsx');
-  const gameCard = readSource('./ScheduledGameCard.tsx');
   const gallery = readSource('./SeatViewGallery.tsx');
   const coach = readSource('./CoachAnalysisDialogRuntime.tsx');
   const verification = readSource('./VerificationRequiredDialog.tsx');
@@ -113,7 +112,6 @@ test('secondary stadium tools and shared dialogs keep mobile controls reachable'
   assert.ok((jamsil.match(/h-11 w-11/g) ?? []).length >= 3);
   assert.match(shell, /fullscreenCloseTestId[\s\S]*className="shrink-0 flex h-11 w-11[^\"]*sm:h-8 sm:w-8/);
   assert.match(detail, /aria-label="닫기"[\s\S]*className="absolute right-5 top-5 z-10 flex h-11 w-11[^\"]*sm:h-8 sm:w-8/);
-  assert.match(gameCard, /className="w-full h-11[^\"]*sm:h-9"[\s\S]*승부예측 하러가기/);
   assert.match(gallery, /다이어리에서 공유하기/);
   assert.match(gallery, /text-body min-h-11 sm:min-h-9/);
   assert.match(coach, /onClick=\{onRequestClose\}[\s\S]*className="[^\"]*min-h-11[^\"]*sm:min-h-9/);

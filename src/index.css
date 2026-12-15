@@ -20,7 +20,9 @@
     --surface-panel-dark: 0 0% 0%;
     --surface-panel-raised-dark: 0 0% 0%;
 
+    --primitive-space-4: 0.25rem;
     --primitive-space-8: 0.5rem;
+    --primitive-space-12: 0.75rem;
     --primitive-space-16: 1rem;
     --primitive-space-24: 1.5rem;
     --primitive-space-32: 2rem;
@@ -90,7 +92,9 @@
     --radius: var(--primitive-radius-base);
     --radius-base: var(--primitive-radius-base);
 
+    --space-4: var(--primitive-space-4);
     --space-8: var(--primitive-space-8);
+    --space-12: var(--primitive-space-12);
     --space-16: var(--primitive-space-16);
     --space-24: var(--primitive-space-24);
     --space-32: var(--primitive-space-32);

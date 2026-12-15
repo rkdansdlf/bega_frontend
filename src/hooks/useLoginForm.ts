@@ -54,10 +54,16 @@ export const useLoginForm = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(null);
+  const [resendState, setResendState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+  const [resendMessage, setResendMessage] = useState<string | null>(null);
   const [rememberEmail, setRememberEmail] = useState(!!getSavedEmail());
 
   useEffect(() => {
     setError(getLoginQueryErrorMessage(location.search));
+    setUnverifiedEmail(null);
+    setResendState('idle');
+    setResendMessage(null);
   }, [location.search]);
 
   useEffect(() => {
@@ -76,6 +82,9 @@ export const useLoginForm = () => {
     setFormData((prev) => ({ ...prev, [field]: value }));
     setFieldErrors((prev) => ({ ...prev, [field]: '' }));
     setError(null);
+    setUnverifiedEmail(null);
+    setResendState('idle');
+    setResendMessage(null);
   };
 
   const handleFieldBlur = (field: keyof LoginFormData) => {
@@ -96,6 +105,9 @@ export const useLoginForm = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
+    setUnverifiedEmail(null);
+    setResendState('idle');
+    setResendMessage(null);
 
     const errors = validateLoginForm(formData);
     const hasErrors = Object.values(errors).some((error) => error !== '');
@@ -147,10 +159,39 @@ export const useLoginForm = () => {
       navigate(redirectTarget, { replace: true });
     } catch (err: unknown) {
       console.error('로그인 실패:', err);
+      const { LoginEmailNotVerifiedError } = await loadAuthPublicModule();
+      if (err instanceof LoginEmailNotVerifiedError) {
+        setUnverifiedEmail(err.email || formData.email.trim());
+        setResendState('idle');
+        setResendMessage(null);
+        setError(err.message);
+        return;
+      }
+
       const { getApiErrorMessage } = await loadErrorUtilsModule();
       setError(getApiErrorMessage(err, '로그인에 실패했습니다. 다시 시도해주세요.'));
     } finally {
       setIsLoading(false);
+    }
+  };
+
+  const handleResendVerification = async () => {
+    if (!unverifiedEmail || resendState === 'sending') {
+      return;
+    }
+
+    setResendState('sending');
+    setResendMessage(null);
+
+    try {
+      const { resendEmailVerification } = await loadAuthPublicModule();
+      const message = await resendEmailVerification(unverifiedEmail);
+      setResendState('sent');
+      setResendMessage(message);
+    } catch (err: unknown) {
+      const { getApiErrorMessage } = await loadErrorUtilsModule();
+      setResendState('error');
+      setResendMessage(getApiErrorMessage(err, '인증 메일 재발송에 실패했습니다.'));
     }
   };
 
@@ -164,10 +205,14 @@ export const useLoginForm = () => {
     showPassword,
     isLoading,
     error,
+    unverifiedEmail,
+    resendState,
+    resendMessage,
     rememberEmail,
     handleFieldChange,
     handleFieldBlur,
     handleRememberEmailChange,
+    handleResendVerification,
     handleSubmit,
     togglePasswordVisibility,
   };

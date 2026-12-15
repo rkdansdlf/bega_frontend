@@ -576,7 +576,7 @@ export default function CoachBriefingContentCardRuntime({
         ) : null}
 
         {/* ── FOOTER: chips + status bar + CTA ─────────────────── */}
-        <div className="px-[16px] pb-6 pt-4 sm:px-6">
+        <div className="px-4 pb-6 pt-4 sm:px-6">
           {/* Trust chips */}
           {dataQuality ? (
             <div className="mb-3 flex flex-wrap items-center gap-2">

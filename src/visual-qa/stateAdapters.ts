@@ -521,6 +521,69 @@ const requireStateValueFromMap = <T>(
   return values[value];
 };
 
+const EMAIL_VERIFICATION_VISUAL_QA_STATES = {
+  loading: { phase: 'confirming', errorMessage: null, canRetry: false },
+  complete: { phase: 'verified', errorMessage: null, canRetry: false },
+  'error-409': { phase: 'already-verified', errorMessage: null, canRetry: false },
+  expired: { phase: 'expired', errorMessage: null, canRetry: false },
+  'error-400': { phase: 'invalid', errorMessage: null, canRetry: false },
+  missing: { phase: 'missing', errorMessage: null, canRetry: false },
+  'error-503': {
+    phase: 'error',
+    errorMessage: '인증 서비스를 현재 사용할 수 없습니다. 잠시 후 다시 시도해주세요.',
+    canRetry: true,
+  },
+  'long-korean': {
+    phase: 'error',
+    errorMessage: '모바일 화면에서도 이메일 인증 오류 안내와 다시 시도 버튼, 로그인 이동 버튼이 서로 겹치지 않고 자연스럽게 줄바꿈되는지 확인하는 매우 긴 한국어 안내입니다. 네트워크 상태를 확인한 뒤 다시 시도해주세요.',
+    canRetry: true,
+  },
+  'unbroken-token': {
+    phase: 'error',
+    errorMessage: `EMAIL-VERIFICATION-${'UNBROKEN'.repeat(24)}`,
+    canRetry: true,
+  },
+} as const;
+
+const mobileViewportDirectSurface = 'block min-h-[844px] w-[320px] max-w-none overflow-visible bg-transparent p-0 shadow-none';
+
+const buildEmailVerificationConfirmAdapter = (
+  context: ComponentStateAdapterContext,
+  kind: 'container' | 'view',
+): ComponentStateAdapterResult => {
+  const state = requireStateValueFromMap(context, 'data', EMAIL_VERIFICATION_VISUAL_QA_STATES);
+  requireStateValue(context, 'permissions', 'anonymous');
+  requireStateValue(context, 'interactions', 'default');
+  const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+    dark: 'dark',
+    light: 'light',
+  });
+  const noop = () => {};
+  const props = kind === 'container'
+    ? { visualQaStateOverride: state }
+    : {
+      phase: state.phase,
+      errorMessage: state.errorMessage,
+      canRetry: state.canRetry,
+      resend: { email: '', emailError: '', status: 'idle', message: '', error: null },
+      onRetry: noop,
+      onGoLogin: noop,
+      onResendEmailChange: noop,
+      onResendEmailBlur: noop,
+      onResendSubmit: noop,
+    };
+  return {
+    props,
+    captureSelector: '[data-testid="auth-shell"]',
+    expectedHash: '',
+    expectedPathname: '/signup/verify-email',
+    expectedSearch: '',
+    initialPathname: '/signup/verify-email',
+    surfaceClassName: mobileViewportDirectSurface,
+    theme,
+  };
+};
+
 const landingDirectSurface = 'block min-h-0 w-full overflow-visible bg-transparent p-0 shadow-none';
 
 // Mate party fixtures shared by the MatePartyCard direct adapters. Only the copy and
@@ -1826,7 +1889,7 @@ const visualQaOffseasonHomeData = (context: ComponentStateAdapterContext) => {
   };
 };
 
-const offseasonMobileSurface = 'block min-h-[844px] w-[320px] max-w-none overflow-visible bg-transparent p-0 shadow-none';
+const offseasonMobileSurface = mobileViewportDirectSurface;
 
 const requireOffseasonInteraction = (
   context: ComponentStateAdapterContext,
@@ -5404,8 +5467,6 @@ const MATE_DETAIL_QR_RUNTIME_INTERACTION_EVENT = 'visual-qa:mate-detail-qr-runti
 const MATE_DETAIL_INFO_SECTIONS_INTERACTION_EVENT = 'visual-qa:mate-detail-info-sections-interaction';
 const SEAT_MAP_FILTER_BAR_INTERACTION_EVENT = 'visual-qa:seat-map-filter-bar-interaction';
 const SEAT_VIEW_GALLERY_INTERACTION_EVENT = 'visual-qa:seat-view-gallery-interaction';
-const GAME_CARD_INTERACTION_EVENT = 'visual-qa:game-card-interaction';
-const SCHEDULED_GAME_CARD_INTERACTION_EVENT = 'visual-qa:scheduled-game-card-interaction';
 const GOCHEOK_FACILITY_INTERACTION_EVENT = 'visual-qa:gocheok-facility-interaction';
 const SWIPE_TO_REVEAL_INTERACTION_EVENT = 'visual-qa:swipe-to-reveal-interaction';
 const PREDICTION_EMPTY_INTERACTION_EVENT = 'visual-qa:prediction-empty-interaction';
@@ -19309,144 +19370,6 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'home.pull-to-refresh': (context) => resolveHomePullToRefreshAdapter(context),
-  'home.game-card-default': (context) => {
-    if (context.componentId !== 'src/components/GameCard.tsx#GameCard') {
-      throw new Error('home.game-card-default only supports GameCard');
-    }
-    if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
-      throw new Error('home.game-card-default only supports data and interactions state axes');
-    }
-    if (Object.keys(context.variants).some((key) => !['featured', 'variant', 'theme'].includes(key))) {
-      throw new Error('home.game-card-default only supports featured, variant, and theme variants');
-    }
-    const data = requireStateValueFromMap(context, 'data', {
-      'long-korean': 'long-korean',
-      'missing-image': 'missing-image',
-      populated: 'populated',
-      single: 'single',
-      'unknown-team': 'unknown-team',
-      'unbroken-token': 'unbroken-token',
-    });
-    const interaction = requireStateValueFromMap(context, 'interactions', {
-      default: 'default',
-      'keyboard-navigation': 'keyboard-navigation',
-      selected: 'selected',
-    });
-    const featured = resolveDeclaredVariant(context, 'featured', {
-      no: false,
-      yes: true,
-    });
-    const variant = resolveDeclaredVariant<'default' | 'home'>(context, 'variant', {
-      default: 'default',
-      home: 'home',
-    });
-    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
-      dark: 'dark',
-      light: 'light',
-    });
-    const target = context.interactionTargetId;
-    if (interaction === 'default' && target !== undefined) {
-      throw new Error('home.game-card-default default state does not accept interaction targets');
-    }
-    if (interaction !== 'default' && target !== 'card') {
-      throw new Error(`home.game-card-default expected card target, received ${target ?? '<missing>'}`);
-    }
-    const game = createHomeGameFixture(data);
-    const interactive = interaction !== 'default';
-    return {
-      props: {
-        featured,
-        game,
-        onSelectPrediction: interactive
-          ? () => emitVisualQaInteraction(GAME_CARD_INTERACTION_EVENT, { value: 'game-card-selected' })
-          : undefined,
-        variant,
-      },
-      companion: createElement(VisualQaInteractionMarker, {
-        eventName: GAME_CARD_INTERACTION_EVENT,
-        testId: 'visual-qa-game-card-interaction',
-      }),
-      captureSelector: '[data-vqa-harness-surface]',
-      surfaceClassName: 'block min-h-0 w-full max-w-[960px] overflow-visible bg-background p-0 shadow-none',
-      theme,
-    };
-  },
-  'home.scheduled-game-card': (context) => {
-    if (context.componentId !== 'src/components/ScheduledGameCard.tsx#ScheduledGameCard') {
-      throw new Error('home.scheduled-game-card only supports ScheduledGameCard');
-    }
-    if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
-      throw new Error('home.scheduled-game-card only supports data and interactions state axes');
-    }
-    if (Object.keys(context.variants).some((key) => !['league', 'status', 'theme'].includes(key))) {
-      throw new Error('home.scheduled-game-card only supports league, status, and theme variants');
-    }
-    const data = requireStateValueFromMap(context, 'data', {
-      'long-korean': 'long-korean',
-      'maximum-supported': 'maximum-supported',
-      single: 'single',
-    });
-    const interaction = requireStateValueFromMap(context, 'interactions', {
-      default: 'default',
-      'keyboard-navigation': 'keyboard-navigation',
-      click: 'click',
-    });
-    const league = resolveDeclaredVariant<'regular' | 'postseason'>(context, 'league', {
-      postseason: 'postseason',
-      regular: 'regular',
-    });
-    const status = resolveDeclaredVariant<'cancelled' | 'postponed' | 'scheduled'>(context, 'status', {
-      cancelled: 'cancelled',
-      postponed: 'postponed',
-      scheduled: 'scheduled',
-    });
-    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
-      dark: 'dark',
-      light: 'light',
-    });
-    const target = context.interactionTargetId;
-    if (interaction === 'default' && target !== undefined) {
-      throw new Error('home.scheduled-game-card default state does not accept interaction targets');
-    }
-    if (interaction === 'click' && target !== 'cta') {
-      throw new Error(`home.scheduled-game-card expected cta target, received ${target ?? '<missing>'}`);
-    }
-    if (interaction === 'keyboard-navigation' && target !== 'card') {
-      throw new Error(`home.scheduled-game-card expected card target, received ${target ?? '<missing>'}`);
-    }
-    const isLong = data === 'long-korean';
-    const isMaximum = data === 'maximum-supported';
-    const game = {
-      gameId: `visual-scheduled-${data}-${status}`,
-      time: isMaximum ? '18:30' : '19:00',
-      stadium: isLong ? '서울특별시 종합운동장 야구장 공식 좌석 안내 구역' : '잠실야구장',
-      gameStatus: status === 'postponed' ? 'POSTPONED' : status === 'cancelled' ? 'CANCELLED' : 'SCHEDULED',
-      gameStatusKr: status === 'postponed' ? '경기 연기' : status === 'cancelled' ? '경기 취소' : '경기 예정',
-      homeTeam: 'LG',
-      homeTeamFull: isLong ? '모바일 화면에서 여러 줄로 표시되는 홈 팀 LG 트윈스' : 'LG 트윈스',
-      awayTeam: 'LT',
-      awayTeamFull: isLong ? '모바일 화면에서 여러 줄로 표시되는 원정 팀 롯데 자이언츠' : '롯데 자이언츠',
-      sourceDate: isMaximum ? '2026-09-30' : '2026-09-19',
-      leagueType: league === 'postseason' ? 'POSTSEASON' : 'REGULAR',
-      leagueBadge: league === 'postseason' ? '포스트시즌' : isMaximum ? '정규시즌 50차전' : undefined,
-    };
-    const interactive = interaction !== 'default';
-    return {
-      props: {
-        game,
-        onSelectPrediction: interactive
-          ? () => emitVisualQaInteraction(SCHEDULED_GAME_CARD_INTERACTION_EVENT, { value: 'scheduled-game-card-selected' })
-          : () => {},
-      },
-      companion: createElement(VisualQaInteractionMarker, {
-        eventName: SCHEDULED_GAME_CARD_INTERACTION_EVENT,
-        testId: 'visual-qa-scheduled-game-card-interaction',
-      }),
-      captureSelector: '[role="button"]',
-      surfaceClassName: 'block min-h-0 w-full max-w-[520px] overflow-visible bg-background p-0 shadow-none',
-      theme,
-    };
-  },
   'home.match-error-state': (context) => {
     if (context.componentId !== 'src/components/home/HomeMatchPanelErrorState.tsx#HomeMatchPanelErrorState') {
       throw new Error('home.match-error-state only supports HomeMatchPanelErrorState');
@@ -30318,6 +30241,8 @@ const resolveConfirmDialogRendererAdapter = (
       theme,
     };
   },
+  'auth.email-verification-confirm': (context) => buildEmailVerificationConfirmAdapter(context, 'container'),
+  'auth.email-verification-confirm-view': (context) => buildEmailVerificationConfirmAdapter(context, 'view'),
   'auth.protected-route': (context) => {
     const permission = requireStateValueFromMap(context, 'permissions', {
       anonymous: 'anonymous',

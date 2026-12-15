@@ -2398,6 +2398,90 @@
       "constraints": []
     },
     {
+      "id": "src/components/AppRoutes.tsx#EmailVerificationConfirm",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=loading|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=loading|permissions=anonymous|interactions=default|variant.theme=dark",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=complete|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=complete|permissions=anonymous|interactions=default|variant.theme=dark",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=error-409|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=error-409|permissions=anonymous|interactions=default|variant.theme=dark",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=expired|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=expired|permissions=anonymous|interactions=default|variant.theme=dark",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=error-400|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=error-400|permissions=anonymous|interactions=default|variant.theme=dark",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=missing|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=missing|permissions=anonymous|interactions=default|variant.theme=dark",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=error-503|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=error-503|permissions=anonymous|interactions=default|variant.theme=dark",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=long-korean|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=long-korean|permissions=anonymous|interactions=default|variant.theme=dark",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=unbroken-token|permissions=anonymous|interactions=default|variant.theme=light",
+          "state:src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm:data=unbroken-token|permissions=anonymous|interactions=default|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "loading",
+            "complete",
+            "error-409",
+            "expired",
+            "error-400",
+            "missing",
+            "error-503",
+            "long-korean",
+            "unbroken-token"
+          ],
+          "reason": "The public route binding delegates to the verification page, which is proven against every terminal and pending surface.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/EmailVerificationConfirm.test.tsx"
+        },
+        "permissions": {
+          "values": [
+            "anonymous"
+          ],
+          "reason": "The verification link route is intentionally public before authentication.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/AppRoutes.tsx"
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The route binding owns lazy delegation only; the direct page contract owns every action state.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/EmailVerificationConfirm.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Transport outcomes are represented by deterministic direct data states rather than a separate network-source branch.",
+            "owner": "frontend-auth",
+            "testEvidence": "src/components/EmailVerificationConfirm.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The shared authentication shell and status panels are theme-aware.",
+            "owner": "frontend-auth",
+            "testEvidence": "src/components/auth/auth-layout.css"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/AppRoutes.tsx#GwangjuSeatMapEditor",
       "status": "registered",
       "renderAccess": "hosted",
@@ -14045,6 +14129,142 @@
       "constraints": []
     },
     {
+      "id": "src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirm",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "auth.email-verification-confirm",
+        "styles": [
+          "src/components/auth/auth-layout.css"
+        ]
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "loading",
+            "complete",
+            "error-409",
+            "expired",
+            "error-400",
+            "missing",
+            "error-503",
+            "long-korean",
+            "unbroken-token"
+          ],
+          "reason": "The verification page owns confirming, verified, already-verified, expired, invalid, missing-link and retryable transport failure surfaces plus mobile copy pressure.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/EmailVerificationConfirm.test.tsx"
+        },
+        "permissions": {
+          "values": [
+            "anonymous"
+          ],
+          "reason": "The email verification link is intentionally public before authentication.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/AppRoutes.tsx"
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The page exposes only its default rendering for visual capture; action behavior is covered by unit tests.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/EmailVerificationConfirm.test.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Transport outcomes are represented by deterministic direct data states rather than a separate network-source branch.",
+            "owner": "frontend-auth",
+            "testEvidence": "src/components/EmailVerificationConfirm.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The shared authentication shell and status panels are theme-aware.",
+            "owner": "frontend-auth",
+            "testEvidence": "src/components/auth/auth-layout.css"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/EmailVerificationConfirm.tsx#EmailVerificationConfirmView",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "auth.email-verification-confirm-view",
+        "styles": [
+          "src/components/auth/auth-layout.css"
+        ]
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "loading",
+            "complete",
+            "error-409",
+            "expired",
+            "error-400",
+            "missing",
+            "error-503",
+            "long-korean",
+            "unbroken-token"
+          ],
+          "reason": "The verification page owns confirming, verified, already-verified, expired, invalid, missing-link and retryable transport failure surfaces plus mobile copy pressure.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/EmailVerificationConfirm.test.tsx"
+        },
+        "permissions": {
+          "values": [
+            "anonymous"
+          ],
+          "reason": "The email verification link is intentionally public before authentication.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/AppRoutes.tsx"
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The page exposes only its default rendering for visual capture; action behavior is covered by unit tests.",
+          "owner": "frontend-auth",
+          "testEvidence": "src/components/EmailVerificationConfirm.test.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Transport outcomes are represented by deterministic direct data states rather than a separate network-source branch.",
+            "owner": "frontend-auth",
+            "testEvidence": "src/components/EmailVerificationConfirm.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The shared authentication shell and status panels are theme-aware.",
+            "owner": "frontend-auth",
+            "testEvidence": "src/components/auth/auth-layout.css"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/EmbeddedPost.tsx#EmbeddedPost",
       "status": "registered",
       "renderAccess": "module-export",
@@ -14328,268 +14548,6 @@
           "reason": "Both independently styled link families are captured while the pointer remains held.",
           "owner": "frontend-platform",
           "testEvidence": "scripts/visual-qa-harness-interactions.test.ts#pressed-interaction"
-        }
-      },
-      "constraints": []
-    },
-    {
-      "id": "src/components/GameCard.tsx#GameCard",
-      "status": "registered",
-      "renderAccess": "module-export",
-      "render": {
-        "mode": "direct",
-        "adapterId": "home.game-card-default"
-      },
-      "axes": {
-        "data": {
-          "values": [
-            "long-korean",
-            "missing-image",
-            "populated",
-            "single",
-            "unknown-team",
-            "unbroken-token"
-          ],
-          "reason": "The public card covers scheduled, final, live, postponed, unknown-team, long-copy, and unbroken-token game payload branches using local fixtures.",
-          "owner": "frontend-home",
-          "testEvidence": "src/visual-qa/stateAdapters.test.ts#game-card"
-        },
-        "permissions": {
-          "notApplicable": {
-            "reason": "GameCard renders a resolved game payload and does not inspect identity.",
-            "owner": "frontend-home",
-            "testEvidence": "src/components/GameCard.tsx"
-          }
-        },
-        "interactions": {
-          "values": [
-            "default",
-            "selected",
-            "keyboard-navigation"
-          ],
-          "reason": "The optional prediction callback is exercised through pointer and keyboard activation while the non-selectable card remains static.",
-          "owner": "frontend-home",
-          "testEvidence": "src/visual-qa/stateAdapters.test.ts#game-card"
-        },
-        "system": {
-          "notApplicable": {
-            "reason": "The card has no request lifecycle; status copy is resolved from the provided game payload.",
-            "owner": "frontend-home",
-            "testEvidence": "src/components/GameCard.tsx"
-          }
-        }
-      },
-      "variants": {
-        "dimensions": [
-          {
-            "name": "featured",
-            "values": [
-              "no",
-              "yes"
-            ],
-            "reason": "The featured ring is an independent presentation branch.",
-            "owner": "frontend-home",
-            "testEvidence": "src/components/GameCard.tsx"
-          },
-          {
-            "name": "variant",
-            "values": [
-              "default",
-              "home"
-            ],
-            "reason": "Both public default and home-specific card layouts are captured.",
-            "owner": "frontend-home",
-            "testEvidence": "src/components/GameCard.tsx"
-          },
-          {
-            "name": "theme",
-            "values": [
-              "dark",
-              "light"
-            ],
-            "reason": "The card has explicit light and dark treatments for scores, status, and team metadata.",
-            "owner": "frontend-platform",
-            "testEvidence": "src/components/GameCard.tsx"
-          }
-        ]
-      },
-      "interactionPlans": {
-        "selected": {
-          "action": "click",
-          "targets": [
-            {
-              "id": "card",
-              "selector": "[role=\"button\"]",
-              "waitForSelector": "[data-testid=\"visual-qa-game-card-interaction\"]"
-            }
-          ],
-          "reason": "Pointer selection invokes the existing prediction callback.",
-          "owner": "frontend-home",
-          "testEvidence": "src/visual-qa/stateAdapters.test.ts#game-card"
-        },
-        "keyboard-navigation": {
-          "action": "press-key",
-          "targets": [
-            {
-              "id": "card",
-              "selector": "[role=\"button\"]",
-              "key": "Enter",
-              "waitForSelector": "[data-testid=\"visual-qa-game-card-interaction\"]"
-            }
-          ],
-          "reason": "Enter preserves the same prediction callback path as pointer selection.",
-          "owner": "frontend-home",
-          "testEvidence": "src/components/GameCard.tsx"
-        }
-      },
-      "constraints": []
-    },
-    {
-      "id": "src/components/GameCard.tsx#HomeSideLabel",
-      "status": "registered",
-      "renderAccess": "hosted",
-      "render": {
-        "mode": "hosted",
-        "hostScenarioIds": [
-          "state:src/components/GameCard.tsx#GameCard:data=long-korean|interactions=default|variant.featured=no|variant.variant=default|variant.theme=light",
-          "state:src/components/GameCard.tsx#GameCard:data=long-korean|interactions=default|variant.featured=no|variant.variant=default|variant.theme=dark"
-        ]
-      },
-      "axes": {
-        "data": {
-          "notApplicable": {
-            "reason": "The hosted leaf is mounted by direct parent src/components/GameCard.tsx#GameCard; payload coverage remains with the parent contract.",
-            "owner": "frontend-platform",
-            "testEvidence": "src/components/GameCard.tsx"
-          }
-        },
-        "permissions": {
-          "notApplicable": {
-            "reason": "The hosted leaf does not make an independent authorization decision.",
-            "owner": "frontend-platform",
-            "testEvidence": "src/components/GameCard.tsx"
-          }
-        },
-        "interactions": {
-          "notApplicable": {
-            "reason": "Interaction ownership remains with the direct parent or child contract.",
-            "owner": "frontend-platform",
-            "testEvidence": "src/components/GameCard.tsx"
-          }
-        },
-        "system": {
-          "notApplicable": {
-            "reason": "The hosted leaf performs no independent transport request.",
-            "owner": "frontend-platform",
-            "testEvidence": "src/components/GameCard.tsx"
-          }
-        }
-      },
-      "variants": {
-        "notApplicable": {
-          "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
-          "owner": "frontend-platform",
-          "testEvidence": "src/components/GameCard.tsx"
-        }
-      },
-      "constraints": []
-    },
-    {
-      "id": "src/components/GameCard.tsx#MobileTeamRow",
-      "status": "registered",
-      "renderAccess": "hosted",
-      "render": {
-        "mode": "hosted",
-        "hostScenarioIds": [
-          "state:src/components/GameCard.tsx#GameCard:data=long-korean|interactions=default|variant.featured=no|variant.variant=default|variant.theme=light",
-          "state:src/components/GameCard.tsx#GameCard:data=long-korean|interactions=default|variant.featured=no|variant.variant=default|variant.theme=dark"
-        ]
-      },
-      "axes": {
-        "data": {
-          "notApplicable": {
-            "reason": "The hosted leaf is mounted by direct parent src/components/GameCard.tsx#GameCard; payload coverage remains with the parent contract.",
-            "owner": "frontend-platform",
-            "testEvidence": "src/components/GameCard.tsx"
-          }
-        },
-        "permissions": {
-          "notApplicable": {
-            "reason": "The hosted leaf does not make an independent authorization decision.",
-            "owner": "frontend-platform",
-            "testEvidence": "src/components/GameCard.tsx"
-          }
-        },
-        "interactions": {
-          "notApplicable": {
-            "reason": "Interaction ownership remains with the direct parent or child contract.",
-            "owner": "frontend-platform",
-            "testEvidence": "src/components/GameCard.tsx"
-          }
-        },
-        "system": {
-          "notApplicable": {
-            "reason": "The hosted leaf performs no independent transport request.",
-            "owner": "frontend-platform",
-            "testEvidence": "src/components/GameCard.tsx"
-          }
-        }
-      },
-      "variants": {
-        "notApplicable": {
-          "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
-          "owner": "frontend-platform",
-          "testEvidence": "src/components/GameCard.tsx"
-        }
-      },
-      "constraints": []
-    },
-    {
-      "id": "src/components/GameCard.tsx#TeamResultBadge",
-      "status": "registered",
-      "renderAccess": "hosted",
-      "render": {
-        "mode": "hosted",
-        "hostScenarioIds": [
-          "state:src/components/GameCard.tsx#GameCard:data=long-korean|interactions=default|variant.featured=no|variant.variant=default|variant.theme=light",
-          "state:src/components/GameCard.tsx#GameCard:data=long-korean|interactions=default|variant.featured=no|variant.variant=default|variant.theme=dark"
-        ]
-      },
-      "axes": {
-        "data": {
-          "notApplicable": {
-            "reason": "The hosted leaf is mounted by direct parent src/components/GameCard.tsx#GameCard; payload coverage remains with the parent contract.",
-            "owner": "frontend-platform",
-            "testEvidence": "src/components/GameCard.tsx"
-          }
-        },
-        "permissions": {
-          "notApplicable": {
-            "reason": "The hosted leaf does not make an independent authorization decision.",
-            "owner": "frontend-platform",
-            "testEvidence": "src/components/GameCard.tsx"
-          }
-        },
-        "interactions": {
-          "notApplicable": {
-            "reason": "Interaction ownership remains with the direct parent or child contract.",
-            "owner": "frontend-platform",
-            "testEvidence": "src/components/GameCard.tsx"
-          }
-        },
-        "system": {
-          "notApplicable": {
-            "reason": "The hosted leaf performs no independent transport request.",
-            "owner": "frontend-platform",
-            "testEvidence": "src/components/GameCard.tsx"
-          }
-        }
-      },
-      "variants": {
-        "notApplicable": {
-          "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
-          "owner": "frontend-platform",
-          "testEvidence": "src/components/GameCard.tsx"
         }
       },
       "constraints": []
@@ -59361,116 +59319,6 @@
           "testEvidence": "src/components/RootEntryRouteAuthAware.tsx"
         }
       ]
-    },
-    {
-      "id": "src/components/ScheduledGameCard.tsx#ScheduledGameCard",
-      "status": "registered",
-      "renderAccess": "module-export",
-      "render": {
-        "mode": "direct",
-        "adapterId": "home.scheduled-game-card"
-      },
-      "axes": {
-        "data": {
-          "values": [
-            "long-korean",
-            "maximum-supported",
-            "single"
-          ],
-          "reason": "The scheduled card covers ordinary, long Korean, and maximum-supported date and league copy pressure.",
-          "owner": "frontend-home",
-          "testEvidence": "src/visual-qa/stateAdapters.test.ts#scheduled-game-card"
-        },
-        "permissions": {
-          "notApplicable": {
-            "reason": "ScheduledGameCard renders a resolved scheduled game and does not inspect identity.",
-            "owner": "frontend-home",
-            "testEvidence": "src/components/ScheduledGameCard.tsx"
-          }
-        },
-        "interactions": {
-          "values": [
-            "default",
-            "click",
-            "keyboard-navigation"
-          ],
-          "reason": "The card and its explicit CTA both preserve the prediction callback through pointer and keyboard input.",
-          "owner": "frontend-home",
-          "testEvidence": "src/visual-qa/stateAdapters.test.ts#scheduled-game-card"
-        },
-        "system": {
-          "notApplicable": {
-            "reason": "The card has no request lifecycle; schedule status is resolved from the provided payload.",
-            "owner": "frontend-home",
-            "testEvidence": "src/components/ScheduledGameCard.tsx"
-          }
-        }
-      },
-      "variants": {
-        "dimensions": [
-          {
-            "name": "league",
-            "values": [
-              "postseason",
-              "regular"
-            ],
-            "reason": "Regular and postseason labels use the existing league badge branches.",
-            "owner": "frontend-home",
-            "testEvidence": "src/components/ScheduledGameCard.tsx"
-          },
-          {
-            "name": "status",
-            "values": [
-              "cancelled",
-              "postponed",
-              "scheduled"
-            ],
-            "reason": "Scheduled, postponed, and cancelled status badges retain their production wording.",
-            "owner": "frontend-home",
-            "testEvidence": "src/components/ScheduledGameCard.tsx"
-          },
-          {
-            "name": "theme",
-            "values": [
-              "dark",
-              "light"
-            ],
-            "reason": "The scheduled card is captured against both supported application themes.",
-            "owner": "frontend-platform",
-            "testEvidence": "src/components/ScheduledGameCard.tsx"
-          }
-        ]
-      },
-      "interactionPlans": {
-        "click": {
-          "action": "click",
-          "targets": [
-            {
-              "id": "cta",
-              "selector": "[role=\"button\"] button",
-              "waitForSelector": "[data-testid=\"visual-qa-scheduled-game-card-interaction\"]"
-            }
-          ],
-          "reason": "The explicit prediction CTA invokes the existing callback without relying on card bubbling.",
-          "owner": "frontend-home",
-          "testEvidence": "src/visual-qa/stateAdapters.test.ts#scheduled-game-card"
-        },
-        "keyboard-navigation": {
-          "action": "press-key",
-          "targets": [
-            {
-              "id": "card",
-              "selector": "[role=\"button\"]",
-              "key": "Enter",
-              "waitForSelector": "[data-testid=\"visual-qa-scheduled-game-card-interaction\"]"
-            }
-          ],
-          "reason": "Enter on the card preserves the production keyboard activation path.",
-          "owner": "frontend-home",
-          "testEvidence": "src/components/ScheduledGameCard.tsx"
-        }
-      },
-      "constraints": []
     },
     {
       "id": "src/components/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
