@@ -71,6 +71,9 @@ export const MUTATIONS = [
   { name: 'muted helper text set to slate-400 on white', route: '/this-route-does-not-exist', width: 390, rule: 'text-contrast',
     apply: `const p = document.createElement('p'); p.textContent = '도움말 문구'; p.style.cssText = 'color:#94a3b8;background:#fff;font-size:14px'; (document.querySelector('main') ?? document.body).prepend(p);` },
 
+  { name: 'selected tab pill (absolute underlay) turned white under white label', route: '/mate', width: 1280, rule: 'text-contrast',
+    apply: `const t = document.querySelector('[data-testid="mate-status-tab-all"]'); const pill = [...t.querySelectorAll('span')].find((el) => getComputedStyle(el).position === 'absolute'); pill.style.backgroundColor = '#ffffff';` },
+
   // row-alignment
   { name: 'cheer dock write label dropped below the other tab labels', route: '/cheer', width: 390, rule: 'row-alignment',
     apply: `document.querySelector('[data-testid="cheer-bottom-nav-write"] span').style.marginTop = '0px';` },

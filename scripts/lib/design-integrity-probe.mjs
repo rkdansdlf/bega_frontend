@@ -217,14 +217,35 @@ export function designIntegrityProbe(options = {}) {
     const ratio = (a, b) => { const [h, l] = [lum(a), lum(b)].sort((x, y) => y - x); return (h + 0.05) / (l + 0.05); };
     // Background behind `el`: composite ancestor backgrounds until one is opaque.
     // null when an image/gradient or partial opacity makes it unknowable.
+    // A selected pill is often an absolutely positioned sibling painted behind the
+    // label (`<span class="absolute inset-0 bg-primary">`), not an ancestor background.
+    const underlay = (child, rect) => {
+      const cx = (rect.left + rect.right) / 2; const cy = (rect.top + rect.bottom) / 2;
+      let found = null;
+      for (const sib of child.parentElement?.children ?? []) {
+        if (sib === child || sib.contains(child)) continue;
+        const ss = getComputedStyle(sib);
+        if (ss.position !== 'absolute' || ss.visibility === 'hidden' || ss.display === 'none') continue;
+        const z = parseInt(ss.zIndex, 10);
+        if (Number.isFinite(z) && z > 0) continue; // painted above, not behind
+        const sr = sib.getBoundingClientRect();
+        if (cx < sr.left || cx > sr.right || cy < sr.top || cy > sr.bottom) continue;
+        const c = rgba(ss.backgroundColor);
+        if (c && c[3] > 0 && !(ss.backgroundImage && ss.backgroundImage !== 'none')) found = c;
+      }
+      return found;
+    };
     const backdrop = (el) => {
       const layers = [];
+      const rect = el.getBoundingClientRect();
       for (let node = el; node; node = node.parentElement) {
         const s = getComputedStyle(node);
         if (parseFloat(s.opacity) < 1) return null;
         if (s.backgroundImage && s.backgroundImage !== 'none') return null;
         const c = rgba(s.backgroundColor);
         if (c && c[3] > 0) { layers.push(c); if (c[3] >= 1) break; }
+        const under = node.parentElement ? underlay(node, rect) : null;
+        if (under) { layers.push(under); if (under[3] >= 1) break; }
       }
       let out = [255, 255, 255, 1];
       for (let i = layers.length - 1; i >= 0; i -= 1) out = over(layers[i], out);

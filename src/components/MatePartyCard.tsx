@@ -194,7 +194,7 @@ function MatePartyCard({
         <div className="mate-party-card__venue-row flex min-w-0 flex-col items-start gap-[8px] sm:flex-row sm:items-center sm:gap-2.5">
           <div className="mate-party-card__matchup flex items-center gap-2.5">
             <TeamLogo teamId={party.awayTeam} size={32} className="shrink-0" />
-            <span className="shrink-0 text-12 font-extrabold text-slate-400 dark:text-white">VS</span>
+            <span className="shrink-0 text-12 font-extrabold text-slate-500 dark:text-white">VS</span>
             <TeamLogo teamId={party.homeTeam} size={32} className="shrink-0" />
           </div>
           <div className="mate-party-card__venue-details ml-0 w-full min-w-0 sm:ml-1 sm:flex-1">
@@ -338,7 +338,7 @@ function PartyRowBase({
         </div>
         <div className="flex min-w-0 items-center gap-2">
           <TeamLogo teamId={party.awayTeam} size={24} className="shrink-0" />
-          <span className="shrink-0 text-10 font-extrabold text-slate-400 dark:text-white">VS</span>
+          <span className="shrink-0 text-10 font-extrabold text-slate-500 dark:text-white">VS</span>
           <TeamLogo teamId={party.homeTeam} size={24} className="shrink-0" />
           <div className="ml-1 min-w-0">
             <div className="flex items-center gap-1 truncate text-13 font-bold text-gray-900 dark:text-white">
@@ -402,7 +402,7 @@ function PartyCompactBase({
       >
         <span className="w-[36px] shrink-0 text-12 font-black text-primary dark:text-primary-light">{dDayLabel || compactDate}</span>
         <TeamLogo teamId={party.awayTeam} size={24} className="shrink-0" />
-        <span className="shrink-0 text-10 font-extrabold text-slate-400 dark:text-white">VS</span>
+        <span className="shrink-0 text-10 font-extrabold text-slate-500 dark:text-white">VS</span>
         <TeamLogo teamId={party.homeTeam} size={24} className="shrink-0" />
         <span className="min-w-0 flex-1 truncate text-12 font-bold text-gray-900 dark:text-white">{stadiumDisplayName}</span>
         <StatusBadge {...statusMeta} size="xs" />
