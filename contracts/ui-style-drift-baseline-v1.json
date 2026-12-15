@@ -13380,6 +13380,186 @@
       "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
       "owner": "frontend/design-system",
       "sourceCount": 1
+    },
+    {
+      "file": "src/components/CoachAnalysisDialogRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap-x-[14px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/CoachAnalysisDialogRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[16px]",
+      "count": 3,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 3
+    },
+    {
+      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[16px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/dm/DmInboxRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "max-w-[48px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/home/HomeMatchPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[8px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/home/HomeRecoveryBanner.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "h-[44px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/home/HomeRecoveryBanner.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "w-[44px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/NavbarNotificationControls.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[8px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/NotificationPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[12px]",
+      "count": 7,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 7
+    },
+    {
+      "file": "src/components/NotificationPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "py-[8px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/NotificationPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[8px]",
+      "count": 4,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 4
+    },
+    {
+      "file": "src/components/NotificationPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "py-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/NotificationPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "pr-[52px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/prediction/AdvancedMatchCard.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[16px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/prediction/AdvancedMatchCardContentRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[16px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/prediction/PredictionRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[16px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/PrivacyPolicy.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[12px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/TermsOfService.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[12px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. Replacing px-[16px] with px-4 here collapsed the prediction coach card to 109px at 320px/200% (2026-12-15). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
     }
   ],
   "sourceSummary": {

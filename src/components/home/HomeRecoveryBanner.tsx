@@ -30,7 +30,7 @@ export default function HomeRecoveryBanner({
         className="flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-4 shadow-sm dark:border-amber-700/50 dark:bg-amber-950/40 sm:flex-row sm:items-center"
       >
         <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row">
-          <div data-testid="home-recovery-icon-frame" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-900/50">
+          <div data-testid="home-recovery-icon-frame" className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-900/50">
             <span className={HOME_RECOVERY_WARNING_ICON_CLASS} aria-hidden="true">!</span>
           </div>
           <div className="min-w-0">
