@@ -1277,7 +1277,7 @@ export default function HomeRuntime() {
 
     return (
         <div className="min-h-screen overflow-x-clip bg-gray-50 dark:bg-background transition-colors duration-300 pb-[var(--mobile-content-safe-bottom)] lg:pb-20">
-            <div className="max-w-7xl mx-auto px-4 py-3 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+            <div className="max-w-7xl mx-auto px-[16px] py-[12px] sm:px-6 sm:py-6 lg:px-8 lg:py-8">
               <HomePullToRefresh
                 contentClassName="space-y-3 sm:space-y-5"
                 lastRefreshedLabel={lastRefreshedAt ? lastRefreshedAt.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) : null}
@@ -1294,7 +1294,7 @@ export default function HomeRuntime() {
                         }}
                     />
                 )}
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-border/70 pb-3 sm:pb-6 animate-in fade-in slide-in-from-bottom-2 duration-700">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-[16px] sm:gap-4 border-b border-border/70 pb-3 sm:pb-6 animate-in fade-in slide-in-from-bottom-2 duration-700">
                     <div>
                         <div className="flex items-center gap-3">
                             <span className="h-9 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-primary to-primary/50" aria-hidden="true" />

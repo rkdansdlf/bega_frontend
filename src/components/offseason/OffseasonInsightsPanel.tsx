@@ -57,7 +57,7 @@ export function OffseasonInsightsPanel({
                                 <Building2Icon className="h-5 w-5" />
                             </div>
                             <div>
-                                <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-400">Active Teams</p>
+                                <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">Active Teams</p>
                                 <p className="text-lg font-black tracking-tight text-zinc-900 dark:text-white">가장 활발한 구단</p>
                             </div>
                         </div>
@@ -88,7 +88,7 @@ export function OffseasonInsightsPanel({
                 <Card className="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
                     <div className="space-y-4 p-5">
                         <div>
-                            <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-400">Section Mix</p>
+                            <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">Section Mix</p>
                             <p className="text-lg font-black tracking-tight text-zinc-900 dark:text-white">구분별 비중</p>
                         </div>
                         <div className="space-y-3">
@@ -117,7 +117,7 @@ export function OffseasonInsightsPanel({
                                 <NewspaperIcon className="h-5 w-5" />
                             </div>
                             <div>
-                            <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-400">Headlines</p>
+                            <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">Headlines</p>
                                 <p className="text-lg font-black tracking-tight text-zinc-900 dark:text-white">지금 볼 만한 이동</p>
                             </div>
                         </div>
@@ -132,7 +132,7 @@ export function OffseasonInsightsPanel({
                                 >
                                     <div className="flex items-center justify-between gap-3">
                                         <div className="min-w-0">
-                                            <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-400">
+                                            <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
                                                 {formatDateLabel(movement.date)}
                                             </p>
                                             <p className="mt-1 break-words text-15 font-black tracking-tight text-zinc-900 [overflow-wrap:anywhere] dark:text-white">

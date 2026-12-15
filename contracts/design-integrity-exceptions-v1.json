@@ -1,6 +1,8 @@
 {
   "version": 1,
   "description": "Reviewed exceptions for scripts/design-integrity-audit.mjs. Every entry needs a reason and an owner scope. The audit fails when an entry stops matching, so remove entries once the exception is gone; never add one to make a new defect pass.",
+  "rollout": {},
+  "rolloutReason": "text-contrast was rolled out route by route from 2026-12-15 (180 findings at first) and now applies to every route (0 open). Keep this empty unless a new rule needs a staged rollout.",
   "exceptions": [
     {
       "rule": "brand-palette",
@@ -15,6 +17,13 @@
       "detail": "rgb(31, 92, 74)",
       "reason": "Jamsil seat map palette (#1F5C4A) belongs to the stadium seat-map presentation, an intentional exception in docs/design-consistency-audit.md (stadiumSeatMap/, stadium geometry modules).",
       "owner": "Stadium maintainers"
+    },
+    {
+      "rule": "text-contrast",
+      "target": "[data-testid=login-social-naver-label]",
+      "detail": "on rgb(3, 201, 86))",
+      "reason": "Naver login button must use Naver's own brand green with white text (third-party identity guideline), same as the brand-palette exception for this button.",
+      "owner": "Auth maintainers"
     }
   ]
 }

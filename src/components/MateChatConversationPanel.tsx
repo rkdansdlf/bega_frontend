@@ -217,7 +217,7 @@ export default function MateChatConversationPanel({
                 <div key={group.date}>
                   <div className="mb-4 flex items-center gap-4">
                     <SectionDivider className="flex-1" />
-                    <span className="rounded-full bg-gray-100 px-3 py-1 text-body text-gray-500 dark:bg-secondary/80 dark:text-white">
+                    <span className="rounded-full bg-gray-100 px-3 py-1 text-body text-gray-600 dark:bg-secondary/80 dark:text-white">
                       {group.date}
                     </span>
                     <SectionDivider className="flex-1" />

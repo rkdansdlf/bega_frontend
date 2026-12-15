@@ -25,6 +25,15 @@
  *   brand-palette     A filled green control uses a brand token colour
  *                     (index.css --primary / --action-primary-* /
  *                     --brand-primary-*), not an ad-hoc Tailwind green.
+ *   text-contrast     Visible text meets WCAG AA against the colour actually
+ *                     behind it (ancestor backgrounds composited): 4.5:1, or
+ *                     3:1 for large text (>= 24px, or >= 18.66px bold).
+ *                     Disabled controls and text over images/gradients are
+ *                     skipped: their background cannot be read from styles.
+ *   row-alignment     Labels of sibling items in one row of a nav, tab list or
+ *                     toolbar sit on one line (bottom edges within 3px of the
+ *                     row's median) — e.g. a raised centre button whose label
+ *                     drops below the other tab labels.
  *   overlay-leak      After an overlay closes, scroll lock and backdrops are gone
  *                     (evaluated by the journey runner via `scrollLockState`).
  */
@@ -35,13 +44,15 @@ export const DESIGN_INTEGRITY_RULES = Object.freeze([
   'document-overflow',
   'chrome-occlusion',
   'brand-palette',
+  'text-contrast',
+  'row-alignment',
   'overlay-leak',
 ]);
 
 /* eslint-disable no-restricted-globals */
 export function designIntegrityProbe(options = {}) {
   const rules = new Set(options.rules ?? [
-    'label-centering', 'control-escape', 'document-overflow', 'chrome-occlusion', 'brand-palette',
+    'label-centering', 'control-escape', 'document-overflow', 'chrome-occlusion', 'brand-palette', 'text-contrast', 'row-alignment',
   ]);
   const centeringTolerance = options.centeringTolerance ?? 3;
   const findings = [];
@@ -195,6 +206,103 @@ export function designIntegrityProbe(options = {}) {
       if (h < 110 || h > 180 || s < 25 || l < 10 || l > 60) continue; // not a brand-family green
       const match = allowed.some((a) => Math.abs(a[0] - c[0]) <= 3 && Math.abs(a[1] - c[1]) <= 3 && Math.abs(a[2] - c[2]) <= 3);
       if (!match) add('brand-palette', el, `background ${bg} is not a brand token colour`);
+    }
+  }
+
+  // --- text-contrast -----------------------------------------------------------
+  if (rules.has('text-contrast')) {
+    const rgba = (c) => { const v = (c.match(/[\d.]+/g) || []).map(Number); return v.length >= 3 ? [v[0], v[1], v[2], v[3] ?? 1] : null; };
+    const over = (top, bottom) => { const a = top[3]; return [0, 1, 2].map((i) => top[i] * a + bottom[i] * (1 - a)).concat(1); };
+    const lum = ([r, g, b]) => { const f = (x) => { const v = x / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+    const ratio = (a, b) => { const [h, l] = [lum(a), lum(b)].sort((x, y) => y - x); return (h + 0.05) / (l + 0.05); };
+    // Background behind `el`: composite ancestor backgrounds until one is opaque.
+    // null when an image/gradient or partial opacity makes it unknowable.
+    // A selected pill is often an absolutely positioned sibling painted behind the
+    // label (`<span class="absolute inset-0 bg-primary">`), not an ancestor background.
+    const underlay = (child, rect) => {
+      const cx = (rect.left + rect.right) / 2; const cy = (rect.top + rect.bottom) / 2;
+      let found = null;
+      for (const sib of child.parentElement?.children ?? []) {
+        if (sib === child || sib.contains(child)) continue;
+        const ss = getComputedStyle(sib);
+        if (ss.position !== 'absolute' || ss.visibility === 'hidden' || ss.display === 'none') continue;
+        const z = parseInt(ss.zIndex, 10);
+        if (Number.isFinite(z) && z > 0) continue; // painted above, not behind
+        const sr = sib.getBoundingClientRect();
+        if (cx < sr.left || cx > sr.right || cy < sr.top || cy > sr.bottom) continue;
+        const c = rgba(ss.backgroundColor);
+        if (c && c[3] > 0 && !(ss.backgroundImage && ss.backgroundImage !== 'none')) found = c;
+      }
+      return found;
+    };
+    const backdrop = (el) => {
+      const layers = [];
+      const rect = el.getBoundingClientRect();
+      for (let node = el; node; node = node.parentElement) {
+        const s = getComputedStyle(node);
+        if (parseFloat(s.opacity) < 1) return null;
+        if (s.backgroundImage && s.backgroundImage !== 'none') return null;
+        const c = rgba(s.backgroundColor);
+        if (c && c[3] > 0) { layers.push(c); if (c[3] >= 1) break; }
+        const under = node.parentElement ? underlay(node, rect) : null;
+        if (under) { layers.push(under); if (under[3] >= 1) break; }
+      }
+      let out = [255, 255, 255, 1];
+      for (let i = layers.length - 1; i >= 0; i -= 1) out = over(layers[i], out);
+      return out;
+    };
+    const seen = new Set();
+    for (const el of document.body.querySelectorAll('*')) {
+      if (seen.size > 600) break;
+      if (!isRendered(el) || el.closest('svg, [aria-hidden="true"], [data-design-exception], :disabled, [aria-disabled="true"]')) continue;
+      if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
+      const s = getComputedStyle(el);
+      if (s.webkitTextFillColor && s.webkitTextFillColor !== s.color && rgba(s.webkitTextFillColor)?.[3] === 0) continue;
+      const bg = backdrop(el);
+      const fgRaw = rgba(s.color);
+      if (!bg || !fgRaw || fgRaw[3] === 0) continue;
+      const fg = over(fgRaw, bg);
+      const size = parseFloat(s.fontSize); const bold = Number(s.fontWeight) >= 700;
+      const need = size >= 24 || (bold && size >= 18.66) ? 3 : 4.5;
+      const got = ratio(fg, bg);
+      const key = `${s.color}|${bg.join(',')}|${el.textContent.trim().slice(0, 12)}`;
+      if (got + 0.05 < need && !seen.has(key)) {
+        seen.add(key);
+        add('text-contrast', el, `contrast ${got.toFixed(2)}:1 < ${need}:1 (${s.color} on rgb(${bg.slice(0, 3).map(Math.round).join(', ')}))`);
+      }
+    }
+  }
+
+  // --- row-alignment -----------------------------------------------------------
+  if (rules.has('row-alignment')) {
+    const labelBox = (item) => {
+      const walker = document.createTreeWalker(item, NodeFilter.SHOW_TEXT);
+      let last = null;
+      for (let n = walker.nextNode(); n; n = walker.nextNode()) if (n.textContent.trim()) last = n;
+      if (!last) return null;
+      const range = document.createRange(); range.selectNodeContents(last);
+      const r = range.getBoundingClientRect();
+      return r.height > 0 ? r : null;
+    };
+    for (const row of document.querySelectorAll('nav, [role="tablist"], [role="toolbar"]')) {
+      if (!isRendered(row)) continue;
+      const items = [...row.querySelectorAll('a[href], button, [role="tab"]')]
+        .filter((el) => isRendered(el) && !el.parentElement.closest('a[href], button, [role="tab"]') && el.closest('nav, [role="tablist"], [role="toolbar"]') === row)
+        .map((el) => ({ el, box: el.getBoundingClientRect(), label: labelBox(el) }))
+        .filter((it) => it.label);
+      if (items.length < 3) continue;
+      // One horizontal row: every item overlaps the row's vertical band.
+      const top = Math.max(...items.map((it) => it.box.top));
+      const bottom = Math.min(...items.map((it) => it.box.bottom));
+      if (bottom <= top) continue;
+      const bottoms = items.map((it) => it.label.bottom).sort((a, b) => a - b);
+      const median = bottoms[Math.floor(bottoms.length / 2)];
+      for (const it of items) {
+        const delta = it.label.bottom - median;
+        if (Math.abs(delta) > 3) add('row-alignment', it.el, `label sits ${delta.toFixed(1)}px off its row's label line`);
+      }
     }
   }
 

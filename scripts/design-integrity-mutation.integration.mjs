@@ -63,6 +63,23 @@ export const MUTATIONS = [
   { name: 'tailwind green-700 CTA', route: '/home', width: 1280, rule: 'brand-palette',
     apply: `const b = [...document.querySelectorAll('button')].find((el) => el.getBoundingClientRect().width > 0 && el.innerText.trim()); b.style.backgroundColor = '#15803d';` },
 
+  // text-contrast
+  { name: 'cheer type badge back to fixed #8fb4de (light theme)', route: '/cheer', width: 390, rule: 'text-contrast',
+    apply: `const b = [...document.querySelectorAll('[data-testid="cheer-post-card"] span')].find((el) => el.textContent.trim() === '응원' && el.getBoundingClientRect().width > 0); b.className = 'shrink-0 rounded-full px-2 py-0.5 text-body font-bold'; b.style.backgroundColor = 'rgba(49, 82, 136, 0.2)'; b.style.color = '#8fb4de';` },
+  { name: 'cheer inactive tab label back to slate-500', route: '/cheer', width: 1280, rule: 'text-contrast',
+    apply: `document.querySelector('[data-testid="cheer-tab-popular"]').style.color = 'rgb(100, 116, 139)';` },
+  { name: 'muted helper text set to slate-400 on white', route: '/this-route-does-not-exist', width: 390, rule: 'text-contrast',
+    apply: `const p = document.createElement('p'); p.textContent = '도움말 문구'; p.style.cssText = 'color:#94a3b8;background:#fff;font-size:14px'; (document.querySelector('main') ?? document.body).prepend(p);` },
+
+  { name: 'selected tab pill (absolute underlay) turned white under white label', route: '/mate', width: 1280, rule: 'text-contrast',
+    apply: `const t = document.querySelector('[data-testid="mate-status-tab-all"]'); const pill = [...t.querySelectorAll('span')].find((el) => getComputedStyle(el).position === 'absolute'); pill.style.backgroundColor = '#ffffff';` },
+
+  // row-alignment
+  { name: 'cheer dock write label dropped below the other tab labels', route: '/cheer', width: 390, rule: 'row-alignment',
+    apply: `document.querySelector('[data-testid="cheer-bottom-nav-write"] span').style.marginTop = '0px';` },
+  { name: 'one cheer feed tab label pushed down', route: '/cheer', width: 1280, rule: 'row-alignment',
+    apply: `const b = document.querySelector('[data-testid="cheer-tab-following"]'); b.style.alignItems = 'flex-end'; b.style.paddingBottom = '2px'; b.style.minHeight = '60px';` },
+
   // overlay-leak (journey-level)
   { name: 'drawer closes but leaves body scroll-locked', route: '/home', width: 390, rule: 'overlay-leak', overlay: true,
     apply: `document.body.style.overflow = 'hidden';` },
@@ -82,6 +99,10 @@ export const BENIGN = [
     apply: `window.scrollTo({ top: 200, behavior: 'instant' });` },
   { name: 'intentional horizontal chip scroller', route: '/home', width: 390,
     apply: `const s = document.createElement('div'); s.style.cssText = 'display:flex;gap:8px;overflow-x:auto;width:100%'; for (let i = 0; i < 12; i++) { const b = document.createElement('button'); b.textContent = 'chip ' + i; b.style.cssText = 'flex:none;min-width:80px;height:36px'; s.appendChild(b); } (document.querySelector('main') ?? document.body).prepend(s);` },
+  { name: 'cheer type badge recoloured to another readable pair', route: '/cheer', width: 390,
+    apply: `const b = [...document.querySelectorAll('[data-testid="cheer-post-card"] span')].find((el) => el.textContent.trim() === '응원' && el.getBoundingClientRect().width > 0); b.style.backgroundColor = '#e0f2fe'; b.style.color = '#0c4a6e';` },
+  { name: 'all cheer dock labels shifted together', route: '/cheer', width: 390,
+    apply: `document.querySelectorAll('nav [data-mobile-chrome-label]').forEach((el) => { el.style.transform = 'translateY(2px)'; el.style.position = 'relative'; el.style.top = '1px'; });` },
   { name: 'modal dialog over the page', route: '/this-route-does-not-exist', width: 390,
     apply: `const d = document.createElement('div'); d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80'; document.body.appendChild(d);` },
 ];

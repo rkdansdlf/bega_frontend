@@ -116,7 +116,7 @@ export default function MateCheckInActionRuntime({
             <Button
               data-testid="mate-check-in-desktop-chat"
               variant="outline"
-              className="w-full border-primary text-primary hover:bg-primary/10 sm:min-h-[max(44px,2.25rem)]"
+              className="w-full border-primary text-primary hover:bg-primary/10 dark:text-primary-light sm:min-h-[max(44px,2.25rem)]"
               onClick={onNavigateToChat}
             >
               채팅으로 이동

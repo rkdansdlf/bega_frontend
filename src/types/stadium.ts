@@ -37,4 +37,6 @@ export interface CategoryConfig {
   color: string;
   bgColor: string;
   borderColor: string;
+  /** Label/icon colour on the light selected tile when `color` is too light for text (WCAG 4.5:1). */
+  textColor?: string;
 }

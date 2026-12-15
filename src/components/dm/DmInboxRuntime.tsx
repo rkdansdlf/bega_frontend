@@ -76,7 +76,7 @@ const RoomRow = ({ room, onClick }: { room: DmInboxRoom; onClick: () => void }) 
           <span className={`w-full min-w-0 truncate text-sm sm:w-auto sm:flex-1 ${hasUnread ? 'font-bold text-gray-900 dark:text-white' : 'font-medium text-gray-800 dark:text-gray-200'}`}>
             {targetUser?.name ?? '알 수 없는 사용자'}
           </span>
-          <span className="min-w-0 max-w-[48px] shrink truncate text-xs text-gray-500 dark:text-gray-500 sm:max-w-none">
+          <span className="min-w-0 max-w-[48px] shrink truncate text-xs text-gray-500 dark:text-gray-400 sm:max-w-none">
             {targetUser?.handle ? `@${targetUser.handle.replace(/^@/, '')}` : ''}
           </span>
         </div>
@@ -85,13 +85,13 @@ const RoomRow = ({ room, onClick }: { room: DmInboxRoom; onClick: () => void }) 
             {lastMessage.content}
           </p>
         ) : (
-          <p className="truncate text-sm text-gray-500 dark:text-gray-500">대화를 시작해보세요.</p>
+          <p className="truncate text-sm text-gray-500 dark:text-gray-400">대화를 시작해보세요.</p>
         )}
       </div>
 
       <div className="flex w-full shrink-0 items-center justify-end gap-2 text-right sm:w-auto">
         {lastMessage && (
-          <span className="block text-xs text-gray-500 dark:text-gray-500">
+          <span className="block text-xs text-gray-500 dark:text-gray-400">
             {formatRelativeTime(lastMessage.createdAt)}
           </span>
         )}

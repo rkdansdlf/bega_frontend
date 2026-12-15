@@ -5,6 +5,7 @@ import { OptimizedImage } from './common/OptimizedImage';
 import { CheerCardTrashIcon as TrashIcon } from './icons/CheerCardIcons';
 import { ProfileAvatar } from './ui/ProfileAvatar';
 import CheerLinkedContentCard from './cheer/CheerLinkedContentCard';
+import { CHEER_POST_TYPE_BADGES } from './cheerPostTypeBadges';
 
 interface EmbeddedPostProps {
     post: EmbeddedPostType;
@@ -19,10 +20,6 @@ function resolveProfileImage(imageUrl?: string) {
     return imageUrl;
 }
 
-const LINKED_TYPE_BADGES = {
-    CHECKIN: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200',
-    RECRUITMENT: 'bg-violet-100 text-violet-800 dark:bg-violet-950/60 dark:text-violet-200',
-} as const;
 
 export const shouldSkipEmbeddedPostNavigation = (target: EventTarget | null): boolean => (
     Boolean((target as { closest?: (selector: string) => Element | null } | null)
@@ -105,13 +102,13 @@ export default function EmbeddedPost({ post, onClick, className, linkedContentVa
                     ) : post.postType === 'CHECKIN' || post.postType === 'RECRUITMENT' ? (
                         <span
                             data-testid="cheer-embedded-type-badge"
-                            className={`shrink-0 rounded-full px-2 py-0.5 text-body font-bold ${LINKED_TYPE_BADGES[post.postType]}`}
+                            className={`shrink-0 rounded-full px-2 py-0.5 text-body font-bold ${CHEER_POST_TYPE_BADGES[post.postType].className}`}
                         >
-                            {post.postType === 'CHECKIN' ? '직관 인증' : '동행 모집'}
+                            {CHEER_POST_TYPE_BADGES[post.postType].label}
                         </span>
                     ) : (
-                        <span className="shrink-0 rounded-full bg-[var(--cheer-chip-bg)] px-2 py-0.5 text-body font-bold text-slate-600 dark:text-slate-200">
-                            응원
+                        <span className={`shrink-0 rounded-full px-2 py-0.5 text-body font-bold ${CHEER_POST_TYPE_BADGES.CHEER.className}`}>
+                            {CHEER_POST_TYPE_BADGES.CHEER.label}
                         </span>
                     )}
                 </div>

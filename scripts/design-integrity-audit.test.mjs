@@ -37,6 +37,7 @@ test('every checked-in exception carries a reason and an owner', () => {
   for (const entry of exceptions) {
     assert.ok(DESIGN_INTEGRITY_RULES.includes(entry.rule), `unknown rule ${entry.rule}`);
     assert.ok(entry.target && entry.reason && entry.owner, `incomplete exception ${JSON.stringify(entry)}`);
+    if ('allowUnobserved' in entry) assert.ok(typeof entry.allowUnobserved === 'string' && entry.allowUnobserved.length > 20, 'allowUnobserved must explain why the finding is intermittent');
   }
 });
 

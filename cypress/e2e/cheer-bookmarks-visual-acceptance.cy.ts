@@ -12,6 +12,18 @@ const viewports = [
     { name: 'desktop-large-text', width: 1280, height: 900, rootFontSize: 32 },
 ] as const;
 
+type ViewportName = typeof viewports[number]['name'];
+
+// Cells kept after measuring which cells caught six injected layout/visibility defects
+// (docs/design-integrity-escape-analysis.md §12). Every defect fails at least one kept cell;
+// the 32 dropped cells caught nothing the kept ones missed.
+const cells: ReadonlyArray<{ viewport: ViewportName; theme: 'light' | 'dark' }> = [
+    { viewport: 'mobile-320', theme: 'light' },
+    { viewport: 'mobile-320-large-text', theme: 'light' },
+    { viewport: 'mobile-320-large-text', theme: 'dark' },
+    { viewport: 'desktop-large-text', theme: 'dark' },
+];
+
 const syntheticPost = {
     id: 920001,
     content: '레이아웃 검증용 합성 응원 게시글입니다. 실제 경기·구단 기록을 나타내지 않습니다. 좁은 화면에서도 문장이 카드 폭 안에서 줄바꿈되어야 합니다.',
@@ -72,6 +84,17 @@ const seedTheme = (win: Window, theme: ThemeMode, rootFontSize: number) => {
     win.document.documentElement.style.scrollBehavior = 'auto';
 };
 
+// The page clips sideways overflow, so document width alone cannot see a card cut off at the edge.
+const assertInsideViewport = (selector: string) => {
+    cy.get(selector).each(($el) => {
+        const el = $el[0];
+        const rect = el.getBoundingClientRect();
+        const clientWidth = el.ownerDocument.documentElement.clientWidth;
+        expect(rect.left, `${selector} left edge`).to.be.at.least(-0.5);
+        expect(rect.right, `${selector} right edge`).to.be.at.most(clientWidth + 0.5);
+    });
+};
+
 const assertControlReachable = (selector: string) => {
     cy.get(selector).then(($control) => {
         $control[0].scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
@@ -111,8 +134,10 @@ describe('Cheer bookmarks responsive visual acceptance', () => {
         cy.mockAPI();
     });
 
-    for (const viewport of viewports) {
-      for (const theme of ['light', 'dark'] as const) {
+    for (const cell of cells) {
+      const viewport = viewports.find((candidate) => candidate.name === cell.viewport)!;
+      const theme = cell.theme;
+      {
         const visitBookmarks = () => {
             cy.viewport(viewport.width, viewport.height);
             cy.visit('/cheer/bookmarks', { onBeforeLoad: (win) => seedTheme(win, theme, viewport.rootFontSize) });
@@ -131,7 +156,7 @@ describe('Cheer bookmarks responsive visual acceptance', () => {
             cy.wait('@getBookmarks');
 
             cy.get('[data-testid="cheer-bookmarks"]').should('be.visible');
-            cy.get('h1').should('contain.text', '북마크');
+            cy.contains('h1', '북마크').should('be.visible');
             cy.contains('아직 북마크한 게시글이 없습니다').should('be.visible');
             assertNoHorizontalOverflow(viewport.width, viewport.rootFontSize);
             assertControlReachable('[data-testid="cheer-bookmarks-empty-cta"]');
@@ -148,6 +173,7 @@ describe('Cheer bookmarks responsive visual acceptance', () => {
 
             cy.contains(syntheticPost.content).should('be.visible');
             cy.get('[data-testid="cheer-post-card"]').should('have.length', 1);
+            assertInsideViewport('[data-testid="cheer-post-card"]');
             cy.contains(syntheticPost.content).then(($content) => {
                 const content = $content![0] as HTMLElement;
                 const doc = content.ownerDocument;

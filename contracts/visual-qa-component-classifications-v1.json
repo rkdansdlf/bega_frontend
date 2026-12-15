@@ -978,15 +978,6 @@
       "renderAccess": "hosted"
     },
     {
-      "id": "src/components/CheerCard.tsx#CHEER_TYPE_BADGE",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable object-literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=object-literal",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
       "id": "src/components/CheerCard.tsx#CheerCard",
       "classification": "visual",
       "basis": "reviewed-react-wrapper",
@@ -1020,15 +1011,6 @@
       "basis": "proven-static-runtime-value",
       "reason": "The PascalCase declaration is a other value, not a distinct React component definition.",
       "testEvidence": "visual-qa-component-inventory runtimeShape=other",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
-      "id": "src/components/CheerCard.tsx#LINKED_TYPE_BADGES",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable object-literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=object-literal",
       "owner": "frontend-platform",
       "renderAccess": "hosted"
     },
@@ -1147,15 +1129,6 @@
       "exportName": "default"
     },
     {
-      "id": "src/components/CheerDetailArticleRuntime.tsx#CHEER_TYPE_BADGE",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable object-literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=object-literal",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
       "id": "src/components/CheerDetailArticleRuntime.tsx#CheerDetailArticleRuntime",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -1171,15 +1144,6 @@
       "basis": "proven-static-runtime-value",
       "reason": "The PascalCase declaration is a other value, not a distinct React component definition.",
       "testEvidence": "visual-qa-component-inventory runtimeShape=other",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
-      "id": "src/components/CheerDetailArticleRuntime.tsx#LINKED_TYPE_BADGES",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable object-literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=object-literal",
       "owner": "frontend-platform",
       "renderAccess": "hosted"
     },
@@ -2047,15 +2011,6 @@
       "owner": "frontend-platform",
       "renderAccess": "module-export",
       "exportName": "default"
-    },
-    {
-      "id": "src/components/EmbeddedPost.tsx#LINKED_TYPE_BADGES",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable object-literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=object-literal",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
     },
     {
       "id": "src/components/EndOfFeed.tsx#EndOfFeed",
