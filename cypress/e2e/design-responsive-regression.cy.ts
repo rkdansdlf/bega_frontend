@@ -44,6 +44,11 @@ describe('Approved Home and Stadium responsive regressions', () => {
   beforeEach(() => {
     const base = new URL(String(Cypress.config('baseUrl')));
     expect(base.hostname).to.eq('127.0.0.1');
+    // Home decides which league tabs and the off-season CTA to show from the
+    // real current date, not from ?date=. Without a fixed "today" these approved
+    // first-fold measurements changed with the calendar (38/38 in November,
+    // failing once postseason tabs appeared). Fake Date only; timers stay real.
+    cy.clock(new Date(`${initialDate}T12:00:00+09:00`).getTime(), ['Date']);
 
     cy.intercept({ url: '**', middleware: true }, (request) => {
       if (new URL(request.url).origin !== base.origin) {
