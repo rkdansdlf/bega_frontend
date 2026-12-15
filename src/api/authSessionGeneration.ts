@@ -22,6 +22,28 @@ const advanceAuthOperationRevision = (): number => {
   return operationRevision;
 };
 
+export const AUTH_REISSUE_PENDING_STORAGE_KEY = 'kbo-platform-auth-reissue-pending';
+
+let clearAuthReissueNewLoginHandler: (() => void) | null = null;
+
+export const registerAuthReissueNewLoginHandler = (handler: () => void): void => {
+  clearAuthReissueNewLoginHandler = handler;
+};
+
+export const clearAuthReissueStateForNewLogin = (): void => {
+  if (clearAuthReissueNewLoginHandler) {
+    clearAuthReissueNewLoginHandler();
+    return;
+  }
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.removeItem(AUTH_REISSUE_PENDING_STORAGE_KEY);
+    }
+  } catch {
+    // A fresh login must complete even when browser storage is unavailable.
+  }
+};
+
 export const getAuthLogoutCompletion = () => logoutCompletion;
 export const trackAuthLogout = (completion: Promise<boolean>): void => {
   logoutCompletion = completion;
@@ -33,6 +55,9 @@ export const trackAuthLogout = (completion: Promise<boolean>): void => {
 export class AuthOperationSupersededError extends Error {
   constructor() { super('Authentication operation superseded or pending'); }
 }
+// Thrown only when a cross-tab reissue claim stays lost after the bounded wait/claim loop
+// (not for 5xx, network errors, logout or revision changes), so the store can tell them apart.
+export class AuthReissueClaimLostError extends AuthOperationSupersededError {}
 export class AuthRequestNotDispatchedError extends Error {}
 
 export const getAuthSessionEpoch = (): number => sessionEpoch;
