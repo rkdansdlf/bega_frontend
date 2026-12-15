@@ -4,12 +4,13 @@ export {};
 
 type Theme = 'light' | 'dark';
 
+// The hardest viewport per layout band, in both themes. Chosen by injected
+// defects (docs/design-integrity-escape-analysis.md §8): 320px/200% text caught
+// every mobile defect that 390px, 320px/100% and 390px/200% caught, and
+// 1400px/200% caught the desktop-only defect as 1400px/100% did. Both themes stay
+// because a dark-only layout defect was caught by the dark cells alone.
 const viewports = [
-  { id: 'mobile-320', width: 320, height: 844, rootFontSize: 16 },
   { id: 'mobile-320-large-text', width: 320, height: 844, rootFontSize: 32 },
-  { id: 'mobile', width: 390, height: 844, rootFontSize: 16 },
-  { id: 'mobile-large-text', width: 390, height: 844, rootFontSize: 32 },
-  { id: 'desktop', width: 1400, height: 900, rootFontSize: 16 },
   { id: 'desktop-large-text', width: 1400, height: 900, rootFontSize: 32 },
 ] as const;
 
