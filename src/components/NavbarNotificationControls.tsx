@@ -105,7 +105,7 @@ export default function NavbarNotificationControls({
         aria-label="알림 목록"
         className="min-w-0 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl dark:border-border dark:bg-card"
       >
-        <div className="flex min-w-0 items-start justify-between gap-3 border-b border-gray-200 bg-gray-50/50 p-[8px] dark:border-border dark:bg-secondary/70">
+        <div className="flex min-w-0 items-start justify-between gap-3 border-b border-gray-200 bg-gray-50/50 p-2 dark:border-border dark:bg-secondary/70">
           <h3 className="shrink-0 font-bold text-body text-primary dark:text-primary-light">
             알림
           </h3>

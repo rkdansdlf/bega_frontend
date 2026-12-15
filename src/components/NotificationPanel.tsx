@@ -341,7 +341,7 @@ export default function NotificationPanel({
   return (
     <div data-testid="notification-panel" className="min-w-0">
       {browserPermission === 'default' && (
-        <div className="flex flex-col gap-3 border-b border-blue-100 bg-blue-50 px-[12px] py-[8px] text-body sm:flex-row sm:items-center sm:justify-between dark:border-blue-900/50 dark:bg-blue-950/30">
+        <div className="flex flex-col gap-3 border-b border-blue-100 bg-blue-50 px-3 py-2 text-body sm:flex-row sm:items-center sm:justify-between dark:border-blue-900/50 dark:bg-blue-950/30">
           <p className="min-w-0 break-words text-blue-900 dark:text-blue-100">
             브라우저 알림을 켜면 새 소식을 바로 받을 수 있습니다.
           </p>
@@ -349,7 +349,7 @@ export default function NotificationPanel({
             type="button"
             data-testid="notification-enable-browser"
             onClick={handleEnableBrowserNotifications}
-            className="min-h-11 shrink-0 rounded-lg border border-blue-300 bg-white px-[8px] font-bold text-blue-700 hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-blue-700 dark:bg-blue-950 dark:text-blue-100"
+            className="min-h-11 shrink-0 rounded-lg border border-blue-300 bg-white px-2 font-bold text-blue-700 hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-blue-700 dark:bg-blue-950 dark:text-blue-100"
           >
             알림 켜기
           </button>
@@ -357,7 +357,7 @@ export default function NotificationPanel({
       )}
 
       <div className="border-b border-gray-100 bg-white dark:border-border dark:bg-card">
-        <div className="flex flex-col gap-1 px-[8px] py-[8px]">
+        <div className="flex flex-col gap-1 px-2 py-2">
           <div data-testid="notification-tabs" className="grid w-full grid-cols-2 gap-1 min-[360px]:grid-cols-3" role="tablist" aria-label="알림 카테고리">
             {(['ALL', 'MATE', 'CHEER'] as TabType[]).map((tab) => (
               <button
@@ -367,7 +367,7 @@ export default function NotificationPanel({
                 aria-selected={activeTab === tab}
                 data-testid={`notification-tab-${tab.toLowerCase()}`}
                 onClick={() => setActiveTab(tab)}
-                className={`min-h-11 last:col-span-2 min-[360px]:last:col-span-1 whitespace-nowrap rounded-md border-b-2 px-[8px] text-body font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${activeTab === tab
+                className={`min-h-11 last:col-span-2 min-[360px]:last:col-span-1 whitespace-nowrap rounded-md border-b-2 px-2 text-body font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${activeTab === tab
                   ? 'border-primary text-primary'
                   : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300 dark:hover:text-white'
                   }`}
@@ -381,7 +381,7 @@ export default function NotificationPanel({
               type="button"
               data-testid="notification-mark-all-read"
               onClick={handleMarkAllRead}
-              className="flex min-h-11 shrink-0 items-center justify-center gap-1 self-end rounded-md px-[8px] text-body text-gray-500 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:text-gray-300"
+              className="flex min-h-11 shrink-0 items-center justify-center gap-1 self-end rounded-md px-2 text-body text-gray-500 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:text-gray-300"
             >
               <NotificationCheckCheckIcon className="h-4 w-4" />
               모두 읽음
@@ -395,7 +395,7 @@ export default function NotificationPanel({
           <div
             data-testid="notification-loading"
             role="status"
-            className="flex min-h-[300px] items-center justify-center px-[12px] py-16 text-center text-body text-gray-500 dark:text-gray-300"
+            className="flex min-h-[300px] items-center justify-center px-3 py-16 text-center text-body text-gray-500 dark:text-gray-300"
           >
             알림을 불러오는 중입니다.
           </div>
@@ -403,7 +403,7 @@ export default function NotificationPanel({
           <div
             data-testid="notification-error"
             role="alert"
-            className="flex min-h-[300px] flex-col items-center justify-center gap-3 px-[12px] py-16 text-center"
+            className="flex min-h-[300px] flex-col items-center justify-center gap-3 px-3 py-16 text-center"
           >
             <p className="break-words text-body text-gray-600 dark:text-gray-200">
               알림을 불러오지 못했습니다.
@@ -412,13 +412,13 @@ export default function NotificationPanel({
               type="button"
               data-testid="notification-retry"
               onClick={() => void loadNotifications()}
-              className="min-h-11 rounded-lg border border-gray-300 px-[12px] text-body font-bold text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:border-gray-600 dark:text-gray-100"
+              className="min-h-11 rounded-lg border border-gray-300 px-3 text-body font-bold text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:border-gray-600 dark:text-gray-100"
             >
               다시 시도
             </button>
           </div>
         ) : filteredNotifications.length === 0 ? (
-          <div data-testid="notification-empty" className="flex flex-col items-center justify-center px-[12px] py-16 text-center">
+          <div data-testid="notification-empty" className="flex flex-col items-center justify-center px-3 py-16 text-center">
             <div className="mb-4 rounded-full bg-gray-100 p-6 dark:bg-secondary">
               <NotificationBellIcon className="h-8 w-8 text-gray-400 dark:text-white" />
             </div>
@@ -436,7 +436,7 @@ export default function NotificationPanel({
                 <section key={groupName} aria-labelledby={`notification-group-${groupName}`}>
                   <h3
                     id={`notification-group-${groupName}`}
-                    className="bg-gray-50/50 px-[12px] py-2 text-body font-bold uppercase tracking-wider text-gray-500 dark:bg-card/50 dark:text-gray-300"
+                    className="bg-gray-50/50 px-3 py-2 text-body font-bold uppercase tracking-wider text-gray-500 dark:bg-card/50 dark:text-gray-300"
                   >
                     {groupName}
                   </h3>
@@ -452,7 +452,7 @@ export default function NotificationPanel({
                         type="button"
                         data-testid={`notification-item-${notification.id}`}
                         onClick={() => handleNotificationClick(notification)}
-                        className="block min-h-[96px] w-full min-w-0 px-[12px] py-[12px] pr-[52px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                        className="block min-h-[96px] w-full min-w-0 px-3 py-3 pr-13 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                       >
                         <span className="flex min-w-0 gap-3">
                           <span className="mt-0.5 flex-shrink-0">
