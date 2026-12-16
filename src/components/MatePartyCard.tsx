@@ -154,8 +154,8 @@ function MatePartyCard({
     <div
       data-testid="mate-party-card"
       className={cn(
-        'status-badge-hover-scope group relative flex w-full cursor-pointer flex-col gap-[10px] rounded-18 border border-gray-200/90 bg-white p-[14px] text-left transition-[transform,border-color,box-shadow] duration-150 ease-out',
-        'hover:-translate-y-0.5 hover:border-primary hover:shadow-[0_12px_28px_rgba(15,23,42,0.08),0_0_0_3px_rgba(45,95,79,0.08)]',
+        'status-badge-hover-scope group relative flex w-full cursor-pointer flex-col gap-[10px] rounded-18 border border-gray-200/90 bg-white p-[14px] text-left transition-[border-color,box-shadow] duration-150 ease-out',
+        'hover:border-primary hover:shadow-[0_12px_28px_rgba(15,23,42,0.08),0_0_0_3px_rgba(45,95,79,0.08)]',
         'dark:border-white/15 dark:bg-card dark:hover:border-primary',
         className,
       )}

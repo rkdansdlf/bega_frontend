@@ -370,7 +370,7 @@ export default function MateDetailContentRuntime({
       key: 'manage',
       label: `신청 관리 (${pendingApplicationCount})`,
       onClick: onManageParty,
-      className: 'w-full h-14 text-lg font-bold text-white shadow-xl hover:shadow-2xl transition-all bg-primary',
+      className: 'w-full h-14 text-lg font-bold text-white shadow-sm transition-colors bg-primary',
     });
     if (approvedApplicationCount > 0) {
       actionButtons.push({
@@ -448,7 +448,7 @@ export default function MateDetailContentRuntime({
       key: 'apply',
       label: party.status === 'SELLING' ? '직거래 신청하기' : '참여하기',
       onClick: onApply,
-      className: 'w-full h-14 text-xl font-bold text-white shadow-xl hover:shadow-2xl hover:bg-primary-hover transition-all bg-primary',
+      className: 'w-full h-14 text-xl font-bold text-white shadow-sm hover:bg-primary-hover transition-colors bg-primary',
     });
   } else {
     actionButtons.push({

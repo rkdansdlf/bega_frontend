@@ -406,7 +406,7 @@ export default function DirectMessageRuntime() {
             </div>
           </div>
 
-          <div ref={messageViewportRef} data-testid="dm-message-viewport" style={{ minHeight: '14rem' }} className="h-[52vh] overflow-y-auto bg-gradient-to-b from-gray-50/80 to-white px-4 py-5 dark:from-background dark:to-card">
+          <div ref={messageViewportRef} data-testid="dm-message-viewport" style={{ minHeight: '14rem' }} className="h-[52vh] overflow-y-auto bg-gray-50/80 px-4 py-5 dark:bg-background">
             {messages.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-dashed border-gray-200 bg-white/70 px-6 text-center dark:border-border dark:bg-secondary/20">
                 <MessageCircleIcon className="mb-3 h-10 w-10 text-gray-400 dark:text-white" />
