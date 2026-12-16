@@ -11,11 +11,15 @@ import './commands';
 // fetch dynamically imported module", and the test dies before asserting anything
 // (screen-type-regression 10/26, cheer-bookmarks-visual-acceptance 0/48 on 2026-12-15).
 // Production builds serve hashed /assets/ files, so CI against a build never saw it.
-// A middleware registered first passes dev-server module requests straight through:
+// A middleware registered first passes those source modules straight through:
 // once it calls req.continue(), no later stub handles the request.
-const DEV_SERVER_MODULE = /^\/(?:src|node_modules|@vite|@id|@fs|@react-refresh)(?:\/|$)/;
+// Only /src/api/ is passed through. Specs intercept other source modules on purpose
+// (chatbot-modal-a11y delays ChatBotSessionRuntime.tsx to show its loading fallback,
+// auth.cy.ts and account-recovery-token-privacy watch /src/main.tsx), and a wider
+// pass-through silently disables those handlers.
+const API_SOURCE_MODULE = /^\/src\/api\//;
 beforeEach(() => {
-    cy.intercept({ pathname: DEV_SERVER_MODULE, middleware: true }, (req) => {
+    cy.intercept({ pathname: API_SOURCE_MODULE, middleware: true }, (req) => {
         req.continue();
     });
 });
