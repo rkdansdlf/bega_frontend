@@ -73,7 +73,7 @@ function StadiumGuideCategorySelector({
     ? 'grid grid-cols-2 gap-2 sm:grid-cols-4'
     : `grid grid-cols-2 gap-3 sm:gap-4 ${columns === 'four' ? 'lg:grid-cols-4' : ''}`;
   const buttonClass = compact
-    ? 'stadium-guide-category-button flex h-auto min-h-[86px] flex-col items-center justify-center gap-2.5 rounded-xl border px-2 py-3 shadow-sm transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:hover:translate-y-0'
+    ? 'stadium-guide-category-button flex h-auto min-h-21.5 flex-col items-center justify-center gap-2.5 rounded-xl border px-2 py-3 shadow-sm transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:hover:translate-y-0'
     : 'stadium-guide-category-button flex min-h-[108px] flex-col items-center justify-center gap-2.5 rounded-2xl border-2 px-3 py-5 shadow-sm transition-all hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:hover:translate-y-0 sm:min-h-[132px] sm:gap-3 sm:py-8';
   const iconWrapClass = compact
     ? 'rounded-full p-2.5'
@@ -301,7 +301,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
               size="sm"
               variant="outline"
               className="min-h-11 text-red-700 border-red-300 hover:bg-red-50 dark:bg-transparent dark:text-red-200 dark:border-red-400/30 dark:hover:text-red-200 dark:hover:bg-red-400/10 flex-shrink-0"
-              style={{ minHeight: '44px' }}
+              style={{ minHeight: 'var(--touch-target-min)' }}
               onClick={retryStadiums}
             >
               <RefreshIcon className="w-3.5 h-3.5 mr-1" />

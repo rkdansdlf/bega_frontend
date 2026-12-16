@@ -7,6 +7,7 @@ import { PublicApiError, publicGet } from '../api/publicClient';
 import { fetchRankingSnapshot } from '../api/rankings';
 import { useCurrentTime } from '../hooks/useCurrentTime';
 import { isManualBaseballDataRequiredCode } from '../utils/errorUtils';
+import { formatOpeningDateLabel, resolveOffseasonSeasonContext } from '../utils/offseasonSeason';
 import type { Ranking } from '../types/home';
 
 export interface AwardData {
@@ -38,9 +39,6 @@ export interface OffseasonMovement {
   estimatedAmount: number;
 }
 
-const STOVE_LEAGUE_START = '2024-11-01';
-const OFFSEASON_METADATA_YEAR = 2025;
-const OFFSEASON_RANKING_YEAR = 2025;
 
 const defaultOffseasonHomeData: OffseasonHomeData = {
   movements: [],
@@ -61,11 +59,11 @@ interface OffSeasonHomeProps {
   visualQaStateOverride?: OffSeasonHomeVisualQaStateOverride;
 }
 
-const fetchOffseasonHomeData = async (): Promise<OffseasonHomeData> => {
+const fetchOffseasonHomeData = async (seasonYear: number): Promise<OffseasonHomeData> => {
   const [movementsResponse, metadataResponse, rankingsResponse] = await Promise.allSettled([
     publicGet<OffseasonMovement[]>('/kbo/offseason/movements'),
-    publicGet<OffseasonMetadata>('/kbo/offseason/metadata', { params: { year: OFFSEASON_METADATA_YEAR } }),
-    fetchRankingSnapshot({ seasonYear: OFFSEASON_RANKING_YEAR }),
+    publicGet<OffseasonMetadata>('/kbo/offseason/metadata', { params: { year: seasonYear } }),
+    fetchRankingSnapshot({ seasonYear }),
   ]);
 
   if (movementsResponse.status === 'rejected') {
@@ -120,9 +118,14 @@ export default function OffSeasonHome(props: OffSeasonHomeProps = {}) {
     : props.visualQaStateOverride;
   const queriedIsLargeScreen = useMediaQuery('(min-width: 1024px)');
   const queriedCurrentTime = useCurrentTime(60_000);
+  const currentTime = visualQaStateOverride?.currentTime
+    ? new Date(visualQaStateOverride.currentTime)
+    : queriedCurrentTime;
+  const seasonContext = resolveOffseasonSeasonContext(currentTime);
+  const { completedSeasonYear } = seasonContext;
   const { data: queriedData, isLoading: isQueryLoading } = useQuery<OffseasonHomeData>({
-    queryKey: ['offseason-home', OFFSEASON_RANKING_YEAR],
-    queryFn: fetchOffseasonHomeData,
+    queryKey: ['offseason-home', completedSeasonYear],
+    queryFn: () => fetchOffseasonHomeData(completedSeasonYear),
     enabled: visualQaStateOverride === undefined,
     staleTime: 5 * 60 * 1000,
     gcTime: 10 * 60 * 1000,
@@ -133,22 +136,16 @@ export default function OffSeasonHome(props: OffSeasonHomeProps = {}) {
   const isLoading = visualQaStateOverride?.phase === 'loading'
     || (visualQaStateOverride === undefined && isQueryLoading);
   const isLargeScreen = visualQaStateOverride?.isLargeScreen ?? queriedIsLargeScreen;
-  const currentTime = visualQaStateOverride?.currentTime
-    ? new Date(visualQaStateOverride.currentTime)
-    : queriedCurrentTime;
   const { movements, awards, rankings, manualDataRequired } = data ?? defaultOffseasonHomeData;
 
-  // 2026 Season Opening Day
-  const daysUntilOpening = useMemo(() => {
-    const openingDay = new Date(2026, 2, 28);
-    const diffTime = openingDay.getTime() - currentTime.getTime();
-    return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  }, [currentTime]);
   const statusDateLabel = useMemo(() => currentTime.toLocaleDateString(), [currentTime]);
 
-  // Filter for 2025 Stove League (Frontend Fail-safe)
-  // Even if backend sends all data, we only show recent ones here.
-  const recentMovements = useMemo(() => movements.filter((m) => m.date >= STOVE_LEAGUE_START), [movements]);
+  // The movements API returns every offseason; keep only the current stove league here.
+  const { stoveLeagueStartDate } = seasonContext;
+  const recentMovements = useMemo(
+    () => movements.filter((m) => m.date >= stoveLeagueStartDate),
+    [movements, stoveLeagueStartDate],
+  );
 
   // Filter Big Events (Top 4)
   const bigEvents = useMemo(() => recentMovements.filter((m) => m.isBigEvent).slice(0, 4), [recentMovements]);
@@ -179,7 +176,11 @@ export default function OffSeasonHome(props: OffSeasonHomeProps = {}) {
       <Suspense fallback={primaryFallback}>
         <OffSeasonHomePrimaryRuntime
           isLoading={isLoading}
-          daysUntilOpening={daysUntilOpening}
+          daysUntilOpening={seasonContext.daysUntilOpening}
+          openingDateLabel={seasonContext.openingDate ? formatOpeningDateLabel(seasonContext.openingDate) : null}
+          completedSeasonYear={completedSeasonYear}
+          upcomingSeasonYear={seasonContext.upcomingSeasonYear}
+          stoveLeagueLabel={seasonContext.stoveLeagueLabel}
           statusDateLabel={statusDateLabel}
           movementsCount={movements.length}
           bigEvents={bigEvents}

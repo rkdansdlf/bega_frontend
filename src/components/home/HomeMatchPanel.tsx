@@ -92,7 +92,7 @@ function HomeScheduleBoardHeader({
           {countLabel}
         </span>
         {detailLabel ? (
-          <span data-testid="home-match-detail-label" className="inline-flex min-h-9 items-center rounded-full border border-gray-200 bg-white px-[8px] py-1 text-caption font-bold text-gray-500 [overflow-wrap:anywhere] break-keep dark:border-white/10 dark:bg-white/[0.04] dark:text-white sm:px-3">
+          <span data-testid="home-match-detail-label" className="inline-flex min-h-9 items-center rounded-full border border-gray-200 bg-white px-2 py-1 text-caption font-bold text-gray-500 [overflow-wrap:anywhere] break-keep dark:border-white/10 dark:bg-white/[0.04] dark:text-white sm:px-3">
             {detailLabel}
           </span>
         ) : null}

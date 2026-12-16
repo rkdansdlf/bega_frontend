@@ -168,7 +168,7 @@ export default function ChatBotSessionStateRuntime({
           </div>
           <p
             data-testid="chatbot-session-title"
-            className="m-0 max-w-[220px] truncate text-body font-semibold text-white/80 md:max-w-[220px]"
+            className="m-0 max-w-[220px] truncate text-body font-semibold text-white/80"
           >
             {currentSessionTitle}
           </p>

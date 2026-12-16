@@ -1,18 +1,51 @@
 export type RecoveryWindow = Window & { __begaRecoveryToken?: string; __begaRecoveryTokenGeneration?: object; __begaRecoveryNavigationEpoch?: number };
 
+const isTokenKey = (key: string): boolean => key.toLowerCase() === 'token';
+
+export const hasRecoveryTokenParam = (params: URLSearchParams): boolean => {
+  for (const [key] of params) {
+    if (isTokenKey(key)) return true;
+  }
+  return false;
+};
+
+export const getAllRecoveryTokenParams = (params: URLSearchParams): string[] => {
+  const tokens: string[] = [];
+  for (const [key, value] of params) {
+    if (isTokenKey(key)) tokens.push(value);
+  }
+  return tokens;
+};
+
+const deleteRecoveryTokenParams = (params: URLSearchParams): void => {
+  for (const key of [...params.keys()]) {
+    if (isTokenKey(key)) params.delete(key);
+  }
+};
+
+const normalizeRecoveryPathname = (path: string): string => {
+  const decoded = path.replace(/%[0-7][0-9a-f]/gi, decodeURIComponent);
+  const segments: string[] = [];
+  for (const raw of decoded.replace(/\\/g, '/').split('/')) {
+    const seg = raw.split(';', 1)[0];
+    if (!seg || seg === '.') continue;
+    if (seg === '..') segments.pop();
+    else segments.push(seg);
+  }
+  return `/${segments.join('/')}`.toLowerCase().replace(/(?:\/index)?\.html$/, '');
+};
+
 export const withoutRecoveryToken = (path: string, search: string, hash = ''): string => {
-  let decodedPath: string;
-  try { decodedPath = decodeURIComponent(path); } catch { decodedPath = path; }
-  if (!/^\/(?:api\/auth\/)?account\/deletion\/recovery(?:\/info)?\/*$/i.test(decodedPath)) {
+  if (!/^\/(?:api\/auth\/)?account\/deletion\/recovery(?:\/info)?$/.test(normalizeRecoveryPathname(path))) {
     return `${path}${search}${hash}`;
   }
   const params = new URLSearchParams(search);
-  params.delete('token');
+  deleteRecoveryTokenParams(params);
   const remaining = params.toString();
   const fragment = new URLSearchParams(hash.startsWith('#') ? hash.slice(1) : hash);
   let safeHash = hash;
-  if (fragment.has('token')) {
-    fragment.delete('token');
+  if (hasRecoveryTokenParam(fragment)) {
+    deleteRecoveryTokenParams(fragment);
     const remainingFragment = fragment.toString();
     safeHash = remainingFragment ? `#${remainingFragment}` : '';
   }
