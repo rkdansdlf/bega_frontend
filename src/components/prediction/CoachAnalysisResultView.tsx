@@ -673,17 +673,20 @@ function C1VersusHero({
                     {(rows.length > 0 ? rows : [{ label: '분석', value: analysisData.dashboard.sentiment, detail: analysisData.dashboard.context, tone: 'neutral' as const }]).map((row, idx) => (
                         <div
                             key={`${name}-row-${row.label}-${idx}`}
-                            className="grid grid-cols-[minmax(0,4.5rem)_minmax(0,1fr)] items-start gap-3 border-t border-dashed py-2 text-13 font-bold first:border-t-0"
+                            className="flex flex-wrap items-start gap-x-3 gap-y-1 border-t border-dashed py-2 text-13 font-bold first:border-t-0"
                             style={{ borderColor: t.c1HeroRowBorder }}
                         >
+                            {/* A fixed 4.5rem label column left the value 0px wide at 320px with 200% root
+                                text (the 13px copy stacked one glyph per line). Let the value wrap below
+                                the label once it would get less than 8em. */}
                             <span
-                                className="min-w-0 break-keep leading-snug"
+                                className="min-w-0 grow-0 basis-[4.5rem] break-keep leading-snug"
                                 style={{ color: t.c1TextSub, overflowWrap: 'anywhere' }}
                             >
                                 {row.label}
                             </span>
                             <span
-                                className="min-w-0 break-keep text-right leading-snug"
+                                className="min-w-[8em] flex-1 break-keep text-right leading-snug"
                                 style={{
                                     color: row.tone === 'success' ? IMPACT.away : row.tone === 'danger' ? IMPACT.home : t.c1TextStrong,
                                     overflowWrap: 'anywhere',
@@ -1013,11 +1016,13 @@ export default function CoachAnalysisResultView({
                                     }
                                 }}
                             >
-                                <summary className="flex cursor-pointer list-none items-center gap-2 px-5 py-4 text-15 font-extrabold text-slate-950 dark:text-white">
+                                <summary className="flex cursor-pointer list-none flex-wrap items-center gap-2 px-5 py-4 text-15 font-extrabold text-slate-950 dark:text-white">
                                     <PredictionBarChartIcon aria-hidden="true" className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
-                                    <span className="flex-1">상세 리포트</span>
-                                    <span className="text-[12.5px] font-bold text-slate-500 dark:text-white group-open:hidden">원문 분석 보기</span>
-                                    <span className="hidden text-[12.5px] font-bold text-slate-500 dark:text-white group-open:inline">접기</span>
+                                    {/* Without a minimum width the title was squeezed to one glyph per line at 320px with
+                                        200% root text; the hint now wraps below instead. */}
+                                    <span className="min-w-[5em] flex-1 break-keep">상세 리포트</span>
+                                    <span className="break-keep text-[12.5px] font-bold text-slate-500 dark:text-white group-open:hidden">원문 분석 보기</span>
+                                    <span className="hidden break-keep text-[12.5px] font-bold text-slate-500 dark:text-white group-open:inline">접기</span>
                                 </summary>
                                 <div className="space-y-4 px-5 pb-5 pt-1">
                                     {detailReportOpened && (

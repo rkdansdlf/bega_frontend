@@ -11,7 +11,7 @@
   --mp-frame-border: #d4d8de;
   --mp-fg: #0f172a;
   --mp-fg-soft: #334155;
-  --mp-fg-muted: #94a3b8;
+  --mp-fg-muted: #64748b; /* slate-400 was 2.6:1 on the white card (design-integrity text-contrast) */
   --mp-fg-dim: #64748b;
   --mp-accent: #2d5f4f;
   --mp-accent-hover: #244c40;
@@ -779,7 +779,7 @@
   --mp-frame-border: #d4d8de;
   --mp-fg: #0f172a;
   --mp-fg-soft: #334155;
-  --mp-fg-muted: #94a3b8;
+  --mp-fg-muted: #64748b;
   --mp-fg-dim: #64748b;
   --mp-accent: #2d5f4f;
   --mp-accent-hover: #244c40;

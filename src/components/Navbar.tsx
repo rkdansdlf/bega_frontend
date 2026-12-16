@@ -492,7 +492,7 @@ export default function Navbar(props: NavbarProps) {
                     onFocus={item.id === 'prediction' ? prefetchPredictionPage : undefined}
                     onTouchStart={item.id === 'prediction' ? prefetchPredictionPage : undefined}
                     className={cn(
-                      'relative z-10 transform-gpu rounded-full font-bold transition-all duration-[220ms] ease-out whitespace-nowrap motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45',
+                      'relative z-10 inline-flex transform-gpu items-center justify-center rounded-full font-bold transition-all duration-[220ms] ease-out whitespace-nowrap motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45',
                       isActive
                         ? 'text-primary dark:text-white'
                         : 'text-slate-600 hover:text-foreground hover:shadow-navbar-pill-hover dark:text-white dark:hover:text-gray-100',
@@ -789,14 +789,15 @@ export default function Navbar(props: NavbarProps) {
         data-vqa-content-overlay="allowed"
         className="lg:hidden fixed z-50"
         style={{
-          left: 'var(--space-8)',
-          right: 'var(--space-8)',
+          left: 8,
+          right: 8,
           bottom: 'calc(var(--mobile-chrome-bottom-offset) + env(safe-area-inset-bottom))',
         }}
         aria-label="하단 탭바"
       >
         <div
-          className="grid h-[var(--mobile-chrome-height)] grid-cols-5 gap-0.5 rounded-3xl border border-border bg-card p-1.5 px-1 shadow-sm dark:border-white/10 dark:bg-[hsl(var(--surface-raised))]"
+          className="grid h-[var(--mobile-chrome-height)] grid-cols-5 gap-0.5 rounded-3xl border border-border bg-card p-1.5 shadow-sm dark:border-white/10 dark:bg-[hsl(var(--surface-raised))]"
+          style={{ columnGap: 2, paddingInline: 4 }}
         >
           {navItems.map((item) => {
             const Icon = item.icon;
@@ -818,7 +819,7 @@ export default function Navbar(props: NavbarProps) {
                 )}
               >
                 <Icon className="w-5 h-5 shrink-0" />
-                <span data-mobile-chrome-label className="mobile-chrome-label max-w-full whitespace-normal text-center text-10.5 font-bold leading-tight [overflow-wrap:anywhere]"><MobileChromeLabelText label={item.label} /></span>
+                <span data-mobile-chrome-label className="mobile-chrome-label max-w-full whitespace-normal break-keep text-center text-[length:min(0.65625rem,20px)] font-bold leading-tight"><MobileChromeLabelText label={item.label} /></span>
                 {item.id === 'mate' && chatUnreadCount > 0 && (
                   <span className="absolute top-1 right-2 inline-flex min-w-4 h-4 items-center justify-center rounded-full bg-red-600 px-1 text-11 font-bold leading-none text-white">
                     {chatUnreadCount > 99 ? '99+' : chatUnreadCount}
@@ -835,7 +836,7 @@ export default function Navbar(props: NavbarProps) {
             data-testid="auth-mobile-chatbot-tab"
           >
             <img src={baseballLogo} alt="" aria-hidden="true" className="h-5 w-5 object-contain" />
-            <span data-mobile-chrome-label className="mobile-chrome-label max-w-full whitespace-normal text-center text-10.5 font-bold leading-tight [overflow-wrap:anywhere]">BEGA</span>
+            <span data-mobile-chrome-label className="mobile-chrome-label max-w-full whitespace-normal break-keep text-center text-[length:min(0.65625rem,20px)] font-bold leading-tight">BEGA</span>
           </button>
         </div>
       </nav>

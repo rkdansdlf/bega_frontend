@@ -4,7 +4,10 @@ import { installPredictionBootstrapIntercept } from '../support/predictionPage';
 import { visitHomePage } from '../support/homePage';
 
 describe('Home to Prediction deep link', () => {
-    const now = new Date();
+    // Home picks "today" on the KST calendar (getKstDateKey). Use the same day here, or the spec
+    // and the app disagree on the date every day from 15:00 to 24:00 UTC.
+    const kstClock = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    const now = new Date(kstClock.getUTCFullYear(), kstClock.getUTCMonth(), kstClock.getUTCDate(), 12);
     const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     const todayCompact = today.replace(/-/g, '');
     const tomorrowDate = new Date(now);

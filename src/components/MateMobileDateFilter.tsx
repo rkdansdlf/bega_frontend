@@ -102,7 +102,7 @@ export default function MateMobileDateFilter({
                     isSelected
                       ? 'text-primary-foreground'
                       : isWeekend
-                        ? 'text-primary/80'
+                        ? 'text-primary/80 dark:text-primary-light'
                         : 'text-gray-600 dark:text-white'
                   }`}
                   >

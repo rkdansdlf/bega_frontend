@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# Run Cypress specs in cypress/included against a Vite dev server on the host network.
+#
+#   scripts/ci-cypress-included.sh <port> <spec>[,<spec>...]
+#
+# Why not test:e2e:rescue: its Docker runner rewrites 127.0.0.1 to host.docker.internal, and
+# several specs assert a local 127.0.0.1 origin before they install synthetic responses.
+# Why the font: cypress/included has no Korean font, so Korean copy renders as .notdef boxes
+# and every text-fit assertion measures the wrong glyph widths. Pretendard is the font the app
+# loads from its CDN (pinned to the same version), mounted so Chromium matches it by name.
+set -euo pipefail
+
+port="$1"
+specs="$2"
+root="$(cd "$(dirname "$0")/.." && pwd)"
+image="cypress/included:${CYPRESS_INCLUDED_VERSION:-15.18.0}"
+pretendard_version="1.3.9"
+font_dir="${root}/.cache/ci-fonts"
+
+if [[ ! -f "${font_dir}/PretendardVariable.ttf" ]]; then
+  mkdir -p "${font_dir}"
+  npm pack "pretendard@${pretendard_version}" --silent --pack-destination "${font_dir}" >/dev/null
+  tar -xzf "${font_dir}/pretendard-${pretendard_version}.tgz" -C "${font_dir}" --strip-components=4 \
+    package/dist/public/variable/PretendardVariable.ttf
+  rm -f "${font_dir}/pretendard-${pretendard_version}.tgz"
+fi
+
+cd "${root}"
+npx start-server-and-test \
+  "npx vite --host 127.0.0.1 --port ${port} --strictPort" "http://127.0.0.1:${port}/" \
+  "docker run --rm --network host --shm-size 2g \
+    -v ${root}:/e2e -v ${font_dir}:/usr/share/fonts/truetype/ci-extra:ro -w /e2e \
+    --entrypoint npx ${image} cypress run --browser electron --spec ${specs} \
+    --config baseUrl=http://127.0.0.1:${port},video=false"

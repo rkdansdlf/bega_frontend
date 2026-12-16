@@ -1,0 +1,223 @@
+#!/usr/bin/env node
+/**
+ * Design integrity gate: runs scripts/lib/design-integrity-probe.mjs over every
+ * route and over click journeys, then compares the findings against a reviewed
+ * exception contract. Fails on any finding not in the contract and on any
+ * contract entry that no longer matches (so exceptions cannot rot).
+ *
+ *   DESIGN_INTEGRITY_BASE_URL  app origin (default http://127.0.0.1:5180)
+ *   DESIGN_INTEGRITY_WIDTHS    comma list (default 1280,390)
+ *   DESIGN_INTEGRITY_THEMES    comma list (default light,dark)
+ *   DESIGN_INTEGRITY_ROUTES    comma list (default: reflow audit route set)
+ *   DESIGN_INTEGRITY_REPORT    report path (default reports/design-integrity-report.json)
+ */
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import {
+  AUDIT_USER, AUTHED_ROUTES, LOGGED_OUT_ROUTES, PUBLIC_ROUTES,
+  installOfflineBoundary, loadPlaywright, settle, stubApi,
+} from './reflow-320-audit.mjs';
+import { designIntegrityProbe, evaluateOverlayLeak, scrollLockState } from './lib/design-integrity-probe.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+export const CONTRACT_PATH = path.join(ROOT, 'contracts/design-integrity-exceptions-v1.json');
+
+const list = (value, fallback) => (value ? value.split(',').map((item) => item.trim()).filter(Boolean) : fallback);
+
+export const JOURNEYS = [
+  {
+    name: 'desktop main navigation',
+    width: 1280,
+    start: '/home',
+    // Every step is a click a visitor makes; the probe runs after each one.
+    steps: ['구장가이드', '같이가요', '응원석', '전력분석실'].map((label) => ({
+      label: `click nav "${label}"`,
+      run: (page) => page.locator('nav[aria-label="주 메뉴"]').getByText(label, { exact: true }).first().click(),
+    })),
+  },
+  {
+    name: 'mobile menu drawer open/close',
+    width: 390,
+    start: '/home',
+    overlay: {
+      open: (page) => page.locator('[aria-label="메뉴 열기"]').first().click(),
+      close: (page) => page.keyboard.press('Escape'),
+    },
+  },
+  {
+    name: 'mobile direct message thread',
+    width: 390,
+    start: '/messages',
+    steps: [{ label: 'open thread', run: (page) => page.goto(new URL('/messages/@testuser', page.url()).toString(), { waitUntil: 'commit' }) }],
+  },
+];
+
+export const loadContract = (file = CONTRACT_PATH) => JSON.parse(readFileSync(file, 'utf8'));
+
+export const matchException = (finding, exceptions) => exceptions.find((entry) => entry.rule === finding.rule
+  && (!entry.route || entry.route === finding.route)
+  && (!entry.width || entry.width === finding.width)
+  && (!entry.theme || entry.theme === finding.theme)
+  && finding.target.includes(entry.target)
+  && (!entry.detail || finding.detail.includes(entry.detail)));
+
+/**
+ * A rule listed in `contract.rollout` fails only on routes under the listed
+ * prefixes; elsewhere its findings are counted as known debt (reported, not
+ * failing) until those screens are fixed and the prefix list grows. Rules not
+ * listed fail everywhere.
+ */
+export const isEnforced = (finding, rollout = {}) => {
+  const prefixes = rollout[finding.rule];
+  if (!prefixes) return true;
+  return prefixes.some((prefix) => finding.route === prefix || finding.route.startsWith(`${prefix}/`) || finding.route.startsWith(`${prefix}?`));
+};
+
+export const compareWithContract = (findings, contract) => {
+  const exceptions = contract.exceptions ?? [];
+  const used = new Set();
+  const unexpected = [];
+  const debt = [];
+  for (const finding of findings) {
+    const entry = matchException(finding, exceptions);
+    if (entry) used.add(entry);
+    else if (isEnforced(finding, contract.rollout)) unexpected.push(finding);
+    else debt.push(finding);
+  }
+  // `allowUnobserved` (with its own reason) is for findings that only appear in some
+  // runs, e.g. a submit button that is enabled or disabled depending on load timing.
+  const stale = exceptions.filter((entry) => !used.has(entry) && !entry.allowUnobserved);
+  return { unexpected, stale, debt, excepted: findings.length - unexpected.length - debt.length };
+};
+
+const launch = async () => {
+  const module = await loadPlaywright();
+  const playwright = module.chromium ? module : module.default;
+  return playwright.chromium.launch({ headless: true });
+};
+
+const newPage = async (browser, { baseUrl, width, theme, authed }) => {
+  const context = await browser.newContext({ viewport: { width, height: width > 600 ? 900 : 844 } });
+  await installOfflineBoundary(context, baseUrl);
+  if (authed) {
+    await stubApi(context, { pageOrigin: baseUrl });
+  } else {
+    await context.route((url) => /^\/api(?:\/|$)/.test(new URL(url).pathname), (route) => route.fulfill({
+      status: 503, contentType: 'application/json', body: '{"success":false}',
+    }));
+  }
+  await context.addInitScript(([user, nextTheme]) => {
+    if (user) {
+      window.__BEGA_TEST_AUTH_PROFILE__ = { data: user };
+      try { window.localStorage.setItem('auth-bootstrap-hint', '1'); } catch { /* storage unavailable */ }
+    }
+    try { window.localStorage.setItem('kbo-theme', nextTheme); } catch { /* storage unavailable */ }
+  }, [authed ? AUDIT_USER : null, theme]);
+  return context.newPage();
+};
+
+const probe = (page, options) => page.evaluate(designIntegrityProbe, options);
+
+/**
+ * Lazy chunks show full-screen "…불러오는 중" layers (e.g. /cheer/write mounts
+ * the composer over the feed). Probing while one is up reports the page as
+ * occluded. On a slow CI runner that happened in run 49474251015. Wait up to
+ * 10s for fixed/sticky loading layers and [aria-busy=true] to clear. A layer
+ * that never clears is still probed and reported.
+ */
+export const waitForTransientLoading = async (page, timeout = 10_000) => {
+  await page.waitForFunction(() => ![...document.querySelectorAll('body *')].some((el) => {
+    if (el.getAttribute('aria-busy') === 'true') return el.getClientRects().length > 0;
+    const position = getComputedStyle(el).position;
+    if (position !== 'fixed' && position !== 'sticky') return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && /불러오는 중/.test(el.textContent ?? '') && el.children.length < 4;
+  }), null, { timeout }).catch(() => {});
+};
+
+export const runDesignIntegrityAudit = async ({
+  baseUrl = process.env.DESIGN_INTEGRITY_BASE_URL ?? 'http://127.0.0.1:5180',
+  widths = list(process.env.DESIGN_INTEGRITY_WIDTHS, ['1280', '390']).map(Number),
+  themes = list(process.env.DESIGN_INTEGRITY_THEMES, ['light', 'dark']),
+  routes = list(process.env.DESIGN_INTEGRITY_ROUTES, [...PUBLIC_ROUTES, ...AUTHED_ROUTES]),
+  journeys = process.env.DESIGN_INTEGRITY_SKIP_JOURNEYS === '1' ? [] : JOURNEYS,
+} = {}) => {
+  const browser = await launch();
+  const findings = [];
+  const errors = [];
+  const push = (items, meta) => findings.push(...items.map((item) => ({ ...meta, ...item })));
+  try {
+    for (const theme of themes) {
+      for (const width of widths) {
+        const authed = await newPage(browser, { baseUrl, width, theme, authed: true });
+        const anon = await newPage(browser, { baseUrl, width, theme, authed: false });
+        for (const route of routes) {
+          const page = LOGGED_OUT_ROUTES.includes(route) ? anon : authed;
+          try {
+            await page.goto(new URL(route, baseUrl).toString(), { waitUntil: 'commit' });
+            await settle(page);
+            await waitForTransientLoading(page);
+            push(await probe(page), { route, width, theme, phase: 'load' });
+          } catch (error) {
+            errors.push({ route, width, theme, error: String(error).slice(0, 300) });
+          }
+        }
+        await authed.context().close();
+        await anon.context().close();
+      }
+
+      for (const journey of journeys) {
+        const page = await newPage(browser, { baseUrl, width: journey.width, theme, authed: true });
+        const meta = { route: `journey:${journey.name}`, width: journey.width, theme };
+        try {
+          await page.goto(new URL(journey.start, baseUrl).toString(), { waitUntil: 'commit' });
+          await settle(page);
+          for (const step of journey.steps ?? []) {
+            await step.run(page);
+            await settle(page);
+            await page.waitForTimeout(400); // let pills/drawers finish their transition
+            push(await probe(page), { ...meta, phase: step.label });
+          }
+          if (journey.overlay) {
+            const before = await page.evaluate(scrollLockState);
+            await journey.overlay.open(page);
+            await page.waitForTimeout(500);
+            push(await probe(page, { rules: ['label-centering', 'control-escape', 'brand-palette'] }), { ...meta, phase: 'overlay open' });
+            await journey.overlay.close(page);
+            await page.waitForTimeout(700);
+            const after = await page.evaluate(scrollLockState);
+            push(evaluateOverlayLeak(before, after).map((detail) => ({ rule: 'overlay-leak', target: 'document', detail })), { ...meta, phase: 'overlay closed' });
+          }
+        } catch (error) {
+          errors.push({ ...meta, error: String(error).slice(0, 300) });
+        }
+        await page.context().close();
+      }
+    }
+  } finally {
+    await browser.close();
+  }
+  return { findings, errors };
+};
+
+const main = async () => {
+  const reportPath = process.env.DESIGN_INTEGRITY_REPORT ?? path.join(ROOT, 'reports/design-integrity-report.json');
+  const { findings, errors } = await runDesignIntegrityAudit();
+  const contract = loadContract();
+  const { unexpected, stale, excepted, debt } = compareWithContract(findings, contract);
+  mkdirSync(path.dirname(reportPath), { recursive: true });
+  writeFileSync(reportPath, JSON.stringify({ generatedAt: new Date().toISOString(), unexpected, stale, excepted, debt, errors, findings }, null, 2));
+
+  console.log(`design-integrity: ${findings.length} finding(s), ${excepted} covered by reviewed exceptions, ${unexpected.length} unexpected, ${debt.length} known debt (rollout), ${stale.length} stale exception(s), ${errors.length} scan error(s)`);
+  for (const f of unexpected) console.log(`  FAIL ${f.rule} ${f.route} ${f.width}px ${f.theme} [${f.phase}] ${f.target}: ${f.detail}`);
+  for (const e of stale) console.log(`  STALE exception ${e.rule} ${e.route ?? '*'} ${e.target} — no longer observed; remove it`);
+  for (const e of errors) console.log(`  ERROR ${e.route} ${e.width}px ${e.theme}: ${e.error}`);
+  console.log(`report: ${reportPath}`);
+  if (unexpected.length || stale.length || errors.length) process.exitCode = 1;
+};
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await main();
+}

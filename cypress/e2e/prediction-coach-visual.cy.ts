@@ -9,6 +9,11 @@ import {
   visitPredictionPage,
   waitForPredictionVoteBootstrap,
 } from '../support/predictionPage';
+import {
+  captureElement,
+  referenceArtboards,
+  screenshotName,
+} from '../support/predictionCoachVisualAudit';
 
 type ThemeMode = 'light' | 'dark';
 type VisualState = 'grounded' | 'loading' | 'partial' | 'guest';
@@ -50,7 +55,6 @@ type ReportEntry = {
   note?: string;
 };
 
-const SCREENSHOT_PREFIX = 'prediction-coach-visual-audit';
 const fixedNow = new Date('2026-02-03T12:00:00').getTime();
 
 const viewports: ViewportCase[] = [
@@ -60,23 +64,6 @@ const viewports: ViewportCase[] = [
 
 const themes: ThemeMode[] = ['light', 'dark'];
 const visualStates: VisualState[] = ['grounded', 'loading', 'partial', 'guest'];
-
-const referenceArtboards = [
-  { id: 'v5-default-light', label: 'V5Card default light', width: 740, height: 620 },
-  { id: 'v5-loading-light', label: 'V5Card loading light', width: 740, height: 520 },
-  { id: 'v5-partial-light', label: 'V5Card partial light', width: 740, height: 660 },
-  { id: 'v5-guest-light', label: 'V5Card guest light', width: 740, height: 500 },
-  { id: 'v5-default-dark', label: 'V5Card default dark', width: 740, height: 620 },
-  { id: 'v5-loading-dark', label: 'V5Card loading dark', width: 740, height: 520 },
-  { id: 'v5-partial-dark', label: 'V5Card partial dark', width: 740, height: 660 },
-  { id: 'v5-guest-dark', label: 'V5Card guest dark', width: 740, height: 500 },
-  { id: 'final-c1-refined', label: 'C1Refined confirmed full layout', width: 1180, height: 1480 },
-  { id: 'v-a', label: 'VerdictA memo', width: 820, height: 400 },
-  { id: 'r-d', label: 'RiskD timeline', width: 820, height: 500 },
-  { id: 'r-e', label: 'RiskE versus aware', width: 820, height: 520 },
-  { id: 'm-full', label: 'Mobile full sheet', width: 520, height: 1620 },
-  { id: 'm-pieces', label: 'Mobile memo and risk pieces', width: 1180, height: 620 },
-];
 
 const liveCardEntries = viewports.flatMap((viewport) => themes.flatMap((theme) => (
   visualStates.map((state) => ({
@@ -530,6 +517,21 @@ const openPredictionPage = ({
   cy.contains('전력분석실', { timeout: 20000 }).should('be.visible');
   cy.clock(fixedNow).as('appClock');
   advanceTime(100);
+  // The bootstrap request is scheduled by an app timer. If that timer was still pending when the
+  // clock froze, one 100ms tick did not always reach it and the wait timed out at random. Keep
+  // advancing the frozen clock in small steps until the request has gone out.
+  const advanceUntilBootstrapRequested = (attempt = 0): void => {
+    cy.get('@getPredictionBootstrapCoachVisual.all').then((calls) => {
+      if ((calls as unknown as unknown[]).length > 0) return;
+      expect(attempt, 'bootstrap request scheduled within 5s of frozen time').to.be.lessThan(20);
+      advanceTime(250);
+      // On a cold start the timer is only registered once the lazy route chunk has loaded, which
+      // takes real time that ticking the frozen clock cannot shorten (about 5s of real time in all).
+      cy.wait(200, { log: false });
+      advanceUntilBootstrapRequested(attempt + 1);
+    });
+  };
+  advanceUntilBootstrapRequested();
   cy.wait('@getPredictionBootstrapCoachVisual');
   advanceTime(100);
   if (waitForVoteBootstrap) {
@@ -610,8 +612,21 @@ const assertLargeTextCopyFit = (selector: string, label: string) => {
       }
       const range = document.createRange();
       range.selectNodeContents(textNode);
-      Array.from(range.getClientRects())
-        .filter((rect) => rect.width > 0 && rect.height > 0)
+      const fragments = Array.from(range.getClientRects()).filter((rect) => rect.width > 0 && rect.height > 0);
+      // Squeezed copy does not overflow: it stacks one or two glyphs per line (the §10-2 and
+      // header-nowrap failures). Flag text of 4+ visible characters laid out on 3+ lines that
+      // are all narrower than about two glyphs.
+      const visibleLength = text.replace(/\s/g, '').length;
+      const glyphSize = Number.parseFloat(window.getComputedStyle(parent).fontSize) || 16;
+      const lineTops = new Set(fragments.map((rect) => Math.round(rect.top)));
+      if (
+        visibleLength >= 4
+        && lineTops.size >= 3
+        && fragments.every((rect) => rect.width < glyphSize * 2.5)
+      ) {
+        issues.push(`text stacked into ${lineTops.size} lines under ${(glyphSize * 2.5).toFixed(0)}px: ${parent.tagName.toLowerCase()}.${String(parent.className).slice(0, 60)} "${text.slice(0, 40)}"`);
+      }
+      fragments
         .forEach((rect) => {
           if (rect.left < rootRect.left - 1 || rect.right > rootRect.right + 1) {
             issues.push(`text fragment ${rect.left.toFixed(1)}..${rect.right.toFixed(1)} outside ${selector}: ${parent.tagName.toLowerCase()}.${String(parent.className)} "${text.slice(0, 80)}"`);
@@ -621,22 +636,6 @@ const assertLargeTextCopyFit = (selector: string, label: string) => {
 
     expect(issues, `${label} 32px text fits its rendered bounds: ${issues.join('; ')}`).to.deep.equal([]);
   });
-};
-
-const screenshotName = (folder: 'reference' | 'live', id: string) => (
-  `${SCREENSHOT_PREFIX}/${folder}/${id}`
-);
-
-const captureElement = (selector: string, folder: 'reference' | 'live', id: string) => {
-  cy.get(selector, { timeout: 60000 })
-    .scrollIntoView({ duration: 0 })
-    .should('be.visible')
-    .then(($element) => {
-      const rect = $element[0].getBoundingClientRect();
-      expect(rect.width, `${id} width`).to.be.greaterThan(0);
-      expect(rect.height, `${id} height`).to.be.greaterThan(0);
-    });
-  cy.get(selector).screenshot(screenshotName(folder, id), { overwrite: true });
 };
 
 const captureViewportScreenshot = (viewport: ViewportCase, id: string) => {
@@ -686,100 +685,6 @@ const captureViewportText = (selector: string, expectedText: string, viewport: V
     .contains(expectedText, { timeout: 60000 })
     .should('be.visible');
   captureViewportScreenshot(viewport, id);
-};
-
-const mountReferenceArtboardForCapture = (artboard: typeof referenceArtboards[number]) => {
-  const slotSelector = `[data-dc-slot="${artboard.id}"]`;
-  const captureSelector = `[data-testid="reference-artboard-${artboard.id}"]`;
-
-  cy.get(slotSelector, { timeout: 120000 })
-    .scrollIntoView({ duration: 0 })
-    .find('.dc-card', { timeout: 120000 })
-    .should('exist')
-    .then(($source) => {
-      const source = $source[0] as HTMLElement;
-      expect(source.scrollWidth, `${artboard.id} source scrollWidth`).to.be.greaterThan(0);
-      expect(source.scrollHeight, `${artboard.id} source scrollHeight`).to.be.greaterThan(0);
-
-      cy.document().then((document) => {
-        let host = document.getElementById('prediction-coach-reference-capture-host');
-        if (!host) {
-          host = document.createElement('div');
-          host.id = 'prediction-coach-reference-capture-host';
-          document.body.appendChild(host);
-        }
-
-        host.innerHTML = '';
-        host.setAttribute('aria-hidden', 'true');
-        host.setAttribute('style', [
-          'position:fixed',
-          'left:0',
-          'top:0',
-          'z-index:2147483647',
-          'width:max-content',
-          'height:max-content',
-          'overflow:visible',
-          'background:transparent',
-          'padding:0',
-          'margin:0',
-        ].join(';'));
-
-        const clone = source.cloneNode(true) as HTMLElement;
-        clone.setAttribute('data-testid', `reference-artboard-${artboard.id}`);
-        clone.setAttribute('style', [
-          clone.getAttribute('style') || '',
-          'position:relative!important',
-          'left:0!important',
-          'top:0!important',
-          'transform:none!important',
-          'visibility:visible!important',
-          'opacity:1!important',
-          'margin:0!important',
-        ].filter(Boolean).join(';'));
-        host.appendChild(clone);
-      });
-    });
-
-  return captureSelector;
-};
-
-const loadReferenceCanvas = () => {
-  const configuredEnv = ((Cypress.config() as unknown as { env?: Record<string, unknown> }).env) || {};
-  cy.env<{ predictionCoachVisualAuditReferencePath?: string }>(['predictionCoachVisualAuditReferencePath'])
-    .then((runtimeEnv) => {
-      const referencePath = String(
-        runtimeEnv?.predictionCoachVisualAuditReferencePath
-        || configuredEnv.predictionCoachVisualAuditReferencePath
-        || '',
-      );
-      expect(referencePath, 'reference html path').to.not.eq('');
-
-      cy.task('predictionCoachVisualAudit:prepareReferenceHtml', { referencePath }).then((result) => {
-        const preparedPath = String((result as { preparedPath?: string })?.preparedPath || '');
-        expect(preparedPath, 'prepared reference html path').to.not.eq('');
-        cy.readFile(preparedPath, 'utf8', { timeout: 10000 }).then((html) => {
-          cy.visit('about:blank');
-          cy.document().then((document) => {
-            document.open();
-            document.write(String(html));
-            document.close();
-          });
-          cy.window().then((win) => {
-            const errors = (win as unknown as { __REFERENCE_CANVAS_ERRORS?: string[] }).__REFERENCE_CANVAS_ERRORS || [];
-            expect(errors, 'reference canvas boot errors').to.deep.eq([]);
-          });
-          cy.get('[data-dc-slot]', { timeout: 120000 }).should(($slots) => {
-            expect($slots.length, 'reference artboard slots').to.be.greaterThan(0);
-          });
-        });
-      });
-    });
-};
-
-const captureReferenceArtboard = (artboard: typeof referenceArtboards[number]) => {
-  cy.viewport(Math.max(artboard.width + 180, 1000), Math.max(artboard.height + 160, 700));
-  const captureSelector = mountReferenceArtboardForCapture(artboard);
-  captureElement(captureSelector, 'reference', artboard.id);
 };
 
 const captureBriefingCardState = (state: VisualState, theme: ThemeMode, viewport: ViewportCase) => {
@@ -867,14 +772,6 @@ const openAndCaptureDialog = (theme: ThemeMode, viewport: ViewportCase) => {
 after(() => {
   cy.task('predictionCoachVisualAudit:writeReport', { entries: reportEntries }).then((result) => {
     cy.task('log', `Prediction coach visual audit report: ${JSON.stringify(result)}`);
-  });
-});
-
-describe('Prediction coach visual reference capture', () => {
-  it('captures reference artboards from the fused HTML', () => {
-    loadReferenceCanvas();
-    cy.get('[data-dc-slot="v5-default-light"] .dc-card', { timeout: 120000 }).should('exist');
-    referenceArtboards.forEach(captureReferenceArtboard);
   });
 });
 

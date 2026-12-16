@@ -446,7 +446,7 @@ export default function CheerDetailCommentsPanel({
                   className="min-h-[54px] rounded-2xl border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-3 py-2 text-body font-semibold leading-5"
                 />
                 <div className="mt-1.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-body font-bold text-slate-500 dark:text-white">
+                <p className="text-body font-bold text-slate-600 dark:text-white">
                   서로를 존중하는 응원 문화를 지켜주세요.
                 </p>
                 <Button
@@ -534,7 +534,7 @@ export default function CheerDetailCommentsPanel({
             className="mb-3"
           />
             <div
-            className="rounded-18 border p-3 text-center text-body font-bold text-slate-500 dark:text-white"
+            className="rounded-18 border p-3 text-center text-body font-bold text-slate-600 dark:text-white"
             style={{
               ...primaryBorderStyle,
               ...surfaceTintStyle,
