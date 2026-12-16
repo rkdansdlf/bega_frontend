@@ -321,7 +321,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                                     key={stat.label}
                                     className="rounded-3xl border border-white/10 bg-white/[0.08] p-4 backdrop-blur-sm"
                                 >
-                                <p className="text-caption font-black uppercase tracking-[0.18em] text-emerald-100/60">{stat.label}</p>
+                                <p className="text-caption font-black uppercase tracking-[0.18em] text-emerald-100/85">{stat.label}</p>
                                     <p className={`mt-2 text-3xl font-black tracking-tight ${stat.accent}`}>{stat.value}</p>
                                 </div>
                             ))}
@@ -331,7 +331,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
 
                 <Card className="z-30 overflow-hidden rounded-3xl border border-zinc-200/80 bg-white/95 shadow-lg backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/95 lg:sticky lg:top-4">
                     <div className="space-y-4 p-4 md:p-5">
-                        <div className="flex items-center gap-2 text-caption font-bold uppercase tracking-[0.18em] text-zinc-400">
+                        <div className="flex items-center gap-2 text-caption font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
                             <FilterIcon className="h-4 w-4" />
                             탐색 도구
                         </div>

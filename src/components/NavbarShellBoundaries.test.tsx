@@ -45,11 +45,16 @@ test('navbar exposes every mobile interaction surface and contains pressure copy
   assert.match(source, /\[overflow-wrap:anywhere\]/);
   assert.match(source, /data-mobile-chrome-label[^>]*whitespace-normal[^>]*text-center/);
   assert.doesNotMatch(source, /data-mobile-chrome-label[^>]*truncate/);
-  assert.equal((source.match(/data-mobile-chrome-label[^>]*text-10\.5/g) ?? []).length, 2);
+  // Dock labels scale with text but stop at 20px, and wrap only between words: at 320px / 200% text
+  // a 21px label split "BEGA" into "BEG/A" (mobile-dock-word-wrap.cy.ts), and mate-visual.cy.ts
+  // requires at least 20px there so the labels still follow enlarged text.
+  assert.equal((source.match(/data-mobile-chrome-label[^>]*break-keep[^>]*text-\[length:min\(0\.65625rem,20px\)\]/g) ?? []).length, 2);
+  assert.doesNotMatch(source, /data-mobile-chrome-label[^>]*overflow-wrap:anywhere/);
+  assert.doesNotMatch(publicSource, /data-mobile-chrome-label[^>]*overflow-wrap:anywhere/);
   assert.doesNotMatch(source, /data-mobile-chrome-label[^>]*text-\[10\.5px\]/);
   assert.match(publicSource, /data-mobile-chrome-label[^>]*whitespace-normal[^>]*text-center/);
   assert.doesNotMatch(publicSource, /data-mobile-chrome-label[^>]*truncate/);
-  assert.equal((publicSource.match(/data-mobile-chrome-label[^>]*text-10\.5/g) ?? []).length, 2);
+  assert.equal((publicSource.match(/data-mobile-chrome-label[^>]*break-keep[^>]*text-\[length:min\(0\.65625rem,20px\)\]/g) ?? []).length, 2);
   assert.doesNotMatch(publicSource, /data-mobile-chrome-label[^>]*text-\[10\.5px\]/);
 });
 

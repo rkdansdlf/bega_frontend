@@ -119,7 +119,7 @@ export default function ErrorFeedbackPanel({
           }}
           rows={4}
           placeholder="어떤 작업을 하던 중이었는지 적어주세요."
-          className="w-full rounded-xl border border-gray-300 bg-white px-3 py-3 text-body text-gray-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200"
+          className="w-full rounded-xl border border-gray-300 bg-white px-3 py-3 text-body text-gray-900 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
         />
       </div>
 
@@ -138,7 +138,7 @@ export default function ErrorFeedbackPanel({
             type="button"
             onClick={() => void handleRetry()}
             disabled={isRetrying}
-            className="min-h-11 rounded-xl bg-emerald-600 px-4 py-2 text-body font-semibold text-white transition hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-emerald-300"
+            className="min-h-11 rounded-xl bg-primary px-4 py-2 text-body font-semibold text-primary-foreground transition hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-primary/40"
           >
             {isRetrying ? '다시 시도 중...' : '다시 시도'}
           </button>

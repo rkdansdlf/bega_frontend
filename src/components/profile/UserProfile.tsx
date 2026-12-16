@@ -19,6 +19,7 @@ import {
 import { Skeleton } from '../ui/skeleton';
 import { getTeamKoreanName } from '../../utils/teamNames';
 import { getTeamTheme } from '../../utils/teamColors';
+import { useTheme } from '../../hooks/useTheme';
 import { getNextPageParamFromPageResponse } from '../../utils/pageResponsePagination';
 import { useAuthProfileSnapshot, useAuthSession } from '../../store/authStore';
 import { profileQueryKeys } from '../../hooks/profileQueryKeys';
@@ -115,7 +116,8 @@ export default function UserProfile({
     });
 
     // 팀 테마 색상 계산
-    const theme = getTeamTheme(profile?.favoriteTeam);
+    const { resolvedTheme } = useTheme();
+    const theme = getTeamTheme(profile?.favoriteTeam, resolvedTheme === 'dark' ? 'dark' : 'light');
 
     const handleFollowChange = (response: FollowToggleResponse) => {
         if (!profile?.handle || !isViewerQueryScopeCurrent(viewerScope)) return;
@@ -470,7 +472,7 @@ export default function UserProfile({
                 {/* Bio Section */}
                 <div className="px-6 mb-6">
                     <div className="p-4 bg-[var(--cheer-sub-card)] rounded-xl relative">
-                        <span className="absolute top-2.5 left-3 text-lg leading-none text-gray-300 dark:text-white">
+                        <span aria-hidden="true" className="absolute top-2.5 left-3 text-lg leading-none text-gray-300 dark:text-white">
                             "
                         </span>
                         <div className="pl-6">

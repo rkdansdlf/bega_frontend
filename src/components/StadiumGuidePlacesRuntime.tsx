@@ -280,7 +280,7 @@ export default function StadiumGuidePlacesRuntime({
                           />
                           {typeof place.rating === 'number' ? (
                             <div className="flex items-center gap-1">
-                              <span className="text-yellow-500">★</span>
+                              <span aria-hidden="true" className="text-yellow-500">★</span>
                               <span style={{ fontWeight: 700, color: isDark ? STADIUM_DARK_COLORS.text : undefined }} className="dark:text-white text-sm">
                                 {place.rating.toFixed(1)}
                               </span>

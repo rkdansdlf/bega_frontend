@@ -150,7 +150,9 @@ describe('Screen type-fix behavior regressions', () => {
                         statusCode: 200,
                         body: { success: true, data: { ...user, role: 'ROLE_USER', hasPassword: true } },
                     });
-                    cy.intercept('GET', '**/api/diary*', { statusCode: 200, body: [] });
+                    // A '**/api/diary*' glob also matches the source module /src/api/diary.ts and
+                    // replaced it with JSON, so the lazy statistics chunk failed to import. Match the API path only.
+                    cy.intercept({ method: 'GET', pathname: '/api/diary/entries' }, { statusCode: 200, body: [] });
                     cy.intercept('GET', '**/api/diary/statistics*', state === 'error'
                         ? { statusCode: 503, body: { code: 'LOCAL_QA_FAILURE' } }
                         : {
@@ -182,6 +184,25 @@ describe('Screen type-fix behavior regressions', () => {
                             .to.equal(`${viewport.rootFontSize}px`);
                         expect(doc.documentElement.scrollWidth, 'page horizontal overflow')
                             .to.be.at.most(win.innerWidth);
+                        // The page check alone missed clipped copy: MyPage wraps the section in an
+                        // overflow:hidden container, so a too-wide message is cut off (and the
+                        // container scrolls sideways) without widening the document.
+                        const section = doc.querySelector<HTMLElement>('section[data-screen-label="나의 기록"]')!;
+                        const issues: string[] = [];
+                        for (let node: HTMLElement | null = section; node && node !== doc.body; node = node.parentElement) {
+                            if (node.scrollWidth > node.clientWidth + 1 || node.scrollLeft !== 0) {
+                                issues.push(`${node.tagName.toLowerCase()}.${String(node.className).slice(0, 40)} scroll ${node.scrollWidth}/${node.clientWidth} left ${node.scrollLeft}`);
+                            }
+                        }
+                        const sectionRect = section.getBoundingClientRect();
+                        section.querySelectorAll<HTMLElement>('h1, h2, h3, h4, p, [role="alert"] *').forEach((element) => {
+                            if (!element.textContent?.trim() || element.getClientRects().length === 0) return;
+                            const rect = element.getBoundingClientRect();
+                            if (rect.left < sectionRect.left - 1 || rect.right > sectionRect.right + 1) {
+                                issues.push(`"${element.textContent.trim().slice(0, 30)}" ${rect.left.toFixed(0)}..${rect.right.toFixed(0)} outside ${sectionRect.left.toFixed(0)}..${sectionRect.right.toFixed(0)}`);
+                            }
+                        });
+                        expect(issues, `statistics copy stays inside its section: ${issues.join('; ')}`).to.deep.equal([]);
                     });
                     if (viewport.width <= 390 && state === 'error') {
                         cy.get('section[data-screen-label="나의 기록"] .mypage-season-empty-copy').then(($message) => {
