@@ -245,9 +245,9 @@ function CheerCardComponent({ post, isHotItem = false, teamColor }: CheerCardPro
         >
             {/* 리포스트 표시 */}
             {post.repostType && (
-                <div className="cheer-card-mobile-label flex items-center gap-1.5 text-body font-semibold text-gray-500 dark:text-white mb-2 ml-14">
-                    <RepeatIcon className="w-3.5 h-3.5" />
-                    <span>
+                <div className="cheer-card-mobile-label flex min-w-0 items-center gap-1.5 text-body font-semibold text-gray-500 dark:text-white mb-2 ml-14">
+                    <RepeatIcon className="w-3.5 h-3.5 shrink-0" />
+                    <span className="min-w-0 break-words">
                         {(post.authorHandle === post.originalPost?.authorHandle || post.author === post.originalPost?.author)
                             ? '다시 언급함' // Self-Repost
                             : post.repostType === 'SIMPLE' ? `${post.author}님이 리포스트함` : '인용 리포스트'}
