@@ -155,7 +155,7 @@ export default function OffseasonMovementAdminDialogs({
         title={editingMovement ? '스토브리그 이동 수정' : '스토브리그 이동 추가'}
         description="`summary`는 목록에, `details`는 상세 패널 원문 메모에 노출됩니다."
         contentTestId="admin-offseason-dialog"
-        className="dark sm:max-w-4xl border-slate-800 bg-slate-950 text-slate-100"
+        className="dark sm:max-w-4xl border-slate-800 !bg-slate-950 text-slate-100"
         bodyClassName="max-h-[70vh] overflow-y-auto p-5"
         footer={(
           <>
@@ -405,7 +405,7 @@ export default function OffseasonMovementAdminDialogs({
             : '선택한 이동 정보를 삭제합니다.'
         }
         contentTestId="admin-offseason-delete-dialog"
-        className="dark sm:max-w-md border-slate-800 bg-slate-950 text-slate-100"
+        className="dark sm:max-w-md border-slate-800 !bg-slate-950 text-slate-100"
         footer={(
           <>
             <Button

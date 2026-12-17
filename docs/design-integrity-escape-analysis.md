@@ -631,12 +631,13 @@ PR #170 병합 뒤 클릭 탐색을 아직 안 본 구성(390px/200% 라이트, 
 | 화면·클릭 | 결함 | 수정 |
 | --- | --- | --- |
 | 메이트 만들기 → 다음(경기 목록이 비거나 실패할 때 나오는 수동 입력) | 320px/200%에서 시간·구장·팀 입력이 화면 밖으로 37px. 그리드의 암묵적 auto 열이 가장 긴 `<option>` 폭으로 늘어남 | `grid-cols-[minmax(0,1fr)]`, 넓은 화면은 `repeat(2,minmax(0,1fr))` |
-| 관리자 스토브리그 → 이동 추가 | 대화상자가 다크 전용 관리자 화면 밖(포털)에 그려지고, `PlainDialog`가 클래스를 이어 붙이기만 해서 호출부의 `bg-slate-950`이 `bg-white`에 졌다. 흰 바탕에 어두운 입력란, 라벨 2.56:1, 제목은 밝은 화면용 색 | `PlainDialog` 패널 클래스를 tailwind-merge(`cn`)로 합쳐 호출부 바탕이 이기게 하고, 두 대화상자에 `dark` 범위와 slate-400 자리표시자를 준다 |
+| 관리자 스토브리그 → 이동 추가 | 대화상자가 다크 전용 관리자 화면 밖(포털)에 그려지고, `PlainDialog`가 클래스를 이어 붙이기만 해서 호출부의 `bg-slate-950`이 `bg-white`에 졌다. 흰 바탕에 어두운 입력란, 라벨 2.56:1, 제목은 밝은 화면용 색 | 두 대화상자에만 `dark` 범위와 `!bg-slate-950`, slate-400 자리표시자를 준다. `PlainDialog`는 그대로 둔다 |
 | 관리자 스토브리그 → 이동 추가·새로고침·조회 | 등록 버튼과 입력 초점이 관리자 관례(amber) 밖의 emerald, 어두운 카드 위 보조 글자 slate-500(3.75:1), 구장 평점 별 amber/60(3.74:1) | amber, slate-400, amber-400 |
 | 응원 리포스트 → 인용하기 | 인용 카드의 아바타 첫 글자 3.86:1, 작성자 아이디가 카드 hover 배경 위 4.39:1 | slate-600, gray-600 |
 
 - 분류만 한 것: 메이트 "복사에 실패했습니다" 알림(헤드리스 클립보드 실패, §12-10과 같음).
 - 기준: 세 상태를 다시 만드는 감사 여정 3개를 넣었다("mate create manual match at 200% text", "admin stove league add dialog", "cheer quote preview"). 수정 전 소스에서 각각 8, 13, 2건 실패, 수정 후 0건. 수동 입력 여정은 개발 서버에만 있는 "테스트 데이터로 채우기" 버튼으로 티켓 단계를 채운다(감사는 개발 서버에서 돈다).
-- `PlainDialog` 변경은 대화상자 41곳에 닿는다. 호출부 클래스가 기본값과 겹칠 때 호출부가 이기게 된 것이 유일한 차이다. 픽셀 스냅샷 10장 0픽셀 차이, 변이 30/30·오탐 0/10, 전체 감사 예상 밖 0건.
+- 처음에는 `PlainDialog` 패널 클래스를 tailwind-merge(`cn`)로 합쳤다. 그러자 대화상자 41곳에서 호출부 클래스가 기본값을 지우게 됐고, CI `screen-regression-e2e`의 `mate-visual` 844×390 2건이 깨졌다. 메이트 필터 시트의 `max-h-[82vh]`가 기본 최대 높이를 대신하면서 팀 토글이 고정 내비 밑으로 들어갔다. 그래서 공용 컴포넌트는 되돌리고, 관리자 대화상자 두 곳만 `!bg-slate-950`으로 바탕을 덮는다. 공용 병합 규칙을 바꾸려면 41곳을 따로 검토해야 한다.
+- 픽셀 스냅샷 10장 0픽셀 차이, 변이 30/30·오탐 0/10, 전체 감사 예상 밖 0건.
 - 남은 위험: 두 번 깊이까지, 화면당 바깥 컨트롤 14개·안쪽 6개까지만 봤다. 입력·끌기·세 번 이상 이어지는 상태는 아직 사람이 봐야 한다.
-- 관련 Cypress(Pretendard를 넣은 CI 방식): `plain-dialog-react-lifecycle` 8/8, `admin-offseason-read-states-design` 12/12, `notification-responsive-visual` 57/57, `home-onboarding-compact` 1/1. `admin`(1건, 푸터 링크 역스크롤), `cheer-linked-posts`(1건, 생성 요청 본문), `mate-seat-gallery-responsive`(12/12)는 이번 변경을 뺀 소스에서도 똑같이 실패하는 기존 실패이고 CI 밖 스펙이다.
+- 관련 Cypress(Pretendard를 넣은 CI 방식): `mate-visual` 30/30, `plain-dialog-react-lifecycle` 8/8, `admin-offseason-read-states-design` 12/12, `notification-responsive-visual` 57/57, `home-onboarding-compact` 1/1. `admin`(1건, 푸터 링크 역스크롤), `cheer-linked-posts`(1건, 생성 요청 본문), `mate-seat-gallery-responsive`(12/12)는 이번 변경을 뺀 소스에서도 똑같이 실패하는 기존 실패이고 CI 밖 스펙이다.

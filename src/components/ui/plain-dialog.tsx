@@ -3,7 +3,6 @@ import { createPortal } from 'react-dom';
 import { Button } from './plain-button';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { acquirePlainDialog } from './plainDialogLifecycle';
-import { cn } from '../../lib/utils';
 
 const joinClassNames = (...classes: Array<string | false | null | undefined>) =>
   classes.filter(Boolean).join(' ');
@@ -100,9 +99,7 @@ export default function PlainDialog({
           aria-describedby={description && !hideHeader ? descriptionId : undefined}
           data-testid={contentTestId}
           onClick={(event) => event.stopPropagation()}
-          // tailwind-merge so a caller's own surface (e.g. the dark-only admin console's
-          // bg-slate-950) replaces bg-white instead of losing to it on CSS order.
-          className={cn(
+          className={joinClassNames(
             placement === 'right'
               ? 'flex h-dvh w-full min-w-0 max-w-[640px] flex-col overflow-hidden border-l bg-white shadow-dialog ring-1 ring-black/5 motion-safe:animate-[plainDialogSlideInRight_0.22s_ease-out] dark:border-border dark:bg-card'
               : placement === 'bottom'
