@@ -47,12 +47,14 @@ export const DESIGN_INTEGRITY_RULES = Object.freeze([
   'text-contrast',
   'row-alignment',
   'overlay-leak',
+  'tab-clipped',
 ]);
 
 /* eslint-disable no-restricted-globals */
 export function designIntegrityProbe(options = {}) {
   const rules = new Set(options.rules ?? [
     'label-centering', 'control-escape', 'document-overflow', 'chrome-occlusion', 'brand-palette', 'text-contrast', 'row-alignment',
+    'tab-clipped',
   ]);
   const centeringTolerance = options.centeringTolerance ?? 3;
   const findings = [];
@@ -160,6 +162,23 @@ export function designIntegrityProbe(options = {}) {
       } else if (rect.right > vw + 2 || rect.left < -2) {
         if (getComputedStyle(el).position === 'fixed' && (rect.right <= 0 || rect.left >= vw)) continue; // parked drawer
         add('control-escape', el, `extends ${Math.round(rect.right > vw ? rect.right - vw : -rect.left)}px outside the ${vw}px viewport`);
+      }
+    }
+  }
+
+  // --- tab-clipped -------------------------------------------------------------
+  // control-escape skips anything inside a sideways scroller, which suits chip rails. A tab row is
+  // different: at normal text every tab should be in view, and a cut-off label ("예정경") reads as a
+  // broken layout. Large text may scroll the row, so only a root font of 16px or less counts.
+  if (rules.has('tab-clipped') && parseFloat(getComputedStyle(doc).fontSize) <= 16) {
+    for (const tablist of document.querySelectorAll('[role="tablist"]')) {
+      if (!isRendered(tablist)) continue;
+      const box = tablist.getBoundingClientRect();
+      for (const tab of tablist.querySelectorAll('[role="tab"]')) {
+        if (!isRendered(tab)) continue;
+        const rect = tab.getBoundingClientRect();
+        const visible = Math.min(rect.right, box.right) - Math.max(rect.left, box.left);
+        if (visible < rect.width - 2) add('tab-clipped', tab, `only ${Math.max(0, Math.round(visible))} of ${Math.round(rect.width)}px of the tab is inside its tab list`);
       }
     }
   }

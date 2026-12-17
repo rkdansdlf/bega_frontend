@@ -80,6 +80,10 @@ export const MUTATIONS = [
   { name: 'one cheer feed tab label pushed down', route: '/cheer', width: 1280, rule: 'row-alignment',
     apply: `const b = document.querySelector('[data-testid="cheer-tab-following"]'); b.style.alignItems = 'flex-end'; b.style.paddingBottom = '2px'; b.style.minHeight = '60px';` },
 
+  // tab-clipped
+  { name: 'home season tabs forced into one scrolling row at normal text', route: '/home', width: 390, rule: 'tab-clipped',
+    apply: `const t = document.querySelector('[role="tablist"][aria-label="경기 구분 선택"]'); t.style.display = 'flex'; t.style.overflowX = 'auto'; t.querySelectorAll('[role="tab"]').forEach((tab) => { tab.style.flex = '0 0 auto'; tab.style.minWidth = '12rem'; });` },
+
   // overlay-leak (journey-level)
   { name: 'drawer closes but leaves body scroll-locked', route: '/home', width: 390, rule: 'overlay-leak', overlay: true,
     apply: `document.body.style.overflow = 'hidden';` },
@@ -91,6 +95,8 @@ export const MUTATIONS = [
 
 /** Changes that are not defects: the gate must stay quiet. */
 export const BENIGN = [
+  { name: 'home season tabs get tighter padding but all stay in view', route: '/home', width: 390,
+    apply: `document.querySelectorAll('[role="tablist"][aria-label="경기 구분 선택"] [role="tab"]').forEach((tab) => { tab.style.paddingInline = '4px'; });` },
   { name: 'CTA recoloured to another brand token', route: '/this-route-does-not-exist', width: 1280,
     apply: `document.querySelector('[data-testid="not-found-home"]').style.backgroundColor = 'rgb(var(--brand-primary-hover))';` },
   { name: 'button made taller but still centred', route: '/this-route-does-not-exist', width: 390,
