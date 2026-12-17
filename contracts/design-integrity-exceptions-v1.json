@@ -29,7 +29,7 @@
       "rule": "row-alignment",
       "width": 320,
       "target": "[data-testid=cheer-bottom-nav-write]",
-      "reason": "The cheer bottom bar raises its write button on purpose (-mt-[20px] icon). At 320px with 200% text its label can land about 5px off the other labels; all labels and hit targets stay inside the bar. docs/design-integrity-escape-analysis.md §12-10, §12-12.",
+      "reason": "The cheer bottom bar raises its write button on purpose (-mt-[20px] icon). At 320px with 200% text its label can land about 5px off the other labels; all labels and hit targets stay inside the bar. docs/design-integrity-escape-analysis.md §12-10, §12-13.",
       "owner": "Cheer maintainers",
       "allowUnobserved": "Seen in some runs only (5.3px): the raised write button label wraps differently depending on whether the web font has loaded when the probe runs."
     }

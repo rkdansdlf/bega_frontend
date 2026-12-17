@@ -14072,6 +14072,46 @@
       "sourceCount": 1
     },
     {
+      "file": "src/components/OffSeasonList.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[16px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason list stat tiles collapsed to a 0px-wide content box and their labels and counts were clipped (offseason-list-state-visual, 2026-12-17). Mobile only; sm: and up keep the rem token. Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/OffSeasonList.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason list stat tiles collapsed to a 0px-wide content box and their labels and counts were clipped (offseason-list-state-visual, 2026-12-17). Mobile only; sm: and up keep the rem token. Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/OffSeasonList.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason list stat tiles collapsed to a 0px-wide content box and their labels and counts were clipped (offseason-list-state-visual, 2026-12-17). Mobile only; sm: and up keep the rem token. Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/OffSeasonListPage.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[16px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: matches the mobile px caps of OffSeasonList.tsx so the route fallback has the same layout as the page it stands in for; the rem token doubles at 200% root text (offseason-list-state-visual, 2026-12-17). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
       "file": "src/components/Navbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "pt-[7.4375px]",
