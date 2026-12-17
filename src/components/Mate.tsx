@@ -57,9 +57,6 @@ function MateControlsFallback() {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="mb-1 hidden text-13 font-semibold text-gray-500 dark:text-white/70 sm:block">
-            Mate Flow
-          </p>
           <h1 className="text-2xl font-black tracking-tight text-gray-900 dark:text-white sm:text-3xl">
             직관 메이트 찾기
           </h1>

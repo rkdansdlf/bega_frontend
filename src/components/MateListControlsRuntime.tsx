@@ -171,9 +171,6 @@ export default function MateListControlsRuntime({
     <div data-testid="mate-list-controls-runtime" className="min-w-0">
       <div className="mate-list-controls-heading mb-5 flex flex-wrap items-start justify-between gap-3 md:mb-6 md:items-end">
         <div className="min-w-0 w-full sm:w-auto">
-          <p className="mb-1 hidden text-13 font-semibold text-gray-500 dark:text-white/70 sm:block">
-            Mate Flow
-          </p>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <h1 className="text-2xl font-black tracking-tight text-gray-900 dark:text-white sm:text-3xl">
               직관 메이트 찾기
