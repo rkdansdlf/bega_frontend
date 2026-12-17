@@ -103,7 +103,13 @@ const installHomeDashboardIntercepts = () => {
   }).as('getResponsiveHomeWidgets');
 };
 
+// Home picks its league tabs from the real current date. Pin "today" after the Korean Series
+// start in the fixture so all four tabs render on every run, whatever the calendar says.
+// Fake Date only; timers stay real.
+const responsiveToday = '2026-10-27T12:00:00+09:00';
+
 const visitResponsiveHome = () => {
+  cy.clock(new Date(responsiveToday).getTime(), ['Date']);
   cy.clearCookies();
   cy.clearLocalStorage();
   cy.mockAPI();
@@ -202,6 +208,24 @@ describe('Home secondary panels responsive layout', () => {
             expect(dateChange, 'Home date-change control').to.exist;
             expect(matchPanel, 'Home match panel remains after controls').to.exist;
             const tabsRect = tablist!.getBoundingClientRect();
+            const tabs = Array.from(tablist!.querySelectorAll<HTMLElement>('[role="tab"]'));
+            expect(tabs.map((tab) => tab.textContent?.trim()), 'all four season tabs render')
+              .to.deep.equal(['정규시즌', '포스트시즌', '한국시리즈', '예정경기']);
+            const clippedTabs = tabs.filter((tab) => {
+              const rect = tab.getBoundingClientRect();
+              return rect.left < tabsRect.left - 1 || rect.right > tabsRect.right + 1;
+            }).map((tab) => tab.textContent?.trim());
+            if (font === 16) {
+              // At normal text every tab label is in view; only large text may scroll the row.
+              expect(clippedTabs, 'no season tab is cut off at normal text').to.deep.equal([]);
+            } else if (clippedTabs.length > 0) {
+              // Large text may push tabs out of view, but only inside a row that scrolls.
+              expect(tablist!.scrollWidth, 'cut-off tabs scroll inside the tab list').to.be.greaterThan(tablist!.clientWidth);
+              const selected = tabs.find((tab) => tab.getAttribute('aria-selected') === 'true');
+              const selectedRect = selected!.getBoundingClientRect();
+              expect(selectedRect.left, 'selected tab starts in view').to.be.at.least(tabsRect.left - 1);
+              expect(selectedRect.right, 'selected tab ends in view').to.be.at.most(tabsRect.right + 1);
+            }
             const dateRect = dateControl!.getBoundingClientRect();
             const dateChangeRect = dateChange!.getBoundingClientRect();
             const panelRect = matchPanel!.getBoundingClientRect();

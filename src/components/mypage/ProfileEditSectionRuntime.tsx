@@ -195,7 +195,7 @@ export default function ProfileEditSection({
         </label>
       </div>
       <div className="min-w-0">
-        <h3 className="truncate text-lg font-semibold text-primary">{name}</h3>
+        <h3 className="truncate text-lg font-semibold text-primary dark:text-primary-light">{name}</h3>
         <p className="truncate text-body text-muted-foreground">{email}</p>
       </div>
     </div>

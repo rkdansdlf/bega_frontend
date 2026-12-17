@@ -104,7 +104,7 @@ export default function CheerLivePanel({
   if (resolvedIsLoading) {
     return (
       <section data-testid="cheer-live-panel" className="mx-4 mt-4 animate-skeleton-pulse rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] p-5">
-        <div className="h-5 w-32 rounded bg-[var(--cheer-chip-bg)]" />
+        <div className="h-5 w-32 max-w-full rounded bg-[var(--cheer-chip-bg)]" />
         <div className="mt-5 h-24 rounded-xl bg-[var(--cheer-chip-bg)]" />
         <div className="mt-4 h-11 rounded-full bg-[var(--cheer-chip-bg)]" />
       </section>

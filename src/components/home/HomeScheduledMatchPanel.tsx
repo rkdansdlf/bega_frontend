@@ -269,7 +269,7 @@ export default function HomeScheduledMatchPanel({
             <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-15 font-black text-gray-800 dark:text-white">
               <span className={`${HOME_SCHEDULED_CLOCK_ICON_CLASS} text-primary dark:text-emerald-300`} aria-hidden="true" />
               <span>곧 열리는 경기</span>
-              <span className="text-gray-300 dark:text-white">·</span>
+              <span className="text-gray-300 dark:text-white" aria-hidden="true">·</span>
               <span>{scheduledPrimaryGames.length}건</span>
             </div>
             {firstScheduledPrimaryDate && (
@@ -284,7 +284,7 @@ export default function HomeScheduledMatchPanel({
                 <h4 className="text-caption font-black text-gray-600 dark:text-white">
                   {formatSourceDateLabel(sourceDate)}
                 </h4>
-                <span className="rounded-full bg-gray-100 px-2 py-0.5 text-12 font-black text-gray-500 dark:bg-white/10 dark:text-white">
+                <span className="rounded-full bg-gray-100 px-2 py-0.5 text-12 font-black text-gray-600 dark:bg-white/10 dark:text-white">
                   {groupedGames.length}경기
                 </span>
               </div>

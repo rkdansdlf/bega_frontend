@@ -73,7 +73,9 @@
 @media (max-width: 429px) {
   div.cheer-card-mobile-interactions {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* Two columns only while a column still fits one icon+count button (about 6rem); at 200% text
+       the button is ~135px, so the row falls back to one column instead of pushing past the card. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(6rem, 50% - 1rem)), 1fr));
     justify-items: start;
   }
 }

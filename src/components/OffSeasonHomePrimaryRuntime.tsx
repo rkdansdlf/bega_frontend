@@ -127,7 +127,7 @@ export default function OffSeasonHomePrimaryRuntime({
       <button
         type="button"
         onClick={onNavigateHome}
-        className="group mb-0 flex min-h-11 max-w-full items-center gap-2 rounded-full border-2 border-primary px-4 py-1.5 text-15 text-primary transition-all hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:hover:bg-gray-800 sm:mb-2"
+        className="group mb-0 flex min-h-11 max-w-full items-center gap-2 rounded-full border-2 border-primary px-4 py-1.5 text-15 text-primary transition-all dark:text-primary-light hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:hover:bg-gray-800 sm:mb-2"
         data-testid="offseason-home-back"
       >
         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 transition-all group-hover:scale-110">

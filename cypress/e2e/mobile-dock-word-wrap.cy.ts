@@ -44,7 +44,7 @@ type DockScenario = {
 
 function installSyntheticResponses() {
   const base = new URL(String(Cypress.config('baseUrl')));
-  expect(base.hostname).to.eq('127.0.0.1');
+  expect(['127.0.0.1', 'localhost', 'host.docker.internal']).to.include(base.hostname);
 
   cy.intercept({ url: '**', middleware: true }, (request) => {
     if (new URL(request.url).origin !== base.origin) {

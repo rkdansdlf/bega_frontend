@@ -310,7 +310,7 @@ export default function CheerDetail({
                                     </div>
                                 </div>
                                 <div className="h-32 animate-skeleton-pulse rounded-22 bg-[var(--cheer-chip-bg)]" />
-                                <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_196px]">
+                                <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_196px]">
                                     <div className="h-64 animate-skeleton-pulse rounded-22 bg-[var(--cheer-chip-bg)]" />
                                     <div className="h-40 animate-skeleton-pulse rounded-18 bg-[var(--cheer-chip-bg)]" />
                                 </div>

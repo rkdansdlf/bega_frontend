@@ -318,7 +318,7 @@ export default function CheerDetailArticleRuntime({
         >
             <div className="absolute inset-x-0 top-0 h-1.5" style={{ backgroundColor: detailAccent }} />
 
-            <div className="relative px-4 py-4 sm:px-5 sm:py-5 lg:px-6 lg:py-6">
+            <div className="relative px-[16px] py-4 sm:px-5 sm:py-5 lg:px-6 lg:py-6">
                 <div className="flex flex-col gap-4">
                     <div className="flex items-start justify-between gap-4">
                         <div className="min-w-0">
@@ -499,10 +499,10 @@ export default function CheerDetailArticleRuntime({
                         </Suspense>
                     ) : null}
 
-                    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_196px]">
+                    <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_196px]">
                         <div className="min-w-0">
                             <div
-                                className="rounded-22 border bg-[var(--cheer-sub-card)] p-4 shadow-sm sm:p-5"
+                                className="rounded-22 border bg-[var(--cheer-sub-card)] px-[16px] py-4 shadow-sm sm:p-5"
                                 style={primaryBorderStyle}
                             >
                                 {isSimpleRepost && selectedPost.originalDeleted && originalEmbeddedPost ? (
