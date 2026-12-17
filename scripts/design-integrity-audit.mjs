@@ -52,7 +52,54 @@ export const JOURNEYS = [
     start: '/messages',
     steps: [{ label: 'open thread', run: (page) => page.goto(new URL('/messages/@testuser', page.url()).toString(), { waitUntil: 'commit' }) }],
   },
+  // Click states found by the exploratory click sweep (docs §12-10). Each failed
+  // on the code before its fix. `font` is the root font size in px (32 = 200% text).
+  {
+    name: 'cheer feed clicks at 200% text',
+    width: 320,
+    font: 32,
+    start: '/cheer',
+    steps: [
+      { label: 'open repost menu', run: (page) => page.locator('[aria-label^="리포스트 (현재"]').first().click() },
+      { label: 'close repost menu', run: (page) => page.keyboard.press('Escape') },
+      { label: 'hover image attach', run: (page) => page.locator('[aria-label="이미지 첨부"]').first().hover() },
+      { label: 'click live tab', run: (page) => page.locator('button[aria-pressed]').filter({ hasText: /^라이브$/ }).first().click() },
+    ],
+  },
+  {
+    name: 'cheer detail stats at 200% text',
+    width: 320,
+    font: 32,
+    start: '/cheer/1',
+    steps: [{ label: 'toggle stats', run: (page) => page.locator('[aria-label="응원 현황 토글"]').first().click() }],
+  },
+  {
+    name: 'mypage settings at 200% text',
+    width: 320,
+    font: 32,
+    start: '/mypage',
+    steps: [{ label: 'open settings', run: (page) => page.locator('button, [role="tab"]').filter({ hasText: /^설정$/ }).first().click() }],
+  },
+  {
+    name: 'mypage settings tabs on a phone',
+    width: 390,
+    start: '/mypage',
+    steps: [{ label: 'open settings', run: (page) => page.locator('button, [role="tab"]').filter({ hasText: /^설정$/ }).first().click() }],
+  },
+  {
+    name: 'mate chat at 200% text',
+    width: 320,
+    font: 32,
+    start: '/mate/1',
+    steps: [{ label: 'ask host', run: (page) => page.locator('button').filter({ hasText: '호스트에게 문의' }).first().click() }],
+  },
 ];
+
+const setRootFont = async (page, font) => {
+  if (!font || font === 16) return;
+  await page.evaluate((px) => { document.documentElement.style.fontSize = `${px}px`; }, font);
+  await page.waitForTimeout(300);
+};
 
 export const loadContract = (file = CONTRACT_PATH) => JSON.parse(readFileSync(file, 'utf8'));
 
@@ -174,6 +221,8 @@ export const runDesignIntegrityAudit = async ({
         try {
           await page.goto(new URL(journey.start, baseUrl).toString(), { waitUntil: 'commit' });
           await settle(page);
+          await waitForTransientLoading(page);
+          await setRootFont(page, journey.font);
           for (const step of journey.steps ?? []) {
             await step.run(page);
             await settle(page);

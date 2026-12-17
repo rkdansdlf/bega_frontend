@@ -195,8 +195,8 @@ export default function CheerDetailContent({
                     </div>
                     <div className="h-9 w-9 rounded-full bg-[var(--cheer-chip-bg)]" />
                 </div>
-                <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_196px]">
-                    <div className="rounded-22 border bg-[var(--cheer-sub-card)] p-4 shadow-sm sm:p-5" style={primaryBorderStyle}>
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_196px]">
+                    <div className="rounded-22 border bg-[var(--cheer-sub-card)] px-[16px] py-4 shadow-sm sm:p-5" style={primaryBorderStyle}>
                         <div className="animate-skeleton-pulse space-y-3">
                             <div className="h-4 w-5/6 rounded bg-[var(--cheer-chip-bg)]" />
                             <div className="h-4 w-full rounded bg-[var(--cheer-chip-bg)]" />

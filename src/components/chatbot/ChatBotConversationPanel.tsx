@@ -121,7 +121,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
                 </span>
               )}
               {message.cached && (
-                <span className="inline-flex items-center gap-0.5 rounded-full border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-15 font-semibold text-amber-600 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-400">
+                <span className="inline-flex items-center gap-0.5 rounded-full border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-15 font-semibold text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-400">
                   <ChatBotZapIcon className="h-3 w-3" />
                   빠른 응답
                 </span>
@@ -132,7 +132,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
                   즐겨찾기
                 </span>
               )}
-              <p className="m-0 text-body text-gray-500 dark:text-white">
+              <p className="m-0 text-body text-gray-600 dark:text-white">
                 {message.timestamp.toLocaleTimeString('ko-KR', {
                   hour: '2-digit',
                   minute: '2-digit',

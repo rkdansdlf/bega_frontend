@@ -215,7 +215,7 @@ export default function MateChatViewRuntime({
             variant="ghost"
             size="touch"
             onClick={onNavigateBack}
-            className="mb-2 -ml-2 text-gray-700 hover:text-gray-900 dark:text-white dark:hover:text-white"
+            className="mb-2 -ml-[8px] text-gray-700 hover:text-gray-900 dark:text-white dark:hover:text-white"
           >
             <MateChevronLeftIcon className="mr-2 h-4 w-4" />
             뒤로
