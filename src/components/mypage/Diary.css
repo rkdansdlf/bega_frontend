@@ -32,7 +32,8 @@
 .mypage-season-root .diary-green-surface .text-gray-600,
 .mypage-season-root .diary-green-surface .text-gray-300,
 .mypage-season-root .diary-green-surface .text-gray-400 {
-  color: var(--mp-fg-muted) !important;
+  /* The diary editor sits on --mp-surface-hi (#eef1f4), where --mp-fg-muted is only 4.20:1. */
+  color: var(--mp-fg-muted-strong, var(--mp-fg-muted)) !important;
 }
 
 .mypage-season-root .diary-green-surface .text-primary,

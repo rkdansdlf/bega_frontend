@@ -2,6 +2,7 @@ import { type ReactNode } from 'react';
 
 import { XIcon } from '../icons/StadiumGuideIcons';
 import { STADIUM_SEATMAP_DARK_COLORS } from './seatMapTheme';
+import { getDarkModeAccentText, getLightModeAccentText } from '../../utils/teamColors';
 
 interface SeatMapTemplateShellProps {
   mode: 'light' | 'dark';
@@ -63,6 +64,11 @@ export function SeatMapTemplateShell({
   fullscreenSubtitle,
 }: SeatMapTemplateShellProps) {
   const isDark = mode === 'dark';
+  // Team colours are brand hues, not text colours: Jamsil green was 2.29:1 on the dark panel and
+  // Daejeon orange 2.88:1 on white. Keep the hue, but reach 4.5:1 against the panel in each theme.
+  const subtitleColor = isDark
+    ? getDarkModeAccentText(titleAccentColor, '#0D1A14')
+    : getLightModeAccentText(titleAccentColor, '#FFFFFF');
   const resolvedMobileSecondaryPanel = mobileSecondaryPanel ?? mobileSidePanel;
   const resolvedDesktopPanel = (desktopSecondaryPanel || desktopSidePanel) ? (
     <div className="space-y-3">
@@ -109,7 +115,7 @@ export function SeatMapTemplateShell({
         </span>
         <span
           className="min-w-0 max-w-[50%] line-clamp-3 break-words text-right [overflow-wrap:anywhere] text-11 font-semibold"
-          style={{ color: titleAccentColor }}
+          style={{ color: subtitleColor }}
           title={subtitle}
         >
           {subtitle}
