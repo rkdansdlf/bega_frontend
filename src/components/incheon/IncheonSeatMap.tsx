@@ -146,7 +146,7 @@ function IncheonOperatorGuideRow({
 }) {
   return (
     <div data-testid={testId} className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-      <div className="mb-1 text-10 font-black uppercase tracking-widest text-slate-400">
+      <div className="mb-1 text-10 font-black text-slate-500 dark:text-slate-400">
         {label}
       </div>
       <div className="break-words text-12 font-bold leading-relaxed text-slate-700 dark:text-white">
@@ -364,7 +364,7 @@ function IncheonCompareTray({
 
       {recentBlocks.length > 0 && (
         <div className="mt-3 border-t border-slate-100 pt-3 dark:border-slate-800">
-          <div className="mb-2 text-10 font-black uppercase tracking-widest text-slate-400">최근 선택</div>
+          <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">최근 선택</div>
           <div className="flex gap-1.5 overflow-x-auto pb-1">
             {recentBlocks.map((block) => {
               const cat = INCHEON_CATEGORIES[block.category];
@@ -487,7 +487,7 @@ function IncheonFirstVisitGuide({
                 type="button"
                 data-testid={`incheon-guide-result-${block.id}`}
                 onClick={() => onSelectBlock(block)}
-                className="shrink-0 cursor-pointer rounded-xl border px-3 py-2 text-left transition-all hover:-translate-y-0.5 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700"
+                className="shrink-0 cursor-pointer rounded-xl border px-3 py-2 text-left transition-all hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700"
                 style={{
                   borderColor: accent ? `${accent}66` : undefined,
                   background: isDark ? '#000000' : '#f8fafc',

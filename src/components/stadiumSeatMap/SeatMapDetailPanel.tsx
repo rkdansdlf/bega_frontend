@@ -189,7 +189,7 @@ export function SeatMapDetailPanel<TSection>({
       {extraMeta?.(section, accent)}
 
       <div className="border-t border-slate-100 px-5 py-4 dark:border-slate-800" style={{ borderColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.border : undefined }}>
-        <div className="mb-2 text-10 font-black uppercase tracking-widest text-slate-400">
+        <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">
           {copy?.officialBlocksTitle ?? '공식 블록 묶음'}
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -234,7 +234,7 @@ export function SeatMapDetailPanel<TSection>({
 
       <div className="border-t border-slate-100 px-5 py-4 dark:border-slate-800" style={{ borderColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.border : undefined }}>
         <div className="mb-3">
-          <div className="text-10 font-black uppercase tracking-widest text-slate-400">
+          <div className="text-10 font-black text-slate-500 dark:text-slate-400">
             {copy?.galleryTitle ?? '실제 시야 사진'}
           </div>
           <p className="mt-1 text-12 font-semibold text-slate-500 dark:text-white" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.muted : undefined }}>

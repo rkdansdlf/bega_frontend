@@ -240,7 +240,7 @@ export default function CheerDetailArticleRuntime({
     const repostedAtLabel = isRepost ? detailDateFormatter.format(new Date(selectedPost.createdAt)) : null;
     const embeddedPostFallback = (
         <div
-            className="rounded-20 border p-3.5 backdrop-blur-sm transition-colors dark:border-white/10 dark:bg-white/[0.03] sm:p-4"
+            className="rounded-20 border p-3.5 transition-colors dark:border-white/10 dark:bg-white/[0.03] sm:p-4"
             style={{
                 ...primaryBorderStyle,
                 ...surfaceTintStyle,
@@ -288,7 +288,7 @@ export default function CheerDetailArticleRuntime({
     const statsAsideFallback = (
         <aside>
             <div
-                className="rounded-2xl border bg-white/85 p-2.5 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-slate-900/80"
+                className="rounded-2xl border bg-white/85 p-2.5 shadow-sm dark:border-white/10 dark:bg-slate-900/80"
                 style={primaryBorderStyle}
                 aria-busy="true"
                 aria-label="응원 현황 불러오는 중"
@@ -332,7 +332,7 @@ export default function CheerDetailArticleRuntime({
                                 >
                                     <ArrowLeftIcon className="h-5 w-5" />
                                 </button>
-                                    <span className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-15 font-bold backdrop-blur-sm sm:px-2 sm:py-0.5 sm:text-15 dark:border-white/10" style={readableSoftBadgeStyle}>
+                                    <span className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-15 font-bold sm:px-2 sm:py-0.5 sm:text-15 dark:border-white/10" style={readableSoftBadgeStyle}>
                                     <MegaphoneIcon className="h-3 w-3" />
                                     {teamName}
                                 </span>
@@ -502,7 +502,7 @@ export default function CheerDetailArticleRuntime({
                     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_196px]">
                         <div className="min-w-0">
                             <div
-                                className="rounded-22 border bg-[var(--cheer-sub-card)] p-4 shadow-sm backdrop-blur-sm sm:p-5"
+                                className="rounded-22 border bg-[var(--cheer-sub-card)] p-4 shadow-sm sm:p-5"
                                 style={primaryBorderStyle}
                             >
                                 {isSimpleRepost && selectedPost.originalDeleted && originalEmbeddedPost ? (
@@ -535,7 +535,7 @@ export default function CheerDetailArticleRuntime({
                                                 className="mt-4 flex items-start justify-between gap-3 rounded-18 border border-sky-200 bg-sky-50/80 px-3.5 py-3 text-left text-sky-800 transition-colors hover:bg-sky-100 dark:border-sky-500/20 dark:bg-sky-500/10 dark:text-sky-200 dark:hover:bg-sky-500/15"
                                             >
                                                 <div className="min-w-0">
-                                                    <p className="text-body font-bold uppercase tracking-[0.22em] text-sky-600 dark:text-sky-300">출처</p>
+                                                    <p className="text-body font-bold text-sky-600 dark:text-sky-300">출처</p>
                                                     <p className="mt-1 truncate text-body font-bold">{safeSourceUrl}</p>
                                                     <p className="mt-1 text-body font-bold text-sky-700/80 dark:text-sky-200/80">
                                                         {sourceInfo?.author || '작성자 미상'}

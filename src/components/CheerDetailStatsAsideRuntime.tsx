@@ -29,7 +29,7 @@ export default function CheerDetailStatsAsideRuntime({
     return (
         <aside>
             <div
-                className="rounded-2xl border bg-[var(--cheer-sub-card)] p-2.5 shadow-sm backdrop-blur-sm"
+                className="rounded-2xl border bg-[var(--cheer-sub-card)] p-2.5 shadow-sm"
                 style={primaryBorderStyle}
             >
                 <button
