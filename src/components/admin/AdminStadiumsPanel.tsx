@@ -258,7 +258,7 @@ export function AdminStadiumsPanel({
                       {place.rating != null ? (
                         <span className="inline-flex items-center gap-1 text-caption font-semibold text-amber-400">
                           {place.rating.toFixed(1)}
-                          <span className="text-amber-500/60">★</span>
+                          <span className="text-amber-400">★</span>
                         </span>
                       ) : (
                         <span className="text-slate-600">-</span>

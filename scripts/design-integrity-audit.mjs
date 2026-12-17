@@ -96,6 +96,41 @@ export const JOURNEYS = [
     steps: [{ label: 'open public menu', run: (page) => page.locator('[aria-label="응원석"]').first().hover() }],
   },
   {
+    // The manual match form (shown when the match list is empty or fails) grew past the screen at
+    // 320px/200%: its grid had an implicit auto column, sized by the longest <option> (docs §12-14).
+    // The dev-only fixture button fills the ticket step so "다음" reaches the match step.
+    name: 'mate create manual match at 200% text',
+    width: 320,
+    font: 32,
+    start: '/mate/create',
+    steps: [
+      { label: 'fill ticket fixture', run: (page) => page.locator('button').filter({ hasText: '(테스트 데이터로 채우기)' }).first().click() },
+      { label: 'next to match step', run: (page) => page.locator('button').filter({ hasText: /^다음/ }).first().click() },
+    ],
+  },
+  {
+    // The dialog renders in a portal outside the dark-only admin console: its panel stayed bg-white
+    // under dark inputs and slate-400 labels (2.56:1), and its submit was off-palette emerald (docs §12-14).
+    name: 'admin stove league add dialog',
+    width: 390,
+    start: '/admin',
+    steps: [
+      { label: 'open stove league', run: (page) => page.locator('button, [role="tab"]').filter({ hasText: '스토브리그' }).first().click() },
+      { label: 'open add dialog', run: (page) => page.locator('button').filter({ hasText: '이동 추가' }).first().click() },
+    ],
+  },
+  {
+    // Quoting a cheer shows the original as an embedded card; its avatar initial and handle were
+    // below 4.5:1 on the card's hover background (docs §12-14).
+    name: 'cheer quote preview',
+    width: 390,
+    start: '/profile/@testuser',
+    steps: [
+      { label: 'open repost menu', run: (page) => page.locator('[aria-label^="리포스트 (현재"]').first().click() },
+      { label: 'choose quote', run: (page) => page.locator('button, [role="menuitem"]').filter({ hasText: '인용하기' }).first().click() },
+    ],
+  },
+  {
     name: 'mate chat at 200% text',
     width: 320,
     font: 32,

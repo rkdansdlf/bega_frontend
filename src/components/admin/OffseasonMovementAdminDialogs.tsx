@@ -19,9 +19,9 @@ const TEAM_OPTIONS = FRANCHISE_TEAM_IDS.map((code) => ({
 }));
 
 const adminDialogSelectClassName =
-  'min-h-11 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 text-base text-slate-100 transition-colors focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500 disabled:cursor-not-allowed disabled:opacity-60';
+  'min-h-11 w-full rounded-lg border border-slate-700 bg-slate-900 px-3 text-base text-slate-100 transition-colors focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 disabled:cursor-not-allowed disabled:opacity-60';
 
-const adminDialogControlClassName = 'min-h-11 min-w-11 text-base';
+const adminDialogControlClassName = 'min-h-11 min-w-11 text-base placeholder:text-slate-400';
 
 const adminOffseasonCloseTouchStyle = `
 [data-testid="admin-offseason-dialog"] button[aria-label="닫기"],
@@ -155,7 +155,7 @@ export default function OffseasonMovementAdminDialogs({
         title={editingMovement ? '스토브리그 이동 수정' : '스토브리그 이동 추가'}
         description="`summary`는 목록에, `details`는 상세 패널 원문 메모에 노출됩니다."
         contentTestId="admin-offseason-dialog"
-        className="sm:max-w-4xl border-slate-800 bg-slate-950 text-slate-100"
+        className="dark sm:max-w-4xl border-slate-800 bg-slate-950 text-slate-100"
         bodyClassName="max-h-[70vh] overflow-y-auto p-5"
         footer={(
           <>
@@ -169,7 +169,7 @@ export default function OffseasonMovementAdminDialogs({
             >
               취소
             </Button>
-            <Button type="button" data-testid="admin-offseason-dialog-submit" data-vqa-min-touch="44" onClick={onSubmit} disabled={submitting} className={`${adminDialogControlClassName} sm:min-h-11 bg-emerald-500 text-slate-950 hover:bg-emerald-400`}>
+            <Button type="button" data-testid="admin-offseason-dialog-submit" data-vqa-min-touch="44" onClick={onSubmit} disabled={submitting} className={`${adminDialogControlClassName} sm:min-h-11 bg-amber-500 text-slate-950 hover:bg-amber-400`}>
               {submitting ? (
                 <>
                   <AdminRefreshIcon className="mr-2 h-4 w-4 animate-spin" />
@@ -405,7 +405,7 @@ export default function OffseasonMovementAdminDialogs({
             : '선택한 이동 정보를 삭제합니다.'
         }
         contentTestId="admin-offseason-delete-dialog"
-        className="sm:max-w-md border-slate-800 bg-slate-950 text-slate-100"
+        className="dark sm:max-w-md border-slate-800 bg-slate-950 text-slate-100"
         footer={(
           <>
             <Button

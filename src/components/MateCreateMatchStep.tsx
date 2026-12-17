@@ -137,7 +137,7 @@ export default function MateCreateMatchStep({
                     ? '경기 정보를 직접 입력해 진행할 수 있습니다.'
                     : '경기 목록 조회 결과가 없습니다. 수동 입력으로 계속 진행할 수 있습니다.'}
                 </div>
-                <div className="grid gap-3 md:grid-cols-2">
+                <div className="grid grid-cols-[minmax(0,1fr)] gap-3 md:grid-cols-[repeat(2,minmax(0,1fr))]">
                   <div className="space-y-1">
                     <FieldLabel htmlFor="manualGameTime">경기 시간</FieldLabel>
                     <Input
