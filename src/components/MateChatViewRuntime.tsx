@@ -300,7 +300,7 @@ export default function MateChatViewRuntime({
                       data-testid="mate-chat-view-detail"
                       variant="outline"
                       size="touch"
-                      className="w-full justify-center border-primary text-primary hover:bg-primary/10 sm:w-auto"
+                      className="w-full justify-center border-primary text-primary hover:bg-primary/10 dark:text-primary-light sm:w-auto"
                       onClick={onNavigateDetail}
                     >
                       상세 보기
