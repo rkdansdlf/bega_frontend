@@ -26,7 +26,7 @@ import { CHEER_POST_TYPE_BADGES } from './cheerPostTypeBadges';
 import {
     DEFAULT_BRAND_COLOR,
     getDarkModeAccentText,
-    getReadableAccent,
+    getLightModeAccentText,
     normalizeHexColor,
 } from '../utils/teamColors';
 import './CheerCard.mobile.css';
@@ -111,7 +111,8 @@ function CheerCardComponent({ post, isHotItem = false, teamColor }: CheerCardPro
         const normalized = normalizeHexColor(teamColor, DEFAULT_BRAND_COLOR);
         return resolvedTheme === 'dark'
             ? getDarkModeAccentText(normalized)
-            : getReadableAccent(normalized);
+            // Hashtags sit on the white card: keep the team hue but reach 4.5:1 (raw Hanwha orange was 2.88:1).
+            : getLightModeAccentText(normalized, '#FFFFFF');
     }, [teamColor, resolvedTheme]);
 
     const handleTagClick = useCallback((tag: string) => {

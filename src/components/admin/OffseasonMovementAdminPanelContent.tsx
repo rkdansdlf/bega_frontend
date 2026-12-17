@@ -458,7 +458,7 @@ export default function OffseasonMovementAdminPanelContent({
               onClick={onRefresh}
               data-testid="admin-offseason-refresh"
               disabled={loading}
-              className={cn(adminMobileControlClassName, 'min-w-0 max-w-full flex-col sm:flex-row px-2 has-[>svg]:px-2 sm:px-3 sm:has-[>svg]:px-3 whitespace-normal [overflow-wrap:anywhere] bg-emerald-500 text-slate-950 hover:bg-emerald-400')}
+              className={cn(adminMobileControlClassName, 'min-w-0 max-w-full flex-col sm:flex-row px-2 has-[>svg]:px-2 sm:px-3 sm:has-[>svg]:px-3 whitespace-normal [overflow-wrap:anywhere] bg-amber-500 text-slate-950 hover:bg-amber-400')}
             >
               <AdminRefreshIcon className={`mr-0 h-4 w-4 shrink-0 sm:mr-2 ${loading ? 'animate-spin' : ''}`} />
               새로고침
@@ -608,7 +608,7 @@ export default function OffseasonMovementAdminPanelContent({
               type="button"
               data-testid="admin-offseason-open-create"
               onClick={handleOpenCreateDialog}
-              className={cn(adminMobileControlClassName, 'bg-emerald-500 text-slate-950 shadow-sm hover:bg-emerald-400')}
+              className={cn(adminMobileControlClassName, 'bg-amber-500 text-slate-950 shadow-sm hover:bg-amber-400')}
             >
               <AdminPlusIcon className="mr-2 h-4 w-4" />
               이동 추가

@@ -144,12 +144,12 @@ export default function CommentModal({
                     <div className="flex items-center gap-1.5 mb-1">
                         <span className="font-bold text-body dark:text-white">{post.author}</span>
                         <span className="text-body text-[#536471] dark:text-white">@{post.authorHandle || post.author}</span>
-                        <span className="text-[#536471]">·</span>
+                        <span className="text-[#536471]" aria-hidden="true">·</span>
                         <span className="text-body text-[#536471] dark:text-white">{post.timeAgo}</span>
                     </div>
                     <p className="text-body text-[#0f1419] dark:text-white line-clamp-3 mb-2">{post.content}</p>
-                    <div className="text-body text-[#536471]">
-                        <span className="text-indigo-500 font-semibold">@{post.authorHandle || post.author}</span> 님에게 댓글 남기는 중
+                    <div className="text-body text-[#536471] dark:text-slate-300">
+                        <span className="text-indigo-500 font-semibold dark:text-indigo-300">@{post.authorHandle || post.author}</span> 님에게 댓글 남기는 중
                     </div>
                 </div>
             </div>

@@ -6988,8 +6988,8 @@
       "disposition": "unresolved",
       "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
       "owner": "frontend/design-system",
-      "count": 8,
-      "sourceCount": 8
+      "count": 9,
+      "sourceCount": 9
     },
     {
       "file": "src/components/mypage/MyPageSeason.css",
@@ -14078,6 +14078,46 @@
       "count": 1,
       "disposition": "unresolved",
       "reason": "Fixed px on purpose: rem padding doubles at 200% text and left the notification title clipped at 320px/32px (notification-responsive-visual 55/57 after main 4d1eef0; 57/57 restored). Restored 2026-12-16. Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/CheerDetailArticleRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[16px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem padding/offset doubles at 200% text. Cheer detail: page, article and card paddings (3 x 32px) left a 126px body and the stats aside overflowed and was clipped at 320px; mate chat back button -ml-2 pushed it 4px off-screen. Found by the click sweep 2026-12-17. Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/CheerDetailContent.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[16px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem padding/offset doubles at 200% text. Cheer detail: page, article and card paddings (3 x 32px) left a 126px body and the stats aside overflowed and was clipped at 320px; mate chat back button -ml-2 pushed it 4px off-screen. Found by the click sweep 2026-12-17. Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/MateChatViewRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "-ml-[8px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem padding/offset doubles at 200% text. Cheer detail: page, article and card paddings (3 x 32px) left a 126px body and the stats aside overflowed and was clipped at 320px; mate chat back button -ml-2 pushed it 4px off-screen. Found by the click sweep 2026-12-17. Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/mypage/MyPageSeason.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "padding-inline:6px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: on phones the three settings tabs share one row; rem padding doubles at 200% text and clipped the last tab (차단 관리), and an 8px icon gap wrapped only \"내 정보 수정\" at 390px so its label sat 10px lower than the others. Found by the click sweep 2026-12-17. Replace only with a px-based token.",
       "owner": "frontend/design-system",
       "sourceCount": 1
     }
