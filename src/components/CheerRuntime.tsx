@@ -79,7 +79,7 @@ const CheerFeedTabs = memo(function CheerFeedTabs({
     // pushing the page sideways — see the RWD board's component guidance.
     return (
         <nav className="flex items-center overflow-x-auto border-b border-border/70 bg-white/80 px-4 py-1 dark:border-border dark:bg-card">
-            <div className="flex shrink-0 items-center gap-0.5 rounded-full bg-[var(--cheer-panel-bg)] p-0.5">
+            <div className="flex min-w-full shrink-0 items-center gap-0.5 rounded-full bg-[var(--cheer-panel-bg)] p-0.5">
                 {tabs.map((tab) => {
                     const isActive = selectedTab === tab.key;
                     return (
@@ -87,13 +87,14 @@ const CheerFeedTabs = memo(function CheerFeedTabs({
                             key={tab.key}
                             type="button"
                             data-testid={`cheer-tab-${tab.key}`}
+                            aria-pressed={isActive}
                             onClick={() => {
                                 setSelectedTab(tab.key);
                                 onTabChange(tab.key);
                             }}
-                            className={`relative flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 py-0 text-caption font-bold transition-all duration-200 sm:px-3.5 sm:text-15 ${isActive
+                            className={`relative flex min-h-11 min-w-11 flex-1 items-center justify-center whitespace-nowrap rounded-full px-3 py-0 text-caption font-bold transition-all duration-200 sm:px-3.5 sm:text-15 ${isActive
                                     ? 'bg-[var(--cheer-seg-on)] shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
-                                    : 'text-slate-500 hover:bg-white/70 hover:text-slate-900 dark:text-white dark:hover:bg-input/50 dark:hover:text-white active:scale-[0.98]'
+                                    : 'text-slate-600 hover:bg-white/70 hover:text-slate-900 dark:text-white dark:hover:bg-input/50 dark:hover:text-white active:scale-[0.98]'
                             }`}
                             style={isActive ? { color: activeAccentText } : undefined}
                         >
@@ -511,7 +512,7 @@ export default function CheerRuntime({
                             <button
                                 type="button"
                                 onClick={handleWriteClick}
-                                className="mt-4 flex h-[46px] w-[46px] items-center justify-center self-center rounded-full text-18 font-bold text-white shadow-lg transition-transform hover:scale-[1.02] active:scale-[0.98] xl:h-12 xl:w-full xl:justify-start xl:gap-3 xl:self-auto xl:rounded-xl xl:px-4"
+                                className="mt-4 flex h-[46px] w-[46px] items-center justify-center self-center rounded-full text-18 font-bold text-white shadow-lg transition-transform active:scale-[0.98] xl:h-12 xl:w-full xl:justify-start xl:gap-3 xl:self-auto xl:rounded-xl xl:px-4"
                                 style={{ backgroundColor: teamAccent }}
                                 aria-label="게시하기"
                             >
