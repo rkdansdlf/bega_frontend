@@ -10914,25 +10914,23 @@
           "values": [
             "single"
           ],
-          "reason": "The navigation has fixed local labels and only varies by active destination, session path, accent, and chatbot affordance.",
+          "reason": "The bottom bar varies with the current Cheer page and team accent.",
           "owner": "frontend-cheer",
           "testEvidence": "src/visual-qa/stateAdapters.test.ts#cheer-mobile-bottom-nav"
         },
         "permissions": {
-          "values": [
-            "anonymous",
-            "user"
-          ],
-          "reason": "Anonymous users receive the login redirect profile path while authenticated users receive the mypage path.",
-          "owner": "frontend-cheer",
-          "testEvidence": "src/components/CheerMobileBottomNav.tsx"
+          "notApplicable": {
+            "reason": "The page owns sign-in and write authorization.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/CheerRuntime.tsx"
+          }
         },
         "interactions": {
           "values": [
             "default",
             "click"
           ],
-          "reason": "Every navigation item and optional chatbot control is a mobile touch target owned by this component.",
+          "reason": "The bar provides touch targets for Home, write, the other Cheer page, and the full menu.",
           "owner": "frontend-cheer",
           "testEvidence": "src/visual-qa/stateAdapters.test.ts#cheer-mobile-bottom-nav"
         },
@@ -10950,21 +10948,9 @@
             "name": "active",
             "values": [
               "bookmarks",
-              "home",
-              "profile",
               "team"
             ],
-            "reason": "Each production destination has an independent active treatment.",
-            "owner": "frontend-cheer",
-            "testEvidence": "src/components/CheerMobileBottomNav.tsx"
-          },
-          {
-            "name": "chatbot",
-            "values": [
-              "off",
-              "on"
-            ],
-            "reason": "The optional chatbot slot changes the grid density and exposes an additional touch target.",
+            "reason": "The feed links to saved posts. Saved posts link back to the feed.",
             "owner": "frontend-cheer",
             "testEvidence": "src/components/CheerMobileBottomNav.tsx"
           },
@@ -10974,7 +10960,7 @@
               "green",
               "navy"
             ],
-            "reason": "The write action and active labels use the owning team's accent and contrast treatment.",
+            "reason": "The write icon uses the owning team accent.",
             "owner": "frontend-cheer",
             "testEvidence": "src/components/CheerMobileBottomNav.tsx"
           },
@@ -11000,7 +10986,10 @@
             },
             {
               "id": "team",
-              "selector": "[data-testid=\"cheer-bottom-nav-team\"]"
+              "selector": "[data-testid=\"cheer-bottom-nav-team\"]",
+              "when": {
+                "variant.active": "bookmarks"
+              }
             },
             {
               "id": "write",
@@ -11008,21 +10997,17 @@
             },
             {
               "id": "bookmarks",
-              "selector": "[data-testid=\"cheer-bottom-nav-bookmarks\"]"
-            },
-            {
-              "id": "profile",
-              "selector": "[data-testid=\"cheer-bottom-nav-profile\"]"
-            },
-            {
-              "id": "chatbot",
-              "selector": "[data-testid=\"cheer-bottom-nav-chatbot\"]",
+              "selector": "[data-testid=\"cheer-bottom-nav-bookmarks\"]",
               "when": {
-                "variant.chatbot": "on"
+                "variant.active": "team"
               }
+            },
+            {
+              "id": "menu",
+              "selector": "[data-testid=\"mobile-page-actions-menu\"]"
             }
           ],
-          "reason": "Each bottom navigation item has a production test ID and the chatbot target only exists when the optional slot is mounted.",
+          "reason": "Each available bottom action has a stable selector.",
           "owner": "frontend-cheer",
           "testEvidence": "src/visual-qa/stateAdapters.test.ts#cheer-mobile-bottom-nav"
         }
@@ -40595,6 +40580,56 @@
       ]
     },
     {
+      "id": "src/components/MateGuestMobileActions.tsx#MateGuestMobileActions",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/MatePage.tsx#MatePage:variant.phase=logged-out|variant.theme=light",
+          "state:src/components/MatePage.tsx#MatePage:variant.phase=logged-out|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The guest action bar is mounted by the MatePage logged-out scenarios and holds no data, permission or system state of its own.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/MatePage.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted action bar does not make an independent authorization decision.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/MatePage.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership stays with the component test or cypress spec named as evidence.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/MatePage.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted action bar performs no independent transport request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/MatePage.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct host scenarios.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/MatePage.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/MateGuestSampleList.tsx#MateGuestSampleList",
       "status": "registered",
       "renderAccess": "module-export",
@@ -43842,6 +43877,56 @@
       "constraints": []
     },
     {
+      "id": "src/components/MatePage.tsx#MateGuestMobileActions",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/MatePage.tsx#MatePage:variant.phase=logged-out|variant.theme=light",
+          "state:src/components/MatePage.tsx#MatePage:variant.phase=logged-out|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The lazy guest action wrapper is mounted by the MatePage logged-out scenarios; its content is owned by MateGuestMobileActions.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/MatePage.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted action bar does not make an independent authorization decision.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/MatePage.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership stays with the component test or cypress spec named as evidence.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/MatePage.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted action bar performs no independent transport request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/MatePage.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct host scenarios.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/MatePage.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/MatePage.tsx#MateGuestSampleList",
       "status": "registered",
       "renderAccess": "hosted",
@@ -46737,6 +46822,56 @@
           "reason": "The text helper only formats mobile navigation labels; responsive rendering and keyboard interactions are owned by the two navbar shells.",
           "owner": "frontend-platform",
           "testEvidence": "src/visual-qa/stateAdapters.test.ts#navbar-shell-adapter (variants)"
+        }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/MobilePageActions.tsx#MobilePageActions",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/CheerMobileBottomNav.tsx#CheerMobileBottomNav:data=single|interactions=default|variant.active=team|variant.team=green|variant.theme=light",
+          "state:src/components/CheerMobileBottomNav.tsx#CheerMobileBottomNav:data=single|interactions=default|variant.active=team|variant.team=green|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The shared bottom action bar is mounted by the registered CheerMobileBottomNav scenarios; its menu-open and link states stay covered by the component test.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/MobilePageActions.test.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted action bar does not make an independent authorization decision.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/MobilePageActions.test.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership stays with the component test or cypress spec named as evidence.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/MobilePageActions.test.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted action bar performs no independent transport request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/MobilePageActions.test.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct host scenarios.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/MobilePageActions.test.tsx"
         }
       },
       "constraints": []
@@ -52890,6 +53025,177 @@
           }
         ]
       },
+      "constraints": []
+    },
+    {
+      "id": "src/components/prediction/PredictionMobileScheduleActions.tsx#PredictionMobileScheduleActions",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "prediction.mobile-schedule-actions"
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The surface uses both supported color themes.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        ]
+      },
+      "interactionPlans": {},
+      "constraints": []
+    },
+    {
+      "id": "src/components/prediction/PredictionRuntime.tsx#PredictionMobileScheduleActions",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/prediction/PredictionMobileScheduleActions.tsx#PredictionMobileScheduleActions:variant.theme=light",
+          "state:src/components/prediction/PredictionMobileScheduleActions.tsx#PredictionMobileScheduleActions:variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Both color themes are covered by the directly rendered action bar.",
+          "owner": "frontend-prediction",
+          "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+        }
+      },
+      "interactionPlans": {},
+      "constraints": []
+    },
+    {
+      "id": "src/components/prediction/PredictionRuntime.tsx#PredictionSectionLoading",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "prediction.section-loading"
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The fixture renders the production surface with local route state and no game or account data.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "section",
+            "values": [
+              "match",
+              "ranking"
+            ],
+            "reason": "Match and ranking have different loading labels.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          },
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The surface uses both supported color themes.",
+            "owner": "frontend-prediction",
+            "testEvidence": "cypress/e2e/prediction-mobile-smoke.cy.ts"
+          }
+        ]
+      },
+      "interactionPlans": {},
       "constraints": []
     },
     {
@@ -61736,6 +62042,56 @@
       "constraints": []
     },
     {
+      "id": "src/components/StadiumGuideRuntime.tsx#StadiumMobileActions",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/StadiumGuideRuntime.tsx#StadiumGuideRuntime:data=single|interactions=default|system=idle|variant.theme=light",
+          "state:src/components/StadiumGuideRuntime.tsx#StadiumGuideRuntime:data=single|interactions=default|system=idle|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The lazy wrapper is mounted by the StadiumGuideRuntime idle scenarios; its content is owned by StadiumMobileActions.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted action bar does not make an independent authorization decision.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership stays with the component test or cypress spec named as evidence.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted action bar performs no independent transport request.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct host scenarios.",
+          "owner": "frontend-stadium",
+          "testEvidence": "cypress/e2e/stadium.cy.ts"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/StadiumMapFallback.tsx#StadiumMapFallback",
       "status": "registered",
       "renderAccess": "module-export",
@@ -61811,6 +62167,56 @@
           "reason": "Only the retryable failure reasons render the retry button; the missing-key reason has no retry target.",
           "owner": "frontend-stadium",
           "testEvidence": "src/visual-qa/stateAdapters.test.ts#stadium-map-fallback-adapter"
+        }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/StadiumMobileActions.tsx#StadiumMobileActions",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/StadiumGuideRuntime.tsx#StadiumGuideRuntime:data=single|interactions=default|system=idle|variant.theme=light",
+          "state:src/components/StadiumGuideRuntime.tsx#StadiumGuideRuntime:data=single|interactions=default|system=idle|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The stadium bottom actions are mounted by the StadiumGuideRuntime idle scenarios; the picker dialog and seat-map jump are interaction states covered by the cypress spec.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted action bar does not make an independent authorization decision.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership stays with the component test or cypress spec named as evidence.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted action bar performs no independent transport request.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct host scenarios.",
+          "owner": "frontend-stadium",
+          "testEvidence": "cypress/e2e/stadium.cy.ts"
         }
       },
       "constraints": []

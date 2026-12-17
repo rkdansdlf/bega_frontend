@@ -298,6 +298,20 @@ describe('Mate Visual QA', () => {
       body: listParty,
     }).as('getMateDetailParty');
 
+    cy.intercept({ method: 'GET', pathname: '/api/payments/capability' }, {
+      statusCode: 200,
+      body: {
+        paymentMode: 'DIRECT_TRADE',
+        businessMode: 'DIRECT_TRADE',
+        provider: 'TOSS',
+        environment: 'NONE',
+        tossPaymentEnabled: false,
+        sellingPaymentRequired: false,
+        payoutEnabled: false,
+        payoutProvider: 'SIM',
+      },
+    });
+
     cy.intercept('GET', '**/api/applications/party/777/mine', {
       statusCode: 200,
       body: null,
@@ -665,7 +679,7 @@ describe('Mate Visual QA', () => {
       ['#mate-search', '[data-testid="mate-status-tabs"]'].forEach((selector) => {
         cy.get(selector).should(($control) => {
           const doc = $control[0].ownerDocument;
-          const nav = doc.querySelector<HTMLElement>('[data-testid="public-mobile-bottom-nav"], [data-testid="auth-mobile-bottom-nav"]');
+          const nav = doc.querySelector<HTMLElement>('[data-testid="mate-list-mobile-bottom-nav"]');
           expect(nav, 'mobile bottom navigation').to.exist;
           const controlBottom = $control[0].getBoundingClientRect().bottom;
           expect(controlBottom, `${selector} clears the mobile nav`).to.be.lessThan(nav!.getBoundingClientRect().top - 4);
@@ -677,7 +691,7 @@ describe('Mate Visual QA', () => {
         .should('be.lte', 64);
       cy.get('[data-testid="mate-team-filter-button"]').should('not.be.visible');
       captureViewport(`mate-landscape-list-${name}`);
-      cy.get('[data-testid="mate-mobile-filter-open"]').click();
+      cy.get('[data-testid="mate-list-mobile-bottom-nav"]').contains('button', '필터').click();
       cy.get('[data-testid="mate-filter-team-toggle"]')
         .should('be.visible')
         .click()
@@ -764,6 +778,7 @@ describe('Mate Visual QA', () => {
     cy.wait('@getMateDetailParty');
     assertViewport(390, 844);
     cy.contains('파티 참여 신청').should('be.visible');
+    cy.get('[data-mobile-global-nav], [data-mobile-page-actions]').should('not.exist');
     cy.contains('정책 안내').should('be.visible');
     captureViewport('mate-visual-apply-mobile-light-form-top');
     cy.get('textarea#message').type('시각 QA를 위한 신청 메시지입니다.');

@@ -55,7 +55,7 @@ export default function PredictionRankingTab({
               <PredictionLoaderIcon className="h-4 w-4 animate-spin" />
               순위 예측 화면을 준비하고 있습니다.
             </div>
-            <div aria-hidden="true" className="mx-auto mt-3 h-2 w-36 animate-pulse rounded-full bg-slate-200 motion-reduce:animate-none dark:bg-secondary" />
+            <div aria-hidden="true" className="mx-auto mt-3 h-2 w-36 animate-pulse rounded-full bg-slate-200 motion-reduce:animate-none dark:bg-white/10" />
           </Card>
         )}
       >

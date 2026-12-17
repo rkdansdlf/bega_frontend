@@ -10,7 +10,7 @@ const rootInteractiveSelector = 'button,a[href],input,select,textarea,[role="but
 const bottomNavSelector = [
   '[data-testid="public-mobile-bottom-nav"]',
   '[data-testid="auth-mobile-bottom-nav"]',
-  '[data-testid="cheer-mobile-bottom-nav"]',
+  '[data-mobile-page-actions]',
 ].join(',');
 
 const mockGuestAuth = () => {
@@ -335,7 +335,7 @@ describe('mobile layout and touch target regression', () => {
     assertSafeBottomPadding('footer', 'prediction footer');
     assertMinTarget('footer a[href="/home"]', 'prediction footer home link');
     assertMinTarget('footer a[href="/prediction"]', 'prediction footer prediction link');
-    assertNoBottomNavOverlap('public-mobile-bottom-nav');
+    assertNoBottomNavOverlap('prediction-mobile-bottom-nav');
 
     visitAsGuest('/mate');
     cy.tick(1500);
@@ -343,7 +343,7 @@ describe('mobile layout and touch target regression', () => {
     assertSafeBottomPadding('footer', 'mate footer');
     assertMinTarget('footer a[href="/home"]', 'mate footer home link');
     assertMinTarget('footer a[href="/mate"]', 'mate footer mate link');
-    assertNoBottomNavOverlap('public-mobile-bottom-nav');
+    assertNoBottomNavOverlap('mate-list-mobile-bottom-nav');
   });
 
   it('keeps cheer mobile content above its bottom nav at the md boundary', () => {
@@ -371,7 +371,15 @@ describe('mobile layout and touch target regression', () => {
     assertMinTarget('[data-testid="prediction-tab-match"]', 'prediction match tab');
     assertMinTarget('[data-testid="prediction-schedule-mobile-today-btn"]', 'prediction mobile today button');
     assertMinTarget('[data-testid="prediction-schedule-mobile-date-trigger"]', 'prediction mobile date trigger');
+    cy.viewport(820, 844);
+    cy.get('[data-testid="prediction-schedule-mobile-date-trigger"]').click();
+    cy.get('#prediction-mobile-date-sheet').should('be.visible');
+    cy.get('[data-testid="prediction-schedule-mobile-date-button"][aria-pressed="true"]').should('be.focused');
+    cy.focused().type('{esc}');
+    cy.get('#prediction-mobile-date-sheet').should('not.exist');
+    cy.get('[data-testid="prediction-schedule-mobile-date-trigger"]').should('be.focused');
 
+    cy.viewport(390, 844);
     mockStadiumGuide();
     visitAsGuest('/stadium');
     cy.wait('@getStadiums');
@@ -380,12 +388,23 @@ describe('mobile layout and touch target regression', () => {
     assertMinTarget('[data-testid="stadium-guide-places-panel"] select', 'stadium sort select');
     assertMinTarget('[data-testid="stadium-guide-places-panel"] button:contains("길찾기")', 'stadium place route button');
     assertMinTarget('[data-testid="jamsil-filter-lv-1f"]', 'stadium seat level filter');
+    cy.get('[data-testid="stadium-mobile-bottom-nav"]').within(() => {
+      cy.get('button[aria-label="구장 변경"]').click();
+    });
+    cy.get('[role="dialog"][aria-modal="true"]').within(() => {
+      cy.contains('button[aria-pressed="true"]', /잠실/).click();
+    });
+    cy.get('[role="dialog"][aria-modal="true"]').should('not.exist');
+    cy.get('[data-testid="stadium-mobile-bottom-nav"]').within(() => {
+      cy.get('button[aria-label="좌석 안내"]').click();
+    });
+    cy.focused().should('contain.text', '좌석 배치도');
     cy.get('[data-testid="stadium-mobile-bottom-spacer"]')
       .should('be.visible')
       .then(($spacer) => {
         expect($spacer[0].getBoundingClientRect().height, 'stadium mobile bottom spacer height').to.be.at.least(180);
       });
-    assertNoBottomNavOverlap('public-mobile-bottom-nav');
+    assertNoBottomNavOverlap('stadium-mobile-bottom-nav');
   });
 
   it('keeps Home and Stadium interactive targets clear of the dock at 320px with enlarged text', () => {

@@ -285,7 +285,7 @@ describe('Diary and Mate linked cheer entry behavior', () => {
     cy.intercept('GET', '**/api/cheer/posts/linked*', { statusCode: 200, body: { postId: null } }).as('lookupParty');
     const mounted = mountMate('45');
 
-    cy.get('[data-testid="mate-mobile-action-bar"] button').last().click();
+    cy.get('[data-testid="mate-detail-mobile-primary"]').click();
     cy.get('[data-testid="mate-detail-sheet-share-to-cheer"]:visible').should('have.length', 1).click();
     cy.wait('@lookupParty').its('request.query').should('deep.equal', { partyId: '45' });
     cy.get('[data-testid="entry-router-location"]').should(
