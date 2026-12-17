@@ -593,3 +593,7 @@ b671742(#154, "Mate 영역 스타일 드리프트 39건 정확 치환")가 §10-
 - `tab-clipped`: 탭 목록 자신만이 아니라 잘라 내는 조상까지 보고, 목록이 담긴 카드보다 넓게 삐져나와도 실패로 본다. 위 마이페이지 탭은 바깥 래퍼가 1px만 잘라(허용 2px 이하) 이전 규칙을 통과했다. 스크롤·잘림 조상 아래의 넘침은 그 조상 몫이라 세지 않는다.
 - `row-alignment`: 라벨이 서로 다른 줄 수로 감기면 아랫선은 맞을 수 없으므로 중심선을 비교한다. 가운데 정렬 탭이 한 칸만 여러 줄로 감긴 경우(대조군)는 통과하고, 감긴 라벨이 탭 아래로 밀린 경우(변이)는 실패한다. 카드보다 넓은 탭 목록 변이도 추가해 변이 29/29 탐지, 대조군 오탐 0/9.
 - 남은 위험: 탐색 스크립트는 클릭 한 번 깊이와 화면당 14개 컨트롤까지만 본다. 입력, 끌기, 두 번 이상 이어지는 클릭 상태는 아직 사람이 봐야 한다. `cheer-detail-states-design`, `cheer-write-states-design`은 이번 변경 전 커밋에서도 12/12 실패(경로 루트를 못 찾음)이고 CI 밖 스펙이라 이번에 다루지 않았다.
+
+### 12-11. `responsive-e2e` CI 편입
+
+`screen-regression-e2e`가 이미 실행하는 `mobile-dock-word-wrap`·`cheer-bookmarks-visual-acceptance`·`design-responsive-regression`을 제외하고, `frontend-ui-qa.yml`에 `responsive-e2e` 작업을 추가해 dev 서버에서 `home-secondary-responsive`, 프로덕션 빌드 후 `vite preview`에서 `home-guest-states-design`을 실행한다.
