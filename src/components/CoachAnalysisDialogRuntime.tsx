@@ -540,7 +540,7 @@ export default function CoachAnalysisDialogRuntime({
         >
             <div className="shrink-0 border-b border-[#eef2f0] bg-white dark:border-white/10 dark:bg-[#000000]">
             <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-[14px] gap-y-2 px-[16px] py-4 sm:flex sm:gap-[14px] sm:px-6 sm:py-[18px]">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#2d5f4f] to-[#173b34] text-[#d6f0e5] shadow-[0_4px_12px_-4px_rgba(23,59,52,0.5)]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#2d5f4f] text-[#d6f0e5]">
                     <PredictionZapIcon aria-hidden="true" className="h-[18px] w-[18px]" />
                 </div>
                 <div className="contents sm:block sm:min-w-0 sm:flex-1">
@@ -619,7 +619,7 @@ export default function CoachAnalysisDialogRuntime({
                                 data-testid="coach-analysis-preview"
                                 className="rounded-14 border border-dashed border-amber-300 bg-amber-50 px-4 py-3 text-13 leading-relaxed text-amber-900 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100"
                             >
-                                <div className="mb-1 flex items-center gap-2 text-11 font-extrabold uppercase tracking-wider">
+                                <div className="mb-1 flex items-center gap-2 text-11 font-extrabold">
                                     <span className="rounded bg-amber-200 px-1.5 py-0.5 text-amber-900 dark:bg-amber-900/60 dark:text-amber-100">초안</span>
                                     <span className="text-amber-700 dark:text-amber-200">근거 검증 전 생성 중 · 확정 결과로 대체됩니다</span>
                                 </div>
