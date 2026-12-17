@@ -162,13 +162,13 @@ export default function ChatBotSessionStateRuntime({
         <div className="col-span-3 row-start-2 min-w-0 md:order-2 md:col-auto md:row-auto md:flex-1">
           <div className="flex min-w-0 flex-col items-start gap-y-1 md:flex-row md:flex-wrap md:items-center md:gap-x-2">
             <h3 className="m-0 w-full min-w-0 break-words text-body font-bold text-white [overflow-wrap:anywhere] md:w-auto md:text-17">야구 가이드 BEGA</h3>
-            <span className="inline-flex shrink-0 items-center rounded-full border border-white/30 bg-white/20 px-2 py-0.5 text-body font-semibold text-white">
+            <span className="inline-flex shrink-0 items-center rounded-full border border-white/30 bg-white/20 px-2 py-0.5 text-body font-semibold text-white dark:border-white/50 dark:bg-transparent">
               Beta
             </span>
           </div>
           <p
             data-testid="chatbot-session-title"
-            className="m-0 max-w-[220px] truncate text-body font-semibold text-white/80"
+            className="m-0 max-w-[220px] truncate text-body font-semibold text-white/80 dark:text-white"
           >
             {currentSessionTitle}
           </p>

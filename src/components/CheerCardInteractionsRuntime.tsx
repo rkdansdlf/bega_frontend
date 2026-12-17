@@ -281,12 +281,13 @@ export default function CheerCardInteractionsRuntime({
                 open={isRepostMenuOpen}
                 onOpenChange={setIsRepostMenuOpen}
                 align="start"
+                viewportBounded
                 panelClassName="w-48 overflow-hidden p-0"
                 trigger={(
                     <button
                         type="button"
                         data-testid="cheer-card-repost"
-                        className={`group/repost flex min-h-11 min-w-11 items-center gap-1 rounded-full transition-colors sm:gap-1.5 ${repostButtonActive ? 'text-emerald-500' : 'hover:text-emerald-500'}`}
+                        className={`group/repost flex min-h-11 min-w-11 items-center gap-1 rounded-full transition-colors sm:gap-1.5 ${repostButtonActive ? 'text-emerald-700 dark:text-emerald-400' : 'hover:text-emerald-700 dark:hover:text-emerald-400'}`}
                         onClick={(event) => {
                             event.stopPropagation();
                             setIsRepostMenuOpen((prev) => !prev);
@@ -305,7 +306,7 @@ export default function CheerCardInteractionsRuntime({
                             )}
                             <RepeatIcon
                                 className={`h-5 w-5 transition-all duration-200 ${repostButtonActive
-                                    ? 'text-emerald-500 scale-110'
+                                    ? 'text-emerald-600 dark:text-emerald-400 scale-110'
                                     : ''
                                     } ${repostAnimating ? 'animate-like-pop' : ''}`}
                             />
@@ -400,7 +401,7 @@ export default function CheerCardInteractionsRuntime({
             <button
                 type="button"
                 data-testid="cheer-card-like"
-                className={`group/like flex min-h-11 min-w-11 items-center gap-1 rounded-full transition-colors sm:gap-1.5 ${likeActive ? 'text-rose-500' : 'hover:text-rose-500'}`}
+                className={`group/like flex min-h-11 min-w-11 items-center gap-1 rounded-full transition-colors sm:gap-1.5 ${likeActive ? 'text-rose-600 dark:text-rose-400' : 'hover:text-rose-600 dark:hover:text-rose-400'}`}
                 onClick={handleLikeClick}
                 aria-label={likeActive ? `좋아요 취소 (현재 ${likeCount}개)` : `좋아요 (현재 ${likeCount}개)`}
                 aria-pressed={likeActive}
@@ -424,7 +425,7 @@ export default function CheerCardInteractionsRuntime({
             <button
                 type="button"
                 data-testid="cheer-card-bookmark"
-                className={`group/bookmark flex min-h-11 min-w-11 items-center gap-1 rounded-full transition-colors sm:gap-1.5 ${bookmarkActive ? 'text-yellow-500' : 'hover:text-yellow-500'}`}
+                className={`group/bookmark flex min-h-11 min-w-11 items-center gap-1 rounded-full transition-colors sm:gap-1.5 ${bookmarkActive ? 'text-amber-700 dark:text-yellow-400' : 'hover:text-amber-700 dark:hover:text-yellow-400'}`}
                 onClick={handleBookmarkClick}
                 aria-label={bookmarkActive ? '북마크 취소' : '북마크'}
                 aria-pressed={bookmarkActive}
@@ -434,7 +435,7 @@ export default function CheerCardInteractionsRuntime({
                 >
                     <BookmarkIcon
                         className={`h-5 w-5 transition-all duration-200 ${bookmarkActive
-                            ? 'fill-yellow-500 text-yellow-500 scale-110'
+                            ? 'fill-amber-600 text-amber-600 dark:fill-yellow-400 dark:text-yellow-400 scale-110'
                             : 'fill-transparent'
                             }`}
                     />

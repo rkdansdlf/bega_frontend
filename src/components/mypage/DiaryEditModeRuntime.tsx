@@ -276,7 +276,6 @@ export default function DiaryEditModeRuntime({
               diaryForm.type === 'attended'
                 ? {
                   backgroundColor: 'var(--mp-win-bg)',
-                  color: 'var(--mp-win)',
                   padding: '10px',
                 }
                 : { padding: '10px' }
@@ -284,7 +283,7 @@ export default function DiaryEditModeRuntime({
           >
             <div
               className={`font-bold ${
-                diaryForm.type === 'attended' ? '' : 'text-muted-foreground'
+                diaryForm.type === 'attended' ? 'text-green-800 dark:text-[#86efac]' : 'text-slate-600 dark:text-slate-300'
               }`}
             >
               직관 완료
@@ -310,7 +309,7 @@ export default function DiaryEditModeRuntime({
           >
             <div
               className={`font-bold ${
-                diaryForm.type === 'scheduled' ? '' : 'text-muted-foreground'
+                diaryForm.type === 'scheduled' ? '' : 'text-slate-600 dark:text-slate-300'
               }`}
             >
               직관 예정
@@ -340,7 +339,9 @@ export default function DiaryEditModeRuntime({
                   alt={item.name}
                   className="h-12 w-12 object-contain md:h-14 md:w-14"
                 />
-                <span className="whitespace-nowrap text-body text-muted-foreground">
+                <span className={`whitespace-nowrap text-body dark:text-slate-200 ${
+                  diaryForm.emojiName === item.name ? 'font-semibold text-slate-800' : 'text-muted-foreground'
+                }`}>
                   {item.name}
                 </span>
               </button>
@@ -442,10 +443,9 @@ export default function DiaryEditModeRuntime({
           <div className="flex items-center justify-between">
             <label className="text-body font-bold text-primary">좌석 정보</label>
             <span
-              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-body font-semibold"
+              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-body font-semibold text-green-800 dark:text-[#86efac]"
               style={{
                 backgroundColor: 'var(--mp-win-bg)',
-                color: 'var(--mp-win)',
               }}
             >
               티켓 인증 + 승인 시야뷰 = 리워드 대상
