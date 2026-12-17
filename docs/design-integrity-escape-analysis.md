@@ -370,7 +370,7 @@ b671742(#154, "Mate 영역 스타일 드리프트 39건 정확 치환")가 §10-
 
 **로컬 측정의 함정.** 같은 저장소에서 Vite 서버 둘(5176, 5177)을 동시에 띄우면 `node_modules/.vite/deps`를 공유한다. 한쪽이 의존성을 다시 묶으면 다른 쪽은 옛 `react.js`와 새 청크를 섞어 내보내고, 응원 화면의 가상 목록이 "Cannot read properties of null (reading 'useReducer')"로 깨진다. 결함 주입 중 응원 테스트가 무작위로 실패한 원인이 이것이었다. 서버를 하나만 띄우자 사라졌다. CI 잡은 두 서버를 차례로 띄우므로 해당하지 않는다.
 
-**CI 편입.** `frontend-ui-qa.yml`에 `screen-regression-e2e` 잡을 추가했다. `scripts/ci-cypress-included.sh`가 호스트에서 Vite를 띄우고 `cypress/included`를 `--network host`로 실행하며 Pretendard를 마운트한다. `test:e2e:rescue`는 `127.0.0.1`을 `host.docker.internal`로 바꾸는데 여러 스펙이 `127.0.0.1` 출처를 단언하므로 쓰지 않았다. 7개 스펙을 5176에서, `logout-revocation`을 5177(프록시 대상 `127.0.0.1:9`)에서 실행한다. `design-responsive-regression`은 §10-1 결정 뒤에 넣었다. `offseason-home-state-visual`은 §12-6 수정 뒤에 넣었다(8개 스펙). 잡과 같은 명령(글꼴 새로 받기 포함)을 로컬에서 실행하면 5176에서 156/156, 5177에서 13/13이 통과하고 모두 약 12분 걸린다(잡 제한 40분, 두 브랜치를 합친 코드 기준).
+**CI 편입.** `frontend-ui-qa.yml`에 `screen-regression-e2e` 잡을 추가했다. `scripts/ci-cypress-included.sh`가 호스트에서 Vite를 띄우고 `cypress/included`를 `--network host`로 실행하며 Pretendard를 마운트한다. `test:e2e:rescue`는 `127.0.0.1`을 `host.docker.internal`로 바꾸는데 여러 스펙이 `127.0.0.1` 출처를 단언하므로 쓰지 않았다. 7개 스펙을 5176에서, `logout-revocation`을 5177(프록시 대상 `127.0.0.1:9`)에서 실행한다. `design-responsive-regression`은 §10-1 결정 뒤에 넣었다. `offseason-home-state-visual`은 §12-6, `offseason-list-state-visual`은 §12-12 수정 뒤에 넣었다(9개 스펙). 잡과 같은 명령(글꼴 새로 받기 포함)을 로컬에서 실행하면 5176에서 156/156, 5177에서 13/13이 통과하고 모두 약 12분 걸린다(잡 제한 40분, 두 브랜치를 합친 코드 기준).
 
 ### 10-5. "dev 서버 동적 import 실패"의 실제 원인
 
@@ -597,3 +597,15 @@ b671742(#154, "Mate 영역 스타일 드리프트 39건 정확 치환")가 §10-
 ### 12-11. `responsive-e2e` CI 편입
 
 `screen-regression-e2e`가 이미 실행하는 `mobile-dock-word-wrap`·`cheer-bookmarks-visual-acceptance`·`design-responsive-regression`을 제외하고, `frontend-ui-qa.yml`에 `responsive-e2e` 작업을 추가해 dev 서버에서 `home-secondary-responsive`, 프로덕션 빌드 후 `vite preview`에서 `home-guest-states-design`을 실행한다.
+
+### 12-12. 비시즌 이적 목록 (2026-12-17)
+
+`offseason-list-state-visual`도 CI 밖에 있었고 `main`에서 12칸 중 8칸이 실패했다. 원인은 셋이었고 모두 실제 결함이었다.
+
+- 통계 타일(320·390px, 32px): 페이지 `px-4`, 히어로 `px-6`, 타일 `p-4`와 `gap-3`이 200%에서 두 배가 되어 320px에서 타일 하나가 68px, 내용 폭이 0px가 됐다. "전체 이동", "FA 계약"과 숫자가 잘렸다. 640px 미만 값만 px로 고정하고 타일에 `min-w-0`, 라벨에 단어 단위 줄바꿈을 줬다.
+- 데스크톱 버튼 높이(1280px, 16px): 다시 시도, 필터 초기화(빈 상태), 초기화(필터), 상세 닫기 버튼이 40px였다. 두 버튼은 `min-h-11`을 적었지만 기본 `Button` 크기의 `sm:min-h-9`가 640px부터 덮었다. 모든 폭에서 44px인 `touch` 크기로 바꿨다.
+- 헤드라인 날짜(1280px, 32px): "지금 볼 만한 이동" 카드에서 날짜가 '주요' 배지와 한 줄을 나눠 130px로 눌렸다(필요 196px). 줄바꿈을 허용해 배지가 아래로 내려가게 했다.
+
+넷째 원인은 간헐적이었다. 320·390px·32px의 로딩 상태에서 문서가 가로로 넘쳤는데(441px 또는 352px), 측정 순간에 어느 스켈레톤이 보이느냐에 따라 나타났다 사라졌다. 매 프레임 문서 폭을 기록하는 임시 계측으로 원인을 잡았다. 라우트 폴백과 목록 스켈레톤의 `w-40`, `w-48` 같은 rem 고정 폭 막대가 200%에서 카드 안 공간보다 넓어졌다. 막대에 `max-w-full`을 주고 폴백 여백을 실제 페이지와 같게 맞췄다. 수정 전 전체 실행은 매번 넘침 프레임이 있었고, 수정 뒤 12칸 전체에서 0프레임이다.
+
+수정 뒤 12/12가 통과한다. 고정 px 값은 이유와 함께 `ui-style-drift-baseline-v1.json`에 올렸고, 스펙은 `screen-regression-e2e` 잡(5176)에 넣었다.

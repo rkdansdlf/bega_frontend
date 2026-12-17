@@ -130,9 +130,9 @@ export function OffseasonInsightsPanel({
                                     className="min-h-11 w-full min-w-0 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-4 text-left transition-colors hover:border-emerald-300 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99] dark:border-zinc-800 dark:bg-zinc-950/70 dark:hover:border-emerald-900/60 dark:hover:bg-emerald-950/20"
                                     data-testid={`offseason-insight-headline-${movement.id}`}
                                 >
-                                    <div className="flex items-center justify-between gap-3">
+                                    <div className="flex flex-wrap items-center justify-between gap-3">
                                         <div className="min-w-0">
-                                            <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+                                            <p className="break-words text-caption font-black uppercase tracking-[0.18em] text-zinc-500 [overflow-wrap:anywhere] dark:text-zinc-400">
                                                 {formatDateLabel(movement.date)}
                                             </p>
                                             <p className="mt-1 break-words text-15 font-black tracking-tight text-zinc-900 [overflow-wrap:anywhere] dark:text-white">
