@@ -45,7 +45,7 @@ function findLastBodyTextNode(container: HTMLElement) {
 describe('Approved Home and Stadium responsive regressions', () => {
   beforeEach(() => {
     const base = new URL(String(Cypress.config('baseUrl')));
-    expect(base.hostname).to.eq('127.0.0.1');
+    expect(['127.0.0.1', 'localhost', 'host.docker.internal']).to.include(base.hostname);
     // Home decides which league tabs and the off-season CTA to show from the
     // real current date, not from ?date=. Without a fixed "today" these approved
     // first-fold measurements changed with the calendar (38/38 in November,
@@ -419,7 +419,10 @@ describe('Approved Home and Stadium responsive regressions', () => {
             });
           });
 
-          for (const theme of ['dark', 'light'] as const) {
+          // Home and Stadium render the same footer component. Three injected footer defects (all cells,
+          // dark only, 390px only) failed on both routes in exactly the same cells, so Stadium repeated
+          // Home without catching anything more (docs/design-integrity-escape-analysis.md §12-6).
+          if (route === 'Home') for (const theme of ['dark', 'light'] as const) {
             it(`${route} final footer text clears the fixed mobile dock at ${width}px / ${rootTextScale}% text / ${theme}`, () => {
               cy.viewport(width, 844);
               visitRoute(route === 'Home' ? `/home?date=${initialDate}&tab=regular` : '/stadium');
