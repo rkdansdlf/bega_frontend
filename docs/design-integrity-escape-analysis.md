@@ -370,7 +370,7 @@ b671742(#154, "Mate 영역 스타일 드리프트 39건 정확 치환")가 §10-
 
 **로컬 측정의 함정.** 같은 저장소에서 Vite 서버 둘(5176, 5177)을 동시에 띄우면 `node_modules/.vite/deps`를 공유한다. 한쪽이 의존성을 다시 묶으면 다른 쪽은 옛 `react.js`와 새 청크를 섞어 내보내고, 응원 화면의 가상 목록이 "Cannot read properties of null (reading 'useReducer')"로 깨진다. 결함 주입 중 응원 테스트가 무작위로 실패한 원인이 이것이었다. 서버를 하나만 띄우자 사라졌다. CI 잡은 두 서버를 차례로 띄우므로 해당하지 않는다.
 
-**CI 편입.** `frontend-ui-qa.yml`에 `screen-regression-e2e` 잡을 추가했다. `scripts/ci-cypress-included.sh`가 호스트에서 Vite를 띄우고 `cypress/included`를 `--network host`로 실행하며 Pretendard를 마운트한다. `test:e2e:rescue`는 `127.0.0.1`을 `host.docker.internal`로 바꾸는데 여러 스펙이 `127.0.0.1` 출처를 단언하므로 쓰지 않았다. 7개 스펙을 5176에서, `logout-revocation`을 5177(프록시 대상 `127.0.0.1:9`)에서 실행한다. `design-responsive-regression`은 §10-1 결정 뒤에 넣었다. 잡과 같은 명령(글꼴 새로 받기 포함)을 로컬에서 실행하면 5176에서 156/156, 5177에서 13/13이 통과하고 모두 약 12분 걸린다(잡 제한 40분, 두 브랜치를 합친 코드 기준).
+**CI 편입.** `frontend-ui-qa.yml`에 `screen-regression-e2e` 잡을 추가했다. `scripts/ci-cypress-included.sh`가 호스트에서 Vite를 띄우고 `cypress/included`를 `--network host`로 실행하며 Pretendard를 마운트한다. `test:e2e:rescue`는 `127.0.0.1`을 `host.docker.internal`로 바꾸는데 여러 스펙이 `127.0.0.1` 출처를 단언하므로 쓰지 않았다. 7개 스펙을 5176에서, `logout-revocation`을 5177(프록시 대상 `127.0.0.1:9`)에서 실행한다. `design-responsive-regression`은 §10-1 결정 뒤에 넣었다. `offseason-home-state-visual`은 §12-6 수정 뒤에, `offseason-list-state-visual`은 §12-7 수정 뒤에 넣었다(9개 스펙). 잡과 같은 명령(글꼴 새로 받기 포함)을 로컬에서 실행하면 5176에서 156/156, 5177에서 13/13이 통과하고 모두 약 12분 걸린다(잡 제한 40분, 두 브랜치를 합친 코드 기준).
 
 ### 10-5. "dev 서버 동적 import 실패"의 실제 원인
 
@@ -523,10 +523,16 @@ b671742(#154, "Mate 영역 스타일 드리프트 39건 정확 치환")가 §10-
 
 **`main` 합치기.** 그 사이 `main`에 들어온 #163·#166(스타일 드리프트를 토큰·스케일 값으로 치환)이 §10-2·§10-3과 같은 px→rem 치환을 다시 했다. 합친 코드로 잡을 돌리자 20칸이 실패했다: 코치 카드 109px(10칸), 독 좌우 여백 16px(8칸), Mate 독 라벨 잘림(2칸). 해당 간격(코치 카드·대화상자 `px-[16px]`·`gap-x-[14px]`, 독 `left/right: 8`·`columnGap: 2`·`paddingInline: 4`, 홈 경기 상세 라벨 `px-[8px]`)만 px로 되돌렸다. 독 라벨 글자는 `main`이 같은 값의 `text-10.5`로 바꿨지만 20px 상한이 대신한다. 이 잡이 CI에 있었다면 두 PR은 병합 전에 실패했을 것이다. 드리프트 정책의 "같은 값 치환" 안내에 루트 글자 크기 조건이 필요하다는 §10-3의 제안이 아직 반영되지 않았다.
 
+### 12-6. 비시즌 홈 320px·200% (2026-12-17)
+
+`offseason-home-state-visual`은 CI 밖에 있었고 `main`에서 12칸 중 2칸(320px·32px, 라이트·다크)이 실패했다. 실제 결함이었다.
+
+- 히어로 소개 문구 하단이 684.75px, 독 상단이 684px로 문구가 독 아래로 들어갔다(여섯 상태 모두). 페이지 `px-4 py-4 space-y-4`와 히어로 `px-4 py-4`가 200%에서 32px가 되어 문구 열이 약 175px로 좁아졌다.
+- 이적 소식 카드의 `p-4`, `gap-4`, 로고 원 `h-12 w-12`(안의 로고 이미지는 36px 고정)도 두 배가 되어 제목 열이 49px가 됐고 `합성선수가 (한화)`가 잘렸다.
+
+모바일 값만 px로 고정했다(`sm:`/`md:` 값은 그대로). 수정 뒤 소개 문구 하단은 564px(독과 120px 간격), 제목 열은 177px이고 12/12가 통과한다. 고정 px 7종은 이유와 함께 `ui-style-drift-baseline-v1.json`에 올렸다. 스펙은 `screen-regression-e2e` 잡(5176)에 넣었다.
 
 ### 12-7. 이적 현황 목록 320px·200%, 1280px (2026-12-17)
-
-> §12-6(비시즌 홈)은 #173에 있다. 번호가 겹치지 않게 12-7로 둔다.
 
 `offseason-list-state-visual`은 CI 밖에 있었고 `main`(5e9f7af)에서 12칸 중 8칸이 실패했다(fd20df3에서 보고된 것과 같은 8칸). 통과는 320px·16px, 390px·16px 네 칸뿐이었다. 실패는 원인이 다른 세 묶음이었고 셋 다 실제 결함이었다. 테스트는 고치지 않았다.
 

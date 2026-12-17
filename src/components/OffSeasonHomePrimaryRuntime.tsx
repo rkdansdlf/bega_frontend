@@ -121,7 +121,7 @@ export default function OffSeasonHomePrimaryRuntime({
 
   return (
     <div
-      className="min-h-screen space-y-4 bg-gray-50 px-4 py-4 transition-colors sm:space-y-6 sm:px-6 sm:py-6 md:space-y-12 md:px-6 md:py-8 dark:bg-background"
+      className="min-h-screen space-y-[16px] bg-gray-50 px-[16px] py-[16px] transition-colors sm:space-y-6 sm:px-6 sm:py-6 md:space-y-12 md:px-6 md:py-8 dark:bg-background"
       data-testid="offseason-home-primary-runtime"
     >
       <button
@@ -138,7 +138,7 @@ export default function OffSeasonHomePrimaryRuntime({
 
       <section className="relative overflow-hidden rounded-2xl border-none bg-primary shadow-xl md:rounded-3xl">
         <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-center opacity-20 pointer-events-none" />
-        <div className="relative z-10 px-4 py-4 sm:px-6 sm:py-8 md:px-8 md:py-12">
+        <div className="relative z-10 px-[16px] py-[16px] sm:px-6 sm:py-8 md:px-8 md:py-12">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div className="min-w-0">
               <OffseasonPill className="mb-3 border-none bg-yellow-400 px-3 py-1 text-15 font-bold text-gray-900 md:mb-4">{stoveLeagueLabel}</OffseasonPill>

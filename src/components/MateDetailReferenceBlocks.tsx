@@ -307,7 +307,7 @@ export function MateDetailSeatViewBlock({
           좌석 · 시야
         </SectionTitle>
         <div className="flex min-w-0 flex-col gap-3.5 sm:flex-row sm:items-stretch">
-          <div className="relative flex min-h-[104px] w-full shrink-0 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-blue-100 bg-gradient-to-br from-blue-50 to-blue-100 text-blue-700 dark:border-blue-900/50 dark:from-blue-950/40 dark:to-blue-900/30 dark:text-blue-200 sm:w-[104px]">
+          <div className="relative flex min-h-[104px] w-full shrink-0 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-blue-100 bg-blue-50 text-blue-700 dark:border-blue-900/50 dark:bg-blue-950/40 dark:text-blue-200 sm:w-[104px]">
             <MateMapIcon className="h-12 w-12" aria-hidden="true" />
             <span className="text-11 font-bold">구장 배치도</span>
           </div>
@@ -552,7 +552,7 @@ export function MateDetailParticipationBlock({ party }: { party: Party }) {
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={view.participationPercent}
-          className="h-full rounded-full bg-gradient-to-r from-primary to-[#3d7d68]"
+          className="h-full rounded-full bg-primary"
           style={{ width: `${view.participationPercent}%` }}
         />
       </div>

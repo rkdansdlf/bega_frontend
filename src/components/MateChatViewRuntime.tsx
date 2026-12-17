@@ -202,7 +202,6 @@ export default function MateChatViewRuntime({
       data-testid="mate-chat-view"
       className={`${matePageShellClass} min-h-dvh min-w-0 overflow-x-clip flex flex-col pb-[var(--mobile-content-safe-bottom)] lg:pb-6`}
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-[radial-gradient(circle_at_top,_rgba(22,163,74,0.10),_transparent_55%)] dark:bg-[radial-gradient(circle_at_top,_rgba(16,185,129,0.18),_transparent_48%)]" />
       <img
         src={grassDecor}
         alt=""
@@ -223,10 +222,10 @@ export default function MateChatViewRuntime({
           </Button>
 
           <Card className={`status-badge-hover-scope min-w-0 p-0 ${mateHeroCardClass}`}>
-            <div className="min-w-0 border-b border-gray-200/70 bg-[linear-gradient(135deg,_rgba(22,163,74,0.12),_rgba(255,255,255,0.92)_55%,_rgba(22,163,74,0.04))] px-[12px] py-5 dark:border-border/70 dark:bg-[linear-gradient(135deg,_rgba(16,185,129,0.18),_rgba(0,0,0,0.94)_58%,_rgba(16,185,129,0.08))] sm:px-6 sm:py-6">
+            <div className="min-w-0 border-b border-gray-200/70 bg-primary/5 px-[12px] py-5 dark:border-border/70 dark:bg-primary/10 sm:px-6 sm:py-6">
               <div className="flex min-w-0 flex-col gap-[12px] lg:flex-row lg:items-start lg:justify-between lg:gap-5">
                 <div className="flex min-w-0 flex-wrap gap-[12px] sm:gap-4">
-                  <div className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-3xl border border-white/70 bg-white/90 shadow-lg dark:border-white/10 dark:bg-white/10 sm:h-16 sm:w-16">
+                  <div className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-2xl border border-white/70 bg-white/90 shadow-sm dark:border-white/10 dark:bg-white/10 sm:h-16 sm:w-16">
                     <TeamLogo teamId={getMatePartyDisplayTeamId(party)} size="md" />
                   </div>
                   <div className="min-w-0 flex-1 basis-full lg:basis-0">
@@ -301,7 +300,7 @@ export default function MateChatViewRuntime({
                       data-testid="mate-chat-view-detail"
                       variant="outline"
                       size="touch"
-                      className="w-full justify-center border-primary text-primary hover:bg-primary/10 sm:w-auto"
+                      className="w-full justify-center border-primary text-primary hover:bg-primary/10 dark:text-primary-light sm:w-auto"
                       onClick={onNavigateDetail}
                     >
                       상세 보기
