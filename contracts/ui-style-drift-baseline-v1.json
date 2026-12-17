@@ -3142,6 +3142,69 @@
       "sourceCount": 1
     },
     {
+      "file": "src/components/Mate.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "row-gap:6px",
+      "disposition": "intentional-exception",
+      "reason": "루트 글자 크기 32px 확대 계약(mate-visual)에서 rem 기반 간격은 카드 라벨 너비를 줄이므로 px 고정값으로 복원했다(#154 되돌림). 간격 토큰이 px 기준으로 바뀌면 제거한다.",
+      "owner": "frontend/design-system",
+      "count": 1
+    },
+    {
+      "file": "src/components/Mate.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "row-gap:8px",
+      "disposition": "intentional-exception",
+      "reason": "루트 글자 크기 32px 확대 계약(mate-visual)에서 rem 기반 간격은 카드 라벨 너비를 줄이므로 px 고정값으로 복원했다(#154 되돌림). 간격 토큰이 px 기준으로 바뀌면 제거한다.",
+      "owner": "frontend/design-system",
+      "count": 1
+    },
+    {
+      "file": "src/components/Mate.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "column-gap:2px",
+      "disposition": "intentional-exception",
+      "reason": "루트 글자 크기 32px 확대 계약(mate-visual)에서 rem 기반 간격은 카드 라벨 너비를 줄이므로 px 고정값으로 복원했다(#154 되돌림). 간격 토큰이 px 기준으로 바뀌면 제거한다.",
+      "owner": "frontend/design-system",
+      "count": 1
+    },
+    {
+      "file": "src/components/Mate.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "width:16px",
+      "disposition": "intentional-exception",
+      "reason": "루트 글자 크기 32px 확대 계약(mate-visual)에서 rem 기반 간격은 카드 라벨 너비를 줄이므로 px 고정값으로 복원했다(#154 되돌림). 간격 토큰이 px 기준으로 바뀌면 제거한다.",
+      "owner": "frontend/design-system",
+      "count": 1
+    },
+    {
+      "file": "src/components/Mate.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "height:16px",
+      "disposition": "intentional-exception",
+      "reason": "루트 글자 크기 32px 확대 계약(mate-visual)에서 rem 기반 간격은 카드 라벨 너비를 줄이므로 px 고정값으로 복원했다(#154 되돌림). 간격 토큰이 px 기준으로 바뀌면 제거한다.",
+      "owner": "frontend/design-system",
+      "count": 1
+    },
+    {
+      "file": "src/components/Mate.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap:8px",
+      "disposition": "intentional-exception",
+      "reason": "루트 글자 크기 32px 확대 계약(mate-visual)에서 rem 기반 간격은 카드 라벨 너비를 줄이므로 px 고정값으로 복원했다(#154 되돌림). 간격 토큰이 px 기준으로 바뀌면 제거한다.",
+      "owner": "frontend/design-system",
+      "count": 1
+    },
+    {
+      "file": "src/components/Mate.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap:4px",
+      "disposition": "intentional-exception",
+      "reason": "루트 글자 크기 32px 확대 계약(mate-visual)에서 rem 기반 간격은 카드 라벨 너비를 줄이므로 px 고정값으로 복원했다(#154 되돌림). 간격 토큰이 px 기준으로 바뀌면 제거한다.",
+      "owner": "frontend/design-system",
+      "count": 1
+    },
+    {
       "file": "src/components/Mate.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[22px]",
@@ -3950,6 +4013,15 @@
       "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
       "owner": "frontend/design-system",
       "sourceCount": 1
+    },
+    {
+      "file": "src/components/MatePartyCard.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap-[8px]",
+      "disposition": "intentional-exception",
+      "reason": "루트 글자 크기 32px 확대 계약(mate-visual)에서 rem 기반 간격은 카드 라벨 너비를 줄이므로 px 고정값으로 복원했다(#154 되돌림). 간격 토큰이 px 기준으로 바뀌면 제거한다.",
+      "owner": "frontend/design-system",
+      "count": 2
     },
     {
       "file": "src/components/MateResultsRuntime.tsx",
