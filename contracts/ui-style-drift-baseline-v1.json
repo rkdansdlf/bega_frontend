@@ -14030,6 +14030,36 @@
       "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason home hero copy ran under the fixed mobile dock and the transfer-news title shrank to a 49px column (offseason-home-state-visual, 2026-12-17). Replace only with a px-based token.",
       "owner": "frontend/design-system",
       "sourceCount": 2
+    },
+    {
+      "file": "src/components/OffSeasonList.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[16px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason list stat tiles collapsed to a 0px-wide content box and their labels and counts were clipped (offseason-list-state-visual, 2026-12-17). Mobile only; sm: and up keep the rem token. Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/OffSeasonList.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason list stat tiles collapsed to a 0px-wide content box and their labels and counts were clipped (offseason-list-state-visual, 2026-12-17). Mobile only; sm: and up keep the rem token. Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/OffSeasonList.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason list stat tiles collapsed to a 0px-wide content box and their labels and counts were clipped (offseason-list-state-visual, 2026-12-17). Mobile only; sm: and up keep the rem token. Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
     }
   ],
   "sourceSummary": {
