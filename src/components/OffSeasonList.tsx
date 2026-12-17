@@ -279,7 +279,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                     </button>
                 </div>
 
-                <section className="relative overflow-hidden rounded-32 border border-emerald-200/70 bg-[#173b34] shadow-[0_24px_80px_-32px_rgba(16,37,32,0.9)] dark:border-emerald-950/40 dark:bg-[#173b34]">
+                <section className="relative overflow-hidden break-keep rounded-32 border border-emerald-200/70 bg-[#173b34] shadow-[0_24px_80px_-32px_rgba(16,37,32,0.9)] dark:border-emerald-950/40 dark:bg-[#173b34]">
                     <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-[0.08]" />
                     <div className="relative grid gap-6 px-[24px] py-6 md:px-8 md:py-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
                         <div className="space-y-4">
@@ -288,7 +288,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                                 <span className="min-w-0 break-words text-caption font-black text-yellow-200 [overflow-wrap:anywhere]">FA·트레이드 기록</span>
                             </div>
                             <div className="space-y-3">
-                                <h1 className="text-3xl font-black leading-none tracking-tight text-white md:text-4xl">
+                                <h1 className="text-[length:min(1.875rem,12vw)] font-black leading-none tracking-tight text-white md:text-4xl">
                                     KBO 스토브리그
                                     <br className="sm:hidden" /> 전체 이적 현황
                                 </h1>
