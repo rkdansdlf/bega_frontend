@@ -132,7 +132,7 @@ export function OffseasonInsightsPanel({
                                 >
                                     <div className="flex flex-wrap items-center justify-between gap-3">
                                         <div className="min-w-0">
-                                            <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+                                            <p className="break-words text-caption font-black uppercase tracking-[0.18em] text-zinc-500 [overflow-wrap:anywhere] dark:text-zinc-400">
                                                 {formatDateLabel(movement.date)}
                                             </p>
                                             <p className="mt-1 break-words text-15 font-black tracking-tight text-zinc-900 [overflow-wrap:anywhere] dark:text-white">

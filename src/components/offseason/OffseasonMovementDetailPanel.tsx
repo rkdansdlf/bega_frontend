@@ -194,7 +194,7 @@ export function OffseasonMovementDetailPanel({
             </div>
 
             <div className="flex justify-end">
-                <Button variant="outline" onClick={() => onOpenChange(false)} className="min-h-11 rounded-full px-5 sm:min-h-11">
+                <Button variant="outline" size="touch" onClick={() => onOpenChange(false)} className="min-h-11 rounded-full px-5">
                     닫기
                 </Button>
             </div>

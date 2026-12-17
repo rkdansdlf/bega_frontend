@@ -75,7 +75,7 @@ function OffseasonListContentFallback() {
             </div>
             <div className="animate-pulse rounded-28 border border-zinc-200 bg-zinc-50/80 px-5 py-4 dark:border-zinc-800 dark:bg-zinc-950/70">
                 <div className="h-4 w-40 max-w-full rounded-full bg-zinc-200 dark:bg-zinc-800" />
-                <div className="mt-3 h-3 w-28 rounded-full bg-zinc-200 dark:bg-zinc-800" />
+                <div className="mt-3 h-3 w-28 max-w-full rounded-full bg-zinc-200 dark:bg-zinc-800" />
             </div>
             {Array.from({ length: 3 }, (_, index) => (
                 <div
@@ -281,7 +281,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
 
                 <section className="relative overflow-hidden break-keep rounded-32 border border-emerald-200/70 bg-[#173b34] shadow-[0_24px_80px_-32px_rgba(16,37,32,0.9)] dark:border-emerald-950/40 dark:bg-[#173b34]">
                     <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-[0.08]" />
-                    <div className="relative grid gap-6 px-[24px] py-6 md:px-8 md:py-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
+                    <div className="relative grid gap-6 px-[16px] py-6 sm:px-6 md:px-8 md:py-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
                         <div className="space-y-4">
                             <div className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/[0.08] px-3 py-1.5">
                                 <SparklesIcon className="h-3.5 w-3.5 text-yellow-300" />
@@ -310,7 +310,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-2 gap-[12px]">
+                        <div className="grid grid-cols-2 gap-[12px] sm:gap-3">
                             {[
                                 { label: '전체 이동', value: stats.total, accent: 'text-white' },
                                 { label: '현재 표시', value: stats.visible, accent: 'text-yellow-300' },
@@ -319,9 +319,9 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                             ].map((stat) => (
                                 <div
                                     key={stat.label}
-                                    className="rounded-3xl border border-white/10 bg-white/[0.08] p-[16px] backdrop-blur-sm"
+                                    className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.08] p-[12px] backdrop-blur-sm sm:p-4"
                                 >
-                                <p className="text-caption font-black uppercase tracking-[0.18em] text-emerald-100/85">{stat.label}</p>
+                                <p className="break-keep text-caption font-black uppercase tracking-[0.18em] text-emerald-100/85 [overflow-wrap:anywhere]">{stat.label}</p>
                                     <p className={`mt-2 text-3xl font-black tracking-tight ${stat.accent}`}>{stat.value}</p>
                                 </div>
                             ))}
@@ -419,8 +419,9 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                                 {hasActiveFilters && (
                                     <Button
                                         variant="ghost"
+                                        size="touch"
                                         onClick={resetFilters}
-                                        className="min-h-11 rounded-full px-4 text-15 font-bold sm:min-h-11"
+                                        className="min-h-11 rounded-full px-4 text-15 font-bold"
                                         data-testid="offseason-filter-reset"
                                     >
                                         <XIcon className="h-4 w-4" />
