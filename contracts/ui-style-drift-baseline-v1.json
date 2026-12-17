@@ -14032,56 +14032,6 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/NotificationPanel.tsx",
-      "rule": "arbitrary-dimension-spacing",
-      "value": "px-[12px]",
-      "count": 7,
-      "disposition": "unresolved",
-      "reason": "Fixed px on purpose: rem padding doubles at 200% text and left the notification title clipped at 320px/32px (notification-responsive-visual 55/57 after main 4d1eef0; 57/57 restored). Restored 2026-12-16. Replace only with a px-based token.",
-      "owner": "frontend/design-system",
-      "sourceCount": 7
-    },
-    {
-      "file": "src/components/NotificationPanel.tsx",
-      "rule": "arbitrary-dimension-spacing",
-      "value": "py-[8px]",
-      "count": 2,
-      "disposition": "unresolved",
-      "reason": "Fixed px on purpose: rem padding doubles at 200% text and left the notification title clipped at 320px/32px (notification-responsive-visual 55/57 after main 4d1eef0; 57/57 restored). Restored 2026-12-16. Replace only with a px-based token.",
-      "owner": "frontend/design-system",
-      "sourceCount": 2
-    },
-    {
-      "file": "src/components/NotificationPanel.tsx",
-      "rule": "arbitrary-dimension-spacing",
-      "value": "px-[8px]",
-      "count": 4,
-      "disposition": "unresolved",
-      "reason": "Fixed px on purpose: rem padding doubles at 200% text and left the notification title clipped at 320px/32px (notification-responsive-visual 55/57 after main 4d1eef0; 57/57 restored). Restored 2026-12-16. Replace only with a px-based token.",
-      "owner": "frontend/design-system",
-      "sourceCount": 4
-    },
-    {
-      "file": "src/components/NotificationPanel.tsx",
-      "rule": "arbitrary-dimension-spacing",
-      "value": "py-[12px]",
-      "count": 1,
-      "disposition": "unresolved",
-      "reason": "Fixed px on purpose: rem padding doubles at 200% text and left the notification title clipped at 320px/32px (notification-responsive-visual 55/57 after main 4d1eef0; 57/57 restored). Restored 2026-12-16. Replace only with a px-based token.",
-      "owner": "frontend/design-system",
-      "sourceCount": 1
-    },
-    {
-      "file": "src/components/NotificationPanel.tsx",
-      "rule": "arbitrary-dimension-spacing",
-      "value": "pr-[52px]",
-      "count": 1,
-      "disposition": "unresolved",
-      "reason": "Fixed px on purpose: rem padding doubles at 200% text and left the notification title clipped at 320px/32px (notification-responsive-visual 55/57 after main 4d1eef0; 57/57 restored). Restored 2026-12-16. Replace only with a px-based token.",
-      "owner": "frontend/design-system",
-      "sourceCount": 1
-    },
-    {
       "file": "src/components/CheerDetailArticleRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[16px]",
