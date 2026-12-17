@@ -299,13 +299,13 @@ jobs:
       # Specs that silently rotted outside CI (docs/design-integrity-escape-analysis.md §10-4).
       # cypress/included on the host network with the app font mounted; see the script header.
       run_script: |
-        scripts/ci-cypress-included.sh 5176 cypress/e2e/mobile-dock-word-wrap.cy.ts,cypress/e2e/screen-type-regression.cy.ts,cypress/e2e/cheer-bookmarks-visual-acceptance.cy.ts,cypress/e2e/prediction-coach-visual.cy.ts,cypress/e2e/mate-visual.cy.ts,cypress/e2e/auth-secondary-pages-visual-acceptance.cy.ts,cypress/e2e/design-responsive-regression.cy.ts
+        scripts/ci-cypress-included.sh 5176 cypress/e2e/mobile-dock-word-wrap.cy.ts,cypress/e2e/screen-type-regression.cy.ts,cypress/e2e/cheer-bookmarks-visual-acceptance.cy.ts,cypress/e2e/prediction-coach-visual.cy.ts,cypress/e2e/mate-visual.cy.ts,cypress/e2e/auth-secondary-pages-visual-acceptance.cy.ts,cypress/e2e/design-responsive-regression.cy.ts,cypress/e2e/offseason-home-state-visual.cy.ts
         # logout-revocation requires an isolated frontend on 5177 whose API proxy reaches nothing.
         VITE_SITE_URL=http://127.0.0.1:5177 VITE_PROXY_TARGET=http://127.0.0.1:9 \
           scripts/ci-cypress-included.sh 5177 cypress/e2e/logout-revocation.cy.ts
       summary_script: |
         echo "### Screen Regression E2E" >> "${GITHUB_STEP_SUMMARY}"
-        echo "- mobile-dock-word-wrap, screen-type-regression, cheer-bookmarks-visual-acceptance, prediction-coach-visual, mate-visual, auth-secondary-pages-visual-acceptance, design-responsive-regression, logout-revocation" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- mobile-dock-word-wrap, screen-type-regression, cheer-bookmarks-visual-acceptance, prediction-coach-visual, mate-visual, auth-secondary-pages-visual-acceptance, design-responsive-regression, offseason-home-state-visual, logout-revocation" >> "${GITHUB_STEP_SUMMARY}"
         echo "- Electron in cypress/included with Pretendard mounted (real Korean glyph widths)" >> "${GITHUB_STEP_SUMMARY}"
       artifact_name: frontend-screen-regression-e2e-artifacts
       artifact_paths: |
