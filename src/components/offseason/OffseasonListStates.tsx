@@ -42,7 +42,7 @@ export function OffseasonErrorState({
                     <h3 className="text-xl font-black tracking-tight text-zinc-900 dark:text-white">이적 현황을 가져오지 못했습니다.</h3>
                     <p className="text-15 font-semibold text-zinc-500 dark:text-white">{message}</p>
                 </div>
-                <Button onClick={onRetry} className="rounded-full px-5">
+                <Button onClick={onRetry} className="min-h-11 rounded-full px-5 sm:min-h-11">
                     <RefreshIcon className="h-4 w-4" />
                     다시 시도
                 </Button>
@@ -75,7 +75,7 @@ export function OffseasonEmptyState({
                     </p>
                 </div>
                 {hasActiveFilters && (
-                    <Button variant="outline" onClick={onReset} className="rounded-full px-5">
+                    <Button variant="outline" onClick={onReset} className="min-h-11 rounded-full px-5 sm:min-h-11">
                         <XIcon className="h-4 w-4" />
                         필터 초기화
                     </Button>

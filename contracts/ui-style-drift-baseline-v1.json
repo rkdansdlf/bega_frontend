@@ -13960,6 +13960,46 @@
       "owner": "frontend/mypage",
       "count": 1,
       "sourceCount": 1
+    },
+    {
+      "file": "src/components/OffSeasonList.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[16px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason list hero stat tiles (전체 이동, 현재 표시, FA 계약, 주요 소식) were left a 0px content box and their labels and counts stacked one glyph per line (offseason-list-state-visual, 2026-12-17). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/OffSeasonList.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[24px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason list hero stat tiles (전체 이동, 현재 표시, FA 계약, 주요 소식) were left a 0px content box and their labels and counts stacked one glyph per line (offseason-list-state-visual, 2026-12-17). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/OffSeasonList.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason list hero stat tiles (전체 이동, 현재 표시, FA 계약, 주요 소식) were left a 0px content box and their labels and counts stacked one glyph per line (offseason-list-state-visual, 2026-12-17). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/OffSeasonList.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[16px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason list hero stat tiles (전체 이동, 현재 표시, FA 계약, 주요 소식) were left a 0px content box and their labels and counts stacked one glyph per line (offseason-list-state-visual, 2026-12-17). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
     }
   ],
   "sourceSummary": {
