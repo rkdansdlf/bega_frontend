@@ -1303,11 +1303,8 @@ export default function HomeRuntime() {
                 <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-[16px] sm:gap-4 border-b border-border/70 pb-3 sm:pb-6 animate-in fade-in slide-in-from-bottom-2 duration-700">
                     <div>
                         <div className="flex items-center gap-3">
-                            <span className="h-9 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-primary to-primary/50" aria-hidden="true" />
+                            <span className="h-9 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
                             <div>
-                                <span className="block text-13 font-semibold text-muted-foreground">
-                                    Scoreboard
-                                </span>
                                 <h1 className="text-[length:min(1.875rem,12vw)] font-extrabold tracking-tight text-primary dark:text-emerald-400">
                                     KBO LEAGUE
                                 </h1>

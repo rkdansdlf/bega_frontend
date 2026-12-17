@@ -689,17 +689,9 @@ export default function HomeSecondaryPanels({
         data-testid="home-secondary-panels"
       >
         <div className="flex flex-wrap items-end justify-between gap-2 px-1">
-          <div>
-            <p className="text-12 font-black uppercase tracking-[0.14em] text-zinc-400 dark:text-white">
-              Support Panels
-            </p>
-            <h2 className="text-lg font-black tracking-tight text-zinc-900 dark:text-white">
-              순위 · 인기글 · 메이트
-            </h2>
-          </div>
-          <p className="text-13 font-bold text-zinc-500 dark:text-white">
-            오늘 경기 확인 후 이어보는 보조 정보
-          </p>
+          <h2 className="text-lg font-black tracking-tight text-zinc-900 dark:text-white">
+            순위 · 인기글 · 메이트
+          </h2>
         </div>
         <AdSlot
           slotId="home_mid_1"
