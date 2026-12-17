@@ -29,8 +29,8 @@
       "rule": "row-alignment",
       "width": 320,
       "target": "[data-testid=cheer-bottom-nav-write]",
-      "reason": "At 320px with 200% text some dock labels wrap to two lines (구장/가이드) while others stay on one, and the items centre their icon+label stack, so one-line items sit about 11px lower. Every label and hit target stays inside the dock (mobile-dock-word-wrap). Top-aligning would move the dock at normal text and needs new pixel baselines; tracked in docs/design-integrity-escape-analysis.md §12-10.",
-      "owner": "Navigation maintainers",
+      "reason": "The cheer bottom bar raises its write button on purpose (-mt-[20px] icon). At 320px with 200% text its label can land about 5px off the other labels; all labels and hit targets stay inside the bar. docs/design-integrity-escape-analysis.md §12-10, §12-12.",
+      "owner": "Cheer maintainers",
       "allowUnobserved": "Seen in some runs only (5.3px): the raised write button label wraps differently depending on whether the web font has loaded when the probe runs."
     }
   ]

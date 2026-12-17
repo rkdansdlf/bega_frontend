@@ -88,7 +88,7 @@ export const JOURNEYS = [
   },
   {
     // The audit's route pass covers 16px text only. At 390px with 200% text some dock labels wrap to
-    // two lines, and centred dock items left the one-line icons 12.5px lower (docs §12-13).
+    // two lines, and centred dock items left the one-line icons 12.5px lower (docs §12-12).
     name: 'home dock at 200% text on a phone',
     width: 390,
     font: 32,
