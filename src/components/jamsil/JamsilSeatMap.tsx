@@ -113,7 +113,7 @@ function JamsilOperatorVisitMeta({
     >
       <div className="mb-2 flex items-center justify-between gap-2">
         <div>
-          <div className="text-10 font-black uppercase tracking-widest text-slate-400">직관 체크</div>
+          <div className="text-10 font-black text-slate-500 dark:text-slate-400">직관 체크</div>
           <p className="mt-1 text-12 font-semibold leading-relaxed text-slate-500 dark:text-white">
             검수된 정적 자료 기준으로만 출입구, 편의시설, 운영 동선을 표시합니다.
           </p>

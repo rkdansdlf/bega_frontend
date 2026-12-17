@@ -291,7 +291,7 @@ function DoosanOfficialGuide({ mode }: { mode: 'light' | 'dark' }) {
       <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
-            <p className="text-10 font-black uppercase tracking-widest text-slate-400">
+            <p className="text-10 font-black text-slate-500 dark:text-slate-400">
               {guide.sourceLabel}
             </p>
             <h3 className="mt-1 text-lg font-black text-slate-900 dark:text-white">
@@ -302,7 +302,7 @@ function DoosanOfficialGuide({ mode }: { mode: 'light' | 'dark' }) {
             </p>
           </div>
           <div className="rounded-xl bg-emerald-50 px-4 py-3 text-left dark:bg-emerald-950/30 sm:text-right">
-            <div className="text-10 font-black uppercase tracking-widest text-emerald-700 dark:text-emerald-200">
+            <div className="text-10 font-black text-emerald-700 dark:text-emerald-200">
               총 좌석수
             </div>
             <div className="mt-0.5 text-2xl font-black text-emerald-900 dark:text-emerald-100">
@@ -351,7 +351,7 @@ function DoosanOfficialGuide({ mode }: { mode: 'light' | 'dark' }) {
           </figure>
 
           <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
-            <div className="text-10 font-black uppercase tracking-widest text-slate-400">좌석수 안내</div>
+            <div className="text-10 font-black text-slate-500 dark:text-slate-400">좌석수 안내</div>
             <div className="mt-2 grid grid-cols-2 gap-1.5">
               {guide.seatCounts.map((seat) => (
                 <div key={seat.label} className="rounded-lg bg-slate-50 px-2.5 py-2 dark:bg-slate-800">
@@ -408,7 +408,7 @@ function DoosanOfficialGuide({ mode }: { mode: 'light' | 'dark' }) {
       {activeTab === 'entrances' && (
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
-            <div className="text-10 font-black uppercase tracking-widest text-slate-400">출입문</div>
+            <div className="text-10 font-black text-slate-500 dark:text-slate-400">출입문</div>
             <div className="mt-1 text-lg font-black text-slate-900 dark:text-white">{guide.entrances.summary}</div>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {guide.entrances.floors.map((floor) => (
@@ -419,7 +419,7 @@ function DoosanOfficialGuide({ mode }: { mode: 'light' | 'dark' }) {
             </div>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
-            <div className="text-10 font-black uppercase tracking-widest text-slate-400">관람객 출입구</div>
+            <div className="text-10 font-black text-slate-500 dark:text-slate-400">관람객 출입구</div>
             <div className="mt-2">
               <DoosanInfoList items={guide.entrances.publicEntrances} />
             </div>
@@ -433,13 +433,13 @@ function DoosanOfficialGuide({ mode }: { mode: 'light' | 'dark' }) {
       {activeTab === 'transport' && (
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
           <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
-            <div className="text-10 font-black uppercase tracking-widest text-slate-400">교통안내</div>
+            <div className="text-10 font-black text-slate-500 dark:text-slate-400">교통안내</div>
             <div className="mt-2">
               <DoosanInfoList items={[...guide.transport.subway, ...guide.transport.buses]} />
             </div>
           </div>
           <div className="rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900">
-            <div className="text-10 font-black uppercase tracking-widest text-slate-400">주차안내</div>
+            <div className="text-10 font-black text-slate-500 dark:text-slate-400">주차안내</div>
             <div className="mt-2">
               <DoosanInfoList items={[...guide.parking.stadium, ...guide.parking.nearby]} />
             </div>

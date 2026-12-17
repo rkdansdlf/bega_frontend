@@ -414,7 +414,7 @@ function DetailPanel({
         <InfoTile label="시야 거리" value={info.distance ?? '-'} />
       </div>
       <div className="border-t border-slate-100 px-5 py-4 dark:border-slate-800">
-        <div className="mb-2 text-10 font-black uppercase tracking-widest text-slate-400">공식 블록</div>
+        <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">공식 블록</div>
         <OfficialBlockChips blocks={section.officialBlocks} accent={accent} />
         <p className="mt-2 text-12 font-semibold leading-relaxed text-slate-500 dark:text-white">
           {section.sourceNote}
@@ -429,7 +429,7 @@ function DetailPanel({
         )}
         {coverage && (
           <div className="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-12 font-semibold leading-relaxed text-amber-900 dark:bg-amber-950/35 dark:text-amber-100">
-            <div className="text-10 font-black uppercase tracking-widest text-amber-700 dark:text-amber-300">검수 정보</div>
+            <div className="text-10 font-black text-amber-700 dark:text-amber-300">검수 정보</div>
             <div className="mt-1">{coverage.officialSectionName} · {getDaejeonCoverageStatusLabel(coverage.status)}</div>
             <div className="mt-0.5 text-amber-800/80 dark:text-amber-100/80">{coverage.reviewNote}</div>
           </div>
@@ -461,7 +461,7 @@ function DetailPanel({
         </div>
       )}
       <div className="border-t border-slate-100 px-5 py-4 dark:border-slate-800">
-        <div className="mb-2 text-10 font-black uppercase tracking-widest text-slate-400">실제 시야 사진</div>
+        <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">실제 시야 사진</div>
         <p className="mb-3 text-12 font-semibold text-slate-500 dark:text-white">
           다이어리에서 공유된 사진만 표시합니다.
         </p>

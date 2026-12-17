@@ -153,7 +153,7 @@ export function SajikFirstVisitGuide({
                 type="button"
                 data-testid={`sajik-guide-result-${block.id}`}
                 onClick={() => onSelectBlock(block)}
-                className="min-h-11 max-w-[calc(100vw-2rem)] shrink-0 cursor-pointer overflow-hidden rounded-xl border px-3 py-2 text-left transition-all hover:-translate-y-0.5 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700 sm:max-w-72"
+                className="min-h-11 max-w-[calc(100vw-2rem)] shrink-0 cursor-pointer overflow-hidden rounded-xl border px-3 py-2 text-left transition-all hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700 sm:max-w-72"
                 style={{
                   borderColor: accent ? `${accent}66` : undefined,
                   background: isDark ? '#000000' : '#f8fafc',
