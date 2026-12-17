@@ -55,7 +55,7 @@ export default function LandingAppPreview() {
     <section className="landing-app-preview" data-testid="landing-app-preview" id="app">
       <div className="landing-app-preview-inner">
         <div className="landing-app-preview-copy" data-reveal="0">
-          <p className="landing-app-preview-kicker">APP PREVIEW</p>
+          <p className="landing-app-preview-kicker">앱 미리보기</p>
           <h2>
             주머니 속의<br />
             야구장

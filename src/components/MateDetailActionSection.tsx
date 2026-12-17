@@ -285,7 +285,7 @@ export default function MateDetailActionSection({
                 <span className="inline-flex min-w-0 flex-1 items-center gap-1.5 text-12 font-bold text-gray-900 dark:text-white sm:gap-2 sm:text-13">
                   <span className="min-w-0 truncate text-primary">{compactAmountLabel}</span>
                   <span className="h-[3px] w-[3px] shrink-0 rounded-full bg-gray-300 dark:bg-white/30" />
-                  <span className="shrink-0 text-red-600">{view.remainingSeats}자리 남음</span>
+                  <span className="shrink-0 text-red-600 dark:text-red-400">{view.remainingSeats}자리 남음</span>
                 </span>
                 <span className="shrink-0 text-12 font-semibold text-gray-500 dark:text-white/60">자세히</span>
               </button>

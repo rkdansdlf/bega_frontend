@@ -70,10 +70,6 @@ export default function LandingHero() {
           ))}
         </div>
 
-        <div className="landing-scroll-indicator" aria-hidden="true">
-          <span>SCROLL</span>
-          <i />
-        </div>
       </div>
     </section>
   );

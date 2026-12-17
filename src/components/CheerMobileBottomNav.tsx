@@ -89,7 +89,9 @@ export default function CheerMobileBottomNav({
                   <span
                     className={cn(
                       'flex items-center justify-center rounded-full text-white shadow-mobile-action',
-                      onChatBotClick ? 'h-[38px] w-[38px]' : 'h-[42px] w-[42px]',
+                      // 원형 버튼은 다른 탭의 18px 아이콘보다 크다. 차이만큼 위로 띄워 라벨이
+                      // 다른 탭 라벨과 같은 줄에 오게 한다(가운데 정렬이면 라벨이 ~10px 내려간다).
+                      onChatBotClick ? '-mt-[20px] h-[38px] w-[38px]' : '-mt-[24px] h-[42px] w-[42px]',
                     )}
                     style={{ backgroundColor: teamAccent }}
                   >

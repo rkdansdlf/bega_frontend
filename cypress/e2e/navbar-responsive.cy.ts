@@ -2,7 +2,14 @@
 
 import { visitHomePage } from '../support/homePage';
 
-const desktopBoundaryWidths = [768, 820, 920, 1024, 1100, 1180, 1279];
+// One width per layout regime, the narrowest where containment is hardest:
+// 768 (mobile chrome, 768-1023), 1024 (desktop capsule capped at 100vw-1rem)
+// and 1279 (fixed 1180px capsule, last width before the xl layout).
+// The capsule width is min(fixed, 100vw - 1rem), so it grows monotonically
+// with the viewport inside each regime. 820/920/1100/1180 were dropped after
+// injected-defect runs: across 3 real overflow defects and 2 benign controls they never
+// caught anything 768/1024/1279 missed (docs/design-integrity-escape-analysis.md §8).
+const desktopBoundaryWidths = [768, 1024, 1279];
 const spaciousDesktopWidths = [1280, 1440];
 const NAVBAR_READY_TIMEOUT_MS = 20000;
 const NAVBAR_MODULE_PREWARM_TIMEOUT_MS = 10000;
@@ -395,9 +402,13 @@ const assertScrolledLoggedInAuthControlsContained = (label: string) => {
 };
 
 const assertAuthenticatedNavbarAnimationHooks = (label: string) => {
+  // Retry, don't snapshot: on mount the theme provider injects
+  // `*{transition:none!important}` for two frames (useTheme
+  // disableTransitionsTemporarily), and a single read late in a long spec run
+  // can land inside that window and see 0s.
   cy.get('[data-testid="navbar-capsule"]')
     .should('be.visible')
-    .then(($capsule) => {
+    .should(($capsule) => {
       const durationMs = getComputedStyle($capsule[0]).transitionDuration
         .split(',')
         .map((duration) => duration.trim())
@@ -424,6 +435,15 @@ const assertAuthenticatedNavbarAnimationHooks = (label: string) => {
             .to.be.at.most(1);
           expect(Math.abs(pillRect.width - buttonRect.width), `${label} active pill width delta`)
             .to.be.at.most(1);
+
+          // The pill matching the link box says nothing about the label a
+          // person reads: it sat 8px above centre while every box check passed.
+          const range = $activeButton[0].ownerDocument.createRange();
+          range.selectNodeContents($activeButton[0]);
+          const textRect = range.getBoundingClientRect();
+          const labelCentreDelta = (textRect.top + textRect.bottom) / 2 - (pillRect.top + pillRect.bottom) / 2;
+          expect(Math.abs(labelCentreDelta), `${label} active label vertically centred in pill`)
+            .to.be.at.most(3);
         });
     });
 };
@@ -514,8 +534,11 @@ describe('navbar responsive desktop boundary', () => {
   it('keeps both navbar variants contained while compact at 200% root text scale', () => {
     [
       { path: '/home', shell: 'public' },
-      { path: '/mate/create', shell: 'authenticated' },
-    ].forEach(({ path, shell }) => {
+      // The mate wizard scrolls to the top when it mounts (one per step), and its
+      // route is lazy: scrolling before it mounts gets undone and the capsule
+      // never compacts. Wait for the page, not just the navbar.
+      { path: '/mate/create', shell: 'authenticated', pageReady: '[data-testid="mate-create"]' },
+    ].forEach(({ path, shell, pageReady }) => {
       cy.viewport(1440, 900);
       visitHomePage({
         path,
@@ -528,6 +551,9 @@ describe('navbar responsive desktop boundary', () => {
         },
       });
       waitForNavbarReady({ authenticated: true });
+      if (pageReady) {
+        cy.get(pageReady, { timeout: NAVBAR_READY_TIMEOUT_MS }).should('be.visible');
+      }
       cy.document().then((document) => {
         document.documentElement.style.fontSize = '32px';
         expect(getComputedStyle(document.documentElement).fontSize, `${shell} root text scale`)
