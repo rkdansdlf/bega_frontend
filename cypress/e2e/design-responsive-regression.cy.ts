@@ -2,7 +2,9 @@
 
 import { visitHomePage } from '../support/homePage';
 
-const viewportWidths = [320, 390, 1280] as const;
+// 390px was measured with injected defects and caught nothing that 320px missed: every check here
+// is fit or reachability inside the same mobile layout band (docs/design-integrity-escape-analysis.md §8-11).
+const viewportWidths = [320, 1280] as const;
 const rootTextScales = [100, 200] as const;
 const initialDate = '2026-10-07';
 
@@ -44,6 +46,11 @@ describe('Approved Home and Stadium responsive regressions', () => {
   beforeEach(() => {
     const base = new URL(String(Cypress.config('baseUrl')));
     expect(base.hostname).to.eq('127.0.0.1');
+    // Home decides which league tabs and the off-season CTA to show from the
+    // real current date, not from ?date=. Without a fixed "today" these approved
+    // first-fold measurements changed with the calendar (38/38 in November,
+    // failing once postseason tabs appeared). Fake Date only; timers stay real.
+    cy.clock(new Date(`${initialDate}T12:00:00+09:00`).getTime(), ['Date']);
 
     cy.intercept({ url: '**', middleware: true }, (request) => {
       if (new URL(request.url).origin !== base.origin) {
@@ -187,6 +194,10 @@ describe('Approved Home and Stadium responsive regressions', () => {
         expect(measurements.rootFontSize, '200% root text').to.equal('32px');
         expect(measurements.centerReceivesTarget, 'date-change target center must not be covered by the fixed dock')
           .to.equal(true);
+        // A target whose centre is free can still sit flush on the dock with its card edge hidden
+        // under it; keep the whole control 8px clear, the same gap theme-page-visual requires.
+        expect(measurements.buttonRect.bottom, 'date-change target clears the fixed dock by at least 8px')
+          .to.be.at.most(measurements.dockTop - 8);
       });
     });
   }
@@ -243,6 +254,15 @@ describe('Approved Home and Stadium responsive regressions', () => {
             Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
             'Home has no horizontal overflow',
           ).to.be.at.most(document.defaultView!.innerWidth);
+          // main clips overflow, so the document width cannot reveal a clipped header.
+          // Check the title and subtitle boxes against the layout viewport directly.
+          const layoutWidth = document.documentElement.clientWidth;
+          const subtitle = Array.from(document.querySelectorAll<HTMLElement>('main p'))
+            .find((paragraph) => paragraph.textContent?.includes('시즌 경기 일정 및 순위'));
+          expect(subtitle, 'Home subtitle').to.exist;
+          expect(titleRect.right, 'Home title is not clipped at the right edge').to.be.at.most(layoutWidth);
+          expect(subtitle!.getBoundingClientRect().right, 'Home subtitle is not clipped at the right edge')
+            .to.be.at.most(layoutWidth);
         });
 
         if (rootTextScale === 200) {
@@ -342,7 +362,7 @@ describe('Approved Home and Stadium responsive regressions', () => {
         }
       });
 
-      if (width <= 390) {
+      if (width < 768) {
         for (const route of ['Home', 'Stadium'] as const) {
           it(`${route} keeps interactive content clear of the fixed mobile dock at ${width}px / ${rootTextScale}% text`, () => {
             cy.viewport(width, 844);

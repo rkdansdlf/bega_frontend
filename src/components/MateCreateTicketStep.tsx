@@ -124,7 +124,7 @@ export default function MateCreateTicketStep({
                 <p className="text-body font-semibold text-red-700 dark:text-red-400 sm:text-base">
                   파일 업로드 완료, AI 분석 실패
                 </p>
-                <p className="text-body text-gray-500">클릭 또는 Enter로 다른 파일 선택</p>
+                <p className="text-body text-gray-500 dark:text-gray-400">클릭 또는 Enter로 다른 파일 선택</p>
               </div>
             ) : ticketFile ? (
               <div className="flex min-w-0 flex-col items-center gap-3">
@@ -135,13 +135,13 @@ export default function MateCreateTicketStep({
                 >
                   {ticketFile.name}
                 </p>
-                <p className="text-body text-gray-500">클릭 또는 Enter로 다른 파일 선택</p>
+                <p className="text-body text-gray-500 dark:text-gray-400">클릭 또는 Enter로 다른 파일 선택</p>
               </div>
             ) : (
               <div className="flex min-w-0 flex-col items-center gap-3">
                 <MateTicketIcon className="h-10 w-10 text-primary sm:h-14 sm:w-14" />
                 <p className="text-base font-bold text-primary sm:text-lg">티켓 사진으로 자동 입력</p>
-                <p className="text-body text-gray-500">JPG, PNG (최대 10MB)</p>
+                <p className="text-body text-gray-500 dark:text-gray-400">JPG, PNG (최대 10MB)</p>
               </div>
             )}
           </label>
@@ -186,7 +186,7 @@ export default function MateCreateTicketStep({
       </Alert>
 
       <div className="mt-4 flex min-w-0 flex-col items-center gap-3 border-t border-dashed border-gray-200 pt-4">
-        <p className="text-center text-body text-gray-500 [overflow-wrap:anywhere]">OCR이 실패하면 같은 파일 또는 다른 파일로 다시 시도해주세요.</p>
+        <p className="text-center text-body text-gray-500 dark:text-gray-400 [overflow-wrap:anywhere]">OCR이 실패하면 같은 파일 또는 다른 파일로 다시 시도해주세요.</p>
         {showDevelopmentFixture && (
           <button
             type="button"

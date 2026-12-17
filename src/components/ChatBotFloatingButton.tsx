@@ -25,12 +25,12 @@ export default function ChatBotFloatingButton({
       data-testid={testId}
       onClick={onClick}
       className={`fixed z-[9999] inline-flex items-center justify-center rounded-full
-                  ${sizeClassName} bg-green-900 text-white
-                  shadow-md hover:bg-green-900 active:bg-green-950
+                  ${sizeClassName} bg-primary-dark text-white
+                  shadow-md hover:bg-primary-hover active:bg-primary-deep
                   transition-colors duration-200 active:scale-95
-                  focus:outline-none focus-visible:ring-2 focus-visible:ring-green-300
+                  focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-light
                   focus-visible:ring-offset-2 focus-visible:ring-offset-background
-                  dark:bg-green-800 dark:hover:bg-green-700
+                  dark:bg-primary dark:hover:bg-primary/90
                   ${className}`}
       aria-label={ariaLabel}
       style={{ WebkitTapHighlightColor: 'transparent' }}

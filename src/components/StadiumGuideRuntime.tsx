@@ -109,7 +109,7 @@ function StadiumGuideCategorySelector({
                 ? (isDark ? `${categoryAccent}99` : config.borderColor)
                 : (isDark ? STADIUM_DARK_COLORS.border : THEME_COLORS.border),
               color: isSelected
-                ? categoryAccent
+                ? (isDark ? categoryAccent : (config.textColor ?? categoryAccent))
                 : (isDark ? STADIUM_DARK_COLORS.muted : THEME_COLORS.gray),
               opacity: disabled ? 0.5 : 1,
             }}
