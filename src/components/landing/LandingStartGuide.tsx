@@ -5,7 +5,7 @@ export default function LandingStartGuide() {
     <section className="landing-start-guide" data-testid="landing-start-guide" id="start">
       <div className="landing-final-inner">
         <header className="landing-final-heading" data-reveal="0">
-          <p className="landing-final-label">HOW TO START</p>
+          <p className="landing-final-label">시작하기</p>
           <h2>시작은 3분이면 충분해요</h2>
         </header>
 

@@ -318,6 +318,8 @@
     "design-snapshots": "docker run --rm --network host --user \"$(id -u):$(id -g)\" -e HOME=/tmp -v \"$PWD\":/work -w /work -e DESIGN_SNAPSHOT_IN_CONTAINER=1 -e DESIGN_INTEGRITY_BASE_URL -e DESIGN_SNAPSHOT_ONLY mcr.microsoft.com/playwright:v1.63.0-noble node scripts/design-snapshots.mjs",
     "design-snapshots:update": "npm run design-snapshots -- --update",
     "uiux:policy:test": "node --test scripts/uiux-policy-check.test.mjs scripts/ui-style-drift.test.mjs",
+    "uiux:slop:report": "node scripts/ui-slop-report.mjs",
+    "uiux:slop:test": "node --test scripts/ui-slop-report.test.mjs",
     "uiux:impact": "node scripts/uiux-impact.mjs",
     "uiux:impact:test": "node --import tsx --test scripts/uiux-impact.test.mjs scripts/frontend-ui-impact.test.ts",
     "uiux:design-intent": "node --import tsx scripts/visual-qa-design-intent.mjs",
