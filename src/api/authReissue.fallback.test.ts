@@ -89,7 +89,7 @@ const installBrowserWithoutWebLocks = (t: TestContext, options: { brokenStorage?
     else Reflect.deleteProperty(globalThis, 'localStorage');
   });
 
-  return { storage, storedValues, state, writes, dispatchStorageChange };
+  return { storage, storedValues, state, writes, dispatchStorageChange, storageListenerCount: () => storageListeners.size };
 };
 
 const flushMicrotasks = (): Promise<void> => new Promise((resolve) => setImmediate(resolve));
@@ -678,7 +678,7 @@ test('without Web Locks two tabs bootstrap concurrently: loser sends no reissue 
 
 test('without Web Locks losing tab wakes up via 250ms poll fallback when storage event is missed', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
-  const { storage, writes } = installBrowserWithoutWebLocks(t);
+  const { storage, writes, storageListenerCount } = installBrowserWithoutWebLocks(t);
   useAuthStore.getState().reset();
   setPersistedAuthBootstrapHint(true);
   t.after(() => useAuthStore.getState().reset());
@@ -713,7 +713,8 @@ test('without Web Locks losing tab wakes up via 250ms poll fallback when storage
 
   const bootstrap = useAuthStore.getState().fetchProfileAndAuthenticate();
   await waitFor(() => mypageCalls === 1, 'initial /mypage 401 completed');
-  for (let i = 0; i < 5; i += 1) await flushMicrotasks();
+  // Same race as the bounded-wait test below: tick only once the waiter armed its timers.
+  await waitFor(() => storageListenerCount() >= 2, 'marker waiter armed its timers');
   assert.equal(reissueCalls, 0);
 
   // Winner removes the marker WITHOUT dispatching a storage event.
@@ -730,7 +731,7 @@ test('without Web Locks losing tab wakes up via 250ms poll fallback when storage
 
 test('without Web Locks loser stops waiting when marker expires after winner fails, ending spinner cleanly', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
-  const { storage, writes } = installBrowserWithoutWebLocks(t);
+  const { storage, writes, storageListenerCount } = installBrowserWithoutWebLocks(t);
   useAuthStore.getState().reset();
   setPersistedAuthBootstrapHint(true);
   t.after(() => useAuthStore.getState().reset());
@@ -759,7 +760,8 @@ test('without Web Locks loser stops waiting when marker expires after winner fai
 
   const bootstrap = useAuthStore.getState().fetchProfileAndAuthenticate();
   await waitFor(() => mypageCalls === 1, 'initial /mypage 401 completed');
-  for (let i = 0; i < 5; i += 1) await flushMicrotasks();
+  // Same race as the bounded-wait test below: tick only once the waiter armed its timers.
+  await waitFor(() => storageListenerCount() >= 2, 'marker waiter armed its timers');
   assert.equal(reissueCalls, 0);
 
   // Advance to marker expiry; loser reclaims once, sees 401, and ends spinner in login-required state.
@@ -781,7 +783,7 @@ test('without Web Locks loser stops waiting when marker expires after winner fai
 
 test('without Web Locks if marker remains held past bounded wait, bootstrap ends the spinner instead of hanging forever', async (t) => {
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
-  const { storage } = installBrowserWithoutWebLocks(t);
+  const { storage, storageListenerCount } = installBrowserWithoutWebLocks(t);
   useAuthStore.getState().reset();
   setPersistedAuthBootstrapHint(true);
   t.after(() => useAuthStore.getState().reset());
@@ -801,7 +803,13 @@ test('without Web Locks if marker remains held past bounded wait, bootstrap ends
 
   const bootstrap = useAuthStore.getState().fetchProfileAndAuthenticate();
   await waitFor(() => mypageCalls === 1, 'initial /mypage 401 completed');
-  for (let i = 0; i < 5; i += 1) await flushMicrotasks();
+  // Tick only once the marker waiter has armed its mocked timers. A fixed number of
+  // event-loop turns was not enough on a cold dynamic import: the tick then advanced no
+  // timer, the bootstrap never settled, and node:test cancelled this and every later test
+  // ("Promise resolution is still pending but the event loop has already resolved").
+  // Each test gets a fresh window, so the shared observer adds one storage listener and
+  // the waiter adds the second in the same synchronous block that schedules its timers.
+  await waitFor(() => storageListenerCount() >= 2, 'marker waiter armed its timers');
   t.mock.timers.tick(AUTH_REISSUE_MARKER_TTL_MS + 100);
 
   assert.equal(await bootstrap, false);
