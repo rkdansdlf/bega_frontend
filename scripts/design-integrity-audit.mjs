@@ -87,6 +87,15 @@ export const JOURNEYS = [
     steps: [{ label: 'open settings', run: (page) => page.locator('button, [role="tab"]').filter({ hasText: /^설정$/ }).first().click() }],
   },
   {
+    // The audit's route pass covers 16px text only. At 390px with 200% text some dock labels wrap to
+    // two lines, and centred dock items left the one-line icons 12.5px lower (docs §12-13).
+    name: 'home dock at 200% text on a phone',
+    width: 390,
+    font: 32,
+    start: '/home',
+    steps: [{ label: 'open public menu', run: (page) => page.locator('[aria-label="응원석"]').first().hover() }],
+  },
+  {
     name: 'mate chat at 200% text',
     width: 320,
     font: 32,

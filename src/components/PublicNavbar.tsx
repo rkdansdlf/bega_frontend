@@ -616,7 +616,7 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
                 onTouchStart={item.id === 'prediction' ? prefetchPredictionPage : undefined}
                 data-testid={import.meta.env.DEV ? `public-navbar-bottom-${item.id}` : undefined}
                 className={cn(
-                  'relative flex min-w-0 min-h-11 flex-col items-center justify-center gap-0.5 rounded-18 transition-colors duration-150',
+                  'relative flex min-w-0 min-h-11 flex-col items-center justify-start gap-0.5 rounded-18 pt-[7.4375px] transition-colors duration-150',
                   isActive
                     ? 'bg-primary text-white dark:bg-primary/80'
                     : 'text-muted-foreground hover:text-foreground dark:text-white',
@@ -631,7 +631,7 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
             <button
               type="button"
               onClick={() => requestChatbotOpen()}
-              className="flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-18 text-muted-foreground transition-colors duration-150 hover:bg-primary/10 hover:text-foreground dark:text-white"
+              className="flex min-h-11 min-w-0 flex-col items-center justify-start gap-0.5 rounded-18 pt-[7.4375px] text-muted-foreground transition-colors duration-150 hover:bg-primary/10 hover:text-foreground dark:text-white"
               aria-label="BEGA 챗봇 열기"
               data-testid="public-mobile-chatbot-tab"
             >

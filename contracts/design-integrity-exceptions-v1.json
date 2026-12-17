@@ -28,20 +28,6 @@
     {
       "rule": "row-alignment",
       "width": 320,
-      "target": "navbar-bottom-",
-      "reason": "At 320px with 200% text some dock labels wrap to two lines (구장/가이드) while others stay on one, and the items centre their icon+label stack, so one-line items sit about 11px lower. Every label and hit target stays inside the dock (mobile-dock-word-wrap). Top-aligning would move the dock at normal text and needs new pixel baselines; tracked in docs/design-integrity-escape-analysis.md §12-10.",
-      "owner": "Navigation maintainers"
-    },
-    {
-      "rule": "row-alignment",
-      "width": 320,
-      "target": "[data-testid=auth-mobile-chatbot-tab]",
-      "reason": "At 320px with 200% text some dock labels wrap to two lines (구장/가이드) while others stay on one, and the items centre their icon+label stack, so one-line items sit about 11px lower. Every label and hit target stays inside the dock (mobile-dock-word-wrap). Top-aligning would move the dock at normal text and needs new pixel baselines; tracked in docs/design-integrity-escape-analysis.md §12-10.",
-      "owner": "Navigation maintainers"
-    },
-    {
-      "rule": "row-alignment",
-      "width": 320,
       "target": "[data-testid=cheer-bottom-nav-write]",
       "reason": "At 320px with 200% text some dock labels wrap to two lines (구장/가이드) while others stay on one, and the items centre their icon+label stack, so one-line items sit about 11px lower. Every label and hit target stays inside the dock (mobile-dock-word-wrap). Top-aligning would move the dock at normal text and needs new pixel baselines; tracked in docs/design-integrity-escape-analysis.md §12-10.",
       "owner": "Navigation maintainers",

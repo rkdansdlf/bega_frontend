@@ -14070,6 +14070,26 @@
       "reason": "Fixed px on purpose: on phones the three settings tabs share one row; rem padding doubles at 200% text and clipped the last tab (차단 관리), and an 8px icon gap wrapped only \"내 정보 수정\" at 390px so its label sat 10px lower than the others. Found by the click sweep 2026-12-17. Replace only with a px-based token.",
       "owner": "frontend/design-system",
       "sourceCount": 1
+    },
+    {
+      "file": "src/components/Navbar.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "pt-[7.4375px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: dock items are top-aligned so icons and first label lines share one line when some labels wrap at 200% text (320-390px). 7.4375px equals the old centring offset in the 50px item at normal text, so the dock is pixel-identical there. Found by the click sweep 2026-12-18. Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/PublicNavbar.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "pt-[7.4375px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: dock items are top-aligned so icons and first label lines share one line when some labels wrap at 200% text (320-390px). 7.4375px equals the old centring offset in the 50px item at normal text, so the dock is pixel-identical there. Found by the click sweep 2026-12-18. Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
     }
   ],
   "sourceSummary": {

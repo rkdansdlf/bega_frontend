@@ -80,7 +80,10 @@ export const MUTATIONS = [
   { name: 'one cheer feed tab label pushed down', route: '/cheer', width: 1280, rule: 'row-alignment',
     apply: `const b = document.querySelector('[data-testid="cheer-tab-following"]'); b.style.alignItems = 'flex-end'; b.style.paddingBottom = '2px'; b.style.minHeight = '60px';` },
   { name: 'wrapped cheer feed tab label pushed to the bottom of its tab', route: '/cheer', width: 1280, rule: 'row-alignment',
-    apply: `const tabs = [...document.querySelector('[data-testid="cheer-tab-following"]').parentElement.children]; tabs.forEach((t) => { t.style.display = 'inline-flex'; t.style.alignItems = 'center'; t.style.minHeight = '72px'; }); const b = document.querySelector('[data-testid="cheer-tab-following"]'); b.style.whiteSpace = 'normal'; b.style.maxWidth = '2.5em'; b.style.minHeight = '120px'; b.style.alignItems = 'flex-end';` },
+    apply: `const tabs = [...document.querySelector('[data-testid="cheer-tab-following"]').parentElement.children]; tabs.forEach((t) => { t.style.display = 'inline-flex'; t.style.alignItems = 'center'; t.style.minHeight = '72px'; }); const b = document.querySelector('[data-testid="cheer-tab-following"]'); b.style.whiteSpace = 'normal'; b.style.maxWidth = '2.5em'; b.style.minHeight = '160px'; b.style.alignItems = 'flex-end';` },
+
+  { name: 'centred dock items with one label wrapped drop the other icons', route: '/home', width: 390, rule: 'row-alignment', loggedOut: true, waitFor: '[data-testid="public-navbar-bottom-stadium"]',
+    apply: `document.querySelectorAll('[data-testid^="public-navbar-bottom-"], [data-testid="public-mobile-chatbot-tab"]').forEach((a) => { a.style.justifyContent = 'center'; a.style.paddingTop = '0'; a.style.minHeight = '72px'; }); document.querySelector('[data-testid="public-navbar-bottom-stadium"] [data-mobile-chrome-label]').style.maxWidth = '2.2em';` },
 
   // tab-clipped
   { name: 'home season tabs forced into one scrolling row at normal text', route: '/home', width: 390, rule: 'tab-clipped',
@@ -116,6 +119,8 @@ export const BENIGN = [
     apply: `document.querySelectorAll('nav [data-mobile-chrome-label]').forEach((el) => { el.style.transform = 'translateY(2px)'; el.style.position = 'relative'; el.style.top = '1px'; });` },
   { name: 'one centred cheer feed tab label wraps onto more lines', route: '/cheer', width: 1280,
     apply: `const tabs = [...document.querySelector('[data-testid="cheer-tab-following"]').parentElement.children]; tabs.forEach((t) => { t.style.display = 'inline-flex'; t.style.alignItems = 'center'; t.style.minHeight = '72px'; }); const b = document.querySelector('[data-testid="cheer-tab-following"]'); b.style.whiteSpace = 'normal'; b.style.maxWidth = '2.5em';` },
+  { name: 'top-aligned dock item with one label wrapped', route: '/home', width: 390, loggedOut: true, waitFor: '[data-testid="public-navbar-bottom-stadium"]',
+    apply: `document.querySelector('[data-testid="public-navbar-bottom-stadium"] [data-mobile-chrome-label]').style.maxWidth = '2.2em';` },
   { name: 'modal dialog over the page', route: '/this-route-does-not-exist', width: 390,
     apply: `const d = document.createElement('div'); d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80'; document.body.appendChild(d);` },
 ];
