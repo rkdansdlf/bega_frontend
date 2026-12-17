@@ -441,7 +441,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
         </Button>
 
         <div className="mb-6 sm:mb-8">
-          <MatePill className="border-primary/20 bg-primary/5 text-primary dark:border-primary/30 dark:bg-primary/10">
+          <MatePill className="border-primary/20 bg-primary/5 text-primary dark:border-primary/30 dark:bg-primary/10 dark:text-primary-light">
             {flowBadgeLabel}
           </MatePill>
           <h1 className="mt-3 text-2xl font-black tracking-tight text-primary sm:text-3xl">

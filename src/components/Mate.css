@@ -3,7 +3,7 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
-    row-gap: theme(spacing[1.5]);
+    row-gap: 6px;
     padding-right: 0;
   }
 
@@ -71,7 +71,7 @@
   .mate-party-card__venue-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    row-gap: var(--space-8);
+    row-gap: 8px;
   }
 
   .mate-party-card__venue-row .mate-party-card__venue-details {
@@ -87,12 +87,12 @@
 
   .mate-party-card__venue-details > p:first-child {
     align-items: flex-start;
-    column-gap: theme(spacing[0.5]);
+    column-gap: 2px;
   }
 
   .mate-party-card__ticket-verified-mark {
-    width: var(--space-16);
-    height: var(--space-16);
+    width: 16px;
+    height: 16px;
   }
 
   .mate-party-card__venue-details > p {
@@ -110,7 +110,7 @@
     display: flex;
     flex-direction: column;
     align-items: stretch;
-    gap: var(--space-8);
+    gap: 8px;
   }
 
   .mate-party-card__host-avatar {
@@ -124,7 +124,7 @@
     max-width: 100%;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: theme(spacing[1]);
+    gap: 4px;
   }
 
   .mate-party-card__host-identity {

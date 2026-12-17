@@ -97,8 +97,13 @@ export const getReadableAccent = (hex: string): string => {
  * 밝은 배경 → 어두운 텍스트, 어두운 배경 → 밝은 텍스트
  */
 export const getContrastText = (hex: string): string => {
+    // Pick whichever text colour actually contrasts more (WCAG ratio). The old
+    // "luminance > 0.6" cut-off chose white on mid-tone team colours such as
+    // Hanwha orange (#f37321): 3.0:1, where dark text gives 6.6:1.
     const luminance = getLuminance(hex);
-    return luminance > 0.6 ? '#0F172A' : '#FFFFFF';
+    const onWhite = 1.05 / (luminance + 0.05);
+    const onDark = (luminance + 0.05) / (getLuminance('#0F172A') + 0.05);
+    return onDark > onWhite ? '#0F172A' : '#FFFFFF';
 };
 
 /**
@@ -160,9 +165,12 @@ export const getTeamColor = (teamId: string | null | undefined): string => {
  * 팀 테마 색상 객체를 생성합니다.
  * 프로필 페이지 등에서 일관된 테마 적용에 사용
  */
-export const getTeamTheme = (teamId: string | null | undefined) => {
+export const getTeamTheme = (teamId: string | null | undefined, resolvedTheme: 'light' | 'dark' = 'light') => {
     const primary = getTeamColor(teamId);
-    const accent = getReadableAccent(primary);
+    // Accent text sits on softBg (a 10% tint): darken (light) or lighten (dark) until 4.5:1.
+    const accent = resolvedTheme === 'dark'
+        ? getDarkModeAccentText(primary)
+        : getLightModeAccentText(primary, '#F5F0EC');
     const contrastText = getContrastText(primary);
     const softBg = toRgba(primary, 0.1);
     const gradient = `linear-gradient(135deg, ${primary} 0%, ${darkenColor(primary, 0.3)} 100%)`;

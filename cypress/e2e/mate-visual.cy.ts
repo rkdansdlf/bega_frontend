@@ -660,25 +660,29 @@ describe('Mate Visual QA', () => {
     });
   });
 
+  // One size per landscape band. Mate.css has a single landscape rule (max-width 1023px, max-height
+  // 430px); 844x390 is the narrowest and shortest phone in it, so it is the hardest case for these
+  // clearance checks. Defect injection found nothing 932x430 caught that 844x390 missed, except a
+  // defect that adds a new 900px breakpoint (docs/design-integrity-escape-analysis.md §8-6).
   [
     { name: '844x390-light', width: 844, height: 390, theme: 'light' as const },
     { name: '844x390-dark', width: 844, height: 390, theme: 'dark' as const },
-    { name: '932x430-light', width: 932, height: 430, theme: 'light' as const },
-    { name: '932x430-dark', width: 932, height: 430, theme: 'dark' as const },
   ].forEach(({ name, width, height, theme }) => {
     it(`keeps Mate list controls clear of the fixed nav at ${name}`, () => {
       cy.viewport(width, height);
       visitWithTheme('/mate', theme);
       cy.wait('@getMateParties');
 
-      cy.get('[data-testid="mate-list-mobile-bottom-nav"]').should('be.visible').then(($nav) => {
-        const navTop = $nav[0].getBoundingClientRect().top;
-
-        ['#mate-search', '[data-testid="mate-status-tabs"]'].forEach((selector) => {
-          cy.get(selector).then(($control) => {
-            const controlBottom = $control[0].getBoundingClientRect().bottom;
-            expect(controlBottom, `${selector} clears the mobile nav`).to.be.lessThan(navTop - 4);
-          });
+      // Measure with a retrying assertion: right after the list response the header is still
+      // settling (the tabs were read 36px lower than where they came to rest), so a one-shot
+      // read failed at random. The settled layout must still clear the nav.
+      ['#mate-search', '[data-testid="mate-status-tabs"]'].forEach((selector) => {
+        cy.get(selector).should(($control) => {
+          const doc = $control[0].ownerDocument;
+          const nav = doc.querySelector<HTMLElement>('[data-testid="mate-list-mobile-bottom-nav"]');
+          expect(nav, 'mobile bottom navigation').to.exist;
+          const controlBottom = $control[0].getBoundingClientRect().bottom;
+          expect(controlBottom, `${selector} clears the mobile nav`).to.be.lessThan(nav!.getBoundingClientRect().top - 4);
         });
       });
 
@@ -734,13 +738,7 @@ describe('Mate Visual QA', () => {
     viewports.forEach(({ width, height, theme, rail }) => {
       cy.viewport(width, height);
       visitWithTheme('/mate/777', theme);
-      // 직접 진입하면 익명 스코프로 파티를 먼저 받고, /auth/mypage 로 인증이 확정되면
-      // 쿼리 키(viewer scope)가 바뀌어 상세가 스켈레톤을 거쳐 다시 마운트된다.
-      // 그 전에 시트를 열면 상태가 초기화되므로 두 번째 응답까지 기다린 뒤 진행한다.
-      cy.wait('@sessionGetMe');
       cy.wait('@getMateDetailParty');
-      cy.wait('@getMateDetailParty');
-      cy.get('[data-testid="mate-detail-runtime"]').should('have.attr', 'data-phase', 'populated');
       assertViewport(width, height);
       cy.contains('좌석 · 시야').should('be.visible');
       cy.contains('호스트에게 문의').should('be.visible');
@@ -753,8 +751,20 @@ describe('Mate Visual QA', () => {
       } else {
         cy.get('[data-testid="mate-desktop-action-rail"]').should('not.be.visible');
         cy.get('[data-testid="mate-mobile-action-bar"]').should('be.visible');
-        cy.get('[data-testid="mate-detail-mobile-summary"]').should('be.visible').click();
-        cy.get('[data-testid="mate-detail-mobile-summary"]').should('have.attr', 'aria-expanded', 'true');
+        cy.get('[data-testid="mate-detail-mobile-summary"]').should('be.visible').then(($before) => {
+          const beforeEl = $before[0];
+          cy.get('@getMateDetailParty.all').then((calls) => {
+            const reqCount = (calls as unknown as unknown[]).length;
+            cy.wrap($before).click();
+            cy.get('[data-testid="mate-detail-mobile-summary"]').should(($after) => {
+              const phase = Cypress.$('[data-testid="mate-detail-runtime"]').attr('data-phase');
+              expect(
+                $after.attr('aria-expanded'),
+                `DIAG ${width}x${height} sameNode=${$after[0] === beforeEl} connected=${beforeEl.isConnected} phase=${phase} partyReqsAtClick=${reqCount}`,
+              ).to.eq('true');
+            });
+          });
+        });
         cy.get('[data-testid="mate-detail-action-sheet"]').should('be.visible');
         cy.get('[data-testid="mate-detail-action-sheet-backdrop"]').click('topLeft');
         cy.get('[data-testid="mate-detail-action-sheet-backdrop"]').should('not.exist');

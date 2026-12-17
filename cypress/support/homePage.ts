@@ -23,6 +23,8 @@ interface HomeVisitOptions {
   user?: Partial<HomeUserState>;
   persistedAuthHint?: boolean;
   authBootstrapMeta?: HomeAuthBootstrapMetaSeed | null;
+  /** Seeds the app's stored theme so its ThemeProvider renders this theme itself. */
+  theme?: 'light' | 'dark';
 }
 
 type HomeWindowWithAuthTrace = Window & {
@@ -219,6 +221,7 @@ export const visitHomePage = ({
   user,
   persistedAuthHint = false,
   authBootstrapMeta = null,
+  theme,
 }: HomeVisitOptions = {}) => {
   cy.visit(path, {
     onBeforeLoad(win) {
@@ -231,6 +234,10 @@ export const visitHomePage = ({
         seedAuthenticatedHomeState(win, token, user);
       } else {
         seedAnonymousHomeState(win, persistedAuthHint, authBootstrapMeta);
+      }
+
+      if (theme) {
+        win.localStorage.setItem('kbo-theme', theme);
       }
 
       installHomeAuthRequestTrace(win);

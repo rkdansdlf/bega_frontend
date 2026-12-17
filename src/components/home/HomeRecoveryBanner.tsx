@@ -13,7 +13,7 @@ interface HomeRecoveryBannerProps {
 
 const HOME_RECOVERY_BUTTON_CLASS = 'inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border bg-background px-4 text-15 font-semibold text-foreground transition-all outline-none hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 dark:border-input dark:bg-input/30 dark:hover:bg-input/50';
 const HOME_RECOVERY_REFRESH_ICON_CLASS = 'mr-1 inline-block h-4 w-4 rounded-full border-2 border-current border-r-transparent';
-const HOME_RECOVERY_WARNING_ICON_CLASS = 'text-[24px] font-black leading-none text-amber-600 dark:text-amber-400';
+const HOME_RECOVERY_WARNING_ICON_CLASS = 'text-24 font-black leading-none text-amber-600 dark:text-amber-400';
 
 export default function HomeRecoveryBanner({
   loadFailureReason,
@@ -30,7 +30,7 @@ export default function HomeRecoveryBanner({
         className="flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-4 shadow-sm dark:border-amber-700/50 dark:bg-amber-950/40 sm:flex-row sm:items-center"
       >
         <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row">
-          <div data-testid="home-recovery-icon-frame" className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-900/50">
+          <div data-testid="home-recovery-icon-frame" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-900/50">
             <span className={HOME_RECOVERY_WARNING_ICON_CLASS} aria-hidden="true">!</span>
           </div>
           <div className="min-w-0">

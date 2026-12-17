@@ -28,6 +28,7 @@ export const CATEGORY_CONFIGS: Record<CategoryType, CategoryConfig> = {
     color: '#ff9500',
     bgColor: '#fff5e6',
     borderColor: '#ff9500',
+    textColor: '#b45309', // #ff9500 on #fff5e6 is 2.0:1
   },
   delivery: {
     key: 'delivery',
@@ -36,6 +37,7 @@ export const CATEGORY_CONFIGS: Record<CategoryType, CategoryConfig> = {
     color: '#2196f3',
     bgColor: '#e3f2fd',
     borderColor: '#2196f3',
+    textColor: '#1565c0', // #2196f3 on #e3f2fd is 2.7:1
   },
   store: {
     key: 'store',

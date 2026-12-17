@@ -544,7 +544,7 @@ export default function CoachAnalysisDialogRuntime({
                     <PredictionZapIcon aria-hidden="true" className="h-[18px] w-[18px]" />
                 </div>
                 <div className="contents sm:block sm:min-w-0 sm:flex-1">
-                    <h2 className="col-start-2 row-start-1 min-w-0 break-words text-17 font-extrabold leading-tight text-[#0f1419] dark:text-white">
+                    <h2 className="col-start-2 row-start-1 min-w-0 break-keep break-words text-17 font-extrabold leading-tight text-[#0f1419] dark:text-white">
                         {defaultPresentation.title}
                     </h2>
                     <div className="col-span-3 row-start-2 flex min-w-0 items-center gap-1.5 text-[12.5px] font-bold leading-snug text-[#536471] dark:text-white sm:col-auto sm:mt-1 sm:row-auto">

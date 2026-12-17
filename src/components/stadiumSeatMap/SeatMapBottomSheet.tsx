@@ -226,7 +226,7 @@ export function SeatMapBottomSheet<TSection>({
         </div>
 
         <div className="mb-4">
-          <div className="mb-2 text-10 font-black uppercase tracking-widest text-slate-400">
+          <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">
             {copy?.officialBlocksTitle ?? '공식 블록 묶음'}
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -251,7 +251,7 @@ export function SeatMapBottomSheet<TSection>({
         </div>
 
         <div>
-          <div className="mb-2 text-10 font-black uppercase tracking-widest text-slate-400">
+          <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">
             {copy?.galleryTitle ?? '실제 시야 사진'}
           </div>
           <SeatViewGallery

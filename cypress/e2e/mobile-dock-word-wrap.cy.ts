@@ -10,6 +10,10 @@ const compoundLabelParts: Record<string, readonly [string, string]> = {
   전력분석실: ['전력', '분석실'],
   같이가요: ['같이', '가요'],
 };
+// One route per dock variant. Defect injection (docs/design-integrity-escape-analysis.md §8-4)
+// found that /stadium and /mypage never caught a dock defect that /home and /mate/create missed:
+// the dock is the same component on every route. The navigation test below still starts on
+// /mypage and lands on /stadium.
 const navbarVariants = [
   {
     id: 'public',
@@ -17,7 +21,6 @@ const navbarVariants = [
     dockTestId: 'public-mobile-bottom-nav',
     routes: [
       { id: 'home', path: '/home?date=2026-10-07&tab=regular' },
-      { id: 'stadium', path: '/stadium' },
     ],
   },
   {
@@ -25,7 +28,6 @@ const navbarVariants = [
     authenticated: true,
     dockTestId: 'auth-mobile-bottom-nav',
     routes: [
-      { id: 'my-page', path: '/mypage' },
       { id: 'mate-create', path: '/mate/create' },
     ],
   },
@@ -114,8 +116,11 @@ function applyVisualCondition(fontSize: number, theme: string) {
   });
 }
 
-function visitDockRoute(path: string, authenticated: boolean) {
-  visitHomePage({ path, authenticated, resetStorage: true });
+// Seed the stored theme as well as toggling the class: on /mypage the app's ThemeProvider
+// re-applied the stored (system/light) theme after the class toggle, so "dark" cells were
+// sometimes measured in light and vice versa.
+function visitDockRoute(path: string, authenticated: boolean, theme: 'light' | 'dark') {
+  visitHomePage({ path, authenticated, resetStorage: true, theme });
 }
 
 function assertDockLabels(scenario: DockScenario, capture: boolean) {
@@ -135,9 +140,16 @@ function assertDockLabels(scenario: DockScenario, capture: boolean) {
     expect(window, 'browser window').not.to.equal(null);
     expect(capsule, 'mobile dock capsule').not.to.equal(null);
     if (!window || !capsule) throw new Error('mobile dock capsule and browser window are required');
+    expect(document.documentElement.classList.contains('dark') ? 'dark' : 'light', 'theme under test is applied')
+      .to.equal(scenario.theme);
 
+    // Fixed elements anchor to the layout viewport. Desktop Electron draws a classic
+    // scrollbar that window.innerWidth includes but the layout viewport does not, so
+    // measure the inset against documentElement.clientWidth (equal to innerWidth on
+    // phones with overlay scrollbars).
+    const layoutViewportWidth = document.documentElement.clientWidth;
     expect(dockRect.left, 'dock keeps the 8px viewport inset').to.be.closeTo(8, 0.5);
-    expect(dockRect.right, 'dock keeps the 8px viewport inset').to.be.closeTo(window.innerWidth - 8, 0.5);
+    expect(dockRect.right, 'dock keeps the 8px viewport inset').to.be.closeTo(layoutViewportWidth - 8, 0.5);
     expect(dock.scrollWidth, 'dock has no horizontal overflow').to.be.at.most(dock.clientWidth + 1);
     expect(capsule.scrollWidth, 'capsule has no horizontal overflow').to.be.at.most(capsule.clientWidth + 1);
     expect(capsule.getBoundingClientRect().height, 'dock preserves its rem-scaled height')
@@ -167,7 +179,10 @@ function assertDockLabels(scenario: DockScenario, capture: boolean) {
       if (scenario.fontSize === 16) {
         expect(lineTops.length, `${labelText} stays on one line at default text size`).to.equal(1);
       } else {
-        expect(lineTops.length, `${labelText} uses at most two readable lines`).to.be.at.most(2);
+        // A label may wrap only at its intended word boundary; one without a boundary
+        // ("응원석", "BEGA") must not split mid-word at 200% text.
+        const allowedLines = compoundLabelParts[labelText] ? 2 : 1;
+        expect(lineTops.length, `${labelText} wraps only at its intended word boundary`).to.be.at.most(allowedLines);
       }
       expect(label.scrollWidth, `${labelText} has no clipped horizontal text`)
         .to.be.at.most(label.clientWidth + 1);
@@ -239,7 +254,7 @@ function assertDockLabels(scenario: DockScenario, capture: boolean) {
     const measurement = {
       route: scenario.routeId,
       variant: scenario.authenticated ? 'authenticated' : 'public',
-      viewport: { width: window.innerWidth, height: window.innerHeight },
+      viewport: { width: window.innerWidth, height: window.innerHeight, layoutWidth: layoutViewportWidth },
       rootFontSize: window.getComputedStyle(document.documentElement).fontSize,
       theme: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
       dock: { left: dockRect.left, right: dockRect.right, width: dockRect.width },
@@ -249,7 +264,7 @@ function assertDockLabels(scenario: DockScenario, capture: boolean) {
     };
 
     expect(measurement.documentScrollWidth, 'page has no horizontal overflow')
-      .to.be.at.most(window.innerWidth);
+      .to.be.at.most(layoutViewportWidth);
 
     if (capture) {
       const fileStem = `${measurement.variant}-${scenario.routeId}-${scenario.width}-${scenario.theme}-32px`;
@@ -268,9 +283,8 @@ describe('Mobile dock word wrapping and reachability', () => {
         for (const theme of themes) {
           it(`keeps ${variant.id} ${route.id} dock readable at ${width}px / 32px / ${theme}`, () => {
             cy.viewport(width, 844);
-            visitDockRoute(route.path, variant.authenticated);
+            visitDockRoute(route.path, variant.authenticated, theme);
             if (route.id === 'home') cy.wait('@homeBootstrap');
-            else if (route.id === 'stadium') cy.wait('@stadiums');
             applyVisualCondition(32, theme);
             assertDockLabels({
               authenticated: variant.authenticated,
@@ -290,9 +304,8 @@ describe('Mobile dock word wrapping and reachability', () => {
     for (const route of variant.routes) {
       it(`preserves one-line labels in ${variant.id} ${route.id} at default text size`, () => {
         cy.viewport(320, 844);
-        visitDockRoute(route.path, variant.authenticated);
+        visitDockRoute(route.path, variant.authenticated, 'light');
         if (route.id === 'home') cy.wait('@homeBootstrap');
-        else if (route.id === 'stadium') cy.wait('@stadiums');
         applyVisualCondition(16, 'light');
         assertDockLabels({
           authenticated: variant.authenticated,
@@ -310,7 +323,7 @@ describe('Mobile dock word wrapping and reachability', () => {
     it(`preserves ${variant.id} dock navigation after the label reflow`, () => {
       cy.viewport(320, 844);
       const startingPath = variant.authenticated ? '/mypage' : '/home?date=2026-10-07&tab=regular';
-      visitDockRoute(startingPath, variant.authenticated);
+      visitDockRoute(startingPath, variant.authenticated, 'dark');
       if (!variant.authenticated) cy.wait('@homeBootstrap');
       applyVisualCondition(32, 'dark');
 

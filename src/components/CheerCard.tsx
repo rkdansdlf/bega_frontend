@@ -22,6 +22,7 @@ import PlainMenu from './ui/plain-menu';
 import { resolveCheerLikeDisplayCount } from '../utils/cheerLikeState';
 import { useConfirmDialog } from './contexts/ConfirmDialogContext';
 import { useTheme } from '../hooks/useTheme';
+import { CHEER_POST_TYPE_BADGES } from './cheerPostTypeBadges';
 import {
     DEFAULT_BRAND_COLOR,
     getDarkModeAccentText,
@@ -64,18 +65,6 @@ const renderCheerContent = (
     </React.Fragment>
 ));
 
-// 게시글 타입 배지 색상 — 「응원석 구현 명세」 THEMES 무관(모드 불변 고정값)
-const CHEER_TYPE_BADGE = { label: '응원', color: '#8fb4de', bg: 'rgba(49, 82, 136, 0.2)' };
-const LINKED_TYPE_BADGES = {
-    CHECKIN: {
-        label: '직관 인증',
-        className: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200',
-    },
-    RECRUITMENT: {
-        label: '동행 모집',
-        className: 'bg-violet-100 text-violet-800 dark:bg-violet-950/60 dark:text-violet-200',
-    },
-} as const;
 
 const renderPostTypeBadge = (postType: CheerPostType, teamColor: string) => {
     if (postType === 'NOTICE') {
@@ -89,7 +78,7 @@ const renderPostTypeBadge = (postType: CheerPostType, teamColor: string) => {
         );
     }
     if (postType === 'CHECKIN' || postType === 'RECRUITMENT') {
-        const badge = LINKED_TYPE_BADGES[postType];
+        const badge = CHEER_POST_TYPE_BADGES[postType];
         return (
             <span className={`shrink-0 rounded-full px-2 py-0.5 text-body font-bold ${badge.className}`}>
                 {badge.label}
@@ -97,11 +86,8 @@ const renderPostTypeBadge = (postType: CheerPostType, teamColor: string) => {
         );
     }
     return (
-        <span
-            className="shrink-0 rounded-full px-2 py-0.5 text-body font-bold"
-            style={{ backgroundColor: CHEER_TYPE_BADGE.bg, color: CHEER_TYPE_BADGE.color }}
-        >
-            {CHEER_TYPE_BADGE.label}
+        <span className={`shrink-0 rounded-full px-2 py-0.5 text-body font-bold ${CHEER_POST_TYPE_BADGES.CHEER.className}`}>
+            {CHEER_POST_TYPE_BADGES.CHEER.label}
         </span>
     );
 };
@@ -254,7 +240,7 @@ function CheerCardComponent({ post, isHotItem = false, teamColor }: CheerCardPro
     // Main Feed Tweet Style
     return (
         <div
-            className="cheer-card-mobile group rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] px-4 py-3 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#cbd5e1] hover:shadow-lg dark:hover:border-[#64748b]"
+            className="cheer-card-mobile group rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] px-4 py-3 shadow-sm transition-all duration-200 hover:border-[#cbd5e1] hover:shadow-lg dark:hover:border-[#64748b]"
             data-testid="cheer-post-card"
         >
             {/* 리포스트 표시 */}
@@ -330,7 +316,7 @@ function CheerCardComponent({ post, isHotItem = false, teamColor }: CheerCardPro
                     )}
                 </div>
 
-                <div className="cheer-card-mobile-content flex-1 min-w-[9rem]">
+                <div className="cheer-card-mobile-content flex-1 min-w-36">
                     <div className="flex flex-wrap items-center justify-between gap-1.5 text-body font-semibold">
                         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                             <span
@@ -356,7 +342,7 @@ function CheerCardComponent({ post, isHotItem = false, teamColor }: CheerCardPro
                             </span>
                             {renderPostTypeBadge(effectivePostType, post.teamColor)}
                             {((post.repostType === 'SIMPLE' && post.originalPost && post.isHot) || (!post.repostType && post.isHot)) && (
-                                <span className="text-body font-bold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-900/50 px-2 py-0.5 rounded-full">
+                                <span className="text-body font-bold text-red-700 dark:text-red-300 bg-red-50 dark:bg-red-900/50 px-2 py-0.5 rounded-full">
                                     HOT
                                 </span>
                             )}

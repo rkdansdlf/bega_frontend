@@ -10,8 +10,12 @@ const read = (relativePath: string) => readFile(new URL(relativePath, import.met
 test('Admin tabs derive their column count from rem track width, not viewport breakpoints', async () => {
   const source = await read('./AdminPageRuntimeContent.tsx');
 
-  assert.match(source, /grid-cols-\[repeat\(auto-fit,minmax\(6\.5rem,1fr\)\)\]/);
-  assert.doesNotMatch(source, /xl:grid-cols-10/);
+  assert.match(source, /grid-cols-\[repeat\(auto-fit,minmax\(min\(100%,6\.5rem\),1fr\)\)\]/);
+  // From sm up the tabs size to their own label (flex-wrap, no fixed column count), so
+  // larger text adds rows instead of splitting '클라이언트' mid-word in a 6.5rem column.
+  assert.match(source, /sm:flex sm:flex-wrap/);
+  assert.match(source, /sm:whitespace-nowrap/);
+  assert.doesNotMatch(source, /(?:sm|md|lg|xl):grid-cols-\d+/);
   assert.match(source, /break-keep[^"]*\[overflow-wrap:break-word\][^>]*>\{label\}/);
 });
 
@@ -26,7 +30,7 @@ test('Admin console title wraps by phrase beside its icon', async () => {
 test('Mate chat hero lets the title drop below the team logo instead of squeezing it', async () => {
   const source = await read('./MateChatViewRuntime.tsx');
 
-  assert.match(source, /flex min-w-0 flex-wrap gap-3 sm:gap-4/);
+  assert.match(source, /flex min-w-0 flex-wrap gap-\[12px\] sm:gap-4/);
   assert.match(source, /min-w-0 flex-1 basis-full lg:basis-0/);
   assert.match(source, /<h1 className="mt-2 min-w-0 break-keep /);
 });

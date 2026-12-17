@@ -388,7 +388,10 @@
 }
 
 .auth-link:hover {
-  color: hsl(var(--action-primary-bg-hover));
+  /* The hover fill is darker than the link colour, too dark for text on the dark
+     surface; keep the link colour and mark hover with an underline instead. */
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .auth-checkbox {

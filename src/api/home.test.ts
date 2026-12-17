@@ -595,6 +595,24 @@ test('공개 홈 보조 데이터 요청은 same-origin fetch를 사용한다', 
   });
 });
 
+test('fetchLeagueStartDates는 MANUAL_BASEBALL_DATA_REQUIRED를 기본 날짜로 바꾸지 않고 그대로 실패시킨다', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => buildJsonResponse({
+    code: 'MANUAL_BASEBALL_DATA_REQUIRED',
+    message: 'Operator data required for season 2026',
+  }, 409));
+
+  await assert.rejects(
+    () => fetchLeagueStartDates(),
+    (error: unknown) => error instanceof PublicApiError && error.status === 409,
+  );
+});
+
+test('fetchLeagueStartDates는 서버 오류를 기본 날짜로 숨기지 않는다', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => buildJsonResponse({ message: 'boom' }, 500));
+
+  await assert.rejects(() => fetchLeagueStartDates());
+});
+
 test('buildHomeLoadState는 레거시 폴백 timeout 상태를 구조화한다', () => {
   const state = buildHomeLoadState('legacy-fallback', { timedOut: true });
 

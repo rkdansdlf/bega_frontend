@@ -173,7 +173,7 @@ function DetailPanel({
         </div>
       </div>
       <div className="border-t border-slate-100 px-5 py-4 dark:border-slate-800">
-        <div className="mb-2 text-10 font-black uppercase tracking-widest text-slate-400">공식 블록 묶음</div>
+        <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">공식 블록 묶음</div>
         <div className="flex flex-wrap gap-1.5">
           {section.officialBlocks.map((block) => (
             <span key={block} className="rounded-full border px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accent }}>
@@ -189,7 +189,7 @@ function DetailPanel({
         )}
       </div>
       <div className="border-t border-slate-100 px-5 py-4 dark:border-slate-800">
-        <div className="mb-2 text-10 font-black uppercase tracking-widest text-slate-400">실제 시야 사진</div>
+        <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">실제 시야 사진</div>
         <SeatViewGallery stadium="GOCHEOK" section={section.name} sectionAliases={section.seatViewSections} compact />
       </div>
       <div className="sticky bottom-0 border-t border-slate-100 bg-white px-5 py-4 dark:border-slate-800 dark:bg-slate-900">
@@ -384,7 +384,7 @@ export default function GocheokSeatMap({ stateOverride }: GocheokSeatMapProps = 
       >
         <div className="mb-2 flex items-center justify-between gap-2">
           <div>
-            <div className="text-10 font-black uppercase tracking-widest text-slate-400">직관 체크</div>
+            <div className="text-10 font-black text-slate-500 dark:text-slate-400">직관 체크</div>
             <p className="mt-1 text-12 font-semibold leading-relaxed text-slate-500 dark:text-white">
               {hint.context}
             </p>

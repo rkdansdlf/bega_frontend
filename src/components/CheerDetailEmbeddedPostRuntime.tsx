@@ -45,7 +45,7 @@ export default function CheerDetailEmbeddedPostRuntime({
 
     return (
         <div
-            className="rounded-20 border p-3.5 backdrop-blur-sm transition-colors dark:border-white/10 dark:bg-white/[0.03] sm:p-4"
+            className="rounded-20 border p-3.5 transition-colors dark:border-white/10 dark:bg-white/[0.03] sm:p-4"
             style={{
                 ...primaryBorderStyle,
                 ...surfaceTintStyle,
