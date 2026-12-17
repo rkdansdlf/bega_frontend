@@ -88,9 +88,9 @@ type SummaryItemProps = {
 
 function SummaryItem({ icon: Icon, label, value, detail }: SummaryItemProps) {
   return (
-    <div className={`${mateInsetPanelClass} min-w-0 p-3 sm:p-4`}>
-      <div className="flex min-w-0 items-start gap-2 sm:gap-3">
-        <div className="shrink-0 rounded-xl border border-gray-200/80 bg-white p-1.5 shadow-sm dark:border-border/70 dark:bg-card/80">
+    <div className={`${mateInsetPanelClass} min-w-0 p-[12px] sm:p-4`}>
+      <div className="flex min-w-0 items-start gap-[8px] sm:gap-3">
+        <div className="shrink-0 rounded-xl border border-gray-200/80 bg-white p-[6px] shadow-sm dark:border-border/70 dark:bg-card/80">
           <Icon className="h-4 w-4 text-primary" />
         </div>
         <div className="min-w-0 flex-1">
@@ -107,7 +107,7 @@ function SummaryItem({ icon: Icon, label, value, detail }: SummaryItemProps) {
 
 function MatePill({ className = '', children }: { className?: string; children: ReactNode }) {
   return (
-    <span className={`inline-flex max-w-full items-center rounded-full border px-2 py-1 text-body font-semibold [overflow-wrap:anywhere] sm:px-2.5 sm:py-1 ${className}`}>
+    <span className={`inline-flex max-w-full items-center rounded-full border px-[8px] py-[4px] text-body font-semibold [overflow-wrap:anywhere] sm:px-2.5 sm:py-1 ${className}`}>
       {children}
     </span>
   );
@@ -209,7 +209,7 @@ export default function MateChatViewRuntime({
         className="fixed bottom-0 left-0 h-24 w-full object-cover object-top opacity-30 pointer-events-none"
       />
 
-      <div className="relative z-10 mx-auto flex w-full min-w-0 max-w-5xl flex-1 flex-col px-3 pt-4 pb-4 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto flex w-full min-w-0 max-w-5xl flex-1 flex-col px-[12px] pt-4 pb-4 sm:px-6 lg:px-8">
         <div className="mb-4 min-w-0">
           <Button
             data-testid="mate-chat-view-back"
@@ -223,10 +223,10 @@ export default function MateChatViewRuntime({
           </Button>
 
           <Card className={`status-badge-hover-scope min-w-0 p-0 ${mateHeroCardClass}`}>
-            <div className="min-w-0 border-b border-gray-200/70 bg-[linear-gradient(135deg,_rgba(22,163,74,0.12),_rgba(255,255,255,0.92)_55%,_rgba(22,163,74,0.04))] px-3 py-5 dark:border-border/70 dark:bg-[linear-gradient(135deg,_rgba(16,185,129,0.18),_rgba(0,0,0,0.94)_58%,_rgba(16,185,129,0.08))] sm:px-6 sm:py-6">
-              <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-start lg:justify-between lg:gap-5">
-                <div className="flex min-w-0 flex-wrap gap-3 sm:gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-3xl border border-white/70 bg-white/90 shadow-lg dark:border-white/10 dark:bg-white/10 sm:h-16 sm:w-16">
+            <div className="min-w-0 border-b border-gray-200/70 bg-[linear-gradient(135deg,_rgba(22,163,74,0.12),_rgba(255,255,255,0.92)_55%,_rgba(22,163,74,0.04))] px-[12px] py-5 dark:border-border/70 dark:bg-[linear-gradient(135deg,_rgba(16,185,129,0.18),_rgba(0,0,0,0.94)_58%,_rgba(16,185,129,0.08))] sm:px-6 sm:py-6">
+              <div className="flex min-w-0 flex-col gap-[12px] lg:flex-row lg:items-start lg:justify-between lg:gap-5">
+                <div className="flex min-w-0 flex-wrap gap-[12px] sm:gap-4">
+                  <div className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-3xl border border-white/70 bg-white/90 shadow-lg dark:border-white/10 dark:bg-white/10 sm:h-16 sm:w-16">
                     <TeamLogo teamId={getMatePartyDisplayTeamId(party)} size="md" />
                   </div>
                   <div className="min-w-0 flex-1 basis-full lg:basis-0">
@@ -239,7 +239,7 @@ export default function MateChatViewRuntime({
                     <p className="mt-3 min-w-0 max-w-2xl break-keep text-body leading-6 text-gray-600 dark:text-white [overflow-wrap:anywhere]">
                       {headerDescription}
                     </p>
-                    <div className="mt-4 flex min-w-0 flex-wrap gap-2 sm:gap-2">
+                    <div className="mt-4 flex min-w-0 flex-wrap gap-[8px] sm:gap-2">
                       <StatusBadge {...statusMeta} size="md" />
                       <MatePill className="border border-primary/20 bg-primary/10 text-primary dark:border-primary/30 dark:bg-primary/15 dark:text-emerald-300">
                         {flowLabel}
@@ -259,9 +259,9 @@ export default function MateChatViewRuntime({
                   </div>
                 </div>
 
-                <div className={`${mateInsetPanelClass} min-w-0 w-full p-3 sm:min-w-[280px] sm:p-4 lg:max-w-[320px]`}>
+                <div className={`${mateInsetPanelClass} min-w-0 w-full p-[12px] sm:min-w-[280px] sm:p-4 lg:max-w-[320px]`}>
                   <div className="grid min-w-0 gap-3 text-body text-gray-600 dark:text-white">
-                    <div className="flex min-w-0 items-start gap-2 sm:gap-3">
+                    <div className="flex min-w-0 items-start gap-[8px] sm:gap-3">
                       <MateCalendarIcon className="mt-0.5 h-4 w-4 text-primary" />
                       <div className="min-w-0 flex-1">
                         <p className={mateMetaLabelClass}>일정</p>
@@ -270,7 +270,7 @@ export default function MateChatViewRuntime({
                         </p>
                       </div>
                     </div>
-                    <div className="flex min-w-0 items-start gap-2 sm:gap-3">
+                    <div className="flex min-w-0 items-start gap-[8px] sm:gap-3">
                       <MateMapPinIcon className="mt-0.5 h-4 w-4 text-primary" />
                       <div className="min-w-0 flex-1">
                         <p className={mateMetaLabelClass}>경기장 / 좌석</p>
@@ -278,7 +278,7 @@ export default function MateChatViewRuntime({
                         <p className="text-body text-gray-500 dark:text-white [overflow-wrap:anywhere]">{party.section}</p>
                       </div>
                     </div>
-                    <div className="flex min-w-0 items-start gap-2 sm:gap-3">
+                    <div className="flex min-w-0 items-start gap-[8px] sm:gap-3">
                       {isConnected ? (
                         <MateWifiIcon className="mt-0.5 h-4 w-4 text-emerald-500" />
                       ) : (
@@ -296,7 +296,7 @@ export default function MateChatViewRuntime({
                     </div>
                   </div>
 
-                  <div className="mt-4 grid gap-2 sm:flex sm:flex-wrap sm:gap-2">
+                  <div className="mt-4 grid gap-[8px] sm:flex sm:flex-wrap sm:gap-2">
                     <Button
                       data-testid="mate-chat-view-detail"
                       variant="outline"

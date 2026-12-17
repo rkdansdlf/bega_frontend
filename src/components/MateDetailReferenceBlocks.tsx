@@ -526,7 +526,7 @@ export function MateDetailParticipationBlock({ party }: { party: Party }) {
         <div data-testid="mate-detail-participation-grid" style={{ maxHeight: 'min(50dvh, 30rem)' }} className="mb-3 grid min-w-0 grid-cols-2 gap-2 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
           {members.map((member, index) => (
           <div data-testid="mate-detail-participation-member" key={index} className={joinClassNames('flex min-w-0 flex-col items-center gap-1.5 rounded-xl px-1 py-3', member.filled ? 'border border-gray-200/90 bg-white dark:border-white/10 dark:bg-white/5' : 'border border-dashed border-gray-300 bg-gray-50 dark:border-white/15 dark:bg-white/[0.03]')}>
-            <div className={joinClassNames('flex h-[38px] w-[38px] items-center justify-center overflow-hidden rounded-full text-15 font-black', member.filled ? 'bg-[#e8f5f0] text-primary shadow-sm dark:bg-emerald-950/45 dark:text-emerald-200' : 'bg-gray-100 text-gray-400 dark:bg-white/10 dark:text-white')}>
+            <div className={joinClassNames('flex h-[38px] w-[38px] items-center justify-center overflow-hidden rounded-full text-15 font-black', member.filled ? 'bg-[#e8f5f0] text-primary shadow-sm dark:bg-emerald-950/45 dark:text-emerald-200' : 'bg-gray-100 text-gray-600 dark:bg-white/10 dark:text-white')}>
               {member.filled
                 ? (member.profileImageUrl
                     ? <ProfileAvatar src={member.profileImageUrl} alt={member.role} fallbackName={member.initial} width={40} height={40} />
@@ -573,7 +573,7 @@ export function MateDetailPriceBox({ party }: { party: Party }) {
         >
           <div className="min-w-0 flex-1">
             <p className="m-0 whitespace-normal text-[11.5px] font-bold tracking-[0.02em] text-primary [overflow-wrap:anywhere] dark:text-emerald-200">지금 필요한 금액 · 예약금</p>
-            <p className="m-0 mt-0.5 whitespace-normal text-11 text-[#5e8378] [overflow-wrap:anywhere] dark:text-emerald-300/80">승인 후 결제 · 노쇼 방지용</p>
+            <p className="m-0 mt-0.5 whitespace-normal text-11 text-[#4a6b61] [overflow-wrap:anywhere] dark:text-emerald-300/80">승인 후 결제 · 노쇼 방지용</p>
           </div>
           <span data-testid="mate-detail-deposit-amount" className="max-w-full self-end whitespace-normal text-right text-18 font-black text-primary [overflow-wrap:anywhere] dark:text-emerald-200 sm:shrink-0">{formatAmount(view.reservationDepositAmount)}</span>
         </div>

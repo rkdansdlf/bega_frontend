@@ -178,7 +178,7 @@ describe('Home secondary panels responsive layout', () => {
   for (const width of [320, 390, 1280]) {
     for (const font of [16, 32]) {
       for (const theme of ['light', 'dark'] as const) {
-        it(`keeps Home season tabs before date navigation at ${width}px / ${font}px / ${theme}`, () => {
+        it(`keeps Home date navigation before season tabs at ${width}px / ${font}px / ${theme}`, () => {
           cy.viewport(width, 844);
           visitResponsiveHome();
           cy.document().then((doc) => {
@@ -188,44 +188,52 @@ describe('Home secondary panels responsive layout', () => {
             return doc.fonts.ready;
           });
           cy.get('[role="tablist"][aria-label="경기 구분 선택"]').should('be.visible');
+          cy.contains('button', '날짜 변경').should('be.visible');
           cy.document().then((doc) => {
             const tablist = doc.querySelector<HTMLElement>('[role="tablist"][aria-label="경기 구분 선택"]');
             const dateControl = doc.querySelector<HTMLElement>('[data-testid="home-date-prev"]');
+            const dateChange = Array.from(doc.querySelectorAll<HTMLButtonElement>('button')).find(
+              (button) => button.textContent?.trim() === '날짜 변경',
+            );
             const matchPanel = doc.querySelector<HTMLElement>('[role="tabpanel"]');
             const dock = doc.querySelector<HTMLElement>('[data-testid="public-mobile-bottom-nav"]');
             expect(tablist, 'Home season tab list').to.exist;
             expect(dateControl, 'Home date navigation').to.exist;
+            expect(dateChange, 'Home date-change control').to.exist;
             expect(matchPanel, 'Home match panel remains after controls').to.exist;
             const tabsRect = tablist!.getBoundingClientRect();
             const dateRect = dateControl!.getBoundingClientRect();
+            const dateChangeRect = dateChange!.getBoundingClientRect();
             const panelRect = matchPanel!.getBoundingClientRect();
-            expect(tabsRect.top, 'season tabs precede date navigation visually').to.be.lessThan(dateRect.top);
-            expect(tabsRect.top, 'season tabs begin inside the first viewport').to.be.at.least(0);
-            expect(tabsRect.bottom, 'season tabs fit in the first viewport').to.be.at.most(doc.documentElement.clientHeight);
+            const firstViewportBottom = doc.documentElement.clientHeight;
+            expect(dateRect.top, 'date navigation precedes season tabs visually').to.be.lessThan(tabsRect.top);
             expect(
-              tablist!.compareDocumentPosition(dateControl!) & doc.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING,
-              'season tabs precede date navigation in keyboard order',
+              dateControl!.compareDocumentPosition(tablist!) & doc.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING,
+              'date navigation precedes season tabs in keyboard order',
             ).to.not.eq(0);
-            expect(panelRect.top, 'match panel remains below date navigation').to.be.greaterThan(dateRect.bottom);
+            expect(dateRect.top, 'date navigation begins inside the first viewport').to.be.at.least(0);
+            expect(dateChangeRect.bottom, 'date-change control fits in the first viewport').to.be.at.most(firstViewportBottom);
+            expect(panelRect.top, 'match panel remains below the season tabs').to.be.greaterThan(tabsRect.bottom);
             expect(
-              dateControl!.compareDocumentPosition(matchPanel!) & doc.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING,
-              'match panel follows date navigation in keyboard order',
+              tablist!.compareDocumentPosition(matchPanel!) & doc.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING,
+              'match panel follows the season tabs in keyboard order',
             ).to.not.eq(0);
             if (width <= 390) {
               expect(dock, 'public mobile navigation').to.exist;
               expect(doc.defaultView!.getComputedStyle(dock!).position, 'mobile navigation remains fixed').to.eq('fixed');
               const dockRect = dock!.getBoundingClientRect();
-              expect(tabsRect.bottom, 'season tabs remain above the fixed mobile dock').to.be.at.most(dockRect.top);
+              expect(dateRect.bottom, 'date navigation remains above the fixed mobile dock').to.be.at.most(dockRect.top);
+              expect(dateChangeRect.bottom, 'date-change control remains above the fixed mobile dock').to.be.at.most(dockRect.top);
             }
           });
           if (width === 320 && font === 32 && theme === 'light') {
-            cy.screenshot('home-firstfold-season-tabs-320-32-light', { capture: 'viewport' });
+            cy.screenshot('home-firstfold-date-nav-320-32-light', { capture: 'viewport' });
           }
           if (width === 320 && font === 32 && theme === 'dark') {
-            cy.screenshot('home-firstfold-season-tabs-320-32-dark', { capture: 'viewport' });
+            cy.screenshot('home-firstfold-date-nav-320-32-dark', { capture: 'viewport' });
           }
           if (width === 1280 && font === 32 && theme === 'light') {
-            cy.screenshot('home-firstfold-season-tabs-1280-32-light', { capture: 'viewport' });
+            cy.screenshot('home-firstfold-date-nav-1280-32-light', { capture: 'viewport' });
           }
         });
       }

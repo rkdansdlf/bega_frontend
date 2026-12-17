@@ -624,10 +624,10 @@
 .mypage-season-root .diary-green-surface .diary-photo-grid > label {
   grid-column: 1 / -1;
   aspect-ratio: auto;
-  min-height: 88px;
+  min-height: calc(var(--touch-target-min) * 2);
   flex-direction: row;
-  gap: 8px;
-  padding: 12px;
+  gap: var(--space-8);
+  padding: theme(spacing[3]);
 }
 
 .mypage-season-root .diary-green-surface .diary-photo-grid > label svg {
@@ -641,5 +641,5 @@
 }
 
 .mypage-season-root .diary-green-surface .diary-form-actions [data-testid="save-diary-btn"] {
-  min-height: 44px;
+  min-height: var(--touch-target-min);
 }

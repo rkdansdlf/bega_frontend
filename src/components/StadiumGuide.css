@@ -124,14 +124,14 @@
 @media (max-width: 359px) {
   [data-testid="stadium-guide-mobile-panels"] .stadium-guide-category-button > div:first-child {
     box-sizing: border-box;
-    width: 44px;
-    height: 44px;
-    padding: 8px;
+    width: var(--touch-target-min);
+    height: var(--touch-target-min);
+    padding: var(--space-8);
   }
 
   [data-testid="stadium-guide-mobile-panels"] .stadium-guide-category-button > div:first-child > svg {
-    width: 24px;
-    height: 24px;
+    width: var(--space-24);
+    height: var(--space-24);
   }
 }
 

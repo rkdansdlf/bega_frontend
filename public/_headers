@@ -17,6 +17,10 @@
   ! Referrer-Policy
   Referrer-Policy: no-referrer
 
+/signup/verify-email*
+  ! Referrer-Policy
+  Referrer-Policy: no-referrer
+
 # CSP for HTML pages — allow inline styles, Google Fonts,
 # Cloudflare Insights, GA4/GTM (gtag.js + collect beacons), Kakao Map SDK,
 # and backend API for connect-src.

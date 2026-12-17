@@ -267,7 +267,7 @@ function SuwonFirstVisitGuide({
                 type="button"
                 data-testid={`suwon-guide-result-${block.id}`}
                 onClick={() => onSelectBlock(block)}
-                className="min-h-11 shrink-0 cursor-pointer rounded-xl border px-3 py-2 text-left transition-all hover:-translate-y-0.5 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700 sm:min-h-0"
+                className="min-h-11 shrink-0 cursor-pointer rounded-xl border px-3 py-2 text-left transition-all hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700 sm:min-h-0"
                 style={{
                   borderColor: accent ? `${accent}66` : undefined,
                   background: isDark ? '#000000' : '#f8fafc',
@@ -533,7 +533,7 @@ function SuwonCompareTray({
 
       {recentBlocks.length > 0 && (
         <div className="mt-3 border-t border-slate-100 pt-3 dark:border-slate-800">
-          <div className="mb-2 text-10 font-black uppercase tracking-widest text-slate-400">최근 선택</div>
+          <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">최근 선택</div>
           <div className="flex gap-1.5 overflow-x-auto pb-1">
             {recentBlocks.map((block) => {
               const cat = SUWON_CATEGORIES[block.category];
@@ -606,7 +606,7 @@ function SuwonOperatorVisitMeta({
     >
       <div className="mb-2 flex items-center justify-between gap-2">
         <div>
-          <div className="text-10 font-black uppercase tracking-widest text-slate-400">직관 체크</div>
+          <div className="text-10 font-black text-slate-500 dark:text-slate-400">직관 체크</div>
           <p className="mt-1 text-12 font-semibold leading-relaxed text-slate-500 dark:text-white">
             운영자 제공 자료 기준으로만 출입구, 편의시설, 운영 동선을 표시합니다.
           </p>

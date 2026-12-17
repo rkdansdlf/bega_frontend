@@ -216,3 +216,37 @@ test('hasGameDetailProgressData: 점수 미집계 경기의 0점 template inning
     ],
   }), false);
 });
+
+// Backend GameStatusResolver passes UNRESOLVED_MISSING, SUSPENDED and DELAYED through unchanged.
+// None of them is a final result, so a (partial) score must not turn them into 경기 종료/진행중.
+for (const [gameStatus, label] of [
+  ['UNRESOLVED_MISSING', '결과 확인 중'],
+  ['SUSPENDED', '경기 중단'],
+  ['DELAYED', '경기 지연'],
+] as const) {
+  test(`getGameStatus: ${gameStatus}는 점수가 있어도 경기 종료로 판정하지 않는다`, () => {
+    const status = getGameStatus(baseGame, fixedNow, {
+      gameStatus,
+      gameDate: '2026-02-19',
+      startTime: '18:30',
+      homeScore: 3,
+      awayScore: 1,
+    });
+
+    assert.notEqual(status.statusCode, 'COMPLETED');
+    assert.equal(status.isClosed, false);
+    assert.equal(status.isVoteOpen, false);
+    assert.equal(status.statusLabel, label);
+  });
+
+  test(`getGameStatus: ${gameStatus}는 점수가 없어도 경기 진행중으로 표기하지 않는다`, () => {
+    const status = getGameStatus(baseGame, fixedNow, {
+      gameStatus,
+      gameDate: '2026-02-19',
+      startTime: '18:30',
+    });
+
+    assert.equal(status.isLive, false);
+    assert.equal(status.statusLabel, label);
+  });
+}

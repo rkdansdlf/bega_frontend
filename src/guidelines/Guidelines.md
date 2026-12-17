@@ -16,7 +16,7 @@ The first rollout is a landing-page pilot, not a global redesign.
 
 Raw values only.
 
-- Space: `8 / 16 / 24 / 32 / 48 / 64 / 80 / 96`
+- Space: `4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 / 80 / 96` (`4` and `12` cover compact control gaps and card/form padding that the 8px step left as raw `4px`/`12px` values)
 - Radius: `8 / 12 / pill`
 - Control heights: `40 / 44 / 48`
 - Core colors: neutral scale, brand green scale, destructive red

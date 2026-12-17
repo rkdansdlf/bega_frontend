@@ -96,7 +96,7 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-zinc-200 dark:border-gray-800 pt-4 text-center text-zinc-600 dark:text-white text-body">
-          <p>© 2025 BEGA (BASEBALL GUIDE). All rights reserved.</p>
+          <p>© {new Date().getFullYear()} BEGA (BASEBALL GUIDE). All rights reserved.</p>
         </div>
       </div>
     </footer>

@@ -435,13 +435,13 @@ export default function DirectMessageRuntime() {
                               : 'border border-gray-100 bg-white text-gray-900 dark:border-border dark:bg-secondary/40 dark:text-white'
                             } ${message.isPending ? 'opacity-70' : ''}`}
                           >
-                            <div className={`mb-1 text-xs font-semibold ${isMine ? 'text-primary-foreground/80' : 'text-gray-500 dark:text-white'}`}>
+                            <div className={`mb-1 text-xs font-semibold ${isMine ? 'text-primary-foreground' : 'text-gray-500 dark:text-white'}`}>
                               {authorName}
                             </div>
                             <p className="whitespace-pre-wrap break-words text-sm leading-6">
                               {message.content}
                             </p>
-                            <div className={`mt-2 text-11 ${isMine ? 'text-primary-foreground/80' : 'text-gray-500 dark:text-white'}`}>
+                            <div className={`mt-2 text-11 ${isMine ? 'text-primary-foreground' : 'text-gray-500 dark:text-white'}`}>
                               {new Date(message.createdAt).toLocaleTimeString('ko-KR', {
                                 hour: '2-digit',
                                 minute: '2-digit',
@@ -454,7 +454,7 @@ export default function DirectMessageRuntime() {
                           <button
                             type="button"
                             onClick={() => void handleDeleteMessage(message.id)}
-                            className="absolute -right-4 -top-4 flex h-11 w-11 items-center justify-center rounded-full text-muted-foreground opacity-100 transition-opacity hover:text-destructive focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive/40 md:opacity-0 md:group-hover:opacity-100"
+                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-muted-foreground opacity-100 transition-opacity hover:text-destructive focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-destructive/40 md:opacity-0 md:group-hover:opacity-100"
                             aria-label="메시지 삭제"
                           >
                             {/* 버튼 박스는 터치 최소 44px, 눈에 보이는 원은 기존(22px)과 거의 같은 24px이다. */}

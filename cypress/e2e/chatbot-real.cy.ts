@@ -209,6 +209,11 @@ describe('AI chatbot real integration smoke', () => {
                 password,
             },
         }).then((response) => {
+            if (response.status === 403 && (response.body as { code?: string } | undefined)?.code === 'EMAIL_NOT_VERIFIED') {
+                cy.log('Skipping chatbot-real login: backend requires email verification (403 EMAIL_NOT_VERIFIED).');
+                return false;
+            }
+
             if (response.status !== 200) {
                 return false;
             }

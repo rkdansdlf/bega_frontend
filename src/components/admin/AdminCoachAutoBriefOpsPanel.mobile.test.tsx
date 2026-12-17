@@ -174,7 +174,7 @@ test('coach auto brief gate explanation reserves the fixed chatbot launcher area
   const explanation = html.match(/<p[^>]*data-testid="admin-ai-auto-brief-gate-explanation"[^>]*>/)?.[0];
 
   assert.ok(explanation, 'expected the gate explanation paragraph to be targetable');
-  assert.match(explanation ?? '', /lg:pr-\[5\.75rem\]/);
+  assert.match(explanation ?? '', /lg:pr-23/);
 });
 
 test('coach auto brief ops panel bounds maximum inventories and unbroken operational copy', () => {

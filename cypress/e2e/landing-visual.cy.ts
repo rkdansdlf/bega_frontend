@@ -689,7 +689,7 @@ describe('Landing hero and ticker foundation', () => {
     });
 
     cy.getBySel('landing-start-guide').scrollIntoView().within(() => {
-      cy.contains('HOW TO START').should('be.visible');
+      cy.contains('시작하기').should('be.visible');
       cy.contains('시작은 3분이면 충분해요').should('be.visible');
       cy.get('article').should('have.length', 3);
       cy.get('article h3')

@@ -20,6 +20,13 @@ export interface GameStatusResult {
 
 const NEUTRAL_GAME_STATUSES = new Set(['', 'UNKNOWN', 'TBD', 'PENDING', 'READY', 'NOT_STARTED', 'NONE']);
 const SCHEDULED_GAME_STATUSES = new Set([...NEUTRAL_GAME_STATUSES, 'SCHEDULED']);
+// Statuses the backend GameStatusResolver passes through unchanged. None of them is a final
+// result, so a (partial) score or a past start time must not promote them to 경기 종료/진행중.
+const UNSETTLED_GAME_STATUS_LABELS: Record<string, string> = {
+  UNRESOLVED_MISSING: '결과 확인 중',
+  SUSPENDED: '경기 중단',
+  DELAYED: '경기 지연',
+};
 const resolveGameStatusCode = (normalizedStatus: string): GameStatusCode => {
   if (normalizedStatus === 'POSTPONED') return 'POSTPONED';
   if (normalizedStatus === 'CANCELLED') return 'CANCELLED';
@@ -80,8 +87,9 @@ export const getGameStatus = (
   }
 
   const todayKey = getKstDateKey(currentDate);
-  const normalizedStatus = (options?.gameStatus || options?.status || '').toUpperCase();
+  const normalizedStatus = (options?.gameStatus || options?.status || '').trim().toUpperCase();
   const rawStatusCode = resolveGameStatusCode(normalizedStatus);
+  const unsettledStatusLabel = UNSETTLED_GAME_STATUS_LABELS[normalizedStatus] ?? null;
 
   const matchDate = options?.gameDate || game.gameDate || null;
   const matchDateKey = matchDate?.slice(0, 10) ?? null;
@@ -129,6 +137,9 @@ export const getGameStatus = (
     }
     if (rawStatusCode === 'DRAW') {
       return 'DRAW';
+    }
+    if (unsettledStatusLabel) {
+      return 'UNKNOWN';
     }
     if (SCHEDULED_GAME_STATUSES.has(normalizedStatus)) {
       const inferredFromProgressData = inferStatusFromProgressData();
@@ -187,7 +198,7 @@ export const getGameStatus = (
     isScheduled,
     hasStarted,
     statusCode,
-    statusLabel: statusCode === 'LIVE'
+    statusLabel: unsettledStatusLabel ?? (statusCode === 'LIVE'
       ? '경기 진행중'
       : statusCode === 'POSTPONED'
         ? '경기 연기'
@@ -197,7 +208,7 @@ export const getGameStatus = (
             ? '경기 종료'
             : statusCode === 'UNKNOWN' && hasStarted
               ? '경기 진행중'
-              : '경기 예정',
+              : '경기 예정'),
     isVoteOpen: statusCode === 'SCHEDULED' && !hasStarted,
     canShowDetails: statusCode === 'LIVE' || statusCode === 'COMPLETED' || statusCode === 'DRAW' || hasKnownScore,
   };

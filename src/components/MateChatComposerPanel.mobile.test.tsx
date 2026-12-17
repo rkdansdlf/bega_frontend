@@ -12,7 +12,7 @@ test('mate chat composer keeps every mobile control reachable and named', async 
   assert.match(source, /aria-label="선택한 이미지 제거"/);
   assert.match(source, /size="iconTouch"/);
   assert.match(source, /aria-label="메시지 전송"/);
-  assert.match(source, /className="h-11 min-h-11 min-w-0 flex-1/);
+  assert.match(source, /className="h-11 min-h-\[44px\] min-w-0 flex-1/);
   assert.match(source, /max-\[360px\]:flex-col max-\[360px\]:items-stretch/);
   assert.match(source, /'재연결 중이어도 보낼 수 있어요'/);
 });

@@ -424,7 +424,7 @@ export const LANDING_OFFSEASON_DATA = {
   title: '야구는 겨울에도 계속됩니다',
   description: '오프시즌엔 스토브리그 인사이트로, 그리고 시즌 기록을 겨루는 복고풍 리더보드로.',
   insight: {
-    label: 'OFFSEASON INSIGHT',
+    label: '오프시즌 인사이트',
     title: '스토브리그의 모든 소식,\n데이터로 정리해드립니다',
     description: 'FA 이적 · 신인 드래프트 · 스프링캠프 리포트까지, 겨울에도 팬심이 식지 않도록.',
     chips: ['FA 트래커', '캠프 리포트'],

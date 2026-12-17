@@ -1,5 +1,9 @@
 /// <reference types="cypress" />
 
+// The offseason page derives its season from the KST date. Fixing Date at 2026-01-15 KST keeps the
+// completed season at 2025, matching the 2025 fixtures below, whatever day the suite runs.
+const OFFSEASON_2025_CLOCK = Date.UTC(2026, 0, 15, 3);
+
 describe('Offseason Mode', () => {
     const mockMovements = [
         {
@@ -47,7 +51,8 @@ describe('Offseason Mode', () => {
                 body: mockMetadata,
             }).as('getMetadata');
 
-            cy.intercept('GET', '**/kbo/rankings/snapshot*', {
+            // OffSeasonHome reads the completed season's standings from /kbo/rankings/{year}.
+            cy.intercept('GET', '**/kbo/rankings/2025*', {
                 statusCode: 200,
                 body: {
                     rankingSeasonYear: 2025,
@@ -57,6 +62,7 @@ describe('Offseason Mode', () => {
                 },
             }).as('getRankings');
 
+            cy.clock(OFFSEASON_2025_CLOCK, ['Date']);
             cy.visit('/offseason');
         });
 
@@ -172,6 +178,7 @@ describe('OffSeasonHome manual baseball data state', () => {
             body: { rankingSeasonYear: 2025, rankingSourceMessage: '', isOffSeason: true, rankings: [] },
         }).as('getRankings');
 
+        cy.clock(OFFSEASON_2025_CLOCK, ['Date']);
         cy.visit('/offseason');
         cy.wait('@getMovements');
         cy.wait('@getMetadataRequiresManualData');
@@ -180,6 +187,6 @@ describe('OffSeasonHome manual baseball data state', () => {
         cy.get('[data-testid="offseason-manual-data-required"]').should('be.visible');
         cy.contains('요청한 시즌 결과는 아직 준비되지 않았습니다.').should('be.visible');
         cy.contains('운영자가 검증된 내부 자료를 제공하면 다시 표시됩니다.').should('be.visible');
-        cy.contains(/시상식 결과|2025 포스트시즌 결과|최종 순위|V3/).should('not.exist');
+        cy.contains(/시상식 결과|\d{4} 포스트시즌 결과|최종 순위|V3/).should('not.exist');
     });
 });

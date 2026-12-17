@@ -77,7 +77,7 @@ export default function LandingFooter() {
         </div>
         <div className="landing-footer-bottom">
           <p className="landing-footer-copyright">
-            © 2025 BEGA. KBO 경기 정보는 각 구단 및 KBO 공식 자료를 기준으로 제공됩니다.
+            © {new Date().getFullYear()} BEGA. KBO 경기 정보는 각 구단 및 KBO 공식 자료를 기준으로 제공됩니다.
           </p>
           <div className="landing-footer-bottom-links">
             <Link to="/notice" className={landingFooterLinkClass}>공지사항</Link>

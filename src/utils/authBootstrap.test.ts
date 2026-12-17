@@ -417,6 +417,17 @@ test('OAuth 이메일 확인 페이지는 토큰 URL을 정리하기 전에 전�
   );
 });
 
+test('가입 인증 페이지는 토큰 URL을 정리하기 전에 전역 부트스트랩을 실행하지 않는다', () => {
+  assert.equal(
+    resolveAuthBootstrapMode('/signup/verify-email', {
+      isLoggedIn: false,
+      hasPersistedAuthHint: true,
+      now: 1_000,
+    }),
+    'skip',
+  );
+});
+
 test('인증 페이지는 persisted auth hint가 있으면 즉시 세션 확인을 시작한다', () => {
   assert.equal(
     resolveAuthBootstrapMode('/signup', {

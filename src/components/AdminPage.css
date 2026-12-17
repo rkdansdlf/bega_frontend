@@ -86,13 +86,13 @@ body:has([data-admin-route-theme='dark']) {
 }
 
 .admin-ai-eval-card .admin-ai-eval-control {
-  min-height: 44px;
-  min-width: 44px;
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
 }
 
 @media (max-width: 639px) {
   .admin-ai-eval-card {
-    padding: 12px;
+    padding: theme(spacing[3]);
   }
 
   .admin-ai-eval-header {
@@ -116,7 +116,7 @@ body:has([data-admin-route-theme='dark']) {
   }
 
   .admin-ai-eval-case-summary {
-    padding: 12px;
+    padding: theme(spacing[3]);
   }
 
   .admin-ai-eval-case-label {

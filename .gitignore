@@ -48,3 +48,4 @@ yarn-error.log*
 /.superpowers/sdd/progress.md
 /.superpowers/sdd/*-brief.md
 /.superpowers/sdd/review-*.diff
+/.cache/ci-fonts

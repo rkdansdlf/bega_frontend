@@ -2,12 +2,12 @@
   .cheer-card-mobile {
     min-width: 0;
     max-width: 100%;
-    padding-inline: 12px;
+    padding-inline: theme(spacing[3]);
   }
 
   .cheer-card-mobile-layout {
     flex-direction: column;
-    gap: 12px;
+    gap: theme(spacing[3]);
   }
 
   .cheer-card-mobile-content {
@@ -23,19 +23,19 @@
 
   .cheer-card-mobile-interactions {
     flex-wrap: wrap;
-    row-gap: 4px;
+    row-gap: theme(spacing[1]);
   }
 
   .cheer-card-mobile-interactions > button,
   .cheer-card-mobile-interactions > div > button {
-    min-width: 44px;
-    min-height: 44px;
+    min-width: var(--touch-target-min);
+    min-height: var(--touch-target-min);
   }
 
   .cheer-card-mobile-interactions > button > span.relative,
   .cheer-card-mobile-interactions > div > button > span.relative {
-    width: 44px;
-    height: 44px;
+    width: var(--touch-target-min);
+    height: var(--touch-target-min);
     flex-shrink: 0;
   }
 

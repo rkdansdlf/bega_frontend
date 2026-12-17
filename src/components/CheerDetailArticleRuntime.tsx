@@ -8,7 +8,8 @@ import { getRepostPolicyDecision } from '../utils/repostPolicy';
 import { DEFAULT_PROFILE_IMAGE } from '../utils/constants';
 import { sanitizeExternalUrl } from '../utils/safeExternalUrl';
 import { useTheme } from '../hooks/useTheme';
-import { getDarkModeAccentText } from '../utils/teamColors';
+import { CHEER_POST_TYPE_BADGES } from './cheerPostTypeBadges';
+import { getDarkModeAccentText, getLightModeAccentText } from '../utils/teamColors';
 import ImageGrid from './ImageGrid';
 import TeamLogo from './TeamLogo';
 import CheerLinkedContentCard from './cheer/CheerLinkedContentCard';
@@ -43,18 +44,6 @@ const renderCheerContent = (
     </Fragment>
 ));
 
-// 게시글 타입 배지 색상 — 「응원석 구현 명세」 THEMES 무관(모드 불변 고정값)
-const CHEER_TYPE_BADGE = { label: '응원', color: '#8fb4de', bg: 'rgba(49, 82, 136, 0.2)' };
-const LINKED_TYPE_BADGES = {
-    CHECKIN: {
-        label: '직관 인증',
-        className: 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-200',
-    },
-    RECRUITMENT: {
-        label: '동행 모집',
-        className: 'bg-violet-100 text-violet-800 dark:bg-violet-950/60 dark:text-violet-200',
-    },
-} as const;
 
 const renderPostTypeBadge = (postType: CheerPostType, detailAccent: string) => {
     if (postType === 'NOTICE') {
@@ -65,7 +54,7 @@ const renderPostTypeBadge = (postType: CheerPostType, detailAccent: string) => {
         );
     }
     if (postType === 'CHECKIN' || postType === 'RECRUITMENT') {
-        const badge = LINKED_TYPE_BADGES[postType];
+        const badge = CHEER_POST_TYPE_BADGES[postType];
         return (
             <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-15 font-bold sm:text-15 ${badge.className}`}>
                 {badge.label}
@@ -73,8 +62,8 @@ const renderPostTypeBadge = (postType: CheerPostType, detailAccent: string) => {
         );
     }
     return (
-        <span className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-15 font-bold sm:text-15" style={{ backgroundColor: CHEER_TYPE_BADGE.bg, color: CHEER_TYPE_BADGE.color }}>
-            {CHEER_TYPE_BADGE.label}
+        <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-15 font-bold sm:text-15 ${CHEER_POST_TYPE_BADGES.CHEER.className}`}>
+            {CHEER_POST_TYPE_BADGES.CHEER.label}
         </span>
     );
 };
@@ -186,7 +175,13 @@ export default function CheerDetailArticleRuntime({
         window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     }, [selectedPost.id]);
 
-    const hashtagAccentText = resolvedTheme === 'dark' ? getDarkModeAccentText(detailAccent) : detailAccent;
+    // 팀 액센트를 글자색으로 쓸 때는 테마별로 4.5:1을 맞춘다. 원색 그대로면 한화(#a66641)가
+    // 라이트 칩 위 4.1:1, 다크 카드 위 3.6:1로 읽기 어렵다. 배경 기준은 8% 틴트 칩보다 조금 어둡게 잡는다.
+    const accentText = resolvedTheme === 'dark'
+        ? getDarkModeAccentText(detailAccent)
+        : getLightModeAccentText(detailAccent, '#F2EEEC');
+    const hashtagAccentText = accentText;
+    const readableSoftBadgeStyle = { ...softBadgeStyle, color: accentText };
     const handleTagClick = (tag: string) => {
         navigate(`/cheer?q=${encodeURIComponent(tag)}`);
     };
@@ -245,7 +240,7 @@ export default function CheerDetailArticleRuntime({
     const repostedAtLabel = isRepost ? detailDateFormatter.format(new Date(selectedPost.createdAt)) : null;
     const embeddedPostFallback = (
         <div
-            className="rounded-20 border p-3.5 backdrop-blur-sm transition-colors dark:border-white/10 dark:bg-white/[0.03] sm:p-4"
+            className="rounded-20 border p-3.5 transition-colors dark:border-white/10 dark:bg-white/[0.03] sm:p-4"
             style={{
                 ...primaryBorderStyle,
                 ...surfaceTintStyle,
@@ -293,7 +288,7 @@ export default function CheerDetailArticleRuntime({
     const statsAsideFallback = (
         <aside>
             <div
-                className="rounded-2xl border bg-white/85 p-2.5 shadow-sm backdrop-blur-sm dark:border-white/10 dark:bg-slate-900/80"
+                className="rounded-2xl border bg-white/85 p-2.5 shadow-sm dark:border-white/10 dark:bg-slate-900/80"
                 style={primaryBorderStyle}
                 aria-busy="true"
                 aria-label="응원 현황 불러오는 중"
@@ -337,7 +332,7 @@ export default function CheerDetailArticleRuntime({
                                 >
                                     <ArrowLeftIcon className="h-5 w-5" />
                                 </button>
-                                    <span className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-15 font-bold backdrop-blur-sm sm:px-2 sm:py-0.5 sm:text-15 dark:border-white/10" style={softBadgeStyle}>
+                                    <span className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-15 font-bold sm:px-2 sm:py-0.5 sm:text-15 dark:border-white/10" style={readableSoftBadgeStyle}>
                                     <MegaphoneIcon className="h-3 w-3" />
                                     {teamName}
                                 </span>
@@ -398,7 +393,7 @@ export default function CheerDetailArticleRuntime({
 
                                 <div className="min-w-0 flex-1">
                                     {isRepost && (
-                                        <p className="mb-1 text-body font-bold text-slate-500 dark:text-white">
+                                        <p className="mb-1 text-body font-bold text-slate-600 dark:text-white">
                                             {isSimpleRepost ? `${selectedPost.author}님 리포스트` : `${selectedPost.author}님 인용`}
                                         </p>
                                     )}
@@ -410,7 +405,7 @@ export default function CheerDetailArticleRuntime({
                                     >
                                         {displayAuthor}
                                     </button>
-                                    <div className="mt-0.5 flex min-w-0 max-w-full flex-wrap items-center gap-x-2 gap-y-1 text-body font-bold text-slate-500 dark:text-white">
+                                    <div className="mt-0.5 flex min-w-0 max-w-full flex-wrap items-center gap-x-2 gap-y-1 text-body font-bold text-slate-600 dark:text-white">
                                         <span className="min-w-0 max-w-full break-words [overflow-wrap:anywhere]">{displayAuthorHandleLabel}</span>
                                         <span className="mx-0.5 h-1 w-1 rounded-full bg-slate-300 dark:bg-slate-500" />
                                         <span className="flex min-w-0 max-w-full items-center gap-1 break-words [overflow-wrap:anywhere]">
@@ -493,7 +488,7 @@ export default function CheerDetailArticleRuntime({
                     {originalEmbeddedPost ? (
                         <Suspense fallback={embeddedPostFallback}>
                             <LazyCheerDetailEmbeddedPostRuntime
-                                detailAccent={detailAccent}
+                                detailAccent={accentText}
                                 isQuoteRepost={isQuoteRepost}
                                 isSimpleRepost={isSimpleRepost}
                                 originalEmbeddedPost={originalEmbeddedPost}
@@ -507,13 +502,13 @@ export default function CheerDetailArticleRuntime({
                     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_196px]">
                         <div className="min-w-0">
                             <div
-                                className="rounded-22 border bg-[var(--cheer-sub-card)] p-4 shadow-sm backdrop-blur-sm sm:p-5"
+                                className="rounded-22 border bg-[var(--cheer-sub-card)] p-4 shadow-sm sm:p-5"
                                 style={primaryBorderStyle}
                             >
                                 {isSimpleRepost && selectedPost.originalDeleted && originalEmbeddedPost ? (
                                     <Suspense fallback={embeddedPostInlineFallback}>
                                         <LazyCheerDetailEmbeddedPostRuntime
-                                            detailAccent={detailAccent}
+                                            detailAccent={accentText}
                                             isQuoteRepost={isQuoteRepost}
                                             isSimpleRepost={isSimpleRepost}
                                             originalEmbeddedPost={originalEmbeddedPost}
@@ -540,7 +535,7 @@ export default function CheerDetailArticleRuntime({
                                                 className="mt-4 flex items-start justify-between gap-3 rounded-18 border border-sky-200 bg-sky-50/80 px-3.5 py-3 text-left text-sky-800 transition-colors hover:bg-sky-100 dark:border-sky-500/20 dark:bg-sky-500/10 dark:text-sky-200 dark:hover:bg-sky-500/15"
                                             >
                                                 <div className="min-w-0">
-                                                    <p className="text-body font-bold uppercase tracking-[0.22em] text-sky-600 dark:text-sky-300">출처</p>
+                                                    <p className="text-body font-bold text-sky-600 dark:text-sky-300">출처</p>
                                                     <p className="mt-1 truncate text-body font-bold">{safeSourceUrl}</p>
                                                     <p className="mt-1 text-body font-bold text-sky-700/80 dark:text-sky-200/80">
                                                         {sourceInfo?.author || '작성자 미상'}
@@ -592,7 +587,7 @@ export default function CheerDetailArticleRuntime({
                             <LazyCheerDetailStatsAsideRuntime
                                 commentCount={commentCount}
                                 createdAtLabel={createdAtLabel}
-                                detailAccent={detailAccent}
+                                detailAccent={accentText}
                                 primaryBorderStyle={primaryBorderStyle}
                                 repostedAtLabel={repostedAtLabel}
                                 teamName={teamName}

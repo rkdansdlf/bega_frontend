@@ -3,9 +3,24 @@ export interface PasswordResetTokenLocation {
   hash: string;
 }
 
+const isTokenKey = (key: string): boolean => key.toLowerCase() === 'token';
+
 const tokenFromUrlPart = (value: string, prefix: string): string => {
   const params = new URLSearchParams(value.startsWith(prefix) ? value.slice(1) : value);
-  return params.get('token')?.trim() || '';
+  for (const [key, entry] of params) {
+    if (isTokenKey(key) && entry.trim()) {
+      return entry.trim();
+    }
+  }
+  return '';
+};
+
+const deleteTokenParams = (params: URLSearchParams): void => {
+  for (const key of [...params.keys()]) {
+    if (isTokenKey(key)) {
+      params.delete(key);
+    }
+  }
 };
 
 export const getPasswordResetTokenFromLocation = (
@@ -19,11 +34,11 @@ export const removePasswordResetTokenFromLocation = (
   hash: string,
 ): PasswordResetTokenLocation => {
   const searchParams = new URLSearchParams(search);
-  searchParams.delete('token');
+  deleteTokenParams(searchParams);
   const nextSearch = searchParams.toString();
 
   const hashParams = new URLSearchParams(hash.startsWith('#') ? hash.slice(1) : hash);
-  hashParams.delete('token');
+  deleteTokenParams(hashParams);
   const nextHash = hashParams.toString();
 
   return {

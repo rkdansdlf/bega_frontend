@@ -219,7 +219,7 @@ export default function OAuthCallback(props: OAuthCallbackProps) {
                 <p className="text-body font-semibold">
                   {visualQaStateOverride?.title ?? '로그인 처리에 실패했습니다.'}
                 </p>
-                <p className="text-sm text-muted-foreground">
+                <p className="text-sm text-slate-600 dark:text-muted-foreground">
                   {visualQaStateOverride?.description ?? (canRetry
                     ? '일시적인 오류입니다. 현재 화면에서 다시 시도할 수 있습니다.'
                     : '로그인 페이지로 돌아가 다시 시도해주세요.')}
