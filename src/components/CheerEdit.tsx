@@ -158,17 +158,8 @@ export default function CheerEdit({
                   </span>{' '}
                   팀 게시글입니다.
                   <br />
-                  {favoriteTeam ? (
-                    <>
-                      회원님의 응원팀(
-                      <span className="font-bold text-primary">
-                        {getTeamNameById(favoriteTeam)}
-                      </span>
-                      )만 수정이 가능합니다.
-                    </>
-                  ) : (
-                    <>응원 구단을 설정하지 않으셨습니다. 마이페이지에서 응원 구단을 등록한 후 수정할 수 있습니다.</>
-                  )}
+                  {/* Access is post.isOwner alone (useCheerEdit); the old favorite-team wording sent users to set a team that changes nothing. */}
+                  게시글은 작성자만 수정할 수 있습니다.
                 </p>
                 <Button
                   onClick={handleCancel}
