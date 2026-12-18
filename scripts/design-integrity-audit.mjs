@@ -239,6 +239,17 @@ export const JOURNEYS = [
     ],
   },
   {
+    // Desktop wide sweep (docs §12-18): right-aligned at sm+, the write dialog's emoji picker grew past
+    // the dialog's left edge and its first two columns were clipped.
+    name: 'cheer write emoji picker on desktop',
+    width: 1280,
+    start: '/cheer/write',
+    steps: [
+      { label: 'open emoji picker', run: (page) => page.locator('[aria-label="이모지 선택"]').first().click() },
+      { label: 'reaction emojis', run: (page) => page.locator('[aria-label="이모지 선택기"] button').filter({ hasText: '반응' }).first().click() },
+    ],
+  },
+  {
     name: 'mate chat at 200% text',
     width: 320,
     font: 32,

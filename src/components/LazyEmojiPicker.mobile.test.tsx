@@ -86,5 +86,9 @@ test('emoji picker callers keep the trigger reachable and anchor the mobile popu
   assert.match(pickerSource, /import\.meta\.env\?\.PROD === true/);
   assert.match(commentSource, /aria-label="이모지 선택"/);
   assert.match(commentSource, /h-11 w-11[^"\n]*focus-visible:ring-2/);
-  assert.match(writeSource, /absolute top-full left-0 z-50 mt-2 sm:left-auto sm:right-0/);
+  // The trigger sits at the toolbar's left edge, so the picker opens rightward at every width: right-aligned
+  // at sm+ it grew past the dialog's left edge and its first columns were clipped.
+  assert.match(writeSource, /absolute top-full left-0 z-50 mt-2">/);
+  assert.doesNotMatch(writeSource, /sm:left-auto sm:right-0/);
+  assert.match(writeSource, /onEmojiSelect=\{handleEmojiSelect\}\s*height=\{320\}/);
 });
