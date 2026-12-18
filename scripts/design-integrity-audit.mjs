@@ -19,6 +19,7 @@ import {
   AUDIT_USER, AUTHED_ROUTES, LOGGED_OUT_ROUTES, PUBLIC_ROUTES,
   installOfflineBoundary, loadPlaywright, settle, stubApi,
 } from './reflow-320-audit.mjs';
+import { findFixture } from './reflow-320-fixtures.mjs';
 import { designIntegrityProbe, evaluateOverlayLeak, scrollLockState } from './lib/design-integrity-probe.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -162,6 +163,33 @@ export const JOURNEYS = [
     ],
   },
   {
+    // Light sweep (docs §12-16): the team error card was slate-500 on red-50 (4.35:1).
+    name: 'cheer sidebar team error',
+    width: 1280,
+    start: '/cheer',
+    setup: (context) => context.route(/\/api\/franchises(?:\/|\?|$)/, (route) => route.fulfill({ status: 503, contentType: 'application/json', body: '{"success":false}' })),
+    steps: [
+      { label: 'team error card', run: (page) => page.locator('[data-testid="cheer-sidebar-team-retry"]').first().waitFor({ timeout: 15000 }) },
+    ],
+  },
+  {
+    // Docs §12-15: the no-permission card showed the bare team code in raw Hanwha orange (2.88:1).
+    // The post is served as someone else's so the card renders.
+    name: 'cheer edit without permission',
+    width: 1280,
+    start: '/cheer/edit/1',
+    setup: (context) => context.route(/\/api\/cheer\/posts\/1(?:\?|$)/, (route) => (route.request().method() === 'GET'
+      ? route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ...findFixture(route.request().url()).body(route.request().url(), {}), isOwner: false }),
+      })
+      : route.fallback())),
+    steps: [
+      { label: 'no-permission card', run: (page) => page.getByText('수정 권한이 없습니다').first().waitFor({ timeout: 15000 }) },
+    ],
+  },
+  {
     name: 'mate chat at 200% text',
     width: 320,
     font: 32,
@@ -294,6 +322,8 @@ export const runDesignIntegrityAudit = async ({
         const page = await newPage(browser, { baseUrl, width: journey.width, theme, authed: true });
         const meta = { route: `journey:${journey.name}`, width: journey.width, theme };
         try {
+          // Optional: a journey can replace API responses (an error state, another author's post) before it loads.
+          if (journey.setup) await journey.setup(page.context());
           await page.goto(new URL(journey.start, baseUrl).toString(), { waitUntil: 'commit' });
           await settle(page);
           await waitForTransientLoading(page);
