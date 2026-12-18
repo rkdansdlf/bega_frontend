@@ -262,7 +262,7 @@ export default function LazyEmojiPicker({
               className={`min-h-11 shrink-0 rounded-full px-2 py-2 text-label font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${
                 isActive
                   ? isDarkMode
-                    ? 'bg-primary/20 text-primary'
+                    ? 'bg-primary/20 text-emerald-300'
                     : 'bg-indigo-50 text-indigo-600'
                   : isDarkMode
                     ? 'bg-slate-900/50 text-slate-300 hover:bg-slate-800'

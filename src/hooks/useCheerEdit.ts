@@ -43,7 +43,9 @@ export const useCheerEdit = (
     // const [post, setPost] = useState<cheerApi.CheerPost | null>(null); // Replaced by query
     // const [loading, setLoading] = useState(true); // Replaced by query
     const [error, setError] = useState(false);
-    const [hasAccess, setHasAccess] = useState(false);
+    // Derived, not effect-set state: the effect left one render with the post loaded but access false,
+    // so owners saw the "no permission" card flash on every load.
+    const hasAccess = Boolean(post?.isOwner);
 
     // const [title, setTitle] = useState(''); // Removed title state
     const [content, setContent] = useState(() => visualQaStateOverride?.content ?? '');
@@ -71,12 +73,6 @@ export const useCheerEdit = (
 
         // setTitle(post.title || ''); // Removed
         setContent(post.content || '');
-
-        if (post.isOwner) {
-            setHasAccess(true);
-        } else {
-            setHasAccess(false);
-        }
 
     }, [post, postId, visualQaStateOverride]);
 

@@ -509,7 +509,7 @@ export default function OffseasonMovementAdminPanelContent({
           className="grid min-w-0 grid-cols-1 gap-3 xl:grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))]"
         >
           <div className="relative min-w-0">
-            <AdminSearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <AdminSearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <Input
               aria-label="스토브리그 이동 검색"
               data-testid="admin-offseason-search"

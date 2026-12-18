@@ -37,7 +37,7 @@ export default function MateCreateMatchStep({
       <h2 className="mb-2 text-xl text-primary sm:text-2xl">
         경기 선택
       </h2>
-      <p className="text-body text-gray-500 mb-6">
+      <p className="text-body text-gray-500 dark:text-gray-400 mb-6">
         관람하실 경기를 선택해주세요
       </p>
 

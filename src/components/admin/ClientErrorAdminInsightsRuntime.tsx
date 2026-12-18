@@ -52,7 +52,7 @@ export default function ClientErrorAdminInsightsRuntime({
                 className="mb-2 flex min-w-0 flex-wrap items-start justify-between gap-2 sm:gap-3"
               >
                 <AdminBadge className={bucketBadgeClass.feedback}>FEEDBACK</AdminBadge>
-                <span className="ml-auto min-w-0 text-caption text-slate-500 [overflow-wrap:anywhere]">
+                <span className="ml-auto min-w-0 text-caption text-slate-400 [overflow-wrap:anywhere]">
                   {getTimeAgo(item.occurredAt)}
                 </span>
               </div>
@@ -68,7 +68,7 @@ export default function ClientErrorAdminInsightsRuntime({
               data-testid="admin-client-error-feedback-empty"
               role="status"
               aria-live="polite"
-              className="rounded-2xl border border-dashed border-slate-800 px-3 py-10 text-center text-caption text-slate-500 sm:px-4"
+              className="rounded-2xl border border-dashed border-slate-800 px-3 py-10 text-center text-caption text-slate-400 sm:px-4"
             >
               최근 피드백이 없습니다.
             </div>
@@ -119,7 +119,7 @@ export default function ClientErrorAdminInsightsRuntime({
                     {item.deliveryStatus}
                   </AdminBadge>
                 </div>
-                <span className="ml-auto min-w-0 text-caption text-slate-500 [overflow-wrap:anywhere]">
+                <span className="ml-auto min-w-0 text-caption text-slate-400 [overflow-wrap:anywhere]">
                   {formatDetailedDateTime(item.notifiedAt)}
                 </span>
               </div>
@@ -136,7 +136,7 @@ export default function ClientErrorAdminInsightsRuntime({
               data-testid="admin-client-error-alerts-empty"
               role="status"
               aria-live="polite"
-              className="rounded-2xl border border-dashed border-slate-800 px-3 py-10 text-center text-caption text-slate-500 sm:px-4"
+              className="rounded-2xl border border-dashed border-slate-800 px-3 py-10 text-center text-caption text-slate-400 sm:px-4"
             >
               최근 알림 이력이 없습니다.
             </div>

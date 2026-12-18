@@ -131,6 +131,37 @@ export const JOURNEYS = [
     ],
   },
   {
+    // Dark sweep (docs §12-15): the match step's hint was gray-500 on the black dark page (4.34:1).
+    name: 'mate create match step on a phone',
+    width: 390,
+    start: '/mate/create',
+    steps: [
+      { label: 'fill ticket fixture', run: (page) => page.locator('button').filter({ hasText: '(테스트 데이터로 채우기)' }).first().click() },
+      { label: 'next to match step', run: (page) => page.locator('button').filter({ hasText: /^다음/ }).first().click() },
+    ],
+  },
+  {
+    // Dark sweep (docs §12-15): the dark-only admin console used slate-500 for captions, which is
+    // 3.1-4.2:1 on every slate-800..950 surface. The AI ops empty state shows after a refresh.
+    name: 'admin AI ops empty state',
+    width: 1280,
+    start: '/admin',
+    steps: [
+      { label: 'open AI ops', run: (page) => page.locator('button, [role="tab"]').filter({ hasText: 'AI 운영' }).first().click() },
+      { label: 'refresh status', run: (page) => page.locator('[aria-label="운영 상태 새로고침"]').first().click() },
+    ],
+  },
+  {
+    // Dark sweep (docs §12-15): the active emoji category was text-primary on primary/20 (3.86:1).
+    name: 'cheer comment emoji picker',
+    width: 1280,
+    start: '/profile/@testuser',
+    steps: [
+      { label: 'open comments', run: (page) => page.locator('[aria-label^="댓글 "][aria-label$="개"]').first().click() },
+      { label: 'open emoji picker', run: (page) => page.locator('[aria-label="이모지 선택"]').first().click() },
+    ],
+  },
+  {
     name: 'mate chat at 200% text',
     width: 320,
     font: 32,

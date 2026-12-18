@@ -190,15 +190,15 @@ export default function AdminSeatViewDetailDrawer({
 
             <dl className="grid grid-cols-1 gap-3 text-caption sm:grid-cols-2">
               <div className="min-w-0 rounded-lg border border-slate-800 p-3">
-                <dt className="text-slate-500">상태</dt>
+                <dt className="text-slate-400">상태</dt>
                 <dd className={valueClassName}>{selectedSeatViewDetail.moderationStatus || '미제출'}</dd>
               </div>
               <div className="min-w-0 rounded-lg border border-slate-800 p-3">
-                <dt className="text-slate-500">관리자 라벨</dt>
+                <dt className="text-slate-400">관리자 라벨</dt>
                 <dd className={valueClassName}>{selectedSeatViewDetail.adminLabel || '-'}</dd>
               </div>
               <div className="min-w-0 rounded-lg border border-slate-800 p-3">
-                <dt className="text-slate-500">AI 추천</dt>
+                <dt className="text-slate-400">AI 추천</dt>
                 <dd className={valueClassName}>
                   {selectedSeatViewDetail.aiSuggestedLabel || '-'}
                   {selectedSeatViewDetail.aiConfidence != null
@@ -207,7 +207,7 @@ export default function AdminSeatViewDetailDrawer({
                 </dd>
               </div>
               <div className="min-w-0 rounded-lg border border-slate-800 p-3">
-                <dt className="text-slate-500">티켓 인증</dt>
+                <dt className="text-slate-400">티켓 인증</dt>
                 <dd className={valueClassName}>{selectedSeatViewDetail.ticketVerified ? '완료' : '미인증'}</dd>
               </div>
             </dl>
@@ -216,11 +216,11 @@ export default function AdminSeatViewDetailDrawer({
               <h3 className="mb-3 text-slate-400">좌석 및 처리 정보</h3>
               <dl className="grid min-w-0 gap-3">
                 <div className="min-w-0">
-                  <dt className="text-slate-500">구장</dt>
+                  <dt className="text-slate-400">구장</dt>
                   <dd className={valueClassName}>{formatStadiumDisplayName(selectedSeatViewDetail.stadium)}</dd>
                 </div>
                 <div className="min-w-0">
-                  <dt className="text-slate-500">좌석</dt>
+                  <dt className="text-slate-400">좌석</dt>
                   <dd className={valueClassName}>
                     {[selectedSeatViewDetail.section, selectedSeatViewDetail.block, selectedSeatViewDetail.seatRow, selectedSeatViewDetail.seatNumber]
                       .filter(Boolean)
@@ -228,19 +228,19 @@ export default function AdminSeatViewDetailDrawer({
                   </dd>
                 </div>
                 <div className="min-w-0">
-                  <dt className="text-slate-500">업로드 타입</dt>
+                  <dt className="text-slate-400">업로드 타입</dt>
                   <dd className={valueClassName}>{selectedSeatViewDetail.sourceType || '-'}</dd>
                 </div>
                 <div className="min-w-0">
-                  <dt className="text-slate-500">다이어리 ID</dt>
+                  <dt className="text-slate-400">다이어리 ID</dt>
                   <dd className={valueClassName}>{selectedSeatViewDetail.diaryId ?? '-'}</dd>
                 </div>
                 <div className="min-w-0">
-                  <dt className="text-slate-500">리워드 지급</dt>
+                  <dt className="text-slate-400">리워드 지급</dt>
                   <dd className={valueClassName}>{selectedSeatViewDetail.rewardGranted ? '완료' : '미지급'}</dd>
                 </div>
                 <div className="min-w-0">
-                  <dt className="text-slate-500">AI 사유</dt>
+                  <dt className="text-slate-400">AI 사유</dt>
                   <dd className="mt-1 min-w-0 whitespace-pre-wrap text-slate-200 [overflow-wrap:anywhere]">
                     {selectedSeatViewDetail.aiReason || '-'}
                   </dd>
@@ -256,20 +256,20 @@ export default function AdminSeatViewDetailDrawer({
                 <h3 className="mb-3 text-slate-400">사용자 제출 정보</h3>
                 <dl className="grid min-w-0 gap-3">
                   <div className="min-w-0">
-                    <dt className="text-slate-500">제출 별점</dt>
+                    <dt className="text-slate-400">제출 별점</dt>
                     <dd className={valueClassName}>
                       {selectedSeatViewDetail.rating != null ? `${selectedSeatViewDetail.rating}점` : '-'}
                     </dd>
                   </div>
                   <div className="min-w-0">
-                    <dt className="text-slate-500">한줄평</dt>
+                    <dt className="text-slate-400">한줄평</dt>
                     <dd className="mt-1 min-w-0 whitespace-pre-wrap text-slate-200 [overflow-wrap:anywhere]">
                       {selectedSeatViewDetail.comment || '-'}
                     </dd>
                   </div>
                 </dl>
                 <div className="mt-3 min-w-0">
-                  <p className="text-slate-500">태그</p>
+                  <p className="text-slate-400">태그</p>
                   <div className="mt-2 flex min-w-0 flex-wrap gap-1.5">
                     {submissionTags.length > 0 ? submissionTags.map((tag) => (
                       <span

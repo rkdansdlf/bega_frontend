@@ -603,7 +603,7 @@ export default function AdminAiReleaseDecisionRuntime({
           {selectedReleasePreset ? (
             <div className="mt-4 min-w-0 space-y-4">
               <div className="min-w-0">
-                <p className="text-caption uppercase tracking-wide text-slate-500">Seed Paths</p>
+                <p className="text-caption uppercase tracking-wide text-slate-400">Seed Paths</p>
                 <div
                   data-testid="admin-ai-preset-seed-list"
                   style={{ maxHeight: '60dvh' }}
@@ -620,7 +620,7 @@ export default function AdminAiReleaseDecisionRuntime({
                 </div>
               </div>
               <div className="min-w-0">
-                <p className="text-caption uppercase tracking-wide text-slate-500">Allowed Roots</p>
+                <p className="text-caption uppercase tracking-wide text-slate-400">Allowed Roots</p>
                 <div
                   data-testid="admin-ai-preset-root-list"
                   style={{ maxHeight: '60dvh' }}
@@ -638,7 +638,7 @@ export default function AdminAiReleaseDecisionRuntime({
               </div>
             </div>
           ) : (
-            <p className="mt-4 text-caption text-slate-500">
+            <p className="mt-4 text-caption text-slate-400">
               시나리오를 선택하면 기본 문서 범위가 표시됩니다.
             </p>
           )}
@@ -651,7 +651,7 @@ export default function AdminAiReleaseDecisionRuntime({
                 <AdminActivityIcon className="h-4 w-4 shrink-0 text-emerald-300" />
                 <span>Deterministic Eval</span>
               </h4>
-              <p className="admin-ai-eval-description mt-1 text-caption text-slate-500">
+              <p className="admin-ai-eval-description mt-1 text-caption text-slate-400">
                 현재 초안을 로컬 채점 규칙으로 검증합니다.
               </p>
             </div>
@@ -701,13 +701,13 @@ export default function AdminAiReleaseDecisionRuntime({
 
             {selectedEvalCase && (
               <div className="admin-ai-eval-case-summary min-w-0 overflow-hidden rounded-xl border border-slate-800 bg-slate-950/70 p-4">
-                <p className="admin-ai-eval-case-label text-caption uppercase tracking-wide text-slate-500">
+                <p className="admin-ai-eval-case-label text-caption uppercase tracking-wide text-slate-400">
                   Expected Decision
                 </p>
                 <div className="mt-2 flex items-center gap-2">
                   <AdminStatusBadge status={selectedEvalCase.expected_decision} />
                 </div>
-                <p className="admin-ai-eval-case-label mt-4 text-caption uppercase tracking-wide text-slate-500">
+                <p className="admin-ai-eval-case-label mt-4 text-caption uppercase tracking-wide text-slate-400">
                   Required Keywords
                 </p>
                 <div
@@ -746,7 +746,7 @@ export default function AdminAiReleaseDecisionRuntime({
                 <AdminSaveIcon className="h-4 w-4 text-sky-300" />
                 저장된 아티팩트
               </h4>
-              <p className="mt-1 text-caption text-slate-500">
+              <p className="mt-1 text-caption text-slate-400">
                 현재 시나리오 기준으로 수동 저장한 초안 이력입니다.
               </p>
             </div>
@@ -772,11 +772,11 @@ export default function AdminAiReleaseDecisionRuntime({
             className="mt-4 min-w-0 space-y-3 overflow-y-auto overscroll-contain pr-1"
           >
             {releaseArtifactsLoading ? (
-              <div className="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-5 text-caption text-slate-500">
+              <div className="rounded-xl border border-slate-800 bg-slate-950/70 px-4 py-5 text-caption text-slate-400">
                 저장된 아티팩트 목록을 불러오는 중입니다.
               </div>
             ) : releaseScenarioArtifacts.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-slate-800 bg-slate-950/70 px-4 py-5 text-caption text-slate-500">
+              <div className="rounded-xl border border-dashed border-slate-800 bg-slate-950/70 px-4 py-5 text-caption text-slate-400">
                 현재 시나리오에 저장된 아티팩트가 없습니다.
               </div>
             ) : (
@@ -803,7 +803,7 @@ export default function AdminAiReleaseDecisionRuntime({
                           eval 없음
                         </AdminBadge>
                       )}
-                      <span className="text-caption text-slate-500">
+                      <span className="text-caption text-slate-400">
                         {new Date(artifact.saved_at_utc).toLocaleString('ko-KR')}
                       </span>
                     </div>
@@ -910,7 +910,7 @@ export default function AdminAiReleaseDecisionRuntime({
           <>
             <div className="grid min-w-0 gap-4 md:grid-cols-3">
               <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
-                <p className="text-caption uppercase tracking-wide text-slate-500">Decision</p>
+                <p className="text-caption uppercase tracking-wide text-slate-400">Decision</p>
                 <div className="mt-3 flex items-center gap-2">
                   <AdminStatusBadge status={releaseDraftResult.result.draft.decision} />
                   <AdminBadge className={confidenceBadgeClass[releaseDraftResult.result.draft.confidence]}>
@@ -923,21 +923,21 @@ export default function AdminAiReleaseDecisionRuntime({
               </div>
 
               <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
-                <p className="text-caption uppercase tracking-wide text-slate-500">Scenario</p>
+                <p className="text-caption uppercase tracking-wide text-slate-400">Scenario</p>
                 <p className="mt-3 text-caption font-semibold text-white [overflow-wrap:anywhere]">
                   {releaseDraftResult.result.scenario}
                 </p>
-                <p className="mt-2 text-caption text-slate-500 [overflow-wrap:anywhere]">
+                <p className="mt-2 text-caption text-slate-400 [overflow-wrap:anywhere]">
                   model: {releaseDraftResult.result.model}
                 </p>
               </div>
 
               <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
-                <p className="text-caption uppercase tracking-wide text-slate-500">Evidence</p>
+                <p className="text-caption uppercase tracking-wide text-slate-400">Evidence</p>
                 <p className="mt-3 text-2xl font-semibold text-amber-200">
                   {releaseDraftResult.result.draft.evidence.length}
                 </p>
-                <p className="mt-2 text-caption text-slate-500">
+                <p className="mt-2 text-caption text-slate-400">
                   generated:{' '}
                   {new Date(releaseDraftResult.result.generated_at_utc).toLocaleString('ko-KR')}
                 </p>
@@ -955,7 +955,7 @@ export default function AdminAiReleaseDecisionRuntime({
                   <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0">
                       <h4 className="text-base font-semibold text-white">Eval Result</h4>
-                      <p className="mt-1 text-caption text-slate-500">
+                      <p className="mt-1 text-caption text-slate-400">
                         case: {releaseEvaluationResult.case.case_id}
                       </p>
                     </div>
@@ -1030,7 +1030,7 @@ export default function AdminAiReleaseDecisionRuntime({
                 <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0">
                     <h4 className="text-base font-semibold text-white">Markdown Draft</h4>
-                    <p className="mt-1 text-caption text-slate-500">
+                    <p className="mt-1 text-caption text-slate-400">
                       운영 문서에 바로 붙일 수 있는 초안입니다.
                     </p>
                   </div>
@@ -1150,7 +1150,7 @@ export default function AdminAiReleaseDecisionRuntime({
             <h3 className="mt-4 text-lg font-semibold text-white">
               AI 운영 초안 대기 중
             </h3>
-            <p className="mt-2 max-w-xl text-caption leading-6 text-slate-500">
+            <p className="mt-2 max-w-xl text-caption leading-6 text-slate-400">
               왼쪽에서 시나리오를 선택하고 초안을 생성하면 `GO / NO_GO / PENDING`
               결정, 근거 문서, 후속 작업이 여기 표시됩니다.
             </p>

@@ -255,19 +255,19 @@ export default function AdminReportDetailDrawer({
           <div className="space-y-5">
             <dl className="grid grid-cols-1 gap-3 text-caption sm:grid-cols-2">
               <div className="min-w-0 rounded-lg border border-slate-800 p-3">
-                <dt className="text-slate-500">상태</dt>
+                <dt className="text-slate-400">상태</dt>
                 <dd className={valueClassName}>{selectedReportDetail.status || '-'}</dd>
               </div>
               <div className="min-w-0 rounded-lg border border-slate-800 p-3">
-                <dt className="text-slate-500">사유</dt>
+                <dt className="text-slate-400">사유</dt>
                 <dd className={valueClassName}>{selectedReportDetail.reason || '-'}</dd>
               </div>
               <div className="min-w-0 rounded-lg border border-slate-800 p-3">
-                <dt className="text-slate-500">신고자</dt>
+                <dt className="text-slate-400">신고자</dt>
                 <dd className={valueClassName}>{selectedReportDetail.reporterHandle || '-'}</dd>
               </div>
               <div className="min-w-0 rounded-lg border border-slate-800 p-3">
-                <dt className="text-slate-500">처리 시각</dt>
+                <dt className="text-slate-400">처리 시각</dt>
                 <dd className={valueClassName}>
                   {selectedReportDetail.handledAt ? getTimeAgo(selectedReportDetail.handledAt) : '-'}
                 </dd>
@@ -275,33 +275,33 @@ export default function AdminReportDetailDrawer({
             </dl>
 
             <section className="min-w-0 rounded-lg border border-slate-800 p-3 text-caption">
-              <h3 className="mb-1 text-slate-500">게시물 미리보기</h3>
+              <h3 className="mb-1 text-slate-400">게시물 미리보기</h3>
               <p className="min-w-0 whitespace-pre-wrap text-slate-200 [overflow-wrap:anywhere]">
                 {selectedReportDetail.postPreview || '-'}
               </p>
             </section>
 
             <section className="min-w-0 rounded-lg border border-slate-800 p-3 text-caption">
-              <h3 className="mb-3 text-slate-500">이의 제기 및 증빙</h3>
+              <h3 className="mb-3 text-slate-400">이의 제기 및 증빙</h3>
               <dl className="grid min-w-0 gap-3">
                 <div className="min-w-0">
-                  <dt className="text-slate-500">요청 조치</dt>
+                  <dt className="text-slate-400">요청 조치</dt>
                   <dd className={valueClassName}>{selectedReportDetail.requestedAction || '-'}</dd>
                 </div>
                 <div className="min-w-0">
-                  <dt className="text-slate-500">이의 제기 상태</dt>
+                  <dt className="text-slate-400">이의 제기 상태</dt>
                   <dd className={valueClassName}>{selectedReportDetail.appealStatus || '-'}</dd>
                 </div>
                 <div className="min-w-0">
-                  <dt className="text-slate-500">이의 제기 사유</dt>
+                  <dt className="text-slate-400">이의 제기 사유</dt>
                   <dd className={valueClassName}>{selectedReportDetail.appealReason || '-'}</dd>
                 </div>
                 <div className="min-w-0">
-                  <dt className="text-slate-500">이의 제기 횟수</dt>
+                  <dt className="text-slate-400">이의 제기 횟수</dt>
                   <dd className={valueClassName}>{selectedReportDetail.appealCount ?? 0}</dd>
                 </div>
                 <div className="min-w-0">
-                  <dt className="text-slate-500">증빙 URL</dt>
+                  <dt className="text-slate-400">증빙 URL</dt>
                   <dd className={valueClassName}>{selectedReportDetail.evidenceUrl || '-'}</dd>
                 </div>
               </dl>

@@ -174,7 +174,7 @@ export function AdminReportsPanel({
         )}
         {reportsLoading ? (
           <div
-            className="flex min-h-40 items-center justify-center px-4 text-center text-slate-500"
+            className="flex min-h-40 items-center justify-center px-4 text-center text-slate-400"
             role="status"
             aria-live="polite"
           >
@@ -182,7 +182,7 @@ export function AdminReportsPanel({
           </div>
         ) : reports.length === 0 ? (reportsError ? null : (
           <div
-            className="flex min-h-40 items-center justify-center px-4 text-center text-slate-500"
+            className="flex min-h-40 items-center justify-center px-4 text-center text-slate-400"
             role="status"
           >
             신고 케이스가 없습니다.

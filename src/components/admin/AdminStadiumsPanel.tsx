@@ -148,7 +148,7 @@ export function AdminStadiumsPanel({
       >
         {stadiumsLoading ? (
           <div
-            className="flex min-h-40 items-center justify-center gap-3 px-4 text-center text-slate-500 max-[360px]:flex-col"
+            className="flex min-h-40 items-center justify-center gap-3 px-4 text-center text-slate-400 max-[360px]:flex-col"
             role="status"
             aria-live="polite"
           >
@@ -160,7 +160,7 @@ export function AdminStadiumsPanel({
           </div>
         ) : placesLoading ? (
           <div
-            className="flex min-h-40 items-center justify-center gap-3 px-4 text-center text-slate-500 max-[360px]:flex-col"
+            className="flex min-h-40 items-center justify-center gap-3 px-4 text-center text-slate-400 max-[360px]:flex-col"
             role="status"
             aria-live="polite"
           >
@@ -179,7 +179,7 @@ export function AdminStadiumsPanel({
           </div>
         ) : stadiums.length === 0 ? (
           <div
-            className="flex min-h-40 flex-col items-center justify-center px-4 text-center text-slate-500 break-keep [overflow-wrap:anywhere]"
+            className="flex min-h-40 flex-col items-center justify-center px-4 text-center text-slate-400 break-keep [overflow-wrap:anywhere]"
             role="status"
           >
             <AdminMapPinIcon className="mb-3 h-12 w-12 opacity-30" />
@@ -194,7 +194,7 @@ export function AdminStadiumsPanel({
           </div>
         ) : places.length === 0 ? (
           <div
-            className="flex min-h-40 flex-col items-center justify-center px-4 text-center text-slate-500 break-keep [overflow-wrap:anywhere]"
+            className="flex min-h-40 flex-col items-center justify-center px-4 text-center text-slate-400 break-keep [overflow-wrap:anywhere]"
             role="status"
           >
             <AdminMapPinIcon className="mb-3 h-12 w-12 opacity-30" />
@@ -288,7 +288,7 @@ export function AdminStadiumsPanel({
                           data-testid={`admin-place-delete-${place.id}`}
                           aria-label={`장소 ${place.id}번 삭제`}
                           onClick={() => setDeletingPlaceId(place.id)}
-                          className={`${stadiumRowActionClassName} rounded-lg text-slate-500 transition-colors duration-150 hover:bg-red-500/10 hover:text-red-400`}
+                          className={`${stadiumRowActionClassName} rounded-lg text-slate-400 transition-colors duration-150 hover:bg-red-500/10 hover:text-red-400`}
                         >
                           <AdminTrashIcon className="h-4 w-4" />
                         </Button>

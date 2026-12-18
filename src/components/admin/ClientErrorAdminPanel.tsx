@@ -659,7 +659,7 @@ export function ClientErrorAdminPanel({
                 </div>
               </button>
             )) : (
-              <div role="status" aria-live="polite" className="rounded-2xl border border-dashed border-slate-800 px-4 py-10 text-center text-caption text-slate-500">
+              <div role="status" aria-live="polite" className="rounded-2xl border border-dashed border-slate-800 px-4 py-10 text-center text-caption text-slate-400">
                 집계할 fingerprint가 없습니다.
               </div>
             )}
@@ -736,7 +736,7 @@ export function ClientErrorAdminPanel({
           />
 
           <div className="relative min-w-0">
-            <AdminSearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <AdminSearchIcon className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <Input
               data-testid="admin-client-error-search"
               aria-label="이벤트 검색"
@@ -766,7 +766,7 @@ export function ClientErrorAdminPanel({
             <tbody className="[&_tr:last-child]:border-0">
               {loadingEvents ? (
                 <tr className="border-b border-slate-800">
-                  <td colSpan={6} role="status" aria-live="polite" aria-busy="true" className="p-2 py-12 text-center align-middle text-slate-500">
+                  <td colSpan={6} role="status" aria-live="polite" aria-busy="true" className="p-2 py-12 text-center align-middle text-slate-400">
                     <div data-testid="admin-client-error-status-copy" className="ml-0 mr-auto w-full min-w-0 max-w-[calc(100cqw-16px)] text-center [overflow-wrap:anywhere]">
                       이벤트를 불러오는 중입니다.
                     </div>
@@ -774,7 +774,7 @@ export function ClientErrorAdminPanel({
                 </tr>
               ) : eventsPage.content.length === 0 ? (
                 <tr className="border-b border-slate-800">
-                  <td colSpan={6} role="status" aria-live="polite" className="p-2 py-12 text-center align-middle text-slate-500">
+                  <td colSpan={6} role="status" aria-live="polite" className="p-2 py-12 text-center align-middle text-slate-400">
                     <div data-testid="admin-client-error-status-copy" className="ml-0 mr-auto w-full min-w-0 max-w-[calc(100cqw-16px)] text-center [overflow-wrap:anywhere]">
                       조건에 맞는 이벤트가 없습니다.
                     </div>
@@ -791,7 +791,7 @@ export function ClientErrorAdminPanel({
                     </td>
                     <td className="max-w-[320px] p-2 align-middle whitespace-normal">
                       <p className="line-clamp-2 min-w-0 text-caption text-slate-200 [overflow-wrap:anywhere]">{event.message}</p>
-                      <p className="mt-2 min-w-0 text-caption font-mono text-slate-500 [overflow-wrap:anywhere]">{event.eventId}</p>
+                      <p className="mt-2 min-w-0 text-caption font-mono text-slate-400 [overflow-wrap:anywhere]">{event.eventId}</p>
                     </td>
                     <td className="max-w-[220px] p-2 align-middle whitespace-normal text-caption text-slate-300 [overflow-wrap:anywhere]">
                       {event.route}
@@ -801,7 +801,7 @@ export function ClientErrorAdminPanel({
                     </td>
                     <td className="p-2 align-middle text-caption text-slate-400">
                       <p>{getTimeAgo(event.occurredAt)}</p>
-                      <p className="mt-1 text-caption text-slate-500">{formatDetailedDateTime(event.occurredAt)}</p>
+                      <p className="mt-1 text-caption text-slate-400">{formatDetailedDateTime(event.occurredAt)}</p>
                     </td>
                     <td className="p-2 text-right align-middle">
                       <Button
