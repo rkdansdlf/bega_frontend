@@ -15,7 +15,7 @@ import type {
   SeatMapSearchAction,
   SeatMapThemeMode,
 } from './seatMapCommonTypes';
-import { STADIUM_SEATMAP_DARK_COLORS } from './seatMapTheme';
+import { STADIUM_SEATMAP_DARK_COLORS, seatAccentInk } from './seatMapTheme';
 
 interface SeatMapDetailPanelProps<TSection> {
   section: TSection | null;
@@ -67,7 +67,7 @@ function InfoTile({ label, value, mode }: { label: string; value: string; mode: 
       className="rounded-xl bg-slate-50 p-3"
       style={{ backgroundColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.surface : undefined }}
     >
-      <div className="mb-1 text-10 font-bold tracking-widest text-slate-400" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.muted : undefined }}>{label}</div>
+      <div className="mb-1 text-10 font-bold tracking-widest text-slate-500" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.muted : undefined }}>{label}</div>
       <div className="text-base font-black text-slate-800 dark:text-white" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.text : undefined }}>{value}</div>
     </div>
   );
@@ -115,6 +115,7 @@ export function SeatMapDetailPanel<TSection>({
     dark: '#94a3b8',
   };
   const accent = mode === 'dark' ? category.dark : category.light;
+  const accentInk = seatAccentInk(accent, mode);
   const tags = adapter.getTags?.(section) ?? [];
   const notes = adapter.getNotes?.(section);
   const accessibilityNote = adapter.getAccessibilityNote?.(section);
@@ -145,14 +146,14 @@ export function SeatMapDetailPanel<TSection>({
         <div className="mb-2 flex flex-wrap items-center gap-2 pr-10">
           <span
             className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-11 font-bold"
-            style={{ background: `${accent}22`, color: accent }}
+            style={{ background: `${accent}22`, color: accentInk }}
           >
             <span className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />
             {category.label} · {adapter.getLevel(section)}
           </span>
           <span
             className="inline-flex items-center rounded-full px-2.5 py-1 text-11 font-bold"
-            style={{ background: `${accent}22`, color: accent }}
+            style={{ background: `${accent}22`, color: accentInk }}
           >
             {adapter.getSourceLabel(section)}
           </span>
@@ -171,7 +172,7 @@ export function SeatMapDetailPanel<TSection>({
             aria-label={searchAction.ariaLabel ?? '구역 검색'}
             onClick={searchAction.onClick}
             className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-black transition-opacity hover:opacity-85"
-            style={{ background: `${accent}12`, borderColor: `${accent}44`, color: accent }}
+            style={{ background: `${accent}12`, borderColor: `${accent}44`, color: accentInk }}
           >
             <SearchIcon className="h-3.5 w-3.5" />
             {searchAction.label ?? '구역 검색'}
@@ -186,7 +187,7 @@ export function SeatMapDetailPanel<TSection>({
         <InfoTile label="시야 거리" value={adapter.getDistance?.(section) ?? '-'} mode={mode} />
       </div>
 
-      {extraMeta?.(section, accent)}
+      {extraMeta?.(section, accentInk)}
 
       <div className="border-t border-slate-100 px-5 py-4 dark:border-slate-800" style={{ borderColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.border : undefined }}>
         <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">
@@ -197,7 +198,7 @@ export function SeatMapDetailPanel<TSection>({
             <span
               key={block}
               className="rounded-full border px-2.5 py-1 text-11 font-bold"
-              style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accent }}
+              style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accentInk }}
             >
               {block}
             </span>
@@ -222,7 +223,7 @@ export function SeatMapDetailPanel<TSection>({
                 <span
                   key={tag}
                   className="rounded-full border px-2.5 py-1 text-11 font-bold"
-                  style={{ background: `${accent}1a`, borderColor: `${accent}44`, color: accent }}
+                  style={{ background: `${accent}1a`, borderColor: `${accent}44`, color: accentInk }}
                 >
                   {tag}
                 </span>
@@ -250,7 +251,7 @@ export function SeatMapDetailPanel<TSection>({
         />
       </div>
 
-      {footerExtra?.(section, accent)}
+      {footerExtra?.(section, accentInk)}
 
       <div
         className="sticky bottom-0 border-t border-slate-100 bg-white px-5 py-4 dark:border-slate-800 dark:bg-slate-900"
@@ -264,8 +265,8 @@ export function SeatMapDetailPanel<TSection>({
           data-testid={testId ? `${testId}-upload` : undefined}
           onClick={onUpload}
           disabled={uploadDisabled}
-          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 px-4 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
-          style={{ background: uploadDisabled ? '#94a3b8' : accent }}
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 px-4 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 bg-primary"
+          style={uploadDisabled ? { background: '#94a3b8' } : undefined}
         >
           <ImageSquareIcon className="h-4 w-4" />
           {getUploadLabel?.(section) ?? copy?.uploadLabel ?? '이 구역 시야 사진 올리기'}

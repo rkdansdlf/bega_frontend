@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
+import { seatAccentInk } from '../stadiumSeatMap/seatMapTheme';
 import {
   ArrowSquareOutIcon as ExternalLink,
   EyeIcon as Eye,
@@ -280,6 +281,7 @@ function IncheonCompareTray({
           {comparisonBlocks.map((block) => {
             const cat = INCHEON_CATEGORIES[block.category];
             const accent = mode === 'dark' ? cat?.dark : cat?.light;
+            const accentInk = seatAccentInk(accent ?? '#64748b', mode);
             const tags = getIncheonDecisionTags(block).slice(0, 3);
             const isSelected = selectedId === block.id;
 
@@ -346,7 +348,7 @@ function IncheonCompareTray({
                     data-testid="incheon-compare-remove"
                     onClick={() => onRemove(block.id)}
                     className="flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-lg border text-11 font-black transition-colors hover:bg-white dark:hover:bg-slate-800 sm:min-h-0"
-                    style={{ borderColor: accent ? `${accent}66` : borderColor, color: accent ?? '#C8102E' }}
+                    style={{ borderColor: accent ? `${accent}66` : borderColor, color: accent ? accentInk : '#C8102E' }}
                   >
                     <X className="h-3.5 w-3.5" />
                     삭제
@@ -369,6 +371,7 @@ function IncheonCompareTray({
             {recentBlocks.map((block) => {
               const cat = INCHEON_CATEGORIES[block.category];
               const accent = mode === 'dark' ? cat?.dark : cat?.light;
+              const accentInk = seatAccentInk(accent ?? '#64748b', mode);
               return (
                 <div
                   key={block.id}
@@ -393,7 +396,7 @@ function IncheonCompareTray({
                       onClick={() => onAdd(block)}
                       disabled={isFull}
                       className="min-h-11 cursor-pointer rounded-lg border text-10 font-black disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-0"
-                      style={{ borderColor: accent ? `${accent}66` : borderColor, color: accent ?? '#C8102E' }}
+                      style={{ borderColor: accent ? `${accent}66` : borderColor, color: accent ? accentInk : '#C8102E' }}
                     >
                       {isFull ? '3개까지' : '담기'}
                     </button>

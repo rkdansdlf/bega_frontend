@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { seatAccentInk, seatAccentFill } from '../stadiumSeatMap/seatMapTheme';
 import {
   ArrowSquareOutIcon as ExternalLink,
   MinusIcon as Minus,
@@ -226,7 +227,7 @@ function BlockSearch({
                   >
                     <span
                       className="mt-0.5 shrink-0 rounded-md px-2 py-1 text-11 font-black text-white"
-                      style={{ background: accent }}
+                      style={{ background: seatAccentFill(accent) }}
                     >
                       {block.imageGeometry.shortLabel}
                     </span>
@@ -239,7 +240,7 @@ function BlockSearch({
                         {category.label} · {getChangwonLevelLabel(block.level)} · {block.seatTypes.join(' · ')}
                       </span>
                       {matchLabels.length > 0 && (
-                        <span className="mt-1 block truncate text-10 font-bold text-slate-400 dark:text-white">
+                        <span className="mt-1 block truncate text-10 font-bold text-slate-500 dark:text-white">
                           매칭: {matchLabels.join(' · ')}
                         </span>
                       )}
@@ -288,6 +289,7 @@ function DetailPanel({
 
   const cat = CHANGWON_CATEGORIES[section.category];
   const accent = mode === 'dark' ? cat.dark : cat.light;
+  const accentInk = seatAccentInk(accent, mode);
   const info = CHANGWON_VIEW_INFO[section.id] ?? CHANGWON_VIEW_INFO.default;
   const specialSelectable = isChangwonSpecialSelectableArea(section);
 
@@ -303,7 +305,7 @@ function DetailPanel({
           ×
         </button>
         <div className="mb-2 flex flex-wrap gap-2 pr-10">
-          <span className="rounded-full px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}22`, color: accent }}>
+          <span className="rounded-full px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}22`, color: accentInk }}>
             {cat.label} · {getChangwonLevelLabel(section.level)}
           </span>
           {specialSelectable && (
@@ -326,23 +328,23 @@ function DetailPanel({
       </div>
       <div className="grid grid-cols-2 gap-2.5 px-5 pb-4">
         <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-          <div className="mb-1 text-10 font-bold tracking-widest text-slate-400">위치</div>
+          <div className="mb-1 text-10 font-bold tracking-widest text-slate-500 dark:text-slate-400">위치</div>
           <div className="text-base font-black text-slate-800 dark:text-white">{getChangwonSideLabel(section.side)}</div>
         </div>
         <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-          <div className="mb-1 text-10 font-bold tracking-widest text-slate-400">팬 구분</div>
+          <div className="mb-1 text-10 font-bold tracking-widest text-slate-500 dark:text-slate-400">팬 구분</div>
           <div className="text-base font-black text-slate-800 dark:text-white">{getChangwonFanRoleLabel(section.fanRole)}</div>
         </div>
         <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-          <div className="mb-1 text-10 font-bold tracking-widest text-slate-400">층</div>
+          <div className="mb-1 text-10 font-bold tracking-widest text-slate-500 dark:text-slate-400">층</div>
           <div className="text-base font-black text-slate-800 dark:text-white">{getChangwonLevelLabel(section.level)}</div>
         </div>
         <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-          <div className="mb-1 text-10 font-bold tracking-widest text-slate-400">영역</div>
+          <div className="mb-1 text-10 font-bold tracking-widest text-slate-500 dark:text-slate-400">영역</div>
           <div className="text-base font-black text-slate-800 dark:text-white">{specialSelectable ? '특수 구역' : '숫자 블록'}</div>
         </div>
         <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-          <div className="mb-1 text-10 font-bold tracking-widest text-slate-400">시야 거리</div>
+          <div className="mb-1 text-10 font-bold tracking-widest text-slate-500 dark:text-slate-400">시야 거리</div>
           <div className="text-base font-black text-slate-800 dark:text-white">{info.distance ?? '-'}</div>
         </div>
       </div>
@@ -350,7 +352,7 @@ function DetailPanel({
         <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">좌석 타입</div>
         <div className="mb-3 flex flex-wrap gap-1.5">
           {section.seatTypes.map((seatType) => (
-            <span key={seatType} className="rounded-full border px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accent }}>
+            <span key={seatType} className="rounded-full border px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accentInk }}>
               {seatType}
             </span>
           ))}
@@ -358,7 +360,7 @@ function DetailPanel({
         <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">공식 블록</div>
         <div className="flex flex-wrap gap-1.5">
           {section.officialBlocks.map((block) => (
-            <span key={block} className="rounded-full border px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accent }}>
+            <span key={block} className="rounded-full border px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accentInk }}>
               {block}
             </span>
           ))}
@@ -378,8 +380,7 @@ function DetailPanel({
         <button
           type="button"
           onClick={onUpload}
-          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 px-4 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90"
-          style={{ background: accent }}
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 px-4 py-3 text-sm font-bold text-white bg-primary transition-opacity hover:opacity-90"
         >
           + 이 구역 시야 사진 올리기
         </button>

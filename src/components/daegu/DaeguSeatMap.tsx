@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { SearchIcon as Search } from '../icons/StadiumGuideIcons';
+import { seatAccentInk, seatAccentFill } from '../stadiumSeatMap/seatMapTheme';
 import {
   DAEGU_CATEGORIES,
   DAEGU_CATEGORY_GROUPS,
@@ -107,7 +108,7 @@ function SectionFinder({
         <div className="flex items-center justify-between gap-3">
           <div>
             <h3 className="text-sm font-black text-slate-800 dark:text-white">블록 검색</h3>
-            <p className="mt-0.5 text-11 font-semibold text-slate-400">
+            <p className="mt-0.5 text-11 font-semibold text-slate-500 dark:text-slate-400">
               {blocks.length}/{totalCount}개 표시
             </p>
           </div>
@@ -136,6 +137,8 @@ function SectionFinder({
             {blocks.map((block) => {
               const cat = DAEGU_CATEGORIES[block.category];
               const accent = mode === 'dark' ? cat.dark : cat.light;
+              const accentInk = seatAccentInk(accent, mode);
+              const accentFill = seatAccentFill(accent);
               const active = selected?.id === block.id;
               const needsReview = block.traceStatus === 'NEEDS_OPERATOR_REVIEW';
 
@@ -156,7 +159,7 @@ function SectionFinder({
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="rounded-full px-2 py-0.5 text-10 font-black text-white" style={{ background: accent }}>
+                        <span className="rounded-full px-2 py-0.5 text-10 font-black text-white" style={{ background: accentFill }}>
                           {block.block}
                         </span>
                         <span className="text-xs font-black text-slate-800 dark:text-white">{block.name}</span>
@@ -185,9 +188,9 @@ function SectionFinder({
               블록 번호, 좌석명, 공식 블록 묶음 이름으로 다시 검색하세요.
             </p>
             {hasSearch && (
-              <p className="mt-2 text-11 font-bold text-slate-400 dark:text-white">검색어: {searchTerm.trim()}</p>
+              <p className="mt-2 text-11 font-bold text-slate-500 dark:text-white">검색어: {searchTerm.trim()}</p>
             )}
-            <p className="mt-1 text-11 font-bold text-slate-400 dark:text-white">필터: {activeFilterLabel}</p>
+            <p className="mt-1 text-11 font-bold text-slate-500 dark:text-white">필터: {activeFilterLabel}</p>
           </div>
         )}
       </div>
@@ -221,6 +224,8 @@ function DetailPanel({
 
   const cat = DAEGU_CATEGORIES[section.category];
   const accent = mode === 'dark' ? cat.dark : cat.light;
+  const accentInk = seatAccentInk(accent, mode);
+  const accentFill = seatAccentFill(accent);
   const info = DAEGU_VIEW_INFO[section.id] ?? DAEGU_VIEW_INFO.default;
 
   return (
@@ -235,7 +240,7 @@ function DetailPanel({
           ×
         </button>
         <div className="mb-2 flex flex-wrap gap-2 pr-10">
-          <span className="rounded-full px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}22`, color: accent }}>
+          <span className="rounded-full px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}22`, color: accentInk }}>
             {cat.label} · {section.level}
           </span>
           <span className="rounded-full bg-amber-100 px-2.5 py-1 text-11 font-bold text-amber-800">
@@ -247,15 +252,15 @@ function DetailPanel({
       </div>
       <div className="grid grid-cols-2 gap-2.5 px-5 pb-4">
         <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-          <div className="mb-1 text-10 font-bold tracking-widest text-slate-400">위치</div>
+          <div className="mb-1 text-10 font-bold tracking-widest text-slate-500 dark:text-slate-400">위치</div>
           <div className="text-base font-black text-slate-800 dark:text-white">{getDaeguSideLabel(section.side)}</div>
         </div>
         <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-          <div className="mb-1 text-10 font-bold tracking-widest text-slate-400">팬 구분</div>
+          <div className="mb-1 text-10 font-bold tracking-widest text-slate-500 dark:text-slate-400">팬 구분</div>
           <div className="text-base font-black text-slate-800 dark:text-white">{getDaeguFanRoleLabel(section.fanRole)}</div>
         </div>
         <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-          <div className="mb-1 text-10 font-bold tracking-widest text-slate-400">시야 거리</div>
+          <div className="mb-1 text-10 font-bold tracking-widest text-slate-500 dark:text-slate-400">시야 거리</div>
           <div className="text-base font-black text-slate-800 dark:text-white">{info.distance ?? '-'}</div>
         </div>
       </div>
@@ -263,13 +268,13 @@ function DetailPanel({
         <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">공식 블록 묶음</div>
         <div className="flex flex-wrap gap-1.5">
           {section.officialBlocks.map((block) => (
-            <span key={block} className="rounded-full border px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accent }}>
+            <span key={block} className="rounded-full border px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accentInk }}>
               {block}
             </span>
           ))}
         </div>
         <p className="mt-2 text-12 font-semibold leading-relaxed text-slate-500 dark:text-white">{section.sourceNote}</p>
-        <p className="mt-1 text-11 font-semibold leading-relaxed text-slate-400 dark:text-white">
+        <p className="mt-1 text-11 font-semibold leading-relaxed text-slate-500 dark:text-white">
           {getDaeguTraceMethodLabel(section.traceMethod)} · {getDaeguTraceStatusLabel(section.traceStatus)}
         </p>
         {section.traceStatus === 'NEEDS_OPERATOR_REVIEW' && section.reviewNote && (
@@ -291,8 +296,7 @@ function DetailPanel({
         <button
           type="button"
           onClick={onUpload}
-          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 px-4 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90"
-          style={{ background: accent }}
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 px-4 py-3 text-sm font-bold text-white bg-primary transition-opacity hover:opacity-90"
         >
           시야 사진 올리기
         </button>
@@ -304,7 +308,7 @@ function DetailPanel({
 function InfoTile({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-      <div className="mb-1 text-10 font-bold tracking-widest text-slate-400">{label}</div>
+      <div className="mb-1 text-10 font-bold tracking-widest text-slate-500 dark:text-slate-400">{label}</div>
       <div className="text-base font-black text-slate-800 dark:text-white">{value}</div>
     </div>
   );

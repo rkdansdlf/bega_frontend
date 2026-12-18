@@ -190,6 +190,55 @@ export const JOURNEYS = [
     ],
   },
   {
+    // Wide sweep (docs §12-17): block chips were white on the raw zone fills (red 3.76:1), the count
+    // was slate-400 (2.56:1), and the stadium chip was brand green on the dark finder (2.15:1).
+    name: 'stadium block finder',
+    width: 390,
+    start: '/stadium',
+    steps: [
+      { label: 'pick a block', run: (page) => page.locator('[data-testid="jamsil-seat-block-accessible-first"]').locator('visible=true').first().click() },
+      { label: 'open block search', run: (page) => page.getByRole('button', { name: '잠실 구역 검색 열기' }).locator('visible=true').first().click() },
+    ],
+  },
+  {
+    // Wide sweep (docs §12-17): the submit button was white on the zone color (cyan 2.43:1) and the
+    // character count was slate-400 (2.56:1).
+    name: 'stadium seat view upload',
+    width: 390,
+    start: '/stadium',
+    steps: [
+      { label: 'pick a block', run: (page) => page.locator('[data-testid="jamsil-seat-block-accessible-first"]').locator('visible=true').first().click() },
+      { label: 'open upload', run: (page) => page.getByRole('button', { name: /시야 사진 올리기/ }).locator('visible=true').first().click() },
+    ],
+  },
+  {
+    // Wide sweep (docs §12-17): "적용 중" was brand green on the dark panel (2.63:1).
+    name: 'stadium secondary filter',
+    width: 390,
+    start: '/stadium',
+    steps: [
+      { label: 'expand secondary filters', run: (page) => page.locator('button').filter({ hasText: '등급·위치' }).first().click() },
+      { label: 'apply premium', run: (page) => page.locator('button').filter({ hasText: /^프리미엄/ }).first().click() },
+    ],
+  },
+  {
+    // Docs §12-17: each stadium keeps its own finder and panels. Daegu's finder chips were white on
+    // raw zone orange (2.26-2.80:1) and its meta labels slate-400 (2.45:1). The fixture lists only
+    // Jamsil, so this journey serves Daegu itself.
+    name: 'stadium Daegu block search',
+    width: 390,
+    start: '/stadium/DAEGU',
+    setup: (context) => context.route(/\/api\/stadiums(?:\?|$)/, (route) => route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([{ stadiumId: 'DAEGU', stadiumName: '대구 삼성 라이온즈파크', team: '삼성', lat: 35.841, lng: 128.681, address: '대구광역시 수성구 야구전설로 1', phone: null }]),
+    })),
+    steps: [
+      { label: 'pick a block', run: (page) => page.locator('[role="button"][data-testid*="-seat-block-"]').locator('visible=true').first().click() },
+      { label: 'open block search', run: (page) => page.getByRole('button', { name: /구역 검색 열기/ }).locator('visible=true').first().click() },
+    ],
+  },
+  {
     name: 'mate chat at 200% text',
     width: 320,
     font: 32,

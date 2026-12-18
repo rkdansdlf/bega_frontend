@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { seatAccentInk } from '../stadiumSeatMap/seatMapTheme';
 import {
   GOCHEOK_BLOCKS,
   GOCHEOK_CATEGORIES,
@@ -134,6 +135,7 @@ function DetailPanel({
 
   const cat = GOCHEOK_CATEGORIES[section.category];
   const accent = mode === 'dark' ? cat.dark : cat.light;
+  const accentInk = seatAccentInk(accent, mode);
   const info = GOCHEOK_VIEW_INFO[section.id] ?? GOCHEOK_VIEW_INFO.default;
 
   return (
@@ -148,7 +150,7 @@ function DetailPanel({
           ×
         </button>
         <div className="mb-2 flex flex-wrap gap-2 pr-10">
-          <span className="rounded-full px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}22`, color: accent }}>
+          <span className="rounded-full px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}22`, color: accentInk }}>
             {cat.label} · {section.level}
           </span>
           <span className="rounded-full bg-amber-100 px-2.5 py-1 text-11 font-bold text-amber-800">
@@ -160,15 +162,15 @@ function DetailPanel({
       </div>
       <div className="grid grid-cols-2 gap-2.5 px-5 pb-4">
         <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-          <div className="mb-1 text-10 font-bold tracking-widest text-slate-400">위치</div>
+          <div className="mb-1 text-10 font-bold tracking-widest text-slate-500 dark:text-slate-400">위치</div>
           <div className="text-base font-black text-slate-800 dark:text-white">{getGocheokSideLabel(section.side)}</div>
         </div>
         <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-          <div className="mb-1 text-10 font-bold tracking-widest text-slate-400">팬 구분</div>
+          <div className="mb-1 text-10 font-bold tracking-widest text-slate-500 dark:text-slate-400">팬 구분</div>
           <div className="text-base font-black text-slate-800 dark:text-white">{getGocheokFanRoleLabel(section.fanRole)}</div>
         </div>
         <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-          <div className="mb-1 text-10 font-bold tracking-widest text-slate-400">시야 거리</div>
+          <div className="mb-1 text-10 font-bold tracking-widest text-slate-500 dark:text-slate-400">시야 거리</div>
           <div className="text-base font-black text-slate-800 dark:text-white">{info.distance ?? '-'}</div>
         </div>
       </div>
@@ -176,7 +178,7 @@ function DetailPanel({
         <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">공식 블록 묶음</div>
         <div className="flex flex-wrap gap-1.5">
           {section.officialBlocks.map((block) => (
-            <span key={block} className="rounded-full border px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accent }}>
+            <span key={block} className="rounded-full border px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accentInk }}>
               {block}
             </span>
           ))}
@@ -196,8 +198,7 @@ function DetailPanel({
         <button
           type="button"
           onClick={onUpload}
-          className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 px-4 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90 sm:min-h-9"
-          style={{ background: accent }}
+          className="flex min-h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 px-4 py-3 text-sm font-bold text-white bg-primary transition-opacity hover:opacity-90 sm:min-h-9"
         >
           + 이 구역 시야 사진 올리기
         </button>
@@ -399,7 +400,7 @@ export default function GocheokSeatMap({ stateOverride }: GocheokSeatMapProps = 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {tiles.map((tile) => (
             <div key={tile.label} className="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800">
-              <div className="text-9 font-bold tracking-widest text-slate-400">{tile.label}</div>
+              <div className="text-9 font-bold tracking-widest text-slate-500 dark:text-slate-400">{tile.label}</div>
               <div className="mt-0.5 break-words text-12 font-black text-slate-800 dark:text-white">
                 {formatOperatorGuidanceValue(tile.value)}
               </div>
@@ -421,7 +422,7 @@ export default function GocheokSeatMap({ stateOverride }: GocheokSeatMapProps = 
               data-testid={tile.testId}
               className="rounded-xl border border-slate-100 bg-white p-3 dark:border-slate-700 dark:bg-slate-900"
             >
-              <div className="text-10 font-black tracking-widest text-slate-400">{tile.label}</div>
+              <div className="text-10 font-black tracking-widest text-slate-500 dark:text-slate-400">{tile.label}</div>
               <div className="mt-1 break-words text-12 font-bold leading-relaxed text-slate-700 dark:text-white">
                 {formatOperatorGuidanceValue(tile.value)}
               </div>
@@ -445,8 +446,7 @@ export default function GocheokSeatMap({ stateOverride }: GocheokSeatMapProps = 
           type="button"
           data-testid="gocheok-facility-guide-open"
           onClick={() => handleOpenFacilityGuide(hint.facilityTab)}
-          className="mt-3 flex min-h-11 w-full items-center justify-center rounded-xl border-0 px-4 py-2.5 text-sm font-black text-white transition-opacity hover:opacity-90 sm:min-h-9"
-          style={{ background: accent }}
+          className="mt-3 flex min-h-11 w-full items-center justify-center rounded-xl border-0 px-4 py-2.5 text-sm font-black text-white bg-primary transition-opacity hover:opacity-90 sm:min-h-9"
         >
           시설현황 보기
         </button>
