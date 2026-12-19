@@ -195,6 +195,14 @@ export const useLoginForm = () => {
     }
   };
 
+  // 인증 안내 화면에서 입력한 계정 정보는 유지한 채 로그인 폼으로 돌아간다.
+  const handleReturnFromUnverified = () => {
+    setUnverifiedEmail(null);
+    setResendState('idle');
+    setResendMessage(null);
+    setError(null);
+  };
+
   const togglePasswordVisibility = () => {
     setShowPassword((prev) => !prev);
   };
@@ -213,6 +221,7 @@ export const useLoginForm = () => {
     handleFieldBlur,
     handleRememberEmailChange,
     handleResendVerification,
+    handleReturnFromUnverified,
     handleSubmit,
     togglePasswordVisibility,
   };

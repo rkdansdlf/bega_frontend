@@ -86,22 +86,72 @@ test('login keeps password visibility and saved-email controls mobile-sized and 
   assert.match(html, /for="remember-email"[^>]*min-h-11/);
 });
 
-test('login renders verification resend guidance and status when email is unverified', () => {
+test('login replaces the form with the email-not-verified guidance screen on 403 EMAIL_NOT_VERIFIED', () => {
   const html = renderLogin({
     formData: { email: 'unverified@example.com', password: 'VisualQa1!' },
     fieldErrors: { email: '', password: '' },
     showPassword: false,
     isLoading: false,
-    error: '이메일 인증이 필요합니다.',
+    error: '이메일 인증이 필요합니다. 가입 시 받은 인증 메일의 링크를 열어주세요.',
     unverifiedEmail: 'unverified@example.com',
     resendState: 'sent',
     resendMessage: '인증 메일을 다시 발송했습니다.',
     rememberEmail: false,
   });
 
-  assert.match(html, /data-testid="login-status-panel"/);
+  assert.match(html, /data-testid="login-email-not-verified-panel"/);
+  assert.match(html, /이메일 인증이 필요합니다/);
+  assert.match(html, /data-testid="login-email-not-verified-email"[^>]*>unverified@example\.com</);
+  assert.match(html, /스팸함/);
   assert.match(html, /data-testid="login-resend-verification"/);
   assert.match(html, /인증 메일 다시 보내기/);
   assert.match(html, /data-testid="login-resend-status"/);
   assert.match(html, /인증 메일을 다시 발송했습니다\./);
+  assert.match(html, /data-testid="login-email-not-verified-back"/);
+  // 인증 안내 화면에서는 로그인 폼과 소셜 로그인을 노출하지 않는다.
+  assert.doesNotMatch(html, /data-testid="login-form"/);
+  assert.doesNotMatch(html, /data-testid="login-submit"/);
+  assert.doesNotMatch(html, /data-testid="login-social-group"/);
+});
+
+test('email-not-verified screen disables resend while sending and surfaces resend failures as alerts', () => {
+  const baseState = {
+    formData: { email: 'unverified@example.com', password: 'VisualQa1!' },
+    fieldErrors: { email: '', password: '' },
+    showPassword: false,
+    isLoading: false,
+    error: '이메일 인증이 필요합니다.',
+    unverifiedEmail: 'unverified@example.com',
+    rememberEmail: false,
+  };
+
+  const sendingHtml = renderLogin({ ...baseState, resendState: 'sending' });
+  assert.match(sendingHtml, /disabled=""[^>]*data-testid="login-resend-verification"/);
+  assert.match(sendingHtml, /aria-busy="true"/);
+  assert.match(sendingHtml, /재발송 중/);
+
+  const errorHtml = renderLogin({
+    ...baseState,
+    resendState: 'error',
+    resendMessage: '인증 메일 재발송 요청이 너무 많습니다. 잠시 후 다시 시도해주세요.',
+  });
+  assert.match(errorHtml, /role="alert"[^>]*data-testid="login-resend-status"/);
+  assert.match(errorHtml, /너무 많습니다/);
+  assert.match(errorHtml, /auth-status-panel-error/);
+});
+
+test('login without an unverified email keeps the regular form and error panel', () => {
+  const html = renderLogin({
+    formData: { email: 'user@example.com', password: 'VisualQa1!' },
+    fieldErrors: { email: '', password: '' },
+    showPassword: false,
+    isLoading: false,
+    error: '이메일 또는 비밀번호가 일치하지 않습니다.',
+    rememberEmail: false,
+  });
+
+  assert.match(html, /data-testid="login-form"/);
+  assert.match(html, /data-testid="login-status-panel"/);
+  assert.doesNotMatch(html, /login-email-not-verified-panel/);
+  assert.doesNotMatch(html, /login-resend-verification/);
 });
