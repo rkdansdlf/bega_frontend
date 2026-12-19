@@ -8,6 +8,13 @@ import { useCheerEdit, type CheerEditVisualQaStateOverride } from '../hooks/useC
 import { Button } from './ui/button';
 import { Textarea } from './ui/textarea';
 import { Card } from './ui/card';
+import { useTheme } from '../hooks/useTheme';
+import {
+  DEFAULT_BRAND_COLOR,
+  getDarkModeAccentText,
+  getLightModeAccentText,
+  normalizeHexColor,
+} from '../utils/teamColors';
 import {
   constrainCheerContentInput,
   getCheerContentLength,
@@ -34,6 +41,11 @@ export default function CheerEdit({
   visualQaStateOverride?: CheerEditVisualQaStateOverride;
 }) {
   const navigate = useNavigate();
+  const { resolvedTheme } = useTheme();
+  const teamAccentText = (teamColor?: string | null) => {
+    const normalized = normalizeHexColor(teamColor ?? undefined, DEFAULT_BRAND_COLOR);
+    return resolvedTheme === 'dark' ? getDarkModeAccentText(normalized) : getLightModeAccentText(normalized, '#FFFFFF');
+  };
   const { postId: postIdParam } = useParams();
   const postId = visualQaStateOverride?.postId ?? Number(postIdParam);
   const { userFavoriteTeam } = useAuthProfileSnapshot();
@@ -140,22 +152,14 @@ export default function CheerEdit({
                 <h2 className="mt-6 mb-4 text-gray-900 dark:text-white">수정 권한이 없습니다</h2>
                 <p className="mb-6 text-gray-600 dark:text-white leading-relaxed">
                   이 게시글은{' '}
-                  <span className="font-bold" style={{ color: post.teamColor ?? 'var(--primary)' }}>
-                    {post.team}
+                  {/* Raw team colors miss 4.5:1 on the card (Hanwha orange was 2.88:1), and the bare code read "HH". */}
+                  <span className="font-bold" style={{ color: teamAccentText(post.teamColor) }}>
+                    {getTeamNameById(post.team)}
                   </span>{' '}
                   팀 게시글입니다.
                   <br />
-                  {favoriteTeam ? (
-                    <>
-                      회원님의 응원팀(
-                      <span className="font-bold text-primary">
-                        {getTeamNameById(favoriteTeam)}
-                      </span>
-                      )만 수정이 가능합니다.
-                    </>
-                  ) : (
-                    <>응원 구단을 설정하지 않으셨습니다. 마이페이지에서 응원 구단을 등록한 후 수정할 수 있습니다.</>
-                  )}
+                  {/* Access is post.isOwner alone (useCheerEdit); the old favorite-team wording sent users to set a team that changes nothing. */}
+                  게시글은 작성자만 수정할 수 있습니다.
                 </p>
                 <Button
                   onClick={handleCancel}

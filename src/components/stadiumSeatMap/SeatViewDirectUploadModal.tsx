@@ -347,7 +347,7 @@ export default function SeatViewDirectUploadModal({
           <label className="mt-4 block">
             <div className="mb-1.5 flex items-center justify-between gap-2">
               <span className="text-12 font-black text-slate-700 dark:text-slate-200">한줄평</span>
-              <span className="text-11 font-bold text-slate-400">
+              <span className="text-11 font-bold text-slate-500 dark:text-slate-400">
                 {comment.length}/{MAX_COMMENT_LENGTH}
               </span>
             </div>
@@ -394,8 +394,7 @@ export default function SeatViewDirectUploadModal({
             onClick={handleSubmit}
             disabled={!canSubmit}
             data-testid="seat-view-direct-upload-submit"
-            className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 px-4 text-sm font-black text-white transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:ring-offset-slate-950 sm:w-auto"
-            style={{ background: accentColor }}
+            className="flex h-11 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 px-4 text-sm font-black text-white bg-primary transition hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 dark:focus-visible:ring-offset-slate-950 sm:w-auto"
           >
             {submitting && <Loader2 className="h-4 w-4 animate-spin" />}
             제출

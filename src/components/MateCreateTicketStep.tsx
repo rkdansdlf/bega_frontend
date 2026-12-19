@@ -208,7 +208,7 @@ export default function MateCreateTicketStep({
               });
               goNext();
             }}
-            className="text-body text-gray-300 hover:text-gray-500 transition-colors"
+            className="text-body text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-300 transition-colors"
           >
             (테스트 데이터로 채우기)
           </button>

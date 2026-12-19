@@ -117,9 +117,9 @@ export default function CheerSidebarPanels({
                         <div className="h-4 w-3/5 rounded bg-[var(--cheer-chip-bg)]" />
                     </div>
                 ) : isTeamMetadataError ? (
-                        <div className="mt-3 rounded-xl bg-red-50 px-3 py-3 text-body font-semibold text-[#64748B] dark:bg-secondary/70 dark:text-white">
+                        <div className="mt-3 rounded-xl bg-red-50 px-3 py-3 text-body font-semibold text-slate-600 dark:bg-secondary/70 dark:text-white">
                         <p>팀 요약 정보를 불러오지 못했습니다.</p>
-                        <p className="mt-1 text-body text-slate-500 dark:text-white font-bold">
+                        <p className="mt-1 text-body text-slate-600 dark:text-white font-bold">
                             네트워크 상태를 확인하고 다시 시도해 주세요
                         </p>
                         <button

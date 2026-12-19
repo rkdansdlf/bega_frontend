@@ -469,17 +469,17 @@ export default function OffseasonMovementAdminPanelContent({
             <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
               <p className={adminFieldLabelClassName}>노출 행</p>
               <p className="mt-2 text-2xl font-black tracking-tight text-white">{filteredMovements.length}</p>
-              <p className="mt-1 text-caption text-slate-500">원본 조회 결과 {movements.length}건</p>
+              <p className="mt-1 text-caption text-slate-400">원본 조회 결과 {movements.length}건</p>
             </div>
             <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
               <p className={adminFieldLabelClassName}>요약 입력</p>
               <p className="mt-2 text-2xl font-black tracking-tight text-emerald-300">{summaryCount}</p>
-              <p className="mt-1 text-caption text-slate-500">미입력 {qualityCounts.MISSING_SUMMARY}건</p>
+              <p className="mt-1 text-caption text-slate-400">미입력 {qualityCounts.MISSING_SUMMARY}건</p>
             </div>
             <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
               <p className={adminFieldLabelClassName}>출처 연결</p>
               <p className="mt-2 text-2xl font-black tracking-tight text-sky-300">{sourcedCount}</p>
-              <p className="mt-1 text-caption text-slate-500">미입력 {qualityCounts.MISSING_SOURCE}건</p>
+              <p className="mt-1 text-caption text-slate-400">미입력 {qualityCounts.MISSING_SOURCE}건</p>
             </div>
           </div>
         </div>
@@ -490,14 +490,14 @@ export default function OffseasonMovementAdminPanelContent({
             <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
               <p className="text-caption font-semibold text-slate-200">구조화 상세 입력</p>
               <p className="mt-2 text-2xl font-black text-amber-300">{structuredCount}</p>
-              <p className="mt-1 text-caption text-slate-500">계약 기간, 금액, 옵션, 상대 구단, 반대급부 중 1개 이상</p>
+              <p className="mt-1 text-caption text-slate-400">계약 기간, 금액, 옵션, 상대 구단, 반대급부 중 1개 이상</p>
             </div>
             <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
               <p className="text-caption font-semibold text-slate-200">운영 메모</p>
               <p className="mt-2 text-caption leading-relaxed text-slate-400">
                 `summary`는 표와 카드에 노출되고, `details`는 상세 패널 원문 메모로 사용됩니다.
               </p>
-              <p className="mt-2 text-caption text-slate-500">상세 메모 입력 {detailsCount}건 · 미입력 {qualityCounts.MISSING_DETAILS}건</p>
+              <p className="mt-2 text-caption text-slate-400">상세 메모 입력 {detailsCount}건 · 미입력 {qualityCounts.MISSING_DETAILS}건</p>
             </div>
           </div>
         </div>
@@ -509,7 +509,7 @@ export default function OffseasonMovementAdminPanelContent({
           className="grid min-w-0 grid-cols-1 gap-3 xl:grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))]"
         >
           <div className="relative min-w-0">
-            <AdminSearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+            <AdminSearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <Input
               aria-label="스토브리그 이동 검색"
               data-testid="admin-offseason-search"
@@ -580,7 +580,7 @@ export default function OffseasonMovementAdminPanelContent({
             품질 보기 <span className="font-semibold text-emerald-300">{activeQualityOption.label}</span> 적용 후
             <span className="ml-1 font-semibold text-white">{filteredMovements.length}</span>건 표시
           </p>
-            <p className="mt-1 text-caption text-slate-500">{activeQualityOption.hint}</p>
+            <p className="mt-1 text-caption text-slate-400">{activeQualityOption.hint}</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <Button
@@ -639,7 +639,7 @@ export default function OffseasonMovementAdminPanelContent({
               </Button>
             ))}
           </div>
-          <p className="mt-3 text-caption text-slate-500">
+          <p className="mt-3 text-caption text-slate-400">
             날짜, 구분, 팀 조회로 먼저 범위를 좁힌 뒤 품질 보기로 `요약`, `상세 메모`, `출처`, `구조화 상세` 누락 건만 따로 볼 수 있습니다.
             CSV는 `id`를 채우면 수정, 비워두면 신규 등록으로 처리합니다.
           </p>

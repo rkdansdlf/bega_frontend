@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { SearchIcon } from '../icons/StadiumGuideIcons';
 import type { SeatMapSectionAdapter, SeatMapCategoryMeta } from './seatMapCommonTypes';
 import { STADIUM_SEATMAP_DARK_COLORS } from './seatMapTheme';
+import { getLightModeAccentText } from '../../utils/teamColors';
 
 function normalizeSearchText(value: string): string {
   return value.replace(/\s+/g, '').toLowerCase();
@@ -88,13 +89,14 @@ export function SeatMapSectionFinder<TSection>({
         <div className="flex min-w-0 items-center justify-between gap-3">
           <div className="min-w-0">
             <h3 className="text-sm font-black text-slate-800 dark:text-white" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.text : undefined }}>블록 검색</h3>
-            <p className="mt-0.5 text-11 font-semibold text-slate-400" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.muted : undefined }}>
+            <p className="mt-0.5 text-11 font-semibold text-slate-500" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.muted : undefined }}>
               {visibleBlocks.length}/{blocks.length}개 표시
             </p>
           </div>
           <span
             className="min-w-0 max-w-[50%] shrink-0 truncate rounded-full px-2.5 py-1 text-11 font-black"
-            style={{ background: `${accentColor}1a`, color: accentColor }}
+            // The brand green is the light-mode accent; on the dark finder it was 2.15:1.
+            style={{ background: `${accentColor}1a`, color: isDark ? STADIUM_SEATMAP_DARK_COLORS.accent : accentColor }}
             title={stadiumShortLabel}
           >
             {stadiumShortLabel}
@@ -168,7 +170,9 @@ export function SeatMapSectionFinder<TSection>({
                       <div className="flex min-w-0 max-w-full flex-wrap items-center gap-1.5">
                         <span
                           className="max-w-[50%] shrink-0 truncate whitespace-nowrap rounded-full px-2 py-0.5 text-10 font-black text-white"
-                          style={{ background: accent }}
+                          // Zone fills stay as the map's colors; the chip darkens the same hue until white text reaches 4.5:1
+                          // (raw red was 3.76:1 light, 4.05:1 dark).
+                          style={{ background: getLightModeAccentText(accent, '#FFFFFF') }}
                           title={adapter.getBlock(block)}
                         >
                           {adapter.getBlock(block)}
@@ -177,7 +181,7 @@ export function SeatMapSectionFinder<TSection>({
                           {adapter.getName(block)}
                         </span>
                       </div>
-                      <p className="mt-1 truncate text-11 font-semibold text-slate-500 dark:text-white" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.muted : undefined }}>
+                      <p className="mt-1 truncate text-11 font-semibold text-slate-600 dark:text-white" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.muted : undefined }}>
                         {metadata}
                       </p>
                     </div>

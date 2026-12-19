@@ -60,7 +60,7 @@ export default function ClientErrorAdminDetailRuntime({
                 <AdminBadge className="border-slate-700 bg-slate-800 text-slate-200">{selectedEvent.event.statusGroup}</AdminBadge>
               </div>
               <div className="min-w-0 space-y-2 text-caption text-slate-300 [overflow-wrap:anywhere]">
-                <p className="font-mono text-caption text-slate-500 [overflow-wrap:anywhere]">{selectedEvent.event.eventId}</p>
+                <p className="font-mono text-caption text-slate-400 [overflow-wrap:anywhere]">{selectedEvent.event.eventId}</p>
                 <p>{selectedEvent.event.message}</p>
                 <p>route: {selectedEvent.event.route}</p>
                 <p>endpoint: {selectedEvent.event.endpoint || '-'}</p>
@@ -83,12 +83,12 @@ export default function ClientErrorAdminDetailRuntime({
                     className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/80 p-3 [overflow-wrap:anywhere]"
                   >
                     <p className="text-caption text-slate-100 [overflow-wrap:anywhere]">{item.comment}</p>
-                    <p className="mt-2 text-caption text-slate-500 [overflow-wrap:anywhere]">
+                    <p className="mt-2 text-caption text-slate-400 [overflow-wrap:anywhere]">
                       {item.actionTaken} · {formatDetailedDateTime(item.occurredAt)}
                     </p>
                   </div>
                 )) : (
-                  <div className="rounded-xl border border-dashed border-slate-800 px-3 py-8 text-center text-caption text-slate-500">
+                  <div className="rounded-xl border border-dashed border-slate-800 px-3 py-8 text-center text-caption text-slate-400">
                     연결된 피드백이 없습니다.
                   </div>
                 )}
@@ -137,12 +137,12 @@ export default function ClientErrorAdminDetailRuntime({
                 >
                   <div className="flex min-w-0 flex-wrap items-center gap-2">
                     <AdminBadge className={sourceBadgeClass[item.source]}>{item.source}</AdminBadge>
-                    <span className="text-caption text-slate-500">{formatDetailedDateTime(item.occurredAt)}</span>
+                    <span className="text-caption text-slate-400">{formatDetailedDateTime(item.occurredAt)}</span>
                   </div>
                   <p className="mt-2 min-w-0 text-caption text-slate-100 [overflow-wrap:anywhere]">{item.message}</p>
                 </button>
               )) : (
-                <div className="rounded-xl border border-dashed border-slate-800 px-3 py-8 text-center text-caption text-slate-500">
+                <div className="rounded-xl border border-dashed border-slate-800 px-3 py-8 text-center text-caption text-slate-400">
                   같은 fingerprint의 최근 이벤트가 없습니다.
                 </div>
               )}

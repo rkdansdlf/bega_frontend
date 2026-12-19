@@ -144,7 +144,7 @@ export function UsersAdminPanel({
       <div data-testid="admin-users-panel" className="min-w-0 max-w-full">
         <div className="mb-6">
           <div className="relative max-w-md">
-            <AdminSearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-500" />
+            <AdminSearchIcon className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
             <Input
               aria-label="사용자 검색"
               placeholder="이메일 또는 이름으로 검색..."
@@ -182,7 +182,7 @@ export function UsersAdminPanel({
             data-testid="admin-users-empty"
             role="status"
             aria-live="polite"
-            className="flex min-h-40 flex-col items-center justify-center py-10 text-slate-500"
+            className="flex min-h-40 flex-col items-center justify-center py-10 text-slate-400"
           >
             <AdminUsersIcon className="mb-3 h-12 w-12 opacity-30" />
             유저가 없습니다.
@@ -307,7 +307,7 @@ export function UsersAdminPanel({
                         size="iconTouch"
                         data-testid={`admin-user-delete-${user.id}`}
                         aria-label={`사용자 ${user.name} 삭제`}
-                        className="min-h-11 min-w-11 rounded-lg text-slate-500 transition-colors duration-150 hover:bg-red-500/10 hover:text-red-400"
+                        className="min-h-11 min-w-11 rounded-lg text-slate-400 transition-colors duration-150 hover:bg-red-500/10 hover:text-red-400"
                         onFocus={(event) => revealAdminUserControlFocus(event.currentTarget)}
                         disabled={isAdminUserDeletionBlocked(user.id, user.role, currentUserId)}
                         title={isAdminUserDeletionBlocked(user.id, user.role, currentUserId)

@@ -241,12 +241,12 @@ export function AdminCoachAutoBriefOpsPanel({
           </div>
           <p
             data-testid="admin-ai-auto-brief-gate-explanation"
-            className="mt-2 text-caption text-slate-500 lg:pr-23"
+            className="mt-2 text-caption text-slate-400 lg:pr-23"
           >
             AI ops health 응답이 계산한 기본 운영 gate 결과입니다. wrapper와 admin 패널이 같은 threshold와 verdict를 공유합니다.
           </p>
           {gate && (
-            <p className="mt-2 text-caption text-slate-500">
+            <p className="mt-2 text-caption text-slate-400">
               insufficient ratio {gate.insufficient_ratio.toFixed(3)} · selected minimum {gate.thresholds.min_selected_targets}
             </p>
           )}
@@ -282,28 +282,28 @@ export function AdminCoachAutoBriefOpsPanel({
           style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 12rem), 1fr))' }}
         >
           <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/70 p-[clamp(12px,3vw,16px)]">
-            <p className="min-w-0 break-normal text-caption uppercase tracking-wide text-slate-500">{summaryLabels.unresolved}</p>
+            <p className="min-w-0 break-normal text-caption uppercase tracking-wide text-slate-400">{summaryLabels.unresolved}</p>
             <p data-testid="admin-ai-auto-brief-count-unresolved" className="mt-3 min-w-0 break-all text-2xl font-semibold text-amber-200">
               {formatCount(summary?.unresolved_count)}
             </p>
-            <p className="mt-2 min-w-0 text-caption text-slate-500 [overflow-wrap:anywhere]">
+            <p className="mt-2 min-w-0 text-caption text-slate-400 [overflow-wrap:anywhere]">
               selected <span data-testid="admin-ai-auto-brief-count-selected">{formatCount(summary?.selected_target_count)}</span>
             </p>
           </div>
           <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/70 p-[clamp(12px,3vw,16px)]">
-            <p className="min-w-0 break-normal text-caption uppercase tracking-wide text-slate-500">{summaryLabels.failedLocked}</p>
+            <p className="min-w-0 break-normal text-caption uppercase tracking-wide text-slate-400">{summaryLabels.failedLocked}</p>
             <p data-testid="admin-ai-auto-brief-count-failed-locked" className="mt-3 min-w-0 break-all text-2xl font-semibold text-red-200">{formatCount(failedLockedCount)}</p>
-            <p className="mt-2 min-w-0 text-caption text-slate-500 [overflow-wrap:anywhere]">운영 재예열 필요</p>
+            <p className="mt-2 min-w-0 text-caption text-slate-400 [overflow-wrap:anywhere]">운영 재예열 필요</p>
           </div>
           <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/70 p-[clamp(12px,3vw,16px)]">
-            <p className="min-w-0 break-normal text-caption uppercase tracking-wide text-slate-500">{summaryLabels.pendingWait}</p>
+            <p className="min-w-0 break-normal text-caption uppercase tracking-wide text-slate-400">{summaryLabels.pendingWait}</p>
             <p data-testid="admin-ai-auto-brief-count-pending-wait" className="mt-3 min-w-0 break-all text-2xl font-semibold text-amber-200">{formatCount(pendingWaitCount)}</p>
-            <p className="mt-2 min-w-0 text-caption text-slate-500 [overflow-wrap:anywhere]">대기/재확인 상태</p>
+            <p className="mt-2 min-w-0 text-caption text-slate-400 [overflow-wrap:anywhere]">대기/재확인 상태</p>
           </div>
           <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/70 p-[clamp(12px,3vw,16px)]">
-            <p className="min-w-0 break-normal text-caption uppercase tracking-wide text-slate-500">{summaryLabels.insufficient}</p>
+            <p className="min-w-0 break-normal text-caption uppercase tracking-wide text-slate-400">{summaryLabels.insufficient}</p>
             <p data-testid="admin-ai-auto-brief-count-insufficient" className="mt-3 min-w-0 break-all text-2xl font-semibold text-red-200">{formatCount(insufficientCount)}</p>
-            <p className="mt-2 min-w-0 text-caption text-slate-500 [overflow-wrap:anywhere]">근거 부족 브리핑</p>
+            <p className="mt-2 min-w-0 text-caption text-slate-400 [overflow-wrap:anywhere]">근거 부족 브리핑</p>
           </div>
         </div>
 
@@ -315,7 +315,7 @@ export function AdminCoachAutoBriefOpsPanel({
             <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
                 <h4 className="font-semibold text-white">권장 prewarm 명령</h4>
-                <p className="mt-1 text-caption text-slate-500">
+                <p className="mt-1 text-caption text-slate-400">
                   unresolved 우선 예열용 기본 명령입니다.
                 </p>
               </div>
@@ -339,7 +339,7 @@ export function AdminCoachAutoBriefOpsPanel({
             </pre>
             <p
               data-testid="admin-ai-auto-brief-runbook-row"
-              className="mt-3 min-w-0 overflow-hidden text-caption text-slate-500"
+              className="mt-3 min-w-0 overflow-hidden text-caption text-slate-400"
             >
               runbook: <span data-testid="admin-ai-auto-brief-runbook" className="block max-w-full break-all font-mono text-slate-300">{health?.runbook_path ?? 'task/operations/coach-auto-brief-prewarm-runbook.md'}</span>
             </p>
@@ -368,7 +368,7 @@ export function AdminCoachAutoBriefOpsPanel({
                 </div>
               </div>
             ) : (
-              <p className="mt-4 text-caption text-slate-500">
+              <p className="mt-4 text-caption text-slate-400">
                 저장된 auto_brief report가 아직 없습니다.
               </p>
             )}
@@ -399,7 +399,7 @@ export function AdminCoachAutoBriefOpsPanel({
                     <AdminBadge className={qualityTone(item.data_quality)}>
                       {item.data_quality}
                     </AdminBadge>
-                    <span className="text-caption text-slate-500">
+                    <span className="text-caption text-slate-400">
                       {item.game_date} {item.away_team_id}@{item.home_team_id}
                     </span>
                   </div>
@@ -409,7 +409,7 @@ export function AdminCoachAutoBriefOpsPanel({
                   <p className="mt-2 text-caption text-slate-400">
                     {item.reason ?? '상세 사유 없음'} · {item.stage_label} · {item.game_status_bucket}
                   </p>
-                  <p className="mt-2 break-all font-mono text-caption text-slate-500">
+                  <p className="mt-2 break-all font-mono text-caption text-slate-400">
                     {item.cache_key}
                   </p>
                 </div>

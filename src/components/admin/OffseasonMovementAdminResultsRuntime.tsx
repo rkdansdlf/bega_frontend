@@ -146,7 +146,7 @@ export default function OffseasonMovementAdminResultsRuntime({
                   <p key={message} title={message} className="line-clamp-2 [overflow-wrap:anywhere]">{message}</p>
                 ))}
                 {csvReport.errors.length > 5 && (
-                <p className="text-caption text-slate-500">추가 실패 {csvReport.errors.length - 5}건은 같은 파일을 수정한 뒤 다시 업로드하면 됩니다.</p>
+                <p className="text-caption text-slate-400">추가 실패 {csvReport.errors.length - 5}건은 같은 파일을 수정한 뒤 다시 업로드하면 됩니다.</p>
                 )}
               </div>
             </div>
@@ -168,7 +168,7 @@ export default function OffseasonMovementAdminResultsRuntime({
         <div
           data-testid="admin-offseason-empty-results"
           role="status"
-          className="max-w-full rounded-2xl border border-slate-800 px-4 py-16 text-center text-slate-500 [overflow-wrap:anywhere]"
+          className="max-w-full rounded-2xl border border-slate-800 px-4 py-16 text-center text-slate-400 [overflow-wrap:anywhere]"
         >
           <AdminCalendarIcon className="mx-auto mb-3 h-12 w-12 opacity-30" />
           {movements.length === 0
@@ -212,7 +212,7 @@ export default function OffseasonMovementAdminResultsRuntime({
                         <TeamLogo team={TEAM_DATA[movement.teamCode]?.name || movement.teamCode} size={24} />
                         <div className="min-w-0">
                           <p title={TEAM_DATA[movement.teamCode]?.fullName || movement.teamCode} className="truncate text-caption font-semibold text-slate-100">{TEAM_DATA[movement.teamCode]?.fullName || movement.teamCode}</p>
-                          <p title={movement.teamCode} className="truncate text-caption text-slate-500">{movement.teamCode}</p>
+                          <p title={movement.teamCode} className="truncate text-caption text-slate-400">{movement.teamCode}</p>
                         </div>
                       </div>
                     </TableCell>
@@ -241,14 +241,14 @@ export default function OffseasonMovementAdminResultsRuntime({
                           )}
                         </div>
                         {movement.details?.trim() && movement.summary?.trim() && movement.details !== movement.summary && (
-                        <p title={movement.details} className="line-clamp-1 text-caption text-slate-500 [overflow-wrap:anywhere]">{movement.details}</p>
+                        <p title={movement.details} className="line-clamp-1 text-caption text-slate-400 [overflow-wrap:anywhere]">{movement.details}</p>
                         )}
                       </div>
                     </TableCell>
                     <TableCell className="w-[140px] max-w-[140px]">
                       <div className="space-y-1 text-caption">
                         <p title={movement.contractValue || '-'} className="truncate font-semibold text-emerald-300">{movement.contractValue || '-'}</p>
-                        <p title={movement.contractTerm || movement.optionDetails || '-'} className="truncate text-slate-500">{movement.contractTerm || movement.optionDetails || '-'}</p>
+                        <p title={movement.contractTerm || movement.optionDetails || '-'} className="truncate text-slate-400">{movement.contractTerm || movement.optionDetails || '-'}</p>
                       </div>
                     </TableCell>
                     <TableCell className="w-[140px] max-w-[140px]">
@@ -268,7 +268,7 @@ export default function OffseasonMovementAdminResultsRuntime({
                             원문
                           </a>
                         ) : (
-                        <p className="text-caption text-slate-500">링크 없음</p>
+                        <p className="text-caption text-slate-400">링크 없음</p>
                         )}
                       </div>
                     </TableCell>

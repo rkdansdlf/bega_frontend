@@ -14110,6 +14110,26 @@
       "reason": "Fixed px on purpose: matches the mobile px caps of OffSeasonList.tsx so the route fallback has the same layout as the page it stands in for; the rem token doubles at 200% root text (offseason-list-state-visual, 2026-12-17). Replace only with a px-based token.",
       "owner": "frontend/design-system",
       "sourceCount": 2
+    },
+    {
+      "file": "src/components/Navbar.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "pt-[7.4375px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: dock items are top-aligned so icons and first label lines share one line when some labels wrap at 200% text (320-390px). 7.4375px equals the old centring offset in the 50px item at normal text, so the dock is pixel-identical there. Found by the click sweep 2026-12-18. Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/PublicNavbar.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "pt-[7.4375px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: dock items are top-aligned so icons and first label lines share one line when some labels wrap at 200% text (320-390px). 7.4375px equals the old centring offset in the 50px item at normal text, so the dock is pixel-identical there. Found by the click sweep 2026-12-18. Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
     }
   ],
   "sourceSummary": {

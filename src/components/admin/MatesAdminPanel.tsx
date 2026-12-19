@@ -59,7 +59,7 @@ export function MatesAdminPanel({ mates, loading = false, error = null, handleDe
             data-testid="admin-mates-empty"
             role="status"
             aria-live="polite"
-            className="flex min-h-40 flex-col items-center justify-center py-10 text-slate-500"
+            className="flex min-h-40 flex-col items-center justify-center py-10 text-slate-400"
           >
             <AdminCalendarIcon className="mb-3 h-12 w-12 opacity-30" />
             메이트 모임이 없습니다.
@@ -110,7 +110,7 @@ export function MatesAdminPanel({ mates, loading = false, error = null, handleDe
                       size="iconTouch"
                       data-testid={`admin-mate-delete-${mate.id}`}
                       aria-label={`메이트 모임 ${mate.id} 삭제`}
-                      className="min-h-11 min-w-11 rounded-lg text-slate-500 transition-colors duration-150 hover:bg-red-500/10 hover:text-red-400"
+                      className="min-h-11 min-w-11 rounded-lg text-slate-400 transition-colors duration-150 hover:bg-red-500/10 hover:text-red-400"
                       onClick={() => setPendingDeleteMate(mate)}
                     >
                       <AdminTrashIcon className="w-4 h-4" />

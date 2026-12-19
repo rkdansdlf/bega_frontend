@@ -37,7 +37,9 @@
  *                     toolbar sit on one line (bottom edges within 3px of the
  *                     row's median) — e.g. a raised centre button whose label
  *                     drops below the other tab labels. When labels wrapped
- *                     to different line counts, their centres are compared.
+ *                     to different line counts, the row may share either its
+ *                     first line (top-aligned stacks) or its centre line,
+ *                     and icons above such labels still share one line.
  *   overlay-leak      After an overlay closes, scroll lock and backdrops are gone
  *                     (evaluated by the journey runner via `scrollLockState`).
  */
@@ -324,11 +326,20 @@ export function designIntegrityProbe(options = {}) {
       let last = null;
       for (let n = walker.nextNode(); n; n = walker.nextNode()) if (n.textContent.trim()) last = n;
       if (!last) return null;
-      const range = document.createRange(); range.selectNodeContents(last);
-      const r = range.getBoundingClientRect();
-      if (!(r.height > 0)) return null;
-      const lines = new Set([...range.getClientRects()].filter((q) => q.height > 0).map((q) => Math.round(q.top))).size;
-      return { top: r.top, bottom: r.bottom, lines };
+      // The label is the block that holds the last text: a wrapped label may be split into
+      // one inline span per word, and only all of them together give its first line.
+      let block = last.parentElement;
+      while (block !== item && block.parentElement && getComputedStyle(block).display.startsWith('inline')) block = block.parentElement;
+      const rects = [];
+      const words = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
+      for (let n = words.nextNode(); n; n = words.nextNode()) {
+        if (!n.textContent.trim()) continue;
+        const range = document.createRange(); range.selectNodeContents(n);
+        rects.push(...[...range.getClientRects()].filter((q) => q.height > 0));
+      }
+      if (!rects.length) return null;
+      const lines = new Set(rects.map((q) => Math.round(q.top))).size;
+      return { top: Math.min(...rects.map((q) => q.top)), bottom: Math.max(...rects.map((q) => q.bottom)), lines };
     };
     for (const row of document.querySelectorAll('nav, [role="tablist"], [role="toolbar"]')) {
       if (!isRendered(row)) continue;
@@ -341,15 +352,37 @@ export function designIntegrityProbe(options = {}) {
       const top = Math.max(...items.map((it) => it.box.top));
       const bottom = Math.min(...items.map((it) => it.box.bottom));
       if (bottom <= top) continue;
-      // Labels that wrapped to different line counts cannot share a bottom edge;
-      // centred tabs then share a centre line, so compare centres instead.
+      // Labels that wrapped to different line counts cannot share a bottom edge.
+      // The row then lines up either on the first line (top-aligned stacks, e.g.
+      // the mobile dock) or on the centre (centred tabs); either one passes.
       const mixedLines = new Set(items.map((it) => it.label.lines)).size > 1;
-      const edge = (it) => (mixedLines ? (it.label.top + it.label.bottom) / 2 : it.label.bottom);
-      const edges = items.map(edge).sort((a, b) => a - b);
-      const median = edges[Math.floor(edges.length / 2)];
-      for (const it of items) {
-        const delta = edge(it) - median;
+      const medianOf = (edge) => { const v = items.map(edge).sort((a, b) => a - b); return v[Math.floor(v.length / 2)]; };
+      const lines = mixedLines
+        ? [(it) => it.label.top, (it) => (it.label.top + it.label.bottom) / 2]
+        : [(it) => it.label.bottom];
+      const offsets = lines.map((edge) => { const median = medianOf(edge); return items.map((it) => edge(it) - median); });
+      const best = offsets.reduce((a, b) => (Math.max(...a.map(Math.abs)) <= Math.max(...b.map(Math.abs)) ? a : b));
+      for (const [index, it] of items.entries()) {
+        const delta = best[index];
         if (Math.abs(delta) > 3) add('row-alignment', it.el, `label sits ${delta.toFixed(1)}px off its row's label line`);
+      }
+      // Icon-over-label items that centre their stack keep the label centres level when one label
+      // wraps, but the icons above them drop out of line. Only checked when labels wrapped
+      // differently, so an intentionally raised button in a one-line row is left alone.
+      if (mixedLines) {
+        const iconOf = (el) => [...el.querySelectorAll('svg, img')].find((icon) => {
+          const r = icon.getBoundingClientRect();
+          return r.width >= 12 && r.height >= 12 && getComputedStyle(icon).position !== 'absolute';
+        });
+        const icons = items.map((it) => iconOf(it.el)?.getBoundingClientRect());
+        if (icons.every(Boolean)) {
+          const tops = icons.map((r) => r.top).sort((a, b) => a - b);
+          const median = tops[Math.floor(tops.length / 2)];
+          for (const [index, it] of items.entries()) {
+            const delta = icons[index].top - median;
+            if (Math.abs(delta) > 3) add('row-alignment', it.el, `icon sits ${delta.toFixed(1)}px off its row's icon line`);
+          }
+        }
       }
     }
   }

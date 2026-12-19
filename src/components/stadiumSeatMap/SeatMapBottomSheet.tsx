@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 
 import { MapPinIcon, XIcon } from '../icons/StadiumGuideIcons';
 import SeatViewGallery from '../SeatViewGallery';
@@ -10,7 +11,7 @@ import type {
   SeatMapSearchAction,
   SeatMapThemeMode,
 } from './seatMapCommonTypes';
-import { STADIUM_SEATMAP_DARK_COLORS } from './seatMapTheme';
+import { STADIUM_SEATMAP_DARK_COLORS, seatAccentFill, seatAccentInk } from './seatMapTheme';
 
 type Snap = 'peek' | 'half' | 'full';
 
@@ -111,11 +112,21 @@ export function SeatMapBottomSheet<TSection>({
     dark: '#94a3b8',
   };
   const accent = mode === 'dark' ? category.dark : category.light;
+  const accentFill = seatAccentFill(accent);
+  const accentInk = seatAccentInk(accent, mode);
   const accessibilityNote = adapter.getAccessibilityNote?.(section);
   const uploadDisabled = Boolean(isUploadDisabled?.(section));
   const blockLabel = copy?.blockLabel ?? '블록';
 
   return (
+    <>
+    {/* The sheet is fixed over the page's bottom half and the page can still scroll under it, so the
+        footer links ended up behind it at every scroll position. Reserve the sheet's height after the
+        page content while it is open. */}
+    {typeof document !== 'undefined' && createPortal(
+      <div aria-hidden="true" data-testid={testId ? `${testId}-scroll-space` : undefined} style={{ height: heights[snap], flexShrink: 0 }} />,
+      document.body,
+    )}
     <div
       data-testid={testId}
       data-snap={snap}
@@ -148,7 +159,7 @@ export function SeatMapBottomSheet<TSection>({
       <div className="flex shrink-0 items-center gap-3 px-4 pb-3">
         <div
           className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xs font-black text-white"
-          style={{ backgroundColor: accent }}
+          style={{ backgroundColor: accentFill }}
         >
           {adapter.getOfficialBlocks(section)[0] ?? adapter.getBlock(section)}
         </div>
@@ -165,7 +176,7 @@ export function SeatMapBottomSheet<TSection>({
             aria-label={searchAction.ariaLabel ?? '구역 검색'}
             onClick={searchAction.onClick}
             className="min-h-11 shrink-0 cursor-pointer rounded-lg border px-2.5 py-2 text-11 font-black transition-opacity hover:opacity-85"
-            style={{ background: `${accent}12`, borderColor: `${accent}44`, color: accent }}
+            style={{ background: `${accent}12`, borderColor: `${accent}44`, color: accentInk }}
           >
             {searchAction.label ?? '구역 검색'}
           </button>
@@ -190,7 +201,7 @@ export function SeatMapBottomSheet<TSection>({
         style={{ opacity: snap === 'peek' ? 0 : 1, transition: 'opacity 0.2s' }}
       >
         <div className="mb-4 flex flex-wrap gap-1.5">
-          <span className="rounded-full px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}22`, color: accent }}>
+          <span className="rounded-full px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}22`, color: accentInk }}>
             {category.label} · {adapter.getLevel(section)}
           </span>
           <span
@@ -204,23 +215,23 @@ export function SeatMapBottomSheet<TSection>({
           </span>
         </div>
 
-        {extraMeta?.(section, accent)}
+        {extraMeta?.(section, accentInk)}
 
         <div className="mb-4 grid grid-cols-2 gap-2">
           <div className="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800" style={{ backgroundColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.surface : undefined }}>
-            <div className="text-9 font-bold tracking-widest text-slate-400" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.muted : undefined }}>{blockLabel}</div>
+            <div className="text-9 font-bold tracking-widest text-slate-500" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.muted : undefined }}>{blockLabel}</div>
             <div className="mt-0.5 text-sm font-black text-slate-800 dark:text-white" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.text : undefined }}>{adapter.getBlock(section)}</div>
           </div>
           <div className="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800" style={{ backgroundColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.surface : undefined }}>
-            <div className="text-9 font-bold tracking-widest text-slate-400" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.muted : undefined }}>위치</div>
+            <div className="text-9 font-bold tracking-widest text-slate-500" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.muted : undefined }}>위치</div>
             <div className="mt-0.5 text-sm font-black text-slate-800 dark:text-white" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.text : undefined }}>{adapter.getSideLabel(section)}</div>
           </div>
           <div className="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800" style={{ backgroundColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.surface : undefined }}>
-            <div className="text-9 font-bold tracking-widest text-slate-400" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.muted : undefined }}>팬 구분</div>
+            <div className="text-9 font-bold tracking-widest text-slate-500" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.muted : undefined }}>팬 구분</div>
             <div className="mt-0.5 text-sm font-black text-slate-800 dark:text-white" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.text : undefined }}>{adapter.getFanRoleLabel(section)}</div>
           </div>
           <div className="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800" style={{ backgroundColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.surface : undefined }}>
-            <div className="text-9 font-bold tracking-widest text-slate-400" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.muted : undefined }}>시야 거리</div>
+            <div className="text-9 font-bold tracking-widest text-slate-500" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.muted : undefined }}>시야 거리</div>
             <div className="mt-0.5 text-sm font-black text-slate-800 dark:text-white" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.text : undefined }}>{adapter.getDistance?.(section) ?? '-'}</div>
           </div>
         </div>
@@ -234,7 +245,7 @@ export function SeatMapBottomSheet<TSection>({
               <span
                 key={block}
                 className="rounded-full border px-2.5 py-1 text-11 font-bold"
-                style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accent }}
+                style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accentInk }}
               >
                 {block}
               </span>
@@ -279,12 +290,13 @@ export function SeatMapBottomSheet<TSection>({
           data-testid={testId ? `${testId}-upload` : undefined}
           onClick={onUpload}
           disabled={uploadDisabled}
-          className="w-full cursor-pointer rounded-xl border-0 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-60"
-          style={{ background: uploadDisabled ? '#94a3b8' : accent }}
+          className="w-full cursor-pointer rounded-xl border-0 py-3 text-sm font-bold text-white disabled:cursor-not-allowed disabled:opacity-60 bg-primary"
+          style={uploadDisabled ? { background: '#94a3b8' } : undefined}
         >
           {getUploadLabel?.(section) ?? copy?.uploadLabel ?? '+ 시야 사진 올리기'}
         </button>
       </div>
     </div>
+    </>
   );
 }

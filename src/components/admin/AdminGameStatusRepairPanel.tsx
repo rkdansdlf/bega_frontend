@@ -272,7 +272,7 @@ const formatSavedAtLabel = (value: string | null) => {
 
 function MismatchReasons({ reasons }: { reasons: string[] }) {
   if (reasons.length === 0) {
-    return <span className="text-slate-500">-</span>;
+    return <span className="text-slate-400">-</span>;
   }
 
   return (
@@ -406,7 +406,7 @@ function MismatchDateSuggestionCard({
       {artifactSummary && (
         <p
           data-testid={`admin-game-status-suggestion-artifacts-${recommendation.gameDate}`}
-          className="mt-1 text-13 text-slate-500"
+          className="mt-1 text-13 text-slate-400"
         >
           산출물: {artifactSummary}
         </p>
@@ -446,7 +446,7 @@ function CleanupArtifactPaths({
       <p className={adminFieldLabelClassName}>자동 산출물</p>
       {artifacts.summaryJson && (
         <div className="space-y-1">
-          <p className="text-12 text-slate-500">summary</p>
+          <p className="text-12 text-slate-400">summary</p>
           <div className="flex flex-wrap items-center gap-2">
             <code
               data-testid={`${testIdPrefix}-summary-path`}
@@ -469,7 +469,7 @@ function CleanupArtifactPaths({
       )}
       {artifacts.handoffMd && (
         <div className="space-y-1">
-          <p className="text-12 text-slate-500">handoff</p>
+          <p className="text-12 text-slate-400">handoff</p>
           <div className="flex flex-wrap items-center gap-2">
             <code
               data-testid={`${testIdPrefix}-handoff-path`}
@@ -492,7 +492,7 @@ function CleanupArtifactPaths({
       )}
       {closureCommand && (
         <div className="space-y-1">
-          <p className="text-12 text-slate-500">closure rerun</p>
+          <p className="text-12 text-slate-400">closure rerun</p>
           <div className="flex min-w-0 flex-col items-stretch gap-2 sm:flex-row sm:items-center">
             <code
               data-testid={`${testIdPrefix}-closure-command`}
@@ -515,7 +515,7 @@ function CleanupArtifactPaths({
       )}
       {trackerSyncCommand && (
         <div className="space-y-1">
-          <p className="text-12 text-slate-500">closure + tracker sync</p>
+          <p className="text-12 text-slate-400">closure + tracker sync</p>
           <div className="flex min-w-0 flex-col items-stretch gap-2 sm:flex-row sm:items-center">
             <code
               data-testid={`${testIdPrefix}-tracker-sync-command`}
@@ -576,7 +576,7 @@ function CleanupClosureStatus({
       {closureSync.comparedAt && (
         <p
           data-testid={`${testIdPrefix}-compared-at`}
-          className="text-12 text-slate-500"
+          className="text-12 text-slate-400"
         >
           비교 시각: {closureSync.comparedAt}
         </p>
@@ -1308,7 +1308,7 @@ export function AdminGameStatusRepairPanel({
               </p>
             )}
             {currentRangeCleanupTracker?.gameIds.length ? (
-              <p className="mt-2 text-13 text-slate-500">
+              <p className="mt-2 text-13 text-slate-400">
                 추적 대상: {currentRangeCleanupTracker.gameIds.join(', ')}
               </p>
             ) : null}
@@ -1427,7 +1427,7 @@ export function AdminGameStatusRepairPanel({
               >
                 초기화
               </Button>
-              <span className="text-13 text-slate-500">
+              <span className="text-13 text-slate-400">
                 마지막 저장: <span data-testid="admin-game-status-ticket-saved-at" className="text-slate-300">{formatSavedAtLabel(cleanupSavedAt)}</span>
               </span>
             </div>
@@ -1545,7 +1545,7 @@ export function AdminGameStatusRepairPanel({
                           <span className="text-13 text-slate-400">담당: {record.assignee}</span>
                         )}
                       </div>
-                      <p className="text-13 text-slate-500">
+                      <p className="text-13 text-slate-400">
                         마지막 저장: {formatSavedAtLabel(record.updatedAt)}
                       </p>
                       {record.gameIds.length > 0 && (

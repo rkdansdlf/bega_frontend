@@ -83,7 +83,7 @@ export default function EmbeddedPost({ post, onClick, className, linkedContentVa
                             height={24}
                         />
                     ) : (
-                        <div className="h-full w-full flex items-center justify-center text-body font-semibold text-slate-500 dark:text-white">
+                        <div className="h-full w-full flex items-center justify-center text-body font-semibold text-slate-600 dark:text-white">
                             {post.author?.slice(0, 1) || '?'}
                         </div>
                     )}
@@ -92,7 +92,7 @@ export default function EmbeddedPost({ post, onClick, className, linkedContentVa
                     <span className="font-semibold text-gray-900 dark:text-white truncate">
                         {post.author}
                     </span>
-                    <span className="text-gray-500 dark:text-white truncate">
+                    <span className="text-gray-600 dark:text-white truncate">
                         {post.authorHandle} · {formatTimeAgo(post.createdAt)}
                     </span>
                     {post.postType === 'NOTICE' ? (

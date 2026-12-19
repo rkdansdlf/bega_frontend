@@ -19,6 +19,7 @@ import {
   AUDIT_USER, AUTHED_ROUTES, LOGGED_OUT_ROUTES, PUBLIC_ROUTES,
   installOfflineBoundary, loadPlaywright, settle, stubApi,
 } from './reflow-320-audit.mjs';
+import { findFixture } from './reflow-320-fixtures.mjs';
 import { designIntegrityProbe, evaluateOverlayLeak, scrollLockState } from './lib/design-integrity-probe.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -85,6 +86,168 @@ export const JOURNEYS = [
     width: 390,
     start: '/mypage',
     steps: [{ label: 'open settings', run: (page) => page.locator('button, [role="tab"]').filter({ hasText: /^설정$/ }).first().click() }],
+  },
+  {
+    // The audit's route pass covers 16px text only. At 390px with 200% text some dock labels wrap to
+    // two lines, and centred dock items left the one-line icons 12.5px lower (docs §12-13).
+    name: 'home dock at 200% text on a phone',
+    width: 390,
+    font: 32,
+    start: '/home',
+    steps: [{ label: 'open public menu', run: (page) => page.locator('[aria-label="응원석"]').first().hover() }],
+  },
+  {
+    // The manual match form (shown when the match list is empty or fails) grew past the screen at
+    // 320px/200%: its grid had an implicit auto column, sized by the longest <option> (docs §12-14).
+    // The dev-only fixture button fills the ticket step so "다음" reaches the match step.
+    name: 'mate create manual match at 200% text',
+    width: 320,
+    font: 32,
+    start: '/mate/create',
+    steps: [
+      { label: 'fill ticket fixture', run: (page) => page.locator('button').filter({ hasText: '(테스트 데이터로 채우기)' }).first().click() },
+      { label: 'next to match step', run: (page) => page.locator('button').filter({ hasText: /^다음/ }).first().click() },
+    ],
+  },
+  {
+    // The dialog renders in a portal outside the dark-only admin console: its panel stayed bg-white
+    // under dark inputs and slate-400 labels (2.56:1), and its submit was off-palette emerald (docs §12-14).
+    name: 'admin stove league add dialog',
+    width: 390,
+    start: '/admin',
+    steps: [
+      { label: 'open stove league', run: (page) => page.locator('button, [role="tab"]').filter({ hasText: '스토브리그' }).first().click() },
+      { label: 'open add dialog', run: (page) => page.locator('button').filter({ hasText: '이동 추가' }).first().click() },
+    ],
+  },
+  {
+    // Quoting a cheer shows the original as an embedded card; its avatar initial and handle were
+    // below 4.5:1 on the card's hover background (docs §12-14).
+    name: 'cheer quote preview',
+    width: 390,
+    start: '/profile/@testuser',
+    steps: [
+      { label: 'open repost menu', run: (page) => page.locator('[aria-label^="리포스트 (현재"]').first().click() },
+      { label: 'choose quote', run: (page) => page.locator('button, [role="menuitem"]').filter({ hasText: '인용하기' }).first().click() },
+    ],
+  },
+  {
+    // Dark sweep (docs §12-15): the match step's hint was gray-500 on the black dark page (4.34:1).
+    name: 'mate create match step on a phone',
+    width: 390,
+    start: '/mate/create',
+    steps: [
+      { label: 'fill ticket fixture', run: (page) => page.locator('button').filter({ hasText: '(테스트 데이터로 채우기)' }).first().click() },
+      { label: 'next to match step', run: (page) => page.locator('button').filter({ hasText: /^다음/ }).first().click() },
+    ],
+  },
+  {
+    // Dark sweep (docs §12-15): the dark-only admin console used slate-500 for captions, which is
+    // 3.1-4.2:1 on every slate-800..950 surface. The AI ops empty state shows after a refresh.
+    name: 'admin AI ops empty state',
+    width: 1280,
+    start: '/admin',
+    steps: [
+      { label: 'open AI ops', run: (page) => page.locator('button, [role="tab"]').filter({ hasText: 'AI 운영' }).first().click() },
+      { label: 'refresh status', run: (page) => page.locator('[aria-label="운영 상태 새로고침"]').first().click() },
+    ],
+  },
+  {
+    // Dark sweep (docs §12-15): the active emoji category was text-primary on primary/20 (3.86:1).
+    name: 'cheer comment emoji picker',
+    width: 1280,
+    start: '/profile/@testuser',
+    steps: [
+      { label: 'open comments', run: (page) => page.locator('[aria-label^="댓글 "][aria-label$="개"]').first().click() },
+      { label: 'open emoji picker', run: (page) => page.locator('[aria-label="이모지 선택"]').first().click() },
+    ],
+  },
+  {
+    // Light sweep (docs §12-16): the team error card was slate-500 on red-50 (4.35:1).
+    name: 'cheer sidebar team error',
+    width: 1280,
+    start: '/cheer',
+    setup: (context) => context.route(/\/api\/franchises(?:\/|\?|$)/, (route) => route.fulfill({ status: 503, contentType: 'application/json', body: '{"success":false}' })),
+    steps: [
+      { label: 'team error card', run: (page) => page.locator('[data-testid="cheer-sidebar-team-retry"]').first().waitFor({ timeout: 15000 }) },
+    ],
+  },
+  {
+    // Docs §12-15: the no-permission card showed the bare team code in raw Hanwha orange (2.88:1).
+    // The post is served as someone else's so the card renders.
+    name: 'cheer edit without permission',
+    width: 1280,
+    start: '/cheer/edit/1',
+    setup: (context) => context.route(/\/api\/cheer\/posts\/1(?:\?|$)/, (route) => (route.request().method() === 'GET'
+      ? route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: JSON.stringify({ ...findFixture(route.request().url()).body(route.request().url(), {}), isOwner: false }),
+      })
+      : route.fallback())),
+    steps: [
+      { label: 'no-permission card', run: (page) => page.getByText('수정 권한이 없습니다').first().waitFor({ timeout: 15000 }) },
+    ],
+  },
+  {
+    // Wide sweep (docs §12-17): block chips were white on the raw zone fills (red 3.76:1), the count
+    // was slate-400 (2.56:1), and the stadium chip was brand green on the dark finder (2.15:1).
+    name: 'stadium block finder',
+    width: 390,
+    start: '/stadium',
+    steps: [
+      { label: 'pick a block', run: (page) => page.locator('[data-testid="jamsil-seat-block-accessible-first"]').locator('visible=true').first().click() },
+      { label: 'open block search', run: (page) => page.getByRole('button', { name: '잠실 구역 검색 열기' }).locator('visible=true').first().click() },
+    ],
+  },
+  {
+    // Wide sweep (docs §12-17): the submit button was white on the zone color (cyan 2.43:1) and the
+    // character count was slate-400 (2.56:1).
+    name: 'stadium seat view upload',
+    width: 390,
+    start: '/stadium',
+    steps: [
+      { label: 'pick a block', run: (page) => page.locator('[data-testid="jamsil-seat-block-accessible-first"]').locator('visible=true').first().click() },
+      { label: 'open upload', run: (page) => page.getByRole('button', { name: /시야 사진 올리기/ }).locator('visible=true').first().click() },
+    ],
+  },
+  {
+    // Wide sweep (docs §12-17): "적용 중" was brand green on the dark panel (2.63:1).
+    name: 'stadium secondary filter',
+    width: 390,
+    start: '/stadium',
+    steps: [
+      { label: 'expand secondary filters', run: (page) => page.locator('button').filter({ hasText: '등급·위치' }).first().click() },
+      { label: 'apply premium', run: (page) => page.locator('button').filter({ hasText: /^프리미엄/ }).first().click() },
+    ],
+  },
+  {
+    // Docs §12-17: each stadium keeps its own finder and panels. Daegu's finder chips were white on
+    // raw zone orange (2.26-2.80:1) and its meta labels slate-400 (2.45:1). The fixture lists only
+    // Jamsil, so this journey serves Daegu itself.
+    name: 'stadium Daegu block search',
+    width: 390,
+    start: '/stadium/DAEGU',
+    setup: (context) => context.route(/\/api\/stadiums(?:\?|$)/, (route) => route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify([{ stadiumId: 'DAEGU', stadiumName: '대구 삼성 라이온즈파크', team: '삼성', lat: 35.841, lng: 128.681, address: '대구광역시 수성구 야구전설로 1', phone: null }]),
+    })),
+    steps: [
+      { label: 'pick a block', run: (page) => page.locator('[role="button"][data-testid*="-seat-block-"]').locator('visible=true').first().click() },
+      { label: 'open block search', run: (page) => page.getByRole('button', { name: /구역 검색 열기/ }).locator('visible=true').first().click() },
+    ],
+  },
+  {
+    // Desktop wide sweep (docs §12-18): right-aligned at sm+, the write dialog's emoji picker grew past
+    // the dialog's left edge and its first two columns were clipped.
+    name: 'cheer write emoji picker on desktop',
+    width: 1280,
+    start: '/cheer/write',
+    steps: [
+      { label: 'open emoji picker', run: (page) => page.locator('[aria-label="이모지 선택"]').first().click() },
+      { label: 'reaction emojis', run: (page) => page.locator('[aria-label="이모지 선택기"] button').filter({ hasText: '반응' }).first().click() },
+    ],
   },
   {
     name: 'mate chat at 200% text',
@@ -219,6 +382,8 @@ export const runDesignIntegrityAudit = async ({
         const page = await newPage(browser, { baseUrl, width: journey.width, theme, authed: true });
         const meta = { route: `journey:${journey.name}`, width: journey.width, theme };
         try {
+          // Optional: a journey can replace API responses (an error state, another author's post) before it loads.
+          if (journey.setup) await journey.setup(page.context());
           await page.goto(new URL(journey.start, baseUrl).toString(), { waitUntil: 'commit' });
           await settle(page);
           await waitForTransientLoading(page);

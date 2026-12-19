@@ -499,10 +499,13 @@ export function CheerWriteModalContent({
                                             <SmileIcon className="w-5 h-5" />
                                         </button>
                                         {showEmojiPicker && (
-                                            <div className="absolute top-full left-0 z-50 mt-2 sm:left-auto sm:right-0">
+                                            <div className="absolute top-full left-0 z-50 mt-2">
+                                                {/* The emoji button sits at the toolbar's left edge: right-aligned at sm+ the picker grew past
+                                                    the dialog's left edge and its first two columns were clipped; 400px also ran past the bottom. */}
                                                 <LazyEmojiPicker
                                                     isDarkMode={isDarkMode}
                                                     onEmojiSelect={handleEmojiSelect}
+                                                    height={320}
                                                 />
                                             </div>
                                         )}
