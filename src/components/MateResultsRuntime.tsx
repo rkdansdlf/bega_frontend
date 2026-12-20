@@ -91,7 +91,7 @@ function MateResultsRuntime({
     return (
       <div
         data-testid="mate-empty-state"
-        className="rounded-3xl border border-gray-200/80 bg-gradient-to-br from-white via-white to-primary/5 px-5 py-16 text-center shadow-sm dark:border-white/15 dark:from-[hsl(var(--surface-raised))] dark:via-[hsl(var(--surface-raised))] dark:to-primary/10"
+        className="rounded-3xl border border-gray-200/80 bg-white px-5 py-16 text-center shadow-sm dark:border-white/15 dark:bg-[hsl(var(--surface-raised))]"
       >
         <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary shadow-sm">
           <MateUsersIcon className="h-7 w-7" />

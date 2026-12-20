@@ -299,15 +299,45 @@ jobs:
       # Specs that silently rotted outside CI (docs/design-integrity-escape-analysis.md §10-4).
       # cypress/included on the host network with the app font mounted; see the script header.
       run_script: |
-        scripts/ci-cypress-included.sh 5176 cypress/e2e/mobile-dock-word-wrap.cy.ts,cypress/e2e/screen-type-regression.cy.ts,cypress/e2e/cheer-bookmarks-visual-acceptance.cy.ts,cypress/e2e/prediction-coach-visual.cy.ts,cypress/e2e/mate-visual.cy.ts,cypress/e2e/auth-secondary-pages-visual-acceptance.cy.ts,cypress/e2e/design-responsive-regression.cy.ts
+        scripts/ci-cypress-included.sh 5176 cypress/e2e/mobile-dock-word-wrap.cy.ts,cypress/e2e/screen-type-regression.cy.ts,cypress/e2e/cheer-bookmarks-visual-acceptance.cy.ts,cypress/e2e/prediction-coach-visual.cy.ts,cypress/e2e/mate-visual.cy.ts,cypress/e2e/auth-secondary-pages-visual-acceptance.cy.ts,cypress/e2e/design-responsive-regression.cy.ts,cypress/e2e/offseason-home-state-visual.cy.ts,cypress/e2e/offseason-list-state-visual.cy.ts
         # logout-revocation requires an isolated frontend on 5177 whose API proxy reaches nothing.
         VITE_SITE_URL=http://127.0.0.1:5177 VITE_PROXY_TARGET=http://127.0.0.1:9 \
           scripts/ci-cypress-included.sh 5177 cypress/e2e/logout-revocation.cy.ts
       summary_script: |
         echo "### Screen Regression E2E" >> "${GITHUB_STEP_SUMMARY}"
-        echo "- mobile-dock-word-wrap, screen-type-regression, cheer-bookmarks-visual-acceptance, prediction-coach-visual, mate-visual, auth-secondary-pages-visual-acceptance, design-responsive-regression, logout-revocation" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- mobile-dock-word-wrap, screen-type-regression, cheer-bookmarks-visual-acceptance, prediction-coach-visual, mate-visual, auth-secondary-pages-visual-acceptance, design-responsive-regression, offseason-home-state-visual, offseason-list-state-visual, logout-revocation" >> "${GITHUB_STEP_SUMMARY}"
         echo "- Electron in cypress/included with Pretendard mounted (real Korean glyph widths)" >> "${GITHUB_STEP_SUMMARY}"
       artifact_name: frontend-screen-regression-e2e-artifacts
+      artifact_paths: |
+        cypress/screenshots/**
+
+  responsive-e2e:
+    # Additional responsive specs not already covered by screen-regression-e2e (docs/design-integrity-escape-analysis.md §12-11).
+    needs: detect-changes
+    uses: ./.github/workflows/_frontend-node-suite.yml
+    permissions:
+      contents: read
+    with:
+      timeout_minutes: 35
+      env_exports: |
+        VITE_SITE_URL=http://127.0.0.1:5176
+        VITE_API_BASE_URL=/api
+        VITE_MATE_REQUIRE_SOCIAL_VERIFICATION=false
+        VITE_GA4_MEASUREMENT_ID=G-CI00000000
+        VITE_GOOGLE_SITE_VERIFICATION=ciGoogleVerificationToken2026
+        VITE_NAVER_SITE_VERIFICATION=ciNaverVerificationToken2026
+        VITE_KAKAO_MAP_KEY=ciKakaoMapKey
+      run_script: |
+        npm run test:e2e:rescue -- --spec cypress/e2e/home-secondary-responsive.cy.ts
+        # This spec blocks every non-/home, non-API, non-asset request, so dev-server source modules cannot load: run it on a build.
+        # Docker reaches the host as host.docker.internal, so preview listens on all interfaces like the dev server above.
+        VITE_SITE_URL=http://127.0.0.1:4173 VITE_ENABLE_CLOUDFLARE_PLUGIN=false npx vite build
+        CYPRESS_BASE_URL=http://127.0.0.1:4173 VITE_ENABLE_CLOUDFLARE_PLUGIN=false npx start-server-and-test "npx vite preview --host 0.0.0.0 --port 4173 --strictPort" http://127.0.0.1:4173/home "node scripts/test-e2e.mjs --no-server --docker --spec cypress/e2e/home-guest-states-design.cy.ts"
+      summary_script: |
+        echo "### Frontend Responsive E2E Guard" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Dev server: home-secondary-responsive" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Production preview: home-guest-states-design" >> "${GITHUB_STEP_SUMMARY}"
+      artifact_name: frontend-responsive-e2e-artifacts
       artifact_paths: |
         cypress/screenshots/**
 

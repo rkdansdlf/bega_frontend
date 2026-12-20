@@ -419,12 +419,12 @@ export default function CoachBriefingContentCardRuntime({
 
       <Card
         data-testid="coach-briefing-card"
-        className="relative mb-6 overflow-hidden rounded-20 border border-gray-200 bg-white text-gray-900 shadow-xl dark:border-border dark:bg-card dark:text-white"
+        className="relative mb-6 overflow-hidden rounded-20 border border-gray-200 bg-white text-gray-900 shadow-sm dark:border-border dark:bg-card dark:text-white"
       >
         {/* ── HEAD BAR ─────────────────────────────────────────── */}
-        <div className="flex flex-wrap items-center gap-2.5 border-b border-gray-100 bg-gradient-to-b from-[#fafffd] to-white px-4 py-3 sm:flex-nowrap sm:px-5 dark:border-border dark:from-emerald-950/10 dark:to-transparent">
-          <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-10 bg-gradient-to-br from-[#2d5f4f] to-[#173b34] shadow-sm">
-            <PredictionSparklesIcon className="h-[14px] w-[14px] text-emerald-100" />
+        <div className="flex flex-wrap items-center gap-2.5 border-b border-gray-100 px-4 py-3 sm:flex-nowrap sm:px-5 dark:border-border">
+          <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-10 bg-[#2d5f4f]">
+            <PredictionZapIcon aria-hidden="true" className="h-[14px] w-[14px] text-emerald-100" />
           </div>
           <span className="min-w-0 break-words text-15 font-bold tracking-tight text-gray-800 dark:text-white">
             AI 코치 경기 예측
@@ -629,7 +629,7 @@ export default function CoachBriefingContentCardRuntime({
                 {[0, 150, 300].map((delay) => (
                   <span
                     key={delay}
-                    className="inline-block h-1.5 w-1.5 rounded-full bg-white animate-bounce"
+                    className="inline-block h-1.5 w-1.5 rounded-full bg-white animate-bounce motion-reduce:animate-none"
                     style={{ animationDelay: `${delay}ms` }}
                   />
                 ))}

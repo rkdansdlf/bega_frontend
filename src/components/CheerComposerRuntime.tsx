@@ -663,12 +663,12 @@ export default function CheerComposerRuntime({
                             value={composerContent}
                             onChange={(event: ChangeEvent<HTMLTextAreaElement>) => setComposerContent(event.target.value)}
                         />
-                        <div className="mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--cheer-line-10)] pt-2">
+                        <div className="relative mt-2 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--cheer-line-10)] pt-2">
                             <div className="flex min-w-0 items-center gap-2 text-[#536471] dark:text-white">
                                 <button
                                     type="button"
                                     data-testid="cheer-composer-attach"
-                                    className={`group relative flex h-11 w-11 items-center justify-center rounded-full transition-colors ${composerFiles.length >= 10
+                                    className={`group flex h-11 w-11 items-center justify-center rounded-full transition-colors ${composerFiles.length >= 10
                                         ? 'cursor-not-allowed opacity-50'
                                         : 'hover:bg-slate-100 dark:hover:bg-input/50'
                                         }`}
@@ -677,7 +677,7 @@ export default function CheerComposerRuntime({
                                     disabled={composerFiles.length >= 10}
                                 >
                                     <CheerComposerImagePlusIcon className="h-5 w-5" />
-                                    <span className="absolute bottom-full left-1/2 mb-1 hidden -translate-x-1/2 whitespace-nowrap rounded bg-slate-800 px-2 py-1 text-body text-white shadow-lg group-hover:block dark:bg-secondary">
+                                    <span className="absolute bottom-full left-0 mb-1 hidden w-max max-w-full whitespace-normal break-keep rounded bg-slate-800 px-2 py-1 text-left text-body text-white shadow-lg group-hover:block dark:bg-secondary">
                                         최대 10장, 각 5MB 이하
                                     </span>
                                 </button>

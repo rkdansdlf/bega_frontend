@@ -395,7 +395,7 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
 
     let confirmMessage = '파티를 삭제하시겠습니까?\n\n';
     if (pendingCount > 0) {
-      confirmMessage += `⚠️ 대기 중인 신청 ${pendingCount}건도 함께 삭제됩니다.`;
+      confirmMessage += `대기 중인 신청 ${pendingCount}건도 함께 삭제됩니다.`;
     } else {
       confirmMessage += '이 작업은 되돌릴 수 없습니다.';
     }
@@ -521,10 +521,7 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
         />
         <div className="relative z-10 mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
           <Card className={`p-6 ${mateSectionCardClass}`}>
-            <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-500 dark:text-white">
-              Access
-            </p>
-            <h1 className="mt-2 text-2xl font-black text-gray-900 dark:text-white">호스트 전용 관리 화면</h1>
+            <h1 className="text-2xl font-black text-gray-900 dark:text-white">호스트 전용 관리 화면</h1>
             <p className="mt-3 text-body leading-6 text-gray-600 dark:text-white">
               신청 검토, 승인, 후속 진행은 호스트만 처리할 수 있습니다. 상세페이지로 돌아가 현재 파티 상태를 확인하세요.
             </p>

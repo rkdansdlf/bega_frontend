@@ -833,7 +833,7 @@ describe('Mate Visual QA', () => {
     cy.wait('@getMateManageParty');
     cy.wait(['@getMateManagePendingApplications', '@getMateManageApprovedApplications', '@getMateManageRejectedApplications']);
     assertViewport(1440, 900);
-    cy.contains('Host Control').should('be.visible');
+    cy.contains('h1', '파티 관리').should('be.visible');
     cy.contains('응답 필요').should('be.visible');
     assertNoHorizontalOverflow();
     captureViewport('mate-visual-manage-desktop-dark');
@@ -845,7 +845,7 @@ describe('Mate Visual QA', () => {
     cy.wait('@getMateManageParty');
     cy.wait(['@getMateManagePendingApplications', '@getMateManageApprovedApplications', '@getMateManageRejectedApplications']);
     assertViewport(390, 844);
-    cy.contains('Host Control').should('be.visible');
+    cy.contains('h1', '파티 관리').should('be.visible');
     cy.contains('응답 필요').should('be.visible');
     assertNoHorizontalOverflow();
     captureViewport('mate-visual-manage-mobile-light');

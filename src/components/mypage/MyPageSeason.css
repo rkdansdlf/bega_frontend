@@ -12,6 +12,7 @@
   --mp-fg: #0f172a;
   --mp-fg-soft: #334155;
   --mp-fg-muted: #64748b; /* slate-400 was 2.6:1 on the white card (design-integrity text-contrast) */
+  --mp-fg-muted-strong: #586679;
   --mp-fg-dim: #64748b;
   --mp-accent: #2d5f4f;
   --mp-accent-hover: #244c40;
@@ -278,7 +279,14 @@
 
 .mypage-card-screen {
   display: grid;
+  /* An implicit auto track grows to its widest child; at 200% text the settings form then ran
+     past the card and was clipped. Same rule as .mypage-account-settings. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
+}
+
+.mypage-card-screen > * {
+  min-width: 0;
 }
 
 .mypage-card-screen-title {
@@ -487,6 +495,20 @@
   transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease;
 }
 
+@media (max-width: 767px) {
+  /* Three tabs need 344px; a 320-390px phone has 258-328px. With a hidden scrollbar the last tab
+     ("차단 관리") was cut off with no hint, so on phones the tabs share the row and wrap at word breaks. */
+  .mypage-settings-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 6px;
+    gap: 4px;
+    white-space: normal;
+    word-break: keep-all;
+    text-align: center;
+  }
+}
+
 .mypage-settings-tab:hover {
   background: var(--mp-accent-dim);
   color: var(--mp-accent);
@@ -546,7 +568,6 @@
   .mypage-blocked-identity {
     width: 100%;
     flex-direction: column;
-    align-items: flex-start;
     margin-right: 0;
   }
 
@@ -665,7 +686,6 @@
   .mypage-profile-header-panel {
     flex-wrap: wrap;
     flex-direction: row;
-    align-items: flex-start;
     justify-content: space-between;
   }
 
@@ -780,6 +800,7 @@
   --mp-fg: #0f172a;
   --mp-fg-soft: #334155;
   --mp-fg-muted: #64748b;
+  --mp-fg-muted-strong: #586679;
   --mp-fg-dim: #64748b;
   --mp-accent: #2d5f4f;
   --mp-accent-hover: #244c40;
@@ -835,6 +856,7 @@
   --mp-fg: #f8fafc;
   --mp-fg-soft: #e2e8f0;
   --mp-fg-muted: #94a3b8;
+  --mp-fg-muted-strong: #94a3b8;
   --mp-fg-dim: #cbd5e1;
   --mp-accent: #8fd2b9;
   --mp-accent-hover: #a6dcc8;
@@ -2133,7 +2155,8 @@ button.mypage-season-cell:focus-visible {
 
 .mypage-season-badge-desc {
   max-width: 104px;
-  color: var(--mp-fg-muted);
+  /* --mp-fg-muted is 4.20:1 on the badge tile; this shade reaches 4.5:1 there and on white. */
+  color: var(--mp-fg-muted-strong);
   font-size: 11px;
   line-height: 1.35;
   word-break: keep-all;
@@ -2273,7 +2296,6 @@ button.mypage-season-cell:focus-visible {
   }
 
   .mypage-season-id-copy {
-    align-items: flex-start;
   }
 
   .mypage-season-counters {
@@ -2324,7 +2346,6 @@ button.mypage-season-cell:focus-visible {
   }
 
   .mypage-season-head {
-    align-items: flex-start;
     flex-wrap: wrap;
   }
 
@@ -2409,7 +2430,6 @@ button.mypage-season-cell:focus-visible {
   }
 
   .mypage-season-heat-head {
-    align-items: flex-start;
     flex-direction: column;
     gap: 3px;
   }
@@ -2544,7 +2564,6 @@ button.mypage-season-cell:focus-visible {
   }
 
   .mypage-season-mate-top {
-    align-items: flex-start;
     flex-direction: column;
     gap: 8px;
   }

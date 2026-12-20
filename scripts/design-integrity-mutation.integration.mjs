@@ -79,6 +79,15 @@ export const MUTATIONS = [
     apply: `document.querySelector('[data-testid="cheer-bottom-nav-write"] span').style.marginTop = '0px';` },
   { name: 'one cheer feed tab label pushed down', route: '/cheer', width: 1280, rule: 'row-alignment',
     apply: `const b = document.querySelector('[data-testid="cheer-tab-following"]'); b.style.alignItems = 'flex-end'; b.style.paddingBottom = '2px'; b.style.minHeight = '60px';` },
+  { name: 'wrapped cheer feed tab label pushed to the bottom of its tab', route: '/cheer', width: 1280, rule: 'row-alignment',
+    apply: `const tabs = [...document.querySelector('[data-testid="cheer-tab-following"]').parentElement.children]; tabs.forEach((t) => { t.style.display = 'inline-flex'; t.style.alignItems = 'center'; t.style.minHeight = '72px'; }); const b = document.querySelector('[data-testid="cheer-tab-following"]'); b.style.whiteSpace = 'normal'; b.style.maxWidth = '2.5em'; b.style.minHeight = '120px'; b.style.alignItems = 'flex-end';` },
+
+  // tab-clipped
+  { name: 'home season tabs forced into one scrolling row at normal text', route: '/home', width: 390, rule: 'tab-clipped',
+    apply: `const t = document.querySelector('[role="tablist"][aria-label="경기 구분 선택"]'); t.style.display = 'flex'; t.style.overflowX = 'auto'; t.querySelectorAll('[role="tab"]').forEach((tab) => { tab.style.flex = '0 0 auto'; tab.style.minWidth = '12rem'; });` },
+
+  { name: 'home season tab list wider than its card at normal text', route: '/home', width: 390, rule: 'tab-clipped',
+    apply: `const t = document.querySelector('[role="tablist"][aria-label="경기 구분 선택"]'); t.style.setProperty('width', 'calc(100% + 32px)', 'important'); t.style.setProperty('max-width', 'none', 'important'); t.style.setProperty('flex', 'none', 'important');` },
 
   // overlay-leak (journey-level)
   { name: 'drawer closes but leaves body scroll-locked', route: '/home', width: 390, rule: 'overlay-leak', overlay: true,
@@ -91,6 +100,8 @@ export const MUTATIONS = [
 
 /** Changes that are not defects: the gate must stay quiet. */
 export const BENIGN = [
+  { name: 'home season tabs get tighter padding but all stay in view', route: '/home', width: 390,
+    apply: `document.querySelectorAll('[role="tablist"][aria-label="경기 구분 선택"] [role="tab"]').forEach((tab) => { tab.style.paddingInline = '4px'; });` },
   { name: 'CTA recoloured to another brand token', route: '/this-route-does-not-exist', width: 1280,
     apply: `document.querySelector('[data-testid="not-found-home"]').style.backgroundColor = 'rgb(var(--brand-primary-hover))';` },
   { name: 'button made taller but still centred', route: '/this-route-does-not-exist', width: 390,
@@ -103,6 +114,8 @@ export const BENIGN = [
     apply: `const b = [...document.querySelectorAll('[data-testid="cheer-post-card"] span')].find((el) => el.textContent.trim() === '응원' && el.getBoundingClientRect().width > 0); b.style.backgroundColor = '#e0f2fe'; b.style.color = '#0c4a6e';` },
   { name: 'all cheer dock labels shifted together', route: '/cheer', width: 390,
     apply: `document.querySelectorAll('nav [data-mobile-chrome-label]').forEach((el) => { el.style.transform = 'translateY(2px)'; el.style.position = 'relative'; el.style.top = '1px'; });` },
+  { name: 'one centred cheer feed tab label wraps onto more lines', route: '/cheer', width: 1280,
+    apply: `const tabs = [...document.querySelector('[data-testid="cheer-tab-following"]').parentElement.children]; tabs.forEach((t) => { t.style.display = 'inline-flex'; t.style.alignItems = 'center'; t.style.minHeight = '72px'; }); const b = document.querySelector('[data-testid="cheer-tab-following"]'); b.style.whiteSpace = 'normal'; b.style.maxWidth = '2.5em';` },
   { name: 'modal dialog over the page', route: '/this-route-does-not-exist', width: 390,
     apply: `const d = document.createElement('div'); d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80'; document.body.appendChild(d);` },
 ];

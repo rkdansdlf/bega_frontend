@@ -4,7 +4,7 @@ describe('Home clean-guest manual/error/empty presentation', () => {
     for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
         it(`${width}px / ${font}px / ${theme}`, () => {
             const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
-            expect(new URL(origin).hostname).to.equal('127.0.0.1');
+            expect(['127.0.0.1', 'localhost', 'host.docker.internal']).to.include(new URL(origin).hostname);
             const panel = '[data-testid="home-match-priority-panel"]', recovery = '[data-testid="home-global-recovery"]';
             const date = '2099-06-01';
             let phase: 'manual' | 'failure' | 'empty' = 'manual', release!: () => void, foreignBlocked = 0, authReads = 0;

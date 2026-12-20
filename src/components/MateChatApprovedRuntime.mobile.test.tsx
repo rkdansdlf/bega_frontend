@@ -45,7 +45,7 @@ test('approved chat resolved view preserves dark navigation contrast and unbroke
     readFile(conversationSourceUrl, 'utf8'),
   ]);
 
-  assert.match(viewSource, /className="mb-2 -ml-2[^"\n]*dark:text-white/);
+  assert.match(viewSource, /className="mb-2 -ml-\[8px\][^"\n]*dark:text-white/);
   assert.match(conversationSource, /'flex min-w-0 w-full'/);
   assert.match(conversationSource, /'flex min-w-0 max-w-\[84%\] flex-col/);
   assert.match(conversationSource, /'min-w-0 max-w-full rounded-3xl/);
