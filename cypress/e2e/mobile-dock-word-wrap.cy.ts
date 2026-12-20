@@ -10,10 +10,7 @@ const compoundLabelParts: Record<string, readonly [string, string]> = {
   전력분석실: ['전력', '분석실'],
   같이가요: ['같이', '가요'],
 };
-// One route per dock variant. Defect injection (docs/design-integrity-escape-analysis.md §8-4)
-// found that /stadium and /mypage never caught a dock defect that /home and /mate/create missed:
-// the dock is the same component on every route. The navigation test below still starts on
-// /mypage and lands on /stadium.
+// One route per global dock variant. Stadium and Mate creation use page-specific controls.
 const navbarVariants = [
   {
     id: 'public',
@@ -28,7 +25,7 @@ const navbarVariants = [
     authenticated: true,
     dockTestId: 'auth-mobile-bottom-nav',
     routes: [
-      { id: 'mate-create', path: '/mate/create' },
+      { id: 'mypage', path: '/mypage' },
     ],
   },
 ] as const;
@@ -334,8 +331,11 @@ describe('Mobile dock word wrapping and reachability', () => {
         .should('have.attr', 'aria-label', '구장가이드')
         .click();
       cy.location('pathname').should('equal', '/stadium');
-      cy.get(`[data-testid="public-mobile-bottom-nav"] [data-testid="public-navbar-bottom-stadium"]`)
-        .should('have.attr', 'aria-current', 'page');
+      cy.get('[data-testid="stadium-mobile-bottom-nav"]').should('be.visible').within(() => {
+        cy.get('button[aria-label="구장 변경"]').should('be.visible');
+        cy.get('button[aria-label="좌석 안내"]').should('be.visible');
+      });
+      cy.get('[data-mobile-global-nav]').should('not.exist');
     });
   }
 });

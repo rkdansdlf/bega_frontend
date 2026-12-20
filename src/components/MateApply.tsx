@@ -682,7 +682,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
             <p className={mateMetaLabelClass}>
               {summaryAmountLabel}
             </p>
-            <p className="mt-1 min-w-0 break-all text-lg font-black text-primary">
+            <p className="mt-1 min-w-0 break-all text-lg font-black text-primary dark:text-primary-light">
               {primaryAmount.toLocaleString()}원
             </p>
             {!isSelling && !isSubmitReady && (

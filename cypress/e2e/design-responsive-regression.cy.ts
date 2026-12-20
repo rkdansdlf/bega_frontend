@@ -375,7 +375,10 @@ describe('Approved Home and Stadium responsive regressions', () => {
             cy.document().then((document) => {
               document.documentElement.style.fontSize = `${16 * rootTextScale / 100}px`;
             });
-            cy.get('[data-testid="public-mobile-bottom-nav"]').should('be.visible');
+            const dockSelector = route === 'Home'
+              ? '[data-testid="public-mobile-bottom-nav"]'
+              : '[data-testid="stadium-mobile-bottom-nav"]';
+            cy.get(dockSelector).should('be.visible');
             cy.window().then((win) => {
               win.scrollTo({ top: win.document.documentElement.scrollHeight, behavior: 'instant' });
             });
@@ -385,7 +388,7 @@ describe('Approved Home and Stadium responsive regressions', () => {
             });
             cy.wait(100);
             cy.window().then((win) => {
-              const dock = win.document.querySelector<HTMLElement>('[data-testid="public-mobile-bottom-nav"]');
+              const dock = win.document.querySelector<HTMLElement>(dockSelector);
               const main = win.document.querySelector('main');
               expect(dock, 'visible fixed mobile dock').not.to.equal(null);
               expect(main, `${route} main content`).not.to.equal(null);

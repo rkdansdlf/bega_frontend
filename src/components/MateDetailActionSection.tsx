@@ -12,6 +12,7 @@ import {
 import {
   MateDetailClockIcon as MateClockIcon,
   MateDetailShareIcon as MateShareIcon,
+  MateDetailUsersIcon as MateUsersIcon,
 } from './icons/MateDetailIcons';
 import { buildMateShareActions } from './cheer/CheerLinkedEntryActions';
 import { mateMobileBarClass } from '../utils/mateFlowUi';
@@ -308,9 +309,10 @@ export default function MateDetailActionSection({
                 aria-controls="mate-detail-action-sheet"
                 ref={primaryTriggerRef}
                 variant={primaryMobileAction.key === 'manage' || primaryMobileAction.key === 'apply' || primaryMobileAction.key === 'chat' ? 'default' : (primaryMobileAction.variant ?? 'outline')}
-                className={`min-h-11 min-w-0 whitespace-normal rounded-18 px-2 py-2 text-13 font-black [overflow-wrap:anywhere] focus-visible:ring-2 active:scale-[0.98] motion-reduce:transform-none ${primaryMobileAction.disabled ? 'bg-gray-300 text-gray-500 dark:bg-secondary/80 dark:text-white' : getMobileActionClass(primaryMobileAction.key)}`}
+                className={`min-h-11 min-w-0 flex-col gap-0.5 whitespace-normal rounded-18 px-2 py-1 text-11 font-black leading-none [overflow-wrap:anywhere] focus-visible:ring-2 active:scale-[0.98] motion-reduce:transform-none ${primaryMobileAction.disabled ? 'bg-gray-300 text-gray-500 dark:bg-secondary/80 dark:text-white' : getMobileActionClass(primaryMobileAction.key)}`}
               >
-                {getActionLabel(primaryMobileAction)}
+                <MateUsersIcon aria-hidden="true" className="size-5 shrink-0" />
+                <span>{getActionLabel(primaryMobileAction)}</span>
               </Button>
             ) : (
               <Button type="button" variant="outline" onClick={onBrowsePartyList} className="min-h-11 rounded-18">
