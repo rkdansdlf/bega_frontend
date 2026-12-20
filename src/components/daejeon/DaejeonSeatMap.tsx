@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { seatAccentInk } from '../stadiumSeatMap/seatMapTheme';
 import {
   ArrowSquareOutIcon as ExternalLink,
   BookOpenIcon as BookOpen,
@@ -185,7 +186,7 @@ function ZoomControls({
 function InfoTile({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-      <div className="mb-1 text-10 font-bold tracking-widest text-slate-400">{label}</div>
+      <div className="mb-1 text-10 font-bold tracking-widest text-slate-500 dark:text-slate-400">{label}</div>
       <div className="text-base font-black text-slate-800 dark:text-white">{value}</div>
     </div>
   );
@@ -291,7 +292,7 @@ function SectionFinder({
           >
             <div>검색어와 선택한 필터에 맞는 구역이 없습니다</div>
             {hasSearch && (
-              <div className="mt-1 text-11 font-semibold text-slate-400 dark:text-white">
+              <div className="mt-1 text-11 font-semibold text-slate-500 dark:text-white">
                 검색어: {searchTerm.trim()}
               </div>
             )}
@@ -299,12 +300,13 @@ function SectionFinder({
         ) : (
           sectionGroups.map((sectionGroup) => (
             <div key={sectionGroup.key} className="space-y-1.5">
-              <div className="sticky top-0 z-10 rounded-lg bg-slate-100 px-2.5 py-1.5 text-10 font-black text-slate-500 dark:bg-slate-800 dark:text-white">
+              <div className="sticky top-0 z-10 rounded-lg bg-slate-100 px-2.5 py-1.5 text-10 font-black text-slate-600 dark:bg-slate-800 dark:text-white">
                 {sectionGroup.label} · {sectionGroup.blocks.length}개 블록
               </div>
               {sectionGroup.blocks.map((block) => {
                 const cat = DAEJEON_CATEGORIES[block.category];
                 const accent = mode === 'dark' ? cat.dark : cat.light;
+                const accentInk = seatAccentInk(accent, mode);
                 const isActive = selected?.id === block.id;
                 const isPendingReview = block.traceStatus === 'NEEDS_OPERATOR_REVIEW';
 
@@ -331,7 +333,7 @@ function SectionFinder({
                     <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: accent }} />
                     <span className="min-w-0 flex-1">
                       <span className="block truncate text-sm font-black text-slate-800 dark:text-white">{block.name}</span>
-                      <span className="block truncate text-11 font-semibold text-slate-500 dark:text-white">
+                      <span className="block truncate text-11 font-semibold text-slate-600 dark:text-white">
                         {block.blockCode} · {cat.label} · {getDaejeonSideLabel(block.side)}
                       </span>
                       {isPendingReview && (
@@ -377,6 +379,7 @@ function DetailPanel({
 
   const cat = DAEJEON_CATEGORIES[section.category];
   const accent = mode === 'dark' ? cat.dark : cat.light;
+  const accentInk = seatAccentInk(accent, mode);
   const info = getDaejeonViewInfo(section);
   const zoneLabel = getDaejeonZoneGroupLabel(section.zoneGroup);
   const coverage = findDaejeonSectionCoverageByBlock(section.id);
@@ -395,7 +398,7 @@ function DetailPanel({
           ×
         </button>
         <div className="mb-2 flex flex-wrap gap-2 pr-10">
-          <span className="rounded-full px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}22`, color: accent }}>
+          <span className="rounded-full px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}22`, color: accentInk }}>
             {cat.label} · {section.level} · {zoneLabel}
           </span>
           <span className="rounded-full bg-amber-100 px-2.5 py-1 text-11 font-bold text-amber-800">
@@ -419,7 +422,7 @@ function DetailPanel({
         <p className="mt-2 text-12 font-semibold leading-relaxed text-slate-500 dark:text-white">
           {section.sourceNote}
         </p>
-        <p className="mt-1 text-11 font-semibold leading-relaxed text-slate-400 dark:text-white">
+        <p className="mt-1 text-11 font-semibold leading-relaxed text-slate-500 dark:text-white">
           {section.officialSectionName} · {getDaejeonTraceStatusLabel(section.traceStatus)}
         </p>
         {section.reviewNote && (
@@ -451,7 +454,7 @@ function DetailPanel({
                 <span
                   key={tag}
                   className="rounded-full border px-2.5 py-1 text-11 font-bold"
-                  style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accent }}
+                  style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accentInk }}
                 >
                   {tag}
                 </span>
@@ -472,8 +475,8 @@ function DetailPanel({
           type="button"
           onClick={onUpload}
           disabled={isPendingReview}
-          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 px-4 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
-          style={{ background: isPendingReview ? '#94a3b8' : accent }}
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 px-4 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60 bg-primary"
+          style={isPendingReview ? { background: '#94a3b8' } : undefined}
         >
           <BookOpen className="h-4 w-4" />
           {isPendingReview ? '좌표 검수 후 공유 가능' : '시야 사진 올리기'}

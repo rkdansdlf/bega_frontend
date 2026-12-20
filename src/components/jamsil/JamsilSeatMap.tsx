@@ -126,7 +126,7 @@ function JamsilOperatorVisitMeta({
         </span>
       </div>
       <div className="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800">
-        <div className="text-9 font-bold tracking-widest text-slate-400">자료상태</div>
+        <div className="text-9 font-bold tracking-widest text-slate-500 dark:text-slate-400">자료상태</div>
         <div className="mt-0.5 break-words text-12 font-black text-slate-800 dark:text-white">
           {operatorDataStatusLabel}
         </div>
@@ -139,7 +139,7 @@ function JamsilOperatorVisitMeta({
             data-operator-field-source={getTileFieldSource(tile.value)}
             className="rounded-xl border border-slate-100 bg-white p-3 dark:border-slate-700 dark:bg-slate-900"
           >
-            <div className="text-10 font-black tracking-widest text-slate-400">{tile.label}</div>
+            <div className="text-10 font-black tracking-widest text-slate-500 dark:text-slate-400">{tile.label}</div>
             <div className="mt-1 break-words text-12 font-bold leading-relaxed text-slate-700 dark:text-white">
               {formatOperatorGuidanceValue(tile.value)}
             </div>

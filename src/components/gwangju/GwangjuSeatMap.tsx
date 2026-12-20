@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
+import { seatAccentInk } from '../stadiumSeatMap/seatMapTheme';
 import {
   GWANGJU_BLOCKS,
   GWANGJU_AWAY_CHEERING_BLOCK_IDS,
@@ -186,6 +187,7 @@ function DetailPanel({
 
   const cat = GWANGJU_CATEGORIES[section.category];
   const accent = mode === 'dark' ? cat.dark : cat.light;
+  const accentInk = seatAccentInk(accent, mode);
   const info = GWANGJU_VIEW_INFO[section.id] ?? GWANGJU_VIEW_INFO.default;
   const derivedRanges = getGwangjuDerivedOperatorRangesForBlock(section.id);
 
@@ -201,7 +203,7 @@ function DetailPanel({
           ×
         </button>
         <div className="mb-2 flex flex-wrap gap-2 pr-10">
-          <span className="rounded-full px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}22`, color: accent }}>
+          <span className="rounded-full px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}22`, color: accentInk }}>
             {cat.label} · {section.level}
           </span>
           <span className="rounded-full bg-amber-100 px-2.5 py-1 text-11 font-bold text-amber-800">
@@ -214,15 +216,15 @@ function DetailPanel({
       </div>
       <div className="grid grid-cols-2 gap-2.5 px-5 pb-4">
         <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-          <div className="mb-1 text-10 font-bold tracking-widest text-slate-400">위치</div>
+          <div className="mb-1 text-10 font-bold tracking-widest text-slate-500 dark:text-slate-400">위치</div>
           <div className="text-base font-black text-slate-800 dark:text-white">{getGwangjuSideLabel(section.side)}</div>
         </div>
         <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-          <div className="mb-1 text-10 font-bold tracking-widest text-slate-400">팬 구분</div>
+          <div className="mb-1 text-10 font-bold tracking-widest text-slate-500 dark:text-slate-400">팬 구분</div>
           <div className="text-base font-black text-slate-800 dark:text-white">{getGwangjuFanRoleLabel(section.fanRole)}</div>
         </div>
         <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800">
-          <div className="mb-1 text-10 font-bold tracking-widest text-slate-400">시야 거리</div>
+          <div className="mb-1 text-10 font-bold tracking-widest text-slate-500 dark:text-slate-400">시야 거리</div>
           <div className="text-base font-black text-slate-800 dark:text-white">{info.distance ?? '-'}</div>
         </div>
       </div>
@@ -230,7 +232,7 @@ function DetailPanel({
         <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">공식 블록 묶음</div>
         <div className="flex flex-wrap gap-1.5">
           {section.officialBlocks.map((block) => (
-            <span key={block} className="rounded-full border px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accent }}>
+            <span key={block} className="rounded-full border px-2.5 py-1 text-11 font-bold" style={{ background: `${accent}14`, borderColor: `${accent}44`, color: accentInk }}>
               {block}
             </span>
           ))}
@@ -250,8 +252,7 @@ function DetailPanel({
         <button
           type="button"
           onClick={onUpload}
-          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 px-4 py-3 text-sm font-bold text-white transition-opacity hover:opacity-90"
-          style={{ background: accent }}
+          className="flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border-0 px-4 py-3 text-sm font-bold text-white bg-primary transition-opacity hover:opacity-90"
         >
           + 이 구역 시야 사진 올리기
         </button>

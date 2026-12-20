@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
+import { seatAccentInk } from '../stadiumSeatMap/seatMapTheme';
 import { EyeIcon as Eye, PlusIcon as Plus, TrashIcon as Trash2, XIcon as X } from '../icons/StadiumGuideIcons';
 import { useTheme } from '../../hooks/useTheme';
 import { useAuthAccessActions } from '../../store/authStore';
@@ -227,7 +228,7 @@ function SuwonFirstVisitGuide({
             {matches.length}개 블록
           </div>
         </div>
-        <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-11 font-black text-slate-500 dark:bg-slate-800 dark:text-white">
+        <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-11 font-black text-slate-600 dark:bg-slate-800 dark:text-white">
           KT
         </span>
       </div>
@@ -448,6 +449,7 @@ function SuwonCompareTray({
           {comparisonBlocks.map((block) => {
             const cat = SUWON_CATEGORIES[block.category];
             const accent = mode === 'dark' ? cat?.dark : cat?.light;
+            const accentInk = seatAccentInk(accent ?? '#64748b', mode);
             const distance = suwonSectionAdapter.getDistance?.(block);
             const tags = getSuwonGuideTags(block).slice(0, 3);
             const isSelected = selectedId === block.id;
@@ -515,7 +517,7 @@ function SuwonCompareTray({
                     data-testid="suwon-compare-remove"
                     onClick={() => onRemove(block.id)}
                     className="flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-lg border text-11 font-black transition-colors hover:bg-white dark:hover:bg-slate-800 sm:min-h-0"
-                    style={{ borderColor: accent ? `${accent}66` : borderColor, color: accent ?? '#0B57A7' }}
+                    style={{ borderColor: accent ? `${accent}66` : borderColor, color: accent ? accentInk : '#0B57A7' }}
                   >
                     <X className="h-3.5 w-3.5" />
                     삭제
@@ -538,6 +540,7 @@ function SuwonCompareTray({
             {recentBlocks.map((block) => {
               const cat = SUWON_CATEGORIES[block.category];
               const accent = mode === 'dark' ? cat?.dark : cat?.light;
+              const accentInk = seatAccentInk(accent ?? '#64748b', mode);
 
               return (
                 <div
@@ -563,7 +566,7 @@ function SuwonCompareTray({
                       onClick={() => onAdd(block)}
                       disabled={isFull}
                       className="min-h-11 cursor-pointer rounded-lg border text-10 font-black disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-0"
-                      style={{ borderColor: accent ? `${accent}66` : borderColor, color: accent ?? '#0B57A7' }}
+                      style={{ borderColor: accent ? `${accent}66` : borderColor, color: accent ? accentInk : '#0B57A7' }}
                     >
                       {isFull ? '3개까지' : '담기'}
                     </button>
@@ -619,7 +622,7 @@ function SuwonOperatorVisitMeta({
         </span>
       </div>
       <div className="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800">
-        <div className="text-9 font-bold tracking-widest text-slate-400">자료상태</div>
+        <div className="text-9 font-bold tracking-widest text-slate-500 dark:text-slate-400">자료상태</div>
         <div className="mt-0.5 break-words text-12 font-black text-slate-800 dark:text-white">
           {operatorDataStatusLabel}
         </div>
@@ -632,7 +635,7 @@ function SuwonOperatorVisitMeta({
             data-operator-field-source={tile.value.includes(MANUAL_OPERATOR_GUIDANCE_STATUS) ? 'manual-required' : 'operator-provided'}
             className="rounded-xl border border-slate-100 bg-white p-3 dark:border-slate-700 dark:bg-slate-900"
           >
-            <div className="text-10 font-black tracking-widest text-slate-400">{tile.label}</div>
+            <div className="text-10 font-black tracking-widest text-slate-500 dark:text-slate-400">{tile.label}</div>
             <div className="mt-1 break-words text-12 font-bold leading-relaxed text-slate-700 dark:text-white">
               {formatOperatorGuidanceValue(tile.value)}
             </div>

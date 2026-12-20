@@ -54,7 +54,7 @@ export function PostsAdminPanel({ posts, loading = false, error = null, handleDe
             data-testid="admin-posts-empty"
             role="status"
             aria-live="polite"
-            className="flex min-h-40 flex-col items-center justify-center py-10 text-slate-500"
+            className="flex min-h-40 flex-col items-center justify-center py-10 text-slate-400"
           >
             <AdminMessageSquareIcon className="mb-3 h-12 w-12 opacity-30" />
             게시글이 없습니다.
@@ -120,7 +120,7 @@ export function PostsAdminPanel({ posts, loading = false, error = null, handleDe
                       size="iconTouch"
                       data-testid={`admin-post-delete-${post.id}`}
                       aria-label={`게시글 ${post.id} 삭제`}
-                      className="min-h-11 min-w-11 rounded-lg text-slate-500 transition-colors duration-150 hover:bg-red-500/10 hover:text-red-400"
+                      className="min-h-11 min-w-11 rounded-lg text-slate-400 transition-colors duration-150 hover:bg-red-500/10 hover:text-red-400"
                       onClick={() => setPendingDeletePost(post)}
                     >
                       <AdminTrashIcon className="w-4 h-4" />

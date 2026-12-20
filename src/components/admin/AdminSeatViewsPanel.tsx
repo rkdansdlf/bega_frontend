@@ -66,7 +66,7 @@ function AdminSeatViewPhoto({ id, photoUrl }: { id: number; photoUrl: string | n
         data-testid={`admin-seat-view-photo-fallback-${id}`}
         role="img"
         aria-label={fallbackLabel}
-        className="flex h-14 w-14 items-center justify-center rounded-lg border border-dashed border-slate-700 bg-slate-900/70 text-slate-500"
+        className="flex h-14 w-14 items-center justify-center rounded-lg border border-dashed border-slate-700 bg-slate-900/70 text-slate-400"
       >
         <AdminCameraIcon size={20} />
       </div>
@@ -218,7 +218,7 @@ export function AdminSeatViewsPanel({
         )}
         {seatViewsLoading ? (
           <div
-            className="flex min-h-40 items-center justify-center px-4 text-center text-slate-500"
+            className="flex min-h-40 items-center justify-center px-4 text-center text-slate-400"
             role="status"
             aria-live="polite"
           >
@@ -226,7 +226,7 @@ export function AdminSeatViewsPanel({
           </div>
         ) : seatViews.length === 0 ? (seatViewsError ? null : (
           <div
-            className="flex min-h-40 items-center justify-center px-4 text-center text-slate-500"
+            className="flex min-h-40 items-center justify-center px-4 text-center text-slate-400"
             role="status"
           >
             시야뷰 후보가 없습니다.
@@ -271,13 +271,13 @@ export function AdminSeatViewsPanel({
                   </TableCell>
                   <TableCell className="w-56 max-w-56 text-caption text-slate-300">
                     <div className="truncate" title={stadiumName}>{stadiumName}</div>
-                    <div className="truncate text-slate-500" title={seatPosition}>
+                    <div className="truncate text-slate-400" title={seatPosition}>
                       {seatPosition}
                     </div>
                   </TableCell>
                   <TableCell className="w-40 max-w-40 text-caption text-slate-300">
                     <div className="truncate" title={aiLabel}>{aiLabel}</div>
-                    <div className="text-slate-500">
+                    <div className="text-slate-400">
                       {seatView.aiConfidence != null ? `${Math.round(seatView.aiConfidence * 100)}%` : '미분류'}
                     </div>
                   </TableCell>

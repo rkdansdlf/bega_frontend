@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { CaretDownIcon } from '../icons/StadiumGuideIcons';
 import type { SeatMapFilterGroup, SeatMapThemeMode } from './seatMapCommonTypes';
-import { STADIUM_SEATMAP_DARK_COLORS } from './seatMapTheme';
+import { STADIUM_SEATMAP_DARK_COLORS, seatAccentFill } from './seatMapTheme';
 
 interface SeatMapFilterBarProps {
   groups: readonly SeatMapFilterGroup[];
@@ -57,8 +57,9 @@ export function SeatMapFilterBar({
         onClick={() => !disabled && onChange(group.id)}
         className="min-h-11 min-w-11 cursor-pointer rounded-full border px-3 py-2 text-xs font-semibold transition-all"
         style={{
-          background: active ? accentColor : 'transparent',
-          borderColor: active ? accentColor : inactiveBorder,
+          // White text on the raw accent was 2.88:1 for Hanwha orange: darken the hue until it reaches 4.5:1.
+          background: active ? seatAccentFill(accentColor) : 'transparent',
+          borderColor: active ? seatAccentFill(accentColor) : inactiveBorder,
           color: active ? '#fff' : disabled ? disabledText : inactiveText,
           cursor: disabled ? 'not-allowed' : 'pointer',
           opacity: disabled ? 0.62 : 1,
@@ -126,7 +127,7 @@ export function SeatMapFilterBar({
             className="flex min-h-11 items-center gap-1 rounded-full border px-2.5 py-2 text-11 font-semibold transition-all"
             style={{
               borderColor: isExpanded ? accentColor : (mode === 'dark' ? STADIUM_SEATMAP_DARK_COLORS.border : '#e2e8f0'),
-              color: isExpanded ? accentColor : (mode === 'dark' ? STADIUM_SEATMAP_DARK_COLORS.muted : '#64748b'),
+              color: isExpanded ? (mode === 'dark' ? STADIUM_SEATMAP_DARK_COLORS.accent : accentColor) : (mode === 'dark' ? STADIUM_SEATMAP_DARK_COLORS.muted : '#64748b'),
               background: 'transparent',
             }}
             aria-expanded={isExpanded}
@@ -141,7 +142,8 @@ export function SeatMapFilterBar({
           {secondaryActive && (
             <span
               className="text-11 font-semibold"
-              style={{ color: accentColor }}
+              // The brand green is a light-mode accent: on the dark panel it was 2.63:1.
+              style={{ color: mode === 'dark' ? STADIUM_SEATMAP_DARK_COLORS.accent : accentColor }}
             >
               적용 중
             </span>
