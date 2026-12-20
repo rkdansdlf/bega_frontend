@@ -65,7 +65,7 @@ export default function CheerCommunityPulse({
         </div>
         {hotPostsState === 'loading' ? (
           <div className="mt-3 flex flex-wrap gap-2">
-            {[1, 2, 3].map((item) => <span key={item} className="h-8 w-20 animate-pulse rounded-full bg-slate-100 dark:bg-secondary" />)}
+            {[1, 2, 3].map((item) => <span key={item} className="h-8 w-20 animate-pulse rounded-full bg-slate-100 dark:bg-white/10" />)}
           </div>
         ) : popularTags.length > 0 ? (
           <div className="mt-3 flex flex-wrap gap-2">
@@ -95,7 +95,7 @@ export default function CheerCommunityPulse({
         </div>
         {weeklyLeaderboardState === 'loading' ? (
           <div className="mt-3 space-y-2">
-            {[1, 2, 3].map((item) => <div key={item} className="h-11 animate-pulse rounded-xl bg-slate-100 dark:bg-secondary" />)}
+            {[1, 2, 3].map((item) => <div key={item} className="h-11 animate-pulse rounded-xl bg-slate-100 dark:bg-white/10" />)}
           </div>
         ) : weeklyLeaders.length > 0 ? (
           <ol className="mt-3 space-y-2">

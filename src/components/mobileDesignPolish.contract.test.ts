@@ -79,10 +79,8 @@ test('mobile bottom navigation owns the chatbot entry point while the floating l
   assert.match(publicNavbarSource, /data-testid="public-mobile-chatbot-tab"/);
   assert.match(publicNavbarSource, /requestChatbotOpen/);
 
-  assert.match(cheerBookmarksSource, /onChatBotClick=\{\(\) => requestChatbotOpen\(\)\}/);
-  assert.match(cheerBottomNavSource, /onChatBotClick\s*\?/);
-  assert.match(cheerBottomNavSource, /data-testid="cheer-bottom-nav-chatbot"/);
-  assert.match(cheerBottomNavSource, /onChatBotClick \? 'grid-cols-6' : 'grid-cols-5'/);
+  assert.match(navbarSource, /requestChatbotOpen\(window, location.pathname/);
+  assert.match(cheerBottomNavSource, /MobilePageActions/);
 });
 
 test('mobile badge cards remain compact and readable', () => {
@@ -105,14 +103,12 @@ test('mobile badge cards remain compact and readable', () => {
   assert.match(tabletCompactStyles, /\.mypage-season-badge-desc\s*{[^}]*-webkit-line-clamp:\s*2;/s);
 });
 
-test('cheer mobile navigation reserves the strong accent for the write action', () => {
-  assert.doesNotMatch(cheerBottomNavSource, /shadow-mobile-tab-active/);
-  assert.match(cheerBottomNavSource, /color:\s*activeTextAccent/);
-  assert.match(cheerRuntimeSource, /activeTextAccent=\{tabActiveAccentText\}/);
+test('cheer mobile navigation highlights writing with the readable team accent', () => {
+  assert.match(cheerBottomNavSource, /color:\s*teamAccent/);
+  assert.match(cheerRuntimeSource, /teamAccent=\{tabActiveAccentText\}/);
   assert.match(cheerBookmarksSource, /getDarkModeAccentText/);
   assert.match(cheerRuntimeSource, /getLightModeAccentText/);
   assert.match(cheerBookmarksSource, /getLightModeAccentText/);
-  assert.match(cheerBottomNavSource, /bg-black\/\[0\.045\]/);
 });
 
 test('retro leaderboard lets mobile CSS own title, stat grid, and footer width', () => {

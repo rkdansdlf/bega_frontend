@@ -127,6 +127,7 @@ test('PredictionDetailLoadingSkeleton는 상세 영역 안의 최소 placeholder
 
   assert.match(source, /data-testid="prediction-detail-loading-skeleton"/);
   assert.match(source, /min-h-\[/);
+  assert.match(source, /animate-pulse.*dark:bg-white\/10/);
   assert.doesNotMatch(source, /상세 데이터를 준비 중입니다/);
   assert.doesNotMatch(source, /PredictionLoaderIcon/);
 });

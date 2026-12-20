@@ -108,7 +108,7 @@ export default function SeatViewGallery({
         {Array.from({ length: compact ? 2 : 3 }).map((_, i) => (
           <div
             key={i}
-            className="aspect-[4/3] rounded-xl bg-gray-200 dark:bg-secondary animate-pulse"
+            className="aspect-[4/3] rounded-xl bg-gray-200 dark:bg-white/10 animate-pulse"
           />
         ))}
       </div>

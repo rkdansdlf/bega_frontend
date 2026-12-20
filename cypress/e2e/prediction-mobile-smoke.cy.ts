@@ -254,6 +254,14 @@ const setupPredictionSmoke = (state: PredictionMobileSmokeState) => {
   cy.mockAPI({ skipRankings: true });
   cy.failOnUnexpectedApi401();
   installPredictionAuthenticatedSessionIntercept();
+  cy.intercept({ method: 'GET', pathname: '/api/leaderboard/powerups' }, {
+    statusCode: 200,
+    body: {},
+  });
+  cy.intercept({ method: 'GET', pathname: '/api/leaderboard/powerups/active' }, {
+    statusCode: 200,
+    body: [],
+  });
 
   cy.intercept('GET', '**/api/matches/day*', {
     statusCode: 200,
@@ -398,7 +406,7 @@ const visitSmokeState = (state: PredictionMobileSmokeState) => {
         }
       : undefined,
   });
-  cy.contains('전력분석실', { timeout: 20000 }).should('be.visible');
+  cy.contains('main h2', '전력분석실', { timeout: 20000 }).should('be.visible');
 };
 
 const openRankingSmokeState = (state: PredictionMobileSmokeState) => {
@@ -512,11 +520,20 @@ describe('Prediction mobile smoke', () => {
     runWhenStateActive('detail-loading', () => {
       visitSmokeState('detail-loading');
 
-      cy.get('[data-testid="prediction-detail-refresh-indicator"]', { timeout: 20000 })
-        .should('be.visible');
-      cy.contains('경기 상세 정보를 불러오는 중입니다.', { timeout: 20000 })
-        .should('be.visible');
-      expectElementInsideViewport(cy.contains('경기 상세 정보를 불러오는 중입니다.'));
+      const refreshSelector = '[data-testid="prediction-detail-refresh-indicator"]';
+      const messageText = '경기 상세 정보를 불러오는 중입니다.';
+      const dockSelector = '[data-testid="prediction-mobile-bottom-nav"]';
+      cy.get(dockSelector).should('be.visible');
+      cy.get(refreshSelector, { timeout: 20000 }).contains(messageText).then(($message) => {
+        $message[0].scrollIntoView({ block: 'center', behavior: 'instant' });
+      });
+      expectElementInsideViewport(cy.get(refreshSelector).contains(messageText));
+      cy.get(refreshSelector).contains(messageText).should(($message) => {
+        const message = $message[0];
+        const dock = message.ownerDocument.querySelector(dockSelector)!;
+        expect(message.getBoundingClientRect().bottom, 'loading banner clears the fixed menu')
+          .to.be.at.most(dock.getBoundingClientRect().top);
+      });
       cy.contains(/LG(\s*트윈스)?/).should('be.visible');
       cy.contains(/KT(\s*위즈)?/).should('be.visible');
       cy.contains('경기 정보를 불러오는 중입니다').should('not.exist');

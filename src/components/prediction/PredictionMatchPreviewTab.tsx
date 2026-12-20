@@ -1,12 +1,9 @@
 import {
   lazy,
   Suspense,
-  useCallback,
   useEffect,
   useMemo,
   useRef,
-  useState,
-  type KeyboardEvent as ReactKeyboardEvent,
 } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 
@@ -34,7 +31,6 @@ import {
   PredictionTrendingUpIcon,
 } from './PredictionShellIcons';
 import {
-  PREDICTION_BRAND_BUTTON_CLASS,
   PREDICTION_BRAND_GRADIENT_CLASS,
   PREDICTION_SOFT_CHIP_CLASS,
   PREDICTION_SURFACE_CARD_CLASS,
@@ -110,7 +106,6 @@ const getStatusToneClass = (tone: PredictionScheduleStatusTone) => {
 };
 
 const PREDICTION_SCHEDULE_INITIAL_RECT = { width: 920, height: 640 };
-const MOBILE_DATE_SHEET_SIZE = 7;
 
 const getCompactDateLabel = (dateKey: string) => {
   const date = parsePredictionScheduleDateKey(dateKey);
@@ -122,38 +117,6 @@ const getCompactDateLabel = (dateKey: string) => {
   return `${date.getMonth() + 1}.${date.getDate()}(${weekday})`;
 };
 
-const getDateSheetMonthLabel = (dateKey: string) => {
-  const date = parsePredictionScheduleDateKey(dateKey);
-  if (!date) {
-    return getPredictionScheduleMonthTitle(dateKey);
-  }
-
-  return `${date.getFullYear()}년 ${date.getMonth() + 1}월`;
-};
-
-const getMobileDateSheetItems = (items: ReturnType<typeof buildPredictionScheduleDateRail>) => {
-  if (items.length <= MOBILE_DATE_SHEET_SIZE) {
-    return items;
-  }
-
-  const selectedIndex = Math.max(0, items.findIndex((item) => item.isSelected));
-  const maxStartIndex = Math.max(0, items.length - MOBILE_DATE_SHEET_SIZE);
-  const startIndex = Math.min(Math.max(0, selectedIndex - 3), maxStartIndex);
-  return items.slice(startIndex, startIndex + MOBILE_DATE_SHEET_SIZE);
-};
-
-const getDateSheetFocusableElements = (container: HTMLElement | null) => {
-  if (!container) {
-    return [];
-  }
-
-  return Array.from(
-    container.querySelectorAll<HTMLElement>(
-      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])',
-    ),
-  ).filter((element) => !element.hasAttribute('disabled') && element.getAttribute('aria-hidden') !== 'true');
-};
-
 export default function PredictionMatchPreviewTab({
   currentDateGames,
   currentDate,
@@ -163,18 +126,12 @@ export default function PredictionMatchPreviewTab({
   onGoToDate,
   onNearestNavigation,
 }: PredictionMatchPreviewTabProps) {
-  const [isDateSheetOpen, setIsDateSheetOpen] = useState(false);
   const selectedDateButtonRef = useRef<HTMLButtonElement | null>(null);
-  const mobileDateTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const mobileSelectedDateButtonRef = useRef<HTMLButtonElement | null>(null);
-  const dateSheetDialogRef = useRef<HTMLDivElement | null>(null);
-  const shouldRestoreMobileDateFocusRef = useRef(false);
   const matchListScrollRef = useRef<HTMLDivElement | null>(null);
   const currentDateKey = formatPredictionScheduleDateKey(parsePredictionScheduleDateKey(currentDate) || new Date());
   const monthTitle = getPredictionScheduleMonthTitle(currentDate);
   const currentTime = useCurrentTime(60_000);
   const dateRailItems = useMemo(() => buildPredictionScheduleDateRail(currentDate), [currentDate]);
-  const mobileDateSheetItems = useMemo(() => getMobileDateSheetItems(dateRailItems), [dateRailItems]);
   const rowViewModels = useMemo(
     () => currentDateGames.map((game) => ({
       game,
@@ -200,40 +157,12 @@ export default function PredictionMatchPreviewTab({
       start: index * ESTIMATED_ROW_HEIGHT,
     }));
 
-  const closeMobileDateSheet = useCallback(() => {
-    shouldRestoreMobileDateFocusRef.current = true;
-    setIsDateSheetOpen(false);
-  }, []);
-
   useEffect(() => {
     selectedDateButtonRef.current?.scrollIntoView({
       block: 'nearest',
       inline: 'center',
     });
   }, [currentDateKey]);
-
-  useEffect(() => {
-    if (!isDateSheetOpen) {
-      if (shouldRestoreMobileDateFocusRef.current) {
-        shouldRestoreMobileDateFocusRef.current = false;
-        mobileDateTriggerRef.current?.focus();
-      }
-      return;
-    }
-
-    const handleDocumentKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        closeMobileDateSheet();
-      }
-    };
-
-    document.addEventListener('keydown', handleDocumentKeyDown);
-    (mobileSelectedDateButtonRef.current ?? dateSheetDialogRef.current)?.focus();
-
-    return () => {
-      document.removeEventListener('keydown', handleDocumentKeyDown);
-    };
-  }, [closeMobileDateSheet, isDateSheetOpen, currentDateKey]);
 
   const handleMonthMove = (monthOffset: number) => {
     onGoToDate(resolvePredictionScheduleMonthDate(currentDate, monthOffset));
@@ -245,76 +174,15 @@ export default function PredictionMatchPreviewTab({
     }
   };
 
-  const handleMobileDateSelect = (date: string) => {
-    closeMobileDateSheet();
-    onGoToDate(date);
-  };
-
-  const handleDateSheetKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'Tab') {
-      return;
-    }
-
-    const focusableElements = getDateSheetFocusableElements(dateSheetDialogRef.current);
-    if (focusableElements.length === 0) {
-      return;
-    }
-
-    const firstElement = focusableElements[0];
-    const lastElement = focusableElements[focusableElements.length - 1];
-
-    if (event.shiftKey && document.activeElement === firstElement) {
-      event.preventDefault();
-      lastElement.focus();
-      return;
-    }
-
-    if (!event.shiftKey && document.activeElement === lastElement) {
-      event.preventDefault();
-      firstElement.focus();
-    }
-  };
-
   return (
     <div className="w-full font-sans" data-testid="prediction-schedule-preview">
       <div
         data-testid="prediction-schedule-toolbar"
         className="mb-4 text-slate-900 dark:text-white"
       >
-        <div className="flex items-center gap-2 md:hidden">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            data-testid="prediction-schedule-mobile-today-btn"
-            className="h-11 min-h-11 rounded-xl border-slate-200 bg-white px-3 text-13 font-extrabold text-slate-600 shadow-sm hover:bg-slate-50 dark:border-border dark:bg-card dark:text-white"
-            onClick={() => onGoToDate(getPredictionScheduleTodayKey())}
-          >
-            최근
-          </Button>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-12 font-bold text-slate-500 dark:text-white/70">
-              {getDateSheetMonthLabel(currentDateKey)}
-            </p>
-            <p className="truncate text-17 font-extrabold text-slate-950 dark:text-white">
-              KBO리그
-            </p>
-          </div>
-          <button
-            ref={mobileDateTriggerRef}
-            type="button"
-            aria-label="경기 날짜 선택"
-            aria-haspopup="dialog"
-            aria-expanded={isDateSheetOpen}
-            aria-controls="prediction-mobile-date-sheet"
-            data-testid="prediction-schedule-mobile-date-trigger"
-            className={`${PREDICTION_BRAND_BUTTON_CLASS} inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-xl px-3 text-13 font-extrabold shadow-sm`}
-            onClick={() => setIsDateSheetOpen(true)}
-          >
-            {getCompactDateLabel(currentDateKey)}
-            <PredictionCalendarDaysIcon className="h-4 w-4" />
-          </button>
-        </div>
+        <p className="font-bold text-slate-950 dark:text-white md:hidden">
+          {getCompactDateLabel(currentDateKey)}
+        </p>
 
         <div className="hidden flex-wrap items-center justify-center gap-2 md:flex sm:gap-4">
           <Button
@@ -534,7 +402,7 @@ export default function PredictionMatchPreviewTab({
                                 const action = event.currentTarget;
                                 const keepActionVisible = () => {
                                   if (!action.isConnected || document.activeElement !== action) return;
-                                  const navigation = document.querySelector<HTMLElement>('[data-testid="public-mobile-bottom-nav"]');
+                                  const navigation = document.querySelector<HTMLElement>('[data-testid="prediction-mobile-bottom-nav"]');
                                   const header = document.querySelector<HTMLElement>('[data-testid="navbar-capsule"]');
                                   const navigationRect = navigation?.getBoundingClientRect();
                                   const headerRect = header?.getBoundingClientRect();
@@ -620,85 +488,6 @@ export default function PredictionMatchPreviewTab({
         )}
       </Card>
 
-      {isDateSheetOpen ? (
-        <div className="fixed inset-0 z-50 md:hidden">
-          <button
-            type="button"
-            aria-label="날짜 선택 닫기"
-            className="absolute inset-0 w-full bg-slate-950/45"
-            onClick={closeMobileDateSheet}
-          />
-          <div
-            id="prediction-mobile-date-sheet"
-            ref={dateSheetDialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="prediction-mobile-date-sheet-title"
-            aria-describedby="prediction-mobile-date-sheet-description"
-            tabIndex={-1}
-            className="absolute inset-x-0 bottom-0 rounded-t-20 bg-white px-4 pb-5 pt-3 shadow-[0_-12px_40px_rgba(0,0,0,0.25)] outline-none dark:bg-card"
-            onKeyDown={handleDateSheetKeyDown}
-          >
-            <span className="mx-auto block h-1 w-11 rounded-full bg-slate-200 dark:bg-border" />
-            <div className="mt-3 flex items-center justify-between">
-              <span
-                id="prediction-mobile-date-sheet-title"
-                className="text-15 font-extrabold text-slate-950 dark:text-white"
-              >
-                {getDateSheetMonthLabel(currentDateKey)}
-              </span>
-              <p id="prediction-mobile-date-sheet-description" className="sr-only">
-                날짜를 선택하면 해당 날짜의 KBO 경기 일정으로 이동합니다.
-              </p>
-              <button
-                type="button"
-                aria-label="날짜 선택 닫기"
-                data-testid="prediction-schedule-mobile-date-close"
-                className="flex h-11 w-11 items-center justify-center rounded-full px-2 py-1 text-xl font-bold leading-none text-slate-400 hover:bg-slate-50 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-300 dark:text-white/60 dark:hover:bg-input/50 sm:h-9 sm:w-8"
-                onClick={closeMobileDateSheet}
-              >
-                x
-              </button>
-            </div>
-            <div className="mt-4 grid grid-cols-7 gap-1">
-              {mobileDateSheetItems.map((item) => (
-                <button
-                  key={item.date}
-                  ref={item.isSelected ? mobileSelectedDateButtonRef : undefined}
-                  type="button"
-                  data-testid="prediction-schedule-mobile-date-button"
-                  data-date={item.date}
-                  aria-pressed={item.isSelected}
-                  aria-label={`${item.date} 경기 일정 보기${item.isToday ? ', 오늘' : ''}${item.isSelected ? ', 선택됨' : ''}`}
-                  className={`flex min-h-[58px] flex-col items-center justify-center rounded-xl border px-1 transition-colors ${
-                    item.isSelected
-                      ? 'border-primary bg-emerald-50 text-primary-dark'
-                      : item.isToday
-                        ? 'border-emerald-100 bg-white text-emerald-700'
-                        : 'border-slate-100 bg-slate-50 text-slate-600'
-                  } focus:outline-none focus:ring-2 focus:ring-emerald-300`}
-                  onClick={() => handleMobileDateSelect(item.date)}
-                >
-                  <span className="text-11 font-bold">{item.weekday}</span>
-                  <span className="mt-1 text-17 font-black leading-none">{item.day}</span>
-                  <span className={`mt-1 text-9 font-black ${item.isSelected ? 'text-emerald-700' : 'text-slate-400'}`}>
-                    {item.isToday ? '오늘' : item.isSelected ? '선택' : ''}
-                  </span>
-                </button>
-              ))}
-            </div>
-            <Button
-              type="button"
-              aria-label="오늘 경기 일정으로 이동"
-              variant="brand"
-              className="mt-4 min-h-11 w-full"
-              onClick={() => handleMobileDateSelect(getPredictionScheduleTodayKey())}
-            >
-              오늘로 이동
-            </Button>
-          </div>
-        </div>
-      ) : null}
     </div>
   );
 }

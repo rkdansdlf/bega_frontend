@@ -79,6 +79,7 @@ const navbarSource = readFileSync(new URL('../src/components/Navbar.tsx', import
 const publicNavbarSource = readFileSync(new URL('../src/components/PublicNavbar.tsx', import.meta.url), 'utf8');
 const publicNavbarDmUnreadBadgeSource = readFileSync(new URL('../src/components/PublicNavbarDmUnreadBadge.tsx', import.meta.url), 'utf8');
 const cheerMobileBottomNavSource = readFileSync(new URL('../src/components/CheerMobileBottomNav.tsx', import.meta.url), 'utf8');
+const mobilePageActionsSource = readFileSync(new URL('../src/components/MobilePageActions.tsx', import.meta.url), 'utf8');
 const cheerRuntimeSource = readFileSync(new URL('../src/components/CheerRuntime.tsx', import.meta.url), 'utf8');
 const cheerFeedRuntimeContentSource = readFileSync(new URL('../src/components/CheerFeedRuntimeContent.tsx', import.meta.url), 'utf8');
 const cheerSidebarPanelsSource = readFileSync(new URL('../src/components/CheerSidebarPanels.tsx', import.meta.url), 'utf8');
@@ -987,7 +988,9 @@ test('keeps high-fanout chrome and home card CSS on named Tailwind tokens', () =
   assert.ok(tailwindConfigSource.includes("'home-game-card': '5.5rem minmax(0,1.25fr)"));
   assert.ok(navbarSource.includes('shadow-navbar-capsule'));
   assert.ok(publicNavbarSource.includes('shadow-navbar-capsule'));
-  assert.ok(cheerMobileBottomNavSource.includes('shadow-cheer-mobile-chrome'));
+  assert.ok(cheerMobileBottomNavSource.includes('<MobilePageActions'));
+  assert.ok(mobilePageActionsSource.includes('mobile-bottom-bar'));
+  assert.ok(mobilePageActionsSource.includes('shadow-sm'));
   assert.ok(homeMatchPanelSource.includes('lg:grid-cols-home-game-card'));
   assert.equal(homeMatchPanelSource.includes("from '../ui/button'"), false);
   assert.ok(homeGameCardSource.includes('grid-cols-home-game-card'));
@@ -1008,7 +1011,7 @@ test('keeps high-fanout chrome and home card CSS on named Tailwind tokens', () =
   assert.equal(gameCardSkeletonSource.includes("from '../ui/skeleton'"), false);
   assert.ok(gameCardSkeletonSource.includes('function SkeletonBlock'));
 
-  for (const source of [navbarSource, publicNavbarSource, cheerMobileBottomNavSource]) {
+  for (const source of [navbarSource, publicNavbarSource, mobilePageActionsSource]) {
     assert.equal(source.includes('shadow-[0_1px_2px_rgba'), false);
     assert.equal(source.includes('shadow-[0_18px_40px'), false);
     assert.equal(source.includes('shadow-[0_20px_50px'), false);
