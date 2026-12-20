@@ -422,6 +422,6 @@ describe('mobile layout and touch target regression', () => {
     cy.wait('@getStadiums');
     cy.wait('@getStadiumPlaces');
     cy.tick(1500);
-    assertNoBottomNavOverlap('public-mobile-bottom-nav');
+    assertNoBottomNavOverlap('stadium-mobile-bottom-nav');
   });
 });
