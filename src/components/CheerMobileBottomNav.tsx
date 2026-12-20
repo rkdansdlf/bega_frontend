@@ -28,7 +28,7 @@ export default function CheerMobileBottomNav({
       <button
         type="button"
         onClick={onWriteClick}
-        className={cn(mobilePageActionClass, 'bg-primary/10 font-bold hover:bg-primary/15')}
+        className={cn(mobilePageActionClass, 'bg-primary/10 font-bold text-foreground hover:bg-primary/15')}
         aria-label="글쓰기"
         data-testid="cheer-bottom-nav-write"
       >
