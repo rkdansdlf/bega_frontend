@@ -111,9 +111,9 @@ function PredictionDetailLoadingFallback() {
       <div className="grid gap-3 sm:grid-cols-3">
         {[0, 1, 2].map((item) => (
           <div key={item} className="rounded-lg border border-slate-200/60 bg-white/70 px-3.5 py-3 dark:border-border dark:bg-card/45">
-            <div className="h-3 w-16 animate-pulse rounded-md bg-slate-200/80 dark:bg-secondary/70" />
-            <div className="mt-3 h-4 w-full animate-pulse rounded-md bg-slate-200/80 dark:bg-secondary/70" />
-            <div className="mt-2 h-4 w-2/3 animate-pulse rounded-md bg-slate-200/80 dark:bg-secondary/70" />
+            <div className="h-3 w-16 animate-pulse rounded-md bg-slate-200/80 dark:bg-white/10" />
+            <div className="mt-3 h-4 w-full animate-pulse rounded-md bg-slate-200/80 dark:bg-white/10" />
+            <div className="mt-2 h-4 w-2/3 animate-pulse rounded-md bg-slate-200/80 dark:bg-white/10" />
           </div>
         ))}
       </div>

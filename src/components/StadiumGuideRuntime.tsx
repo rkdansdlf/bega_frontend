@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useRef } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useParams } from 'react-router-dom';
 import { buildStadiumDetailSeo, STADIUM_INDEX_SEO } from '../seo/stadiumDetailSeo';
@@ -32,6 +32,7 @@ import './StadiumGuide.css';
 
 const AuthenticatedStadiumFavoriteToggle = lazy(() => import('./AuthenticatedStadiumFavoriteToggle'));
 const StadiumGuidePlacesRuntime = lazy(() => import('./StadiumGuidePlacesRuntime'));
+const StadiumMobileActions = lazy(() => import('./StadiumMobileActions'));
 // 지도 SDK 를 못 쓸 때만 필요해서 첫 화면 청크에 싣지 않습니다.
 const StadiumMapFallback = lazy(() => import('./StadiumMapFallback'));
 const AdSlot = lazy(() => import('./ads/AdSlot'));
@@ -130,6 +131,7 @@ function StadiumGuideCategorySelector({
 export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGuideRuntimeProps = {}) {
   const { theme, resolvedTheme } = useTheme();
   const runtimeState = useStadiumGuide();
+  const mobileSeatMapHeadingRef = useRef<HTMLHeadingElement>(null);
   const { stadiumId: routeStadiumId } = useParams<{ stadiumId?: string }>();
   const guideState = {
     ...runtimeState,
@@ -527,7 +529,12 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
 
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-xl font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
+                  <h2
+                    ref={mobileSeatMapHeadingRef}
+                    tabIndex={-1}
+                    className="text-xl font-bold dark:text-white"
+                    style={{ color: stadiumTitleColor }}
+                  >
                     좌석 배치도
                   </h2>
                   <span
@@ -608,6 +615,19 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
           {renderSeatMap()}
         </div>
       </div>
+      <Suspense fallback={null}>
+        <StadiumMobileActions
+          stadiums={stadiums}
+          selectedStadiumId={selectedStadium?.stadiumId}
+          disabled={stadiumControlsDisabled}
+          onChangeStadium={handleStadiumChange}
+          onShowSeats={() => {
+            const heading = mobileSeatMapHeadingRef.current;
+            heading?.focus({ preventScroll: true });
+            heading?.scrollIntoView({ block: 'start' });
+          }}
+        />
+      </Suspense>
     </div>
     </>
   );

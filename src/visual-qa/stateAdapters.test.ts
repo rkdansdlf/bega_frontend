@@ -2258,6 +2258,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'prediction.match-tab-empty-state',
     'prediction.match-vote-controller',
     'prediction.matches-error',
+    'prediction.mobile-schedule-actions',
     'prediction.page',
     'prediction.ranking-tab',
     'prediction.risk-timeline',
@@ -2265,6 +2266,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'prediction.runtime',
     'prediction.schedule-provider',
     'prediction.scoreboard-section',
+    'prediction.section-loading',
     'prediction.stats-panel',
     'prediction.top-notice',
     'prediction.user-votes-provider',
@@ -4214,23 +4216,21 @@ test('cheer live-event and mobile navigation adapters preserve local states and 
 
   const nav = resolveComponentStateAdapter('cheer.mobile-bottom-nav', {
     componentId: 'src/components/CheerMobileBottomNav.tsx#CheerMobileBottomNav',
-    states: { data: 'single', permissions: 'anonymous', interactions: 'click' },
-    variants: { active: 'team', chatbot: 'on', team: 'navy', theme: 'dark' },
-    interactionTargetId: 'chatbot',
+    states: { data: 'single', interactions: 'click' },
+    variants: { active: 'team', team: 'navy', theme: 'dark' },
+    interactionTargetId: 'bookmarks',
   });
   assert.equal(nav.captureSelector, '[data-testid="cheer-mobile-bottom-nav"]');
   assert.equal(nav.initialPathname, '/cheer');
   assert.equal(nav.props.activeItem, 'team');
-  assert.equal(nav.props.userProfilePath, '/login?redirect=%2Fmypage');
-  assert.equal(typeof nav.props.onChatBotClick, 'function');
   assert.equal(nav.props.teamAccent, '#17365d');
   assert.equal(nav.theme, 'dark');
 
   assert.throws(() => resolveComponentStateAdapter('cheer.mobile-bottom-nav', {
     componentId: 'src/components/CheerMobileBottomNav.tsx#CheerMobileBottomNav',
-    states: { data: 'single', permissions: 'user', interactions: 'click' },
-    variants: { active: 'home', chatbot: 'off', team: 'green', theme: 'light' },
-    interactionTargetId: 'chatbot',
+    states: { data: 'single', interactions: 'click' },
+    variants: { active: 'bookmarks', team: 'green', theme: 'light' },
+    interactionTargetId: 'bookmarks',
   }), /expected one of/);
 });
 

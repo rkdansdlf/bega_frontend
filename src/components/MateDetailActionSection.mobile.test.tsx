@@ -4,6 +4,7 @@ import * as moduleApi from 'node:module';
 import test from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { StaticRouter } from 'react-router-dom';
 
 import type { Party } from '../types/mate';
 
@@ -73,7 +74,7 @@ const renderSection = async ({
   sheetOpen?: boolean;
 } = {}) => {
   const { default: MateDetailActionSection } = await import('./MateDetailActionSection');
-  return renderToStaticMarkup(createElement(MateDetailActionSection, {
+  return renderToStaticMarkup(createElement(StaticRouter, { location: '/mate/1' }, createElement(MateDetailActionSection, {
   party: createParty(partyOverrides),
   actionContext: {
     eyebrow: '지금 참여 가능',
@@ -91,7 +92,7 @@ const renderSection = async ({
   isShareToCheerPending: false,
   onBrowsePartyList: noop,
   visualQaStateOverride: { layout, sheetOpen },
-  } as never));
+  } as never)));
 };
 
 test('action section Visual QA layout and sheet state are disabled in production', async () => {

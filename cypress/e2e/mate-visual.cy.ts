@@ -298,6 +298,20 @@ describe('Mate Visual QA', () => {
       body: listParty,
     }).as('getMateDetailParty');
 
+    cy.intercept({ method: 'GET', pathname: '/api/payments/capability' }, {
+      statusCode: 200,
+      body: {
+        paymentMode: 'DIRECT_TRADE',
+        businessMode: 'DIRECT_TRADE',
+        provider: 'TOSS',
+        environment: 'NONE',
+        tossPaymentEnabled: false,
+        sellingPaymentRequired: false,
+        payoutEnabled: false,
+        payoutProvider: 'SIM',
+      },
+    });
+
     cy.intercept('GET', '**/api/applications/party/777/mine', {
       statusCode: 200,
       body: null,
@@ -426,7 +440,7 @@ describe('Mate Visual QA', () => {
     { width: 390, theme: 'dark' as const, rootTextSize: 32 },
   ].forEach(({ width, theme, rootTextSize }) => {
     it(`keeps Mate card content readable and actions reachable at ${width}px ${theme} with ${rootTextSize}px root text`, () => {
-      const navSelector = '[data-testid="public-mobile-bottom-nav"], [data-testid="auth-mobile-bottom-nav"]';
+      const navSelector = '[data-testid="mate-list-mobile-bottom-nav"]';
       const scrollAndAssertTargetIsUncovered = (selector: string, position: 'first' | 'last', label: string) => {
         const targets = cy.get<HTMLElement>(selector);
         const targetQuery = position === 'first' ? targets.first() : targets.last();
@@ -665,7 +679,7 @@ describe('Mate Visual QA', () => {
       ['#mate-search', '[data-testid="mate-status-tabs"]'].forEach((selector) => {
         cy.get(selector).should(($control) => {
           const doc = $control[0].ownerDocument;
-          const nav = doc.querySelector<HTMLElement>('[data-testid="public-mobile-bottom-nav"], [data-testid="auth-mobile-bottom-nav"]');
+          const nav = doc.querySelector<HTMLElement>('[data-testid="mate-list-mobile-bottom-nav"]');
           expect(nav, 'mobile bottom navigation').to.exist;
           const controlBottom = $control[0].getBoundingClientRect().bottom;
           expect(controlBottom, `${selector} clears the mobile nav`).to.be.lessThan(nav!.getBoundingClientRect().top - 4);
@@ -677,7 +691,7 @@ describe('Mate Visual QA', () => {
         .should('be.lte', 64);
       cy.get('[data-testid="mate-team-filter-button"]').should('not.be.visible');
       captureViewport(`mate-landscape-list-${name}`);
-      cy.get('[data-testid="mate-mobile-filter-open"]').click();
+      cy.get('[data-testid="mate-list-mobile-bottom-nav"]').contains('button', '필터').click();
       cy.get('[data-testid="mate-filter-team-toggle"]')
         .should('be.visible')
         .click()
@@ -764,34 +778,20 @@ describe('Mate Visual QA', () => {
     cy.wait('@getMateDetailParty');
     assertViewport(390, 844);
     cy.contains('파티 참여 신청').should('be.visible');
+    cy.get('[data-mobile-global-nav], [data-mobile-page-actions]').should('not.exist');
     cy.contains('정책 안내').should('be.visible');
     captureViewport('mate-visual-apply-mobile-light-form-top');
     cy.get('textarea#message').type('시각 QA를 위한 신청 메시지입니다.');
-    cy.get('button:visible')
-      .filter((_, button) => /결제하기|신청하기/.test(button.textContent ?? ''))
-      .first()
-      .then(($button) => {
-        const submit = $button[0];
-        const doc = submit.ownerDocument;
-        doc.documentElement.style.scrollBehavior = 'auto';
-        submit.scrollIntoView({ block: 'center', inline: 'nearest' });
+    cy.get('[data-testid="mate-apply-submit-mobile"]').should('be.enabled').then(($button) => {
+      const submit = $button[0];
+      const doc = submit.ownerDocument;
+      doc.documentElement.style.scrollBehavior = 'auto';
+      submit.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      const rect = submit.getBoundingClientRect();
+      const hitTarget = doc.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
 
-        const nav = Array.from(doc.querySelectorAll<HTMLElement>(
-          '[data-testid="public-mobile-bottom-nav"], [data-testid="auth-mobile-bottom-nav"]',
-        )).find((candidate) => candidate.getBoundingClientRect().height > 0);
-        expect(nav, 'visible mobile bottom navigation exists').to.not.be.undefined;
-        const buttonRect = submit.getBoundingClientRect();
-        const navRect = nav!.getBoundingClientRect();
-        const x = buttonRect.left + buttonRect.width / 2;
-        const y = buttonRect.top + buttonRect.height / 2;
-        const hitTarget = doc.elementFromPoint(x, y);
-
-        expect(y, 'application submit center is above fixed navigation').to.be.lessThan(navRect.top - 4);
-        expect(
-          hitTarget === submit || submit.contains(hitTarget),
-          'application submit center receives pointer input instead of fixed navigation',
-        ).to.eq(true);
-      });
+      expect(submit.contains(hitTarget), 'application submit center receives pointer input').to.eq(true);
+    });
     assertNoHorizontalOverflow();
     captureViewport('mate-visual-apply-mobile-light-form-actions');
   });
@@ -910,33 +910,8 @@ describe('Mate Visual QA', () => {
       assertNoHorizontalOverflow();
       captureViewport(`mate-visual-create-${name}`);
       if (width < 768) {
-        cy.get('[data-testid="auth-mobile-bottom-nav"]').should('be.visible').within(() => {
-          cy.get('[data-mobile-chrome-label]').should('have.length', 5).each(($label) => {
-            const label = $label[0] as HTMLElement;
-            const style = label.ownerDocument.defaultView?.getComputedStyle(label);
-            expect(style?.whiteSpace, 'bottom-navigation label wraps').not.to.eq('nowrap');
-            expect(style?.textOverflow, 'bottom-navigation label is not ellipsized').not.to.eq('ellipsis');
-            if (rootTextSize === 32) {
-              expect(
-                label.ownerDocument.defaultView?.getComputedStyle(label.ownerDocument.documentElement).fontSize,
-                'root text stress setting is active',
-              ).to.eq('32px');
-              expect(Number.parseFloat(style?.fontSize ?? '0'), 'bottom-navigation label follows enlarged root text')
-                .to.be.at.least(20);
-            } else {
-              expect(Number.parseFloat(style?.fontSize ?? '0'), 'baseline bottom-navigation label size remains unchanged')
-                .to.eq(10.5);
-            }
-            expect(label.scrollWidth, 'bottom-navigation label has no horizontal clipping')
-              .to.be.at.most(label.clientWidth + 1);
-            expect(label.scrollHeight, 'bottom-navigation label has no vertical clipping')
-              .to.be.at.most(label.clientHeight + 1);
-          });
-          cy.get('[data-testid="auth-mobile-chatbot-tab"]')
-            .should('have.attr', 'aria-label', 'BEGA 챗봇 열기')
-            .find('[data-mobile-chrome-label]')
-            .should('have.text', 'BEGA');
-        });
+        cy.get('[data-mobile-global-nav], [data-mobile-page-actions]').should('not.exist');
+        cy.get('[data-testid="mate-create-next"]').scrollIntoView().should('be.visible');
 
         cy.get<HTMLElement>('[data-testid="mate-create-ticket-picker"]').then(($picker) => {
           const picker = $picker[0];
@@ -944,20 +919,14 @@ describe('Mate Visual QA', () => {
           doc.documentElement.style.scrollBehavior = 'auto';
           picker.scrollIntoView({ block: 'center', inline: 'nearest' });
 
-          const nav = Array.from(doc.querySelectorAll<HTMLElement>(
-            '[data-testid="public-mobile-bottom-nav"], [data-testid="auth-mobile-bottom-nav"]',
-          )).find((candidate) => candidate.getBoundingClientRect().height > 0);
-          expect(nav, 'visible mobile bottom navigation exists').to.not.be.undefined;
           const pickerRect = picker.getBoundingClientRect();
-          const navRect = nav!.getBoundingClientRect();
           const x = pickerRect.left + pickerRect.width / 2;
           const y = pickerRect.top + pickerRect.height / 2;
           const hitTarget = doc.elementFromPoint(x, y);
 
-          expect(y, 'ticket picker center is above fixed navigation').to.be.lessThan(navRect.top - 4);
           expect(
             hitTarget === picker || (hitTarget !== null && picker.contains(hitTarget)),
-            'ticket picker center receives pointer input instead of fixed navigation',
+            'ticket picker center receives pointer input',
           ).to.eq(true);
         });
       }

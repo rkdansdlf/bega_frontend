@@ -135,8 +135,8 @@ export default function CheerEdit({
         {/* Loading Skeleton */}
         {isLoading && (
           <div className="space-y-4">
-            <div className="h-6 w-1/3 animate-pulse rounded bg-gray-200 dark:bg-secondary/70" />
-            <div className="h-40 animate-pulse rounded bg-gray-100 dark:bg-secondary/70" />
+            <div className="h-6 w-1/3 animate-pulse rounded bg-gray-200 dark:bg-white/10" />
+            <div className="h-40 animate-pulse rounded bg-gray-100 dark:bg-white/10" />
           </div>
         )}
 
