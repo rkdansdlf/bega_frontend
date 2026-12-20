@@ -455,7 +455,7 @@ function C1SummaryRail({
             style={{ borderColor: t.c1RailBorder, background: t.c1RailBg }}
         >
             <div>
-                <p className="text-11 font-extrabold uppercase tracking-[0.04em] text-slate-500 dark:text-white">
+                <p className="text-11 font-extrabold text-slate-500 dark:text-white">
                     {isReviewMode ? '경기 리뷰' : '예측 결과'}
                 </p>
                 {favoredPct !== null && (
@@ -508,7 +508,7 @@ function C1SummaryRail({
             </div>
             {showRankBlock && (
                 <div className="mt-4 rounded-xl border border-slate-200 bg-white/80 p-3 dark:border-white/10 dark:bg-white/[0.03]">
-                    <p className="mb-2 text-11 font-extrabold uppercase tracking-[0.04em] text-slate-500 dark:text-white">
+                    <p className="mb-2 text-11 font-extrabold text-slate-500 dark:text-white">
                         현재 순위
                     </p>
                     <div className="space-y-1.5">

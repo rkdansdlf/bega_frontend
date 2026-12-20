@@ -60,7 +60,7 @@ function CoachAnalysisTriggerButton({
     <Button
       variant="outline"
       onClick={onClick}
-      className="gap-2 bg-gradient-to-r from-emerald-600 to-emerald-700 text-white border-0 hover:from-emerald-700 hover:to-emerald-800 shadow-lg shadow-emerald-500/20 px-8 h-12 rounded-full font-bold"
+      className="gap-2 bg-emerald-600 text-white border-0 hover:bg-emerald-700 hover:text-white shadow-sm px-8 h-12 rounded-full font-bold"
     >
       {disabled ? (
         <CoachDialogLoaderIcon className="w-4 h-4 animate-spin" aria-hidden="true" />

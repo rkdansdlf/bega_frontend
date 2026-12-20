@@ -36,7 +36,7 @@ describe('shared Cheer card responsive boundaries', () => {
   for (const view of views) for (const { width, font, theme } of scenarios) {
     it(`${view} ${width}px / ${font}px / ${theme}`, () => {
       const origin = new URL(String(Cypress.config('baseUrl')));
-      expect(['127.0.0.1', 'localhost']).to.include(origin.hostname);
+      expect(['127.0.0.1', 'localhost', 'host.docker.internal']).to.include(origin.hostname);
       const writes: string[] = [], foreign: string[] = [], unknown: string[] = [], unknownLocal: string[] = [];
       const measurements: Record<string, unknown> = {};
       const findings: string[] = [];
@@ -68,7 +68,8 @@ describe('shared Cheer card responsive boundaries', () => {
           const html = String(res.body)
             .replace(/<link[^>]*rel="(?:dns-prefetch|preconnect)"[^>]*>/g, '')
             .replace(/<noscript>[\s\S]*?cdn\.jsdelivr\.net[\s\S]*?<\/noscript>/, '')
-            .replace(/<script>\s*\(function \(\) \{\s*var HREF = 'https:\/\/cdn\.jsdelivr\.net[\s\S]*?<\/script>/, '');
+            .replace(/<script>\s*\(function \(\) \{\s*var HREF = 'https:\/\/cdn\.jsdelivr\.net[\s\S]*?<\/script>/, '')
+            .replace(/<script[^>]*src="\/pretendard-loader\.js"[^>]*><\/script>/, '');
           expect(html).not.to.contain('cdn.jsdelivr.net'); res.body = html;
         });
       });
@@ -190,7 +191,7 @@ describe('shared Cheer card responsive boundaries', () => {
       });
       cy.then(() => { measurements.interactionCountLines = interactionCountLines; });
       cy.then(() => {
-        expect(writes).to.deep.equal([]); expect(unknown).to.deep.equal([]); expect(unknownLocal).to.deep.equal([]); expect(foreign).to.deep.equal([]);
+        expect(writes, 'writes').to.deep.equal([]); expect(unknown, 'unknown API reads').to.deep.equal([]); expect(unknownLocal, 'unknown local reads').to.deep.equal([]); expect(foreign, 'foreign hosts').to.deep.equal([]);
         return cy.writeFile(
           `${Cypress.config('screenshotsFolder')}/cheer-card-${view}-${width}-${font}-${theme}.json`,
           { view, width, font, theme, measurements, findings, writes, unknown, unknownLocal, foreign },

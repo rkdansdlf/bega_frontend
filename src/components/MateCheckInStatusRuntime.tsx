@@ -138,10 +138,7 @@ export default function MateCheckInStatusRuntime({
         <Card className={`min-w-0 p-5 sm:p-6 ${mateSectionCardClass}`}>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
-              <p className={mateMetaLabelClass}>
-                Personal Status
-              </p>
-              <h2 className="mt-2 text-xl font-black text-gray-900 dark:text-white">체크인 완료</h2>
+              <h2 className="text-xl font-black text-gray-900 dark:text-white">체크인 완료</h2>
               <p className="mt-2 text-body leading-6 text-gray-600 [overflow-wrap:anywhere] dark:text-white">
                 체크인 시간이 기록되었습니다. 이제 다른 참여자의 도착 상태 또는 최종 완료 단계를 확인하면 됩니다.
               </p>
@@ -179,10 +176,7 @@ export default function MateCheckInStatusRuntime({
       <Card className={`min-w-0 p-5 sm:p-6 ${mateSectionCardClass}`} data-testid="checkin-progress-card">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
-            <p className={mateMetaLabelClass}>
-              Group Progress
-            </p>
-            <h2 className="mt-2 text-xl font-black text-gray-900 dark:text-white">전체 체크인 진행률</h2>
+            <h2 className="text-xl font-black text-gray-900 dark:text-white">전체 체크인 진행률</h2>
             <p className="mt-2 text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white">
               개인 체크인과 별개로 전체 인원이 얼마나 도착했는지 보여줍니다.
             </p>

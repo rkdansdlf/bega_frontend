@@ -41,7 +41,7 @@ export interface MateListControlsRuntimeProps {
   };
 }
 
-const GUIDE_BUTTON_CLASS = 'rounded-full px-4 font-bold text-gray-700 hover:bg-primary/10 hover:text-primary dark:text-white dark:hover:bg-primary/20 dark:hover:text-primary';
+const GUIDE_BUTTON_CLASS = 'rounded-full px-4 font-bold text-gray-700 hover:bg-primary/10 hover:text-primary dark:text-white dark:hover:bg-primary/20 dark:hover:text-primary-light';
 const CREATE_BUTTON_CLASS = 'rounded-full bg-primary px-5 font-bold text-primary-foreground shadow-lg hover:bg-primary-hover';
 const SIDEBAR_CARD_CLASS = 'rounded-2xl border border-gray-200/80 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-card';
 
@@ -172,9 +172,6 @@ export default function MateListControlsRuntime({
     <div data-testid="mate-list-controls-runtime" className="min-w-0">
       <div className="mate-list-controls-heading mb-5 flex flex-wrap items-start justify-between gap-3 md:mb-6 md:items-end">
         <div className="min-w-0 w-full sm:w-auto">
-          <p className="mb-1 hidden text-13 font-semibold text-gray-500 dark:text-white/70 sm:block">
-            Mate Flow
-          </p>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <h1 className="text-2xl font-black tracking-tight text-gray-900 dark:text-white sm:text-3xl">
               직관 메이트 찾기

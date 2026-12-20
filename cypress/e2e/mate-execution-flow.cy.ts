@@ -125,7 +125,7 @@ describe('Mate execution flow UI', () => {
     cy.wait('@getManageParty');
     cy.wait(['@getManagePendingApplications', '@getManageApprovedApplications', '@getManageRejectedApplications']);
 
-    cy.contains('Host Control').should('be.visible');
+    cy.contains('h1', '파티 관리').should('be.visible');
     cy.get('[data-testid="manage-summary-strip"]').within(() => {
       cy.contains('거래 방식').should('be.visible');
       cy.contains('응답 필요').should('be.visible');
@@ -408,7 +408,7 @@ describe('Mate execution flow UI', () => {
 
     revealDeferredMateDetailContent();
     cy.contains('button', '신청 관리 (1)').should('be.visible').click();
-    cy.contains('Host Control').should('be.visible');
+    cy.contains('h1', '파티 관리').should('be.visible');
     cy.get('@getRouteParty.all').should((calls) => {
       expect(calls).to.have.length(baselinePartyRequestCount);
     });
@@ -422,7 +422,7 @@ describe('Mate execution flow UI', () => {
 
     cy.contains('button', '체크인').click();
     cy.wait('@getCheckIns');
-    cy.contains('Arrival Status').should('be.visible');
+    cy.contains('h1', '체크인').should('be.visible');
     cy.get('@getRouteParty.all').should((calls) => {
       expect(calls).to.have.length(baselinePartyRequestCount);
     });
@@ -494,11 +494,11 @@ describe('Mate execution flow UI', () => {
     visitWithAuth('/mate/942/manage');
     cy.wait('@getDirectManageParty');
     cy.wait(['@getDirectManagePendingApplications', '@getDirectManageApprovedApplications', '@getDirectManageRejectedApplications']);
-    cy.contains('Host Control').should('be.visible');
+    cy.contains('h1', '파티 관리').should('be.visible');
 
     cy.reload();
     cy.wait('@getDirectManageParty');
-    cy.contains('Host Control').should('be.visible');
+    cy.contains('h1', '파티 관리').should('be.visible');
   });
 
   it('loads the check-in route directly and recovers after refresh without router state', () => {
@@ -521,11 +521,11 @@ describe('Mate execution flow UI', () => {
     visitWithAuth('/mate/943/checkin?sessionId=session-943');
     cy.wait('@getDirectCheckInParty');
     cy.wait('@getDirectCheckIns');
-    cy.contains('Arrival Status').should('be.visible');
+    cy.contains('h1', '체크인').should('be.visible');
 
     cy.reload();
     cy.wait('@getDirectCheckInParty');
-    cy.contains('Arrival Status').should('be.visible');
+    cy.contains('h1', '체크인').should('be.visible');
   });
 
   it('recovers approved-participant chat history after the user retries', () => {

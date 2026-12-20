@@ -272,11 +272,11 @@ export default function UserProfileModal({
                                         <div className="flex items-center gap-1">
                                             <ProfileUsersIcon className="h-4 w-4 text-gray-400" />
                                             <span className="font-semibold text-gray-900 dark:text-white">{visibleFollowCounts.followerCount}</span>
-                                            <span className="text-gray-500">팔로워</span>
+                                            <span className="text-gray-500 dark:text-gray-400">팔로워</span>
                                         </div>
                                         <div className="flex items-center gap-1">
                                             <span className="font-semibold text-gray-900 dark:text-white">{visibleFollowCounts.followingCount}</span>
-                                            <span className="text-gray-500">팔로잉</span>
+                                            <span className="text-gray-500 dark:text-gray-400">팔로잉</span>
                                         </div>
                                     </div>
                                 )}

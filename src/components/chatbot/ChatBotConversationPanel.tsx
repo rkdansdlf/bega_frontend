@@ -121,7 +121,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
                 </span>
               )}
               {message.cached && (
-                <span className="inline-flex items-center gap-0.5 rounded-full border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-15 font-semibold text-amber-600 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-400">
+                <span className="inline-flex items-center gap-0.5 rounded-full border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-15 font-semibold text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-400">
                   <ChatBotZapIcon className="h-3 w-3" />
                   빠른 응답
                 </span>
@@ -132,7 +132,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
                   즐겨찾기
                 </span>
               )}
-              <p className="m-0 text-body text-gray-500 dark:text-white">
+              <p className="m-0 text-body text-gray-600 dark:text-white">
                 {message.timestamp.toLocaleTimeString('ko-KR', {
                   hour: '2-digit',
                   minute: '2-digit',
@@ -142,7 +142,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
           </div>
           {message.strategy === 'llm_knowledge_db_unavailable' && (
             <div className="mt-1.5 rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 text-body text-orange-700 dark:border-orange-700/40 dark:bg-orange-900/20 dark:text-orange-300">
-              ⚠️ 현재 통계 DB에 일시적으로 접근할 수 없어 일반 지식 기반으로 답변드렸습니다.
+              현재 통계 DB에 일시적으로 접근할 수 없어 일반 지식 기반으로 답변드렸습니다.
               수치는 부정확할 수 있습니다.
             </div>
           )}

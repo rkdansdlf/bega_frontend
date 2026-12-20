@@ -37,7 +37,7 @@ test('mate fallback skeletons remain visible against the dark page surface', asy
 test('mate controls fallback keeps the resolved page title stable while modules load', async () => {
   const source = await readFile(sourceUrl, 'utf8');
 
-  assert.match(source, /Mate Flow/);
+  assert.doesNotMatch(source, /Mate Flow/);
   assert.match(source, /직관 메이트 찾기/);
   assert.doesNotMatch(source, /같이가요/);
 });

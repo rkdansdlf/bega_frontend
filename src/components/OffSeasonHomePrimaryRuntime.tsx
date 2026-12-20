@@ -121,13 +121,13 @@ export default function OffSeasonHomePrimaryRuntime({
 
   return (
     <div
-      className="min-h-screen space-y-4 bg-gray-50 px-4 py-4 transition-colors sm:space-y-6 sm:px-6 sm:py-6 md:space-y-12 md:px-6 md:py-8 dark:bg-background"
+      className="min-h-screen space-y-[16px] bg-gray-50 px-[16px] py-[16px] transition-colors sm:space-y-6 sm:px-6 sm:py-6 md:space-y-12 md:px-6 md:py-8 dark:bg-background"
       data-testid="offseason-home-primary-runtime"
     >
       <button
         type="button"
         onClick={onNavigateHome}
-        className="group mb-0 flex min-h-11 max-w-full items-center gap-2 rounded-full border-2 border-primary px-4 py-1.5 text-15 text-primary transition-all hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:hover:bg-gray-800 sm:mb-2"
+        className="group mb-0 flex min-h-11 max-w-full items-center gap-2 rounded-full border-2 border-primary px-4 py-1.5 text-15 text-primary transition-all dark:text-primary-light hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:hover:bg-gray-800 sm:mb-2"
         data-testid="offseason-home-back"
       >
         <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10 transition-all group-hover:scale-110">
@@ -138,7 +138,7 @@ export default function OffSeasonHomePrimaryRuntime({
 
       <section className="relative overflow-hidden rounded-2xl border-none bg-primary shadow-xl md:rounded-3xl">
         <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-center opacity-20 pointer-events-none" />
-        <div className="relative z-10 px-4 py-4 sm:px-6 sm:py-8 md:px-8 md:py-12">
+        <div className="relative z-10 px-[16px] py-[16px] sm:px-6 sm:py-8 md:px-8 md:py-12">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div className="min-w-0">
               <OffseasonPill className="mb-3 border-none bg-yellow-400 px-3 py-1 text-15 font-bold text-gray-900 md:mb-4">{stoveLeagueLabel}</OffseasonPill>

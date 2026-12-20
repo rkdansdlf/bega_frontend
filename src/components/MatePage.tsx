@@ -39,9 +39,6 @@ function MateLoggedOutEntry() {
           <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <span className="text-lg font-black" aria-hidden="true">M</span>
           </div>
-          <p className="mb-2 text-13 font-semibold leading-snug text-muted-foreground">
-            Mate Flow
-          </p>
           <h1
             className="text-2xl font-black tracking-tight text-foreground max-sm:break-keep sm:text-3xl"
             style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}

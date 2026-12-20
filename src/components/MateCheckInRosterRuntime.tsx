@@ -72,10 +72,7 @@ export default function MateCheckInRosterRuntime({
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0">
-          <p className="text-body font-semibold uppercase tracking-[0.16em] text-gray-500 dark:text-white">
-            Arrival Roster
-          </p>
-          <h2 className="mt-2 text-xl font-black text-gray-900 dark:text-white">체크인 현황</h2>
+          <h2 className="text-xl font-black text-gray-900 dark:text-white">체크인 현황</h2>
           <p className="mt-2 text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white">
             이름이 확인된 참여자와 호스트의 도착 상태를 먼저 보여주고, 남은 인원은 수량으로 표시합니다.
           </p>

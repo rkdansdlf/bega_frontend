@@ -6,8 +6,10 @@ import { analyzeTicket, type TicketInfo } from '../api/ticket';
 import { getApiErrorMessage } from '../utils/errorUtils';
 import { formatStadiumDisplayName } from '../utils/stadiumDisplay';
 import {
+  MateCalendarIcon,
   MateCheckCircleIcon,
   MateLoaderIcon,
+  MateMapPinIcon,
   MateShieldIcon,
   MateTicketIcon,
 } from './icons/MateFlowIcons';
@@ -73,7 +75,7 @@ export default function MateApplyTicketVerificationPanel({
         if (result.date && result.date !== gameDate) {
           toast.warning('티켓의 날짜가 파티의 경기 날짜와 다릅니다. 확인해주세요.');
         }
-        toast.success('티켓 인증이 완료되었습니다! 🎫');
+        toast.success('티켓 인증이 완료되었습니다.');
       } else {
         toast.warning('티켓에서 충분한 정보를 추출하지 못했습니다. 더 선명한 사진으로 다시 시도해주세요.');
       }
@@ -123,10 +125,14 @@ export default function MateApplyTicketVerificationPanel({
             </div>
             {ticketInfo && (
               <div className="min-w-0 space-y-1.5 text-body text-green-600 [overflow-wrap:anywhere] dark:text-green-300">
-                {ticketInfo.date && <p>📅 {ticketInfo.date}</p>}
-                {ticketInfo.stadium && <p>🏟️ {formatStadiumDisplayName(ticketInfo.stadium)}</p>}
+                {ticketInfo.date && (
+                  <p className="flex items-center gap-1.5"><MateCalendarIcon className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="sr-only">경기일 </span>{ticketInfo.date}</p>
+                )}
+                {ticketInfo.stadium && (
+                  <p className="flex items-center gap-1.5"><MateMapPinIcon className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="sr-only">구장 </span>{formatStadiumDisplayName(ticketInfo.stadium)}</p>
+                )}
                 {(ticketInfo.section || ticketInfo.row || ticketInfo.seat) && (
-                  <p>💺 {[ticketInfo.section, ticketInfo.row, ticketInfo.seat].filter(Boolean).join(' ')}</p>
+                  <p className="flex items-center gap-1.5"><MateTicketIcon className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="sr-only">좌석 </span>{[ticketInfo.section, ticketInfo.row, ticketInfo.seat].filter(Boolean).join(' ')}</p>
                 )}
               </div>
             )}

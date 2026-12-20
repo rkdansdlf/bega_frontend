@@ -49,9 +49,9 @@ export default function OffSeasonHomeNewsRuntime({
         {isLoading ? (
           <div className="grid grid-cols-1 gap-4 md:gap-6 md:grid-cols-2">
             {[1, 2, 3, 4].map((i) => (
-              <Card key={i} className="animate-pulse border-none bg-white p-4 ring-1 ring-black/5 md:p-6 dark:bg-background dark:ring-white/10">
-                <div className="flex items-start gap-4 md:gap-5">
-                  <div className="h-12 w-12 rounded-full bg-gray-200 md:h-16 md:w-16 dark:bg-secondary" />
+              <Card key={i} className="animate-pulse border-none bg-white p-[16px] ring-1 ring-black/5 md:p-6 dark:bg-background dark:ring-white/10">
+                <div className="flex items-start gap-[16px] md:gap-5">
+                  <div className="h-[48px] w-[48px] rounded-full bg-gray-200 md:h-16 md:w-16 dark:bg-secondary" />
                   <div className="flex-1 space-y-3">
                     <div className="h-4 w-1/4 rounded bg-gray-200 dark:bg-secondary" />
                     <div className="h-5 w-3/4 rounded bg-gray-200 dark:bg-secondary" />
@@ -72,10 +72,10 @@ export default function OffSeasonHomeNewsRuntime({
         ) : (
           <div className="grid grid-cols-1 gap-4 md:gap-6 md:grid-cols-2">
             {bigEvents.map((news) => (
-              <Card key={news.id} className="relative overflow-hidden border-none bg-white p-4 ring-1 ring-black/5 md:p-6 dark:bg-background dark:ring-white/10">
-                <div className="flex items-start gap-4 md:gap-5">
+              <Card key={news.id} className="relative overflow-hidden border-none bg-white p-[16px] ring-1 ring-black/5 md:p-6 dark:bg-background dark:ring-white/10">
+                <div className="flex items-start gap-[16px] md:gap-5">
                   <div className="flex-shrink-0">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full border border-gray-100 bg-gray-50 shadow-sm md:h-16 md:w-16 dark:border-border dark:bg-card">
+                    <div className="flex h-[48px] w-[48px] items-center justify-center rounded-full border border-gray-100 bg-gray-50 shadow-sm md:h-16 md:w-16 dark:border-border dark:bg-card">
                       <TeamLogo team={getTeamName(news.team)} size={36} className="md:h-11 md:w-11" />
                     </div>
                   </div>
