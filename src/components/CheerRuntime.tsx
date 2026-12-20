@@ -119,21 +119,21 @@ const CheerFeedRuntimeFallback = () => (
         {[1, 2, 3].map((index) => (
             <div key={index} className="px-4 py-4 animate-pulse">
                 <div className="flex gap-3">
-                    <div className="h-10 w-10 rounded-full bg-slate-200 dark:bg-secondary flex-shrink-0" />
+                    <div className="h-10 w-10 rounded-full bg-slate-200 dark:bg-white/10 flex-shrink-0" />
                     <div className="min-w-0 flex-1 space-y-3">
                         <div className="flex items-center gap-2">
-                            <div className="h-4 w-24 bg-slate-200 dark:bg-secondary rounded" />
-                            <div className="h-3 w-16 bg-slate-200 dark:bg-secondary rounded" />
+                            <div className="h-4 w-24 bg-slate-200 dark:bg-white/10 rounded" />
+                            <div className="h-3 w-16 bg-slate-200 dark:bg-white/10 rounded" />
                         </div>
                         <div className="space-y-2">
-                            <div className="h-4 w-full bg-slate-200 dark:bg-secondary rounded" />
-                            <div className="h-4 w-5/6 bg-slate-200 dark:bg-secondary rounded" />
-                            <div className="h-4 w-4/6 bg-slate-200 dark:bg-secondary rounded" />
+                            <div className="h-4 w-full bg-slate-200 dark:bg-white/10 rounded" />
+                            <div className="h-4 w-5/6 bg-slate-200 dark:bg-white/10 rounded" />
+                            <div className="h-4 w-4/6 bg-slate-200 dark:bg-white/10 rounded" />
                         </div>
                         <div className="flex gap-4 pt-2">
-                            <div className="h-4 w-12 bg-slate-200 dark:bg-secondary rounded" />
-                            <div className="h-4 w-12 bg-slate-200 dark:bg-secondary rounded" />
-                            <div className="h-4 w-12 bg-slate-200 dark:bg-secondary rounded" />
+                            <div className="h-4 w-12 bg-slate-200 dark:bg-white/10 rounded" />
+                            <div className="h-4 w-12 bg-slate-200 dark:bg-white/10 rounded" />
+                            <div className="h-4 w-12 bg-slate-200 dark:bg-white/10 rounded" />
                         </div>
                     </div>
                 </div>
@@ -617,16 +617,16 @@ export default function CheerRuntime({
                                 fallback={(
                                     <section className="relative mx-4 mt-4 rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] dark:border-border dark:bg-card">
                                         <div className="flex animate-pulse gap-3">
-                                            <div className="h-10 w-10 shrink-0 rounded-full bg-slate-200 dark:bg-secondary" />
+                                            <div className="h-10 w-10 shrink-0 rounded-full bg-slate-200 dark:bg-white/10" />
                                             <div className="flex-1 space-y-3">
-                                                <div className="h-5 w-full rounded bg-slate-200 dark:bg-secondary" />
-                                                <div className="h-5 w-5/6 rounded bg-slate-200 dark:bg-secondary" />
+                                                <div className="h-5 w-full rounded bg-slate-200 dark:bg-white/10" />
+                                                <div className="h-5 w-5/6 rounded bg-slate-200 dark:bg-white/10" />
                                                 <div className="flex items-center justify-between border-t border-border/70 pt-2 dark:border-border">
                                                     <div className="flex gap-2">
-                                                        <div className="h-6 w-6 rounded-full bg-slate-200 dark:bg-secondary" />
-                                                        <div className="h-6 w-6 rounded-full bg-slate-200 dark:bg-secondary" />
+                                                        <div className="h-6 w-6 rounded-full bg-slate-200 dark:bg-white/10" />
+                                                        <div className="h-6 w-6 rounded-full bg-slate-200 dark:bg-white/10" />
                                                     </div>
-                                                    <div className="h-8 w-24 rounded-full bg-slate-200 dark:bg-secondary" />
+                                                    <div className="h-8 w-24 rounded-full bg-slate-200 dark:bg-white/10" />
                                                 </div>
                                             </div>
                                         </div>
@@ -663,8 +663,8 @@ export default function CheerRuntime({
                                 <Suspense
                                     fallback={(
                                         <section className="mx-4 mt-4 animate-pulse rounded-2xl border border-slate-200 bg-white p-5 dark:border-border dark:bg-card">
-                                            <div className="h-5 w-32 rounded bg-slate-200 dark:bg-secondary" />
-                                            <div className="mt-5 h-24 rounded-xl bg-slate-100 dark:bg-secondary" />
+                                            <div className="h-5 w-32 rounded bg-slate-200 dark:bg-white/10" />
+                                            <div className="mt-5 h-24 rounded-xl bg-slate-100 dark:bg-white/10" />
                                         </section>
                                     )}
                                 >
@@ -683,9 +683,9 @@ export default function CheerRuntime({
                             ) : isSearchSettling ? (
                                 <section className="mx-4 mt-4 rounded-2xl border border-slate-200 bg-white px-5 py-8 dark:border-border dark:bg-card">
                                     <div className="space-y-3 animate-pulse">
-                                        <div className="h-4 w-36 rounded bg-slate-200 dark:bg-secondary" />
-                                        <div className="h-16 rounded-xl bg-slate-100 dark:bg-secondary" />
-                                        <div className="h-16 rounded-xl bg-slate-100 dark:bg-secondary" />
+                                        <div className="h-4 w-36 rounded bg-slate-200 dark:bg-white/10" />
+                                        <div className="h-16 rounded-xl bg-slate-100 dark:bg-white/10" />
+                                        <div className="h-16 rounded-xl bg-slate-100 dark:bg-white/10" />
                                     </div>
                                 </section>
                             ) : shouldRenderFeedRuntime ? (
@@ -718,15 +718,15 @@ export default function CheerRuntime({
                                         <div className="flex w-full flex-col gap-4">
                                             <div className="rounded-2xl border border-border/70 bg-white p-4 dark:border-border dark:bg-card">
                                                 <div className="space-y-3">
-                                                    <div className="h-5 w-28 rounded bg-slate-100 dark:bg-secondary" />
-                                                    <div className="h-14 rounded bg-slate-100 dark:bg-secondary" />
-                                                    <div className="h-20 rounded bg-slate-100 dark:bg-secondary" />
+                                                    <div className="h-5 w-28 rounded bg-slate-100 dark:bg-white/10" />
+                                                    <div className="h-14 rounded bg-slate-100 dark:bg-white/10" />
+                                                    <div className="h-20 rounded bg-slate-100 dark:bg-white/10" />
                                                 </div>
                                             </div>
                                             <div className="rounded-2xl border border-border/70 bg-white p-4 dark:border-border dark:bg-card">
                                                 <div className="space-y-3">
-                                                    <div className="h-5 w-20 rounded bg-slate-100 dark:bg-secondary" />
-                                                    <div className="h-24 rounded bg-slate-100 dark:bg-secondary" />
+                                                    <div className="h-5 w-20 rounded bg-slate-100 dark:bg-white/10" />
+                                                    <div className="h-24 rounded bg-slate-100 dark:bg-white/10" />
                                                 </div>
                                             </div>
                                         </div>
@@ -760,26 +760,15 @@ export default function CheerRuntime({
                 </div>
             </div>
 
-            <Suspense fallback={null}>
-                <LazyCheerMobileBottomNav
-                    activeItem="team"
-                    userProfilePath={userProfilePath}
-                    onWriteClick={handleWriteClick}
-                    teamAccent={teamAccent}
-                    activeTextAccent={tabActiveAccentText}
-                />
-            </Suspense>
-
-            {/* 태블릿 세로(768-1023): 우하단 FAB 56px — 이 구간에서만 게시 진입점 노출 */}
-            <button
-                type="button"
-                onClick={handleWriteClick}
-                className="fixed bottom-6 right-6 z-40 hidden h-14 w-14 items-center justify-center rounded-full text-white shadow-lg transition-transform active:scale-[0.98] md:flex lg:hidden"
-                style={{ backgroundColor: teamAccent }}
-                aria-label="게시하기"
-            >
-                <PenSquareIcon className="h-6 w-6" />
-            </button>
+            {!openComposerOnMount && (
+                <Suspense fallback={null}>
+                    <LazyCheerMobileBottomNav
+                        activeItem="team"
+                        onWriteClick={handleWriteClick}
+                        teamAccent={tabActiveAccentText}
+                    />
+                </Suspense>
+            )}
         </div>
     );
 }

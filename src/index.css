@@ -136,8 +136,6 @@
     --shadow-none: none;
     --shadow-surface: 0 18px 48px -32px rgba(15, 23, 42, 0.28);
     --shadow-floating: 0 24px 56px -32px rgba(15, 23, 42, 0.34);
-    --shadow-cheer-mobile-chrome: 0 1px 2px rgba(15, 23, 42, 0.04), 0 18px 40px -16px rgba(15, 67, 56, 0.35);
-    --shadow-cheer-mobile-chrome-dark: 0 1px 2px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.06), 0 18px 40px -16px rgba(15, 120, 85, 0.18);
 
     /* Cheer board (design v2) — literal hex/rgba per design handoff THEMES object */
     --cheer-page-bg: #f9fafb;
@@ -151,9 +149,7 @@
     --cheer-repost-on: #059669;
     --shadow-dialog: 0 28px 80px -30px rgba(15, 23, 42, 0.40);
     --shadow-home-board: 0 18px 60px -28px rgba(16, 185, 129, 0.55);
-    --shadow-mobile-action: 0 4px 12px rgba(15, 23, 42, 0.22);
     --shadow-mobile-chrome: 0 18px 40px -16px rgba(15, 67, 56, 0.32);
-    --shadow-mobile-tab-active: 0 4px 12px -4px rgba(45, 95, 79, 0.4);
     --shadow-navbar-capsule: 0 1px 2px rgba(15, 23, 42, 0.04), 0 20px 50px -20px rgba(15, 67, 56, 0.35);
     --shadow-navbar-capsule-dark: 0 1px 2px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.04), 0 20px 50px -20px rgba(0, 0, 0, 0.65);
     --shadow-navbar-pill: 0 10px 24px -16px rgba(15, 23, 42, 0.48);
@@ -339,10 +335,6 @@
       --mobile-chrome-bottom-offset: 0.5rem;
     }
 
-    nav[data-testid="cheer-mobile-bottom-nav"] {
-      padding-top: 0;
-    }
-
     button[data-testid="chatbot-request-launcher"] {
       width: 44px;
       height: 44px;
@@ -359,6 +351,13 @@
       clip: rect(0, 0, 0, 0);
       white-space: nowrap;
       border: 0;
+    }
+  }
+
+  /* 전체 메뉴가 열려 있는 동안에는 페이지별 하단 바를 숨긴다. */
+  @media (max-width: 1023px) {
+    body:has(.mobile-menu-layer) [data-mobile-page-actions] {
+      visibility: hidden;
     }
   }
 
@@ -395,6 +394,11 @@
 
 }
 
+.dark .mobile-bottom-bar.border {
+  background-color: #141a18;
+  border-color: #505c57;
+}
+
 @layer components {
   /* 같이가요: 모바일 하단 탭바 바로 위에 붙는 CTA 바·채팅 입력창 */
   .mate-dock {
@@ -409,23 +413,6 @@
   @media (max-height: 520px) {
     .mate-dock {
       position: static;
-    }
-  }
-  /* 상세 화면 모바일 CTA 바: 문서 길이와 무관하게 화면 기준으로 탭바 위에 고정한다.
-     높이가 낮은 화면(가로 모드 등)에서는 도킹을 풀고, 자리 확보용 spacer도 함께 숨긴다. */
-  .mate-dock-fixed {
-    position: fixed;
-    inset-inline: var(--space-16);
-    bottom: var(--mobile-dock-bottom);
-  }
-  @media (max-height: 520px) {
-    .mate-dock-fixed {
-      position: relative;
-      inset-inline: auto;
-      bottom: auto;
-    }
-    .mate-dock-fixed-spacer {
-      display: none;
     }
   }
   .mate-chat-scroll {

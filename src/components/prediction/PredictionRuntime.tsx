@@ -20,6 +20,7 @@ import { PREDICTION_BRAND_GRADIENT_CLASS } from './predictionUiTokens';
 
 const AppQueryProvider = lazy(() => import('../AppQueryProvider'));
 const PredictionMatchRuntime = lazy(() => import('./PredictionMatchRuntime'));
+const PredictionMobileScheduleActions = lazy(() => import('./PredictionMobileScheduleActions'));
 const loadPredictionRankingTab = () => import('./PredictionRankingTab');
 const loadPredictionAnimatedSections = () => import('../PredictionAnimatedSections');
 const loadRankingPrediction = () => import('../RankingPrediction');
@@ -28,6 +29,10 @@ const loadPredictionStatsPanel = () => import('./PredictionStatsPanel');
 const PredictionRankingTab = lazy(loadPredictionRankingTab);
 const PredictionAnimatedSections = lazy(loadPredictionAnimatedSections);
 const PREDICTION_RANKING_PRELOAD_DELAY_MS = 2500;
+const predictionTabs = [
+  { id: 'match', label: '승부예측' },
+  { id: 'ranking', label: '순위예측' },
+] as const;
 
 export function preloadPredictionRankingTabResources(includeUserStats: boolean) {
   void loadPredictionAnimatedSections();
@@ -61,6 +66,21 @@ export function getPredictionOtherGamesLinkState(dateParam: string | null) {
     date,
     path: buildPredictionListPath({ date }),
   };
+}
+
+export function PredictionSectionLoading({ ranking = false }: { ranking?: boolean } = {}) {
+  return (
+    <Card data-testid="prediction-section-loading" className={`rounded-2xl border border-border bg-card text-center shadow-sm dark:shadow-md ${ranking ? 'p-6' : 'relative mb-4 p-4'}`}>
+      <div className="inline-flex items-center gap-2 text-body font-bold text-muted-foreground">
+        <PredictionLoaderIcon className="h-4 w-4 animate-spin" />
+        {ranking ? '순위 예측 화면을 준비하고 있습니다.' : '경기 화면을 준비하고 있습니다.'}
+      </div>
+      <div
+        aria-hidden="true"
+        className={`mx-auto mt-3 h-2 animate-pulse rounded-full bg-muted motion-reduce:animate-none dark:bg-white/10 ${ranking ? 'w-36' : 'w-32'}`}
+      />
+    </Card>
+  );
 }
 
 export interface PredictionRuntimeProps {
@@ -137,50 +157,29 @@ export default function PredictionRuntime({
   }, [activeTab, contentTab, hasVisitedRankingTab, rankingFeatureReady]);
 
   const matchChildren = (
-    <Suspense
-      fallback={(
-        <Card className="relative mb-4 rounded-2xl border border-border bg-card p-4 text-center shadow-sm dark:border-border dark:bg-card dark:shadow-md">
-          <div className="inline-flex items-center gap-2 text-body font-bold text-muted-foreground">
-            <PredictionLoaderIcon className="h-4 w-4 animate-spin" />
-            경기 화면을 준비하고 있습니다.
-          </div>
-          <div aria-hidden="true" className="mx-auto mt-3 h-2 w-32 animate-pulse rounded-full bg-muted motion-reduce:animate-none" />
-        </Card>
-      )}
-    >
+    <Suspense fallback={<PredictionSectionLoading />}>
       <PredictionMatchRuntime />
     </Suspense>
   );
 
+  const rankingFallback = <PredictionSectionLoading ranking />;
   const rankingChildren = rankingFeatureReady ? (
-    <Suspense
-      fallback={(
-        <Card className="rounded-2xl border border-border bg-card p-6 text-center shadow-sm dark:border-border dark:bg-card dark:shadow-md">
-          <div className="inline-flex items-center gap-2 text-body font-bold text-muted-foreground">
-            <PredictionLoaderIcon className="h-4 w-4 animate-spin" />
-            순위 예측 화면을 준비하고 있습니다.
-          </div>
-          <div aria-hidden="true" className="mx-auto mt-3 h-2 w-36 animate-pulse rounded-full bg-muted motion-reduce:animate-none" />
-        </Card>
-      )}
-    >
+    <Suspense fallback={rankingFallback}>
       <PredictionRankingTab isLoggedIn={isLoggedIn} />
     </Suspense>
-  ) : (
-    <Card className="rounded-2xl border border-border bg-card p-6 text-center shadow-sm dark:border-border dark:bg-card dark:shadow-md">
-      <div className="inline-flex items-center gap-2 text-body font-bold text-muted-foreground">
-        <PredictionLoaderIcon className="h-4 w-4 animate-spin" />
-        순위 예측 화면을 준비하고 있습니다.
-      </div>
-      <div aria-hidden="true" className="mx-auto mt-3 h-2 w-36 animate-pulse rounded-full bg-muted motion-reduce:animate-none" />
-    </Card>
-  );
+  ) : rankingFallback;
 
   const shouldRenderAnimatedSections = contentTab === 'ranking' || hasVisitedRankingTab;
 
   return (
     <div className="min-h-screen bg-secondary/40 font-sans transition-colors duration-200 dark:bg-background">
       <Toaster position="top-right" />
+      <Suspense fallback={null}>
+        <PredictionMobileScheduleActions
+          isMatchTab={activeTab === 'match'}
+          onMatchTab={() => handleTabChange('match')}
+        />
+      </Suspense>
       <div className="mx-auto max-w-7xl px-0 pb-5 sm:px-6 sm:pt-5 lg:px-8">
         <div className={`${PREDICTION_BRAND_GRADIENT_CLASS} mb-4 overflow-hidden px-4 pb-4 pt-5 shadow-[0_18px_45px_-30px_rgba(15,23,42,0.9)] sm:rounded-3xl sm:px-5 sm:pt-5 dark:shadow-none`}>
           <div className="flex flex-col gap-3 animate-in fade-in slide-in-from-bottom-2 duration-500 sm:flex-row sm:items-center">
@@ -237,30 +236,19 @@ export default function PredictionRuntime({
                 className="pointer-events-none absolute bottom-1 left-1 top-1 z-0 w-[calc(50%-0.25rem)] rounded-lg bg-white shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
                 style={{ transform: activeTab === 'match' ? 'translateX(0)' : 'translateX(100%)' }}
               />
-              <button
-                type="button"
-                onClick={() => handleTabChange('match')}
-                data-testid="prediction-tab-match"
-                className={`relative z-10 min-h-11 flex-1 rounded-lg px-4 py-1.5 text-13 font-extrabold transition-colors focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 sm:text-body ${
-                  activeTab === 'match'
-                    ? 'text-primary-dark'
-                    : 'text-white/70 hover:text-white'
-                }`}
-              >
-                <span className="relative z-10">승부예측</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleTabChange('ranking')}
-                data-testid="prediction-tab-ranking"
-                className={`relative z-10 min-h-11 flex-1 rounded-lg px-4 py-1.5 text-13 font-extrabold transition-colors focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 sm:text-body ${
-                  activeTab === 'ranking'
-                    ? 'text-primary-dark'
-                    : 'text-white/70 hover:text-white'
-                }`}
-              >
-                <span className="relative z-10">순위예측</span>
-              </button>
+              {predictionTabs.map(({ id, label }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => handleTabChange(id)}
+                  data-testid={`prediction-tab-${id}`}
+                  className={`relative z-10 min-h-11 flex-1 rounded-lg px-4 py-1.5 text-13 font-extrabold transition-colors focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 sm:text-body ${
+                    activeTab === id ? 'text-primary-dark' : 'text-white/70 hover:text-white'
+                  }`}
+                >
+                  <span className="relative z-10">{label}</span>
+                </button>
+              ))}
             </div>
             <span className="hidden flex-1 sm:block" />
             <Link

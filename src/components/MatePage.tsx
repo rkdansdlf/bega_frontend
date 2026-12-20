@@ -6,6 +6,7 @@ import { buildLoginPath } from '../utils/loginRedirect';
 import { Button } from './ui/button';
 
 const MateRuntime = lazy(() => import('./Mate'));
+const MateGuestMobileActions = lazy(() => import('./MateGuestMobileActions'));
 const MateGuestSampleList = lazy(() => import('./MateGuestSampleList'));
 const AppQueryProvider = lazy(() => import('./AppQueryProvider'));
 
@@ -27,6 +28,9 @@ function MateLoggedOutEntry() {
 
   return (
     <div className="min-h-screen bg-background transition-colors duration-200">
+      <Suspense fallback={null}>
+        <MateGuestMobileActions />
+      </Suspense>
       <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-4xl items-center px-2 py-10 sm:px-6 lg:px-8">
         <section
           data-testid="mate-logged-out-entry"

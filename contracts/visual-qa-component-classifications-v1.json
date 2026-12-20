@@ -1489,22 +1489,13 @@
       "exportName": "default"
     },
     {
-      "id": "src/components/CheerMobileBottomNav.tsx#CheerMobileBottomNav.Icon",
+      "id": "src/components/CheerMobileBottomNav.tsx#CheerMobileBottomNav.SecondaryIcon",
       "classification": "grouped-gallery",
       "galleryId": "src/components/CheerMobileBottomNav.tsx#icon-gallery",
       "basis": "icon-symbol-or-module",
       "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
       "owner": "frontend-platform",
       "testEvidence": "visual-qa icon gallery exact symbol coverage",
-      "renderAccess": "hosted"
-    },
-    {
-      "id": "src/components/CheerMobileBottomNav.tsx#DEFAULT_ACCENT",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=literal",
-      "owner": "frontend-platform",
       "renderAccess": "hosted"
     },
     {
@@ -3734,6 +3725,15 @@
       "exportName": "default"
     },
     {
+      "id": "src/components/MateGuestMobileActions.tsx#MateGuestMobileActions",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is rendered by its parent mobile page.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/MateGuestSampleList.tsx#MATE_GUEST_SAMPLES",
       "classification": "nonvisual",
       "basis": "static-non-callable-runtime-shape",
@@ -4631,6 +4631,15 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/MatePage.tsx#MateGuestMobileActions",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/MatePage.tsx#MateGuestSampleList",
       "classification": "visual",
       "basis": "reviewed-react-wrapper",
@@ -4936,6 +4945,15 @@
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
       "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/MobilePageActions.tsx#MobilePageActions",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is rendered by its parent mobile page.",
       "testEvidence": "visual-qa-component-inventory containsJsx=true",
       "owner": "frontend-platform",
       "renderAccess": "hosted"
@@ -5597,6 +5615,44 @@
       "owner": "frontend-platform",
       "renderAccess": "module-export",
       "exportName": "default"
+    },
+    {
+      "id": "src/components/prediction/PredictionMobileScheduleActions.tsx#MOBILE_DATE_SHEET_SIZE",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/prediction/PredictionMobileScheduleActions.tsx#PredictionMobileScheduleActions",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is rendered by its parent mobile page.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/prediction/PredictionRuntime.tsx#PredictionMobileScheduleActions",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/prediction/PredictionRuntime.tsx#PredictionSectionLoading",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is rendered by its parent mobile page.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "PredictionSectionLoading"
     },
     {
       "id": "src/components/PredictionAnimatedSections.tsx#PredictionAnimatedSections",
@@ -6270,6 +6326,15 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/StadiumGuideRuntime.tsx#StadiumMobileActions",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/StadiumMapFallback.tsx#ACTION_BASE_CLASS",
       "classification": "nonvisual",
       "basis": "static-non-callable-runtime-shape",
@@ -6342,6 +6407,15 @@
       "owner": "frontend-platform",
       "renderAccess": "module-export",
       "exportName": "default"
+    },
+    {
+      "id": "src/components/StadiumMobileActions.tsx#StadiumMobileActions",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is rendered by its parent mobile page.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
     },
     {
       "id": "src/components/StadiumSeatMapStates.tsx#StadiumSeatMapErrorBoundary",
@@ -18157,15 +18231,6 @@
       "owner": "frontend-platform",
       "renderAccess": "module-export",
       "exportName": "default"
-    },
-    {
-      "id": "src/components/prediction/PredictionMatchPreviewTab.tsx#MOBILE_DATE_SHEET_SIZE",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=literal",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
     },
     {
       "id": "src/components/prediction/PredictionMatchPreviewTab.tsx#PREDICTION_SCHEDULE_INITIAL_RECT",

@@ -13,6 +13,7 @@ import {
 import { MatePlusIcon, MateSearchIcon, MateTicketIcon } from './icons/MateFlowIcons';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
+import MobilePageActions, { mobilePageActionClass, mobilePageActionLabelClass } from './MobilePageActions';
 
 const MateFilterBottomSheet = lazy(() => import('./MateFilterBottomSheet'));
 const MateGuidePanelRuntime = lazy(() => import('./MateGuidePanelRuntime'));
@@ -355,6 +356,34 @@ export default function MateListControlsRuntime({
           {children}
         </section>
       </div>
+
+      <MobilePageActions label="같이가요 하단 메뉴" testId="mate-list-mobile-bottom-nav">
+        <button
+          type="button"
+          onClick={openMobileFilter}
+          aria-label={mobileFilterButtonLabel}
+          aria-haspopup="dialog"
+          aria-expanded={isMobileFilterOpen}
+          className={mobilePageActionClass}
+        >
+          <MateSearchIcon aria-hidden="true" className="h-5 w-5" />
+          <span className={mobilePageActionLabelClass}>필터</span>
+          {activeMobileFilterCount > 0 && (
+            <span aria-hidden="true" className="absolute right-1 top-0.5 min-w-4 rounded-full bg-primary px-1 text-center text-10 font-bold text-primary-foreground">
+              {activeMobileFilterCount}
+            </span>
+          )}
+        </button>
+        <button
+          type="button"
+          onClick={handleCreatePartyClick}
+          aria-label="모집 글 쓰기"
+          className={mobilePageActionClass}
+        >
+          <MatePlusIcon aria-hidden="true" className="h-5 w-5" />
+          <span className={mobilePageActionLabelClass}>모집 글 쓰기</span>
+        </button>
+      </MobilePageActions>
 
       {isMobileFilterOpen ? (
         <Suspense fallback={null}>
