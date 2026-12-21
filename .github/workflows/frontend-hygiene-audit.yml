@@ -1,0 +1,44 @@
+name: Frontend Hygiene Audit
+
+on:
+  pull_request:
+    paths:
+      - "README.md"
+      - "src/components/**"
+      - "scripts/audit-flat-components.mjs"
+      - "scripts/audit-flat-components.test.mjs"
+      - "scripts/.component-root-allowlist.json"
+      - "scripts/check-docs-drift.mjs"
+      - "scripts/check-docs-drift.test.mjs"
+      - "package.json"
+      - ".github/workflows/frontend-hygiene-audit.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: frontend-hygiene-audit-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run docs drift audit
+        run: npm run docs:audit
+
+      - name: Run flat components allowlist check
+        run: npm run components:audit:check
+
+      - name: Run hygiene audit unit tests
+        run: node --test scripts/check-docs-drift.test.mjs scripts/audit-flat-components.test.mjs

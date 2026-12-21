@@ -1,3 +1,6 @@
+# Local integration testing / alternative container hosting image (Nginx).
+# Production hosting uses Cloudflare Workers (.github/workflows/cloudflare-deploy.yml, wrangler.jsonc, worker/index.ts).
+
 # Stage 1: Build
 FROM --platform=$BUILDPLATFORM node:22.23.4-slim AS builder
 
