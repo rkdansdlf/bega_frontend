@@ -2,523 +2,196 @@
 
 <div align="center">
 
-# ⚾ BEGA (야구 가이드)
+# ⚾ BEGA (Baseball Guide) Frontend
 
-<em>야구 팬을 위한 올인원 가이드 애플리케이션</em>
-
-<br>
-
-<!-- PROJECT LOGO or SCREENSHOT -->
-<!-- 스크린샷이 있다면 추가 -->
-<!-- <img src="./docs/screenshot.png" alt="BEGA Screenshot" width="800"> -->
+*KBO 야구 팬을 위한 올인원 가이드 웹 애플리케이션*
 
 <br>
 
-<!-- BADGES -->
-[![React](https://img.shields.io/badge/React-61DAFB.svg?style=flat&logo=React&logoColor=black)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6.svg?style=flat&logo=TypeScript&logoColor=white)](https://www.typescriptlang.org/)
-[![Vite](https://img.shields.io/badge/Vite-646CFF.svg?style=flat&logo=Vite&logoColor=white)](https://vitejs.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-06B6D4.svg?style=flat&logo=Tailwind-CSS&logoColor=white)](https://tailwindcss.com/)
-[![OCI](https://img.shields.io/badge/OCI-Object%20Storage-1F2A44.svg?style=flat&logo=oracle&logoColor=white)](https://www.oracle.com/cloud/)
-[![Docker](https://img.shields.io/badge/Docker-2496ED.svg?style=flat&logo=Docker&logoColor=white)](https://www.docker.com/)
+[React](https://react.dev/) [TypeScript](https://www.typescriptlang.org/) [Vite](https://vitejs.dev/) [Tailwind CSS](https://tailwindcss.com/) [Cloudflare Workers](https://workers.cloudflare.com/)
 
 <br>
 
-<em>사용된 기술 스택:</em>
-
-[![React Query](https://img.shields.io/badge/React%20Query-FF4154.svg?style=flat&logo=React-Query&logoColor=white)](https://tanstack.com/query)
-[![React Hook Form](https://img.shields.io/badge/React%20Hook%20Form-EC5990.svg?style=flat&logo=React-Hook-Form&logoColor=white)](https://react-hook-form.com/)
-[![Zustand](https://img.shields.io/badge/Zustand-000000.svg?style=flat&logo=React&logoColor=white)](https://zustand-demo.pmnd.rs/)
-[![React Router](https://img.shields.io/badge/React%20Router-CA4245.svg?style=flat&logo=React-Router&logoColor=white)](https://reactrouter.com/)
+[TanStack Query](https://tanstack.com/query) [Zustand](https://zustand-demo.pmnd.rs/) [React Router](https://reactrouter.com/)
 
 </div>
-
-<br>
-
----
 
 ## 📋 목차
 
-- [프로젝트 소개](#-프로젝트-소개)
-- [주요 기능](#-주요-기능)
-- [스크린샷](#-스크린샷)
-- [기술 스택](#-기술-스택)
-- [아키텍처](#-아키텍처)
-- [프로젝트 구조](#-프로젝트-구조)
-- [시작하기](#-시작하기)
-- [QA](#-qa)
-- [환경 변수](#-환경-변수)
-- [배포](#-배포)
-- [관련 저장소](#-관련-저장소)
-- [팀원](#-팀원)
-- [라이선스](#-라이선스)
-
----
+* [프로젝트 소개](#-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%86%8C%EA%B0%9C)
+* [주요 기능](#-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5)
+* [기술 스택](#-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
+* [아키텍처](#-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)
+* [프로젝트 구조](#-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B5%AC%EC%A1%B0)
+* [시작하기](#-%EC%8B%9C%EC%9E%91%ED%95%98%EA%B8%B0)
+* [테스트 및 QA](#-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EB%B0%8F-qa)
+* [배포](#-%EB%B0%B0%ED%8F%AC)
+* [관련 저장소](#-%EA%B4%80%EB%A0%A8-%EC%A0%80%EC%9E%A5%EC%86%8C)
 
 ## 🎯 프로젝트 소개
 
-**BEGA (Baseball Guide)** 는 KBO 야구 팬들을 위한 종합 가이드 애플리케이션입니다.
-
-직관 기록부터 구장 정보, 같이가요 메이트 매칭, AI 챗봇까지 야구 팬에게 필요한 모든 기능을 한 곳에서 제공합니다.
-
-### ✨ 왜 BEGA인가요?
-
-> 🎫 **혼자 가는 직관이 아쉬웠던 적 있으신가요?**
-> 
-> BEGA는 같은 경기를 보러 가는 팬들을 연결해주고, 직관의 추억을 기록하며, AI 챗봇으로 궁금한 경기 정보를 바로 확인할 수 있습니다.
-
----
+**BEGA (Baseball Guide)** 는 KBO 야구 팬을 위한 종합 가이드 SPA입니다. 경기 승부예측, 구장별 좌석맵 및 가이드, 직관 다이어리, 동행 매칭(같이가요 / Mate), 응원 커뮤니티, 실시간 채팅·DM, AI 챗봇 및 AI 코치 분석을 하나의 웹 앱에서 제공합니다.
 
 ## 🚀 주요 기능
 
-### 📝 직관 다이어리
-경기 관람 기록을 사진, 감정, 경기 결과와 함께 저장하세요.
-- 📅 주간/월간 캘린더 뷰
-- 📸 최대 6장 사진 업로드
-- 😊 감정 태그 및 메모 작성
-- 📊 개인 직관 통계 분석
-
-### 👥 같이가요 (메이트 매칭)
-함께 직관할 메이트를 찾아보세요.
-- 🎯 경기별 메이트 모집 게시판
-- 🔍 팀/날짜/구장별 필터 검색
-- 💬 실시간 참가 신청 및 수락
-- 👤 프로필 기반 매칭
-
-### 🏟️ 구장 가이드
-KBO 10개 구단의 9개 홈구장(잠실은 LG·두산 공동 사용) 상세 정보를 확인하세요.
-- 🗺️ 구장별 좌석 배치도
-- 🍔 먹거리 및 편의시설 안내
-- 🚗 교통 정보 및 주차 안내
-- 📍 주변 맛집 추천
-
-### 🤖 AI 챗봇
-KBO 리그에 대한 모든 궁금증을 해결하세요.
-- 🎙️ 음성 인식 지원 (STT)
-- 📈 선수 통계 및 경기 기록 조회
-- 💡 자연어 기반 질의응답
-- ⚡ 실시간 경기 정보
-
-### 📊 통계 대시보드
-나만의 직관 데이터를 분석해보세요.
-- 🏆 팀별 직관 승률
-- 📆 월별 직관 횟수 추이
-- 🏟️ 구장별 방문 통계
-- 🎯 직관 목표 달성률
-
----
-
-## 📸 스크린샷
-
-<div align="center">
-
-| 홈 화면 | 직관 다이어리 | 같이가요 |
-|:---:|:---:|:---:|
-| ![Home](./docs/screenshots/home.png) | ![Diary](./docs/screenshots/diary.png) | ![Mate](./docs/screenshots/mate.png) |
-
-| 구장 가이드 | AI 챗봇 | 통계 |
-|:---:|:---:|:---:|
-| ![Stadium](./docs/screenshots/stadium.png) | ![Chatbot](./docs/screenshots/chatbot.png) | ![Stats](./docs/screenshots/stats.png) |
-
-</div>
-
----
+* **직관 다이어리 (`Diary`)**: 관람 기록, 사진 업로드, 감정 태그, 티켓 OCR 연동 및 개인 직관 승률·통계 대시보드
+* **같이가요 (`Mate`)**: 경기별 동행 모집·신청·체크인, 결제 연동(Toss Payments SDK), STOMP 기반 실시간 파티 채팅 및 1:1 DM
+* **구장 가이드 (`Stadium`)**: KBO 10개 구단 9개 홈구장 인터랙티브 좌석맵, 시야 정보, 먹거리·교통·편의시설 안내
+* **승부예측 & 리더보드 (`Prediction` / `Leaderboard`)**: 경기별 승부예측, 실시간 경기 현황, 시즌 순위 예측 공유 및 랭킹
+* **응원 커뮤니티 (`Cheer`)**: 게시글·댓글·북마크·실시간 응원 배틀 및 비시즌(Offseason) 이적 현황
+* **AI 챗봇 & AI 코치 (`Chatbot` / `Coach`)**: 계약 기반 SSE v2(`X-AI-Event-Version: 2`) 실시간 스트리밍, 음성 질문(STT), 경기·팀 AI 분석
 
 ## 🛠️ 기술 스택
 
 ### 프론트엔드
 
 | 분류 | 기술 |
-|:---|:---|
-| **프레임워크** | React 18 + TypeScript |
-| **빌드 도구** | Vite |
-| **스타일링** | Tailwind CSS + shadcn/ui |
-| **상태 관리** | Zustand |
-| **서버 상태** | TanStack Query (React Query) |
-| **폼** | React Hook Form + Zod |
-| **라우팅** | React Router v6 |
-| **HTTP 클라이언트** | Axios |
+| :--- | :--- |
+| **UI / 언어** | React `^18.3.1`, TypeScript `^5.9.3` (`strict: true`) |
+| **빌드 / 번들러** | Vite `^7.3.6`, `@cloudflare/vite-plugin` |
+| **라우팅** | React Router `^7.9.6` |
+| **상태 관리** | Zustand `^5.0.10` (클라이언트), TanStack Query `^5.90.7` (서버 상태) |
+| **HTTP / 스트리밍** | 네이티브 `fetch` 래퍼 (`src/api/httpClientCore.ts`, `privateClient.ts`, `publicClient.ts`), 커스텀 SSE 파서 (`src/api/sse.ts`) |
+| **실시간 통신** | `@stomp/stompjs` `^7.2.1`, `sockjs-client` |
+| **스타일링 / UI** | Tailwind CSS `^3.4.19`, `@phosphor-icons/react`, `@tanstack/react-virtual` |
+| **계약 / 결제** | `openapi-typescript` `^7.13.0`, `@tosspayments/tosspayments-sdk` `^2.5.0` |
+| **테스트** | Node Native Test Runner (`node --import tsx --test`), Cypress `^16.5.1`, Playwright 모바일·리플로우 QA |
 
-### 인프라
+### 호스팅 및 배포 인프라
 
-| 분류 | 기술 |
-|:---|:---|
-| **데이터베이스 및 저장소** | OCI Autonomous Database + OCI Object Storage |
-| **컨테이너** | Docker |
-| **CI/CD** | GitHub Actions |
-| **호스팅** | Cloudflare Workers 정적 자산 + CDN |
-
----
+| 분류 | 구성 |
+| :--- | :--- |
+| **프로덕션 호스팅** | Cloudflare Workers + Static Assets (`worker/index.ts`, `wrangler.jsonc`) |
+| **로컬/대체 컨테이너** | Multi-stage Docker (`node:22.23.4-slim` → `nginx:1.25-alpine`, `Dockerfile`, `nginx.conf`) |
+| **CI/CD** | GitHub Actions (`.github/workflows/cloudflare-deploy.yml` 외 QA·계약 검증 워크플로우) |
 
 ## 🏗️ 아키텍처
-```
-┌─────────────────────────────────────────────────────────────┐
-│                        프론트엔드                            │
-│                   (React + TypeScript)                       │
-└─────────────────────────┬───────────────────────────────────┘
-                          │
-          ┌───────────────┼───────────────┐
-          ▼               ▼               ▼
-┌─────────────────┐ ┌───────────┐ ┌──────────────────────┐
-│  Spring Boot    │ │  FastAPI  │ │   OCI Object Storage │
-│  백엔드 API     │ │ AI 서버   │ │       (이미지)       │
-└────────┬────────┘ └─────┬─────┘ └──────────────────────┘
-         │                │
-         ▼                ▼
-┌───────────────────────────────────────────┐
-│        OCI Autonomous Database (Oracle)   │
-└───────────────────────────────────────────┘
+
+프론트엔드는 Cloudflare Workers에서 정적 에셋으로 서빙되며, 모든 REST·AI 스트리밍·WebSocket 트래픽은 `bega_backend` BFF(`VITE_API_BASE_URL`, 쿠키 인증 `credentials: 'include'`)를 통해 처리됩니다.
+
+```text
+Browser (React SPA via Cloudflare Workers)
+  │
+  ├── HTTPS /api/**          ──▶ bega_backend (Spring Boot 4.1 BFF)
+  ├── HTTPS /api/ai/** (SSE) ──▶ bega_backend ──▶ bega_AI (FastAPI, X-Internal-Api-Key)
+  └── WSS   /ws (STOMP)      ──▶ bega_backend (Outbox + Redis Pub/Sub)
 ```
 
----
+* **토큰 보안 브리지 (`worker/index.ts`)**: 비밀번호 재설정(`/password/reset/confirm`) 및 계정 복구(`/account/deletion/recovery`) 링크의 `?token=` 쿼리를 `Referrer-Policy: no-referrer`와 nonce-CSP 스크립트로 `#token=` 프래그먼트로 전환해 리퍼러 유출을 차단합니다.
+* **계약 동기화 (`contracts/`)**: `bega_backend`의 OpenAPI 스펙과 `bega_AI`의 `ai-stream-v2.openapi.json`(v2.1.0)을 동기화해 `src/api/generated/` 타입을 생성합니다.
 
 ## 📁 프로젝트 구조
-```
-src/
-├── assets/              # 정적 파일 (이미지, 폰트 등)
-├── components/          # 재사용 가능한 UI 컴포넌트
-│   ├── ui/             # 기본 UI 컴포넌트 (Button, Input, Modal 등)
-│   ├── layout/         # 레이아웃 컴포넌트 (Header, Footer, Sidebar)
-│   ├── diary/          # 다이어리 관련 컴포넌트
-│   ├── mate/           # 같이가요 관련 컴포넌트
-│   └── chatbot/        # AI 챗봇 관련 컴포넌트
-├── pages/              # 페이지 컴포넌트
-├── hooks/              # 커스텀 훅
-├── stores/             # Zustand 스토어
-├── services/           # API 서비스 레이어
-├── types/              # TypeScript 타입 정의
-├── utils/              # 유틸리티 함수
-├── constants/          # 상수 정의
-└── lib/                # 외부 라이브러리 설정
-```
 
----
+```text
+.
+├── contracts/               # AI SSE v2 OpenAPI 계약 및 비주얼 QA 스냅샷
+├── cypress/                 # Cypress E2E 테스트 스펙 및 픽스처
+├── scripts/                 # 빌드/번들/SEO/모바일 QA 및 감사 스크립트
+├── worker/                  # Cloudflare Worker 진입점 (canonical redirect, 404, 토큰 브리지)
+├── src/
+│   ├── api/                 # fetch 클라이언트, 도메인 API 모듈, SSE 파서, generated OpenAPI 타입
+│   ├── assets/              # 정적 에셋
+│   ├── components/          # 도메인·구장·UI 컴포넌트 (점진적 도메인 폴더 정리 대상)
+│   ├── constants/           # 앱 상수
+│   ├── data/                # 정적/구장 데이터
+│   ├── hooks/               # 커스텀 훅 (WebSocket, DM, 알림 등)
+│   ├── pages/               # 페이지 엔트리 컴포넌트
+│   ├── seo/                 # 메타데이터 및 SEO 유틸
+│   ├── shims/               # 선택 의존성 호환 심
+│   ├── store/               # Zustand 스토어 (auth, cheer, diary, prediction 등)
+│   ├── types/               # 공통 TypeScript 타입 정의
+│   └── utils/               # STOMP 클라이언트, 포맷터, 공통 유틸
+├── nginx.conf               # Docker 컨테이너 실행 시 Nginx 리버스 프록시 설정
+├── vite.config.ts           # Vite 빌드, 개발 프록시(/api, /ws), manualChunks 설정
+└── wrangler.jsonc           # Cloudflare Workers 배포 설정
+```
 
 ## 🚀 시작하기
 
 ### 사전 요구사항
 
-- **Node.js** v18.0.0 이상
-- **npm** v9.0.0 이상
-- **Docker** (선택) 컨테이너 실행 시
+* **Node.js** `>=22 <23` (`.nvmrc` 참조)
+* **npm** `>=10 <11`
+* **Docker** (선택, 컨테이너 기반 로컬 검증 시)
 
 ### 설치 및 실행
+
 ```bash
 # 1. 저장소 클론
-git clone https://github.com/your-username/bega-frontend.git
+git clone https://github.com/rkdansdlf/bega_frontend.git
+cd bega_frontend
 
-# 2. 디렉토리 이동
-cd bega-frontend
+# 2. 의존성 설치
+npm ci
 
-# 3. 의존성 설치
-npm install
-
-# 4. 환경 변수 설정
+# 3. 환경 변수 설정
 cp .env.example .env
-# .env 파일을 열어 필요한 값 입력
+# .env 파일에 VITE_API_BASE_URL, VITE_PROXY_TARGET, VITE_KAKAO_MAP_KEY 등을 입력
 
-# 5. 개발 서버 실행
+# 4. 개발 서버 실행 (기본 포트 5176, strictPort: true)
 npm run dev
 ```
 
-### Docker로 실행
+로컬 개발 시 `vite.config.ts`가 `/api`와 `/ws` 요청을 `VITE_PROXY_TARGET`(기본값 `http://localhost:8080`)으로 프록시합니다.
+
+### Docker로 실행 (로컬/대체 호스팅 확인용)
+
 ```bash
-# 이미지 빌드 및 실행 (빌드 환경 검사가 VITE_SITE_URL, VITE_API_BASE_URL 을 요구하며 둘 다 절대 HTTPS URL 이어야 한다)
+# 프로덕션 빌드 환경 검사는 절대 HTTPS URL의 VITE_SITE_URL, VITE_API_BASE_URL을 요구합니다.
 docker build \
   --build-arg VITE_SITE_URL=https://www.example.com \
   --build-arg VITE_API_BASE_URL=https://api.example.com \
   -t bega-frontend .
-# nginx 가 backend, ai-chatbot 호스트를 업스트림으로 해석하므로 compose 네트워크 안에서 실행하거나
-# 단독 확인 시 --add-host backend:127.0.0.1 --add-host ai-chatbot:127.0.0.1 을 지정한다
-docker run -p 5176:3000 bega-frontend
 
-# 또는 docker-compose 사용
-docker-compose up -d
+# nginx.conf가 /api, /api/ai, /ws를 backend:8080으로 프록시합니다.
+docker run --rm -p 3000:3000 --add-host backend:host-gateway bega-frontend
 ```
 
-### 구장 E2E 표준 실행
+## 🧪 테스트 및 QA
+
 ```bash
-# 1순위(로컬 서버 기동 상태): 자동 복구 경로
-npm run cy:run:heal -- --spec cypress/e2e/stadium.cy.ts --config baseUrl=http://127.0.0.1:5176
+# 타입 검사
+npx tsc --noEmit
 
-# 기본 대체 경로(서버 미기동/포트 바인딩 실패 포함): 복구 실행 경로
-npm run test:e2e:rescue -- --spec cypress/e2e/stadium.cy.ts
+# 단위/컴포넌트 테스트 (Node Native Test Runner)
+npm run test:unit
+
+# 문서 드리프트 및 평면 컴포넌트 유입 감사
+npm run docs:audit
+npm run components:audit:check
+
+# 프로덕션 빌드 및 번들/로그/SEO 사전 검증
+npm run build
+
+# OpenAPI / AI Stream v2 계약 타입 재생성
+npm run api:types
+npm run api:ai-stream:types
 ```
 
-### 다이어리 / 관리자 / AI E2E 실행
-```bash
-# 개별 결정론적 스펙
-npm run test:e2e:diary:dev
-npm run test:e2e:admin:dev
-npm run test:e2e:ai:dev
+모바일 회귀·포스트디플로이 스모크는 GitHub Actions 워크플로우를 통해 수동 실행할 수 있습니다.
 
-# 커버리지 확장 묶음 실행
-npm run test:e2e:coverage:dev
-```
+* 인증·DM·실서버 스모크: [.github/workflows/frontend-postdeploy-smoke.yml](.github/workflows/frontend-postdeploy-smoke.yml)
+* 모바일 리플로우·Prediction·Mate QA: [.github/workflows/frontend-mobile-qa.yml](.github/workflows/frontend-mobile-qa.yml)
 
-### 메이트 CI / E2E 실행
-```bash
-# 빠른 로컬 스모크
-npm run test:mate:smoke
-VITE_SITE_URL=http://localhost:5176 VITE_API_BASE_URL=http://localhost:8080 npm run build
-npm run test:e2e:mate:smoke
+## 🚢 배포
 
-# 전체 메이트 회귀 테스트
-npm run test:e2e:mate:full
+GitHub Actions의 [.github/workflows/cloudflare-deploy.yml](.github/workflows/cloudflare-deploy.yml)은 기본적으로 dry-run으로 동작하며, `CLOUDFLARE_DEPLOY_ENABLED=true`와 `CLOUDFLARE_API_TOKEN` / `CLOUDFLARE_ACCOUNT_ID` 시크릿 및 `VITE_*` 변수가 설정된 경우 `main` 푸시 시 Cloudflare Workers로 배포됩니다.
 
-# 변경 파일 기준 전체 회귀 라벨 적용 여부 로컬 확인
-npm run qa:mate:regression:label -- bega_frontend/src/components/MateDetail.tsx
-```
+* Worker 엔트리: [worker/index.ts](worker/index.ts)
+* Wrangler 설정: [wrangler.jsonc](wrangler.jsonc)
 
-- `Frontend Mate` workflow는 mate 관련 경로와 공용 의존성 변경 PR에서 smoke를 자동 실행합니다.
-- 같은 `Frontend Mate` workflow는 매일 03:00 KST에 regression을 실행하고, 수동 실행도 가능합니다.
-- mate 핵심 경로 변경 PR에는 `full-mate-regression` 라벨이 자동으로 붙고, 필요하면 수동으로도 추가해 workflow를 실행할 수 있습니다.
-- 수동 실행 시 `suite_scope`로 `all / route / create / extended`를 고를 수 있고, `upload_visual_artifacts`로 `mate-visual` 스크린샷 업로드를 요청할 수 있습니다.
-- 이 workflow는 `reports/mate-ci/*.json`과 raw log를 artifact로 올려 machine-readable 결과를 남깁니다.
-- pull request에서는 이 workflow가 sticky comment를 업데이트해서 stage별 결과와 artifact 이름을 바로 보여줍니다.
-- `npm run qa:mate:regression:label -- <changed-file...>` 로 auto-label 기준을 로컬에서 미리 확인할 수 있습니다.
+수동 검증 순서:
 
-### 실제 AI 챗봇 스모크 실행
-```bash
-# 필수: 실제 백엔드 기준 URL
-BACKEND_BASE_URL=http://localhost:8080 npm run test:e2e:ai:real
-
-# 선택: 기존 계정을 그대로 사용할 때
-BACKEND_BASE_URL=http://localhost:8080 \
-SMOKE_LOGIN_EMAIL=qa@example.com \
-SMOKE_LOGIN_PASSWORD=Test1234! \
-npm run test:e2e:ai:real
-```
-
-### DM 인증 스모크 실행
-```bash
-BASE_URL=http://127.0.0.1:18080 \
-CLIENT_ORIGIN=https://www.begabaseball.xyz \
-DM_SENDER_EMAIL=sender@example.com \
-DM_SENDER_PASSWORD='***' \
-DM_TARGET_EMAIL=target@example.com \
-DM_TARGET_PASSWORD='***' \
-DM_TARGET_HANDLE=@target \
-./scripts/dm_authenticated_smoke.sh
-```
-
-- `BASE_URL`가 `:18080`이면 script는 `CLIENT_ORIGIN`이 비어 있을 때 자동으로 `https://www.begabaseball.xyz`를 사용합니다.
-- credential fallback 순서는 `DM_* -> SMOKE_LOGIN_* / SMOKE_TARGET_* -> repo-local .env TEST_*` 입니다.
-- GitHub Actions에서는 [frontend-postdeploy-smoke.yml](/Users/mac/project/KBO_platform/.github/workflows/frontend-postdeploy-smoke.yml)을 `suite=dm`으로 `workflow_dispatch` 실행하면 되고, 아래 secrets가 필요합니다.
-  - sender: `FRONTEND_REAL_SMOKE_LOGIN_EMAIL`, `FRONTEND_REAL_SMOKE_LOGIN_PASSWORD`
-  - target: `FRONTEND_REAL_DM_TARGET_EMAIL`, `FRONTEND_REAL_DM_TARGET_PASSWORD`, `FRONTEND_REAL_DM_TARGET_HANDLE`
-- 같은 [frontend-postdeploy-smoke.yml](/Users/mac/project/KBO_platform/.github/workflows/frontend-postdeploy-smoke.yml)에서 `suite=real`, `run_dm_smoke=true`로 실행하면 같은 sender/target secrets를 사용해 DM smoke까지 이어서 수행합니다.
-- [frontend-postdeploy-smoke.yml](/Users/mac/project/KBO_platform/.github/workflows/frontend-postdeploy-smoke.yml)은 `suite=auth`, `run_dm_smoke=true`도 지원하므로, auth 공개 smoke와 DM smoke를 한 번에 돌릴 수 있습니다.
-
----
-
-## 🧪 QA
-
-### 모바일 fallback smoke
-```bash
-# Cypress가 막힌 로컬의 기본 대체 경로
-npm run qa:mobile:smoke
-
-# 이미 떠 있는 127.0.0.1:5176 프론트에만 명시적으로 attach
-npm run qa:mobile:smoke:attached
-
-# 다른 포트 프론트에 attach
-AUDIT_BASE_URL=http://127.0.0.1:5177 npm run qa:mobile:smoke:attached
-```
-
-- `qa:mobile:smoke`는 prediction smoke와 mate smoke를 순서대로 실행합니다.
-- 기본적으로 로컬 `127.0.0.1:5176` 프론트가 이미 떠 있으면 재사용하고, 없으면 각 runner가 필요한 dev server를 자체 기동합니다.
-- `qa:mobile:smoke:attached`는 두 smoke 모두 attach-only로 실행합니다.
-- combined 결과 요약은 `/Users/mac/project/KBO_platform/output/playwright/mobile-playwright-smoke-summary.md`에 저장됩니다.
-- GitHub Actions에서 같은 흐름을 수동 실행하려면 [frontend-mobile-qa.yml](/Users/mac/project/KBO_platform/.github/workflows/frontend-mobile-qa.yml)을 `suite=combined`로 `workflow_dispatch` 실행하면 됩니다.
-
-### Prediction 모바일 회귀
-```bash
-# 팀 기본 smoke
-npm run qa:prediction:mobile:smoke
-
-# 전체 상태 회귀
-npm run qa:prediction:mobile
-
-# 이미 떠 있는 127.0.0.1:5176 프론트에만 명시적으로 attach
-npm run qa:prediction:mobile:smoke:attached
-
-# 다른 포트 프론트에 attach
-AUDIT_BASE_URL=http://127.0.0.1:5177 npm run qa:prediction:mobile:smoke:attached
-```
-
-- `smoke`는 `match`, `ranking`, `ranking-save-dialog`, `ranking-saved`, `detail-error`를 대상으로 PR 검증용으로 사용합니다.
-- `smoke`는 로컬 `127.0.0.1:5176` 프론트가 이미 떠 있으면 그 서버를 재사용하고, 없으면 자체 dev server를 띄웁니다. prediction 검증의 팀 기본 명령으로 사용합니다.
-- `full`은 `ranking-ready`, `ranking-ended`, `empty`까지 포함한 8개 상태를 검증합니다.
-- `attached`는 기존 Vite 서버만 사용하고 새 dev server를 띄우지 않습니다. 다른 포트에 붙이거나 attach-only 동작이 필요할 때만 사용합니다.
-- 결과 요약은 `/Users/mac/project/KBO_platform/output/playwright/prediction-mobile-regression-summary.md`에, 상세 캡처는 `/Users/mac/project/KBO_platform/output/playwright/prediction-mobile/`에 저장됩니다.
-- GitHub Actions smoke workflow는 [frontend-mobile-qa.yml](/Users/mac/project/KBO_platform/.github/workflows/frontend-mobile-qa.yml)을 `suite=prediction`으로 사용합니다.
-
-### Mate 모바일 회귀
-```bash
-# 팀 기본 smoke
-npm run qa:mate:mobile:smoke
-
-# 전체 mate 모바일 회귀
-npm run qa:mate:mobile
-
-# 이미 떠 있는 127.0.0.1:5176 프론트에만 명시적으로 attach
-npm run qa:mate:mobile:smoke:attached
-
-# 다른 포트 프론트에 attach
-AUDIT_BASE_URL=http://127.0.0.1:5177 npm run qa:mate:mobile:smoke:attached
-```
-
-- `smoke`는 로컬 `127.0.0.1:5176` 프론트가 이미 떠 있으면 그 서버를 재사용하고, 없으면 자체 dev server를 띄웁니다. mate 검증의 기본 명령으로 사용합니다.
-- `attached`는 기존 Vite 서버만 사용하고 새 dev server를 띄우지 않습니다. 다른 포트에 붙이거나 attach-only 동작이 필요할 때만 사용합니다.
-- 결과 요약은 `/Users/mac/project/KBO_platform/output/playwright/mate-mobile-regression-summary.md`에 저장됩니다.
-
----
-
-## ⚙️ 환경 변수
-
-프로젝트 루트에 `.env` 파일을 생성하고 다음 변수를 설정합니다:
-```env
-# 로컬 same-origin / Vite proxy
-VITE_API_BASE_URL=/api
-VITE_PROXY_TARGET=http://localhost:8080
-
-# 공개 빌드/배포
-# API origin만 지정하세요. 런타임이 `${origin}/api`로 정규화합니다.
-# VITE_API_BASE_URL=https://api.begabaseball.xyz
-
-# 카카오 지도
-VITE_KAKAO_MAP_KEY=your_kakao_map_key
-
-# SEO canonical/sitemap 기준 URL (필수)
-VITE_SITE_URL=https://www.begabaseball.xyz
-
-# SEO 권장(운영 환경)
-# strict gate는 placeholder 값을 실패로 처리합니다.
-# VITE_GA4_MEASUREMENT_ID=G-REPLACE_WITH_REAL_MEASUREMENT_ID
-# VITE_GOOGLE_SITE_VERIFICATION=replace-with-real-google-site-verification
-# VITE_NAVER_SITE_VERIFICATION=replace-with-real-naver-site-verification
-```
-
-| 변수명 | 설명 | 필수 |
-|:---|:---|:---:|
-| `VITE_API_BASE_URL` | 로컬은 `/api`, 공개 빌드는 `https://api...` 형태의 API origin | ✅ |
-| `VITE_PROXY_TARGET` | 로컬 `npm run dev`에서 `/api` 프록시가 바라볼 백엔드 origin | 로컬 권장 |
-| `VITE_KAKAO_MAP_KEY` | 카카오 지도 JavaScript 키 | ✅ |
-| `VITE_SITE_URL` | canonical/sitemap 기준 URL | ✅ |
-| `VITE_MATE_REQUIRE_SOCIAL_VERIFICATION` | mate 진입 시 소셜 인증 정책 토글 | ✅ |
-| `VITE_GA4_MEASUREMENT_ID` | GA4 측정 ID | 운영 릴리즈 필수 |
-| `VITE_GOOGLE_SITE_VERIFICATION` | Google Search Console 검증 메타 | 운영 릴리즈 필수 |
-| `VITE_NAVER_SITE_VERIFICATION` | 네이버 서치어드바이저 검증 메타 | 운영 릴리즈 필수 |
-
-운영 배포 시에는 `.env`/`.env.prod` 파일을 직접 source 하지 않고, 배포 실행기(`process.env`)에서 `VITE_*` 값을 주입해야 합니다.
-즉, `deploy:cloudflare`는 `VITE_*`를 배포기 환경 변수로 전달받을 때만 소유자 메타가 반영됩니다.
-
-### 운영 배포 환경 변수 계약(최소 값)
-
-- 필수: `VITE_SITE_URL`, `VITE_API_BASE_URL`, `VITE_MATE_REQUIRE_SOCIAL_VERIFICATION`
-- 권장: `VITE_GA4_MEASUREMENT_ID`, `VITE_GOOGLE_SITE_VERIFICATION`, `VITE_NAVER_SITE_VERIFICATION`
-- 기본 운영 값:
-  - `VITE_SITE_URL=https://www.begabaseball.xyz`
-  - `VITE_API_BASE_URL=https://api.begabaseball.xyz`
-
----
-
-## 🌐 배포
-
-### Docker Compose 로컬 스모크
-```bash
-docker-compose up -d --build
-```
-
-이 경로는 로컬 확인용입니다. 운영 배포는 Cloudflare `wrangler deploy` 기준이며, Worker 번들과 클라이언트 정적 자산은 `npm run build`에서 함께 생성됩니다.
-
-### Cloudflare Worker 배포
-
-1. 배포기 env 계약 점검(운영): `VITE_SITE_URL`, `VITE_API_BASE_URL`, `VITE_MATE_REQUIRE_SOCIAL_VERIFICATION`, `VITE_GA4_MEASUREMENT_ID`, `VITE_GOOGLE_SITE_VERIFICATION`, `VITE_NAVER_SITE_VERIFICATION` 주입 확인
-2. 배포 실행 전 strict + SEO 게이트 실행: `npm run deploy:cloudflare`
-   (`npm run seo:env:check:strict` → `npm run seo:gate` → `wrangler deploy` 순)
-3. Cloudflare 로컬 확인: `npm run preview:cloudflare`
-4. 운영 배포: `CLOUDFLARE_API_TOKEN=... npm run deploy:cloudflare`
-5. 배포 후 1차 검증: `npm run seo:smoke:prod -- --base-url https://www.begabaseball.xyz --expected-site-url https://www.begabaseball.xyz`
-6. 배포 후 `https://begabaseball.xyz`가 `https://www.begabaseball.xyz`로 `301` 되는지, `*.pages.dev`가 `404`로 차단되는지, `/api/*`가 SPA로 떨어지지 않는지, `x-vercel-*` 응답 헤더가 사라졌는지, OAuth2 스모크가 통과하는지 확인
-
-GitHub Actions의 `Cloudflare Production Deploy`는 기본적으로 dry-run이며,
-`CLOUDFLARE_DEPLOY_ENABLED=true`일 때만 `main` 변경을 배포한다. production
-environment에 `CLOUDFLARE_API_TOKEN` secret과 `CLOUDFLARE_ACCOUNT_ID` 및 위
-`VITE_*` repository variables를 등록해야 실제 배포가 활성화된다.
-
-핵심 구성:
-
-- canonical redirect / SPA fallback worker: [worker/index.ts](/Users/mac/project/KBO_platform/bega_frontend/worker/index.ts)
-- Cloudflare 배포 설정: [wrangler.jsonc](/Users/mac/project/KBO_platform/bega_frontend/wrangler.jsonc)
-
-### 수동 배포
-
-1. 운영 env 계약 점검(배포기 or CI 런타임 주입): `VITE_*` 값이 기본 배포값으로 주입되어 있는지 확인
-2. 릴리즈 직전 strict 점검: `npm run seo:env:check:strict`
-3. 빌드 + SEO 게이트: `npm run seo:gate`
-4. Cloudflare를 사용하지 않는 예외 경로에서만 최종 `dist/` 산출물을 별도 호스팅/CDN에 배포
-5. 정적 파일 우선 서빙 후 SPA fallback이 동작하도록 라우팅 설정 (`robots.txt`, `sitemap.xml`, prerendered route HTML 보존)
-6. 배포 후 1차 검증: `npm run seo:smoke:prod -- --base-url https://www.begabaseball.xyz --expected-site-url https://www.begabaseball.xyz`
-7. SEO 점검 및 문제 해결 가이드: `/Users/mac/project/KBO_platform/task/operations/seo-checklist.md` 참조
-
-### Nginx 설정 예시
-```nginx
-server {
-    listen 80;
-    server_name your-domain.com;
-    root /var/www/bega/dist;
-    index index.html;
-
-    location / {
-        try_files $uri $uri/ /index.html;
-    }
-}
-```
-
----
+1. `npm run seo:env:check:strict`
+2. `npm run seo:gate`
+3. 배포 후 스모크: `npm run seo:smoke:prod -- --base-url https://www.begabaseball.xyz --expected-site-url https://www.begabaseball.xyz`
 
 ## 🔗 관련 저장소
 
-| 저장소 | 설명 | 기술 스택 |
-|:---|:---|:---|
-| [Backend](https://github.com/your-username/bega-backend) | REST API 서버 | Spring Boot, JPA |
-| [AI Server](https://github.com/your-username/bega-ai) | AI 챗봇 서버 | FastAPI, LangChain |
-
----
-
-## 👥 팀원
-
-<div align="center">
-
-| 이름 | 역할 | GitHub |
-|:---:|:---:|:---:|
-| **홍길동** | Frontend Lead | [@username](https://github.com/username) |
-| **김철수** | Backend Lead | [@username](https://github.com/username) |
-| **이영희** | AI/ML | [@username](https://github.com/username) |
-
-</div>
-
----
-
-## 📝 라이선스
-
-이 프로젝트는 [MIT 라이선스](./LICENSE)를 따릅니다.
-
----
-
-<div align="center">
-
-<br>
-
-**⚾ BEGA와 함께 더 즐거운 야구 직관 라이프를! ⚾**
-
-<br>
-
-[![GitHub Stars](https://img.shields.io/github/stars/your-username/bega-frontend?style=social)](https://github.com/your-username/bega-frontend)
-
-</div>
+| 저장소 | 설명 | 핵심 기술 스택 |
+| :--- | :--- | :--- |
+| [bega_backend](https://github.com/rkdansdlf/bega_backend) | 코어 REST/STOMP API 및 AI BFF 프록시 | Java 21, Spring Boot 4.1, JPA/QueryDSL, PostgreSQL/Oracle, Redis |
+| [bega_AI](https://github.com/rkdansdlf/bega_AI) | KBO RAG 챗봇, AI 코치, STT, Vision 서버 | Python 3.14, FastAPI, pgvector/Oracle, OpenRouter/OpenAI/Gemini |
 
 <div align="right">
 
