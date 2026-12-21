@@ -1,0 +1,39 @@
+name: AI Attribution Policy
+
+on:
+  pull_request:
+    types:
+      - opened
+      - edited
+      - synchronize
+      - reopened
+  workflow_dispatch:
+
+concurrency:
+  group: ai-attribution-policy-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ai-attribution-policy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run attribution hook and policy tests
+        run: node --test scripts/git-hooks/commit-msg.test.mjs scripts/check-ai-attribution.test.mjs
+
+      - name: Check PR metadata and commits
+        if: ${{ github.event_name == 'pull_request' }}
+        run: node scripts/check-ai-attribution.mjs

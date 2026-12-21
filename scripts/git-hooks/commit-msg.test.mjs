@@ -9,12 +9,24 @@ import { fileURLToPath } from 'node:url';
 const hookDir = path.dirname(fileURLToPath(import.meta.url));
 const hook = path.join(hookDir, 'commit-msg');
 
-const runHook = (message) => {
+const runHook = (message, envOverrides = {}) => {
   const dir = mkdtempSync(path.join(tmpdir(), 'commit-msg-hook-'));
   try {
     const file = path.join(dir, 'COMMIT_EDITMSG');
     writeFileSync(file, message);
-    return spawnSync('sh', [hook, file], { encoding: 'utf8' });
+    const env = { ...process.env };
+    delete env.GIT_AUTHOR_NAME;
+    delete env.GIT_AUTHOR_EMAIL;
+    delete env.GIT_COMMITTER_NAME;
+    delete env.GIT_COMMITTER_EMAIL;
+    Object.assign(env, {
+      GIT_AUTHOR_NAME: 'Operator',
+      GIT_AUTHOR_EMAIL: 'operator@example.com',
+      GIT_COMMITTER_NAME: 'Operator',
+      GIT_COMMITTER_EMAIL: 'operator@example.com',
+      ...envOverrides,
+    });
+    return spawnSync('sh', [hook, file], { encoding: 'utf8', env });
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -26,10 +38,25 @@ const blocked = [
   ['indented trailer', 'fix: x\n\n  Co-authored-by: Claude Opus 5 <x@y.z>\n'],
   ['anthropic address only', 'fix: x\n\nCo-Authored-By: Assistant <noreply@anthropic.com>\n'],
   ['generated-with line', 'fix: x\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n'],
+  ['Claude-Session trailer', 'fix: x\n\nClaude-Session: https://claude.ai/code/session_01abc\n'],
 ];
 for (const [name, message] of blocked) {
   test(`blocks: ${name}`, () => {
     const result = runHook(message);
+    assert.equal(result.status, 1, result.stderr);
+    assert.match(result.stderr, /not allowed/);
+  });
+}
+
+const blockedIdentities = [
+  ['Claude author name', { GIT_AUTHOR_NAME: 'Claude', GIT_AUTHOR_EMAIL: 'operator@example.com' }],
+  ['Anthropic author email', { GIT_AUTHOR_NAME: 'Operator', GIT_AUTHOR_EMAIL: 'noreply@anthropic.com' }],
+  ['Claude committer name', { GIT_COMMITTER_NAME: 'Claude', GIT_COMMITTER_EMAIL: 'operator@example.com' }],
+  ['Anthropic committer email', { GIT_COMMITTER_NAME: 'Operator', GIT_COMMITTER_EMAIL: 'noreply@anthropic.com' }],
+];
+for (const [name, envOverrides] of blockedIdentities) {
+  test(`blocks identity: ${name}`, () => {
+    const result = runHook('fix: x\n', envOverrides);
     assert.equal(result.status, 1, result.stderr);
     assert.match(result.stderr, /not allowed/);
   });
@@ -51,20 +78,38 @@ for (const [name, message] of allowed) {
 
 test('git commit is rejected end to end when core.hooksPath points at the hook', () => {
   const repo = mkdtempSync(path.join(tmpdir(), 'commit-msg-e2e-'));
-  const git = (...args) => spawnSync('git', ['-C', repo, ...args], { encoding: 'utf8' });
+  const git = (args, envOverrides = {}) => spawnSync('git', ['-C', repo, ...args], {
+    encoding: 'utf8',
+    env: { ...process.env, ...envOverrides },
+  });
   try {
-    git('init', '-q');
-    git('config', 'user.email', 'operator@example.com');
-    git('config', 'user.name', 'Operator');
-    git('config', 'core.hooksPath', hookDir);
+    git(['init', '-q']);
+    git(['config', 'user.email', 'operator@example.com']);
+    git(['config', 'user.name', 'Operator']);
+    git(['config', 'core.hooksPath', hookDir]);
     writeFileSync(path.join(repo, 'a.txt'), 'a\n');
-    git('add', 'a.txt');
+    git(['add', 'a.txt']);
 
-    const rejected = git('commit', '-m', 'chore: x', '-m', 'Co-Authored-By: Claude <noreply@anthropic.com>');
-    assert.notEqual(rejected.status, 0);
-    assert.match(rejected.stderr, /not allowed/);
+    const rejectedTrailer = git(['commit', '-m', 'chore: x', '-m', 'Co-Authored-By: Claude <noreply@anthropic.com>']);
+    assert.notEqual(rejectedTrailer.status, 0);
+    assert.match(rejectedTrailer.stderr, /not allowed/);
 
-    const accepted = git('commit', '-m', 'chore: x');
+    const rejectedSession = git(['commit', '-m', 'chore: x', '-m', 'Claude-Session: https://claude.ai/code/session_01abc']);
+    assert.notEqual(rejectedSession.status, 0);
+    assert.match(rejectedSession.stderr, /not allowed/);
+
+    const rejectedAuthor = git(['-c', 'user.name=Claude', '-c', 'user.email=noreply@anthropic.com', 'commit', '-m', 'chore: x']);
+    assert.notEqual(rejectedAuthor.status, 0);
+    assert.match(rejectedAuthor.stderr, /not allowed/);
+
+    const rejectedEnvCommitter = git(['commit', '-m', 'chore: x'], {
+      GIT_COMMITTER_NAME: 'Claude',
+      GIT_COMMITTER_EMAIL: 'noreply@anthropic.com',
+    });
+    assert.notEqual(rejectedEnvCommitter.status, 0);
+    assert.match(rejectedEnvCommitter.stderr, /not allowed/);
+
+    const accepted = git(['commit', '-m', 'chore: x']);
     assert.equal(accepted.status, 0, accepted.stderr);
   } finally {
     rmSync(repo, { recursive: true, force: true });
