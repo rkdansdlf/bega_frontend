@@ -273,15 +273,13 @@ jobs:
         VITE_GOOGLE_SITE_VERIFICATION=ciGoogleVerificationToken2026
         VITE_NAVER_SITE_VERIFICATION=ciNaverVerificationToken2026
         VITE_KAKAO_MAP_KEY=ciKakaoMapKey
-      # navbar-responsive measures text-fit at 200% root text, so it runs in cypress/included with the
-      # app font mounted (real Korean glyph widths); see the script header.
-      run_script: |
-        scripts/ci-cypress-included.sh 5176 cypress/e2e/navbar-responsive.cy.ts
-        npm run test:e2e:rescue -- --spec cypress/e2e/qa-notice-responsive.cy.ts
+      # Both specs measure text-fit at 200% root text, so they run in cypress/included with the app
+      # font mounted (real Korean glyph widths); see the script header.
+      run_script: scripts/ci-cypress-included.sh 5176 cypress/e2e/navbar-responsive.cy.ts,cypress/e2e/qa-notice-responsive.cy.ts
       summary_script: |
         echo "### Frontend Navbar E2E Guard" >> "${GITHUB_STEP_SUMMARY}"
-        echo "- cypress/e2e/navbar-responsive.cy.ts: Electron in cypress/included with Pretendard mounted (real Korean glyph widths)" >> "${GITHUB_STEP_SUMMARY}"
-        echo "- cypress/e2e/qa-notice-responsive.cy.ts: test:e2e:rescue" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Cypress specs: cypress/e2e/navbar-responsive.cy.ts, cypress/e2e/qa-notice-responsive.cy.ts" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Electron in cypress/included with Pretendard mounted (real Korean glyph widths)" >> "${GITHUB_STEP_SUMMARY}"
       artifact_name: frontend-navbar-e2e-artifacts
       artifact_paths: |
         cypress/screenshots/**
