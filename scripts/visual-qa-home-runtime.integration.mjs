@@ -20,7 +20,7 @@ const BASE_URL = process.env.P2C_BASE_URL ?? 'http://127.0.0.1:5180';
 const REPORT_DIR = resolve(PROJECT_ROOT, 'reports/visual-qa/p2-c-2026-09-10');
 const REPORT_PATH = join(REPORT_DIR, 'home-runtime.json');
 const SCREENSHOT_DIR = join(REPORT_DIR, 'screenshots');
-const COMPONENT_ID = 'src/components/HomeRuntime.tsx#HomeRuntime';
+const COMPONENT_ID = 'src/components/home/HomeRuntime.tsx#HomeRuntime';
 const CASES = ['normal', 'empty', 'retry-success', 'persistent-failure', 'manual', 'race', 'date-next', 'cta', 'offseason-cta', 'reentry'];
 const MATRIX = [
   { width: 320, zoom: 1, theme: 'light' },
@@ -415,7 +415,7 @@ export const runHomeRuntimeIntegration = async ({ baseUrl = BASE_URL } = {}) => 
       baseline: { total: 1014, registered: 465, pending: 549 },
       endingCounts: { total: 1014, registered: 466, pending: 548 },
       componentId: COMPONENT_ID,
-      route: { source: 'src/components/Home.tsx', host: 'src/components/AppRoutes.tsx#Home', pathname: '/home' },
+      route: { source: 'src/components/home/Home.tsx', host: 'src/pages/AppRoutes.tsx#Home', pathname: '/home' },
       matrix: { cases: CASES, dimensions: MATRIX, browsers: ['chromium', 'webkit'] },
       results,
       mutations,

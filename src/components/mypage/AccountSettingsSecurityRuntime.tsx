@@ -17,7 +17,7 @@ import { getApiErrorMessage } from '../../utils/errorUtils';
 import { useAuthAccessActions } from '../../store/authStore';
 import { PRIVATE_QUERY_KEYS } from '../../utils/privateQueryKeys';
 import { useViewerQueryScope } from '../../hooks/useViewerQueryScope';
-import VerificationRequiredDialog from '../VerificationRequiredDialog';
+import VerificationRequiredDialog from '../common/VerificationRequiredDialog';
 import { Button } from '../ui/button';
 import MyPageSeasonEmptyState from './MyPageSeasonEmptyState';
 import AccountSettingsReadError from './AccountSettingsReadError';

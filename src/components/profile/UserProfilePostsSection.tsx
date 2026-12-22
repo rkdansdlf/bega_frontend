@@ -1,12 +1,12 @@
 import { lazy, Suspense } from 'react';
 import type { ReactNode } from 'react';
 import type { CheerPost } from '../../api/cheerApi';
-import EndOfFeed from '../EndOfFeed';
+import EndOfFeed from '../common/EndOfFeed';
 import { Button } from '../ui/button';
 import { Skeleton } from '../ui/skeleton';
 import { UserProfilePenSquareIcon, UserProfileSpinnerIcon, UserProfileXCircleIcon } from './UserProfileIcons';
 
-const CheerCard = lazy(() => import('../CheerCard'));
+const CheerCard = lazy(() => import('../cheer/CheerCard'));
 
 interface UserProfilePostsSectionProps {
     primaryColor: string;

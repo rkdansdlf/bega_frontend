@@ -13,7 +13,7 @@ test('prediction mobile action row permits the secondary action to reflow at enl
 });
 
 test('mate mobile heading and actions use a wrapping layout at narrow enlarged text', () => {
-  const source = readSource('./MateListControlsRuntime.tsx');
+  const source = readSource('./mate/MateListControlsRuntime.tsx');
 
   assert.match(source, /flex flex-wrap items-start justify-between/);
   assert.match(source, /w-full sm:w-auto/);
@@ -22,7 +22,7 @@ test('mate mobile heading and actions use a wrapping layout at narrow enlarged t
 });
 
 test('mobile menu gives primary links horizontal room at narrow viewports', () => {
-  const source = readSource('./NavigationMenu.css');
+  const source = readSource('./layout/NavigationMenu.css');
 
   assert.match(source, /\.mobile-menu-popup \[data-mobile-menu-section\] \{/);
   assert.match(source, /padding-inline:\s*16px\s*!important/);
@@ -30,7 +30,7 @@ test('mobile menu gives primary links horizontal room at narrow viewports', () =
 
 test('public mobile action rows keep the shared 44px touch geometry', () => {
   const home = readSource('./home/HomeScheduledMatchPanel.tsx');
-  const cheer = readSource('./CheerDetailActionBarRuntime.tsx');
+  const cheer = readSource('./cheer/CheerDetailActionBarRuntime.tsx');
   const detail = readSource('./prediction/PredictionMatchDetailPanel.tsx');
   const vote = readSource('./prediction/PredictionVotePanel.tsx');
 
@@ -42,16 +42,16 @@ test('public mobile action rows keep the shared 44px touch geometry', () => {
 
 test('secondary detail and search actions remain reachable on mobile', () => {
   const preview = readSource('./prediction/PredictionMatchPreviewTab.tsx');
-  const cheer = readSource('./CheerRuntime.tsx');
+  const cheer = readSource('./cheer/CheerRuntime.tsx');
   const profile = readSource('./profile/UserProfileModal.tsx');
   const profileEdit = readSource('./mypage/ProfileEditProfileRuntime.tsx');
-  const coach = readSource('./CoachAnalysisDialogLauncher.tsx');
+  const coach = readSource('./chatbot/CoachAnalysisDialogLauncher.tsx');
   const profileCard = readSource('./mypage/MyPageProfileCardRuntime.tsx');
-  const mateDetail = readSource('./MateDetailContentRuntime.tsx');
-  const mateManage = readSource('./MateManageEditPanel.tsx');
-  const mateTeamFilter = readSource('./MateTeamFilterButton.tsx');
-  const publicNavbar = readSource('./PublicNavbar.tsx');
-  const navbar = readSource('./Navbar.tsx');
+  const mateDetail = readSource('./mate/MateDetailContentRuntime.tsx');
+  const mateManage = readSource('./mate/MateManageEditPanel.tsx');
+  const mateTeamFilter = readSource('./mate/MateTeamFilterButton.tsx');
+  const publicNavbar = readSource('./layout/PublicNavbar.tsx');
+  const navbar = readSource('./layout/Navbar.tsx');
 
   assert.match(preview, /data-testid="prediction-match-enter-detail-btn"[\s\S]*h-11 min-h-11 min-w-11/);
   assert.match(cheer, /aria-label="검색어 지우기"[\s\S]*h-11 w-11/);
@@ -69,10 +69,10 @@ test('secondary detail and search actions remain reachable on mobile', () => {
 });
 
 test('stadium search inputs and admin cleanup status keep the mobile 44px target', () => {
-  const daejeon = readSource('./daejeon/DaejeonSeatMap.tsx');
-  const changwon = readSource('./changwon/ChangwonSeatMap.tsx');
-  const daegu = readSource('./daegu/DaeguSeatMap.tsx');
-  const sajik = readSource('./sajik/SajikSeatMapEditor.tsx');
+  const daejeon = readSource('./stadiums/daejeon/DaejeonSeatMap.tsx');
+  const changwon = readSource('./stadiums/changwon/ChangwonSeatMap.tsx');
+  const daegu = readSource('./stadiums/daegu/DaeguSeatMap.tsx');
+  const sajik = readSource('./stadiums/sajik/SajikSeatMapEditor.tsx');
   const admin = readSource('./admin/AdminGameStatusRepairPanel.tsx');
 
   for (const [source, testId] of [
@@ -87,20 +87,20 @@ test('stadium search inputs and admin cleanup status keep the mobile 44px target
 });
 
 test('secondary stadium tools and shared dialogs keep mobile controls reachable', () => {
-  const incheon = readSource('./incheon/IncheonSeatMap.tsx');
-  const suwon = readSource('./suwon/SuwonSeatMap.tsx');
-  const gocheok = readSource('./gocheok/GocheokFacilityGuide.tsx');
-  const jamsil = readSource('./jamsil/JamsilSeatMapSvg.tsx');
+  const incheon = readSource('./stadiums/incheon/IncheonSeatMap.tsx');
+  const suwon = readSource('./stadiums/suwon/SuwonSeatMap.tsx');
+  const gocheok = readSource('./stadiums/gocheok/GocheokFacilityGuide.tsx');
+  const jamsil = readSource('./stadiums/jamsil/JamsilSeatMapSvg.tsx');
   const shell = readSource('./stadiumSeatMap/SeatMapTemplateShell.tsx');
   const detail = readSource('./stadiumSeatMap/SeatMapDetailPanel.tsx');
-  const gallery = readSource('./SeatViewGallery.tsx');
-  const coach = readSource('./CoachAnalysisDialogRuntime.tsx');
-  const verification = readSource('./VerificationRequiredDialog.tsx');
+  const gallery = readSource('./diary/SeatViewGallery.tsx');
+  const coach = readSource('./chatbot/CoachAnalysisDialogRuntime.tsx');
+  const verification = readSource('./common/VerificationRequiredDialog.tsx');
   const comments = readSource('./cheer/CommentItem.tsx');
-  const commentsPanel = readSource('./CheerDetailCommentsPanel.tsx');
+  const commentsPanel = readSource('./cheer/CheerDetailCommentsPanel.tsx');
   const profileEdit = readSource('./mypage/ProfileEditProfileRuntime.tsx');
-  const recentSearches = readSource('./MateRecentSearchesPanel.tsx');
-  const gwangju = readSource('./gwangju/GwangjuSeatMap.tsx');
+  const recentSearches = readSource('./mate/MateRecentSearchesPanel.tsx');
+  const gwangju = readSource('./stadiums/gwangju/GwangjuSeatMap.tsx');
 
   assert.match(incheon, /data-testid="incheon-guide-search"[\s\S]*className="h-11[^\"]*sm:h-9/);
   assert.match(incheon, /incheon-mobile-tool-tab-[^\n]*[\s\S]*className="h-11[^\"]*sm:h-9/);
@@ -125,17 +125,17 @@ test('secondary stadium tools and shared dialogs keep mobile controls reachable'
 });
 
 test('secondary page actions keep the shared touch target across cheer, chatbot, prediction, and account surfaces', () => {
-  const quote = readSource('./QuoteRepostEditor.tsx');
-  const cheerCard = readSource('./CheerCard.tsx');
-  const cheerSidebar = readSource('./CheerSidebarPanels.tsx');
-  const cheerArticle = readSource('./CheerDetailArticleRuntime.tsx');
+  const quote = readSource('./cheer/QuoteRepostEditor.tsx');
+  const cheerCard = readSource('./cheer/CheerCard.tsx');
+  const cheerSidebar = readSource('./cheer/CheerSidebarPanels.tsx');
+  const cheerArticle = readSource('./cheer/CheerDetailArticleRuntime.tsx');
   const chatbotFavorites = readSource('./chatbot/ChatBotFavoritesTab.tsx');
   const chatbotHistory = readSource('./chatbot/ChatBotHistoryTab.tsx');
   const chatbotConversation = readSource('./chatbot/ChatBotConversationPanel.tsx');
-  const chatbotRuntime = readSource('./ChatBotRuntime.tsx');
-  const incheon = readSource('./incheon/IncheonSeatMap.tsx');
-  const gocheok = readSource('./gocheok/GocheokSeatMap.tsx');
-  const gocheokFacility = readSource('./gocheok/GocheokFacilityGuide.tsx');
+  const chatbotRuntime = readSource('./chatbot/ChatBotRuntime.tsx');
+  const incheon = readSource('./stadiums/incheon/IncheonSeatMap.tsx');
+  const gocheok = readSource('./stadiums/gocheok/GocheokSeatMap.tsx');
+  const gocheokFacility = readSource('./stadiums/gocheok/GocheokFacilityGuide.tsx');
   const predictionTab = readSource('./prediction/PredictionMatchTab.tsx');
   const predictionCard = readSource('./prediction/AdvancedMatchCard.tsx');
   const predictionEmpty = readSource('./prediction/PredictionMatchTabEmptyState.tsx');

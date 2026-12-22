@@ -14,7 +14,7 @@ const { registerHooks } = moduleApi as unknown as {
 
 registerHooks({
   load(url, context, nextLoad) {
-    if (url.endsWith('/src/components/TeamLogo.tsx')) {
+    if (url.endsWith('/src/components/common/TeamLogo.tsx')) {
       return {
         format: 'module',
         shortCircuit: true,

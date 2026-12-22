@@ -161,25 +161,25 @@ export const componentStyleModuleKeys = (styles: string[]) => styles.map(compone
 
 const qaOnlyDirectModuleExports: ReadonlyMap<string, ReadonlySet<string>> = new Map([
   ['src/components/visual-qa/ImageLightboxHarness.tsx', new Set([
-    'src/components/ImageLightbox.tsx#imageLightboxVisualQaHarness',
+    'src/components/common/ImageLightbox.tsx#imageLightboxVisualQaHarness',
   ])],
   ['src/components/visual-qa/RankingPredictionCompletionPanelHarness.tsx', new Set([
-    'src/components/RankingPredictionCompletionPanel.tsx#rankingPredictionCompletionPanelVisualQaHarness',
+    'src/components/prediction/RankingPredictionCompletionPanel.tsx#rankingPredictionCompletionPanelVisualQaHarness',
   ])],
   ['src/components/visual-qa/RankingPredictionSaveDialogHarness.tsx', new Set([
-    'src/components/RankingPredictionSaveDialog.tsx#rankingPredictionSaveDialogVisualQaHarness',
+    'src/components/prediction/RankingPredictionSaveDialog.tsx#rankingPredictionSaveDialogVisualQaHarness',
   ])],
   ['src/components/visual-qa/ModuleFederationFallbackControlsHarnesses.tsx', new Set([
     'src/components/moduleFederation/fallback/Button.tsx#mfFallbackButtonVisualQaHarness',
     'src/components/moduleFederation/fallback/Modal.tsx#mfFallbackModalVisualQaHarness',
   ])],
   ['src/components/visual-qa/MateMobileDateFilterHarness.tsx', new Set([
-    'src/components/MateMobileDateFilter.tsx#mateMobileDateFilterVisualQaHarness',
+    'src/components/mate/MateMobileDateFilter.tsx#mateMobileDateFilterVisualQaHarness',
   ])],
   ['src/components/visual-qa/MateListControlLeavesHarnesses.tsx', new Set([
-    'src/components/MateSeatFilterButtons.tsx#mateSeatFilterButtonsVisualQaHarness',
-    'src/components/MateSortDropdown.tsx#mateSortDropdownVisualQaHarness',
-    'src/components/MateStatusTabs.tsx#mateStatusTabsVisualQaHarness',
+    'src/components/mate/MateSeatFilterButtons.tsx#mateSeatFilterButtonsVisualQaHarness',
+    'src/components/mate/MateSortDropdown.tsx#mateSortDropdownVisualQaHarness',
+    'src/components/mate/MateStatusTabs.tsx#mateStatusTabsVisualQaHarness',
   ])],
 ]);
 

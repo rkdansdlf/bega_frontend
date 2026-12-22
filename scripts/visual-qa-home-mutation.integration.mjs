@@ -5,7 +5,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { collectHomeEvidence, HOME_FLOW_SOURCE, homeAssertions } from './visual-qa-route-flow.integration.mjs';
 import { loadPlaywright, settle, stubApi } from './reflow-320-audit.mjs';
 
-const sourcePath = new URL('../src/components/HomeRuntime.tsx', import.meta.url);
+const sourcePath = new URL('../src/components/home/HomeRuntime.tsx', import.meta.url);
 const reportPath = process.env.VISUAL_QA_HOME_MUTATION_REPORT
   ?? '/private/tmp/kbo-visual-qa-route-flow/home-mutation.json';
 

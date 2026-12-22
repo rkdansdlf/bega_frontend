@@ -140,7 +140,7 @@ const markdown = (report) => [
 ].join('\n');
 
 export const runRouteScopeInventory = async (outputDir) => {
-  const sources = ['src/components/AppRoutes.tsx', 'scripts/reflow-320-audit.mjs', 'scripts/visual-qa-audit.mjs'];
+  const sources = ['src/pages/AppRoutes.tsx', 'scripts/reflow-320-audit.mjs', 'scripts/visual-qa-audit.mjs'];
   const texts = await Promise.all(sources.map((path) => readFile(resolve(frontendRoot, path), 'utf8')));
   assertCurrentSessionModels({ reflowSource: texts[1], visualSource: texts[2] });
   const report = { generatedAt: new Date().toISOString(),

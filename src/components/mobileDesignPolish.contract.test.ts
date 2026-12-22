@@ -3,15 +3,15 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const authenticatedChromeSource = readFileSync(
-  new URL('./AuthenticatedLayoutChrome.tsx', import.meta.url),
+  new URL('./layout/AuthenticatedLayoutChrome.tsx', import.meta.url),
   'utf8',
 );
-const navbarSource = readFileSync(new URL('./Navbar.tsx', import.meta.url), 'utf8');
-const publicNavbarSource = readFileSync(new URL('./PublicNavbar.tsx', import.meta.url), 'utf8');
-const cheerBookmarksSource = readFileSync(new URL('./CheerBookmarks.tsx', import.meta.url), 'utf8');
-const cheerRuntimeSource = readFileSync(new URL('./CheerRuntime.tsx', import.meta.url), 'utf8');
+const navbarSource = readFileSync(new URL('./layout/Navbar.tsx', import.meta.url), 'utf8');
+const publicNavbarSource = readFileSync(new URL('./layout/PublicNavbar.tsx', import.meta.url), 'utf8');
+const cheerBookmarksSource = readFileSync(new URL('./cheer/CheerBookmarks.tsx', import.meta.url), 'utf8');
+const cheerRuntimeSource = readFileSync(new URL('./cheer/CheerRuntime.tsx', import.meta.url), 'utf8');
 const cheerBottomNavSource = readFileSync(
-  new URL('./CheerMobileBottomNav.tsx', import.meta.url),
+  new URL('./cheer/CheerMobileBottomNav.tsx', import.meta.url),
   'utf8',
 );
 const badgeShowcaseSource = readFileSync(
@@ -42,8 +42,8 @@ const userStatsPanelSource = readFileSync(
   new URL('./retro/UserStatsPanel.tsx', import.meta.url),
   'utf8',
 );
-const reviewDialogSource = readFileSync(new URL('./ReviewDialog.tsx', import.meta.url), 'utf8');
-const rollingNumberSource = readFileSync(new URL('./RollingNumber.tsx', import.meta.url), 'utf8');
+const reviewDialogSource = readFileSync(new URL('./common/ReviewDialog.tsx', import.meta.url), 'utf8');
+const rollingNumberSource = readFileSync(new URL('./cheer/RollingNumber.tsx', import.meta.url), 'utf8');
 const retroLeaderboardRulesOverlaySource = readFileSync(
   new URL('./retro/RetroLeaderboardRulesOverlay.tsx', import.meta.url),
   'utf8',

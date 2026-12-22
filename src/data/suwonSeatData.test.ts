@@ -885,7 +885,7 @@ test('StadiumGuideRuntime 경로 모듈 임포트 후에도 수원 좌표 데이
   const baseline = suwonFixtureSignature();
 
   await Promise.all([
-    import('../components/stadiumSeatMapRegistry'),
+    import('../components/stadium/stadiumSeatMapRegistry'),
     import('../components/stadiumSeatMap/SeatMapRuntimeShell'),
   ]);
 
@@ -1886,7 +1886,7 @@ test('수원 좌석도 production 데이터는 타원형 근사 생성 경로를
 });
 
 test('수원 SVG 컴포넌트는 공식 이미지와 overlay를 단일 좌표계에서 렌더링한다', () => {
-  const componentPath = path.resolve(process.cwd(), 'src/components/suwon/SuwonSeatMapSvg.tsx');
+  const componentPath = path.resolve(process.cwd(), 'src/components/stadiums/suwon/SuwonSeatMapSvg.tsx');
   const source = fs.readFileSync(componentPath, 'utf8');
 
   assert.ok(!source.includes('<img'), 'Suwon renderer should not use a separate img element');
@@ -1922,7 +1922,7 @@ test('수원 SVG 컴포넌트는 공식 이미지와 overlay를 단일 좌표계
 });
 
 test('수원 좌석도 런타임은 필터 상태와 출처 캡션을 노출한다', () => {
-  const componentPath = path.resolve(process.cwd(), 'src/components/suwon/SuwonSeatMap.tsx');
+  const componentPath = path.resolve(process.cwd(), 'src/components/stadiums/suwon/SuwonSeatMap.tsx');
   const filterBarPath = path.resolve(process.cwd(), 'src/components/stadiumSeatMap/SeatMapFilterBar.tsx');
   const selectionHookPath = path.resolve(process.cwd(), 'src/components/stadiumSeatMap/useSeatMapSelectionState.ts');
   const source = fs.readFileSync(componentPath, 'utf8');

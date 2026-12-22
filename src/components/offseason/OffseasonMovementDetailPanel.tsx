@@ -2,7 +2,7 @@ import { getTeamKoreanName } from '../../utils/teamNames';
 import { Button } from '../ui/button';
 import { SparklesIcon } from '../icons/OffseasonIcons';
 import PlainDialog from '../ui/plain-dialog';
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import { OffseasonMovement } from './offseasonListTypes';
 import { OffseasonPill, OffseasonSectionPill } from './offseasonUi';
 import { formatDateLabel, formatDateTimeLabel, formatRemarks, getDisplayAmount, getMovementSummary } from './offseasonListUtils';

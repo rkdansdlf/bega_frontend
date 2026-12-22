@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
 import { MapPinIcon, XIcon } from '../icons/StadiumGuideIcons';
-import SeatViewGallery from '../SeatViewGallery';
+import SeatViewGallery from '../diary/SeatViewGallery';
 import type { SeatViewPhotosVisualQaStateOverride } from '../../hooks/useSeatViewPhotos';
 import type {
   SeatMapCategoryMeta,

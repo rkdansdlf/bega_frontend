@@ -18,12 +18,12 @@ import { schedulePredictionPostPaintIdleWork } from '../../utils/predictionDefer
 import PredictionLoadingView from './PredictionLoadingView';
 import { PREDICTION_BRAND_GRADIENT_CLASS } from './predictionUiTokens';
 
-const AppQueryProvider = lazy(() => import('../AppQueryProvider'));
+const AppQueryProvider = lazy(() => import('../layout/AppQueryProvider'));
 const PredictionMatchRuntime = lazy(() => import('./PredictionMatchRuntime'));
 const PredictionMobileScheduleActions = lazy(() => import('./PredictionMobileScheduleActions'));
 const loadPredictionRankingTab = () => import('./PredictionRankingTab');
-const loadPredictionAnimatedSections = () => import('../PredictionAnimatedSections');
-const loadRankingPrediction = () => import('../RankingPrediction');
+const loadPredictionAnimatedSections = () => import('./PredictionAnimatedSections');
+const loadRankingPrediction = () => import('./RankingPrediction');
 const loadPredictionStatsPanel = () => import('./PredictionStatsPanel');
 
 const PredictionRankingTab = lazy(loadPredictionRankingTab);
@@ -77,7 +77,7 @@ export function PredictionSectionLoading({ ranking = false }: { ranking?: boolea
       </div>
       <div
         aria-hidden="true"
-        className={`mx-auto mt-3 h-2 animate-pulse rounded-full bg-muted motion-reduce:animate-none dark:bg-white/10 ${ranking ? 'w-36' : 'w-32'}`}
+        className={`mx-auto mt-3 h-2 animate-pulse rounded-full bg-slate-200 motion-reduce:animate-none dark:bg-white/10 ${ranking ? 'w-36' : 'w-32'}`}
       />
     </Card>
   );
