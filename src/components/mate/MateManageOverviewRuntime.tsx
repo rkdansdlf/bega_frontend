@@ -149,7 +149,7 @@ export default function MateManageOverviewRuntime({
         </Button>
 
         <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-          <div className="min-w-0 space-y-6">
+          <div className="mate-manage-column min-w-0 space-y-6">
             <Card className={`status-badge-hover-scope p-0 ${mateHeroCardClass}`}>
               <div className="border-b border-gray-200/70 bg-primary/5 px-[clamp(12px,4vw,24px)] py-6 dark:border-border/70 dark:bg-primary/10 sm:px-8">
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
