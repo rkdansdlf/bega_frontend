@@ -13037,7 +13037,7 @@
       "value": "padding-left:24px",
       "count": 1,
       "disposition": "unresolved",
-      "reason": "Added to source after the pinned baseline (2026-11-05..2026-12-15) while the policy gate was already failing; no exact token or default-scale equivalent. Resolve with scoped design evidence.",
+      "reason": "Fixed px on purpose: the rem token doubles the list indent at 200% text and takes a fifth of a 320px screen. Same size at normal text. Checked by qa-legal-pages-large-text-visual.cy.ts.",
       "owner": "frontend/design-system",
       "sourceCount": 1
     },

@@ -1,6 +1,7 @@
 @media (max-width: 639px) {
   .legal-document-content ul,
   .legal-document-content ol {
-    padding-left: var(--space-24);
+    /* px: the rem token doubles at 200% text and takes a fifth of a 320px screen. */
+    padding-left: 24px;
   }
 }

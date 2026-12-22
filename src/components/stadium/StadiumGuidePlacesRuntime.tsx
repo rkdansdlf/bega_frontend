@@ -117,9 +117,9 @@ export default function StadiumGuidePlacesRuntime({
         </span>
       </div>
 
-      <div className="flex gap-2 mb-3">
-        <div className="relative min-w-0 flex-1">
-          <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+      <div className="flex flex-wrap gap-2 mb-3">
+        <div className="relative min-w-0 flex-1 basis-40">
+          <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400 pointer-events-none" />
           <Input
             placeholder="장소 이름 검색..."
             value={searchQuery}

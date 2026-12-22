@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import {
   createElement,
@@ -189,31 +190,13 @@ test('stadiums runtime forwards every owned list state into the resolved panel',
   assert.doesNotMatch(html, /unexpected-outer-fallback/);
 });
 
-test('stadiums runtime renders an announced modal shell for every lazy dialog mode', () => {
-  const createHtml = renderRuntime({
-    ...baseState,
-    dialogPhase: 'fallback',
-    placeDialog: 'create',
-  });
-  const editHtml = renderRuntime({
-    ...baseState,
-    dialogPhase: 'fallback',
-    placeDialog: place,
-  });
-  const deleteHtml = renderRuntime({
-    ...baseState,
-    dialogPhase: 'fallback',
-    deletingPlaceId: place.id,
-  });
+test('stadiums runtime uses the shared dismissible dialog while a lazy dialog loads', async () => {
+  const source = await readFile(new URL('./AdminStadiumsRuntime.tsx', import.meta.url), 'utf8');
 
-  assert.match(createHtml, /data-testid="admin-stadiums-create-dialog-fallback"/);
-  assert.match(createHtml, /role="dialog"[^>]+aria-modal="true"[^>]+aria-busy="true"[^>]+aria-label="장소 추가"/);
-  assert.match(editHtml, /data-testid="admin-stadiums-edit-dialog-fallback"/);
-  assert.match(editHtml, /aria-label="장소 수정"/);
-  assert.match(deleteHtml, /data-testid="admin-stadiums-delete-dialog-fallback"/);
-  assert.match(deleteHtml, /aria-label="장소 삭제"/);
-  assert.match(deleteHtml, /role="status"[^>]+aria-live="polite"/);
-  assert.doesNotMatch(`${createHtml}${editHtml}${deleteHtml}`, /place-dialog-probe|delete-dialog-probe/);
+  assert.match(source, /const AdminStadiumsDialogFallback = \(\{ mode, onClose \}[\s\S]*?<PlainDialog\s+open\s+onClose=\{onClose\}\s+contentTestId=\{`admin-stadiums-\$\{mode\}-dialog-fallback`\}\s+ariaBusy\s+ariaLabel=\{dialogLabels\[mode\]\}/);
+  assert.match(source, /<p role="status" aria-live="polite"/);
+  assert.match(source, /<Suspense fallback=\{<AdminStadiumsDialogFallback mode=\{dialogMode\} onClose=\{closeDialog\} \/>\}>/);
+  assert.match(source, /const closeDialog = \(\) => \{\s+setPlaceDialog\(null\);\s+setDeletingPlaceId\(null\);\s+\};/);
 });
 
 test('stadiums runtime routes create, edit, and delete state to the matching resolved dialog', () => {

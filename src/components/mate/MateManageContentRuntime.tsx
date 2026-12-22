@@ -197,7 +197,7 @@ export default function MateManageContentRuntime({
       </Button>
 
       <div className="space-y-4">
-        <Card className={`hidden p-5 lg:flex lg:sticky lg:top-6 ${mateSectionCardClass}`}>
+        <Card className={`hidden p-5 lg:flex ${mateSectionCardClass}`}>
           <div>
             <p className={mateMetaLabelClass}>
               우선 작업

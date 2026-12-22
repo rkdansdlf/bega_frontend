@@ -516,8 +516,8 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
             </div>
           </div>
 
-          <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3 md:grid-cols-4">
-            <div className={`${insetPanelClass} col-span-2 p-3 md:col-span-1`}>
+          <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(6.5rem,40%)),1fr))] gap-2.5 sm:gap-3 md:grid-cols-4">
+            <div className={`${insetPanelClass} col-span-full p-3 md:col-span-1`}>
               <p className={mateMetaLabelClass}>좌석</p>
               <p className="mt-1 min-w-0 text-body font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white line-clamp-2">{party.section}</p>
             </div>
@@ -526,13 +526,13 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
               <p className="mt-1 min-w-0 break-keep text-body font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{party.hostName}</p>
             </div>
             {/* 모바일(2열)에서는 반쪽 타일(호스트·현재 상태)이 짝을 이루도록 전폭 타일을 맨 뒤로 보낸다. md 이상(4열)은 DOM 순서 그대로. */}
-            <div className={`${insetPanelClass} order-last col-span-2 p-3 md:order-none md:col-span-1`}>
+            <div className={`${insetPanelClass} order-last col-span-full p-3 md:order-none md:col-span-1`}>
               <p className={mateMetaLabelClass}>인증 정보</p>
               <p className="mt-1 min-w-0 break-keep text-body font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{summaryTrustLabel}</p>
             </div>
             <div className={`${insetPanelClass} p-3`}>
               <p className={mateMetaLabelClass}>현재 상태</p>
-              <p className="mt-1 min-w-0 break-keep text-body font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{isSelling ? '구매 신청 가능' : '참여 신청 가능'}</p>
+              <p className="mt-1 min-w-0 break-keep text-body font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{isSellingPaymentBlocked ? flowBadgeLabel : isSelling ? '구매 신청 가능' : '참여 신청 가능'}</p>
             </div>
           </div>
         </Card>
@@ -695,7 +695,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
             data-testid="mate-apply-submit-mobile"
             onClick={handleSubmit}
             disabled={!isSubmitReady || isSubmitting || isSellingPaymentBlocked}
-            className="w-full bg-primary text-white sm:w-auto sm:min-w-[150px]"
+            className="w-full break-keep bg-primary text-white max-sm:px-3 sm:w-auto sm:min-w-[150px]"
             size="touchLg"
           >
             {submitLabel}

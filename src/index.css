@@ -415,6 +415,16 @@
       position: static;
     }
   }
+  /* 200% 글자에서는 관리 요약 카드가 화면 절반을 넘어 신청 처리·삭제 버튼을 덮으므로 붙여 두지 않는다.
+     컨테이너 쿼리의 rem은 실제 글자 크기를 따른다(320px·100% = 약 18rem, 390px·200% = 약 11rem). */
+  .mate-manage-column {
+    container: mate-manage-column / inline-size;
+  }
+  @container mate-manage-column (max-width: 15rem) {
+    .mate-dock {
+      position: static;
+    }
+  }
   .mate-chat-scroll {
     max-height: 55dvh;
   }

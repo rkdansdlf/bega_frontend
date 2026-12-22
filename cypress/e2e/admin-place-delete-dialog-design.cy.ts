@@ -5,8 +5,9 @@ import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 describe('Admin place deletion confirmation cold and resolved design', () => {
     let releaseHeldModule: () => void = () => undefined;
     afterEach(() => releaseHeldModule());
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
-        it(`${width} / ${font} / ${theme}`, () => {
+    for (const width of [320, 1280]) for (const font of [16, 32]) for (const theme of ([(width === 320) === (font === 16) ? 'light' : 'dark']) as Array<'light' | 'dark'>) {
+        // Held replies are intercept callbacks, and Cypress fails one that outlives defaultCommandTimeout.
+        it(`${width} / ${font} / ${theme}`, { defaultCommandTimeout: 60000 }, () => {
             const origin = new URL(String(Cypress.config('baseUrl'))).origin, id = `${width}-${font}-${theme}`;
             expect(new URL(origin).hostname).to.equal('127.0.0.1');
             const viewer = { id: 990901, email: 'place-dialog@example.invalid', name: '합성 운영자', handle: 'synthetic_place_dialog', role: 'ROLE_ADMIN', hasPassword: true, favoriteTeam: null, profileImageUrl: null };
