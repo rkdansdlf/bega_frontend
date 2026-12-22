@@ -76,7 +76,9 @@ export const MUTATIONS = [
 
   // row-alignment
   { name: 'cheer dock write label dropped below the other tab labels', route: '/cheer', width: 390, rule: 'row-alignment',
-    apply: `document.querySelector('[data-testid="cheer-bottom-nav-write"] span').style.marginTop = '0px';` },
+    // PR 147 replaced the raised write button with a flat page-action bar, so the old mutation (dropping the
+    // raised button's negative margin) changed nothing. This one pushes the write label down within the bar.
+    apply: `document.querySelector('[data-testid="cheer-bottom-nav-write"] span').style.marginTop = '14px';` },
   { name: 'one cheer feed tab label pushed down', route: '/cheer', width: 1280, rule: 'row-alignment',
     apply: `const b = document.querySelector('[data-testid="cheer-tab-following"]'); b.style.alignItems = 'flex-end'; b.style.paddingBottom = '2px'; b.style.minHeight = '60px';` },
   { name: 'wrapped cheer feed tab label pushed to the bottom of its tab', route: '/cheer', width: 1280, rule: 'row-alignment',
@@ -91,6 +93,10 @@ export const MUTATIONS = [
 
   { name: 'home season tab list wider than its card at normal text', route: '/home', width: 390, rule: 'tab-clipped',
     apply: `const t = document.querySelector('[role="tablist"][aria-label="경기 구분 선택"]'); t.style.setProperty('width', 'calc(100% + 32px)', 'important'); t.style.setProperty('max-width', 'none', 'important'); t.style.setProperty('flex', 'none', 'important');` },
+
+  // popover-out-of-view
+  { name: 'emoji picker opened below the fold of the write dialog body', route: '/cheer/write', width: 1280, rule: 'popover-out-of-view', waitFor: '[data-testid="cheer-write-emoji"]',
+    apply: `const host = document.querySelector('[data-testid="cheer-write-emoji"]').parentElement; const p = document.createElement('div'); p.style.cssText = 'position:absolute;left:0;z-index:50;width:300px;height:320px;background:#fff;top:100%;margin-top:8px'; for (let i = 0; i < 6; i++) { const b = document.createElement('button'); b.textContent = 'emoji ' + i; p.appendChild(b); } host.appendChild(p);` },
 
   // overlay-leak (journey-level)
   { name: 'drawer closes but leaves body scroll-locked', route: '/home', width: 390, rule: 'overlay-leak', overlay: true,
@@ -121,6 +127,8 @@ export const BENIGN = [
     apply: `const tabs = [...document.querySelector('[data-testid="cheer-tab-following"]').parentElement.children]; tabs.forEach((t) => { t.style.display = 'inline-flex'; t.style.alignItems = 'center'; t.style.minHeight = '72px'; }); const b = document.querySelector('[data-testid="cheer-tab-following"]'); b.style.whiteSpace = 'normal'; b.style.maxWidth = '2.5em';` },
   { name: 'top-aligned dock item with one label wrapped', route: '/home', width: 390, loggedOut: true, waitFor: '[data-testid="public-navbar-bottom-stadium"]',
     apply: `document.querySelector('[data-testid="public-navbar-bottom-stadium"] [data-mobile-chrome-label]').style.maxWidth = '2.2em';` },
+  { name: 'emoji picker opened above its button inside the write dialog body', route: '/cheer/write', width: 1280, waitFor: '[data-testid="cheer-write-emoji"]',
+    apply: `const host = document.querySelector('[data-testid="cheer-write-emoji"]').parentElement; const p = document.createElement('div'); p.style.cssText = 'position:absolute;left:0;z-index:50;width:300px;height:320px;background:#fff;bottom:100%;margin-bottom:8px'; for (let i = 0; i < 6; i++) { const b = document.createElement('button'); b.textContent = 'emoji ' + i; p.appendChild(b); } host.appendChild(p);` },
   { name: 'modal dialog over the page', route: '/this-route-does-not-exist', width: 390,
     apply: `const d = document.createElement('div'); d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:80'; document.body.appendChild(d);` },
 ];

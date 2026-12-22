@@ -13,9 +13,14 @@ import { TEAM_DATA } from '../constants/teams';
 import { useTheme } from '../hooks/useTheme';
 import { useRef, useEffect } from 'react';
 import LazyEmojiPicker from './LazyEmojiPicker';
+import { useAnchoredPopoverPlacement } from '../hooks/useAnchoredPopoverPlacement';
 import { buildLoginPath, getCurrentRelativeUrl } from '../utils/loginRedirect';
 import { getDuplicateCommentErrorMessage } from '../utils/errorUtils';
 import PlainDialog from './ui/plain-dialog';
+
+// Opened below a dialog's scrolling body, the picker landed under its fold (3-4% visible);
+// the hook flips it above the button or scrolls it into view, and keeps it inside the dialog.
+const EMOJI_PICKER_SIZE = { width: 300, height: 400 };
 
 export interface CommentModalVisualQaStateOverride {
     content?: string;
@@ -55,6 +60,8 @@ export default function CommentModal({
     const [content, setContent] = useState(visualQaStateOverride?.content ?? '');
     const [showEmojiPicker, setShowEmojiPicker] = useState(visualQaStateOverride?.showEmojiPicker ?? false);
     const emojiPickerRef = useRef<HTMLDivElement>(null);
+    const emojiPopupRef = useRef<HTMLDivElement>(null);
+    const emojiPlacement = useAnchoredPopoverPlacement(showEmojiPicker, emojiPickerRef, emojiPopupRef, EMOJI_PICKER_SIZE);
     const resolvedPostId = targetPostId ?? post.id;
     const postProfileImageUrl = post.authorProfileImageUrl
         ? post.authorProfileImageUrl.includes('/assets/') || post.authorProfileImageUrl.includes('/src/assets/')
@@ -211,7 +218,11 @@ export default function CommentModal({
                                     <SmileIcon className="w-5 h-5" />
                                 </button>
                                 {showEmojiPicker && (
-                                    <div className="absolute top-full left-0 z-50 mt-2">
+                                    <div
+                                        ref={emojiPopupRef}
+                                        className={`absolute left-0 z-50 ${emojiPlacement.above ? 'bottom-full mb-2' : 'top-full mt-2'}`}
+                                        style={emojiPlacement.offsetX ? { left: emojiPlacement.offsetX } : undefined}
+                                    >
                                         <LazyEmojiPicker
                                             isDarkMode={isDarkMode}
                                             onEmojiSelect={handleEmojiSelect}

@@ -27,6 +27,21 @@ export const CONTRACT_PATH = path.join(ROOT, 'contracts/design-integrity-excepti
 
 const list = (value, fallback) => (value ? value.split(',').map((item) => item.trim()).filter(Boolean) : fallback);
 
+// Stadiums other than Jamsil, each with its own seat map component: [stadiumId, name, team].
+const SEAT_MAP_STADIUMS = [
+  ['DAEGU', '대구 삼성 라이온즈파크', '삼성'],
+  ['INCHEON', '인천 SSG 랜더스필드', 'SSG'],
+  ['DAEJEON', '대전 한화생명볼파크', '한화'],
+  ['GOCHEOK', '고척 스카이돔', '키움'],
+  ['GWANGJU', '광주 기아 챔피언스필드', 'KIA'],
+  ['CHANGWON', '창원 NC 파크', 'NC'],
+  ['SAJIK', '부산 사직야구장', '롯데'],
+  ['SUWON', '수원 KT 위즈파크', 'KT'],
+];
+// Suwon's blocks carry no testid, so its SVG buttons are matched by aria-pressed.
+const NO_SEARCH_TOGGLE = new Set(['GWANGJU', 'CHANGWON']);
+const SEAT_BLOCK_SELECTOR = '[role="button"][data-testid*="-seat-block-"], [role="button"][data-testid$="-hit-area"], [data-testid*="-seat-block-"] [role="button"], svg [role="button"][aria-pressed]';
+
 export const JOURNEYS = [
   {
     name: 'desktop main navigation',
@@ -221,23 +236,34 @@ export const JOURNEYS = [
       { label: 'apply premium', run: (page) => page.locator('button').filter({ hasText: /^프리미엄/ }).first().click() },
     ],
   },
-  {
-    // Docs §12-17: each stadium keeps its own finder and panels. Daegu's finder chips were white on
-    // raw zone orange (2.26-2.80:1) and its meta labels slate-400 (2.45:1). The fixture lists only
-    // Jamsil, so this journey serves Daegu itself.
-    name: 'stadium Daegu block search',
+  // Docs §12-17: each stadium keeps its own finder, panels and zone palette, so a fix in one does not
+  // reach the others. Daegu's finder chips were white on raw zone orange (2.26-2.80:1) and its meta
+  // labels slate-400 (2.45:1); the other seven failed the same way before the fix. Jamsil is covered
+  // above. The fixture lists only Jamsil, so each journey serves its own stadium.
+  ...SEAT_MAP_STADIUMS.map(([stadiumId, stadiumName, team]) => ({
+    name: `stadium ${stadiumId[0]}${stadiumId.slice(1).toLowerCase()} block ${NO_SEARCH_TOGGLE.has(stadiumId) ? 'upload' : 'search'}`,
     width: 390,
-    start: '/stadium/DAEGU',
+    start: `/stadium/${stadiumId}`,
     setup: (context) => context.route(/\/api\/stadiums(?:\?|$)/, (route) => route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify([{ stadiumId: 'DAEGU', stadiumName: '대구 삼성 라이온즈파크', team: '삼성', lat: 35.841, lng: 128.681, address: '대구광역시 수성구 야구전설로 1', phone: null }]),
+      body: JSON.stringify([{ stadiumId, stadiumName, team, lat: 36, lng: 127.5, address: '주소', phone: null }]),
     })),
     steps: [
-      { label: 'pick a block', run: (page) => page.locator('[role="button"][data-testid*="-seat-block-"]').locator('visible=true').first().click() },
-      { label: 'open block search', run: (page) => page.getByRole('button', { name: /구역 검색 열기/ }).locator('visible=true').first().click() },
+      {
+        label: 'pick a block',
+        // Changwon's overlay labels sit over its block paths, so a pointer click can be intercepted.
+        run: async (page) => {
+          const block = page.locator(SEAT_BLOCK_SELECTOR).locator('visible=true').first();
+          await block.click({ timeout: 5000 }).catch(() => block.dispatchEvent('click'));
+        },
+      },
+      // Gwangju and Changwon show no search toggle, so their second step opens the upload dialog.
+      NO_SEARCH_TOGGLE.has(stadiumId)
+        ? { label: 'open upload', run: (page) => page.getByRole('button', { name: /시야 사진 올리기/ }).locator('visible=true').first().click() }
+        : { label: 'open block search', run: (page) => page.getByRole('button', { name: /구역 검색 열기/ }).locator('visible=true').first().click() },
     ],
-  },
+  })),
   {
     // Desktop wide sweep (docs §12-18): right-aligned at sm+, the write dialog's emoji picker grew past
     // the dialog's left edge and its first two columns were clipped.
@@ -247,6 +273,17 @@ export const JOURNEYS = [
     steps: [
       { label: 'open emoji picker', run: (page) => page.locator('[aria-label="이모지 선택"]').first().click() },
       { label: 'reaction emojis', run: (page) => page.locator('[aria-label="이모지 선택기"] button').filter({ hasText: '반응' }).first().click() },
+    ],
+  },
+  {
+    // Depth-2 sweep after PR 147 (docs §12-19): the diary editor's result chips. Its dark win chip is a
+    // reviewed status-colour exception; this journey keeps that screen measured.
+    name: 'mypage diary new entry',
+    width: 390,
+    start: '/mypage',
+    steps: [
+      { label: 'win filter', run: (page) => page.locator('button').filter({ hasText: /^승$/ }).locator('visible=true').first().click() },
+      { label: 'new entry', run: (page) => page.locator('button').filter({ hasText: '새 기록 남기기' }).locator('visible=true').first().click() },
     ],
   },
   {

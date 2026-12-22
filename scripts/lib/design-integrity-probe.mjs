@@ -40,6 +40,13 @@
  *                     to different line counts, the row may share either its
  *                     first line (top-aligned stacks) or its centre line,
  *                     and icons above such labels still share one line.
+ *   popover-out-of-view  A popup (absolutely positioned, stacked above the page
+ *                     with z-index >= 20, holding controls) is at least 90%
+ *                     visible when shown: not cut or scrolled away by an
+ *                     ancestor that clips or scrolls (the page's own scroll
+ *                     does not count: the popup is one scroll away).
+ *                     A picker opened below the fold of a dialog's scrolling
+ *                     body passes every box check while nobody can see it.
  *   overlay-leak      After an overlay closes, scroll lock and backdrops are gone
  *                     (evaluated by the journey runner via `scrollLockState`).
  */
@@ -54,13 +61,14 @@ export const DESIGN_INTEGRITY_RULES = Object.freeze([
   'row-alignment',
   'overlay-leak',
   'tab-clipped',
+  'popover-out-of-view',
 ]);
 
 /* eslint-disable no-restricted-globals */
 export function designIntegrityProbe(options = {}) {
   const rules = new Set(options.rules ?? [
     'label-centering', 'control-escape', 'document-overflow', 'chrome-occlusion', 'brand-palette', 'text-contrast', 'row-alignment',
-    'tab-clipped',
+    'tab-clipped', 'popover-out-of-view',
   ]);
   const centeringTolerance = options.centeringTolerance ?? 3;
   const findings = [];
@@ -448,6 +456,35 @@ export function designIntegrityProbe(options = {}) {
       if (!revealed) add('chrome-occlusion', el, `covered by fixed/sticky ${describe(chrome)} at every scroll position`);
     }
     window.scrollTo({ top: startY, behavior: 'instant' });
+  }
+
+  // --- popover-out-of-view ----------------------------------------------------
+  if (rules.has('popover-out-of-view')) {
+    const popups = new Set();
+    for (const el of controls) {
+      for (let node = el.parentElement; node && node !== doc; node = node.parentElement) {
+        const style = getComputedStyle(node);
+        if (style.position === 'fixed') break; // sheets and dialogs are positioned against the screen
+        if (style.position === 'absolute' && (parseInt(style.zIndex, 10) || 0) >= 20) { popups.add(node); break; }
+      }
+    }
+    for (const popup of popups) {
+      if (!isRendered(popup)) continue;
+      if (popup.querySelectorAll(INTERACTIVE).length < 3) continue; // badges and single floating buttons
+      const rect = popup.getBoundingClientRect();
+      // Only ancestors count: past the viewport the page itself scrolls to it.
+      let { left, right, top, bottom } = rect;
+      for (let node = popup.parentElement; node && node !== doc && node !== document.body; node = node.parentElement) {
+        const style = getComputedStyle(node);
+        const box = node.getBoundingClientRect();
+        if (style.overflowX !== 'visible') { left = Math.max(left, box.left); right = Math.min(right, box.right); }
+        if (style.overflowY !== 'visible') { top = Math.max(top, box.top); bottom = Math.min(bottom, box.bottom); }
+        if (style.position === 'fixed') break;
+      }
+      const area = rect.width * rect.height;
+      const seen = Math.max(0, right - left) * Math.max(0, bottom - top);
+      if (seen < area * 0.9) add('popover-out-of-view', popup, `only ${Math.round((seen / area) * 100)}% of the ${Math.round(rect.width)}x${Math.round(rect.height)}px popup is in view`);
+    }
   }
 
   // De-duplicate repeated identical findings (lists of identical controls).
