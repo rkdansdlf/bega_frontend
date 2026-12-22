@@ -4,7 +4,6 @@ import {
   MyPageCheckCircleIcon,
   MyPageLockIcon,
   MyPageSaveIcon,
-  MyPageSparklesIcon,
 } from './MyPageFlowIcons';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
@@ -285,7 +284,6 @@ export default function ProfileEditProfileRuntime({
                       title={TEAM_TEST_HINT}
                       disabled={isLoading}
                     >
-                      <MyPageSparklesIcon className="mr-1.5 h-4 w-4" />
                       구단 테스트 해보기
                     </Button>
                   </div>
@@ -320,7 +318,6 @@ export default function ProfileEditProfileRuntime({
                         title={TEAM_TEST_HINT}
                         disabled={isLoading}
                       >
-                        <MyPageSparklesIcon className="mr-1.5 h-4 w-4" />
                         구단 테스트 해보기
                       </Button>
                     </div>

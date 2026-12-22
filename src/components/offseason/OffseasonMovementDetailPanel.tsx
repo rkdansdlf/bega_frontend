@@ -1,6 +1,5 @@
 import { getTeamKoreanName } from '../../utils/teamNames';
 import { Button } from '../ui/button';
-import { SparklesIcon } from '../icons/OffseasonIcons';
 import PlainDialog from '../ui/plain-dialog';
 import TeamLogo from '../TeamLogo';
 import { OffseasonMovement } from './offseasonListTypes';
@@ -50,10 +49,10 @@ export function OffseasonMovementDetailPanel({
     const showRawRemarks = remarks && remarks !== summary;
     const body = (
         <div className="min-w-0 space-y-5 [overflow-wrap:anywhere]">
-            <div className="rounded-28 border border-emerald-200/80 bg-[#173b34] p-[20px] text-white sm:p-5 shadow-[0_24px_60px_-36px_rgba(16,37,32,0.95)] dark:border-emerald-950/40 dark:bg-[#173b34]">
+            <div className="rounded-28 border border-emerald-200/80 bg-[#173b34] p-[20px] text-white shadow-sm sm:p-5 dark:border-emerald-950/40 dark:bg-[#173b34]">
                 <div className="flex min-w-0 flex-col items-stretch gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="flex min-w-0 items-center gap-[12px] sm:gap-4">
-                        <div className="rounded-3xl border border-white/10 bg-white/[0.08] p-[12px] shadow-sm backdrop-blur-sm sm:p-3">
+                        <div className="rounded-3xl border border-white/10 bg-white/[0.08] p-[12px] sm:p-3">
                             <TeamLogo team={teamName} size={40} />
                         </div>
                         <div className="min-w-0 space-y-2">
@@ -64,16 +63,11 @@ export function OffseasonMovementDetailPanel({
                                 </OffseasonPill>
                             </div>
                             <div>
-                                <p className="break-words text-caption font-bold uppercase tracking-[0.2em] text-emerald-100/65 [overflow-wrap:anywhere]">{teamName}</p>
+                                <p className="break-words text-caption font-bold text-emerald-100/65 [overflow-wrap:anywhere]">{teamName}</p>
                                 <h3 className="mt-1 break-words text-[length:min(1.5rem,10vw)] font-black leading-[calc(4/3)] sm:text-2xl tracking-tight text-white [overflow-wrap:anywhere]">{movement.player}</h3>
                             </div>
                         </div>
                     </div>
-                    {movement.isBigEvent && (
-                        <div className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-yellow-400 text-[#173b34] shadow-sm">
-                            <SparklesIcon className="h-5 w-5" />
-                        </div>
-                    )}
                 </div>
             </div>
 
@@ -88,14 +82,14 @@ export function OffseasonMovementDetailPanel({
                         key={item.label}
                         className="rounded-3xl border border-zinc-200 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-950/70"
                     >
-                        <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-400">{item.label}</p>
+                        <p className="text-caption font-bold text-zinc-400">{item.label}</p>
                         <p className="mt-2 break-words text-15 font-bold leading-relaxed text-zinc-900 [overflow-wrap:anywhere] dark:text-white">{item.value}</p>
                     </div>
                 ))}
             </div>
 
             <div className="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/80">
-                <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-400">Summary</p>
+                <p className="text-caption font-bold text-zinc-400">요약</p>
                 <div className="mt-3 text-15 font-semibold leading-7 text-zinc-700 dark:text-white">
                     {formatRemarks(summary)}
                 </div>
@@ -104,8 +98,7 @@ export function OffseasonMovementDetailPanel({
             <div className="rounded-3xl border border-zinc-200 bg-zinc-50/80 p-5 dark:border-zinc-800 dark:bg-zinc-950/70">
                 <div className="flex items-center justify-between gap-3">
                     <div>
-                <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-400">Structured Details</p>
-                        <p className="mt-1 text-15 font-bold text-zinc-900 dark:text-white">수집된 상세 데이터</p>
+                        <p className="text-15 font-bold text-zinc-900 dark:text-white">수집된 상세 데이터</p>
                     </div>
                     {hasStructuredFacts && (
                         <OffseasonPill className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-caption font-bold text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
@@ -120,7 +113,7 @@ export function OffseasonMovementDetailPanel({
                                 key={item.label}
                                 className="rounded-3xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950/80"
                             >
-                                <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-400">{item.label}</p>
+                                <p className="text-caption font-bold text-zinc-400">{item.label}</p>
                                 <p className="mt-2 break-words text-15 font-bold leading-relaxed text-zinc-900 [overflow-wrap:anywhere] dark:text-white">{item.value}</p>
                             </div>
                         ))}
@@ -134,7 +127,7 @@ export function OffseasonMovementDetailPanel({
 
             {showRawRemarks && (
                 <div className="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/80">
-                <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-400">Raw Notes</p>
+                <p className="text-caption font-bold text-zinc-400">원문 메모</p>
                 <div className="mt-3 text-15 font-semibold leading-7 text-zinc-700 dark:text-white">
                     {formatRemarks(remarks)}
                 </div>
@@ -144,8 +137,7 @@ export function OffseasonMovementDetailPanel({
             <div className="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/80">
                 <div className="flex items-center justify-between gap-3">
                     <div>
-                <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-400">Source</p>
-                        <p className="mt-1 text-15 font-bold text-zinc-900 dark:text-white">출처 정보</p>
+                        <p className="text-15 font-bold text-zinc-900 dark:text-white">출처 정보</p>
                     </div>
                     {hasSourceFacts && (
                         <OffseasonPill className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-caption font-semibold text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
@@ -157,7 +149,7 @@ export function OffseasonMovementDetailPanel({
                     <div className="mt-4 space-y-3">
                         {sourceFacts.map((item) => (
                             <div key={item.label} className="rounded-3xl border border-zinc-200 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-950/70">
-                                <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-400">{item.label}</p>
+                                <p className="text-caption font-bold text-zinc-400">{item.label}</p>
                                 <p className="mt-2 break-words text-15 font-bold leading-relaxed text-zinc-900 [overflow-wrap:anywhere] dark:text-white">{item.value}</p>
                             </div>
                         ))}
