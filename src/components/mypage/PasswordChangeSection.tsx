@@ -95,7 +95,7 @@ export default function PasswordChangeSection({ onCancel, onSuccess, hasPassword
 
     return (
         <div
-            className="mypage-password-panel bg-card rounded-2xl shadow-lg border-2 border-border p-8 mb-6"
+            className="mypage-password-panel bg-card rounded-2xl border border-border p-8 mb-6"
             data-testid="mypage-password-change-section"
         >
             <div className="mypage-password-heading flex items-center gap-3 mb-6">
