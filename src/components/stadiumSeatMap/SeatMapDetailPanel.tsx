@@ -6,7 +6,7 @@ import {
   XIcon,
 } from '../icons/StadiumGuideIcons';
 
-import SeatViewGallery from '../SeatViewGallery';
+import SeatViewGallery from '../diary/SeatViewGallery';
 import type { SeatViewPhotosVisualQaStateOverride } from '../../hooks/useSeatViewPhotos';
 import type {
   SeatMapCategoryMeta,

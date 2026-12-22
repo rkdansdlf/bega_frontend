@@ -179,12 +179,12 @@ test('HomeRuntime next-date and cta mappings use the common runner and detect ta
   const subject = await loadSubject();
   assert.ok(subject, 'visual QA interaction executor must exist');
   const nextDateScenario = AUTOMATIC_COMPONENT_STATE_SCENARIOS.find((scenario) => (
-    scenario.componentId === 'src/components/HomeRuntime.tsx#HomeRuntime'
+    scenario.componentId === 'src/components/home/HomeRuntime.tsx#HomeRuntime'
       && scenario.states.data === 'date-a'
       && scenario.states.interactions === 'next-date'
   ));
   const ctaScenario = AUTOMATIC_COMPONENT_STATE_SCENARIOS.find((scenario) => (
-    scenario.componentId === 'src/components/HomeRuntime.tsx#HomeRuntime'
+    scenario.componentId === 'src/components/home/HomeRuntime.tsx#HomeRuntime'
       && scenario.states.data === 'date-a'
       && scenario.states.interactions === 'cta'
   ));

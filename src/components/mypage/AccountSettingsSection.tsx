@@ -15,8 +15,8 @@ import { ACCOUNT_SETTINGS_REDIRECT_PATH } from '../../utils/authFlow';
 import type { UserProviderDto } from '../../types/profile';
 import type { AccountSettingsSecurityRuntimeVisualQaStateOverride } from './AccountSettingsSecurityRuntime';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import VerificationRequiredDialog from '../VerificationRequiredDialog';
-import ViewportDeferred from '../ViewportDeferred';
+import VerificationRequiredDialog from '../common/VerificationRequiredDialog';
+import ViewportDeferred from '../common/ViewportDeferred';
 import PlainDialog from '../ui/plain-dialog';
 import {
   MyPageLinkIcon,
@@ -181,7 +181,7 @@ export default function AccountSettingsSection({
       window.location.href = targetUrl;
     } catch (error: unknown) {
       setIsLinking(false);
-      toast.error(getApiErrorMessage(error, '연동 토큰 발급에 실패했습니다. 다시 로그인해주세요.'));
+      toast.error(getApiErrorMessage(error, '계정을 연동하지 못했습니다. 다시 로그인해주세요.'));
     }
   };
 
@@ -296,7 +296,7 @@ export default function AccountSettingsSection({
               {isProvidersUnknown && <p className="text-body text-muted-foreground mt-1">연동 정보를 확인해 주세요.</p>}
               {!isConnected && !isProvidersUnknown && (
                 <p className="text-body text-muted-foreground mt-1">
-                  3초 만에 연결하고 로그인 편하게 하기
+                  연동하면 이 계정으로 로그인할 수 있습니다.
                 </p>
               )}
               {disabled && isConnected && (
@@ -383,7 +383,7 @@ export default function AccountSettingsSection({
       </section>
 
       <section className="mb-8">
-        <h3 className="text-body font-semibold text-muted-foreground mb-4">계정 액션</h3>
+        <h3 className="text-body font-semibold text-muted-foreground mb-4">계정 관리</h3>
         <button
           type="button"
           className="mypage-card-setting-row is-danger"

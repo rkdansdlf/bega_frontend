@@ -239,8 +239,8 @@ export default function UserListModal({
                                 </p>
                                 <p className="text-body text-gray-500 dark:text-white">
                                     {type === 'followers'
-                                        ? '게시글을 작성하고 소통하여 팔로워를 늘려보세요!'
-                                        : '관심 있는 유저를 찾아보세요!'}
+                                        ? '게시글을 올리면 팔로워가 생길 수 있어요.'
+                                        : '관심 있는 사용자를 팔로우해보세요.'}
                                 </p>
                             </div>
                         )}

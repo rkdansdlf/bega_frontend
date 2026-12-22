@@ -329,7 +329,7 @@ describe('Authentication Flow', () => {
 
             cy.wait('@requiredPolicies');
             cy.wait('@signupSuccess');
-            cy.contains('회원가입 성공!').should('be.visible');
+            cy.contains('회원가입이 완료되었습니다.').should('be.visible');
 
             cy.tick(3000);
             cy.location('pathname').should('eq', '/login');
@@ -661,7 +661,7 @@ describe('Authentication Flow', () => {
             cy.location('pathname').should('eq', '/login');
             cy.location('search').should('include', 'redirect=%2Fprediction%3Fdate%3D2026-03-12');
             cy.location('search').should('include', 'error=invalid_oauth2_request');
-            cy.contains('OAuth2 인증 요청이 유효하지 않습니다. 다시 시도해주세요.').should('be.visible');
+            cy.contains('소셜 로그인 요청이 올바르지 않습니다. 다시 시도해주세요.').should('be.visible');
         });
 
         it('should keep a transient callback failure retryable after removing state from the URL', () => {
@@ -722,7 +722,7 @@ describe('Authentication Flow', () => {
             cy.location('pathname').should('eq', '/login');
             cy.location('search').should('include', 'redirect=%2Fmate%2F777%2Fchat');
             cy.location('search').should('include', 'error=invalid_oauth2_request');
-            cy.contains('OAuth2 인증 요청이 유효하지 않습니다. 다시 시도해주세요.').should('be.visible');
+            cy.contains('소셜 로그인 요청이 올바르지 않습니다. 다시 시도해주세요.').should('be.visible');
         });
 
         it('should return to login with a session error when callback profile verification fails', () => {

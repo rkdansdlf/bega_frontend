@@ -13,7 +13,7 @@ const matchTabSource = readSource('./PredictionMatchTab.tsx');
 const interactiveDataSource = readSource('../../hooks/usePredictionInteractiveData.ts');
 const scheduleHookSource = readSource('../../hooks/usePredictionSchedule.ts');
 const deepLinkSource = readSource('../../utils/predictionDeepLink.ts');
-const appRoutesSource = readSource('../AppRoutes.tsx');
+const appRoutesSource = readSource('../../pages/AppRoutes.tsx');
 const previewSource = readSource('./PredictionMatchPreviewTab.tsx');
 const mobileActionsSource = readSource('./PredictionMobileScheduleActions.tsx');
 

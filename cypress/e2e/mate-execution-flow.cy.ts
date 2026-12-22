@@ -206,7 +206,7 @@ describe('Mate execution flow UI', () => {
     cy.wait('@getCheckIns');
 
     cy.get('[data-testid="checkin-summary-strip"]').within(() => {
-      cy.contains('QR 세션 진입').should('be.visible');
+      cy.contains('QR 코드로 접속했습니다').should('be.visible');
       cy.contains('0/2명').should('be.visible');
     });
 
@@ -272,7 +272,7 @@ describe('Mate execution flow UI', () => {
 
     cy.contains('수동 체크인 코드 입력').should('be.visible');
     cy.get('[data-testid="checkin-summary-strip"]').within(() => {
-      cy.contains('일반 진입').should('be.visible');
+      cy.contains('직접 접속').should('be.visible');
       cy.contains('0/2명').should('be.visible');
     });
 

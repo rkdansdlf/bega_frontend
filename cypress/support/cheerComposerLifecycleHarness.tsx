@@ -8,7 +8,7 @@ import type {
   LinkedPostLookup,
   LinkedPostLookupParams,
 } from '../../src/api/cheerApi';
-import CheerComposerRuntime from '../../src/components/CheerComposerRuntime';
+import CheerComposerRuntime from '../../src/components/cheer/CheerComposerRuntime';
 import type { LinkedPostTarget } from '../../src/components/cheer/CheerPresentation';
 import * as linkedRouteModule from '../../src/components/cheer/CheerLinkedComposerRoute';
 import { getCheerPostsFeedQueryKey } from '../../src/hooks/cheerQueryKeys';

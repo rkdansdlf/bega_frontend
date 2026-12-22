@@ -140,7 +140,7 @@ describe('Cheer mobile bottom navigation', () => {
   });
 
   it('keeps the pulsing feed skeleton visible against the dark surface', () => {
-    cy.intercept('GET', /\/(?:src\/components\/CheerFeedRuntimeContent\.tsx|assets\/CheerFeedRuntimeContent-[^/?]+\.js)(?:\?.*)?$/, (req) => {
+    cy.intercept('GET', /\/(?:src\/components\/cheer\/CheerFeedRuntimeContent\.tsx|assets\/CheerFeedRuntimeContent-[^/?]+\.js)(?:\?.*)?$/, (req) => {
       req.on('response', (res) => {
         res.setDelay(5000);
       });

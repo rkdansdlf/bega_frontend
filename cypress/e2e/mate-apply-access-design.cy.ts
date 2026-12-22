@@ -13,7 +13,7 @@ describe('Mate application access and invalid-route design', () => {
         const viewer = { id: 990040, email: 'access-design@example.invalid', name: '합성 신청자', handle: 'synthetic_apply_viewer',
           role: 'ROLE_USER', favoriteTeam: null, profileImageUrl: null, hasPassword: true };
         const expected = state === 'forbidden' ? '이 파티를 볼 권한이 없습니다.' : state === 'not-found'
-          ? '삭제되었거나 존재하지 않는 파티입니다.' : '유효하지 않은 파티 ID입니다.';
+          ? '삭제되었거나 존재하지 않는 파티입니다.' : '잘못된 파티 주소입니다.';
         const findings: string[] = [], mutations: string[] = [], unexpected: string[] = [];
         const observations: Array<Record<string, unknown>> = [], tabs: Array<{ trusted: boolean; target: string | null }> = [];
         let reads = 0, foreignBlocked = 0, finished = false;

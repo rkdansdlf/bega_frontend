@@ -279,7 +279,7 @@ test('HomePullToRefresh adapter binds the resting content and threshold-crossing
 });
 
 test('CoachAnalysisDialog adapter binds the lazy dialog to local cancelled-game fixtures', () => {
-  const componentId = 'src/components/CoachAnalysisDialog.tsx#CoachAnalysisDialog';
+  const componentId = 'src/components/chatbot/CoachAnalysisDialog.tsx#CoachAnalysisDialog';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('coach-analysis.dialog'), true);
 
   const resting = resolveComponentStateAdapter('coach-analysis.dialog', {
@@ -310,7 +310,7 @@ test('CoachAnalysisDialog adapter binds the lazy dialog to local cancelled-game 
 });
 
 test('CoachAnalysisDialogRuntime adapter binds the direct runtime to local cancelled-game fixtures', () => {
-  const componentId = 'src/components/CoachAnalysisDialogRuntime.tsx#CoachAnalysisDialogRuntime';
+  const componentId = 'src/components/chatbot/CoachAnalysisDialogRuntime.tsx#CoachAnalysisDialogRuntime';
   const resting = resolveComponentStateAdapter('coach-analysis.dialog', {
     componentId,
     states: { data: 'long-korean', interactions: 'default' },
@@ -338,7 +338,7 @@ test('CoachAnalysisDialogRuntime adapter binds the direct runtime to local cance
 });
 
 test('CoachAnalysisDialogResultRuntime adapter binds local result, loading, pressure, and retry branches', () => {
-  const componentId = 'src/components/CoachAnalysisDialogResultRuntime.tsx#CoachAnalysisDialogResultRuntime';
+  const componentId = 'src/components/chatbot/CoachAnalysisDialogResultRuntime.tsx#CoachAnalysisDialogResultRuntime';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('coach-analysis.result-runtime'), true);
 
   const result = resolveComponentStateAdapter('coach-analysis.result-runtime', {
@@ -378,7 +378,7 @@ test('CoachAnalysisDialogResultRuntime adapter binds local result, loading, pres
 });
 
 test('CoachBriefing adapter binds local manual-preview fixtures without activating AI transport', () => {
-  const componentId = 'src/components/CoachBriefing.tsx#CoachBriefing';
+  const componentId = 'src/components/chatbot/CoachBriefing.tsx#CoachBriefing';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('coach-briefing'), true);
 
   const anonymous = resolveComponentStateAdapter('coach-briefing', {
@@ -518,7 +518,7 @@ test('ErrorModalProvider adapter exercises context mutation and global-error gua
 
 test('static image, embedded-post, ranking-row, and landing-footer adapters preserve their production branches', () => {
   const embedded = resolveComponentStateAdapter('embedded-post', {
-    componentId: 'src/components/EmbeddedPost.tsx#EmbeddedPost',
+    componentId: 'src/components/cheer/EmbeddedPost.tsx#EmbeddedPost',
     states: { data: 'long-korean', interactions: 'click' },
     variants: { post: 'active', variant: 'detail', theme: 'dark' },
     interactionTargetId: 'embedded-post',
@@ -529,7 +529,7 @@ test('static image, embedded-post, ranking-row, and landing-footer adapters pres
   assert.equal(embedded.theme, 'dark');
 
   const deletedEmbedded = resolveComponentStateAdapter('embedded-post', {
-    componentId: 'src/components/EmbeddedPost.tsx#EmbeddedPost',
+    componentId: 'src/components/cheer/EmbeddedPost.tsx#EmbeddedPost',
     states: { data: 'single', interactions: 'default' },
     variants: { post: 'deleted', variant: 'compact', theme: 'light' },
   });
@@ -537,14 +537,14 @@ test('static image, embedded-post, ranking-row, and landing-footer adapters pres
   assert.equal((deletedEmbedded.props.post as { deleted: boolean }).deleted, true);
   assert.equal(deletedEmbedded.theme, 'light');
   assert.throws(() => resolveComponentStateAdapter('embedded-post', {
-    componentId: 'src/components/EmbeddedPost.tsx#EmbeddedPost',
+    componentId: 'src/components/cheer/EmbeddedPost.tsx#EmbeddedPost',
     states: { data: 'single', interactions: 'click' },
     variants: { post: 'deleted', variant: 'compact', theme: 'light' },
     interactionTargetId: 'embedded-post',
   }), /requires an active post/);
 
   const imageGrid = resolveComponentStateAdapter('image.grid', {
-    componentId: 'src/components/ImageGrid.tsx#ImageGrid',
+    componentId: 'src/components/common/ImageGrid.tsx#ImageGrid',
     states: { data: 'maximum-supported', interactions: 'click' },
     variants: { theme: 'light' },
     interactionTargetId: 'image',
@@ -552,7 +552,7 @@ test('static image, embedded-post, ranking-row, and landing-footer adapters pres
   assert.equal((imageGrid.props.images as string[]).length, 6);
   assert.equal(imageGrid.captureSelector, '[data-skip-cheer-card-nav]');
   const emptyImageGrid = resolveComponentStateAdapter('image.grid', {
-    componentId: 'src/components/ImageGrid.tsx#ImageGrid',
+    componentId: 'src/components/common/ImageGrid.tsx#ImageGrid',
     states: { data: 'empty', interactions: 'default' },
     variants: { theme: 'dark' },
   });
@@ -585,7 +585,7 @@ test('static image, embedded-post, ranking-row, and landing-footer adapters pres
   assert.equal(landingFooter.theme, 'dark');
 
   const mateGuestSampleList = resolveComponentStateAdapter('mate.guest-sample-list', {
-    componentId: 'src/components/MateGuestSampleList.tsx#MateGuestSampleList',
+    componentId: 'src/components/mate/MateGuestSampleList.tsx#MateGuestSampleList',
     states: { data: 'single' },
     variants: { theme: 'light' },
   });
@@ -594,7 +594,7 @@ test('static image, embedded-post, ranking-row, and landing-footer adapters pres
   assert.equal(mateGuestSampleList.theme, 'light');
 
   const mateViewToggle = resolveComponentStateAdapter('mate.view-toggle', {
-    componentId: 'src/components/MateViewToggle.tsx#MateViewToggle',
+    componentId: 'src/components/mate/MateViewToggle.tsx#MateViewToggle',
     states: { interactions: 'selected' },
     variants: { activeView: 'grid', theme: 'dark' },
     interactionTargetId: 'list',
@@ -636,7 +636,7 @@ test('static image, embedded-post, ranking-row, and landing-footer adapters pres
 });
 
 test('HomeRuntime adapter is fail-closed and binds the real route-owned runtime surface', () => {
-  const componentId = 'src/components/HomeRuntime.tsx#HomeRuntime';
+  const componentId = 'src/components/home/HomeRuntime.tsx#HomeRuntime';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('home.runtime'), true);
   const ready = resolveComponentStateAdapter('home.runtime', {
     componentId,
@@ -680,7 +680,7 @@ test('HomeRuntime adapter is fail-closed and binds the real route-owned runtime 
   }), /expected primary-cta target/);
 
   assert.throws(() => resolveComponentStateAdapter('home.runtime', {
-    componentId: 'src/components/Home.tsx#Home',
+    componentId: 'src/components/home/Home.tsx#Home',
     states: { data: 'normal', system: 'ready', interactions: 'default' },
     variants: { theme: 'light' },
   }));
@@ -792,7 +792,7 @@ test('HomeSecondaryPanelsContainer adapter isolates query phases without live tr
 });
 
 test('Home wrapper adapter isolates its own lazy boundary without duplicating Runtime state', () => {
-  const componentId = 'src/components/Home.tsx#Home';
+  const componentId = 'src/components/home/Home.tsx#Home';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('home.wrapper'), true);
 
   const fallback = resolveComponentStateAdapter('home.wrapper', {
@@ -814,7 +814,7 @@ test('Home wrapper adapter isolates its own lazy boundary without duplicating Ru
   assert.equal(resolved.props.runtimeLoader, undefined);
 
   assert.throws(() => resolveComponentStateAdapter('home.wrapper', {
-    componentId: 'src/components/HomeRuntime.tsx#HomeRuntime',
+    componentId: 'src/components/home/HomeRuntime.tsx#HomeRuntime',
     states: {},
     variants: { phase: 'resolved' },
   }));
@@ -826,7 +826,7 @@ test('Home wrapper adapter isolates its own lazy boundary without duplicating Ru
 });
 
 test('Cheer wrapper adapter isolates its own lazy boundary without duplicating Runtime state', () => {
-  const componentId = 'src/components/Cheer.tsx#Cheer';
+  const componentId = 'src/components/cheer/Cheer.tsx#Cheer';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('cheer.wrapper'), true);
 
   const fallback = resolveComponentStateAdapter('cheer.wrapper', {
@@ -848,7 +848,7 @@ test('Cheer wrapper adapter isolates its own lazy boundary without duplicating R
   assert.equal(resolved.props.runtimeLoader, undefined);
 
   assert.throws(() => resolveComponentStateAdapter('cheer.wrapper', {
-    componentId: 'src/components/CheerRuntime.tsx#CheerRuntime',
+    componentId: 'src/components/cheer/CheerRuntime.tsx#CheerRuntime',
     states: {},
     variants: { phase: 'resolved' },
   }));
@@ -860,7 +860,7 @@ test('Cheer wrapper adapter isolates its own lazy boundary without duplicating R
 });
 
 test('CheerDetailPage adapter isolates its own lazy boundary without duplicating detail state', () => {
-  const componentId = 'src/components/CheerDetailPage.tsx#CheerDetailPage';
+  const componentId = 'src/pages/CheerDetailPage.tsx#CheerDetailPage';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('cheer.detail-page'), true);
 
   const fallback = resolveComponentStateAdapter('cheer.detail-page', {
@@ -882,7 +882,7 @@ test('CheerDetailPage adapter isolates its own lazy boundary without duplicating
   assert.equal(resolved.props.runtimeLoader, undefined);
 
   assert.throws(() => resolveComponentStateAdapter('cheer.detail-page', {
-    componentId: 'src/components/CheerDetail.tsx#CheerDetail',
+    componentId: 'src/components/cheer/CheerDetail.tsx#CheerDetail',
     states: {},
     variants: { phase: 'resolved' },
   }));
@@ -894,7 +894,7 @@ test('CheerDetailPage adapter isolates its own lazy boundary without duplicating
 });
 
 test('CheerDetail adapter isolates query phases with a local post override', () => {
-  const componentId = 'src/components/CheerDetail.tsx#CheerDetail';
+  const componentId = 'src/components/cheer/CheerDetail.tsx#CheerDetail';
   const populated = resolveComponentStateAdapter('cheer.detail', {
     componentId,
     states: { data: 'long-korean', permissions: 'user', interactions: 'default', system: 'idle' },
@@ -926,7 +926,7 @@ test('CheerDetail adapter isolates query phases with a local post override', () 
 });
 
 test('CheerEdit adapter isolates edit query, permission, and copy-pressure branches', () => {
-  const componentId = 'src/components/CheerEdit.tsx#CheerEdit';
+  const componentId = 'src/components/cheer/CheerEdit.tsx#CheerEdit';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('cheer.edit'), true);
 
   const populated = resolveComponentStateAdapter('cheer.edit', {
@@ -984,14 +984,14 @@ test('CheerEdit adapter isolates edit query, permission, and copy-pressure branc
     variants: { theme: 'light' },
   }));
   assert.throws(() => resolveComponentStateAdapter('cheer.edit', {
-    componentId: 'src/components/CheerDetail.tsx#CheerDetail',
+    componentId: 'src/components/cheer/CheerDetail.tsx#CheerDetail',
     states: { data: 'single', permissions: 'user', interactions: 'default', system: 'idle' },
     variants: { theme: 'light' },
   }));
 });
 
 test('CheerEditPage adapter isolates its own lazy boundary without duplicating edit state', () => {
-  const componentId = 'src/components/CheerEditPage.tsx#CheerEditPage';
+  const componentId = 'src/pages/CheerEditPage.tsx#CheerEditPage';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('cheer.edit-page'), true);
 
   const fallback = resolveComponentStateAdapter('cheer.edit-page', {
@@ -1013,7 +1013,7 @@ test('CheerEditPage adapter isolates its own lazy boundary without duplicating e
   assert.equal(resolved.props.runtimeLoader, undefined);
 
   assert.throws(() => resolveComponentStateAdapter('cheer.edit-page', {
-    componentId: 'src/components/CheerEdit.tsx#CheerEdit',
+    componentId: 'src/components/cheer/CheerEdit.tsx#CheerEdit',
     states: {},
     variants: { phase: 'resolved' },
   }));
@@ -1025,7 +1025,7 @@ test('CheerEditPage adapter isolates its own lazy boundary without duplicating e
 });
 
 test('DirectMessagePage adapter isolates its own lazy boundary without duplicating Runtime state', () => {
-  const componentId = 'src/components/DirectMessagePage.tsx#DirectMessagePage';
+  const componentId = 'src/pages/DirectMessagePage.tsx#DirectMessagePage';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('dm.page'), true);
 
   const fallback = resolveComponentStateAdapter('dm.page', {
@@ -1059,7 +1059,7 @@ test('DirectMessagePage adapter isolates its own lazy boundary without duplicati
 });
 
 test('DmInboxPage adapter isolates its own lazy boundary without duplicating inbox state', () => {
-  const componentId = 'src/components/DmInboxPage.tsx#DmInboxPage';
+  const componentId = 'src/pages/DmInboxPage.tsx#DmInboxPage';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('dm.inbox-page'), true);
 
   const fallback = resolveComponentStateAdapter('dm.inbox-page', {
@@ -1133,7 +1133,7 @@ test('DmInboxRuntime adapter binds local room, auth, loading, and navigation sta
 });
 
 test('MateGuidePanelRuntime adapter preserves its static guide and close boundary', () => {
-  const componentId = 'src/components/MateGuidePanelRuntime.tsx#MateGuidePanelRuntime';
+  const componentId = 'src/components/mate/MateGuidePanelRuntime.tsx#MateGuidePanelRuntime';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('mate.guide-panel'), true);
 
   const resting = resolveComponentStateAdapter('mate.guide-panel', {
@@ -1332,14 +1332,14 @@ test('DirectMessageRuntime adapter binds the real private-room flow and fails cl
     interactionTargetId: 'send',
   }), /expected composer target/);
   assert.throws(() => resolveComponentStateAdapter('dm.runtime', {
-    componentId: 'src/components/DirectMessagePage.tsx#DirectMessagePage',
+    componentId: 'src/pages/DirectMessagePage.tsx#DirectMessagePage',
     states: { data: 'populated', permissions: 'user', interactions: 'default', system: 'online' },
     variants: { theme: 'light' },
   }));
 });
 
 test('MyPage wrapper adapter isolates its own lazy boundary without duplicating runtime state', () => {
-  const componentId = 'src/components/MyPage.tsx#MyPage';
+  const componentId = 'src/pages/MyPage.tsx#MyPage';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('mypage.wrapper'), true);
 
   const fallback = resolveComponentStateAdapter('mypage.wrapper', {
@@ -1361,7 +1361,7 @@ test('MyPage wrapper adapter isolates its own lazy boundary without duplicating 
   assert.equal(resolved.props.runtimeLoader, undefined);
 
   assert.throws(() => resolveComponentStateAdapter('mypage.wrapper', {
-    componentId: 'src/components/MyPageRuntime.tsx#MyPageRuntime',
+    componentId: 'src/components/mypage/MyPageRuntime.tsx#MyPageRuntime',
     states: {},
     variants: { phase: 'resolved' },
   }));
@@ -2398,7 +2398,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
   ]);
   assert.deepEqual(
     resolveComponentStateAdapter('loading.no-props', {
-      componentId: 'src/components/LoadingSpinner.tsx#LoadingSpinner',
+      componentId: 'src/components/common/LoadingSpinner.tsx#LoadingSpinner',
       states: { data: 'loading' },
       variants: {},
     }),
@@ -2416,7 +2416,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
 
 test('static mobile leaves resolve repository-owned props and interaction boundaries', () => {
   const deferred = resolveComponentStateAdapter('common.deferred-markdown', {
-    componentId: 'src/components/DeferredMarkdown.tsx#DeferredMarkdown',
+    componentId: 'src/components/common/DeferredMarkdown.tsx#DeferredMarkdown',
     states: { data: 'long-korean' },
     variants: { theme: 'dark' },
   });
@@ -2424,7 +2424,7 @@ test('static mobile leaves resolve repository-owned props and interaction bounda
   assert.match(String(deferred.props.content), /좁은 화면/);
 
   const facility = resolveComponentStateAdapter('gocheok.facility-guide', {
-    componentId: 'src/components/gocheok/GocheokFacilityGuide.tsx#GocheokFacilityGuide',
+    componentId: 'src/components/stadiums/gocheok/GocheokFacilityGuide.tsx#GocheokFacilityGuide',
     states: { data: 'overview', interactions: 'tab-change' },
     variants: { theme: 'light' },
     interactionTargetId: 'operations-tab',
@@ -2435,7 +2435,7 @@ test('static mobile leaves resolve repository-owned props and interaction bounda
   assert.equal(facility.companion != null, true);
 
   const field = resolveComponentStateAdapter('jamsil.baseball-field', {
-    componentId: 'src/components/jamsil/JamsilBaseballField.tsx#JamsilBaseballField',
+    componentId: 'src/components/stadiums/jamsil/JamsilBaseballField.tsx#JamsilBaseballField',
     states: { data: 'single' },
     variants: { mode: 'dark', scale: 'compact' },
   });
@@ -2444,7 +2444,7 @@ test('static mobile leaves resolve repository-owned props and interaction bounda
   assert.equal(field.props.scale, 0.82);
 
   const sun = resolveComponentStateAdapter('jamsil.sun-overlay', {
-    componentId: 'src/components/jamsil/JamsilSunOverlay.tsx#JamsilSunOverlay',
+    componentId: 'src/components/stadiums/jamsil/JamsilSunOverlay.tsx#JamsilSunOverlay',
     states: { data: 'boundary-angle' },
     variants: { mode: 'light', radius: 'regular' },
   });
@@ -2554,7 +2554,7 @@ test('static mobile leaves resolve repository-owned props and interaction bounda
   assert.equal(predictionDetailSection.props.isLoggedIn, false);
 
   const incheonGuide = resolveComponentStateAdapter('incheon.operator-visit-guide', {
-    componentId: 'src/components/incheon/IncheonSeatMap.tsx#IncheonOperatorVisitGuidePanel',
+    componentId: 'src/components/stadiums/incheon/IncheonSeatMap.tsx#IncheonOperatorVisitGuidePanel',
     states: { data: 'long-korean' },
     variants: { theme: 'dark' },
   });
@@ -2634,7 +2634,7 @@ test('static mobile leaves resolve repository-owned props and interaction bounda
   assert.equal(predictionVotePanel.captureSelector, '[data-testid="prediction-vote-panel"]');
 
   const coachLauncher = resolveComponentStateAdapter('coach-analysis.launcher', {
-    componentId: 'src/components/CoachAnalysisDialogLauncher.tsx#CoachAnalysisDialogLauncher',
+    componentId: 'src/components/chatbot/CoachAnalysisDialogLauncher.tsx#CoachAnalysisDialogLauncher',
     states: { data: 'long-korean', interactions: 'click' },
     variants: { theme: 'dark' },
     interactionTargetId: 'open',
@@ -2701,7 +2701,7 @@ test('static mobile leaves resolve repository-owned props and interaction bounda
   assert.equal(liveRelayTimeline.props.errorCode, 'MANUAL_BASEBALL_DATA_REQUIRED');
 
   const testError = resolveComponentStateAdapter('test-error.page', {
-    componentId: 'src/components/TestError.tsx#TestError',
+    componentId: 'src/pages/TestError.tsx#TestError',
     states: { interactions: 'click' },
     variants: { theme: 'light' },
     interactionTargetId: 'server-error',
@@ -2710,7 +2710,7 @@ test('static mobile leaves resolve repository-owned props and interaction bounda
   assert.deepEqual(testError.props, {});
 
   assert.throws(() => resolveComponentStateAdapter('jamsil.baseball-field', {
-    componentId: 'src/components/jamsil/JamsilBaseballField.tsx#JamsilBaseballField',
+    componentId: 'src/components/stadiums/jamsil/JamsilBaseballField.tsx#JamsilBaseballField',
     states: { data: 'single', interactions: 'click' },
     variants: { mode: 'light', scale: 'regular' },
   }));
@@ -2728,7 +2728,7 @@ test('static mobile leaves resolve repository-owned props and interaction bounda
 });
 
 test('SeatMapHoverPreview adapter resolves every declared prop shape in both themes', () => {
-  const componentId = 'src/components/SeatMapHoverPreview.tsx#SeatMapHoverPreview';
+  const componentId = 'src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview';
   const expectedProps = {
     empty: { visible: false, title: '숨김 구역', subtitle: '숨김 보조 정보', description: '숨김 설명', badgeLabel: '숨김 배지' },
     single: { visible: true, title: '중앙 내야 구역' },
@@ -3236,7 +3236,7 @@ test('SeatViewDirectUploadModal adapter maps every owned form and lifecycle bran
 });
 
 test('SeatMapHoverPreview adapter fails closed outside its exact matrix', () => {
-  const componentId = 'src/components/SeatMapHoverPreview.tsx#SeatMapHoverPreview';
+  const componentId = 'src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview';
   assert.throws(() => resolveComponentStateAdapter('seat-map-hover-preview', {
     componentId: 'src/components/Other.tsx#Other', states: { data: 'populated' }, variants: { theme: 'light' },
   }), /지원하지 않는 SeatMapHoverPreview component/);
@@ -3259,7 +3259,7 @@ test('SeatMapHoverPreview adapter fails closed outside its exact matrix', () => 
 
 test('notice adapters expose route fallback and deterministic permission-aware list states', () => {
   const fallback = resolveComponentStateAdapter('notice.page', {
-    componentId: 'src/components/NoticePage.tsx#NoticePage',
+    componentId: 'src/pages/NoticePage.tsx#NoticePage',
     states: { data: 'loading' },
     variants: { theme: 'light', visibility: 'open' },
   });
@@ -3270,7 +3270,7 @@ test('notice adapters expose route fallback and deterministic permission-aware l
   assert.equal(fallback.expectedPathname, '/notice');
 
   const paginatedAdmin = resolveComponentStateAdapter('notice.runtime', {
-    componentId: 'src/components/NoticePageRuntime.tsx#NoticePageRuntime',
+    componentId: 'src/pages/NoticePageRuntime.tsx#NoticePageRuntime',
     states: {
       data: 'maximum-supported',
       interactions: 'selected',
@@ -3294,7 +3294,7 @@ test('notice adapters expose route fallback and deterministic permission-aware l
   assert.equal(paginatedAdmin.theme, 'dark');
 
   const paginatedPost = resolveComponentStateAdapter('notice.runtime', {
-    componentId: 'src/components/NoticePageRuntime.tsx#NoticePageRuntime',
+    componentId: 'src/pages/NoticePageRuntime.tsx#NoticePageRuntime',
     states: {
       data: 'maximum-supported',
       interactions: 'hover',
@@ -3310,7 +3310,7 @@ test('notice adapters expose route fallback and deterministic permission-aware l
   );
 
   const pressure = resolveComponentStateAdapter('notice.runtime', {
-    componentId: 'src/components/NoticePageRuntime.tsx#NoticePageRuntime',
+    componentId: 'src/pages/NoticePageRuntime.tsx#NoticePageRuntime',
     states: {
       data: 'unbroken-token',
       interactions: 'hover',
@@ -3325,7 +3325,7 @@ test('notice adapters expose route fallback and deterministic permission-aware l
 
   assert.throws(
     () => resolveComponentStateAdapter('notice.runtime', {
-      componentId: 'src/components/NoticePageRuntime.tsx#NoticePageRuntime',
+      componentId: 'src/pages/NoticePageRuntime.tsx#NoticePageRuntime',
       states: {
         data: 'error-503',
         interactions: 'default',
@@ -3340,7 +3340,7 @@ test('notice adapters expose route fallback and deterministic permission-aware l
 
 test('offseason page adapters use deterministic non-production fixtures and route-safe states', () => {
   const homePage = resolveComponentStateAdapter('offseason.home.page', {
-    componentId: 'src/components/OffSeasonHomePage.tsx#OffSeasonHomePage',
+    componentId: 'src/pages/OffSeasonHomePage.tsx#OffSeasonHomePage',
     states: { data: 'loading' },
     variants: { theme: 'dark', visibility: 'open' },
   });
@@ -3352,7 +3352,7 @@ test('offseason page adapters use deterministic non-production fixtures and rout
   assert.equal(homePage.theme, 'dark');
 
   const startedHome = resolveComponentStateAdapter('offseason.home', {
-    componentId: 'src/components/OffSeasonHome.tsx#OffSeasonHome',
+    componentId: 'src/components/offseason/OffSeasonHome.tsx#OffSeasonHome',
     states: {
       data: 'single',
       interactions: 'default',
@@ -3375,7 +3375,7 @@ test('offseason page adapters use deterministic non-production fixtures and rout
   assert.equal(startedHome.captureSelector, '[data-testid="offseason-home-runtime"]');
 
   const listError = resolveComponentStateAdapter('offseason.list', {
-    componentId: 'src/components/OffSeasonList.tsx#OffSeasonList',
+    componentId: 'src/components/offseason/OffSeasonList.tsx#OffSeasonList',
     states: {
       data: 'error-503',
       interactions: 'default',
@@ -3395,7 +3395,7 @@ test('offseason page adapters use deterministic non-production fixtures and rout
 
   assert.throws(
     () => resolveComponentStateAdapter('offseason.list', {
-      componentId: 'src/components/OffSeasonList.tsx#OffSeasonList',
+      componentId: 'src/components/offseason/OffSeasonList.tsx#OffSeasonList',
       states: { data: 'loading', interactions: 'default', system: 'online' },
       variants: { layout: 'mobile', theme: 'light' },
     }),
@@ -3405,7 +3405,7 @@ test('offseason page adapters use deterministic non-production fixtures and rout
 
 test('offseason leaf adapters cover copy pressure, layout, sort, and dialog states', () => {
   const news = resolveComponentStateAdapter('offseason.home.news', {
-    componentId: 'src/components/OffSeasonHomeNewsRuntime.tsx#OffSeasonHomeNewsRuntime',
+    componentId: 'src/components/offseason/OffSeasonHomeNewsRuntime.tsx#OffSeasonHomeNewsRuntime',
     states: { data: 'unbroken-token', interactions: 'hover' },
     variants: { theme: 'light' },
     interactionTargetId: 'list-link',
@@ -3417,7 +3417,7 @@ test('offseason leaf adapters cover copy pressure, layout, sort, and dialog stat
   assert.equal(news.captureSelector, '[data-testid="offseason-home-news-runtime"]');
 
   const highlights = resolveComponentStateAdapter('offseason.home.highlights', {
-    componentId: 'src/components/OffSeasonHomeHighlightsRuntime.tsx#OffSeasonHomeHighlightsRuntime',
+    componentId: 'src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx#OffSeasonHomeHighlightsRuntime',
     states: { data: 'maximum-supported' },
     variants: { layout: 'mobile', theme: 'dark' },
   });
@@ -3727,7 +3727,7 @@ test('admin offseason dialogs direct adapter is fail-closed and owns controlled 
 
 test('achievement and not-found adapters cover mobile copy pressure and themes', () => {
   const achievement = resolveComponentStateAdapter('achievement.celebration-overlay', {
-    componentId: 'src/components/AchievementCelebrationOverlay.tsx#AchievementCelebrationOverlay',
+    componentId: 'src/components/mypage/AchievementCelebrationOverlay.tsx#AchievementCelebrationOverlay',
     states: { data: 'unbroken-token', interactions: 'focus-visible' },
     variants: { theme: 'dark' },
     interactionTargetId: 'confirm',
@@ -3745,7 +3745,7 @@ test('achievement and not-found adapters cover mobile copy pressure and themes',
   assert.match(achievementProps.description, /^DESCRIPTION-/);
 
   const notFound = resolveComponentStateAdapter('route.not-found', {
-    componentId: 'src/components/NotFound.tsx#NotFound',
+    componentId: 'src/pages/NotFound.tsx#NotFound',
     states: { data: 'single', interactions: 'pressed' },
     variants: { theme: 'light' },
     interactionTargetId: 'back',
@@ -3757,7 +3757,7 @@ test('achievement and not-found adapters cover mobile copy pressure and themes',
 
 test('floating chatbot and DM badge adapters preserve bounded mobile surfaces', () => {
   const chatbot = resolveComponentStateAdapter('chatbot.floating-button', {
-    componentId: 'src/components/ChatBotFloatingButton.tsx#ChatBotFloatingButton',
+    componentId: 'src/components/chatbot/ChatBotFloatingButton.tsx#ChatBotFloatingButton',
     states: { data: 'single', interactions: 'focus-visible' },
     variants: { placement: 'mate-raised', size: 'compact', theme: 'dark' },
   });
@@ -3770,7 +3770,7 @@ test('floating chatbot and DM badge adapters preserve bounded mobile surfaces', 
   assert.equal(chatbot.theme, 'dark');
 
   const badge = resolveComponentStateAdapter('public-navbar.dm-unread-badge', {
-    componentId: 'src/components/PublicNavbarDmUnreadBadge.tsx#PublicNavbarDmUnreadBadge',
+    componentId: 'src/components/layout/PublicNavbarDmUnreadBadge.tsx#PublicNavbarDmUnreadBadge',
     states: { data: 'overflow', permissions: 'user' },
     variants: { theme: 'light' },
   });
@@ -3780,7 +3780,7 @@ test('floating chatbot and DM badge adapters preserve bounded mobile surfaces', 
 });
 
 test('chatbot runtime adapter preserves real anonymous launcher and login panel paths', () => {
-  const componentId = 'src/components/ChatBotRuntime.tsx#ChatBotRuntime';
+  const componentId = 'src/components/chatbot/ChatBotRuntime.tsx#ChatBotRuntime';
   const launcher = resolveComponentStateAdapter('chatbot.runtime', {
     componentId,
     states: { data: 'single', permissions: 'anonymous', interactions: 'focus-visible' },
@@ -3923,7 +3923,7 @@ test('chatbot conversation runtime and wrapper adapters preserve lazy boundaries
   assert.equal(typeof submitting.props.handleCancelStream, 'function');
 
   const wrapper = resolveComponentStateAdapter('chatbot.wrapper', {
-    componentId: 'src/components/ChatBot.tsx#ChatBot',
+    componentId: 'src/components/chatbot/ChatBot.tsx#ChatBot',
     states: { data: 'single', permissions: 'anonymous', interactions: 'default' },
     variants: { theme: 'light', visibility: 'open' },
   });
@@ -3932,7 +3932,7 @@ test('chatbot conversation runtime and wrapper adapters preserve lazy boundaries
   assert.equal(wrapper.captureSelector, '[data-testid="chatbot-panel"]');
 
   assert.throws(() => resolveComponentStateAdapter('chatbot.wrapper', {
-    componentId: 'src/components/ChatBot.tsx#ChatBot',
+    componentId: 'src/components/chatbot/ChatBot.tsx#ChatBot',
     states: { data: 'single', permissions: 'anonymous', interactions: 'hover' },
     variants: { theme: 'light', visibility: 'closed' },
   }), /interactions=hover/);
@@ -3941,7 +3941,7 @@ test('chatbot conversation runtime and wrapper adapters preserve lazy boundaries
 test('chatbot session adapter preserves tab shells, queue states, and executable actions', () => {
   const stateComponentId = 'src/components/chatbot/ChatBotSessionStateRuntime.tsx#ChatBotSessionStateRuntime';
   const runtimeComponentId = 'src/components/chatbot/ChatBotSessionRuntime.tsx#ChatBotSessionRuntime';
-  const panelComponentId = 'src/components/ChatBotAuthenticatedPanel.tsx#ChatBotAuthenticatedPanel';
+  const panelComponentId = 'src/components/chatbot/ChatBotAuthenticatedPanel.tsx#ChatBotAuthenticatedPanel';
 
   const conversation = resolveComponentStateAdapter('chatbot.session', {
     componentId: stateComponentId,
@@ -4014,7 +4014,7 @@ test('chatbot session adapter preserves tab shells, queue states, and executable
 
 test('cheer composer login prompt adapter preserves team contrast and login touch target', () => {
   const result = resolveComponentStateAdapter('cheer.composer-login-prompt', {
-    componentId: 'src/components/CheerComposerLoginPrompt.tsx#CheerComposerLoginPrompt',
+    componentId: 'src/components/cheer/CheerComposerLoginPrompt.tsx#CheerComposerLoginPrompt',
     states: { data: 'single', permissions: 'anonymous', interactions: 'click' },
     variants: { team: 'navy', theme: 'dark' },
     interactionTargetId: 'login',
@@ -4026,7 +4026,7 @@ test('cheer composer login prompt adapter preserves team contrast and login touc
   assert.equal(result.theme, 'dark');
 
   assert.throws(() => resolveComponentStateAdapter('cheer.composer-login-prompt', {
-    componentId: 'src/components/CheerComposerLoginPrompt.tsx#CheerComposerLoginPrompt',
+    componentId: 'src/components/cheer/CheerComposerLoginPrompt.tsx#CheerComposerLoginPrompt',
     states: { data: 'single', permissions: 'anonymous', interactions: 'click' },
     variants: { team: 'green', theme: 'light' },
     interactionTargetId: 'composer',
@@ -4034,7 +4034,7 @@ test('cheer composer login prompt adapter preserves team contrast and login touc
 });
 
 test('cheer composer runtime adapter preserves auth branches, draft pressure, and executable controls', () => {
-  const componentId = 'src/components/CheerComposerRuntime.tsx#CheerComposerRuntime';
+  const componentId = 'src/components/cheer/CheerComposerRuntime.tsx#CheerComposerRuntime';
   const anonymous = resolveComponentStateAdapter('cheer.composer-runtime', {
     componentId,
     states: { data: 'empty', permissions: 'anonymous', interactions: 'click', system: 'online' },
@@ -4081,7 +4081,7 @@ test('cheer composer runtime adapter preserves auth branches, draft pressure, an
 
 test('cheer write modal adapter preserves draft, source, linked, and pending branches', () => {
   const content = resolveComponentStateAdapter('cheer.write-modal', {
-    componentId: 'src/components/CheerWriteModal.tsx#CheerWriteModalContent',
+    componentId: 'src/components/cheer/CheerWriteModal.tsx#CheerWriteModalContent',
     states: { data: 'empty', permissions: 'user', interactions: 'input', system: 'ready' },
     variants: { mode: 'external', theme: 'light' },
     interactionTargetId: 'content',
@@ -4095,7 +4095,7 @@ test('cheer write modal adapter preserves draft, source, linked, and pending bra
   );
 
   const linked = resolveComponentStateAdapter('cheer.write-modal', {
-    componentId: 'src/components/CheerWriteModal.tsx#CheerWriteModal',
+    componentId: 'src/components/cheer/CheerWriteModal.tsx#CheerWriteModal',
     states: { data: 'maximum-supported', permissions: 'user', interactions: 'default', system: 'retrying' },
     variants: { mode: 'linked-recruitment', theme: 'dark' },
   });
@@ -4105,7 +4105,7 @@ test('cheer write modal adapter preserves draft, source, linked, and pending bra
   assert.equal(linked.captureSelector, '[data-testid="cheer-write-modal-content"]');
 
   const populated = resolveComponentStateAdapter('cheer.write-modal', {
-    componentId: 'src/components/CheerWriteModal.tsx#CheerWriteModalContent',
+    componentId: 'src/components/cheer/CheerWriteModal.tsx#CheerWriteModalContent',
     states: { data: 'long-korean', permissions: 'user', interactions: 'click', system: 'ready' },
     variants: { mode: 'internal', theme: 'dark' },
     interactionTargetId: 'submit',
@@ -4114,7 +4114,7 @@ test('cheer write modal adapter preserves draft, source, linked, and pending bra
   assert.equal(typeof populated.props.onSubmit, 'function');
 
   assert.throws(() => resolveComponentStateAdapter('cheer.write-modal', {
-    componentId: 'src/components/CheerWriteModal.tsx#CheerWriteModalContent',
+    componentId: 'src/components/cheer/CheerWriteModal.tsx#CheerWriteModalContent',
     states: { data: 'populated', permissions: 'user', interactions: 'input', system: 'ready' },
     variants: { mode: 'internal', theme: 'light' },
     interactionTargetId: 'content',
@@ -4122,7 +4122,7 @@ test('cheer write modal adapter preserves draft, source, linked, and pending bra
 });
 
 test('cheer comment modal adapter preserves anonymous, draft, pressure, and pending branches', () => {
-  const componentId = 'src/components/CommentModal.tsx#CommentModal';
+  const componentId = 'src/components/cheer/CommentModal.tsx#CommentModal';
   const draft = resolveComponentStateAdapter('cheer.comment-modal', {
     componentId,
     states: { data: 'empty', permissions: 'user', interactions: 'input', system: 'online' },
@@ -4196,7 +4196,7 @@ test('cheer linked content adapter covers check-in, recruitment, unavailable, an
 
 test('cheer live-event and mobile navigation adapters preserve local states and touch targets', () => {
   const liveEvent = resolveComponentStateAdapter('cheer.live-event-summary', {
-    componentId: 'src/components/CheerLiveEventSummary.tsx#CheerLiveEventSummary',
+    componentId: 'src/components/cheer/CheerLiveEventSummary.tsx#CheerLiveEventSummary',
     states: { data: 'long-korean', system: 'idle' },
     variants: { density: 'expanded', theme: 'dark' },
   });
@@ -4206,7 +4206,7 @@ test('cheer live-event and mobile navigation adapters preserve local states and 
   assert.equal((liveEvent.props.snapshot as { events: unknown[] }).events.length, 3);
 
   const manual = resolveComponentStateAdapter('cheer.live-event-summary', {
-    componentId: 'src/components/CheerLiveEventSummary.tsx#CheerLiveEventSummary',
+    componentId: 'src/components/cheer/CheerLiveEventSummary.tsx#CheerLiveEventSummary',
     states: { data: 'empty', system: 'manual-required' },
     variants: { density: 'compact', theme: 'light' },
   });
@@ -4215,7 +4215,7 @@ test('cheer live-event and mobile navigation adapters preserve local states and 
   assert.equal(manual.theme, 'light');
 
   const nav = resolveComponentStateAdapter('cheer.mobile-bottom-nav', {
-    componentId: 'src/components/CheerMobileBottomNav.tsx#CheerMobileBottomNav',
+    componentId: 'src/components/cheer/CheerMobileBottomNav.tsx#CheerMobileBottomNav',
     states: { data: 'single', interactions: 'click' },
     variants: { active: 'team', team: 'navy', theme: 'dark' },
     interactionTargetId: 'bookmarks',
@@ -4227,7 +4227,7 @@ test('cheer live-event and mobile navigation adapters preserve local states and 
   assert.equal(nav.theme, 'dark');
 
   assert.throws(() => resolveComponentStateAdapter('cheer.mobile-bottom-nav', {
-    componentId: 'src/components/CheerMobileBottomNav.tsx#CheerMobileBottomNav',
+    componentId: 'src/components/cheer/CheerMobileBottomNav.tsx#CheerMobileBottomNav',
     states: { data: 'single', interactions: 'click' },
     variants: { active: 'bookmarks', team: 'green', theme: 'light' },
     interactionTargetId: 'bookmarks',
@@ -4235,7 +4235,7 @@ test('cheer live-event and mobile navigation adapters preserve local states and 
 });
 
 test('cheer live panel adapter preserves loading, schedule, recovery, and live game branches', () => {
-  const componentId = 'src/components/CheerLivePanel.tsx#CheerLivePanel';
+  const componentId = 'src/components/cheer/CheerLivePanel.tsx#CheerLivePanel';
   const live = resolveComponentStateAdapter('cheer.live-panel', {
     componentId,
     states: { data: 'long-korean', interactions: 'focus-visible', system: 'online' },
@@ -4274,7 +4274,7 @@ test('cheer live panel adapter preserves loading, schedule, recovery, and live g
 });
 
 test('cheer community pulse adapter preserves query branches, long copy, and tag navigation', () => {
-  const componentId = 'src/components/CheerCommunityPulse.tsx#CheerCommunityPulse';
+  const componentId = 'src/components/cheer/CheerCommunityPulse.tsx#CheerCommunityPulse';
   const populated = resolveComponentStateAdapter('cheer.community-pulse', {
     componentId,
     states: { data: 'long-korean', interactions: 'focus-visible', system: 'online' },
@@ -4310,7 +4310,7 @@ test('cheer community pulse adapter preserves query branches, long copy, and tag
 });
 
 test('cheer hot adapter preserves query branches, long copy, and retry/card targets', () => {
-  const componentId = 'src/components/CheerHot.tsx#CheerHot';
+  const componentId = 'src/components/cheer/CheerHot.tsx#CheerHot';
   const populated = resolveComponentStateAdapter('cheer.hot', {
     componentId,
     states: { data: 'long-korean', interactions: 'focus-visible', system: 'online' },
@@ -4347,7 +4347,7 @@ test('cheer hot adapter preserves query branches, long copy, and retry/card targ
 });
 
 test('cheer sidebar panels adapter preserves team, game, and child-panel branches', () => {
-  const componentId = 'src/components/CheerSidebarPanels.tsx#CheerSidebarPanels';
+  const componentId = 'src/components/cheer/CheerSidebarPanels.tsx#CheerSidebarPanels';
   const populated = resolveComponentStateAdapter('cheer.sidebar-panels', {
     componentId,
     states: { data: 'long-korean', interactions: 'focus-visible', system: 'online' },
@@ -4394,7 +4394,7 @@ test('cheer sidebar panels adapter preserves team, game, and child-panel branche
 });
 
 test('cheer feed runtime adapter preserves search, login, pagination, and post branches', () => {
-  const componentId = 'src/components/CheerFeedRuntimeContent.tsx#CheerFeedRuntimeContent';
+  const componentId = 'src/components/cheer/CheerFeedRuntimeContent.tsx#CheerFeedRuntimeContent';
   const populated = resolveComponentStateAdapter('cheer.feed-runtime', {
     componentId,
     states: { data: 'long-korean', permissions: 'user', interactions: 'focus-visible', system: 'online' },
@@ -4448,7 +4448,7 @@ test('cheer feed runtime adapter preserves search, login, pagination, and post b
 });
 
 test('cheer runtime adapter composes auth, URL surface, lazy children, and recovery branches', () => {
-  const componentId = 'src/components/CheerRuntime.tsx#CheerRuntime';
+  const componentId = 'src/components/cheer/CheerRuntime.tsx#CheerRuntime';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('cheer.runtime'), true);
 
   const ready = resolveComponentStateAdapter('cheer.runtime', {
@@ -4500,14 +4500,14 @@ test('cheer runtime adapter composes auth, URL surface, lazy children, and recov
     interactionTargetId: 'search-input',
   }), /expected popular-tab target/);
   assert.throws(() => resolveComponentStateAdapter('cheer.runtime', {
-    componentId: 'src/components/Cheer.tsx#Cheer',
+    componentId: 'src/components/cheer/Cheer.tsx#Cheer',
     states: { data: 'single', permissions: 'user', interactions: 'default', system: 'idle' },
     variants: { surface: 'feed', theme: 'light' },
   }));
 });
 
 test('cheer bookmarks adapter preserves loading, error, empty, and saved-post branches', () => {
-  const componentId = 'src/components/CheerBookmarks.tsx#CheerBookmarks';
+  const componentId = 'src/components/cheer/CheerBookmarks.tsx#CheerBookmarks';
   const populated = resolveComponentStateAdapter('cheer.bookmarks', {
     componentId,
     states: { data: 'long-korean', interactions: 'click', system: 'online' },
@@ -4559,7 +4559,7 @@ test('cheer bookmarks adapter preserves loading, error, empty, and saved-post br
   }), /expected target/);
 
   const page = resolveComponentStateAdapter('cheer.bookmarks-page', {
-    componentId: 'src/components/CheerBookmarksPage.tsx#CheerBookmarksPage',
+    componentId: 'src/pages/CheerBookmarksPage.tsx#CheerBookmarksPage',
     states: { data: 'single' },
     variants: { phase: 'runtime', theme: 'light' },
   });
@@ -4567,7 +4567,7 @@ test('cheer bookmarks adapter preserves loading, error, empty, and saved-post br
   assert.equal((page.props.visualQaStateOverride as { posts: unknown[] }).posts.length, 1);
 
   const fallback = resolveComponentStateAdapter('cheer.bookmarks-page', {
-    componentId: 'src/components/CheerBookmarksPage.tsx#CheerBookmarksPage',
+    componentId: 'src/pages/CheerBookmarksPage.tsx#CheerBookmarksPage',
     states: { data: 'single' },
     variants: { phase: 'fallback', theme: 'dark' },
   });
@@ -4576,7 +4576,7 @@ test('cheer bookmarks adapter preserves loading, error, empty, and saved-post br
 
 test('cheer card adapter preserves post type, owner menu, hot layout, and copy pressure', () => {
   const ownerCard = resolveComponentStateAdapter('cheer.card', {
-    componentId: 'src/components/CheerCard.tsx#CheerCard',
+    componentId: 'src/components/cheer/CheerCard.tsx#CheerCard',
     states: { data: 'long-korean', permissions: 'user', interactions: 'click' },
     variants: { layout: 'default', 'post-type': 'recruitment', theme: 'dark' },
     interactionTargetId: 'owner-menu',
@@ -4588,7 +4588,7 @@ test('cheer card adapter preserves post type, owner menu, hot layout, and copy p
   assert.equal((ownerCard.props.post as { isOwner: boolean }).isOwner, true);
 
   const hotCard = resolveComponentStateAdapter('cheer.card', {
-    componentId: 'src/components/CheerCard.tsx#CheerCard',
+    componentId: 'src/components/cheer/CheerCard.tsx#CheerCard',
     states: { data: 'maximum-supported', permissions: 'anonymous', interactions: 'default' },
     variants: { layout: 'hot', 'post-type': 'notice', theme: 'light' },
   });
@@ -4599,7 +4599,7 @@ test('cheer card adapter preserves post type, owner menu, hot layout, and copy p
   assert.equal(hotPost.postType, 'NOTICE');
 
   assert.throws(() => resolveComponentStateAdapter('cheer.card', {
-    componentId: 'src/components/CheerCard.tsx#CheerCard',
+    componentId: 'src/components/cheer/CheerCard.tsx#CheerCard',
     states: { data: 'single', permissions: 'anonymous', interactions: 'click' },
     variants: { layout: 'default', 'post-type': 'normal', theme: 'light' },
     interactionTargetId: 'owner-menu',
@@ -4607,7 +4607,7 @@ test('cheer card adapter preserves post type, owner menu, hot layout, and copy p
 });
 
 test('cheer card interactions adapter preserves auth, repost menu, and action targets', () => {
-  const componentId = 'src/components/CheerCardInteractionsRuntime.tsx#CheerCardInteractionsRuntime';
+  const componentId = 'src/components/cheer/CheerCardInteractionsRuntime.tsx#CheerCardInteractionsRuntime';
   const quote = resolveComponentStateAdapter('cheer.card-interactions', {
     componentId,
     states: { data: 'long-korean', permissions: 'user', interactions: 'focus-visible', system: 'online' },
@@ -4682,7 +4682,7 @@ test('cheer comment item adapter preserves replies, pending copy, permissions, a
 
 test('cheer detail statistics adapters preserve metric pressure and disclosure interaction', () => {
   const body = resolveComponentStateAdapter('cheer.detail-stats-body', {
-    componentId: 'src/components/CheerDetailStatsBody.tsx#CheerDetailStatsBody',
+    componentId: 'src/components/cheer/CheerDetailStatsBody.tsx#CheerDetailStatsBody',
     states: { data: 'maximum-supported' },
     variants: { theme: 'dark' },
   });
@@ -4692,7 +4692,7 @@ test('cheer detail statistics adapters preserve metric pressure and disclosure i
   assert.equal(body.props.views, Number.MAX_SAFE_INTEGER);
 
   const aside = resolveComponentStateAdapter('cheer.detail-stats-aside', {
-    componentId: 'src/components/CheerDetailStatsAsideRuntime.tsx#CheerDetailStatsAsideRuntime',
+    componentId: 'src/components/cheer/CheerDetailStatsAsideRuntime.tsx#CheerDetailStatsAsideRuntime',
     states: { data: 'long-korean', interactions: 'click' },
     variants: { team: 'green', theme: 'light' },
     interactionTargetId: 'toggle',
@@ -4703,7 +4703,7 @@ test('cheer detail statistics adapters preserve metric pressure and disclosure i
   assert.deepEqual(aside.props.primaryBorderStyle, { borderColor: '#2b8a6e40' });
 
   assert.throws(() => resolveComponentStateAdapter('cheer.detail-stats-aside', {
-    componentId: 'src/components/CheerDetailStatsAsideRuntime.tsx#CheerDetailStatsAsideRuntime',
+    componentId: 'src/components/cheer/CheerDetailStatsAsideRuntime.tsx#CheerDetailStatsAsideRuntime',
     states: { data: 'single', interactions: 'click' },
     variants: { team: 'navy', theme: 'dark' },
   }), /expected toggle target/);
@@ -4711,7 +4711,7 @@ test('cheer detail statistics adapters preserve metric pressure and disclosure i
 
 test('cheer detail article adapter preserves owner, repost, menu, and action branches', () => {
   const owner = resolveComponentStateAdapter('cheer.detail-article', {
-    componentId: 'src/components/CheerDetailArticleRuntime.tsx#CheerDetailArticleRuntime',
+    componentId: 'src/components/cheer/CheerDetailArticleRuntime.tsx#CheerDetailArticleRuntime',
     states: { data: 'long-korean', permissions: 'user', interactions: 'click' },
     variants: { menu: 'owner-open', post: 'owner', theme: 'dark' },
     interactionTargetId: 'owner-edit',
@@ -4723,7 +4723,7 @@ test('cheer detail article adapter preserves owner, repost, menu, and action bra
   assert.equal(owner.props.isRepostMenuOpen, false);
 
   const quote = resolveComponentStateAdapter('cheer.detail-article', {
-    componentId: 'src/components/CheerDetailArticleRuntime.tsx#CheerDetailArticleRuntime',
+    componentId: 'src/components/cheer/CheerDetailArticleRuntime.tsx#CheerDetailArticleRuntime',
     states: { data: 'maximum-supported', permissions: 'user', interactions: 'click' },
     variants: { menu: 'repost-open', post: 'quote-repost', theme: 'light' },
     interactionTargetId: 'repost-quote',
@@ -4735,7 +4735,7 @@ test('cheer detail article adapter preserves owner, repost, menu, and action bra
   assert.equal(quote.props.interactionLikeCount, Number.MAX_SAFE_INTEGER);
 
   const anonymous = resolveComponentStateAdapter('cheer.detail-article', {
-    componentId: 'src/components/CheerDetailArticleRuntime.tsx#CheerDetailArticleRuntime',
+    componentId: 'src/components/cheer/CheerDetailArticleRuntime.tsx#CheerDetailArticleRuntime',
     states: { data: 'single', permissions: 'anonymous', interactions: 'focus-visible' },
     variants: { menu: 'closed', post: 'normal', theme: 'light' },
     interactionTargetId: 'back',
@@ -4744,12 +4744,12 @@ test('cheer detail article adapter preserves owner, repost, menu, and action bra
   assert.equal(anonymous.props.authUserId, null);
 
   assert.throws(() => resolveComponentStateAdapter('cheer.detail-article', {
-    componentId: 'src/components/CheerDetailArticleRuntime.tsx#CheerDetailArticleRuntime',
+    componentId: 'src/components/cheer/CheerDetailArticleRuntime.tsx#CheerDetailArticleRuntime',
     states: { data: 'single', permissions: 'anonymous', interactions: 'default' },
     variants: { menu: 'owner-open', post: 'owner', theme: 'light' },
   }), /owner branches require/);
   assert.throws(() => resolveComponentStateAdapter('cheer.detail-article', {
-    componentId: 'src/components/CheerDetailArticleRuntime.tsx#CheerDetailArticleRuntime',
+    componentId: 'src/components/cheer/CheerDetailArticleRuntime.tsx#CheerDetailArticleRuntime',
     states: { data: 'single', permissions: 'user', interactions: 'default' },
     variants: { menu: 'closed', post: 'normal', theme: 'light' },
     interactionTargetId: 'back',
@@ -4758,7 +4758,7 @@ test('cheer detail article adapter preserves owner, repost, menu, and action bra
 
 test('cheer detail comments adapter preserves auth, query phases, replies, and action targets', () => {
   const populated = resolveComponentStateAdapter('cheer.detail-comments', {
-    componentId: 'src/components/CheerDetailCommentsPanel.tsx#CheerDetailCommentsPanel',
+    componentId: 'src/components/cheer/CheerDetailCommentsPanel.tsx#CheerDetailCommentsPanel',
     states: { data: 'long-korean', permissions: 'user', interactions: 'click', system: 'ready' },
     variants: { replies: 'enabled', theme: 'dark' },
     interactionTargetId: 'reply-toggle',
@@ -4770,7 +4770,7 @@ test('cheer detail comments adapter preserves auth, query phases, replies, and a
   assert.equal((populated.props.visualQaStateOverride as { comments: CheerComment[] }).comments.length, 2);
 
   const maximum = resolveComponentStateAdapter('cheer.detail-comments', {
-    componentId: 'src/components/CheerDetailCommentsPanel.tsx#CheerDetailCommentsPanel',
+    componentId: 'src/components/cheer/CheerDetailCommentsPanel.tsx#CheerDetailCommentsPanel',
     states: { data: 'maximum-supported', permissions: 'user', interactions: 'click', system: 'ready' },
     variants: { replies: 'coming-soon', theme: 'light' },
     interactionTargetId: 'show-more',
@@ -4781,7 +4781,7 @@ test('cheer detail comments adapter preserves auth, query phases, replies, and a
   assert.equal((maximum.props.visualQaStateOverride as { hasNextPage: boolean }).hasNextPage, true);
 
   const anonymousError = resolveComponentStateAdapter('cheer.detail-comments', {
-    componentId: 'src/components/CheerDetailCommentsPanel.tsx#CheerDetailCommentsPanel',
+    componentId: 'src/components/cheer/CheerDetailCommentsPanel.tsx#CheerDetailCommentsPanel',
     states: { data: 'empty', permissions: 'anonymous', interactions: 'click', system: 'error-503' },
     variants: { replies: 'coming-soon', theme: 'light' },
     interactionTargetId: 'retry',
@@ -4790,7 +4790,7 @@ test('cheer detail comments adapter preserves auth, query phases, replies, and a
   assert.equal((anonymousError.props.visualQaStateOverride as { phase: string }).phase, 'error');
 
   assert.throws(() => resolveComponentStateAdapter('cheer.detail-comments', {
-    componentId: 'src/components/CheerDetailCommentsPanel.tsx#CheerDetailCommentsPanel',
+    componentId: 'src/components/cheer/CheerDetailCommentsPanel.tsx#CheerDetailCommentsPanel',
     states: { data: 'empty', permissions: 'anonymous', interactions: 'default', system: 'ready' },
     variants: { replies: 'enabled', theme: 'light' },
     interactionTargetId: 'login',
@@ -4799,7 +4799,7 @@ test('cheer detail comments adapter preserves auth, query phases, replies, and a
 
 test('cheer detail content adapter composes article, comments, and modal branches', () => {
   const owner = resolveComponentStateAdapter('cheer.detail-content', {
-    componentId: 'src/components/CheerDetailContent.tsx#CheerDetailContent',
+    componentId: 'src/components/cheer/CheerDetailContent.tsx#CheerDetailContent',
     states: { data: 'long-korean', permissions: 'user', interactions: 'click' },
     variants: {
       menu: 'owner-open',
@@ -4817,7 +4817,7 @@ test('cheer detail content adapter composes article, comments, and modal branche
   assert.equal((owner.props.selectedPost as CheerPost).isOwner, true);
 
   const quote = resolveComponentStateAdapter('cheer.detail-content', {
-    componentId: 'src/components/CheerDetailContent.tsx#CheerDetailContent',
+    componentId: 'src/components/cheer/CheerDetailContent.tsx#CheerDetailContent',
     states: { data: 'maximum-supported', permissions: 'user', interactions: 'click' },
     variants: {
       menu: 'closed',
@@ -4842,7 +4842,7 @@ test('cheer detail content adapter composes article, comments, and modal branche
   );
 
   const reportPending = resolveComponentStateAdapter('cheer.detail-content', {
-    componentId: 'src/components/CheerDetailContent.tsx#CheerDetailContent',
+    componentId: 'src/components/cheer/CheerDetailContent.tsx#CheerDetailContent',
     states: { data: 'single', permissions: 'user', interactions: 'default' },
     variants: {
       menu: 'closed',
@@ -4860,7 +4860,7 @@ test('cheer detail content adapter composes article, comments, and modal branche
   );
 
   const anonymous = resolveComponentStateAdapter('cheer.detail-content', {
-    componentId: 'src/components/CheerDetailContent.tsx#CheerDetailContent',
+    componentId: 'src/components/cheer/CheerDetailContent.tsx#CheerDetailContent',
     states: { data: 'single', permissions: 'anonymous', interactions: 'click' },
     variants: {
       menu: 'closed',
@@ -4875,7 +4875,7 @@ test('cheer detail content adapter composes article, comments, and modal branche
   assert.equal(anonymous.props.authUserId, null);
 
   assert.throws(() => resolveComponentStateAdapter('cheer.detail-content', {
-    componentId: 'src/components/CheerDetailContent.tsx#CheerDetailContent',
+    componentId: 'src/components/cheer/CheerDetailContent.tsx#CheerDetailContent',
     states: { data: 'single', permissions: 'anonymous', interactions: 'default' },
     variants: {
       menu: 'closed',
@@ -4887,7 +4887,7 @@ test('cheer detail content adapter composes article, comments, and modal branche
   }), /overlays require the user permission/);
 
   assert.throws(() => resolveComponentStateAdapter('cheer.detail-content', {
-    componentId: 'src/components/CheerDetailContent.tsx#CheerDetailContent',
+    componentId: 'src/components/cheer/CheerDetailContent.tsx#CheerDetailContent',
     states: { data: 'single', permissions: 'user', interactions: 'click' },
     variants: {
       menu: 'closed',
@@ -4902,7 +4902,7 @@ test('cheer detail content adapter composes article, comments, and modal branche
 
 test('cheer detail action bar adapter preserves login, repost policy, count pressure, and touch targets', () => {
   const user = resolveComponentStateAdapter('cheer.detail-action-bar', {
-    componentId: 'src/components/CheerDetailActionBarRuntime.tsx#CheerDetailActionBarRuntime',
+    componentId: 'src/components/cheer/CheerDetailActionBarRuntime.tsx#CheerDetailActionBarRuntime',
     states: { data: 'maximum-supported', permissions: 'user', interactions: 'click' },
     variants: { repost: 'quote', theme: 'dark' },
     interactionTargetId: 'repost',
@@ -4916,7 +4916,7 @@ test('cheer detail action bar adapter preserves login, repost policy, count pres
   assert.equal(user.props.repostButtonActive, false);
 
   const anonymous = resolveComponentStateAdapter('cheer.detail-action-bar', {
-    componentId: 'src/components/CheerDetailActionBarRuntime.tsx#CheerDetailActionBarRuntime',
+    componentId: 'src/components/cheer/CheerDetailActionBarRuntime.tsx#CheerDetailActionBarRuntime',
     states: { data: 'long-korean', permissions: 'anonymous', interactions: 'default' },
     variants: { repost: 'unavailable', theme: 'light' },
   });
@@ -4926,7 +4926,7 @@ test('cheer detail action bar adapter preserves login, repost policy, count pres
   assert.equal(anonymous.theme, 'light');
 
   assert.throws(() => resolveComponentStateAdapter('cheer.detail-action-bar', {
-    componentId: 'src/components/CheerDetailActionBarRuntime.tsx#CheerDetailActionBarRuntime',
+    componentId: 'src/components/cheer/CheerDetailActionBarRuntime.tsx#CheerDetailActionBarRuntime',
     states: { data: 'single', permissions: 'anonymous', interactions: 'default' },
     variants: { repost: 'quote', theme: 'light' },
   }), /only supports unavailable repost/);
@@ -4934,7 +4934,7 @@ test('cheer detail action bar adapter preserves login, repost policy, count pres
 
 test('cheer detail embedded post adapter preserves repost and deleted-source branches', () => {
   const quote = resolveComponentStateAdapter('cheer.detail-embedded-post', {
-    componentId: 'src/components/CheerDetailEmbeddedPostRuntime.tsx#CheerDetailEmbeddedPostRuntime',
+    componentId: 'src/components/cheer/CheerDetailEmbeddedPostRuntime.tsx#CheerDetailEmbeddedPostRuntime',
     states: { data: 'long-korean' },
     variants: { variant: 'repost-banner', theme: 'dark' },
   });
@@ -4948,7 +4948,7 @@ test('cheer detail embedded post adapter preserves repost and deleted-source bra
   assert.equal(quoteEmbeddedPost.deleted, false);
 
   const deleted = resolveComponentStateAdapter('cheer.detail-embedded-post', {
-    componentId: 'src/components/CheerDetailEmbeddedPostRuntime.tsx#CheerDetailEmbeddedPostRuntime',
+    componentId: 'src/components/cheer/CheerDetailEmbeddedPostRuntime.tsx#CheerDetailEmbeddedPostRuntime',
     states: { data: 'unbroken-token' },
     variants: { variant: 'simple-deleted', theme: 'light' },
   });
@@ -4961,7 +4961,7 @@ test('cheer detail embedded post adapter preserves repost and deleted-source bra
   assert.equal(deleted.props.detailAccent, '#17365d');
 
   const empty = resolveComponentStateAdapter('cheer.detail-embedded-post', {
-    componentId: 'src/components/CheerDetailEmbeddedPostRuntime.tsx#CheerDetailEmbeddedPostRuntime',
+    componentId: 'src/components/cheer/CheerDetailEmbeddedPostRuntime.tsx#CheerDetailEmbeddedPostRuntime',
     states: { data: 'empty' },
     variants: { variant: 'repost-banner', theme: 'light' },
   });
@@ -4970,7 +4970,7 @@ test('cheer detail embedded post adapter preserves repost and deleted-source bra
 
 test('repost modal adapter preserves policy modes and every executable action target', () => {
   const available = resolveComponentStateAdapter('repost.modal', {
-    componentId: 'src/components/RepostModal.tsx#RepostModal',
+    componentId: 'src/components/common/RepostModal.tsx#RepostModal',
     states: { data: 'single', interactions: 'click', permissions: 'user' },
     variants: { mode: 'available', theme: 'dark' },
     interactionTargetId: 'quote',
@@ -4982,7 +4982,7 @@ test('repost modal adapter preserves policy modes and every executable action ta
   assert.equal(available.theme, 'dark');
 
   const ownedRepost = resolveComponentStateAdapter('repost.modal', {
-    componentId: 'src/components/RepostModal.tsx#RepostModal',
+    componentId: 'src/components/common/RepostModal.tsx#RepostModal',
     states: { data: 'single', interactions: 'click', permissions: 'user' },
     variants: { mode: 'owned-repost', theme: 'light' },
     interactionTargetId: 'cancel-repost',
@@ -4993,14 +4993,14 @@ test('repost modal adapter preserves policy modes and every executable action ta
   assert.equal(ownedRepost.theme, 'light');
 
   const unavailable = resolveComponentStateAdapter('repost.modal', {
-    componentId: 'src/components/RepostModal.tsx#RepostModal',
+    componentId: 'src/components/common/RepostModal.tsx#RepostModal',
     states: { data: 'single', interactions: 'default', permissions: 'anonymous' },
     variants: { mode: 'blocked-repost', theme: 'dark' },
   });
   assert.equal(unavailable.props.isOwner, false);
   assert.equal(typeof unavailable.props.onCancelRepost, 'undefined');
   assert.throws(() => resolveComponentStateAdapter('repost.modal', {
-    componentId: 'src/components/RepostModal.tsx#RepostModal',
+    componentId: 'src/components/common/RepostModal.tsx#RepostModal',
     states: { data: 'single', interactions: 'click', permissions: 'anonymous' },
     variants: { mode: 'blocked-repost', theme: 'dark' },
     interactionTargetId: 'quote',
@@ -5009,7 +5009,7 @@ test('repost modal adapter preserves policy modes and every executable action ta
 
 test('report modal adapter maps local form pressure and safe executable actions', () => {
   const submit = resolveComponentStateAdapter('report.modal', {
-    componentId: 'src/components/ReportModal.tsx#ReportModal',
+    componentId: 'src/components/common/ReportModal.tsx#ReportModal',
     states: { data: 'long-korean', interactions: 'click', permissions: 'user' },
     variants: { reason: 'copyright', theme: 'dark' },
     interactionTargetId: 'submit',
@@ -5024,7 +5024,7 @@ test('report modal adapter maps local form pressure and safe executable actions'
   assert.equal(submit.theme, 'dark');
 
   const input = resolveComponentStateAdapter('report.modal', {
-    componentId: 'src/components/ReportModal.tsx#ReportModal',
+    componentId: 'src/components/common/ReportModal.tsx#ReportModal',
     states: { data: 'empty', interactions: 'input', permissions: 'user' },
     variants: { reason: 'spam', theme: 'light' },
     interactionTargetId: 'description',
@@ -5035,7 +5035,7 @@ test('report modal adapter maps local form pressure and safe executable actions'
   assert.equal(input.theme, 'light');
 
   const defaultState = resolveComponentStateAdapter('report.modal', {
-    componentId: 'src/components/ReportModal.tsx#ReportModal',
+    componentId: 'src/components/common/ReportModal.tsx#ReportModal',
     states: { data: 'unbroken-token', interactions: 'default', permissions: 'user' },
     variants: { reason: 'other', theme: 'light' },
   });
@@ -5043,7 +5043,7 @@ test('report modal adapter maps local form pressure and safe executable actions'
   assert.match(String(defaultOverride.sourceUrl), /^https:\/\/example\.com\//);
   assert.equal(defaultOverride.reason, 'OTHER');
   assert.throws(() => resolveComponentStateAdapter('report.modal', {
-    componentId: 'src/components/ReportModal.tsx#ReportModal',
+    componentId: 'src/components/common/ReportModal.tsx#ReportModal',
     states: { data: 'single', interactions: 'default', permissions: 'user' },
     variants: { reason: 'spam', theme: 'light' },
     interactionTargetId: 'submit',
@@ -5052,7 +5052,7 @@ test('report modal adapter maps local form pressure and safe executable actions'
 
 test('quote repost editor adapter maps local content pressure and executable actions', () => {
   const submit = resolveComponentStateAdapter('quote-repost.editor', {
-    componentId: 'src/components/QuoteRepostEditor.tsx#QuoteRepostEditor',
+    componentId: 'src/components/cheer/QuoteRepostEditor.tsx#QuoteRepostEditor',
     states: { data: 'single', interactions: 'click', permissions: 'user', system: 'online' },
     variants: { transport: 'ready', theme: 'dark' },
     interactionTargetId: 'submit',
@@ -5065,7 +5065,7 @@ test('quote repost editor adapter maps local content pressure and executable act
   assert.equal(submit.theme, 'dark');
 
   const input = resolveComponentStateAdapter('quote-repost.editor', {
-    componentId: 'src/components/QuoteRepostEditor.tsx#QuoteRepostEditor',
+    componentId: 'src/components/cheer/QuoteRepostEditor.tsx#QuoteRepostEditor',
     states: { data: 'empty', interactions: 'input', permissions: 'user', system: 'online' },
     variants: { transport: 'ready', theme: 'light' },
     interactionTargetId: 'content',
@@ -5076,7 +5076,7 @@ test('quote repost editor adapter maps local content pressure and executable act
   assert.equal(input.theme, 'light');
 
   const pending = resolveComponentStateAdapter('quote-repost.editor', {
-    componentId: 'src/components/QuoteRepostEditor.tsx#QuoteRepostEditor',
+    componentId: 'src/components/cheer/QuoteRepostEditor.tsx#QuoteRepostEditor',
     states: { data: 'maximum-supported', interactions: 'default', permissions: 'user', system: 'online' },
     variants: { transport: 'pending', theme: 'light' },
   });
@@ -5085,13 +5085,13 @@ test('quote repost editor adapter maps local content pressure and executable act
   assert.equal(String(pendingOverride.content).length, 500);
 
   assert.throws(() => resolveComponentStateAdapter('quote-repost.editor', {
-    componentId: 'src/components/QuoteRepostEditor.tsx#QuoteRepostEditor',
+    componentId: 'src/components/cheer/QuoteRepostEditor.tsx#QuoteRepostEditor',
     states: { data: 'single', interactions: 'input', permissions: 'user', system: 'online' },
     variants: { transport: 'ready', theme: 'light' },
     interactionTargetId: 'content',
   }), /input state requires empty data/);
   assert.throws(() => resolveComponentStateAdapter('quote-repost.editor', {
-    componentId: 'src/components/QuoteRepostEditor.tsx#QuoteRepostEditor',
+    componentId: 'src/components/cheer/QuoteRepostEditor.tsx#QuoteRepostEditor',
     states: { data: 'single', interactions: 'click', permissions: 'user', system: 'online' },
     variants: { transport: 'pending', theme: 'light' },
     interactionTargetId: 'submit',
@@ -5100,7 +5100,7 @@ test('quote repost editor adapter maps local content pressure and executable act
 
 test('seat view gallery adapter isolates loading, photo, lightbox, and empty actions', () => {
   const loading = resolveComponentStateAdapter('seat-view.gallery', {
-    componentId: 'src/components/SeatViewGallery.tsx#SeatViewGallery',
+    componentId: 'src/components/diary/SeatViewGallery.tsx#SeatViewGallery',
     states: { data: 'loading', interactions: 'default', permissions: 'anonymous', system: 'online' },
     variants: { compact: 'compact', presentation: 'gallery', theme: 'dark' },
   });
@@ -5111,7 +5111,7 @@ test('seat view gallery adapter isolates loading, photo, lightbox, and empty act
   assert.equal(loading.theme, 'dark');
 
   const brokenImage = resolveComponentStateAdapter('seat-view.gallery', {
-    componentId: 'src/components/SeatViewGallery.tsx#SeatViewGallery',
+    componentId: 'src/components/diary/SeatViewGallery.tsx#SeatViewGallery',
     states: { data: 'broken-image', interactions: 'default', permissions: 'anonymous', system: 'online' },
     variants: { compact: 'compact', presentation: 'gallery', theme: 'dark' },
   });
@@ -5122,14 +5122,14 @@ test('seat view gallery adapter isolates loading, photo, lightbox, and empty act
   assert.equal(brokenImageOverride.photos[0].photoUrl, 'data:image/png;base64,bm90LXZhbGlk');
 
   const brokenLightbox = resolveComponentStateAdapter('seat-view.gallery', {
-    componentId: 'src/components/SeatViewGallery.tsx#SeatViewGallery',
+    componentId: 'src/components/diary/SeatViewGallery.tsx#SeatViewGallery',
     states: { data: 'broken-image', interactions: 'default', permissions: 'anonymous', system: 'online' },
     variants: { compact: 'compact', presentation: 'lightbox', theme: 'light' },
   });
   assert.ok((brokenLightbox.props.visualQaStateOverride as { lightboxPhoto: unknown }).lightboxPhoto);
 
   const gallery = resolveComponentStateAdapter('seat-view.gallery', {
-    componentId: 'src/components/SeatViewGallery.tsx#SeatViewGallery',
+    componentId: 'src/components/diary/SeatViewGallery.tsx#SeatViewGallery',
     states: { data: 'maximum-supported', interactions: 'click', permissions: 'anonymous', system: 'online' },
     variants: { compact: 'expanded', presentation: 'gallery', theme: 'light' },
     interactionTargetId: 'photo-0',
@@ -5141,7 +5141,7 @@ test('seat view gallery adapter isolates loading, photo, lightbox, and empty act
   assert.equal(gallery.theme, 'light');
 
   const lightbox = resolveComponentStateAdapter('seat-view.gallery', {
-    componentId: 'src/components/SeatViewGallery.tsx#SeatViewGallery',
+    componentId: 'src/components/diary/SeatViewGallery.tsx#SeatViewGallery',
     states: { data: 'single', interactions: 'focus-visible', permissions: 'anonymous', system: 'online' },
     variants: { compact: 'compact', presentation: 'lightbox', theme: 'dark' },
     interactionTargetId: 'close',
@@ -5151,7 +5151,7 @@ test('seat view gallery adapter isolates loading, photo, lightbox, and empty act
   assert.ok(lightboxOverride.lightboxPhoto);
 
   const empty = resolveComponentStateAdapter('seat-view.gallery', {
-    componentId: 'src/components/SeatViewGallery.tsx#SeatViewGallery',
+    componentId: 'src/components/diary/SeatViewGallery.tsx#SeatViewGallery',
     states: { data: 'empty', interactions: 'click', permissions: 'anonymous', system: 'online' },
     variants: { compact: 'compact', presentation: 'gallery', theme: 'light' },
     interactionTargetId: 'share',
@@ -5160,7 +5160,7 @@ test('seat view gallery adapter isolates loading, photo, lightbox, and empty act
   assert.deepEqual(emptyOverride.photos, []);
   assert.equal(emptyOverride.isLoading, false);
   assert.throws(() => resolveComponentStateAdapter('seat-view.gallery', {
-    componentId: 'src/components/SeatViewGallery.tsx#SeatViewGallery',
+    componentId: 'src/components/diary/SeatViewGallery.tsx#SeatViewGallery',
     states: { data: 'loading', interactions: 'click', permissions: 'anonymous', system: 'online' },
     variants: { compact: 'compact', presentation: 'gallery', theme: 'light' },
     interactionTargetId: 'photo-0',
@@ -5169,7 +5169,7 @@ test('seat view gallery adapter isolates loading, photo, lightbox, and empty act
 
 test('public navbar menu panel adapter maps identity, permission, route, auth, and theme states', () => {
   const menu = resolveComponentStateAdapter('public-navbar.menu-panel', {
-    componentId: 'src/components/PublicNavbarMenuPanel.tsx#PublicNavbarMenuPanel',
+    componentId: 'src/components/layout/PublicNavbarMenuPanel.tsx#PublicNavbarMenuPanel',
     states: {
       data: 'single',
       interactions: 'focus-visible',
@@ -5192,7 +5192,7 @@ test('public navbar menu panel adapter maps identity, permission, route, auth, a
   assert.equal(menu.theme, 'dark');
 
   const pressureMenu = resolveComponentStateAdapter('public-navbar.menu-panel', {
-    componentId: 'src/components/PublicNavbarMenuPanel.tsx#PublicNavbarMenuPanel',
+    componentId: 'src/components/layout/PublicNavbarMenuPanel.tsx#PublicNavbarMenuPanel',
     states: {
       data: 'unbroken-token',
       interactions: 'default',
@@ -5204,7 +5204,7 @@ test('public navbar menu panel adapter maps identity, permission, route, auth, a
   assert.match(String(pressureOverride.userName), /^PUBLIC-MENU-/);
 
   assert.throws(() => resolveComponentStateAdapter('public-navbar.menu-panel', {
-    componentId: 'src/components/PublicNavbarMenuPanel.tsx#PublicNavbarMenuPanel',
+    componentId: 'src/components/layout/PublicNavbarMenuPanel.tsx#PublicNavbarMenuPanel',
     states: {
       data: 'long-korean',
       interactions: 'default',
@@ -5214,7 +5214,7 @@ test('public navbar menu panel adapter maps identity, permission, route, auth, a
   }), /지원하지 않는 Visual QA public navbar menu panel state/);
 
   assert.throws(() => resolveComponentStateAdapter('public-navbar.menu-panel', {
-    componentId: 'src/components/PublicNavbarMenuPanel.tsx#PublicNavbarMenuPanel',
+    componentId: 'src/components/layout/PublicNavbarMenuPanel.tsx#PublicNavbarMenuPanel',
     states: {
       data: 'single',
       interactions: 'default',
@@ -5226,7 +5226,7 @@ test('public navbar menu panel adapter maps identity, permission, route, auth, a
 
 test('favorite, today-count, and cheer-theme adapters preserve mobile interaction bounds', () => {
   const favorite = resolveComponentStateAdapter('stadium.favorite-toggle', {
-    componentId: 'src/components/AuthenticatedStadiumFavoriteToggle.tsx#AuthenticatedStadiumFavoriteToggle',
+    componentId: 'src/components/stadium/AuthenticatedStadiumFavoriteToggle.tsx#AuthenticatedStadiumFavoriteToggle',
     states: { data: 'single', interactions: 'submitting', permissions: 'user' },
     variants: { theme: 'dark' },
   });
@@ -5237,7 +5237,7 @@ test('favorite, today-count, and cheer-theme adapters preserve mobile interactio
   assert.equal(favorite.theme, 'dark');
 
   const todayBadge = resolveComponentStateAdapter('mate.today-count-badge', {
-    componentId: 'src/components/MateTodayCountBadge.tsx#MateTodayCountBadge',
+    componentId: 'src/components/mate/MateTodayCountBadge.tsx#MateTodayCountBadge',
     states: { data: 'overflow' },
     variants: { theme: 'light' },
   });
@@ -5245,7 +5245,7 @@ test('favorite, today-count, and cheer-theme adapters preserve mobile interactio
   assert.match(String(todayBadge.surfaceClassName), /max-w-\[320px\]/);
 
   const themeControl = resolveComponentStateAdapter('cheer.theme-control', {
-    componentId: 'src/components/CheerThemeControl.tsx#CheerThemeControl',
+    componentId: 'src/components/cheer/CheerThemeControl.tsx#CheerThemeControl',
     states: { data: 'single', interactions: 'focus-visible' },
     variants: {
       accent: 'dark',
@@ -5266,7 +5266,7 @@ test('favorite, today-count, and cheer-theme adapters preserve mobile interactio
 
 test('notification adapters cover compact badges, deterministic permissions, and long mobile content', () => {
   const controls = resolveComponentStateAdapter('navbar.notification-controls', {
-    componentId: 'src/components/NavbarNotificationControls.tsx#NavbarNotificationControls',
+    componentId: 'src/components/layout/NavbarNotificationControls.tsx#NavbarNotificationControls',
     states: { data: 'overflow', interactions: 'focus-visible', permissions: 'user' },
     variants: { disclosure: 'open', panel: 'resolved-long-korean', theme: 'dark' },
     interactionTargetId: 'trigger',
@@ -5278,13 +5278,13 @@ test('notification adapters cover compact badges, deterministic permissions, and
   assert.match(String(controls.surfaceClassName), /w-\[320px\]/);
   assert.equal(controls.theme, 'dark');
   assert.doesNotThrow(() => resolveComponentStateAdapter('navbar.notification-controls', {
-    componentId: 'src/components/NavbarNotificationControls.tsx#NavbarNotificationControls',
+    componentId: 'src/components/layout/NavbarNotificationControls.tsx#NavbarNotificationControls',
     states: { data: 'single', interactions: 'focus-visible', permissions: 'user' },
     variants: { disclosure: 'closed', panel: 'resolved-empty', theme: 'light' },
   }));
 
   const panel = resolveComponentStateAdapter('notification.panel', {
-    componentId: 'src/components/NotificationPanel.tsx#NotificationPanel',
+    componentId: 'src/components/mypage/NotificationPanel.tsx#NotificationPanel',
     states: { data: 'unbroken-token', interactions: 'pressed', permissions: 'user' },
     variants: { 'browser-permission': 'default', tab: 'cheer', theme: 'light' },
     interactionTargetId: 'browser-permission',
@@ -5325,7 +5325,7 @@ test('mypage alerts section delegates deterministic notification states to the r
 
 test('account deletion recovery adapter covers initial transport states and mutation outcomes', async () => {
   const longError = resolveComponentStateAdapter('auth.account-deletion-recovery', {
-    componentId: 'src/components/AccountDeletionRecovery.tsx#AccountDeletionRecovery',
+    componentId: 'src/components/auth/AccountDeletionRecovery.tsx#AccountDeletionRecovery',
     states: {
       data: 'unbroken-token',
       interactions: 'focus-visible',
@@ -5342,7 +5342,7 @@ test('account deletion recovery adapter covers initial transport states and muta
   assert.equal(longError.theme, 'dark');
 
   const success = resolveComponentStateAdapter('auth.account-deletion-recovery', {
-    componentId: 'src/components/AccountDeletionRecovery.tsx#AccountDeletionRecovery',
+    componentId: 'src/components/auth/AccountDeletionRecovery.tsx#AccountDeletionRecovery',
     states: {
       data: 'single',
       interactions: 'submitting',
@@ -5359,7 +5359,7 @@ test('account deletion recovery adapter covers initial transport states and muta
   assert.equal(success.props.tokenOverride, 'visual-qa-token');
 
   const offline = resolveComponentStateAdapter('auth.account-deletion-recovery', {
-    componentId: 'src/components/AccountDeletionRecovery.tsx#AccountDeletionRecovery',
+    componentId: 'src/components/auth/AccountDeletionRecovery.tsx#AccountDeletionRecovery',
     states: {
       data: 'single',
       interactions: 'submitting',
@@ -5377,7 +5377,7 @@ test('account deletion recovery adapter covers initial transport states and muta
 
 test('password reset page adapters map form, pressure, completion, visibility, and theme states', () => {
   const requestError = resolveComponentStateAdapter('auth.password-reset', {
-    componentId: 'src/components/PasswordReset.tsx#PasswordReset',
+    componentId: 'src/components/auth/PasswordReset.tsx#PasswordReset',
     states: { data: 'long-korean', interactions: 'focus-visible', permissions: 'anonymous' },
     variants: { theme: 'dark' },
     interactionTargetId: 'submit',
@@ -5390,7 +5390,7 @@ test('password reset page adapters map form, pressure, completion, visibility, a
   assert.match(String((requestError.props.visualQaStateOverride as { error: string }).error), /모바일/);
 
   const confirmation = resolveComponentStateAdapter('auth.password-reset-confirm', {
-    componentId: 'src/components/PasswordResetConfirm.tsx#PasswordResetConfirm',
+    componentId: 'src/components/auth/PasswordResetConfirm.tsx#PasswordResetConfirm',
     states: { data: 'single', interactions: 'default', permissions: 'anonymous' },
     variants: { theme: 'light', visibility: 'both-visible' },
   });
@@ -5411,7 +5411,7 @@ test('password reset page adapters map form, pressure, completion, visibility, a
   );
 
   assert.throws(() => resolveComponentStateAdapter('auth.password-reset-confirm', {
-    componentId: 'src/components/PasswordResetConfirm.tsx#PasswordResetConfirm',
+    componentId: 'src/components/auth/PasswordResetConfirm.tsx#PasswordResetConfirm',
     states: { data: 'complete', interactions: 'default', permissions: 'anonymous' },
     variants: { theme: 'dark', visibility: 'new-visible' },
   }), /지원하지 않는 Visual QA password-reset-confirm state/);
@@ -5419,7 +5419,7 @@ test('password reset page adapters map form, pressure, completion, visibility, a
 
 test('login page adapter maps form pressure, saved-email, visibility, interaction, and theme states', () => {
   const login = resolveComponentStateAdapter('auth.login', {
-    componentId: 'src/components/Login.tsx#Login',
+    componentId: 'src/components/auth/Login.tsx#Login',
     states: { data: 'long-korean', interactions: 'focus-visible', permissions: 'anonymous' },
     variants: { 'remember-email': 'checked', theme: 'dark', visibility: 'visible' },
     interactionTargetId: 'password-visibility',
@@ -5440,7 +5440,7 @@ test('login page adapter maps form pressure, saved-email, visibility, interactio
   });
 
   assert.throws(() => resolveComponentStateAdapter('auth.login', {
-    componentId: 'src/components/Login.tsx#Login',
+    componentId: 'src/components/auth/Login.tsx#Login',
     states: { data: 'loading', interactions: 'hover', permissions: 'anonymous' },
     variants: { 'remember-email': 'unchecked', theme: 'light', visibility: 'hidden' },
     interactionTargetId: 'submit',
@@ -5449,7 +5449,7 @@ test('login page adapter maps form pressure, saved-email, visibility, interactio
 
 test('signup page adapter maps availability, validation, warning, visibility, interaction, and theme states', () => {
   const signup = resolveComponentStateAdapter('auth.signup', {
-    componentId: 'src/components/SignUp.tsx#SignUp',
+    componentId: 'src/components/auth/SignUp.tsx#SignUp',
     states: { data: 'long-korean', interactions: 'focus-visible', permissions: 'anonymous' },
     variants: { theme: 'dark', visibility: 'both-visible' },
     interactionTargetId: 'confirm-password-visibility',
@@ -5472,7 +5472,7 @@ test('signup page adapter maps availability, validation, warning, visibility, in
   assert.equal(override.showConfirmPassword, true);
 
   const noTeam = resolveComponentStateAdapter('auth.signup', {
-    componentId: 'src/components/SignUp.tsx#SignUp',
+    componentId: 'src/components/auth/SignUp.tsx#SignUp',
     states: { data: 'no-team', interactions: 'default', permissions: 'anonymous' },
     variants: { theme: 'light', visibility: 'hidden' },
   });
@@ -5482,7 +5482,7 @@ test('signup page adapter maps availability, validation, warning, visibility, in
   );
 
   assert.throws(() => resolveComponentStateAdapter('auth.signup', {
-    componentId: 'src/components/SignUp.tsx#SignUp',
+    componentId: 'src/components/auth/SignUp.tsx#SignUp',
     states: { data: 'handle-checking', interactions: 'hover', permissions: 'anonymous' },
     variants: { theme: 'light', visibility: 'hidden' },
     interactionTargetId: 'submit',
@@ -5491,7 +5491,7 @@ test('signup page adapter maps availability, validation, warning, visibility, in
 
 test('oauth callback page adapters map pending, terminal, pressure, interaction, and theme states', () => {
   const callback = resolveComponentStateAdapter('auth.oauth-callback', {
-    componentId: 'src/components/OAuthCallback.tsx#OAuthCallback',
+    componentId: 'src/components/auth/OAuthCallback.tsx#OAuthCallback',
     states: {
       data: 'long-korean',
       interactions: 'focus-visible',
@@ -5512,7 +5512,7 @@ test('oauth callback page adapters map pending, terminal, pressure, interaction,
   );
 
   const confirmation = resolveComponentStateAdapter('auth.oauth-email-confirm', {
-    componentId: 'src/components/OAuthEmailChallengeConfirm.tsx#OAuthEmailChallengeConfirm',
+    componentId: 'src/components/auth/OAuthEmailChallengeConfirm.tsx#OAuthEmailChallengeConfirm',
     states: {
       data: 'expired',
       interactions: 'pressed',
@@ -5530,7 +5530,7 @@ test('oauth callback page adapters map pending, terminal, pressure, interaction,
   });
 
   assert.throws(() => resolveComponentStateAdapter('auth.oauth-email-confirm', {
-    componentId: 'src/components/OAuthEmailChallengeConfirm.tsx#OAuthEmailChallengeConfirm',
+    componentId: 'src/components/auth/OAuthEmailChallengeConfirm.tsx#OAuthEmailChallengeConfirm',
     states: {
       data: 'loading',
       interactions: 'hover',
@@ -5544,7 +5544,7 @@ test('oauth callback page adapters map pending, terminal, pressure, interaction,
 
 test('admin shell adapters isolate lazy phases, tabs, stats, and pressure copy', () => {
   const page = resolveComponentStateAdapter('admin.page-shell', {
-    componentId: 'src/components/AdminPage.tsx#AdminPage',
+    componentId: 'src/pages/AdminPage.tsx#AdminPage',
     states: { data: 'unbroken-token', interactions: 'default', permissions: 'super-admin' },
     variants: { phase: 'resolved' },
   });
@@ -5552,7 +5552,7 @@ test('admin shell adapters isolate lazy phases, tabs, stats, and pressure copy',
   assert.equal(page.captureSelector, '[data-testid="admin-page-shell"]');
 
   const route = resolveComponentStateAdapter('admin.page-route', {
-    componentId: 'src/components/AdminPagePage.tsx#AdminPagePage',
+    componentId: 'src/pages/AdminPagePage.tsx#AdminPagePage',
     states: { data: 'loading', interactions: 'default', permissions: 'admin' },
     variants: {},
   });
@@ -5560,7 +5560,7 @@ test('admin shell adapters isolate lazy phases, tabs, stats, and pressure copy',
   assert.equal(route.captureSelector, '[data-testid="admin-page-route-fallback"]');
 
   const tabs = resolveComponentStateAdapter('admin.runtime-content', {
-    componentId: 'src/components/AdminPageRuntimeContent.tsx#AdminPageRuntimeContent',
+    componentId: 'src/components/admin/AdminPageRuntimeContent.tsx#AdminPageRuntimeContent',
     states: { data: 'long-korean', interactions: 'focus-visible', permissions: 'admin' },
     variants: { 'active-tab': 'clientErrors' },
     interactionTargetId: 'clientErrors',
@@ -5570,7 +5570,7 @@ test('admin shell adapters isolate lazy phases, tabs, stats, and pressure copy',
   assert.match(String(tabs.surfaceClassName), /w-\[320px\]/);
 
   const data = resolveComponentStateAdapter('admin.data-runtime', {
-    componentId: 'src/components/AdminPageDataRuntime.tsx#AdminPageDataRuntime',
+    componentId: 'src/components/admin/AdminPageDataRuntime.tsx#AdminPageDataRuntime',
     states: { data: 'maximum-supported', interactions: 'hover', permissions: 'super-admin' },
     variants: { 'active-tab': 'ai', panel: 'loading' },
     interactionTargetId: 'mates-stat',
@@ -7967,7 +7967,7 @@ test('admin game-status repair adapter covers owned data, lifecycle, pressure, a
 
 test('admin route adapter covers anonymous, user, admin, and super-admin outcomes', () => {
   const anonymous = resolveComponentStateAdapter('admin.route', {
-    componentId: 'src/components/AdminRoute.tsx#AdminRoute',
+    componentId: 'src/pages/AdminRoute.tsx#AdminRoute',
     states: { permissions: 'anonymous' },
     variants: {},
   });
@@ -7980,7 +7980,7 @@ test('admin route adapter covers anonymous, user, admin, and super-admin outcome
   assert.equal(anonymous.semanticHost, 'admin-route');
 
   const user = resolveComponentStateAdapter('admin.route', {
-    componentId: 'src/components/AdminRoute.tsx#AdminRoute',
+    componentId: 'src/pages/AdminRoute.tsx#AdminRoute',
     states: { permissions: 'user' },
     variants: {},
   });
@@ -7994,7 +7994,7 @@ test('admin route adapter covers anonymous, user, admin, and super-admin outcome
     ['super-admin', 'ROLE_SUPER_ADMIN'],
   ] as const) {
     const allowed = resolveComponentStateAdapter('admin.route', {
-      componentId: 'src/components/AdminRoute.tsx#AdminRoute',
+      componentId: 'src/pages/AdminRoute.tsx#AdminRoute',
       states: { permissions: permission },
       variants: {},
     });
@@ -8009,7 +8009,7 @@ test('admin route adapter covers anonymous, user, admin, and super-admin outcome
 
 test('route guard adapters cover every declared auth and redirect outcome', () => {
   const protectedLoading = resolveComponentStateAdapter('auth.protected-route', {
-    componentId: 'src/components/ProtectedRoute.tsx#ProtectedRoute',
+    componentId: 'src/pages/ProtectedRoute.tsx#ProtectedRoute',
     states: { permissions: 'anonymous' },
     variants: { 'auth-state': 'auth-loading' },
   });
@@ -8026,7 +8026,7 @@ test('route guard adapters cover every declared auth and redirect outcome', () =
   assert.equal(protectedLoading.semanticHost, 'protected-route');
 
   const protectedAnonymous = resolveComponentStateAdapter('auth.protected-route', {
-    componentId: 'src/components/ProtectedRoute.tsx#ProtectedRoute',
+    componentId: 'src/pages/ProtectedRoute.tsx#ProtectedRoute',
     states: { permissions: 'anonymous' },
     variants: { 'auth-state': 'ready' },
   });
@@ -8036,7 +8036,7 @@ test('route guard adapters cover every declared auth and redirect outcome', () =
   );
 
   const protectedUserLoading = resolveComponentStateAdapter('auth.protected-route', {
-    componentId: 'src/components/ProtectedRoute.tsx#ProtectedRoute',
+    componentId: 'src/pages/ProtectedRoute.tsx#ProtectedRoute',
     states: { permissions: 'user' },
     variants: { 'auth-state': 'auth-loading' },
   });
@@ -8049,7 +8049,7 @@ test('route guard adapters cover every declared auth and redirect outcome', () =
   assert.equal(protectedUserLoading.captureSelector, '[data-testid="protected-route-outlet"]');
 
   const publicAnonymous = resolveComponentStateAdapter('auth.public-only-route', {
-    componentId: 'src/components/PublicOnlyAuthRoute.tsx#PublicOnlyAuthRoute',
+    componentId: 'src/pages/PublicOnlyAuthRoute.tsx#PublicOnlyAuthRoute',
     states: { permissions: 'anonymous' },
     variants: { 'auth-state': 'ready' },
   });
@@ -8058,7 +8058,7 @@ test('route guard adapters cover every declared auth and redirect outcome', () =
   assert.equal(publicAnonymous.semanticHost, 'public-only-auth-route');
 
   const publicErrorBypass = resolveComponentStateAdapter('auth.public-only-route', {
-    componentId: 'src/components/PublicOnlyAuthRoute.tsx#PublicOnlyAuthRoute',
+    componentId: 'src/pages/PublicOnlyAuthRoute.tsx#PublicOnlyAuthRoute',
     states: { permissions: 'user' },
     variants: { 'auth-state': 'login-error' },
   });
@@ -8068,7 +8068,7 @@ test('route guard adapters cover every declared auth and redirect outcome', () =
   assert.ok(publicErrorBypass.props.outletOverride);
 
   const publicQueryRedirect = resolveComponentStateAdapter('auth.public-only-route', {
-    componentId: 'src/components/PublicOnlyAuthRoute.tsx#PublicOnlyAuthRoute',
+    componentId: 'src/pages/PublicOnlyAuthRoute.tsx#PublicOnlyAuthRoute',
     states: { permissions: 'user' },
     variants: { 'auth-state': 'redirect-query' },
   });
@@ -8082,7 +8082,7 @@ test('route guard adapters cover every declared auth and redirect outcome', () =
   assert.equal(publicQueryRedirect.captureSelector, '[data-testid="public-only-route-redirect-outcome"]');
 
   const publicPendingRedirect = resolveComponentStateAdapter('auth.public-only-route', {
-    componentId: 'src/components/PublicOnlyAuthRoute.tsx#PublicOnlyAuthRoute',
+    componentId: 'src/pages/PublicOnlyAuthRoute.tsx#PublicOnlyAuthRoute',
     states: { permissions: 'user' },
     variants: { 'auth-state': 'redirect-pending' },
   });
@@ -8096,7 +8096,7 @@ test('route guard adapters cover every declared auth and redirect outcome', () =
   assert.equal(publicPendingRedirect.expectedHash, '#sessions');
 
   const publicFallbackRedirect = resolveComponentStateAdapter('auth.public-only-route', {
-    componentId: 'src/components/PublicOnlyAuthRoute.tsx#PublicOnlyAuthRoute',
+    componentId: 'src/pages/PublicOnlyAuthRoute.tsx#PublicOnlyAuthRoute',
     states: { permissions: 'user' },
     variants: { 'auth-state': 'redirect-fallback' },
   });
@@ -8108,7 +8108,7 @@ test('route guard adapters cover every declared auth and redirect outcome', () =
 test('app shell boundary adapters isolate providers, lazy phases, session dialog, and bootstrap states', () => {
   for (const theme of ['light', 'dark'] as const) {
     const browserShell = resolveComponentStateAdapter('app.browser-shell', {
-      componentId: 'src/components/AppBrowserShell.tsx#AppBrowserShell',
+      componentId: 'src/components/layout/AppBrowserShell.tsx#AppBrowserShell',
       states: { data: 'single' },
       variants: { theme },
     });
@@ -8119,7 +8119,7 @@ test('app shell boundary adapters isolate providers, lazy phases, session dialog
   }
 
   const appFallback = resolveComponentStateAdapter('app.shell-runtime', {
-    componentId: 'src/components/AppShellRuntime.tsx#AppShellRuntime',
+    componentId: 'src/components/layout/AppShellRuntime.tsx#AppShellRuntime',
     states: { data: 'single' },
     variants: { phase: 'fallback', theme: 'light' },
   });
@@ -8127,7 +8127,7 @@ test('app shell boundary adapters isolate providers, lazy phases, session dialog
   assert.equal(appFallback.captureSelector, '[data-vqa-harness-surface] main');
 
   const appResolved = resolveComponentStateAdapter('app.shell-runtime', {
-    componentId: 'src/components/AppShellRuntime.tsx#AppShellRuntime',
+    componentId: 'src/components/layout/AppShellRuntime.tsx#AppShellRuntime',
     states: { data: 'unbroken-token' },
     variants: { phase: 'resolved', theme: 'dark' },
   });
@@ -8137,7 +8137,7 @@ test('app shell boundary adapters isolate providers, lazy phases, session dialog
   assert.equal(appResolved.captureSelector, '[data-testid="app-shell-resolved"]');
 
   const sessionClosed = resolveComponentStateAdapter('auth.session-boundary', {
-    componentId: 'src/components/AuthSessionBoundary.tsx#AuthSessionBoundary',
+    componentId: 'src/components/auth/AuthSessionBoundary.tsx#AuthSessionBoundary',
     states: { data: 'long-korean', permissions: 'user' },
     variants: { dialog: 'closed' },
   });
@@ -8148,7 +8148,7 @@ test('app shell boundary adapters isolate providers, lazy phases, session dialog
   assert.equal(sessionClosed.captureSelector, '[data-testid="auth-session-boundary-child"]');
 
   const sessionOpen = resolveComponentStateAdapter('auth.session-boundary', {
-    componentId: 'src/components/AuthSessionBoundary.tsx#AuthSessionBoundary',
+    componentId: 'src/components/auth/AuthSessionBoundary.tsx#AuthSessionBoundary',
     states: { data: 'single', permissions: 'anonymous' },
     variants: { dialog: 'open' },
   });
@@ -8169,7 +8169,7 @@ test('app shell boundary adapters isolate providers, lazy phases, session dialog
     ['injected-profile', true, '/home'],
   ] as const) {
     const bootstrap = resolveComponentStateAdapter('auth.bootstrap-gate', {
-      componentId: 'src/components/AuthBootstrapGate.tsx#AuthBootstrapGate',
+      componentId: 'src/components/auth/AuthBootstrapGate.tsx#AuthBootstrapGate',
       states: { permissions: 'anonymous' },
       variants: { 'bootstrap-state': bootstrapState },
     });
@@ -8181,12 +8181,12 @@ test('app shell boundary adapters isolate providers, lazy phases, session dialog
   }
 
   assert.throws(() => resolveComponentStateAdapter('app.shell-runtime', {
-    componentId: 'src/components/AppShellRuntime.tsx#AppShellRuntime',
+    componentId: 'src/components/layout/AppShellRuntime.tsx#AppShellRuntime',
     states: { data: 'long-korean' },
     variants: { phase: 'fallback', theme: 'light' },
   }), /지원하지 않는 Visual QA app-shell state/);
   assert.throws(() => resolveComponentStateAdapter('auth.session-boundary', {
-    componentId: 'src/components/AuthSessionBoundary.tsx#AuthSessionBoundary',
+    componentId: 'src/components/auth/AuthSessionBoundary.tsx#AuthSessionBoundary',
     states: { data: 'single', permissions: 'user' },
     variants: { dialog: 'open' },
   }), /지원하지 않는 Visual QA auth-session state/);
@@ -8194,7 +8194,7 @@ test('app shell boundary adapters isolate providers, lazy phases, session dialog
 
 test('app provider and authenticated chrome adapters isolate outlet and global runtime branches', () => {
   const provided = resolveComponentStateAdapter('app.query-provider', {
-    componentId: 'src/components/AppQueryProvider.tsx#AppQueryProvider',
+    componentId: 'src/components/layout/AppQueryProvider.tsx#AppQueryProvider',
     states: { data: 'long-korean' },
     variants: { content: 'provided' },
   });
@@ -8203,7 +8203,7 @@ test('app provider and authenticated chrome adapters isolate outlet and global r
   assert.equal(provided.semanticHost, undefined);
 
   const outlet = resolveComponentStateAdapter('app.query-provider', {
-    componentId: 'src/components/AppQueryProvider.tsx#AppQueryProvider',
+    componentId: 'src/components/layout/AppQueryProvider.tsx#AppQueryProvider',
     states: { data: 'single' },
     variants: { content: 'outlet' },
   });
@@ -8212,7 +8212,7 @@ test('app provider and authenticated chrome adapters isolate outlet and global r
   assert.equal(outlet.captureSelector, '[data-testid="app-query-provider-outlet"]');
 
   const anonymousLauncher = resolveComponentStateAdapter('authenticated-layout.chrome', {
-    componentId: 'src/components/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome',
+    componentId: 'src/components/layout/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome',
     states: { permissions: 'anonymous' },
     variants: { chatbot: 'launcher', route: 'regular' },
   });
@@ -8226,7 +8226,7 @@ test('app provider and authenticated chrome adapters isolate outlet and global r
   );
 
   const userMateLauncher = resolveComponentStateAdapter('authenticated-layout.chrome', {
-    componentId: 'src/components/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome',
+    componentId: 'src/components/layout/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome',
     states: { permissions: 'user' },
     variants: { chatbot: 'launcher', route: 'mate-action' },
   });
@@ -8234,7 +8234,7 @@ test('app provider and authenticated chrome adapters isolate outlet and global r
   assert.equal(userMateLauncher.initialPathname, '/mate/visual-qa/apply');
 
   const openChat = resolveComponentStateAdapter('authenticated-layout.chrome', {
-    componentId: 'src/components/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome',
+    componentId: 'src/components/layout/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome',
     states: { permissions: 'user' },
     variants: { chatbot: 'open', route: 'regular' },
   });
@@ -8246,7 +8246,7 @@ test('app provider and authenticated chrome adapters isolate outlet and global r
 
   for (const theme of ['light', 'dark'] as const) {
     const toaster = resolveComponentStateAdapter('authenticated-layout.toaster', {
-      componentId: 'src/components/AuthenticatedLayoutToaster.tsx#AuthenticatedLayoutToaster',
+      componentId: 'src/components/layout/AuthenticatedLayoutToaster.tsx#AuthenticatedLayoutToaster',
       states: { data: 'single' },
       variants: { theme },
     });
@@ -8256,12 +8256,12 @@ test('app provider and authenticated chrome adapters isolate outlet and global r
   }
 
   assert.throws(() => resolveComponentStateAdapter('app.query-provider', {
-    componentId: 'src/components/AppQueryProvider.tsx#AppQueryProvider',
+    componentId: 'src/components/layout/AppQueryProvider.tsx#AppQueryProvider',
     states: { data: 'unbroken-token' },
     variants: { content: 'outlet' },
   }), /지원하지 않는 Visual QA app-query-provider state/);
   assert.throws(() => resolveComponentStateAdapter('authenticated-layout.chrome', {
-    componentId: 'src/components/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome',
+    componentId: 'src/components/layout/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome',
     states: { permissions: 'user' },
     variants: { chatbot: 'open', route: 'mate-action' },
   }), /지원하지 않는 Visual QA authenticated-layout state/);
@@ -8269,7 +8269,7 @@ test('app provider and authenticated chrome adapters isolate outlet and global r
 
 test('layout shell adapter maps every independent mobile shell boundary', () => {
   const publicHomeInitial = resolveComponentStateAdapter('app.layout', {
-    componentId: 'src/components/Layout.tsx#Layout',
+    componentId: 'src/components/layout/Layout.tsx#Layout',
     states: { data: 'long-korean', permissions: 'anonymous' },
     variants: {
       'chat-chrome': 'absent',
@@ -8297,7 +8297,7 @@ test('layout shell adapter maps every independent mobile shell boundary', () => 
   assert.equal(publicHomeInitial.theme, 'dark');
 
   const authenticatedMateLoading = resolveComponentStateAdapter('app.layout', {
-    componentId: 'src/components/Layout.tsx#Layout',
+    componentId: 'src/components/layout/Layout.tsx#Layout',
     states: { data: 'unbroken-token', permissions: 'user' },
     variants: {
       'chat-chrome': 'loading',
@@ -8323,7 +8323,7 @@ test('layout shell adapter maps every independent mobile shell boundary', () => 
   assert.equal(authenticatedMateLoading.theme, 'light');
 
   assert.throws(() => resolveComponentStateAdapter('app.layout', {
-    componentId: 'src/components/Layout.tsx#Layout',
+    componentId: 'src/components/layout/Layout.tsx#Layout',
     states: { data: 'single', permissions: 'anonymous' },
     variants: {
       'chat-chrome': 'resolved',
@@ -8338,7 +8338,7 @@ test('layout shell adapter maps every independent mobile shell boundary', () => 
 
 test('app routes adapter renders the wildcard route inside the lazy route boundary', () => {
   const wildcard = resolveComponentStateAdapter('app.routes', {
-    componentId: 'src/components/AppRoutes.tsx#AppRoutes',
+    componentId: 'src/pages/AppRoutes.tsx#AppRoutes',
     states: { data: 'single' },
     variants: { route: 'not-found', theme: 'dark' },
   });
@@ -8353,7 +8353,7 @@ test('app routes adapter renders the wildcard route inside the lazy route bounda
   assert.equal(wildcard.theme, 'dark');
 
   assert.throws(() => resolveComponentStateAdapter('app.routes', {
-    componentId: 'src/components/AppRoutes.tsx#AppRoutes',
+    componentId: 'src/pages/AppRoutes.tsx#AppRoutes',
     states: { data: 'long-korean' },
     variants: { route: 'not-found', theme: 'light' },
   }), /지원하지 않는 Visual QA state/);
@@ -8361,7 +8361,7 @@ test('app routes adapter renders the wildcard route inside the lazy route bounda
 
 test('app routes adapter renders the authenticated MyPage route with a real session fixture', () => {
   const myPage = resolveComponentStateAdapter('app.routes', {
-    componentId: 'src/components/AppRoutes.tsx#AppRoutes',
+    componentId: 'src/pages/AppRoutes.tsx#AppRoutes',
     states: { data: 'single' },
     variants: { route: 'mypage', theme: 'light' },
   });
@@ -8378,7 +8378,7 @@ test('app routes adapter renders the authenticated MyPage route with a real sess
 
 test('app routes adapter renders the public Home route without inventing route-owned controls', () => {
   const home = resolveComponentStateAdapter('app.routes', {
-    componentId: 'src/components/AppRoutes.tsx#AppRoutes',
+    componentId: 'src/pages/AppRoutes.tsx#AppRoutes',
     states: { data: 'single' },
     variants: { route: 'home', theme: 'dark' },
   });
@@ -8394,7 +8394,7 @@ test('app routes adapter renders the public Home route without inventing route-o
 
 test('app routes adapter renders the account recovery path with a synthetic no-token fixture', () => {
   const recovery = resolveComponentStateAdapter('app.routes', {
-    componentId: 'src/components/AppRoutes.tsx#AppRoutes',
+    componentId: 'src/pages/AppRoutes.tsx#AppRoutes',
     states: { data: 'single' },
     variants: { route: 'account-recovery', theme: 'light' },
   });
@@ -8410,7 +8410,7 @@ test('app routes adapter renders the account recovery path with a synthetic no-t
 
 test('navbar shell adapter maps permission, menu, route, badge, scroll, and theme branches', () => {
   const closedUser = resolveComponentStateAdapter('navbar.shell', {
-    componentId: 'src/components/Navbar.tsx#Navbar',
+    componentId: 'src/components/layout/Navbar.tsx#Navbar',
     states: { data: 'single', interactions: 'default', permissions: 'user' },
     variants: {
       'chat-unread': 'overflow',
@@ -8447,7 +8447,7 @@ test('navbar shell adapter maps permission, menu, route, badge, scroll, and them
   assert.match(closedUser.surfaceClassName ?? '', /fixed inset-0/);
 
   const openAdmin = resolveComponentStateAdapter('navbar.shell', {
-    componentId: 'src/components/Navbar.tsx#Navbar',
+    componentId: 'src/components/layout/Navbar.tsx#Navbar',
     states: { data: 'unbroken-token', interactions: 'default', permissions: 'admin' },
     variants: {
       'chat-unread': 'zero',
@@ -8471,7 +8471,7 @@ test('navbar shell adapter maps permission, menu, route, badge, scroll, and them
   assert.equal(openAdmin.theme, 'light');
 
   const brokenImage = resolveComponentStateAdapter('navbar.shell', {
-    componentId: 'src/components/Navbar.tsx#Navbar',
+    componentId: 'src/components/layout/Navbar.tsx#Navbar',
     states: { data: 'broken-image', interactions: 'default', permissions: 'user' },
     variants: {
       'chat-unread': 'zero',
@@ -8489,7 +8489,7 @@ test('navbar shell adapter maps permission, menu, route, badge, scroll, and them
   );
 
   assert.throws(() => resolveComponentStateAdapter('navbar.shell', {
-    componentId: 'src/components/Navbar.tsx#Navbar',
+    componentId: 'src/components/layout/Navbar.tsx#Navbar',
     states: { data: 'long-korean', interactions: 'default', permissions: 'anonymous' },
     variants: {
       'chat-unread': 'single',
@@ -8505,7 +8505,7 @@ test('navbar shell adapter maps permission, menu, route, badge, scroll, and them
 
 test('public navbar shell adapter maps auth, menu, route, badge, scroll, and theme branches', () => {
   const closedUser = resolveComponentStateAdapter('public-navbar.shell', {
-    componentId: 'src/components/PublicNavbar.tsx#PublicNavbar',
+    componentId: 'src/components/layout/PublicNavbar.tsx#PublicNavbar',
     states: { data: 'single', interactions: 'default', permissions: 'user' },
     variants: {
       auth: 'settled',
@@ -8541,7 +8541,7 @@ test('public navbar shell adapter maps auth, menu, route, badge, scroll, and the
   assert.match(closedUser.surfaceClassName ?? '', /fixed inset-0/);
 
   const openAdmin = resolveComponentStateAdapter('public-navbar.shell', {
-    componentId: 'src/components/PublicNavbar.tsx#PublicNavbar',
+    componentId: 'src/components/layout/PublicNavbar.tsx#PublicNavbar',
     states: { data: 'unbroken-token', interactions: 'default', permissions: 'admin' },
     variants: {
       auth: 'settled',
@@ -8565,7 +8565,7 @@ test('public navbar shell adapter maps auth, menu, route, badge, scroll, and the
   assert.equal(openAdmin.theme, 'light');
 
   const bootstrapPending = resolveComponentStateAdapter('public-navbar.shell', {
-    componentId: 'src/components/PublicNavbar.tsx#PublicNavbar',
+    componentId: 'src/components/layout/PublicNavbar.tsx#PublicNavbar',
     states: { data: 'single', interactions: 'default', permissions: 'anonymous' },
     variants: {
       auth: 'bootstrap-pending',
@@ -8583,7 +8583,7 @@ test('public navbar shell adapter maps auth, menu, route, badge, scroll, and the
   assert.equal(bootstrapPending.initialPathname, '/terms');
 
   assert.throws(() => resolveComponentStateAdapter('public-navbar.shell', {
-    componentId: 'src/components/PublicNavbar.tsx#PublicNavbar',
+    componentId: 'src/components/layout/PublicNavbar.tsx#PublicNavbar',
     states: { data: 'long-korean', interactions: 'default', permissions: 'anonymous' },
     variants: {
       auth: 'settled',
@@ -8599,7 +8599,7 @@ test('public navbar shell adapter maps auth, menu, route, badge, scroll, and the
 
 test('public desktop auth controls adapter maps identity, auth, compact frames, and theme', () => {
   const admin = resolveComponentStateAdapter('public-navbar.desktop-auth-controls', {
-    componentId: 'src/components/PublicNavbarDesktopAuthControls.tsx#PublicNavbarDesktopAuthControls',
+    componentId: 'src/components/layout/PublicNavbarDesktopAuthControls.tsx#PublicNavbarDesktopAuthControls',
     states: { data: 'long-korean', interactions: 'default', permissions: 'admin' },
     variants: {
       auth: 'settled',
@@ -8626,7 +8626,7 @@ test('public desktop auth controls adapter maps identity, auth, compact frames, 
   assert.match(admin.surfaceClassName ?? '', /flex-wrap/);
 
   const bootstrap = resolveComponentStateAdapter('public-navbar.desktop-auth-controls', {
-    componentId: 'src/components/PublicNavbarDesktopAuthControls.tsx#PublicNavbarDesktopAuthControls',
+    componentId: 'src/components/layout/PublicNavbarDesktopAuthControls.tsx#PublicNavbarDesktopAuthControls',
     states: { data: 'single', interactions: 'default', permissions: 'anonymous' },
     variants: {
       auth: 'bootstrap-pending',
@@ -8646,7 +8646,7 @@ test('public desktop auth controls adapter maps identity, auth, compact frames, 
   });
 
   assert.throws(() => resolveComponentStateAdapter('public-navbar.desktop-auth-controls', {
-    componentId: 'src/components/PublicNavbarDesktopAuthControls.tsx#PublicNavbarDesktopAuthControls',
+    componentId: 'src/components/layout/PublicNavbarDesktopAuthControls.tsx#PublicNavbarDesktopAuthControls',
     states: { data: 'unbroken-token', interactions: 'default', permissions: 'anonymous' },
     variants: {
       auth: 'settled',
@@ -8722,7 +8722,7 @@ test('ticket upload modal adapter covers mobile result pressure and deterministi
 
 test('theme toggle adapter reproduces every production placement and resolved theme', () => {
   const privateNavbar = resolveComponentStateAdapter('theme-toggle.button', {
-    componentId: 'src/components/ThemeToggleButton.tsx#ThemeToggleButton',
+    componentId: 'src/components/common/ThemeToggleButton.tsx#ThemeToggleButton',
     states: { interactions: 'hover' },
     variants: { theme: 'dark', usage: 'private-navbar' },
     interactionTargetId: 'toggle',
@@ -8734,7 +8734,7 @@ test('theme toggle adapter reproduces every production placement and resolved th
   assert.match(String(privateNavbar.surfaceClassName), /bg-white dark:bg-slate-950/);
 
   const menu = resolveComponentStateAdapter('theme-toggle.button', {
-    componentId: 'src/components/ThemeToggleButton.tsx#ThemeToggleButton',
+    componentId: 'src/components/common/ThemeToggleButton.tsx#ThemeToggleButton',
     states: { interactions: 'selected' },
     variants: { theme: 'light', usage: 'menu-panel' },
     interactionTargetId: 'to-dark',
@@ -8744,7 +8744,7 @@ test('theme toggle adapter reproduces every production placement and resolved th
   assert.match(String(menu.props.className), /h-11 w-11/);
 
   assert.throws(() => resolveComponentStateAdapter('theme-toggle.button', {
-    componentId: 'src/components/ThemeToggleButton.tsx#ThemeToggleButton',
+    componentId: 'src/components/common/ThemeToggleButton.tsx#ThemeToggleButton',
     states: { interactions: 'selected' },
     variants: { theme: 'light', usage: 'default' },
     interactionTargetId: 'to-light',
@@ -8753,7 +8753,7 @@ test('theme toggle adapter reproduces every production placement and resolved th
 
 test('terms of service adapter captures the complete static document in both themes', () => {
   const result = resolveComponentStateAdapter('terms-of-service.page', {
-    componentId: 'src/components/TermsOfService.tsx#TermsOfService',
+    componentId: 'src/pages/TermsOfService.tsx#TermsOfService',
     states: { data: 'single' },
     variants: { theme: 'dark' },
   });
@@ -8765,7 +8765,7 @@ test('terms of service adapter captures the complete static document in both the
 
 test('privacy policy adapter captures the complete static document in both themes', () => {
   const result = resolveComponentStateAdapter('privacy-policy.page', {
-    componentId: 'src/components/PrivacyPolicy.tsx#PrivacyPolicy',
+    componentId: 'src/pages/PrivacyPolicy.tsx#PrivacyPolicy',
     states: { data: 'single' },
     variants: { theme: 'light' },
   });
@@ -8777,7 +8777,7 @@ test('privacy policy adapter captures the complete static document in both theme
 
 test('simple markdown adapter covers structural content, heading omission, and theme', () => {
   const result = resolveComponentStateAdapter('simple-markdown.content', {
-    componentId: 'src/components/SimpleMarkdownContent.tsx#SimpleMarkdownContent',
+    componentId: 'src/components/common/SimpleMarkdownContent.tsx#SimpleMarkdownContent',
     states: { data: 'maximum-supported', interactions: 'focus-visible' },
     variants: { heading: 'omit-first', theme: 'dark' },
   });
@@ -8791,7 +8791,7 @@ test('simple markdown adapter covers structural content, heading omission, and t
 
 test('end-of-feed adapter pins the public empty terminus in both themes', () => {
   const result = resolveComponentStateAdapter('common.end-of-feed', {
-    componentId: 'src/components/EndOfFeed.tsx#EndOfFeed',
+    componentId: 'src/components/common/EndOfFeed.tsx#EndOfFeed',
     states: { data: 'single', interactions: 'focus-visible' },
     variants: { theme: 'dark' },
   });
@@ -8803,7 +8803,7 @@ test('end-of-feed adapter pins the public empty terminus in both themes', () => 
 
 test('footer adapter captures both link treatments in each theme', () => {
   const result = resolveComponentStateAdapter('layout.footer', {
-    componentId: 'src/components/Footer.tsx#Footer',
+    componentId: 'src/components/layout/Footer.tsx#Footer',
     states: { data: 'single', interactions: 'focus-visible' },
     variants: { theme: 'dark' },
     interactionTargetId: 'email',
@@ -8816,7 +8816,7 @@ test('footer adapter captures both link treatments in each theme', () => {
 
 test('team logo adapter covers every franchise, fallback pressure, and public size', () => {
   const logo = resolveComponentStateAdapter('team.logo', {
-    componentId: 'src/components/TeamLogo.tsx#TeamLogo',
+    componentId: 'src/components/common/TeamLogo.tsx#TeamLogo',
     states: { data: 'populated' },
     variants: { size: 'full-prediction', team: 'team-id-precedence', theme: 'dark' },
   });
@@ -8827,14 +8827,14 @@ test('team logo adapter covers every franchise, fallback pressure, and public si
   assert.equal(logo.theme, 'dark');
 
   const largeFallback = resolveComponentStateAdapter('team.logo', {
-    componentId: 'src/components/TeamLogo.tsx#TeamLogo',
+    componentId: 'src/components/common/TeamLogo.tsx#TeamLogo',
     states: { data: 'unbroken-token' },
     variants: { size: 'custom-large', team: 'hanwha', theme: 'light' },
   });
   assert.equal(largeFallback.props.size, 320);
   assert.equal(String(largeFallback.props.team), `UNKNOWN-${'X'.repeat(180)}`);
   assert.throws(() => resolveComponentStateAdapter('team.logo', {
-    componentId: 'src/components/TeamLogo.tsx#TeamLogo',
+    componentId: 'src/components/common/TeamLogo.tsx#TeamLogo',
     states: { data: 'empty' },
     variants: { size: 'sm', team: 'kiwoom', theme: 'light' },
   }), /지원하지 않는 TeamLogo 비정상 데이터 조합/);
@@ -8842,7 +8842,7 @@ test('team logo adapter covers every franchise, fallback pressure, and public si
 
 test('team recommendation adapter resolves question, selected, and result screens deterministically', () => {
   const question = resolveComponentStateAdapter('team-recommendation.test', {
-    componentId: 'src/components/TeamRecommendationTest.tsx#TeamRecommendationTest',
+    componentId: 'src/components/common/TeamRecommendationTest.tsx#TeamRecommendationTest',
     states: { data: 'single', interactions: 'selected' },
     variants: { presentation: 'question-7', theme: 'dark' },
     interactionTargetId: 'answer',
@@ -8854,7 +8854,7 @@ test('team recommendation adapter resolves question, selected, and result screen
   assert.equal(question.captureSelector, '[role="dialog"]');
 
   const result = resolveComponentStateAdapter('team-recommendation.test', {
-    componentId: 'src/components/TeamRecommendationTest.tsx#TeamRecommendationTest',
+    componentId: 'src/components/common/TeamRecommendationTest.tsx#TeamRecommendationTest',
     states: { data: 'maximum-supported', interactions: 'default' },
     variants: { presentation: 'result-kt', theme: 'light' },
   });
@@ -8870,7 +8870,7 @@ test('team recommendation adapter resolves question, selected, and result screen
 
 test('login-required-dialog uses an explicit portal capture surface', () => {
   const result = resolveComponentStateAdapter('login-required.dialog', {
-    componentId: 'src/components/LoginRequiredDialog.tsx#LoginRequiredDialog',
+    componentId: 'src/components/auth/LoginRequiredDialog.tsx#LoginRequiredDialog',
     states: { permissions: 'anonymous' },
     variants: {},
   });
@@ -8879,7 +8879,7 @@ test('login-required-dialog uses an explicit portal capture surface', () => {
   assert.equal(result.captureSelector, '[data-testid="prediction-login-required-dialog"]');
   assert.throws(
     () => resolveComponentStateAdapter('login-required.dialog', {
-      componentId: 'src/components/LoginRequiredDialog.tsx#LoginRequiredDialog',
+      componentId: 'src/components/auth/LoginRequiredDialog.tsx#LoginRequiredDialog',
       states: { permissions: 'user' },
       variants: {},
     }),
@@ -8889,7 +8889,7 @@ test('login-required-dialog uses an explicit portal capture surface', () => {
 
 test('verification-required-dialog covers portal, permission, mode, and copy presets', () => {
   const security = resolveComponentStateAdapter('verification-required.dialog', {
-    componentId: 'src/components/VerificationRequiredDialog.tsx#VerificationRequiredDialog',
+    componentId: 'src/components/common/VerificationRequiredDialog.tsx#VerificationRequiredDialog',
     states: { data: 'single', permissions: 'user' },
     variants: { copyPreset: 'advanced-security', mode: 'security' },
   });
@@ -8903,7 +8903,7 @@ test('verification-required-dialog covers portal, permission, mode, and copy pre
   assert.equal(security.captureSelector, '[data-testid="verification-required-dialog"]');
 
   const unbroken = resolveComponentStateAdapter('verification-required.dialog', {
-    componentId: 'src/components/VerificationRequiredDialog.tsx#VerificationRequiredDialog',
+    componentId: 'src/components/common/VerificationRequiredDialog.tsx#VerificationRequiredDialog',
     states: { data: 'unbroken-token', permissions: 'user-unverified' },
     variants: { copyPreset: 'none', mode: 'normal' },
   });
@@ -8912,7 +8912,7 @@ test('verification-required-dialog covers portal, permission, mode, and copy pre
   assert.equal(unbroken.props.confirmLabel, 'C'.repeat(96));
 
   const defaults = resolveComponentStateAdapter('verification-required.dialog', {
-    componentId: 'src/components/VerificationRequiredDialog.tsx#VerificationRequiredDialog',
+    componentId: 'src/components/common/VerificationRequiredDialog.tsx#VerificationRequiredDialog',
     states: { data: 'null-optional', permissions: 'user-unverified' },
     variants: { copyPreset: 'none', mode: 'normal' },
   });
@@ -8922,7 +8922,7 @@ test('verification-required-dialog covers portal, permission, mode, and copy pre
 
   assert.throws(
     () => resolveComponentStateAdapter('verification-required.dialog', {
-      componentId: 'src/components/VerificationRequiredDialog.tsx#VerificationRequiredDialog',
+      componentId: 'src/components/common/VerificationRequiredDialog.tsx#VerificationRequiredDialog',
       states: { data: 'null-optional', permissions: 'anonymous' },
       variants: { copyPreset: 'none', mode: 'normal' },
     }),
@@ -8930,7 +8930,7 @@ test('verification-required-dialog covers portal, permission, mode, and copy pre
   );
   assert.throws(
     () => resolveComponentStateAdapter('verification-required.dialog', {
-      componentId: 'src/components/VerificationRequiredDialog.tsx#VerificationRequiredDialog',
+      componentId: 'src/components/common/VerificationRequiredDialog.tsx#VerificationRequiredDialog',
       states: { data: 'empty', permissions: 'user-unverified' },
       variants: { copyPreset: 'none', mode: 'normal' },
     }),
@@ -8940,7 +8940,7 @@ test('verification-required-dialog covers portal, permission, mode, and copy pre
 
 test('viewport-deferred covers fallback and entered content with stress copy', () => {
   const fallback = resolveComponentStateAdapter('viewport-deferred', {
-    componentId: 'src/components/ViewportDeferred.tsx#ViewportDeferred',
+    componentId: 'src/components/common/ViewportDeferred.tsx#ViewportDeferred',
     states: { data: 'unbroken-token' },
     variants: { phase: 'fallback' },
   });
@@ -8955,7 +8955,7 @@ test('viewport-deferred covers fallback and entered content with stress copy', (
   assert.match(JSON.stringify(fallback.props.children), /C{80}/);
 
   const entered = resolveComponentStateAdapter('viewport-deferred', {
-    componentId: 'src/components/ViewportDeferred.tsx#ViewportDeferred',
+    componentId: 'src/components/common/ViewportDeferred.tsx#ViewportDeferred',
     states: { data: 'long-korean' },
     variants: { phase: 'content' },
   });
@@ -8968,7 +8968,7 @@ test('viewport-deferred covers fallback and entered content with stress copy', (
 
   assert.throws(
     () => resolveComponentStateAdapter('viewport-deferred', {
-      componentId: 'src/components/ViewportDeferred.tsx#ViewportDeferred',
+      componentId: 'src/components/common/ViewportDeferred.tsx#ViewportDeferred',
       states: { data: 'empty' },
       variants: { phase: 'content' },
     }),
@@ -8978,7 +8978,7 @@ test('viewport-deferred covers fallback and entered content with stress copy', (
 
 test('welcome-guide covers the loaded and broken logo branches', () => {
   const loaded = resolveComponentStateAdapter('welcome-guide', {
-    componentId: 'src/components/WelcomeGuide.tsx#WelcomeGuide',
+    componentId: 'src/components/home/WelcomeGuide.tsx#WelcomeGuide',
     states: { data: 'populated' },
     variants: {},
   });
@@ -8987,7 +8987,7 @@ test('welcome-guide covers the loaded and broken logo branches', () => {
   assert.match(loaded.surfaceClassName ?? '', /\bp-0\b/);
 
   const broken = resolveComponentStateAdapter('welcome-guide', {
-    componentId: 'src/components/WelcomeGuide.tsx#WelcomeGuide',
+    componentId: 'src/components/home/WelcomeGuide.tsx#WelcomeGuide',
     states: { data: 'broken-image' },
     variants: {},
   });
@@ -8995,7 +8995,7 @@ test('welcome-guide covers the loaded and broken logo branches', () => {
 
   assert.throws(
     () => resolveComponentStateAdapter('welcome-guide', {
-      componentId: 'src/components/WelcomeGuide.tsx#WelcomeGuide',
+      componentId: 'src/components/home/WelcomeGuide.tsx#WelcomeGuide',
       states: { data: 'empty' },
       variants: {},
     }),
@@ -9033,7 +9033,7 @@ test('leaderboard-page keeps the code-split fallback and resolved runtime distin
 
 test('root-entry-route keeps cold-start and persisted-auth lazy boundaries deterministic', () => {
   const coldFallback = resolveComponentStateAdapter('root-entry-route', {
-    componentId: 'src/components/RootEntryRoute.tsx#RootEntryRoute',
+    componentId: 'src/pages/RootEntryRoute.tsx#RootEntryRoute',
     states: {},
     variants: { routeMode: 'cold-start', phase: 'fallback' },
   });
@@ -9043,7 +9043,7 @@ test('root-entry-route keeps cold-start and persisted-auth lazy boundaries deter
   assert.equal(coldFallback.captureSelector, '[data-testid="root-entry-route-loading-fallback"]');
 
   const coldResolved = resolveComponentStateAdapter('root-entry-route', {
-    componentId: 'src/components/RootEntryRoute.tsx#RootEntryRoute',
+    componentId: 'src/pages/RootEntryRoute.tsx#RootEntryRoute',
     states: {},
     variants: { routeMode: 'cold-start', phase: 'resolved' },
   });
@@ -9052,7 +9052,7 @@ test('root-entry-route keeps cold-start and persisted-auth lazy boundaries deter
   assert.equal(coldResolved.captureSelector, '[data-testid="landing-page"]');
 
   const persistedFallback = resolveComponentStateAdapter('root-entry-route', {
-    componentId: 'src/components/RootEntryRoute.tsx#RootEntryRoute',
+    componentId: 'src/pages/RootEntryRoute.tsx#RootEntryRoute',
     states: {},
     variants: { routeMode: 'persisted-auth', phase: 'fallback' },
   });
@@ -9060,7 +9060,7 @@ test('root-entry-route keeps cold-start and persisted-auth lazy boundaries deter
   assert.equal(typeof persistedFallback.props.authAwareRouteLoader, 'function');
 
   const persistedResolved = resolveComponentStateAdapter('root-entry-route', {
-    componentId: 'src/components/RootEntryRoute.tsx#RootEntryRoute',
+    componentId: 'src/pages/RootEntryRoute.tsx#RootEntryRoute',
     states: {},
     variants: { routeMode: 'persisted-auth', phase: 'resolved' },
   });
@@ -9075,7 +9075,7 @@ test('root-entry-route keeps cold-start and persisted-auth lazy boundaries deter
 
   assert.throws(
     () => resolveComponentStateAdapter('root-entry-route', {
-      componentId: 'src/components/RootEntryRoute.tsx#RootEntryRoute',
+      componentId: 'src/pages/RootEntryRoute.tsx#RootEntryRoute',
       states: {},
       variants: { routeMode: 'unknown', phase: 'resolved' },
     }),
@@ -9085,7 +9085,7 @@ test('root-entry-route keeps cold-start and persisted-auth lazy boundaries deter
 
 test('root-entry-route-auth-aware covers bootstrap, landing, and redirect outcomes', () => {
   const bootstrap = resolveComponentStateAdapter('root-entry-route-auth-aware', {
-    componentId: 'src/components/RootEntryRouteAuthAware.tsx#RootEntryRouteAuthAware',
+    componentId: 'src/pages/RootEntryRouteAuthAware.tsx#RootEntryRouteAuthAware',
     states: { permissions: 'anonymous' },
     variants: { authState: 'bootstrap-pending', phase: 'resolved' },
   });
@@ -9098,7 +9098,7 @@ test('root-entry-route-auth-aware covers bootstrap, landing, and redirect outcom
   assert.equal(bootstrap.captureSelector, '[data-testid="root-entry-auth-loading"]');
 
   const authLoading = resolveComponentStateAdapter('root-entry-route-auth-aware', {
-    componentId: 'src/components/RootEntryRouteAuthAware.tsx#RootEntryRouteAuthAware',
+    componentId: 'src/pages/RootEntryRouteAuthAware.tsx#RootEntryRouteAuthAware',
     states: { permissions: 'anonymous' },
     variants: { authState: 'auth-loading', phase: 'resolved' },
   });
@@ -9109,7 +9109,7 @@ test('root-entry-route-auth-aware covers bootstrap, landing, and redirect outcom
   });
 
   const landingFallback = resolveComponentStateAdapter('root-entry-route-auth-aware', {
-    componentId: 'src/components/RootEntryRouteAuthAware.tsx#RootEntryRouteAuthAware',
+    componentId: 'src/pages/RootEntryRouteAuthAware.tsx#RootEntryRouteAuthAware',
     states: { permissions: 'anonymous' },
     variants: { authState: 'ready', phase: 'fallback' },
   });
@@ -9117,7 +9117,7 @@ test('root-entry-route-auth-aware covers bootstrap, landing, and redirect outcom
   assert.equal(landingFallback.captureSelector, '[data-testid="root-entry-landing-loading"]');
 
   const landingResolved = resolveComponentStateAdapter('root-entry-route-auth-aware', {
-    componentId: 'src/components/RootEntryRouteAuthAware.tsx#RootEntryRouteAuthAware',
+    componentId: 'src/pages/RootEntryRouteAuthAware.tsx#RootEntryRouteAuthAware',
     states: { permissions: 'anonymous' },
     variants: { authState: 'ready', phase: 'resolved' },
   });
@@ -9125,7 +9125,7 @@ test('root-entry-route-auth-aware covers bootstrap, landing, and redirect outcom
   assert.equal(landingResolved.captureSelector, '[data-testid="landing-page"]');
 
   const redirect = resolveComponentStateAdapter('root-entry-route-auth-aware', {
-    componentId: 'src/components/RootEntryRouteAuthAware.tsx#RootEntryRouteAuthAware',
+    componentId: 'src/pages/RootEntryRouteAuthAware.tsx#RootEntryRouteAuthAware',
     states: { permissions: 'user' },
     variants: { authState: 'ready', phase: 'resolved' },
   });
@@ -9140,7 +9140,7 @@ test('root-entry-route-auth-aware covers bootstrap, landing, and redirect outcom
 
   assert.throws(
     () => resolveComponentStateAdapter('root-entry-route-auth-aware', {
-      componentId: 'src/components/RootEntryRouteAuthAware.tsx#RootEntryRouteAuthAware',
+      componentId: 'src/pages/RootEntryRouteAuthAware.tsx#RootEntryRouteAuthAware',
       states: { permissions: 'user' },
       variants: { authState: 'bootstrap-pending', phase: 'resolved' },
     }),
@@ -9598,7 +9598,7 @@ test('retro user stats panel adapter maps every composite visual slot independen
 
 test('review dialog adapter validates identity, comment, permission, and pending submission states', () => {
   const pending = resolveComponentStateAdapter('review.dialog', {
-    componentId: 'src/components/ReviewDialog.tsx#ReviewDialog',
+    componentId: 'src/components/common/ReviewDialog.tsx#ReviewDialog',
     states: {
       data: 'single',
       permissions: 'user',
@@ -9615,7 +9615,7 @@ test('review dialog adapter validates identity, comment, permission, and pending
   assert.equal(pending.captureSelector, '[data-testid="review-dialog"]');
 
   const idle = resolveComponentStateAdapter('review.dialog', {
-    componentId: 'src/components/ReviewDialog.tsx#ReviewDialog',
+    componentId: 'src/components/common/ReviewDialog.tsx#ReviewDialog',
     states: {
       data: 'single',
       permissions: 'user',
@@ -9631,7 +9631,7 @@ test('review dialog adapter validates identity, comment, permission, and pending
 
   assert.throws(
     () => resolveComponentStateAdapter('review.dialog', {
-      componentId: 'src/components/ReviewDialog.tsx#ReviewDialog',
+      componentId: 'src/components/common/ReviewDialog.tsx#ReviewDialog',
       states: {
         data: 'single',
         permissions: 'anonymous',
@@ -9648,7 +9648,7 @@ test('review dialog adapter validates identity, comment, permission, and pending
 
 test('rolling number adapter maps numeric boundaries and deterministic transition frames', () => {
   const increase = resolveComponentStateAdapter('rolling.number', {
-    componentId: 'src/components/RollingNumber.tsx#RollingNumber',
+    componentId: 'src/components/cheer/RollingNumber.tsx#RollingNumber',
     states: { data: 'boundary-maximum' },
     variants: { phase: 'increase' },
   });
@@ -9658,7 +9658,7 @@ test('rolling number adapter maps numeric boundaries and deterministic transitio
   assert.match(increase.surfaceClassName ?? '', /max-w-\[320px\]/);
 
   const decrease = resolveComponentStateAdapter('rolling.number', {
-    componentId: 'src/components/RollingNumber.tsx#RollingNumber',
+    componentId: 'src/components/cheer/RollingNumber.tsx#RollingNumber',
     states: { data: 'boundary-minimum' },
     variants: { phase: 'decrease' },
   });
@@ -9666,7 +9666,7 @@ test('rolling number adapter maps numeric boundaries and deterministic transitio
   assert.deepEqual(decrease.props.transitionPreview, { from: 100, progress: 0.5 });
 
   const stable = resolveComponentStateAdapter('rolling.number', {
-    componentId: 'src/components/RollingNumber.tsx#RollingNumber',
+    componentId: 'src/components/cheer/RollingNumber.tsx#RollingNumber',
     states: { data: 'maximum-supported' },
     variants: { phase: 'stable' },
   });
@@ -9675,7 +9675,7 @@ test('rolling number adapter maps numeric boundaries and deterministic transitio
 
   assert.throws(
     () => resolveComponentStateAdapter('rolling.number', {
-      componentId: 'src/components/RollingNumber.tsx#RollingNumber',
+      componentId: 'src/components/cheer/RollingNumber.tsx#RollingNumber',
       states: { data: 'maximum-supported' },
       variants: { phase: 'decrease' },
     }),
@@ -10615,7 +10615,7 @@ test('ui-toaster scenarios seed real toast API states without changing the produ
 
 test('loading-spinner-scenarios cover public visual branches and delayed reveal props', () => {
   const app = resolveComponentStateAdapter('loading.spinner', {
-    componentId: 'src/components/LoadingSpinner.tsx#LoadingSpinner',
+    componentId: 'src/components/common/LoadingSpinner.tsx#LoadingSpinner',
     states: { data: 'long-korean' },
     variants: {
       delay: 'delayed',
@@ -10637,7 +10637,7 @@ test('loading-spinner-scenarios cover public visual branches and delayed reveal 
   assert.match(app.surfaceClassName ?? '', /\bblock\b/);
 
   const inlineEmpty = resolveComponentStateAdapter('loading.spinner', {
-    componentId: 'src/components/LoadingSpinner.tsx#LoadingSpinner',
+    componentId: 'src/components/common/LoadingSpinner.tsx#LoadingSpinner',
     states: { data: 'empty' },
     variants: {
       delay: 'immediate',
@@ -10654,7 +10654,7 @@ test('loading-spinner-scenarios cover public visual branches and delayed reveal 
 
   assert.throws(
     () => resolveComponentStateAdapter('loading.spinner', {
-      componentId: 'src/components/LoadingSpinner.tsx#LoadingSpinner',
+      componentId: 'src/components/common/LoadingSpinner.tsx#LoadingSpinner',
       states: { data: 'populated' },
       variants: {
         delay: 'immediate',
@@ -10747,7 +10747,7 @@ test('registered-component-variant-scenarios', async () => {
   );
   assert.deepEqual(
     resolveComponentStateAdapter('stadium-seatmap.loading', {
-      componentId: 'src/components/StadiumSeatMapStates.tsx#StadiumSeatMapLoadingSkeleton',
+      componentId: 'src/components/stadium/StadiumSeatMapStates.tsx#StadiumSeatMapLoadingSkeleton',
       states: { data: 'loading' },
       variants: { stadiumName: 'short', label: 'missing' },
     }),
@@ -10755,7 +10755,7 @@ test('registered-component-variant-scenarios', async () => {
   );
   assert.deepEqual(
     resolveComponentStateAdapter('stadium-seatmap.manual-required', {
-      componentId: 'src/components/StadiumSeatMapStates.tsx#StadiumSeatMapManualRequired',
+      componentId: 'src/components/stadium/StadiumSeatMapStates.tsx#StadiumSeatMapManualRequired',
       states: { data: 'manual-required' },
       variants: { stadiumName: 'missing' },
     }),
@@ -10789,8 +10789,8 @@ test('registered-component-variant-scenarios', async () => {
   };
   const initialVariantIds = new Set([
     'src/components/prediction/PredictionLoadingView.tsx#PredictionLoadingView',
-    'src/components/StadiumSeatMapStates.tsx#StadiumSeatMapLoadingSkeleton',
-    'src/components/StadiumSeatMapStates.tsx#StadiumSeatMapManualRequired',
+    'src/components/stadium/StadiumSeatMapStates.tsx#StadiumSeatMapLoadingSkeleton',
+    'src/components/stadium/StadiumSeatMapStates.tsx#StadiumSeatMapManualRequired',
   ]);
   const variantEntries = manifest.components.filter(({ id, status, variants }) => (
     status === 'registered'
@@ -10805,7 +10805,7 @@ test('registered-component-variant-scenarios', async () => {
 
 test('registered-interactive-state-scenarios', () => {
   const result = resolveComponentStateAdapter('cheer-feed.error', {
-    componentId: 'src/components/CheerFeedStates.tsx#CheerFeedErrorState',
+    componentId: 'src/components/cheer/CheerFeedStates.tsx#CheerFeedErrorState',
     states: { data: 'error-503', interactions: 'focus-visible' },
     variants: {},
   });
@@ -10813,7 +10813,7 @@ test('registered-interactive-state-scenarios', () => {
   assert.equal(typeof result.props.onRetry, 'function');
   assert.throws(
     () => resolveComponentStateAdapter('cheer-feed.error', {
-      componentId: 'src/components/CheerFeedStates.tsx#CheerFeedErrorState',
+      componentId: 'src/components/cheer/CheerFeedStates.tsx#CheerFeedErrorState',
       states: { data: 'empty', interactions: 'default' },
       variants: {},
     }),
@@ -10823,7 +10823,7 @@ test('registered-interactive-state-scenarios', () => {
 
 test('stadium-seatmap-error-scenarios', () => {
   const result = resolveComponentStateAdapter('stadium-seatmap.error', {
-    componentId: 'src/components/StadiumSeatMapStates.tsx#StadiumSeatMapErrorFallback',
+    componentId: 'src/components/stadium/StadiumSeatMapStates.tsx#StadiumSeatMapErrorFallback',
     states: { data: 'error-503', interactions: 'focus-visible' },
     variants: { stadiumName: 'long-korean' },
   });
@@ -10834,7 +10834,7 @@ test('stadium-seatmap-error-scenarios', () => {
   assert.equal(typeof result.props.onRetry, 'function');
   assert.throws(
     () => resolveComponentStateAdapter('stadium-seatmap.error', {
-      componentId: 'src/components/StadiumSeatMapStates.tsx#StadiumSeatMapErrorFallback',
+      componentId: 'src/components/stadium/StadiumSeatMapStates.tsx#StadiumSeatMapErrorFallback',
       states: { data: 'empty', interactions: 'default' },
       variants: { stadiumName: 'short' },
     }),
@@ -10843,7 +10843,7 @@ test('stadium-seatmap-error-scenarios', () => {
 });
 
 test('stadium-seat-map-error-boundary resolves real fallback and retry fixtures', () => {
-  const componentId = 'src/components/StadiumSeatMapStates.tsx#StadiumSeatMapErrorBoundary';
+  const componentId = 'src/components/stadium/StadiumSeatMapStates.tsx#StadiumSeatMapErrorBoundary';
   const recoverable = resolveComponentStateAdapter('stadium-seat-map-error-boundary', {
     componentId,
     states: { data: 'long-korean', system: 'error-recoverable', interactions: 'retry' },
@@ -10874,7 +10874,7 @@ test('stadium-seat-map-error-boundary resolves real fallback and retry fixtures'
 });
 
 test('stadium guide adapter resolves the real wrapper fallback and runtime phases', () => {
-  const componentId = 'src/components/StadiumGuide.tsx#StadiumGuide';
+  const componentId = 'src/components/stadium/StadiumGuide.tsx#StadiumGuide';
   for (const theme of ['light', 'dark'] as const) {
     const fallback = resolveComponentStateAdapter('stadium.guide', {
       componentId,
@@ -10917,7 +10917,7 @@ test('stadium guide adapter resolves the real wrapper fallback and runtime phase
 });
 
 test('stadium guide places adapter maps local list, loading, error, and control fixtures', () => {
-  const componentId = 'src/components/StadiumGuidePlacesRuntime.tsx#StadiumGuidePlacesRuntime';
+  const componentId = 'src/components/stadium/StadiumGuidePlacesRuntime.tsx#StadiumGuidePlacesRuntime';
   const populated = resolveComponentStateAdapter('stadium-guide-places', {
     componentId,
     states: { data: 'populated', system: 'idle', interactions: 'input' },
@@ -10958,7 +10958,7 @@ test('stadium guide places adapter maps local list, loading, error, and control 
 });
 
 test('stadium guide runtime adapter maps local parent map and guide boundaries', () => {
-  const componentId = 'src/components/StadiumGuideRuntime.tsx#StadiumGuideRuntime';
+  const componentId = 'src/components/stadium/StadiumGuideRuntime.tsx#StadiumGuideRuntime';
   const resolved = resolveComponentStateAdapter('stadium-guide-runtime', {
     componentId,
     states: { data: 'long-korean', system: 'idle', interactions: 'hover' },
@@ -10993,7 +10993,7 @@ test('stadium guide runtime adapter maps local parent map and guide boundaries',
 
 test('sajik-seatmap-scenarios map every declared guide and auth state without network data', () => {
   const emptyGuide = resolveComponentStateAdapter('sajik.first-visit-guide', {
-    componentId: 'src/components/sajik/SajikSeatMap.tsx#SajikFirstVisitGuide',
+    componentId: 'src/components/stadiums/sajik/SajikSeatMap.tsx#SajikFirstVisitGuide',
     states: { data: 'empty', interactions: 'default' },
     variants: { intent: 'accessible', mode: 'dark' },
   });
@@ -11007,7 +11007,7 @@ test('sajik-seatmap-scenarios map every declared guide and auth state without ne
   assert.equal(emptyGuide.captureSelector, '[data-testid="sajik-first-visit-guide"]');
 
   const maximumGuide = resolveComponentStateAdapter('sajik.first-visit-guide', {
-    componentId: 'src/components/sajik/SajikSeatMap.tsx#SajikFirstVisitGuide',
+    componentId: 'src/components/stadiums/sajik/SajikSeatMap.tsx#SajikFirstVisitGuide',
     states: { data: 'maximum-supported', interactions: 'focus-visible' },
     variants: { intent: 'all', mode: 'light' },
   });
@@ -11015,7 +11015,7 @@ test('sajik-seatmap-scenarios map every declared guide and auth state without ne
   assert.equal((maximumGuide.props.matches as unknown[]).length, 78);
 
   const longGuide = resolveComponentStateAdapter('sajik.first-visit-guide', {
-    componentId: 'src/components/sajik/SajikSeatMap.tsx#SajikFirstVisitGuide',
+    componentId: 'src/components/stadiums/sajik/SajikSeatMap.tsx#SajikFirstVisitGuide',
     states: { data: 'long-korean', interactions: 'default' },
     variants: { intent: 'home_cheer', mode: 'light' },
   });
@@ -11025,7 +11025,7 @@ test('sajik-seatmap-scenarios map every declared guide and auth state without ne
   );
 
   const anonymousMap = resolveComponentStateAdapter('sajik.seat-map', {
-    componentId: 'src/components/sajik/SajikSeatMap.tsx#SajikSeatMap',
+    componentId: 'src/components/stadiums/sajik/SajikSeatMap.tsx#SajikSeatMap',
     states: { data: 'populated', permissions: 'anonymous', interactions: 'default' },
     variants: {},
   });
@@ -11033,7 +11033,7 @@ test('sajik-seatmap-scenarios map every declared guide and auth state without ne
   assert.equal(anonymousMap.captureSelector, '[data-vqa-harness-surface]');
 
   const userMap = resolveComponentStateAdapter('sajik.seat-map', {
-    componentId: 'src/components/sajik/SajikSeatMap.tsx#SajikSeatMap',
+    componentId: 'src/components/stadiums/sajik/SajikSeatMap.tsx#SajikSeatMap',
     states: { data: 'populated', permissions: 'user', interactions: 'open' },
     variants: {},
   });
@@ -11041,7 +11041,7 @@ test('sajik-seatmap-scenarios map every declared guide and auth state without ne
 
   assert.throws(
     () => resolveComponentStateAdapter('sajik.seat-map', {
-      componentId: 'src/components/sajik/SajikSeatMap.tsx#SajikSeatMap',
+      componentId: 'src/components/stadiums/sajik/SajikSeatMap.tsx#SajikSeatMap',
       states: { data: 'empty', permissions: 'anonymous', interactions: 'default' },
       variants: {},
     }),
@@ -11050,7 +11050,7 @@ test('sajik-seatmap-scenarios map every declared guide and auth state without ne
 });
 
 test('changwon-seatmap adapter binds local auth, theme, and upload-selection boundaries', () => {
-  const componentId = 'src/components/changwon/ChangwonSeatMap.tsx#ChangwonSeatMap';
+  const componentId = 'src/components/stadiums/changwon/ChangwonSeatMap.tsx#ChangwonSeatMap';
   const anonymous = resolveComponentStateAdapter('changwon.seat-map', {
     componentId,
     states: { data: 'populated', permissions: 'anonymous', interactions: 'default' },
@@ -11080,7 +11080,7 @@ test('changwon-seatmap adapter binds local auth, theme, and upload-selection bou
 });
 
 test('daegu-seatmap adapter binds local auth and composed interaction boundaries', () => {
-  const componentId = 'src/components/daegu/DaeguSeatMap.tsx#DaeguSeatMap';
+  const componentId = 'src/components/stadiums/daegu/DaeguSeatMap.tsx#DaeguSeatMap';
   const anonymous = resolveComponentStateAdapter('daegu.seat-map', {
     componentId,
     states: { data: 'populated', permissions: 'anonymous', interactions: 'default' },
@@ -11109,7 +11109,7 @@ test('daegu-seatmap adapter binds local auth and composed interaction boundaries
 });
 
 test('gwangju-seatmap adapter binds local auth, theme, and composed interaction boundaries', () => {
-  const componentId = 'src/components/gwangju/GwangjuSeatMap.tsx#GwangjuSeatMap';
+  const componentId = 'src/components/stadiums/gwangju/GwangjuSeatMap.tsx#GwangjuSeatMap';
   const anonymous = resolveComponentStateAdapter('gwangju.seat-map', {
     componentId,
     states: { data: 'populated', permissions: 'anonymous', interactions: 'default' },
@@ -11138,7 +11138,7 @@ test('gwangju-seatmap adapter binds local auth, theme, and composed interaction 
 });
 
 test('daejeon-seatmap adapter binds local auth, theme, search, and composed interaction boundaries', () => {
-  const componentId = 'src/components/daejeon/DaejeonSeatMap.tsx#DaejeonSeatMap';
+  const componentId = 'src/components/stadiums/daejeon/DaejeonSeatMap.tsx#DaejeonSeatMap';
   const anonymous = resolveComponentStateAdapter('daejeon.seat-map', {
     componentId,
     states: { data: 'populated', permissions: 'anonymous', interactions: 'default' },
@@ -11167,7 +11167,7 @@ test('daejeon-seatmap adapter binds local auth, theme, search, and composed inte
 });
 
 test('gocheok-seatmap adapter binds local auth, theme, facility mode, and composed interaction boundaries', () => {
-  const componentId = 'src/components/gocheok/GocheokSeatMap.tsx#GocheokSeatMap';
+  const componentId = 'src/components/stadiums/gocheok/GocheokSeatMap.tsx#GocheokSeatMap';
   const anonymous = resolveComponentStateAdapter('gocheok.seat-map', {
     componentId,
     states: { data: 'populated', permissions: 'anonymous', interactions: 'default' },
@@ -11196,7 +11196,7 @@ test('gocheok-seatmap adapter binds local auth, theme, facility mode, and compos
 });
 
 test('incheon-seatmap adapter binds local auth, theme, guide tabs, and composed interaction boundaries', () => {
-  const componentId = 'src/components/incheon/IncheonSeatMap.tsx#IncheonSeatMap';
+  const componentId = 'src/components/stadiums/incheon/IncheonSeatMap.tsx#IncheonSeatMap';
   const anonymous = resolveComponentStateAdapter('incheon.seat-map', {
     componentId,
     states: { data: 'populated', permissions: 'anonymous', interactions: 'default' },
@@ -11225,7 +11225,7 @@ test('incheon-seatmap adapter binds local auth, theme, guide tabs, and composed 
 });
 
 test('jamsil-seatmap adapter binds local auth, theme, source tabs, and composed interaction boundaries', () => {
-  const componentId = 'src/components/jamsil/JamsilSeatMap.tsx#JamsilSeatMap';
+  const componentId = 'src/components/stadiums/jamsil/JamsilSeatMap.tsx#JamsilSeatMap';
   const anonymous = resolveComponentStateAdapter('jamsil.seat-map', {
     componentId,
     states: { data: 'populated', permissions: 'anonymous', interactions: 'default' },
@@ -11254,7 +11254,7 @@ test('jamsil-seatmap adapter binds local auth, theme, source tabs, and composed 
 });
 
 test('suwon-seatmap adapter binds local auth, theme, finder tabs, and composed interaction boundaries', () => {
-  const componentId = 'src/components/suwon/SuwonSeatMap.tsx#SuwonSeatMap';
+  const componentId = 'src/components/stadiums/suwon/SuwonSeatMap.tsx#SuwonSeatMap';
   const anonymous = resolveComponentStateAdapter('suwon.seat-map', {
     componentId,
     states: { data: 'populated', permissions: 'anonymous', interactions: 'default' },
@@ -11284,7 +11284,7 @@ test('suwon-seatmap adapter binds local auth, theme, finder tabs, and composed i
 
 test('sajik SVG and editor adapters reproduce every declared local state without network data', () => {
   const svg = resolveComponentStateAdapter('sajik.seat-map-svg', {
-    componentId: 'src/components/sajik/SajikSeatMapSvg.tsx#SajikSeatMapSvg',
+    componentId: 'src/components/stadiums/sajik/SajikSeatMapSvg.tsx#SajikSeatMapSvg',
     states: { data: 'loading', interactions: 'default' },
     variants: {
       filter: 'category-filtered',
@@ -11306,14 +11306,14 @@ test('sajik SVG and editor adapters reproduce every declared local state without
   assert.equal(svg.captureSelector, '[data-testid="sajik-seatmap-panel"]');
 
   const missing = resolveComponentStateAdapter('sajik.missing-official-seat-map', {
-    componentId: 'src/components/sajik/SajikSeatMapSvg.tsx#MissingOfficialSeatMap',
+    componentId: 'src/components/stadiums/sajik/SajikSeatMapSvg.tsx#MissingOfficialSeatMap',
     states: { data: 'manual-required' },
     variants: { mode: 'light' },
   });
   assert.deepEqual(missing.props, { mode: 'light' });
 
   const validator = resolveComponentStateAdapter('sajik.path-validation', {
-    componentId: 'src/components/sajik/SajikSeatMapEditor.tsx#PathValidationStatus',
+    componentId: 'src/components/stadiums/sajik/SajikSeatMapEditor.tsx#PathValidationStatus',
     states: { data: 'error-422' },
     variants: { label: 'unbroken-token' },
   });
@@ -11321,7 +11321,7 @@ test('sajik SVG and editor adapters reproduce every declared local state without
   assert.equal(String(validator.props.label), `PATH-${'X'.repeat(120)}`);
 
   const editor = resolveComponentStateAdapter('sajik.seat-map-editor', {
-    componentId: 'src/components/sajik/SajikSeatMapEditor.tsx#SajikSeatMapEditor',
+    componentId: 'src/components/stadiums/sajik/SajikSeatMapEditor.tsx#SajikSeatMapEditor',
     states: { data: 'error-422', interactions: 'default' },
     variants: {
       copyStatus: 'failed',
@@ -11342,7 +11342,7 @@ test('sajik SVG and editor adapters reproduce every declared local state without
 
 test('gwangju editor adapter reproduces the fixed dark internal editor surface', () => {
   const editor = resolveComponentStateAdapter('gwangju.seat-map-editor', {
-    componentId: 'src/components/gwangju/GwangjuSeatMapEditor.tsx#GwangjuSeatMapEditor',
+    componentId: 'src/components/stadiums/gwangju/GwangjuSeatMapEditor.tsx#GwangjuSeatMapEditor',
     states: { data: 'single', interactions: 'selected' },
     variants: { theme: 'dark' },
   });
@@ -11355,7 +11355,7 @@ test('gwangju editor adapter reproduces the fixed dark internal editor surface',
 
 test('gwangju SVG adapter reproduces controlled map, filter, zoom, and selection states', () => {
   const map = resolveComponentStateAdapter('gwangju.seat-map-svg', {
-    componentId: 'src/components/gwangju/GwangjuSeatMapSvg.tsx#GwangjuSeatMapSvg',
+    componentId: 'src/components/stadiums/gwangju/GwangjuSeatMapSvg.tsx#GwangjuSeatMapSvg',
     states: { data: 'populated', interactions: 'keyboard-navigation' },
     variants: {
       filter: 'category-filtered',
@@ -11377,7 +11377,7 @@ test('gwangju SVG adapter reproduces controlled map, filter, zoom, and selection
 
 test('changwon SVG adapter reproduces controlled map, filter, zoom, and selection states', () => {
   const map = resolveComponentStateAdapter('changwon.seat-map-svg', {
-    componentId: 'src/components/changwon/ChangwonSeatMapSvg.tsx#ChangwonSeatMapSvg',
+    componentId: 'src/components/stadiums/changwon/ChangwonSeatMapSvg.tsx#ChangwonSeatMapSvg',
     states: { data: 'populated', interactions: 'keyboard-navigation' },
     variants: {
       filter: 'category-filtered',
@@ -11399,7 +11399,7 @@ test('changwon SVG adapter reproduces controlled map, filter, zoom, and selectio
 
 test('daejeon SVG adapter reproduces controlled map, filter, zoom, and selection states', () => {
   const map = resolveComponentStateAdapter('daejeon.seat-map-svg', {
-    componentId: 'src/components/daejeon/DaejeonSeatMapSvg.tsx#DaejeonSeatMapSvg',
+    componentId: 'src/components/stadiums/daejeon/DaejeonSeatMapSvg.tsx#DaejeonSeatMapSvg',
     states: { data: 'populated', interactions: 'keyboard-navigation' },
     variants: {
       filter: 'category-filtered',
@@ -11426,7 +11426,7 @@ test('daejeon SVG adapter reproduces controlled map, filter, zoom, and selection
 
 test('Daegu, Incheon, Jamsil, and Suwon SVG adapters preserve their production prop contracts', () => {
   const daegu = resolveComponentStateAdapter('daegu.seat-map-svg', {
-    componentId: 'src/components/daegu/DaeguSeatMapSvg.tsx#DaeguSeatMapSvg',
+    componentId: 'src/components/stadiums/daegu/DaeguSeatMapSvg.tsx#DaeguSeatMapSvg',
     states: { data: 'populated', interactions: 'keyboard-navigation' },
     variants: { filter: 'category-filtered', fullscreen: 'present', mode: 'dark', selection: 'selected', zoom: 'maximum' },
   });
@@ -11438,7 +11438,7 @@ test('Daegu, Incheon, Jamsil, and Suwon SVG adapters preserve their production p
   assert.equal(daegu.captureSelector, '[data-testid="daegu-seatmap-viewport"]');
 
   const incheon = resolveComponentStateAdapter('incheon.seat-map-svg', {
-    componentId: 'src/components/incheon/IncheonSeatMapSvg.tsx#IncheonSeatMapSvg',
+    componentId: 'src/components/stadiums/incheon/IncheonSeatMapSvg.tsx#IncheonSeatMapSvg',
     states: { data: 'populated', interactions: 'keyboard-navigation' },
     variants: { filter: 'side-filtered', mode: 'dark', selection: 'selected', zoom: 'maximum' },
   });
@@ -11449,7 +11449,7 @@ test('Daegu, Incheon, Jamsil, and Suwon SVG adapters preserve their production p
   assert.equal(incheon.captureSelector, '[data-testid="incheon-seatmap-viewport"]');
 
   const jamsil = resolveComponentStateAdapter('jamsil.seat-map-svg', {
-    componentId: 'src/components/jamsil/JamsilSeatMapSvg.tsx#JamsilSeatMapSvg',
+    componentId: 'src/components/stadiums/jamsil/JamsilSeatMapSvg.tsx#JamsilSeatMapSvg',
     states: { data: 'populated', interactions: 'keyboard-navigation' },
     variants: { filter: 'category', fullscreen: 'present', granularity: 'high', mode: 'dark', selection: 'selected', zoom: 'maximum' },
   });
@@ -11461,7 +11461,7 @@ test('Daegu, Incheon, Jamsil, and Suwon SVG adapters preserve their production p
   assert.equal(jamsil.captureSelector, '[data-testid="jamsil-seatmap-viewport"]');
 
   const suwon = resolveComponentStateAdapter('suwon.seat-map-svg', {
-    componentId: 'src/components/suwon/SuwonSeatMapSvg.tsx#SuwonSeatMapSvg',
+    componentId: 'src/components/stadiums/suwon/SuwonSeatMapSvg.tsx#SuwonSeatMapSvg',
     states: { data: 'populated', interactions: 'keyboard-navigation' },
     variants: { filter: 'category-filtered', fullscreen: 'present', selection: 'selected', zoom: 'maximum' },
   });
@@ -11474,7 +11474,7 @@ test('Daegu, Incheon, Jamsil, and Suwon SVG adapters preserve their production p
 
 test('gocheok SVG adapter reproduces controlled map, filter, zoom, and selection states', () => {
   const map = resolveComponentStateAdapter('gocheok.seat-map-svg', {
-    componentId: 'src/components/gocheok/GocheokSeatMapSvg.tsx#GocheokSeatMapSvg',
+    componentId: 'src/components/stadiums/gocheok/GocheokSeatMapSvg.tsx#GocheokSeatMapSvg',
     states: { data: 'populated', interactions: 'keyboard-navigation' },
     variants: {
       filter: 'category-filtered',
@@ -11562,7 +11562,7 @@ test('mypage-season-empty-scenarios', () => {
 
 test('cheer-feed-empty-scenarios', () => {
   const result = resolveComponentStateAdapter('cheer-feed.empty', {
-    componentId: 'src/components/CheerFeedStates.tsx#CheerFeedEmptyState',
+    componentId: 'src/components/cheer/CheerFeedStates.tsx#CheerFeedEmptyState',
     states: { data: 'empty', interactions: 'pressed' },
     variants: { feedTab: 'popular', teamId: 'HH' },
   });
@@ -11573,7 +11573,7 @@ test('cheer-feed-empty-scenarios', () => {
   assert.deepEqual(FRANCHISE_TEAM_IDS, ['LG', 'DB', 'SSG', 'KT', 'KH', 'NC', 'SS', 'LT', 'KIA', 'HH']);
   assert.throws(
     () => resolveComponentStateAdapter('cheer-feed.empty', {
-      componentId: 'src/components/CheerFeedStates.tsx#CheerFeedEmptyState',
+      componentId: 'src/components/cheer/CheerFeedStates.tsx#CheerFeedEmptyState',
       states: { data: 'empty', interactions: 'default' },
       variants: { feedTab: 'search', teamId: 'HH' },
     }),
@@ -11583,7 +11583,7 @@ test('cheer-feed-empty-scenarios', () => {
 
 test('cheer-feed-login-required-scenarios', () => {
   const result = resolveComponentStateAdapter('cheer-feed.login-required', {
-    componentId: 'src/components/CheerFeedStates.tsx#CheerFeedLoginRequiredState',
+    componentId: 'src/components/cheer/CheerFeedStates.tsx#CheerFeedLoginRequiredState',
     states: { permissions: 'anonymous', interactions: 'focus-visible' },
     variants: { teamId: 'KIA' },
   });
@@ -11591,7 +11591,7 @@ test('cheer-feed-login-required-scenarios', () => {
   assert.equal(typeof result.props.onRequireLogin, 'function');
   assert.throws(
     () => resolveComponentStateAdapter('cheer-feed.login-required', {
-      componentId: 'src/components/CheerFeedStates.tsx#CheerFeedLoginRequiredState',
+      componentId: 'src/components/cheer/CheerFeedStates.tsx#CheerFeedLoginRequiredState',
       states: { permissions: 'user', interactions: 'default' },
       variants: { teamId: 'KIA' },
     }),
@@ -11640,7 +11640,7 @@ test('offseason-empty-scenarios', () => {
 
 test('public landing adapters preserve direct surfaces, pressure copy, and navigation outcomes', () => {
   const landing = resolveComponentStateAdapter('landing.page', {
-    componentId: 'src/components/Landing.tsx#Landing',
+    componentId: 'src/components/landing/Landing.tsx#Landing',
     states: { data: 'populated', interactions: 'default' },
     variants: { theme: 'dark' },
   });
@@ -11725,7 +11725,7 @@ test('public landing adapters preserve direct surfaces, pressure copy, and navig
 
 test('lazy emoji picker adapter preserves inventory, search pressure, dimensions, and targets', () => {
   const maximum = resolveComponentStateAdapter('common.lazy-emoji-picker', {
-    componentId: 'src/components/LazyEmojiPicker.tsx#LazyEmojiPicker',
+    componentId: 'src/components/common/LazyEmojiPicker.tsx#LazyEmojiPicker',
     states: { data: 'maximum-supported', interactions: 'default' },
     variants: { group: 'recent', size: 'oversized-input', theme: 'dark' },
   });
@@ -11744,7 +11744,7 @@ test('lazy emoji picker adapter preserves inventory, search pressure, dimensions
   assert.equal(maximum.theme, 'dark');
 
   const selected = resolveComponentStateAdapter('common.lazy-emoji-picker', {
-    componentId: 'src/components/LazyEmojiPicker.tsx#LazyEmojiPicker',
+    componentId: 'src/components/common/LazyEmojiPicker.tsx#LazyEmojiPicker',
     interactionTargetId: 'emoji-17',
     states: { data: 'maximum-supported', interactions: 'selected' },
     variants: { group: 'recent', size: 'default', theme: 'dark' },
@@ -11752,7 +11752,7 @@ test('lazy emoji picker adapter preserves inventory, search pressure, dimensions
   assert.equal(selected.captureSelector, '[data-testid="lazy-emoji-picker"]');
 
   const single = resolveComponentStateAdapter('common.lazy-emoji-picker', {
-    componentId: 'src/components/LazyEmojiPicker.tsx#LazyEmojiPicker',
+    componentId: 'src/components/common/LazyEmojiPicker.tsx#LazyEmojiPicker',
     interactionTargetId: 'search',
     states: { data: 'single', interactions: 'input' },
     variants: { group: 'baseball', size: 'default', theme: 'light' },
@@ -11766,7 +11766,7 @@ test('lazy emoji picker adapter preserves inventory, search pressure, dimensions
 
   assert.throws(
     () => resolveComponentStateAdapter('common.lazy-emoji-picker', {
-      componentId: 'src/components/LazyEmojiPicker.tsx#LazyEmojiPicker',
+      componentId: 'src/components/common/LazyEmojiPicker.tsx#LazyEmojiPicker',
       states: { data: 'populated', interactions: 'default' },
       variants: { group: 'recent', size: 'default', theme: 'light' },
     }),
@@ -11776,7 +11776,7 @@ test('lazy emoji picker adapter preserves inventory, search pressure, dimensions
 
 test('mate page adapter isolates both lazy boundaries and the resolved handoff', () => {
   const fallback = resolveComponentStateAdapter('mate.page', {
-    componentId: 'src/components/Mate.tsx#Mate',
+    componentId: 'src/components/mate/Mate.tsx#Mate',
     states: { data: 'single' },
     variants: { phase: 'controls-fallback', theme: 'light' },
   });
@@ -11785,7 +11785,7 @@ test('mate page adapter isolates both lazy boundaries and the resolved handoff',
   assert.equal(fallback.initialPathname, '/mate');
 
   const runtime = resolveComponentStateAdapter('mate.page', {
-    componentId: 'src/components/Mate.tsx#Mate',
+    componentId: 'src/components/mate/Mate.tsx#Mate',
     states: { data: 'single' },
     variants: { phase: 'runtime', theme: 'dark' },
   });
@@ -11805,7 +11805,7 @@ test('mate page adapter isolates both lazy boundaries and the resolved handoff',
 
   assert.throws(
     () => resolveComponentStateAdapter('mate.page', {
-      componentId: 'src/components/Mate.tsx#Mate',
+      componentId: 'src/components/mate/Mate.tsx#Mate',
       states: { data: 'unknown' },
       variants: { phase: 'runtime', theme: 'light' },
     }),
@@ -11814,7 +11814,7 @@ test('mate page adapter isolates both lazy boundaries and the resolved handoff',
 });
 
 test('MateResultsRuntime adapter preserves result phases, layouts, and executable actions', () => {
-  const componentId = 'src/components/MateResultsRuntime.tsx#$default';
+  const componentId = 'src/components/mate/MateResultsRuntime.tsx#$default';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('mate.results'), true);
 
   const populated = resolveComponentStateAdapter('mate.results', {
@@ -11862,7 +11862,7 @@ test('MateResultsRuntime adapter preserves result phases, layouts, and executabl
 });
 
 test('MateManageApplicationsRuntime adapter preserves tabs, density, and host actions', () => {
-  const componentId = 'src/components/MateManageApplicationsRuntime.tsx#MateManageApplicationsRuntime';
+  const componentId = 'src/components/mate/MateManageApplicationsRuntime.tsx#MateManageApplicationsRuntime';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('mate.manage-applications'), true);
 
   const populated = resolveComponentStateAdapter('mate.manage-applications', {
@@ -11903,7 +11903,7 @@ test('MateManageApplicationsRuntime adapter preserves tabs, density, and host ac
 });
 
 test('MateManageOverviewRuntime adapter preserves host review composition and recovery states', () => {
-  const componentId = 'src/components/MateManageOverviewRuntime.tsx#MateManageOverviewRuntime';
+  const componentId = 'src/components/mate/MateManageOverviewRuntime.tsx#MateManageOverviewRuntime';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('mate.manage-overview'), true);
 
   const populated = resolveComponentStateAdapter('mate.manage-overview', {
@@ -11954,7 +11954,7 @@ test('MateManageOverviewRuntime adapter preserves host review composition and re
 });
 
 test('MateManageContentRuntime adapter preserves edit, review, and destructive branches', () => {
-  const componentId = 'src/components/MateManageContentRuntime.tsx#MateManageContentRuntime';
+  const componentId = 'src/components/mate/MateManageContentRuntime.tsx#MateManageContentRuntime';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('mate.manage-content'), true);
 
   const edit = resolveComponentStateAdapter('mate.manage-content', {
@@ -12007,7 +12007,7 @@ test('MateManageContentRuntime adapter preserves edit, review, and destructive b
 });
 
 test('MateManageEditPanel adapter preserves edit form pressure and save controls', () => {
-  const componentId = 'src/components/MateManageEditPanel.tsx#MateManageEditPanel';
+  const componentId = 'src/components/mate/MateManageEditPanel.tsx#MateManageEditPanel';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('mate.manage-edit-panel'), true);
 
   const longCopy = resolveComponentStateAdapter('mate.manage-edit-panel', {
@@ -12045,7 +12045,7 @@ test('MateManageEditPanel adapter preserves edit form pressure and save controls
 });
 
 test('MateManage adapter preserves page composition, access, loading, and error branches', () => {
-  const componentId = 'src/components/MateManage.tsx#MateManage';
+  const componentId = 'src/components/mate/MateManage.tsx#MateManage';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('mate.manage'), true);
 
   const resolved = resolveComponentStateAdapter('mate.manage', {
@@ -12090,7 +12090,7 @@ test('MateManage adapter preserves page composition, access, loading, and error 
 });
 
 test('MateMyPartiesPanel adapter preserves hosted-party density, loading, and navigation', () => {
-  const componentId = 'src/components/MateMyPartiesPanel.tsx#MateMyPartiesPanel';
+  const componentId = 'src/components/mate/MateMyPartiesPanel.tsx#MateMyPartiesPanel';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('mate.my-parties-panel'), true);
 
   const populated = resolveComponentStateAdapter('mate.my-parties-panel', {
@@ -12133,7 +12133,7 @@ test('MateMyPartiesPanel adapter preserves hosted-party density, loading, and na
 });
 
 test('MateDetailContentRuntime adapter preserves identity, action, and copy-pressure branches', () => {
-  const componentId = 'src/components/MateDetailContentRuntime.tsx#MateDetailContentRuntime';
+  const componentId = 'src/components/mate/MateDetailContentRuntime.tsx#MateDetailContentRuntime';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('mate.detail-content'), true);
 
   const completed = resolveComponentStateAdapter('mate.detail-content', {
@@ -12178,7 +12178,7 @@ test('MateDetailContentRuntime adapter preserves identity, action, and copy-pres
 });
 
 test('MateDetailRuntime adapter preserves controller loading, retrying, and error phases', () => {
-  const componentId = 'src/components/MateDetailRuntime.tsx#MateDetailRuntime';
+  const componentId = 'src/components/mate/MateDetailRuntime.tsx#MateDetailRuntime';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('mate.detail-runtime'), true);
 
   const populated = resolveComponentStateAdapter('mate.detail-runtime', {
@@ -12255,7 +12255,7 @@ test('MateDetailRuntime adapter preserves controller loading, retrying, and erro
 });
 
 test('MateListControlsRuntime adapter preserves filter copy, transport phases, and mobile controls', () => {
-  const componentId = 'src/components/MateListControlsRuntime.tsx#MateListControlsRuntime';
+  const componentId = 'src/components/mate/MateListControlsRuntime.tsx#MateListControlsRuntime';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('mate.list-controls-runtime'), true);
 
   const populated = resolveComponentStateAdapter('mate.list-controls-runtime', {
@@ -12304,7 +12304,7 @@ test('MateListControlsRuntime adapter preserves filter copy, transport phases, a
 });
 
 test('MatePage wrapper adapter isolates auth bootstrap, guest, and runtime phases', () => {
-  const componentId = 'src/components/MatePage.tsx#MatePage';
+  const componentId = 'src/pages/MatePage.tsx#MatePage';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('mate.page-wrapper'), true);
 
   const loading = resolveComponentStateAdapter('mate.page-wrapper', {
@@ -12336,7 +12336,7 @@ test('MatePage wrapper adapter isolates auth bootstrap, guest, and runtime phase
 
   assert.throws(
     () => resolveComponentStateAdapter('mate.page-wrapper', {
-      componentId: 'src/components/Mate.tsx#Mate',
+      componentId: 'src/components/mate/Mate.tsx#Mate',
       states: {},
       variants: { phase: 'runtime', theme: 'light' },
     }),
@@ -12354,7 +12354,7 @@ test('MatePage wrapper adapter isolates auth bootstrap, guest, and runtime phase
 
 test('mate list leaf adapters expose exact stateful wrapper inputs and fail closed', () => {
   const status = resolveComponentStateAdapter('mate.status-tabs', {
-    componentId: 'src/components/MateStatusTabs.tsx#MateStatusTabs',
+    componentId: 'src/components/mate/MateStatusTabs.tsx#MateStatusTabs',
     interactionTargetId: 'recruiting',
     states: { interactions: 'selected' },
     variants: { activeTab: 'all', theme: 'light' },
@@ -12370,7 +12370,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   assert.match(String(status.surfaceClassName), /min-\[368px\]:mx-auto/);
 
   const sort = resolveComponentStateAdapter('mate.sort-dropdown', {
-    componentId: 'src/components/MateSortDropdown.tsx#MateSortDropdown',
+    componentId: 'src/components/mate/MateSortDropdown.tsx#MateSortDropdown',
     interactionTargetId: 'popular',
     states: { interactions: 'selected' },
     variants: { activeSort: 'latest', phase: 'closed', theme: 'light' },
@@ -12383,7 +12383,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   assert.equal(sort.captureSelector, '[data-vqa-harness-surface]');
 
   const seat = resolveComponentStateAdapter('mate.seat-filter-buttons', {
-    componentId: 'src/components/MateSeatFilterButtons.tsx#MateSeatFilterButtons',
+    componentId: 'src/components/mate/MateSeatFilterButtons.tsx#MateSeatFilterButtons',
     interactionTargetId: 'orange',
     states: { data: 'maximum-supported', interactions: 'selected' },
     variants: { layout: 'toolbar', theme: 'light' },
@@ -12395,7 +12395,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   });
 
   const teamFilter = resolveComponentStateAdapter('mate.team-filter-button', {
-    componentId: 'src/components/MateTeamFilterButton.tsx#$default',
+    componentId: 'src/components/mate/MateTeamFilterButton.tsx#$default',
     states: { data: 'single', interactions: 'click' },
     variants: { layout: 'rail', selection: 'active', theme: 'dark' },
     interactionTargetId: 'team-filter',
@@ -12407,7 +12407,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   assert.equal(typeof teamFilter.props.onClick, 'function');
 
   const popularSearches = resolveComponentStateAdapter('mate.popular-searches-panel', {
-    componentId: 'src/components/MatePopularSearchesPanel.tsx#MatePopularSearchesPanel',
+    componentId: 'src/components/mate/MatePopularSearchesPanel.tsx#MatePopularSearchesPanel',
     states: { data: 'single', interactions: 'click' },
     variants: { theme: 'light' },
     interactionTargetId: 'term-1',
@@ -12421,7 +12421,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   assert.equal(typeof popularSearches.props.onTermClick, 'function');
 
   const recentSearches = resolveComponentStateAdapter('mate.recent-searches-panel', {
-    componentId: 'src/components/MateRecentSearchesPanel.tsx#MateRecentSearchesPanel',
+    componentId: 'src/components/mate/MateRecentSearchesPanel.tsx#MateRecentSearchesPanel',
     states: { data: 'maximum-supported', interactions: 'click' },
     variants: { theme: 'light' },
     interactionTargetId: 'deleted',
@@ -12436,7 +12436,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
 
   const partyVariants = { status: 'matched', favorite: 'on', theme: 'dark' } as const;
   const partyRow = resolveComponentStateAdapter('mate.party-row', {
-    componentId: 'src/components/MatePartyCard.tsx#PartyRow',
+    componentId: 'src/components/mate/MatePartyCard.tsx#PartyRow',
     states: { data: 'single' },
     variants: partyVariants,
   });
@@ -12446,7 +12446,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   assert.equal(typeof partyRow.props.onFavoriteToggle, 'function');
 
   const partyCompact = resolveComponentStateAdapter('mate.party-compact', {
-    componentId: 'src/components/MatePartyCard.tsx#PartyCompact',
+    componentId: 'src/components/mate/MatePartyCard.tsx#PartyCompact',
     states: { data: 'long-korean' },
     variants: { ...partyVariants, status: 'selling', favorite: 'off', theme: 'light' },
   });
@@ -12457,7 +12457,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   assert.equal((partyCompact.props.party as { maxParticipants: number }).maxParticipants, 4);
 
   const partyCard = resolveComponentStateAdapter('mate.party-card', {
-    componentId: 'src/components/MatePartyCard.tsx#$default',
+    componentId: 'src/components/mate/MatePartyCard.tsx#$default',
     states: { data: 'unbroken-token' },
     variants: partyVariants,
   });
@@ -12467,7 +12467,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   assert.equal(typeof partyCard.props.onFavoriteToggle, 'function');
 
   const filterSheet = resolveComponentStateAdapter('mate.filter-bottom-sheet', {
-    componentId: 'src/components/MateFilterBottomSheet.tsx#MateFilterBottomSheet',
+    componentId: 'src/components/mate/MateFilterBottomSheet.tsx#MateFilterBottomSheet',
     states: { data: 'single', interactions: 'click' },
     variants: { favoriteTeam: 'with-team', selection: 'idle', theme: 'light' },
     interactionTargetId: 'team',
@@ -12490,7 +12490,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   });
 
   const filterSheetEmpty = resolveComponentStateAdapter('mate.filter-bottom-sheet', {
-    componentId: 'src/components/MateFilterBottomSheet.tsx#MateFilterBottomSheet',
+    componentId: 'src/components/mate/MateFilterBottomSheet.tsx#MateFilterBottomSheet',
     states: { data: 'empty', interactions: 'default' },
     variants: { favoriteTeam: 'without-team', selection: 'idle', theme: 'dark' },
   });
@@ -12499,7 +12499,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   assert.equal(filterSheetEmpty.props.inputValue, '');
 
   const detailSeatPanel = resolveComponentStateAdapter('mate.detail-seat-panel', {
-    componentId: 'src/components/MateDetailSeatPanel.tsx#MateDetailSeatPanel',
+    componentId: 'src/components/mate/MateDetailSeatPanel.tsx#MateDetailSeatPanel',
     states: { data: 'single', interactions: 'click' },
     variants: { theme: 'light' },
     interactionTargetId: 'photo-0',
@@ -12511,7 +12511,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   assert.equal((detailSeatPanel.props.visualQaStateOverride as { photos: unknown[] }).photos.length, 1);
 
   const detailQrPanel = resolveComponentStateAdapter('mate.detail-qr-panel', {
-    componentId: 'src/components/MateDetailQrPanel.tsx#MateDetailQrPanel',
+    componentId: 'src/components/mate/MateDetailQrPanel.tsx#MateDetailQrPanel',
     states: { data: 'manual', interactions: 'default' },
     variants: { theme: 'dark' },
   });
@@ -12522,7 +12522,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   assert.equal(detailQrPanel.theme, 'dark');
 
   const detailQrRuntime = resolveComponentStateAdapter('mate.detail-qr-runtime', {
-    componentId: 'src/components/MateDetailQrRuntime.tsx#MateDetailQrRuntime',
+    componentId: 'src/components/mate/MateDetailQrRuntime.tsx#MateDetailQrRuntime',
     states: { data: 'available', interactions: 'click' },
     variants: { theme: 'light' },
     interactionTargetId: 'open-check-in',
@@ -12537,7 +12537,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   assert.equal(detailQrRuntime.theme, 'light');
 
   const detailInfoSections = resolveComponentStateAdapter('mate.detail-info-sections', {
-    componentId: 'src/components/MateDetailInfoSections.tsx#MateDetailInfoSections',
+    componentId: 'src/components/mate/MateDetailInfoSections.tsx#MateDetailInfoSections',
     states: { data: 'status-completed', interactions: 'click', permissions: 'approved-member' },
     variants: { phase: 'runtime', theme: 'light' },
     interactionTargetId: 'write-review',
@@ -12553,7 +12553,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
 
   assert.throws(
     () => resolveComponentStateAdapter('mate.status-tabs', {
-      componentId: 'src/components/MateStatusTabs.tsx#MateStatusTabs',
+      componentId: 'src/components/mate/MateStatusTabs.tsx#MateStatusTabs',
       interactionTargetId: 'unknown',
       states: { interactions: 'selected' },
       variants: { activeTab: 'all', theme: 'light' },
@@ -12562,7 +12562,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   );
   assert.throws(
     () => resolveComponentStateAdapter('mate.sort-dropdown', {
-      componentId: 'src/components/MateSortDropdown.tsx#MateSortDropdown',
+      componentId: 'src/components/mate/MateSortDropdown.tsx#MateSortDropdown',
       states: { interactions: 'open' },
       variants: { activeSort: 'popular', phase: 'open', theme: 'dark' },
     }),
@@ -12570,7 +12570,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   );
   assert.throws(
     () => resolveComponentStateAdapter('mate.seat-filter-buttons', {
-      componentId: 'src/components/MateSeatFilterButtons.tsx#MateSeatFilterButtons',
+      componentId: 'src/components/mate/MateSeatFilterButtons.tsx#MateSeatFilterButtons',
       interactionTargetId: 'orange',
       states: { data: 'single', interactions: 'selected' },
       variants: { layout: 'rail', theme: 'dark' },
@@ -12579,7 +12579,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   );
   assert.throws(
     () => resolveComponentStateAdapter('mate.team-filter-button', {
-      componentId: 'src/components/MateTeamFilterButton.tsx#$default',
+      componentId: 'src/components/mate/MateTeamFilterButton.tsx#$default',
       states: { data: 'single', interactions: 'click' },
       variants: { layout: 'toolbar', selection: 'idle', theme: 'light' },
       interactionTargetId: 'wrong-target',
@@ -12588,7 +12588,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   );
   assert.throws(
     () => resolveComponentStateAdapter('mate.popular-searches-panel', {
-      componentId: 'src/components/MatePopularSearchesPanel.tsx#MatePopularSearchesPanel',
+      componentId: 'src/components/mate/MatePopularSearchesPanel.tsx#MatePopularSearchesPanel',
       states: { data: 'empty', interactions: 'click' },
       variants: { theme: 'light' },
       interactionTargetId: 'term-1',
@@ -12597,7 +12597,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   );
   assert.throws(
     () => resolveComponentStateAdapter('mate.recent-searches-panel', {
-      componentId: 'src/components/MateRecentSearchesPanel.tsx#MateRecentSearchesPanel',
+      componentId: 'src/components/mate/MateRecentSearchesPanel.tsx#MateRecentSearchesPanel',
       states: { data: 'empty', interactions: 'click' },
       variants: { theme: 'light' },
       interactionTargetId: 'deleted',
@@ -12606,7 +12606,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   );
   assert.throws(
     () => resolveComponentStateAdapter('mate.party-row', {
-      componentId: 'src/components/MatePartyCard.tsx#PartyRow',
+      componentId: 'src/components/mate/MatePartyCard.tsx#PartyRow',
       states: { data: 'single', interactions: 'click' },
       variants: { status: 'matched', favorite: 'on', theme: 'light' },
       interactionTargetId: 'wrong-target',
@@ -12615,7 +12615,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   );
   assert.throws(
     () => resolveComponentStateAdapter('mate.filter-bottom-sheet', {
-      componentId: 'src/components/MateFilterBottomSheet.tsx#MateFilterBottomSheet',
+      componentId: 'src/components/mate/MateFilterBottomSheet.tsx#MateFilterBottomSheet',
       states: { data: 'empty', interactions: 'default' },
       variants: { favoriteTeam: 'without-team', selection: 'active', theme: 'light' },
     }),
@@ -12623,7 +12623,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   );
   assert.throws(
     () => resolveComponentStateAdapter('mate.filter-bottom-sheet', {
-      componentId: 'src/components/MateFilterBottomSheet.tsx#MateFilterBottomSheet',
+      componentId: 'src/components/mate/MateFilterBottomSheet.tsx#MateFilterBottomSheet',
       states: { data: 'single', interactions: 'click' },
       variants: { favoriteTeam: 'with-team', selection: 'idle', theme: 'light' },
       interactionTargetId: 'unknown',
@@ -12632,7 +12632,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   );
   assert.throws(
     () => resolveComponentStateAdapter('mate.detail-seat-panel', {
-      componentId: 'src/components/MateDetailSeatPanel.tsx#MateDetailSeatPanel',
+      componentId: 'src/components/mate/MateDetailSeatPanel.tsx#MateDetailSeatPanel',
       states: { data: 'empty', interactions: 'click' },
       variants: { theme: 'light' },
       interactionTargetId: 'photo-0',
@@ -12641,7 +12641,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   );
   assert.throws(
     () => resolveComponentStateAdapter('mate.detail-qr-panel', {
-      componentId: 'src/components/MateDetailQrPanel.tsx#MateDetailQrPanel',
+      componentId: 'src/components/mate/MateDetailQrPanel.tsx#MateDetailQrPanel',
       states: { data: 'error', interactions: 'click' },
       variants: { theme: 'light' },
       interactionTargetId: 'open-check-in',
@@ -12650,7 +12650,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   );
   assert.throws(
     () => resolveComponentStateAdapter('mate.detail-qr-runtime', {
-      componentId: 'src/components/MateDetailQrRuntime.tsx#MateDetailQrRuntime',
+      componentId: 'src/components/mate/MateDetailQrRuntime.tsx#MateDetailQrRuntime',
       states: { data: 'available', interactions: 'click' },
       variants: { theme: 'dark' },
       interactionTargetId: 'unknown',
@@ -12659,7 +12659,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
   );
   assert.throws(
     () => resolveComponentStateAdapter('mate.detail-info-sections', {
-      componentId: 'src/components/MateDetailInfoSections.tsx#MateDetailInfoSections',
+      componentId: 'src/components/mate/MateDetailInfoSections.tsx#MateDetailInfoSections',
       states: { data: 'single', interactions: 'click', permissions: 'anonymous' },
       variants: { phase: 'fallback', theme: 'dark' },
       interactionTargetId: 'write-review',
@@ -12669,7 +12669,7 @@ test('mate list leaf adapters expose exact stateful wrapper inputs and fail clos
 });
 
 test('mate mobile date filter adapter maps exact controlled fixtures and fails closed', () => {
-  const componentId = 'src/components/MateMobileDateFilter.tsx#MateMobileDateFilter';
+  const componentId = 'src/components/mate/MateMobileDateFilter.tsx#MateMobileDateFilter';
   const selected = resolveComponentStateAdapter('mate.mobile-date-filter', {
     componentId,
     interactionTargetId: 'all-to-middle',
@@ -12728,7 +12728,7 @@ test('mate mobile date filter adapter maps exact controlled fixtures and fails c
       variants: { selection: 'all', theme: 'light' },
     },
     {
-      componentId: 'src/components/MateDateRailFilter.tsx#MateDateRailFilter',
+      componentId: 'src/components/mate/MateDateRailFilter.tsx#MateDateRailFilter',
       states: { data: 'single', interactions: 'default' },
       variants: { selection: 'all', theme: 'light' },
     },
@@ -12821,7 +12821,7 @@ test('module federation fallback control adapters map exact stateful inputs and 
 });
 
 test('RankingPredictionSharePage adapter isolates its own lazy boundary without duplicating share state', () => {
-  const componentId = 'src/components/RankingPredictionSharePage.tsx#RankingPredictionSharePage';
+  const componentId = 'src/pages/RankingPredictionSharePage.tsx#RankingPredictionSharePage';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('ranking.share-page'), true);
 
   const fallback = resolveComponentStateAdapter('ranking.share-page', {
@@ -12845,7 +12845,7 @@ test('RankingPredictionSharePage adapter isolates its own lazy boundary without 
   assert.equal(resolved.theme, 'dark');
 
   assert.throws(() => resolveComponentStateAdapter('ranking.share-page', {
-    componentId: 'src/components/RankingPredictionShare.tsx#RankingPredictionShare',
+    componentId: 'src/components/prediction/RankingPredictionShare.tsx#RankingPredictionShare',
     states: {},
     variants: { phase: 'resolved', theme: 'light' },
   }));
@@ -12893,7 +12893,7 @@ test('UserProfilePage adapter isolates its own lazy boundary without duplicating
 });
 
 test('Prediction page adapter isolates its direct runtime delegation boundary', () => {
-  const componentId = 'src/components/Prediction.tsx#Prediction';
+  const componentId = 'src/components/prediction/Prediction.tsx#Prediction';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('prediction.page'), true);
 
   const light = resolveComponentStateAdapter('prediction.page', {
@@ -12927,7 +12927,7 @@ test('Prediction page adapter isolates its direct runtime delegation boundary', 
 });
 
 test('PredictionAnimatedSections adapter binds both tab slots to a deterministic local surface', () => {
-  const componentId = 'src/components/PredictionAnimatedSections.tsx#PredictionAnimatedSections';
+  const componentId = 'src/components/prediction/PredictionAnimatedSections.tsx#PredictionAnimatedSections';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('prediction.animated-sections'), true);
 
   const resolved = resolveComponentStateAdapter('prediction.animated-sections', {
@@ -12950,7 +12950,7 @@ test('PredictionAnimatedSections adapter binds both tab slots to a deterministic
 });
 
 test('ranking prediction save dialog adapter maps the exact controlled matrix and fails closed', () => {
-  const componentId = 'src/components/RankingPredictionSaveDialog.tsx#RankingPredictionSaveDialog';
+  const componentId = 'src/components/prediction/RankingPredictionSaveDialog.tsx#RankingPredictionSaveDialog';
   const confirm = resolveComponentStateAdapter('ranking.save-dialog', {
     componentId,
     interactionTargetId: 'confirm',
@@ -12986,7 +12986,7 @@ test('ranking prediction save dialog adapter maps the exact controlled matrix an
 
   for (const context of [
     {
-      componentId: 'src/components/RankingPrediction.tsx#RankingPredictionSaveDialog',
+      componentId: 'src/components/prediction/RankingPrediction.tsx#RankingPredictionSaveDialog',
       states: { data: 'single', interactions: 'default' },
       variants: { phase: 'idle', theme: 'light' },
     },
@@ -13021,7 +13021,7 @@ test('ranking prediction save dialog adapter maps the exact controlled matrix an
 });
 
 test('ImageLightbox adapter maps the exact legal state anchors and fails closed', () => {
-  const componentId = 'src/components/ImageLightbox.tsx#ImageLightbox';
+  const componentId = 'src/components/common/ImageLightbox.tsx#ImageLightbox';
   const previousWrap = resolveComponentStateAdapter('image.lightbox', {
     componentId,
     interactionTargetId: 'prev-first-to-last',
@@ -13058,7 +13058,7 @@ test('ImageLightbox adapter maps the exact legal state anchors and fails closed'
 
   for (const context of [
     {
-      componentId: 'src/components/ImageGrid.tsx#ImageLightbox',
+      componentId: 'src/components/common/ImageGrid.tsx#ImageLightbox',
       states: { data: 'single', interactions: 'default' },
       variants: { index: 'only', theme: 'light' },
     },
@@ -13098,7 +13098,7 @@ test('ImageLightbox adapter maps the exact legal state anchors and fails closed'
 });
 
 test('ranking completion panel adapter maps single to the known-static internal fixture and fails closed', async () => {
-  const componentId = 'src/components/RankingPredictionCompletionPanel.tsx#RankingPredictionCompletionPanel';
+  const componentId = 'src/components/prediction/RankingPredictionCompletionPanel.tsx#RankingPredictionCompletionPanel';
   const harnessSource = await readFile(
     new URL('../components/visual-qa/RankingPredictionCompletionPanelHarness.tsx', import.meta.url),
     'utf8',
@@ -13132,7 +13132,7 @@ test('ranking completion panel adapter maps single to the known-static internal 
 
   for (const context of [
     {
-      componentId: 'src/components/RankingPrediction.tsx#RankingPredictionCompletionPanel',
+      componentId: 'src/components/prediction/RankingPrediction.tsx#RankingPredictionCompletionPanel',
       states: { data: 'single', interactions: 'default' },
       variants: { phase: 'complete', theme: 'light' },
     },
@@ -13179,7 +13179,7 @@ test('ranking completion panel adapter maps single to the known-static internal 
 
 test('mate apply adapter maps terminal, pressure, payment, and ticket phases', () => {
   const error = resolveComponentStateAdapter('mate.apply', {
-    componentId: 'src/components/MateApply.tsx#MateApply',
+    componentId: 'src/components/mate/MateApply.tsx#MateApply',
     states: { data: 'error-503', interactions: 'default', system: 'online' },
     variants: {
       flow: 'participation',
@@ -13191,7 +13191,7 @@ test('mate apply adapter maps terminal, pressure, payment, and ticket phases', (
   assert.equal(error.captureSelector, '[data-testid="mate-apply-error"]');
 
   const maximum = resolveComponentStateAdapter('mate.apply', {
-    componentId: 'src/components/MateApply.tsx#MateApply',
+    componentId: 'src/components/mate/MateApply.tsx#MateApply',
     states: { data: 'maximum-supported', interactions: 'default', system: 'online' },
     variants: {
       flow: 'selling',
@@ -13209,7 +13209,7 @@ test('mate apply adapter maps terminal, pressure, payment, and ticket phases', (
   assert.equal(maximum.theme, 'dark');
 
   const input = resolveComponentStateAdapter('mate.apply', {
-    componentId: 'src/components/MateApply.tsx#MateApply',
+    componentId: 'src/components/mate/MateApply.tsx#MateApply',
     interactionTargetId: 'message',
     states: { data: 'single', interactions: 'input', system: 'online' },
     variants: {
@@ -13223,7 +13223,7 @@ test('mate apply adapter maps terminal, pressure, payment, and ticket phases', (
 
   assert.throws(
     () => resolveComponentStateAdapter('mate.apply', {
-      componentId: 'src/components/MateApply.tsx#MateApply',
+      componentId: 'src/components/mate/MateApply.tsx#MateApply',
       interactionTargetId: 'message',
       states: { data: 'single', interactions: 'input', system: 'online' },
       variants: {
@@ -13239,7 +13239,7 @@ test('mate apply adapter maps terminal, pressure, payment, and ticket phases', (
 
 test('mate apply page adapter isolates the lazy fallback and resolved handoff', () => {
   const fallback = resolveComponentStateAdapter('mate.apply-page', {
-    componentId: 'src/components/MateApplyPage.tsx#MateApplyPage',
+    componentId: 'src/pages/MateApplyPage.tsx#MateApplyPage',
     states: { data: 'single' },
     variants: { phase: 'fallback', theme: 'dark' },
   });
@@ -13249,7 +13249,7 @@ test('mate apply page adapter isolates the lazy fallback and resolved handoff', 
   assert.equal(fallback.theme, 'dark');
 
   const runtime = resolveComponentStateAdapter('mate.apply-page', {
-    componentId: 'src/components/MateApplyPage.tsx#MateApplyPage',
+    componentId: 'src/pages/MateApplyPage.tsx#MateApplyPage',
     states: { data: 'single' },
     variants: { phase: 'runtime', theme: 'light' },
   });
@@ -13265,7 +13265,7 @@ test('mate apply page adapter isolates the lazy fallback and resolved handoff', 
 
   assert.throws(
     () => resolveComponentStateAdapter('mate.apply-page', {
-      componentId: 'src/components/MateApplyPage.tsx#MateApplyPage',
+      componentId: 'src/pages/MateApplyPage.tsx#MateApplyPage',
       states: { data: 'loading' },
       variants: { phase: 'runtime', theme: 'light' },
     }),
@@ -13275,7 +13275,7 @@ test('mate apply page adapter isolates the lazy fallback and resolved handoff', 
 
 test('mate ticket verification adapter maps idle, scanning, pressure, and reset states', () => {
   const idle = resolveComponentStateAdapter('mate.ticket-verification', {
-    componentId: 'src/components/MateApplyTicketVerificationPanel.tsx#MateApplyTicketVerificationPanel',
+    componentId: 'src/components/mate/MateApplyTicketVerificationPanel.tsx#MateApplyTicketVerificationPanel',
     states: { data: 'single', interactions: 'focus-visible' },
     variants: { phase: 'idle', theme: 'light' },
     interactionTargetId: 'upload',
@@ -13285,7 +13285,7 @@ test('mate ticket verification adapter maps idle, scanning, pressure, and reset 
   assert.equal(idle.captureSelector, '[data-testid="mate-apply-ticket-panel"]');
 
   const scanning = resolveComponentStateAdapter('mate.ticket-verification', {
-    componentId: 'src/components/MateApplyTicketVerificationPanel.tsx#MateApplyTicketVerificationPanel',
+    componentId: 'src/components/mate/MateApplyTicketVerificationPanel.tsx#MateApplyTicketVerificationPanel',
     states: { data: 'single', interactions: 'default' },
     variants: { phase: 'scanning', theme: 'dark' },
   });
@@ -13293,7 +13293,7 @@ test('mate ticket verification adapter maps idle, scanning, pressure, and reset 
   assert.equal(scanning.theme, 'dark');
 
   const pressure = resolveComponentStateAdapter('mate.ticket-verification', {
-    componentId: 'src/components/MateApplyTicketVerificationPanel.tsx#MateApplyTicketVerificationPanel',
+    componentId: 'src/components/mate/MateApplyTicketVerificationPanel.tsx#MateApplyTicketVerificationPanel',
     states: { data: 'unbroken-token', interactions: 'default' },
     variants: { phase: 'verified', theme: 'light' },
   });
@@ -13303,7 +13303,7 @@ test('mate ticket verification adapter maps idle, scanning, pressure, and reset 
 
   assert.throws(
     () => resolveComponentStateAdapter('mate.ticket-verification', {
-      componentId: 'src/components/MateApplyTicketVerificationPanel.tsx#MateApplyTicketVerificationPanel',
+      componentId: 'src/components/mate/MateApplyTicketVerificationPanel.tsx#MateApplyTicketVerificationPanel',
       states: { data: 'long-korean', interactions: 'default' },
       variants: { phase: 'idle', theme: 'light' },
     }),
@@ -13313,7 +13313,7 @@ test('mate ticket verification adapter maps idle, scanning, pressure, and reset 
 
 test('mate chat adapter maps route, permission, pressure, approval, and lazy fallback states', () => {
   const partyError = resolveComponentStateAdapter('mate.chat', {
-    componentId: 'src/components/MateChat.tsx#MateChat',
+    componentId: 'src/components/mate/MateChat.tsx#MateChat',
     interactionTargetId: 'party-error-list',
     states: {
       data: 'unbroken-token',
@@ -13332,7 +13332,7 @@ test('mate chat adapter maps route, permission, pressure, approval, and lazy fal
   assert.equal(partyError.theme, 'dark');
 
   const approvedHost = resolveComponentStateAdapter('mate.chat', {
-    componentId: 'src/components/MateChat.tsx#MateChat',
+    componentId: 'src/components/mate/MateChat.tsx#MateChat',
     states: {
       data: 'single',
       interactions: 'default',
@@ -13351,7 +13351,7 @@ test('mate chat adapter maps route, permission, pressure, approval, and lazy fal
 
   assert.throws(
     () => resolveComponentStateAdapter('mate.chat', {
-      componentId: 'src/components/MateChat.tsx#MateChat',
+      componentId: 'src/components/mate/MateChat.tsx#MateChat',
       interactionTargetId: 'login',
       states: {
         data: 'error-503',
@@ -13366,7 +13366,7 @@ test('mate chat adapter maps route, permission, pressure, approval, and lazy fal
 
 test('mate chat access adapter isolates every denial state and action target', () => {
   const approvalError = resolveComponentStateAdapter('mate.chat-access', {
-    componentId: 'src/components/MateChatAccessStateRuntime.tsx#MateChatAccessStateRuntime',
+    componentId: 'src/components/mate/MateChatAccessStateRuntime.tsx#MateChatAccessStateRuntime',
     interactionTargetId: 'approval-detail',
     states: {
       data: 'long-korean',
@@ -13381,7 +13381,7 @@ test('mate chat access adapter isolates every denial state and action target', (
   assert.equal(approvalError.theme, 'dark');
 
   const unauthenticated = resolveComponentStateAdapter('mate.chat-access', {
-    componentId: 'src/components/MateChatAccessStateRuntime.tsx#MateChatAccessStateRuntime',
+    componentId: 'src/components/mate/MateChatAccessStateRuntime.tsx#MateChatAccessStateRuntime',
     states: {
       data: 'single',
       interactions: 'default',
@@ -13396,7 +13396,7 @@ test('mate chat access adapter isolates every denial state and action target', (
 
   assert.throws(
     () => resolveComponentStateAdapter('mate.chat-access', {
-      componentId: 'src/components/MateChatAccessStateRuntime.tsx#MateChatAccessStateRuntime',
+      componentId: 'src/components/mate/MateChatAccessStateRuntime.tsx#MateChatAccessStateRuntime',
       interactionTargetId: 'login',
       states: {
         data: 'single',
@@ -13411,7 +13411,7 @@ test('mate chat access adapter isolates every denial state and action target', (
 
 test('mate chat approved adapter isolates loading, fallback, runtime, history, and connection states', () => {
   const runtime = resolveComponentStateAdapter('mate.chat-approved', {
-    componentId: 'src/components/MateChatApprovedRuntime.tsx#MateChatApprovedRuntime',
+    componentId: 'src/components/mate/MateChatApprovedRuntime.tsx#MateChatApprovedRuntime',
     states: {
       data: 'unbroken-token',
       permissions: 'mate-host',
@@ -13444,7 +13444,7 @@ test('mate chat approved adapter isolates loading, fallback, runtime, history, a
   assert.equal(runtime.theme, 'dark');
 
   const pending = resolveComponentStateAdapter('mate.chat-approved', {
-    componentId: 'src/components/MateChatApprovedRuntime.tsx#MateChatApprovedRuntime',
+    componentId: 'src/components/mate/MateChatApprovedRuntime.tsx#MateChatApprovedRuntime',
     states: {
       data: 'loading',
       permissions: 'mate-member-approved',
@@ -13467,7 +13467,7 @@ test('mate chat approved adapter isolates loading, fallback, runtime, history, a
 
   assert.throws(
     () => resolveComponentStateAdapter('mate.chat-approved', {
-      componentId: 'src/components/MateChatApprovedRuntime.tsx#MateChatApprovedRuntime',
+      componentId: 'src/components/mate/MateChatApprovedRuntime.tsx#MateChatApprovedRuntime',
       states: {
         data: 'empty',
         permissions: 'mate-host',
@@ -13486,7 +13486,7 @@ test('mate chat approved adapter isolates loading, fallback, runtime, history, a
 
 test('mate chat composer adapter maps message pressure, preview failure, upload, and connection states', () => {
   const brokenPreview = resolveComponentStateAdapter('mate.chat-composer', {
-    componentId: 'src/components/MateChatComposerPanel.tsx#MateChatComposerPanel',
+    componentId: 'src/components/mate/MateChatComposerPanel.tsx#MateChatComposerPanel',
     interactionTargetId: 'cancel',
     states: {
       data: 'broken-image',
@@ -13503,7 +13503,7 @@ test('mate chat composer adapter maps message pressure, preview failure, upload,
   assert.equal(brokenPreview.theme, 'dark');
 
   const uploading = resolveComponentStateAdapter('mate.chat-composer', {
-    componentId: 'src/components/MateChatComposerPanel.tsx#MateChatComposerPanel',
+    componentId: 'src/components/mate/MateChatComposerPanel.tsx#MateChatComposerPanel',
     states: {
       data: 'unbroken-token',
       interactions: 'default',
@@ -13516,7 +13516,7 @@ test('mate chat composer adapter maps message pressure, preview failure, upload,
 
   assert.throws(
     () => resolveComponentStateAdapter('mate.chat-composer', {
-      componentId: 'src/components/MateChatComposerPanel.tsx#MateChatComposerPanel',
+      componentId: 'src/components/mate/MateChatComposerPanel.tsx#MateChatComposerPanel',
       states: {
         data: 'broken-image',
         interactions: 'default',
@@ -13530,7 +13530,7 @@ test('mate chat composer adapter maps message pressure, preview failure, upload,
 
 test('mate chat conversation adapter maps ownership, history, failures, and lazy composer phases', () => {
   const mixedHistory = resolveComponentStateAdapter('mate.chat-conversation', {
-    componentId: 'src/components/MateChatConversationPanel.tsx#MateChatConversationPanel',
+    componentId: 'src/components/mate/MateChatConversationPanel.tsx#MateChatConversationPanel',
     interactionTargetId: 'load-older',
     states: {
       data: 'populated',
@@ -13555,7 +13555,7 @@ test('mate chat conversation adapter maps ownership, history, failures, and lazy
   assert.equal(mixedHistory.theme, 'dark');
 
   const brokenImage = resolveComponentStateAdapter('mate.chat-conversation', {
-    componentId: 'src/components/MateChatConversationPanel.tsx#MateChatConversationPanel',
+    componentId: 'src/components/mate/MateChatConversationPanel.tsx#MateChatConversationPanel',
     states: {
       data: 'broken-image',
       permissions: 'mate-member-approved',
@@ -13573,7 +13573,7 @@ test('mate chat conversation adapter maps ownership, history, failures, and lazy
   assert.match(String(brokenMessages[0]?.messages[0]?.imageUrl), /^data:image\/png/);
 
   const fallback = resolveComponentStateAdapter('mate.chat-conversation', {
-    componentId: 'src/components/MateChatConversationPanel.tsx#MateChatConversationPanel',
+    componentId: 'src/components/mate/MateChatConversationPanel.tsx#MateChatConversationPanel',
     states: {
       data: 'empty',
       permissions: 'mate-member-approved',
@@ -13591,7 +13591,7 @@ test('mate chat conversation adapter maps ownership, history, failures, and lazy
 
   assert.throws(
     () => resolveComponentStateAdapter('mate.chat-conversation', {
-      componentId: 'src/components/MateChatConversationPanel.tsx#MateChatConversationPanel',
+      componentId: 'src/components/mate/MateChatConversationPanel.tsx#MateChatConversationPanel',
       states: {
         data: 'empty',
         permissions: 'mate-host',
@@ -13611,7 +13611,7 @@ test('mate chat conversation adapter maps ownership, history, failures, and lazy
 
 test('mate chat page adapter isolates the lazy fallback and resolved handoff', () => {
   const fallback = resolveComponentStateAdapter('mate.chat-page', {
-    componentId: 'src/components/MateChatPage.tsx#MateChatPage',
+    componentId: 'src/pages/MateChatPage.tsx#MateChatPage',
     states: { data: 'single' },
     variants: { phase: 'fallback', theme: 'dark' },
   });
@@ -13621,7 +13621,7 @@ test('mate chat page adapter isolates the lazy fallback and resolved handoff', (
   assert.equal(fallback.theme, 'dark');
 
   const runtime = resolveComponentStateAdapter('mate.chat-page', {
-    componentId: 'src/components/MateChatPage.tsx#MateChatPage',
+    componentId: 'src/pages/MateChatPage.tsx#MateChatPage',
     states: { data: 'single' },
     variants: { phase: 'runtime', theme: 'light' },
   });
@@ -13636,7 +13636,7 @@ test('mate chat page adapter isolates the lazy fallback and resolved handoff', (
 
   assert.throws(
     () => resolveComponentStateAdapter('mate.chat-page', {
-      componentId: 'src/components/MateChatPage.tsx#MateChatPage',
+      componentId: 'src/pages/MateChatPage.tsx#MateChatPage',
       states: { data: 'loading' },
       variants: { phase: 'runtime', theme: 'light' },
     }),
@@ -13646,7 +13646,7 @@ test('mate chat page adapter isolates the lazy fallback and resolved handoff', (
 
 test('mate chat view adapter maps role, pressure metadata, child phases, and header actions', () => {
   const host = resolveComponentStateAdapter('mate.chat-view', {
-    componentId: 'src/components/MateChatViewRuntime.tsx#MateChatViewRuntime',
+    componentId: 'src/components/mate/MateChatViewRuntime.tsx#MateChatViewRuntime',
     interactionTargetId: 'manage',
     states: {
       data: 'single',
@@ -13663,7 +13663,7 @@ test('mate chat view adapter maps role, pressure metadata, child phases, and hea
   assert.equal(host.theme, 'dark');
 
   const pressure = resolveComponentStateAdapter('mate.chat-view', {
-    componentId: 'src/components/MateChatViewRuntime.tsx#MateChatViewRuntime',
+    componentId: 'src/components/mate/MateChatViewRuntime.tsx#MateChatViewRuntime',
     states: {
       data: 'unbroken-token',
       permissions: 'mate-member-approved',
@@ -13677,7 +13677,7 @@ test('mate chat view adapter maps role, pressure metadata, child phases, and hea
   assert.match(pressureParty.section, /^SECTION-/);
 
   const fallback = resolveComponentStateAdapter('mate.chat-view', {
-    componentId: 'src/components/MateChatViewRuntime.tsx#MateChatViewRuntime',
+    componentId: 'src/components/mate/MateChatViewRuntime.tsx#MateChatViewRuntime',
     states: {
       data: 'single',
       permissions: 'mate-member-approved',
@@ -13690,7 +13690,7 @@ test('mate chat view adapter maps role, pressure metadata, child phases, and hea
 
   assert.throws(
     () => resolveComponentStateAdapter('mate.chat-view', {
-      componentId: 'src/components/MateChatViewRuntime.tsx#MateChatViewRuntime',
+      componentId: 'src/components/mate/MateChatViewRuntime.tsx#MateChatViewRuntime',
       states: {
         data: 'long-korean',
         permissions: 'mate-host',
@@ -13705,7 +13705,7 @@ test('mate chat view adapter maps role, pressure metadata, child phases, and hea
 
 test('mate check-in adapter maps route recovery, entry mode, validation, and lazy content', () => {
   const loading = resolveComponentStateAdapter('mate.check-in', {
-    componentId: 'src/components/MateCheckIn.tsx#MateCheckIn',
+    componentId: 'src/components/mate/MateCheckIn.tsx#MateCheckIn',
     states: { data: 'loading', permissions: 'anonymous', interactions: 'default' },
     variants: { phase: 'auth-loading', entry: 'manual', validation: 'idle', theme: 'dark' },
   });
@@ -13713,7 +13713,7 @@ test('mate check-in adapter maps route recovery, entry mode, validation, and laz
   assert.equal(loading.captureSelector, '[data-testid="mate-check-in-loading"]');
 
   const pressure = resolveComponentStateAdapter('mate.check-in', {
-    componentId: 'src/components/MateCheckIn.tsx#MateCheckIn',
+    componentId: 'src/components/mate/MateCheckIn.tsx#MateCheckIn',
     states: { data: 'unbroken-token', permissions: 'mate-member-approved', interactions: 'default' },
     variants: { phase: 'party-error', entry: 'manual', validation: 'idle', theme: 'light' },
   });
@@ -13723,7 +13723,7 @@ test('mate check-in adapter maps route recovery, entry mode, validation, and laz
   );
 
   const runtime = resolveComponentStateAdapter('mate.check-in', {
-    componentId: 'src/components/MateCheckIn.tsx#MateCheckIn',
+    componentId: 'src/components/mate/MateCheckIn.tsx#MateCheckIn',
     states: { data: 'single', permissions: 'mate-host', interactions: 'default' },
     variants: { phase: 'runtime', entry: 'qr', validation: 'idle', theme: 'dark' },
   });
@@ -13738,7 +13738,7 @@ test('mate check-in adapter maps route recovery, entry mode, validation, and laz
   assert.equal(runtime.captureSelector, '[data-testid="mate-check-in"]');
 
   const invalid = resolveComponentStateAdapter('mate.check-in', {
-    componentId: 'src/components/MateCheckIn.tsx#MateCheckIn',
+    componentId: 'src/components/mate/MateCheckIn.tsx#MateCheckIn',
     states: { data: 'single', permissions: 'mate-member-approved', interactions: 'default' },
     variants: { phase: 'runtime', entry: 'manual', validation: 'invalid', theme: 'light' },
   });
@@ -13749,7 +13749,7 @@ test('mate check-in adapter maps route recovery, entry mode, validation, and laz
 
   assert.throws(
     () => resolveComponentStateAdapter('mate.check-in', {
-      componentId: 'src/components/MateCheckIn.tsx#MateCheckIn',
+      componentId: 'src/components/mate/MateCheckIn.tsx#MateCheckIn',
       states: { data: 'loading', permissions: 'mate-host', interactions: 'pressed' },
       variants: { phase: 'runtime', entry: 'qr', validation: 'invalid', theme: 'dark' },
     }),
@@ -13759,7 +13759,7 @@ test('mate check-in adapter maps route recovery, entry mode, validation, and laz
 
 test('mate check-in action adapter maps every visible progress state and fails closed', () => {
   const ready = resolveComponentStateAdapter('mate.check-in-action', {
-    componentId: 'src/components/MateCheckInActionRuntime.tsx#MateCheckInActionRuntime',
+    componentId: 'src/components/mate/MateCheckInActionRuntime.tsx#MateCheckInActionRuntime',
     states: { data: 'single', permissions: 'mate-member-approved', interactions: 'default' },
     variants: { state: 'ready', theme: 'light' },
   });
@@ -13769,7 +13769,7 @@ test('mate check-in action adapter maps every visible progress state and fails c
   assert.equal(ready.captureSelector, '[data-testid="mate-check-in-action-runtime"]');
 
   const waitingHost = resolveComponentStateAdapter('mate.check-in-action', {
-    componentId: 'src/components/MateCheckInActionRuntime.tsx#MateCheckInActionRuntime',
+    componentId: 'src/components/mate/MateCheckInActionRuntime.tsx#MateCheckInActionRuntime',
     states: { data: 'single', permissions: 'mate-host', interactions: 'default' },
     variants: { state: 'waiting', theme: 'dark' },
   });
@@ -13779,7 +13779,7 @@ test('mate check-in action adapter maps every visible progress state and fails c
   assert.equal(waitingHost.theme, 'dark');
 
   const maximum = resolveComponentStateAdapter('mate.check-in-action', {
-    componentId: 'src/components/MateCheckInActionRuntime.tsx#MateCheckInActionRuntime',
+    componentId: 'src/components/mate/MateCheckInActionRuntime.tsx#MateCheckInActionRuntime',
     states: { data: 'maximum-supported', permissions: 'mate-member-approved', interactions: 'default' },
     variants: { state: 'ready', theme: 'light' },
   });
@@ -13787,7 +13787,7 @@ test('mate check-in action adapter maps every visible progress state and fails c
   assert.equal(maximum.props.totalParticipants, Number.MAX_SAFE_INTEGER);
 
   const focusedPrimary = resolveComponentStateAdapter('mate.check-in-action', {
-    componentId: 'src/components/MateCheckInActionRuntime.tsx#MateCheckInActionRuntime',
+    componentId: 'src/components/mate/MateCheckInActionRuntime.tsx#MateCheckInActionRuntime',
     states: { data: 'single', permissions: 'mate-member-approved', interactions: 'focus-visible' },
     variants: { state: 'complete', theme: 'light' },
     interactionTargetId: 'primary',
@@ -13796,7 +13796,7 @@ test('mate check-in action adapter maps every visible progress state and fails c
 
   assert.throws(
     () => resolveComponentStateAdapter('mate.check-in-action', {
-      componentId: 'src/components/MateCheckInActionRuntime.tsx#MateCheckInActionRuntime',
+      componentId: 'src/components/mate/MateCheckInActionRuntime.tsx#MateCheckInActionRuntime',
       states: { data: 'maximum-supported', permissions: 'mate-member-approved', interactions: 'pressed' },
       variants: { state: 'ready', theme: 'dark' },
       interactionTargetId: 'primary',
@@ -13805,7 +13805,7 @@ test('mate check-in action adapter maps every visible progress state and fails c
   );
   assert.throws(
     () => resolveComponentStateAdapter('mate.check-in-action', {
-      componentId: 'src/components/MateCheckInActionRuntime.tsx#MateCheckInActionRuntime',
+      componentId: 'src/components/mate/MateCheckInActionRuntime.tsx#MateCheckInActionRuntime',
       states: { data: 'single', permissions: 'mate-member-approved', interactions: 'hover' },
       variants: { state: 'waiting', theme: 'light' },
       interactionTargetId: 'primary',
@@ -13816,7 +13816,7 @@ test('mate check-in action adapter maps every visible progress state and fails c
 
 test('mate check-in content adapter maps lazy boundaries, transport pressure, and roster density', () => {
   const ready = resolveComponentStateAdapter('mate.check-in-content', {
-    componentId: 'src/components/MateCheckInContentRuntime.tsx#MateCheckInContentRuntime',
+    componentId: 'src/components/mate/MateCheckInContentRuntime.tsx#MateCheckInContentRuntime',
     states: {
       data: 'single',
       permissions: 'mate-member-approved',
@@ -13831,7 +13831,7 @@ test('mate check-in content adapter maps lazy boundaries, transport pressure, an
   assert.equal(ready.captureSelector, '[data-testid="mate-check-in-content"]');
 
   const pressure = resolveComponentStateAdapter('mate.check-in-content', {
-    componentId: 'src/components/MateCheckInContentRuntime.tsx#MateCheckInContentRuntime',
+    componentId: 'src/components/mate/MateCheckInContentRuntime.tsx#MateCheckInContentRuntime',
     states: {
       data: 'unbroken-token',
       permissions: 'mate-member-approved',
@@ -13843,7 +13843,7 @@ test('mate check-in content adapter maps lazy boundaries, transport pressure, an
   assert.match(pressure.props.statusLoadError as string, /^CHECK-IN-STATUS-/);
 
   const maximum = resolveComponentStateAdapter('mate.check-in-content', {
-    componentId: 'src/components/MateCheckInContentRuntime.tsx#MateCheckInContentRuntime',
+    componentId: 'src/components/mate/MateCheckInContentRuntime.tsx#MateCheckInContentRuntime',
     states: {
       data: 'maximum-supported',
       permissions: 'mate-member-approved',
@@ -13856,7 +13856,7 @@ test('mate check-in content adapter maps lazy boundaries, transport pressure, an
   assert.equal((maximum.props.checkInStatus as unknown[]).length, 11);
 
   const actionFallback = resolveComponentStateAdapter('mate.check-in-content', {
-    componentId: 'src/components/MateCheckInContentRuntime.tsx#MateCheckInContentRuntime',
+    componentId: 'src/components/mate/MateCheckInContentRuntime.tsx#MateCheckInContentRuntime',
     states: {
       data: 'single',
       permissions: 'mate-host',
@@ -13871,7 +13871,7 @@ test('mate check-in content adapter maps lazy boundaries, transport pressure, an
   );
 
   const focusedRetry = resolveComponentStateAdapter('mate.check-in-content', {
-    componentId: 'src/components/MateCheckInContentRuntime.tsx#MateCheckInContentRuntime',
+    componentId: 'src/components/mate/MateCheckInContentRuntime.tsx#MateCheckInContentRuntime',
     states: {
       data: 'single',
       permissions: 'mate-member-approved',
@@ -13885,7 +13885,7 @@ test('mate check-in content adapter maps lazy boundaries, transport pressure, an
 
   assert.throws(
     () => resolveComponentStateAdapter('mate.check-in-content', {
-      componentId: 'src/components/MateCheckInContentRuntime.tsx#MateCheckInContentRuntime',
+      componentId: 'src/components/mate/MateCheckInContentRuntime.tsx#MateCheckInContentRuntime',
       states: {
         data: 'long-korean',
         permissions: 'mate-member-approved',
@@ -13899,7 +13899,7 @@ test('mate check-in content adapter maps lazy boundaries, transport pressure, an
 });
 
 test('mate check-in overview adapter maps pressure, role, entry, and progress states fail closed', () => {
-  const componentId = 'src/components/MateCheckInOverviewRuntime.tsx#MateCheckInOverviewRuntime';
+  const componentId = 'src/components/mate/MateCheckInOverviewRuntime.tsx#MateCheckInOverviewRuntime';
   const ready = resolveComponentStateAdapter('mate.check-in-overview', {
     componentId,
     states: { data: 'single', permissions: 'mate-member-approved' },
@@ -13946,7 +13946,7 @@ test('mate check-in overview adapter maps pressure, role, entry, and progress st
 });
 
 test('mate check-in page adapter isolates fallback and resolved runtime fail closed', () => {
-  const componentId = 'src/components/MateCheckInPage.tsx#MateCheckInPage';
+  const componentId = 'src/pages/MateCheckInPage.tsx#MateCheckInPage';
   const fallback = resolveComponentStateAdapter('mate.check-in-page', {
     componentId,
     states: { data: 'single' },
@@ -13977,7 +13977,7 @@ test('mate check-in page adapter isolates fallback and resolved runtime fail clo
 });
 
 test('mate check-in roster adapter maps density, identity, progress, and chat states fail closed', () => {
-  const componentId = 'src/components/MateCheckInRosterRuntime.tsx#MateCheckInRosterRuntime';
+  const componentId = 'src/components/mate/MateCheckInRosterRuntime.tsx#MateCheckInRosterRuntime';
   const empty = resolveComponentStateAdapter('mate.check-in-roster', {
     componentId,
     states: { data: 'single', permissions: 'mate-member-approved', interactions: 'default' },
@@ -14023,7 +14023,7 @@ test('mate check-in roster adapter maps density, identity, progress, and chat st
 });
 
 test('mate check-in status adapter maps entry, progress, pressure, and actions fail closed', () => {
-  const componentId = 'src/components/MateCheckInStatusRuntime.tsx#MateCheckInStatusRuntime';
+  const componentId = 'src/components/mate/MateCheckInStatusRuntime.tsx#MateCheckInStatusRuntime';
   const ready = resolveComponentStateAdapter('mate.check-in-status', {
     componentId,
     states: { data: 'single', interactions: 'default' },
@@ -14031,7 +14031,7 @@ test('mate check-in status adapter maps entry, progress, pressure, and actions f
   });
   assert.equal(ready.props.isCheckedIn, false);
   assert.equal(ready.props.progressValue, 0);
-  assert.equal(ready.props.sessionLabel, '일반 진입');
+  assert.equal(ready.props.sessionLabel, '직접 접속');
   assert.equal(ready.captureSelector, '[data-testid="mate-check-in-status"]');
 
   const qrWaiting = resolveComponentStateAdapter('mate.check-in-status', {
@@ -14040,7 +14040,7 @@ test('mate check-in status adapter maps entry, progress, pressure, and actions f
     variants: { state: 'waiting', entry: 'qr', theme: 'dark' },
   });
   assert.equal(qrWaiting.props.isCheckedIn, true);
-  assert.equal(qrWaiting.props.sessionLabel, 'QR 세션 진입');
+  assert.equal(qrWaiting.props.sessionLabel, 'QR 코드');
   assert.equal(qrWaiting.props.progressValue, 50);
 
   const maximum = resolveComponentStateAdapter('mate.check-in-status', {
@@ -14071,7 +14071,7 @@ test('mate check-in status adapter maps entry, progress, pressure, and actions f
 });
 
 test('mate create adapter isolates every lazy phase, pressure fixture, and navigation target fail closed', () => {
-  const componentId = 'src/components/MateCreate.tsx#MateCreate';
+  const componentId = 'src/components/mate/MateCreate.tsx#MateCreate';
   const ticketFallback = resolveComponentStateAdapter('mate.create', {
     componentId,
     states: { data: 'single', interactions: 'default' },
@@ -14197,7 +14197,7 @@ test('mate create adapter isolates every lazy phase, pressure fixture, and navig
 });
 
 test('mate create confirmation adapter maps every summary branch, pressure class, and action fail closed', () => {
-  const componentId = 'src/components/MateCreateConfirmDialog.tsx#MateCreateConfirmDialog';
+  const componentId = 'src/components/mate/MateCreateConfirmDialog.tsx#MateCreateConfirmDialog';
   const ordinary = resolveComponentStateAdapter('mate.create-confirm-dialog', {
     componentId,
     states: { data: 'single', interactions: 'default' },
@@ -14337,7 +14337,7 @@ test('mate create confirmation adapter maps every summary branch, pressure class
 });
 
 test('mate create description adapter maps count colors, validation, selected tags, and targets fail closed', () => {
-  const componentId = 'src/components/MateCreateDescriptionStep.tsx#MateCreateDescriptionStep';
+  const componentId = 'src/components/mate/MateCreateDescriptionStep.tsx#MateCreateDescriptionStep';
   const ordinary = resolveComponentStateAdapter('mate.create-description-step', {
     componentId,
     states: { data: 'single', interactions: 'default' },
@@ -14421,7 +14421,7 @@ test('mate create description adapter maps count colors, validation, selected ta
 });
 
 test('mate create match adapter maps transport, result, manual, pressure, and targets fail closed', () => {
-  const componentId = 'src/components/MateCreateMatchStep.tsx#MateCreateMatchStep';
+  const componentId = 'src/components/mate/MateCreateMatchStep.tsx#MateCreateMatchStep';
   const selected = resolveComponentStateAdapter('mate.create-match-step', {
     componentId,
     states: { data: 'single', interactions: 'default', system: 'online' },
@@ -14490,7 +14490,7 @@ test('mate create match adapter maps transport, result, manual, pressure, and ta
 });
 
 test('mate create page adapter isolates fallback and resolved runtime fail closed', () => {
-  const componentId = 'src/components/MateCreatePage.tsx#MateCreatePage';
+  const componentId = 'src/pages/MateCreatePage.tsx#MateCreatePage';
   const fallback = resolveComponentStateAdapter('mate.create-page', {
     componentId,
     states: { data: 'single' },
@@ -14526,7 +14526,7 @@ test('mate create page adapter isolates fallback and resolved runtime fail close
 });
 
 test('MateManagePage adapter isolates its own lazy boundary without duplicating manage state', () => {
-  const componentId = 'src/components/MateManagePage.tsx#MateManagePage';
+  const componentId = 'src/pages/MateManagePage.tsx#MateManagePage';
   assert.equal(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('mate.manage-page'), true);
 
   const fallback = resolveComponentStateAdapter('mate.manage-page', {
@@ -14550,7 +14550,7 @@ test('MateManagePage adapter isolates its own lazy boundary without duplicating 
   assert.equal(resolved.theme, 'dark');
 
   assert.throws(() => resolveComponentStateAdapter('mate.manage-page', {
-    componentId: 'src/components/MateManage.tsx#MateManage',
+    componentId: 'src/components/mate/MateManage.tsx#MateManage',
     states: {},
     variants: { phase: 'resolved', theme: 'light' },
   }));
@@ -14562,7 +14562,7 @@ test('MateManagePage adapter isolates its own lazy boundary without duplicating 
 });
 
 test('mate detail page adapter isolates fallback and resolved runtime fail closed', () => {
-  const componentId = 'src/components/MateDetail.tsx#MateDetail';
+  const componentId = 'src/components/mate/MateDetail.tsx#MateDetail';
   const fallback = resolveComponentStateAdapter('mate.detail-page', {
     componentId,
     states: { data: 'single' },
@@ -14593,7 +14593,7 @@ test('mate detail page adapter isolates fallback and resolved runtime fail close
 });
 
 test('mate detail action dialog adapter maps both forms, pressure, selection, pending, and real controls fail closed', () => {
-  const componentId = 'src/components/MateDetailActionDialogs.tsx#MateDetailActionDialogs';
+  const componentId = 'src/components/mate/MateDetailActionDialogs.tsx#MateDetailActionDialogs';
   const cancel = resolveComponentStateAdapter('mate.detail-action-dialog', {
     componentId,
     states: { data: 'long-korean', interactions: 'default' },
@@ -14659,7 +14659,7 @@ test('mate detail action dialog adapter maps both forms, pressure, selection, pe
 });
 
 test('mate detail action section adapter maps pressure, permissions, surfaces, pending states, and real controls fail closed', () => {
-  const componentId = 'src/components/MateDetailActionSection.tsx#MateDetailActionSection';
+  const componentId = 'src/components/mate/MateDetailActionSection.tsx#MateDetailActionSection';
   const hostSheet = resolveComponentStateAdapter('mate.detail-action-section', {
     componentId,
     states: {
@@ -14789,7 +14789,7 @@ test('mate detail action section adapter maps pressure, permissions, surfaces, p
 });
 
 test('mate host reviews adapter maps query outcomes, pressure inventories, and close controls fail closed', () => {
-  const componentId = 'src/components/MateHostReviewsModal.tsx#MateHostReviewsModal';
+  const componentId = 'src/components/mate/MateHostReviewsModal.tsx#MateHostReviewsModal';
   const maximum = resolveComponentStateAdapter('mate.host-reviews-modal', {
     componentId,
     states: { data: 'maximum-supported', interactions: 'default', system: 'online' },
@@ -14833,7 +14833,7 @@ test('mate host reviews adapter maps query outcomes, pressure inventories, and c
 });
 
 test('mate detail reviews adapter maps permissions, query outcomes, pressure, and controls fail closed', () => {
-  const componentId = 'src/components/MateDetailReviewsSection.tsx#MateDetailReviewsSection';
+  const componentId = 'src/components/mate/MateDetailReviewsSection.tsx#MateDetailReviewsSection';
   const maximum = resolveComponentStateAdapter('mate.detail-reviews-section', {
     componentId,
     states: {
@@ -14933,7 +14933,7 @@ test('mate detail reviews adapter maps permissions, query outcomes, pressure, an
 });
 
 test('mate detail seat view adapter maps count bounds, content pressure, themes, and both controls fail closed', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailSeatViewBlock';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailSeatViewBlock';
   const maximum = resolveComponentStateAdapter('mate.detail-seat-view', {
     componentId,
     states: { data: 'maximum-supported', interactions: 'default' },
@@ -14981,7 +14981,7 @@ test('mate detail seat view adapter maps count bounds, content pressure, themes,
 });
 
 test('mate detail host adapter maps sparse identity, profile failures, metric bounds, themes, and both controls fail closed', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailHostBlock';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailHostBlock';
   const maximum = resolveComponentStateAdapter('mate.detail-host-block', {
     componentId,
     states: { data: 'maximum-supported', interactions: 'default' },
@@ -15043,7 +15043,7 @@ test('mate detail host adapter maps sparse identity, profile failures, metric bo
 });
 
 test('mate detail intro adapter maps optional copy, verification, content pressure, bounded tags, and themes fail closed', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailIntroBlock';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailIntroBlock';
   const empty = resolveComponentStateAdapter('mate.detail-intro-block', {
     componentId,
     states: { data: 'empty' },
@@ -15087,7 +15087,7 @@ test('mate detail intro adapter maps optional copy, verification, content pressu
 });
 
 test('mate detail review adapter maps empty, rating bounds, pressure, maximum inventory, optional action, and themes fail closed', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailReviewBlock';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailReviewBlock';
   const maximum = resolveComponentStateAdapter('mate.detail-review-block', {
     componentId,
     states: { data: 'maximum-supported', interactions: 'default' },
@@ -15155,7 +15155,7 @@ test('mate detail review adapter maps empty, rating bounds, pressure, maximum in
 });
 
 test('mate detail reference card adapter maps empty and content pressure with both themes fail closed', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailReferenceCard';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailReferenceCard';
   const empty = resolveComponentStateAdapter('mate.detail-reference-card', {
     componentId,
     states: { data: 'empty' },
@@ -15183,7 +15183,7 @@ test('mate detail reference card adapter maps empty and content pressure with bo
 });
 
 test('mate detail hero adapter maps date and matchup pressure, layouts, favorite state, themes, and toggle interactions fail closed', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailHeroBlock';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailHeroBlock';
   const pressure = resolveComponentStateAdapter('mate.detail-hero-block', {
     componentId,
     states: { data: 'unbroken-token', interactions: 'default' },
@@ -15238,7 +15238,7 @@ test('mate detail hero adapter maps date and matchup pressure, layouts, favorite
 });
 
 test('mate detail participation adapter maps capacity, roster, status, and theme pressure fail closed', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailParticipationBlock';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailParticipationBlock';
   const maximum = resolveComponentStateAdapter('mate.detail-participation-block', {
     componentId,
     states: { data: 'maximum-supported' },
@@ -15286,7 +15286,7 @@ test('mate detail participation adapter maps capacity, roster, status, and theme
 });
 
 test('mate detail price adapter maps missing, deposit, sale, maximum currency, and themes fail closed', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailPriceBox';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailPriceBox';
   const maximum = resolveComponentStateAdapter('mate.detail-price-box', {
     componentId,
     states: { data: 'maximum-supported' },
@@ -15326,7 +15326,7 @@ test('mate detail price adapter maps missing, deposit, sale, maximum currency, a
 });
 
 test('mate detail QR hint adapter maps locked and available permissions with interactions fail closed', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailQrHint';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailQrHint';
   const locked = resolveComponentStateAdapter('mate.detail-qr-hint', {
     componentId,
     states: { permissions: 'locked', interactions: 'default' },
@@ -15365,7 +15365,7 @@ test('mate detail QR hint adapter maps locked and available permissions with int
 });
 
 test('mate create field label adapter maps copy, semantics, emphasis, requirement, and theme fail closed', () => {
-  const componentId = 'src/components/MateCreatePrimitives.tsx#FieldLabel';
+  const componentId = 'src/components/mate/MateCreatePrimitives.tsx#FieldLabel';
   const required = resolveComponentStateAdapter('mate.create-field-label', {
     componentId,
     states: { data: 'long-korean' },
@@ -15415,7 +15415,7 @@ test('mate create field label adapter maps copy, semantics, emphasis, requiremen
 });
 
 test('mate create seat pricing adapter maps copy, numeric boundaries, controls, and interactions fail closed', () => {
-  const componentId = 'src/components/MateCreateSeatPricingFields.tsx#MateCreateSeatPricingFields';
+  const componentId = 'src/components/mate/MateCreateSeatPricingFields.tsx#MateCreateSeatPricingFields';
   const maximum = resolveComponentStateAdapter('mate.create-seat-pricing', {
     componentId,
     states: { data: 'unbroken-token', interactions: 'default' },
@@ -15489,7 +15489,7 @@ test('mate create seat pricing adapter maps copy, numeric boundaries, controls, 
 });
 
 test('mate create seat selection adapter maps inventories, pressure boundaries, selections, and interactions fail closed', () => {
-  const componentId = 'src/components/MateCreateSeatSelectionFields.tsx#MateCreateSeatSelectionFields';
+  const componentId = 'src/components/mate/MateCreateSeatSelectionFields.tsx#MateCreateSeatSelectionFields';
   const pressure = resolveComponentStateAdapter('mate.create-seat-selection', {
     componentId,
     states: { data: 'unbroken-token', interactions: 'default' },
@@ -15576,7 +15576,7 @@ test('mate create seat selection adapter maps inventories, pressure boundaries, 
 });
 
 test('mate create seat step adapter composes every lazy boundary and pressure fixture fail closed', () => {
-  const componentId = 'src/components/MateCreateSeatStep.tsx#MateCreateSeatStep';
+  const componentId = 'src/components/mate/MateCreateSeatStep.tsx#MateCreateSeatStep';
   const selectionFallback = resolveComponentStateAdapter('mate.create-seat-step', {
     componentId,
     states: { data: 'long-korean', interactions: 'default' },
@@ -15657,7 +15657,7 @@ test('mate create seat step adapter composes every lazy boundary and pressure fi
 });
 
 test('mate create ticket step adapter covers retained-file pressure, scanner states, and interaction targets fail closed', () => {
-  const componentId = 'src/components/MateCreateTicketStep.tsx#MateCreateTicketStep';
+  const componentId = 'src/components/mate/MateCreateTicketStep.tsx#MateCreateTicketStep';
   const scanFailure = resolveComponentStateAdapter('mate.create-ticket-step', {
     componentId,
     states: { data: 'unbroken-token', interactions: 'default' },
@@ -15722,7 +15722,7 @@ test('mate create ticket step adapter covers retained-file pressure, scanner sta
 });
 
 test('mate date rail adapter covers density, selection boundaries, expansion, and interactions fail closed', () => {
-  const componentId = 'src/components/MateDateRailFilter.tsx#MateDateRailFilter';
+  const componentId = 'src/components/mate/MateDateRailFilter.tsx#MateDateRailFilter';
   const hiddenSelection = resolveComponentStateAdapter('mate.date-rail-filter', {
     componentId,
     states: { data: 'maximum-supported', interactions: 'default' },
@@ -15836,8 +15836,8 @@ test('registered-loading-state-scenarios', async () => {
 });
 
 test('global error root and content adapters fail closed outside the exact static matrix', async () => {
-  const rootComponentId = 'src/components/GlobalErrorDialog.tsx#GlobalErrorDialog';
-  const contentComponentId = 'src/components/GlobalErrorDialogContent.tsx#GlobalErrorDialogContent';
+  const rootComponentId = 'src/components/common/GlobalErrorDialog.tsx#GlobalErrorDialog';
+  const contentComponentId = 'src/components/common/GlobalErrorDialogContent.tsx#GlobalErrorDialogContent';
   const root = resolveComponentStateAdapter('global-error.root', {
     componentId: rootComponentId,
     states: { data: 'long-korean' },

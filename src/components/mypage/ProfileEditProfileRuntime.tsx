@@ -13,13 +13,13 @@ import {
   AlertDescription,
   AlertTitle,
 } from '../ui/alert';
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import PlainDialog from '../ui/plain-dialog';
 import { FRANCHISE_TEAM_IDS, TEAM_DATA } from '../../constants/teams';
 import type { NicknameCheckState } from '../../types/profile';
 
 const TEAM_TEST_HINT = '구단 테스트로 나에게 맞는 응원스타일을 확인해 보세요.';
-const LazyTeamRecommendationTest = lazy(() => import('../TeamRecommendationTest'));
+const LazyTeamRecommendationTest = lazy(() => import('../common/TeamRecommendationTest'));
 
 const getNicknameTextStyle = (state: NicknameCheckState): CSSProperties => {
   switch (state) {
@@ -139,7 +139,7 @@ export default function ProfileEditProfileRuntime({
           <Alert variant="destructive" className="animate-in fade-in">
             <MyPageAlertCircleIcon className="h-4 w-4" />
             <AlertTitle>입력값을 확인해주세요</AlertTitle>
-            <AlertDescription>필드 아래 오류 메시지를 수정한 뒤 저장해 주세요.</AlertDescription>
+            <AlertDescription>표시된 항목을 고친 뒤 저장해주세요.</AlertDescription>
           </Alert>
         )}
 
@@ -323,7 +323,7 @@ export default function ProfileEditProfileRuntime({
                     </div>
                   </div>
                   <p className="text-body text-muted-foreground">
-                    앱처럼 빠르게 열어서 응원구단을 선택할 수 있습니다. {TEAM_TEST_HINT}
+                    {TEAM_TEST_HINT}
                   </p>
                 </div>
               )}

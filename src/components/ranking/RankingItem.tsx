@@ -7,7 +7,7 @@ import {
   RankingCloseIcon,
   RankingGripVerticalIcon,
 } from './RankingPredictionIcons';
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import { RankingItemProps } from '../../types/ranking';
 import { PLAYOFF_TEAMS } from '../../constants/ranking';
 

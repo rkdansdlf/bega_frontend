@@ -110,7 +110,7 @@ describe('Mate check-in synthetic QR host and completed states', () => {
                     control('mate-check-in-error-list');
                     visit(`/mate/${party.id}/checkin?sessionId=synthetic-qr-99241`);
                     cy.contains('[data-testid="mate-check-in-pill"]', '호스트 모드').should('be.visible');
-                    cy.contains('h2', 'QR 세션이 연결된 체크인').should('be.visible');
+                    cy.contains('h2', 'QR 코드로 체크인').should('be.visible');
                     cy.get('[data-testid="mate-check-in-progress-bar"]').should('have.attr', 'aria-valuenow', '50');
                     cy.get('[data-testid="mate-check-in-roster"]').should('contain.text', partner.userName);
                     snapshot('host-qr-ready');

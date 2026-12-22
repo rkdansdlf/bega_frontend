@@ -17,5 +17,5 @@ The 2026-05-11 operator block-range review maps K7 to numbered blocks `107~111` 
 3. Provide each separate aggregate polygon as points in the `2200x1159` official image coordinate system only when a new aggregate hit area is required.
 4. Include `officialBlocks`, `side`, `fanRole`, `labelX`, `labelY`, and `shortLabel`.
 4. Add the verified data to `src/data/gwangjuSeatData.ts`.
-5. Run `node --import tsx --test src/data/gwangjuSeatData.test.ts src/components/StadiumGuideRuntimeSeatMaps.test.ts`.
+5. Run `node --import tsx --test src/data/gwangjuSeatData.test.ts src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts`.
 6. Run `npm run qa:stadium:gwangju:mobile` and verify both mobile 390 and desktop 1440 pass.

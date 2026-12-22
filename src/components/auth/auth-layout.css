@@ -150,6 +150,12 @@
   overflow-wrap: anywhere;
 }
 
+/* Korean copy breaks between words; anywhere above still splits a word wider than the line. */
+.auth-description,
+.auth-status-panel {
+  word-break: keep-all;
+}
+
 .auth-field-group > *,
 .auth-action-group > * {
   min-width: 0;
@@ -204,7 +210,6 @@
 
 .oauth-email-confirm-header .auth-description {
   text-wrap: balance;
-  word-break: keep-all;
 }
 
 .auth-field-group {
@@ -224,7 +229,7 @@
   gap: var(--space-16);
   border-radius: calc(var(--radius-base) + 0.25rem);
   border: 1px solid transparent;
-  padding: 1rem 1.125rem;
+  padding: 1rem clamp(12px, 4vw, 18px);
 }
 
 .auth-status-panel-default {
@@ -436,12 +441,19 @@
 }
 
 @media (max-width: 639px) {
+  /* Side padding stays in px on phones: rem values double at 200% text and leave too little
+     width for one Korean word. Same size as before at the default 16px root. */
+  .auth-shell {
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-left: max(16px, env(safe-area-inset-left));
+  }
+
   .oauth-email-confirm-header {
     padding-top: calc(var(--space-24) + 2.75rem);
   }
 
   .auth-form-panel {
-    padding: clamp(0.75rem, 5vw, 1rem);
+    padding: clamp(12px, 5vw, 16px);
   }
 
   .auth-action-group > button,

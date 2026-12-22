@@ -16,12 +16,12 @@ on:
       - "src/api/authPublic.test.ts"
       - "src/api/publicClient.ts"
       - "src/components/auth/AuthLayout.tsx"
-      - "src/components/AppRoutes.tsx"
-      - "src/components/Login.tsx"
-      - "src/components/SignUp.tsx"
-      - "src/components/PasswordReset.tsx"
-      - "src/components/PasswordResetConfirm.tsx"
-      - "src/components/AccountDeletionRecovery.tsx"
+      - "src/pages/AppRoutes.tsx"
+      - "src/components/auth/Login.tsx"
+      - "src/components/auth/SignUp.tsx"
+      - "src/components/auth/PasswordReset.tsx"
+      - "src/components/auth/PasswordResetConfirm.tsx"
+      - "src/components/auth/AccountDeletionRecovery.tsx"
       - "src/components/ui/auth-primitives.tsx"
       - "src/components/ui/button.tsx"
       - "src/components/ui/input.tsx"
@@ -51,14 +51,14 @@ on:
       - "scripts/visual-qa-harness-smoke.test.ts"
       - "scripts/test-e2e.mjs"
       - "src/assets/landing/**"
-      - "src/components/Landing.tsx"
-      - "src/components/ThemeToggleButton.tsx"
-      - "src/components/ViewportDeferred.tsx"
+      - "src/components/landing/Landing.tsx"
+      - "src/components/common/ThemeToggleButton.tsx"
+      - "src/components/common/ViewportDeferred.tsx"
       - "src/components/common/OptimizedImage.tsx"
       - "src/components/icons/FirstLoadIcons.tsx"
       - "src/components/ui/card.tsx"
       - "src/hooks/useLandingScroll.ts"
-      - "src/components/StadiumGuide.tsx"
+      - "src/components/stadium/StadiumGuide.tsx"
       - "src/hooks/useStadiumGuide.ts"
       - "src/hooks/useKakaoMap.ts"
       - "src/utils/kakaoMap.ts"
@@ -139,7 +139,7 @@ jobs:
           fi
           git fetch --no-tags --prune --depth=1 origin "${BASE_SHA}" "${HEAD_SHA}" || true
           CHANGED_FILES="$(git diff --name-only "${BASE_SHA}" "${HEAD_SHA}")"
-          if grep -qE '^(cypress/e2e/chatbot(-mobile-dock|-modal-a11y|-session-isolation)?\.cy\.ts|cypress/support/|cypress\.config\.ts|scripts/(test-e2e|qa-presets)\.mjs|src/components/ChatBot|src/components/chatbot/|src/components/AuthenticatedLayoutChrome\.tsx|src/hooks/useChatBot|src/api/(sse|stream)\.ts|\.github/workflows/(frontend-ui-qa|_frontend-node-suite)\.yml|src/api/chatbot\.ts|src/api/aiStream[^/]*\.ts|src/api/generated/aiStreamV2\.ts|src/utils/chatbot[^/]*\.ts|src/types/chatbot\.ts|src/mock/chatbot[^/]*\.ts|contracts/ai-stream-v2\.[^/]*|package\.json$)' <<< "${CHANGED_FILES}"; then
+          if grep -qE '^(cypress/e2e/chatbot(-mobile-dock|-modal-a11y|-session-isolation)?\.cy\.ts|cypress/support/|cypress\.config\.ts|scripts/(test-e2e|qa-presets)\.mjs|src/components/ChatBot|src/components/chatbot/|src/components/layout/AuthenticatedLayoutChrome\.tsx|src/hooks/useChatBot|src/api/(sse|stream)\.ts|\.github/workflows/(frontend-ui-qa|_frontend-node-suite)\.yml|src/api/chatbot\.ts|src/api/aiStream[^/]*\.ts|src/api/generated/aiStreamV2\.ts|src/utils/chatbot[^/]*\.ts|src/types/chatbot\.ts|src/mock/chatbot[^/]*\.ts|contracts/ai-stream-v2\.[^/]*|package\.json$)' <<< "${CHANGED_FILES}"; then
             echo "chatbot_changed=true" >> "${GITHUB_OUTPUT}"
           else
             echo "chatbot_changed=false" >> "${GITHUB_OUTPUT}"
@@ -273,10 +273,13 @@ jobs:
         VITE_GOOGLE_SITE_VERIFICATION=ciGoogleVerificationToken2026
         VITE_NAVER_SITE_VERIFICATION=ciNaverVerificationToken2026
         VITE_KAKAO_MAP_KEY=ciKakaoMapKey
-      run_script: npm run test:e2e:rescue -- --spec cypress/e2e/navbar-responsive.cy.ts,cypress/e2e/qa-notice-responsive.cy.ts
+      # Both specs measure text-fit at 200% root text, so they run in cypress/included with the app
+      # font mounted (real Korean glyph widths); see the script header.
+      run_script: scripts/ci-cypress-included.sh 5176 cypress/e2e/navbar-responsive.cy.ts,cypress/e2e/qa-notice-responsive.cy.ts
       summary_script: |
         echo "### Frontend Navbar E2E Guard" >> "${GITHUB_STEP_SUMMARY}"
         echo "- Cypress specs: cypress/e2e/navbar-responsive.cy.ts, cypress/e2e/qa-notice-responsive.cy.ts" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Electron in cypress/included with Pretendard mounted (real Korean glyph widths)" >> "${GITHUB_STEP_SUMMARY}"
       artifact_name: frontend-navbar-e2e-artifacts
       artifact_paths: |
         cypress/screenshots/**
@@ -338,6 +341,37 @@ jobs:
         echo "- Dev server: home-secondary-responsive" >> "${GITHUB_STEP_SUMMARY}"
         echo "- Production preview: home-guest-states-design" >> "${GITHUB_STEP_SUMMARY}"
       artifact_name: frontend-responsive-e2e-artifacts
+      artifact_paths: |
+        cypress/screenshots/**
+
+  recovered-e2e:
+    # Specs recovered from outside CI (docs/design-integrity-escape-analysis.md §13).
+    needs: detect-changes
+    uses: ./.github/workflows/_frontend-node-suite.yml
+    permissions:
+      contents: read
+    with:
+      timeout_minutes: 40
+      env_exports: |
+        VITE_API_BASE_URL=/api
+        VITE_MATE_REQUIRE_SOCIAL_VERIFICATION=false
+        VITE_GOOGLE_SITE_VERIFICATION=ciGoogleVerificationToken2026
+        VITE_NAVER_SITE_VERIFICATION=ciNaverVerificationToken2026
+        VITE_KAKAO_MAP_KEY=ciKakaoMapKey
+      # No VITE_GA4_MEASUREMENT_ID: admin-ai-eval-cases-design allows the web font as the only external request.
+      # The dev server sends client error reports only with the reporting flag, which account-recovery-token-privacy checks.
+      run_script: |
+        VITE_SITE_URL=http://127.0.0.1:5176 \
+          scripts/ci-cypress-included.sh 5176 cypress/e2e/login-cta-redirect.cy.ts,cypress/e2e/auth-signup-availability.cy.ts,cypress/e2e/auth-signup-policy-consent.cy.ts,cypress/e2e/home-calendar.cy.ts,cypress/e2e/home-scoped-navigation.cy.ts,cypress/e2e/home-auth-navigation.cy.ts,cypress/e2e/leaderboard.cy.ts,cypress/e2e/leaderboard-error-word-wrap.cy.ts,cypress/e2e/notification.cy.ts,cypress/e2e/footer-responsive-layout.cy.ts,cypress/e2e/account-read-override.cy.ts
+        VITE_SITE_URL=http://127.0.0.1:5178 VITE_CLIENT_ERROR_REPORTING_ENABLED=true \
+          scripts/ci-cypress-included.sh 5178 cypress/e2e/account-recovery-token-privacy.cy.ts
+        VITE_SITE_URL=http://127.0.0.1:4176 CYPRESS_APP_SERVER=preview \
+          scripts/ci-cypress-included.sh 4176 cypress/e2e/account-recovery-read-design.cy.ts,cypress/e2e/admin-ai-health-summary-regression.cy.ts,cypress/e2e/admin-ai-artifacts-design.cy.ts,cypress/e2e/admin-ai-presets-design.cy.ts,cypress/e2e/admin-ai-eval-cases-design.cy.ts,cypress/e2e/admin-ai-read-states-design.cy.ts
+      summary_script: |
+        echo "### Recovered E2E" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Dev server: login-cta-redirect, auth-signup-availability, auth-signup-policy-consent, home-calendar, home-scoped-navigation, home-auth-navigation, leaderboard, leaderboard-error-word-wrap, notification, footer-responsive-layout, account-read-override, account-recovery-token-privacy" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Production build: account-recovery-read-design, admin-ai-health-summary-regression, admin-ai-artifacts-design, admin-ai-presets-design, admin-ai-eval-cases-design, admin-ai-read-states-design" >> "${GITHUB_STEP_SUMMARY}"
+      artifact_name: frontend-recovered-e2e-artifacts
       artifact_paths: |
         cypress/screenshots/**
 

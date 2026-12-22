@@ -17,7 +17,7 @@ import { getApiErrorMessage } from '../../utils/errorUtils';
 import { useAuthAccessActions } from '../../store/authStore';
 import { PRIVATE_QUERY_KEYS } from '../../utils/privateQueryKeys';
 import { useViewerQueryScope } from '../../hooks/useViewerQueryScope';
-import VerificationRequiredDialog from '../VerificationRequiredDialog';
+import VerificationRequiredDialog from '../common/VerificationRequiredDialog';
 import { Button } from '../ui/button';
 import MyPageSeasonEmptyState from './MyPageSeasonEmptyState';
 import AccountSettingsReadError from './AccountSettingsReadError';
@@ -395,7 +395,7 @@ export default function AccountSettingsSecurityRuntime({
                 disabled={visualQaStateOverride?.isDeleteOtherSessionsPending ?? deleteOtherSessionsMutation.isPending}
                 onClick={handleDeleteOtherSessions}
               >
-                {deleteOtherSessionsMutation.isPending ? '세션 정리 중...' : '다른 기기에서 로그아웃'}
+                {deleteOtherSessionsMutation.isPending ? '로그아웃 중...' : '다른 기기에서 로그아웃'}
               </Button>
             )}
           </div>

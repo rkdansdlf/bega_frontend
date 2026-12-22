@@ -89,7 +89,7 @@ export function TicketUploadModal({
         try {
             const data = await analyzeTicketFile(file);
             setTicketData(data);
-            toast.success('티켓 분석이 완료되었습니다!');
+            toast.success('티켓 정보를 불러왔습니다.');
             if (onTicketAnalyzed) {
                 onTicketAnalyzed(data);
             }
