@@ -9,7 +9,6 @@ import {
     FilterIcon,
     RefreshIcon,
     SearchIcon,
-    SparklesIcon,
     TrendingUpIcon,
     XIcon,
 } from '../icons/OffseasonIcons';
@@ -272,19 +271,18 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                       className="group inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-2xl text-zinc-500 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-white dark:hover:text-primary"
                       data-testid="offseason-list-back"
                     >
-                        <div className="rounded-2xl border border-zinc-200 bg-white p-2.5 shadow-sm transition-all group-hover:-translate-x-1 group-hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
+                        <div className="rounded-2xl border border-zinc-200 bg-white p-2.5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
                             <ChevronLeftIcon className="h-5 w-5" />
                         </div>
                         <span className="font-bold tracking-tight">스토브리그 홈으로</span>
                     </button>
                 </div>
 
-                <section className="relative overflow-hidden break-keep rounded-32 border border-emerald-200/70 bg-[#173b34] shadow-[0_24px_80px_-32px_rgba(16,37,32,0.9)] dark:border-emerald-950/40 dark:bg-[#173b34]">
+                <section className="relative overflow-hidden break-keep rounded-32 border border-emerald-200/70 bg-[#173b34] shadow-sm dark:border-emerald-950/40 dark:bg-[#173b34]">
                     <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-[0.08]" />
                     <div className="relative grid gap-6 px-[16px] py-6 sm:px-6 md:px-8 md:py-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
                         <div className="space-y-4">
                             <div className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/[0.08] px-3 py-1.5">
-                                <SparklesIcon className="h-3.5 w-3.5 text-yellow-300" />
                                 <span className="min-w-0 break-words text-caption font-black text-yellow-200 [overflow-wrap:anywhere]">FA·트레이드 기록</span>
                             </div>
                             <div className="space-y-3">
@@ -319,9 +317,9 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                             ].map((stat) => (
                                 <div
                                     key={stat.label}
-                                    className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.08] p-[12px] backdrop-blur-sm sm:p-4"
+                                    className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.08] p-[12px] sm:p-4"
                                 >
-                                <p className="break-keep text-caption font-black uppercase tracking-[0.18em] text-emerald-100/85 [overflow-wrap:anywhere]">{stat.label}</p>
+                                <p className="break-keep text-caption font-black text-emerald-100/85 [overflow-wrap:anywhere]">{stat.label}</p>
                                     <p className={`mt-2 text-3xl font-black tracking-tight ${stat.accent}`}>{stat.value}</p>
                                 </div>
                             ))}
@@ -331,7 +329,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
 
                 <Card className="z-30 overflow-hidden rounded-3xl border border-zinc-200/80 bg-white/95 shadow-lg backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/95 lg:sticky lg:top-4">
                     <div className="space-y-4 p-4 md:p-5">
-                        <div className="flex items-center gap-2 text-caption font-bold uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">
+                        <div className="flex items-center gap-2 text-caption font-bold text-zinc-500 dark:text-zinc-400">
                             <FilterIcon className="h-4 w-4" />
                             탐색 도구
                         </div>

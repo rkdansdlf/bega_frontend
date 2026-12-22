@@ -44,7 +44,7 @@ describe('Offseason list selected finding captures', () => {
                 cy.get('[data-testid="offseason-list-content-runtime"]').then(($root) => $root[0].scrollIntoView({ block: 'start', behavior: 'instant' }));
                 cy.get('[data-testid="offseason-insights-panel"]').should('exist');
                 capture('team-summary', cy.contains('[data-testid="offseason-insights-panel"] p', /^현재 조건 기준 이동 건수$/).parent().parent());
-                capture('headlines', cy.contains('[data-testid="offseason-insights-panel"] p', /^Headlines$/).parent().parent());
+                capture('headlines', cy.contains('[data-testid="offseason-insights-panel"] p', /^지금 볼 만한 이동$/).parent().parent());
                 cy.then(() => cy.writeFile(`${Cypress.config('screenshotsFolder')}/offseason-finding-${width}-${font}-${theme}.json`, { width, font, theme, metrics }));
             });
         }
