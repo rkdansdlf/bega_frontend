@@ -20,32 +20,32 @@ import type { CheerPost, Comment as CheerComment, EmbeddedPost, LinkedContent } 
 import type { SeatViewPhoto } from '../api/diary';
 import type { SeatViewPhotosVisualQaStateOverride } from '../hooks/useSeatViewPhotos';
 import type { CoachAnalyzeResponse, CoachRiskItem } from '../api/coach';
-import type { CheerCommunityPulseVisualQaStateOverride } from '../components/CheerCommunityPulse';
-import type { CheerComposerRuntimeVisualQaStateOverride } from '../components/CheerComposerRuntime';
-import type { CheerHotVisualQaStateOverride } from '../components/CheerHot';
-import type { CheerSidebarPanelsVisualQaStateOverride } from '../components/CheerSidebarPanels';
-import type { CheerFeedRuntimeContentVisualQaStateOverride } from '../components/CheerFeedRuntimeContent';
-import type { CheerLivePanelVisualQaStateOverride } from '../components/CheerLivePanel';
-import type { CheerCardInteractionsRuntimeVisualQaStateOverride } from '../components/CheerCardInteractionsRuntime';
-import type { CheerBookmarksVisualQaStateOverride } from '../components/CheerBookmarks';
-import type { CheerBookmarksPageProps } from '../components/CheerBookmarksPage';
+import type { CheerCommunityPulseVisualQaStateOverride } from '../components/cheer/CheerCommunityPulse';
+import type { CheerComposerRuntimeVisualQaStateOverride } from '../components/cheer/CheerComposerRuntime';
+import type { CheerHotVisualQaStateOverride } from '../components/cheer/CheerHot';
+import type { CheerSidebarPanelsVisualQaStateOverride } from '../components/cheer/CheerSidebarPanels';
+import type { CheerFeedRuntimeContentVisualQaStateOverride } from '../components/cheer/CheerFeedRuntimeContent';
+import type { CheerLivePanelVisualQaStateOverride } from '../components/cheer/CheerLivePanel';
+import type { CheerCardInteractionsRuntimeVisualQaStateOverride } from '../components/cheer/CheerCardInteractionsRuntime';
+import type { CheerBookmarksVisualQaStateOverride } from '../components/cheer/CheerBookmarks';
+import type { CheerBookmarksPageProps } from '../pages/CheerBookmarksPage';
 import { useConfirmDialog } from '../components/contexts/confirmDialogCore';
 import { useErrorModal } from '../components/contexts/ErrorModalContext';
 import type { ConfirmOptions } from '../components/contexts/confirmDialogCore';
-import type { CheerDetailArticleRuntimeProps } from '../components/CheerDetailArticleRuntime';
+import type { CheerDetailArticleRuntimeProps } from '../components/cheer/CheerDetailArticleRuntime';
 import type {
   CheerDetailContentProps,
   CheerDetailContentVisualQaStateOverride,
-} from '../components/CheerDetailContent';
-import type { CheerDetailVisualQaStateOverride } from '../components/CheerDetail';
-import type { CheerEditVisualQaStateOverride } from '../components/CheerEdit';
-import type { CheerRuntimeVisualQaStateOverride } from '../components/CheerRuntime';
+} from '../components/cheer/CheerDetailContent';
+import type { CheerDetailVisualQaStateOverride } from '../components/cheer/CheerDetail';
+import type { CheerEditVisualQaStateOverride } from '../components/cheer/CheerEdit';
+import type { CheerRuntimeVisualQaStateOverride } from '../components/cheer/CheerRuntime';
 import type { DmInboxRuntimeVisualQaStateOverride } from '../components/dm/DmInboxRuntime';
-import type { MateManageContentRuntimeProps } from '../components/MateManageContentRuntime';
-import type { MateManageEditFormState } from '../components/MateManageContentRuntime';
-import type { MateManageEditPanelProps } from '../components/MateManageEditPanel';
-import type { MateManageVisualQaStateOverride } from '../components/MateManage';
-import type { MateMyPartiesPanelVisualQaStateOverride } from '../components/MateMyPartiesPanel';
+import type { MateManageContentRuntimeProps } from '../components/mate/MateManageContentRuntime';
+import type { MateManageEditFormState } from '../components/mate/MateManageContentRuntime';
+import type { MateManageEditPanelProps } from '../components/mate/MateManageEditPanel';
+import type { MateManageVisualQaStateOverride } from '../components/mate/MateManage';
+import type { MateMyPartiesPanelVisualQaStateOverride } from '../components/mate/MateMyPartiesPanel';
 import type { AccountSettingsAdvancedRuntimeProps } from '../components/mypage/AccountSettingsAdvancedRuntime';
 import type { AlertsSectionProps } from '../components/mypage/AlertsSection';
 import type {
@@ -65,26 +65,26 @@ import type {
 import type {
   MateDetailContentRuntimeProps,
   MateDetailContentRuntimeVisualQaStateOverride,
-} from '../components/MateDetailContentRuntime';
-import type { MateDetailRuntimeVisualQaStateOverride } from '../components/MateDetailRuntime';
+} from '../components/mate/MateDetailContentRuntime';
+import type { MateDetailRuntimeVisualQaStateOverride } from '../components/mate/MateDetailRuntime';
 import type {
   MateListControlsRuntimeController,
   MateListControlsRuntimeProps,
-} from '../components/MateListControlsRuntime';
+} from '../components/mate/MateListControlsRuntime';
 import type {
   CheerDetailCommentsPanelProps,
   CheerDetailCommentsPanelVisualQaStateOverride,
-} from '../components/CheerDetailCommentsPanel';
+} from '../components/cheer/CheerDetailCommentsPanel';
 import type {
   CheerWriteModalProps,
   CheerWriteModalVisualQaStateOverride,
   CheerWritePayload,
-} from '../components/CheerWriteModal';
-import type { CommentModalProps, CommentModalVisualQaStateOverride } from '../components/CommentModal';
-import type { QuoteRepostEditorVisualQaStateOverride } from '../components/QuoteRepostEditor';
-import type { ReportModalVisualQaStateOverride } from '../components/ReportModal';
-import type { MateDetailQrRuntimeVisualQaStateOverride } from '../components/MateDetailQrRuntime';
-import type { MateDetailInfoSectionsVisualQaStateOverride } from '../components/MateDetailInfoSections';
+} from '../components/cheer/CheerWriteModal';
+import type { CommentModalProps, CommentModalVisualQaStateOverride } from '../components/cheer/CommentModal';
+import type { QuoteRepostEditorVisualQaStateOverride } from '../components/cheer/QuoteRepostEditor';
+import type { ReportModalVisualQaStateOverride } from '../components/common/ReportModal';
+import type { MateDetailQrRuntimeVisualQaStateOverride } from '../components/mate/MateDetailQrRuntime';
+import type { MateDetailInfoSectionsVisualQaStateOverride } from '../components/mate/MateDetailInfoSections';
 import type { LeaderboardEntry } from '../api/leaderboard';
 import { AdminCoachAutoBriefOpsPanel } from '../components/admin/AdminCoachAutoBriefOpsPanel';
 import type AdminDeletePlaceDialogContentComponent from '../components/admin/AdminDeletePlaceDialogContent';
@@ -101,12 +101,12 @@ import type OffseasonMovementAdminResultsRuntimeComponent from '../components/ad
 import type { MatesAdminPanel as MatesAdminPanelComponent } from '../components/admin/MatesAdminPanel';
 import type { PostsAdminPanel as PostsAdminPanelComponent } from '../components/admin/PostsAdminPanel';
 import type { UsersAdminPanel as UsersAdminPanelComponent } from '../components/admin/UsersAdminPanel';
-import type GlobalErrorDialogContentComponent from '../components/GlobalErrorDialogContent';
+import type GlobalErrorDialogContentComponent from '../components/common/GlobalErrorDialogContent';
 import { GameCardSkeleton } from '../components/home/GameCardSkeleton';
 import {
   StadiumSeatMapErrorBoundary,
   StadiumSeatMapErrorFallback,
-} from '../components/StadiumSeatMapStates';
+} from '../components/stadium/StadiumSeatMapStates';
 import { MyPageTicketIcon } from '../components/mypage/MyPageFlowIcons';
 import PredictionMatchTabEmptyState from '../components/prediction/PredictionMatchTabEmptyState';
 import { getViewerQueryScope } from '../utils/viewerQueryScope';
@@ -132,24 +132,24 @@ import {
 import { FRANCHISE_TEAM_IDS } from '../constants/teams';
 import { TEAM_DATA_BASE } from '../constants/teamIdentity';
 import { CHANGWON_BLOCKS } from '../data/changwonSeatData';
-import type { ChangwonSeatMapStateOverride } from '../components/changwon/ChangwonSeatMap';
+import type { ChangwonSeatMapStateOverride } from '../components/stadiums/changwon/ChangwonSeatMap';
 import { DAEGU_CANONICAL_BLOCKS } from '../data/daeguCanonicalSeatMap';
-import type { DaeguSeatMapStateOverride } from '../components/daegu/DaeguSeatMap';
+import type { DaeguSeatMapStateOverride } from '../components/stadiums/daegu/DaeguSeatMap';
 import { DAEJEON_BLOCKS } from '../data/daejeonSeatData';
-import type { DaejeonSeatMapStateOverride } from '../components/daejeon/DaejeonSeatMap';
+import type { DaejeonSeatMapStateOverride } from '../components/stadiums/daejeon/DaejeonSeatMap';
 import { GWANGJU_BLOCKS } from '../data/gwangjuSeatData';
-import type { GwangjuSeatMapStateOverride } from '../components/gwangju/GwangjuSeatMap';
+import type { GwangjuSeatMapStateOverride } from '../components/stadiums/gwangju/GwangjuSeatMap';
 import { GOCHEOK_BLOCKS } from '../data/gocheokSeatData';
-import type { GocheokSeatMapStateOverride } from '../components/gocheok/GocheokSeatMap';
+import type { GocheokSeatMapStateOverride } from '../components/stadiums/gocheok/GocheokSeatMap';
 import { INCHEON_BLOCKS } from '../data/incheonSeatData';
-import type { IncheonSeatMapStateOverride } from '../components/incheon/IncheonSeatMap';
+import type { IncheonSeatMapStateOverride } from '../components/stadiums/incheon/IncheonSeatMap';
 import { JAMSIL_BLOCKS } from '../data/jamsilSeatData';
-import type { JamsilSeatMapStateOverride } from '../components/jamsil/JamsilSeatMap';
+import type { JamsilSeatMapStateOverride } from '../components/stadiums/jamsil/JamsilSeatMap';
 import { SAJIK_CANONICAL_BLOCKS } from '../data/sajikCanonicalSeatMap';
 import { SUWON_BLOCKS } from '../data/suwonSeatData';
-import type { SuwonSeatMapStateOverride } from '../components/suwon/SuwonSeatMap';
+import type { SuwonSeatMapStateOverride } from '../components/stadiums/suwon/SuwonSeatMap';
 import type { CategoryType, Place as StadiumPlace, Stadium } from '../types/stadium';
-import type { StadiumGuideRuntimeVisualQaStateOverride } from '../components/StadiumGuideRuntime';
+import type { StadiumGuideRuntimeVisualQaStateOverride } from '../components/stadium/StadiumGuideRuntime';
 import type {
   AdminClientErrorAlertNotification,
   AdminClientErrorDashboard,
@@ -207,7 +207,7 @@ import type { Game as PredictionGame, GameDetail, GameLiveSnapshot, GameRelayEve
 import type { ErrorData } from '../types/error';
 import type { DmInboxRoom } from '../types/dm';
 import type { ViewMode } from '../types/profile';
-import TestError from '../components/TestError';
+import TestError from '../pages/TestError';
 import type {
   ChatFavoriteItem,
   ChatQueueStatus,
@@ -265,7 +265,7 @@ const VisualQaOffseasonMovementAdminResultsRuntime = lazy(() => (
 const VisualQaOffseasonMovementAdminDialogs = lazy(() => (
   import('../components/admin/OffseasonMovementAdminDialogs')
 ));
-const VisualQaGlobalErrorDialogContent = lazy(() => import('../components/GlobalErrorDialogContent'));
+const VisualQaGlobalErrorDialogContent = lazy(() => import('../components/common/GlobalErrorDialogContent'));
 
 const renderVisualQaGlobalErrorLazyChild = (child: ReactNode) => createElement(
   Suspense,
@@ -5371,44 +5371,44 @@ const HOME_GAME_CARD_COMPONENT_ID = 'src/components/home/HomeGameCard.tsx#HomeGa
 const HOME_MATCH_PANEL_COMPONENT_ID = 'src/components/home/HomeMatchPanel.tsx#HomeMatchPanel';
 const HOME_SECONDARY_PANELS_COMPONENT_ID = 'src/components/home/HomeSecondaryPanels.tsx#HomeSecondaryPanels';
 const HOME_SECONDARY_PANELS_CONTAINER_COMPONENT_ID = 'src/components/home/HomeSecondaryPanelsContainer.tsx#HomeSecondaryPanelsContainer';
-const HOME_RUNTIME_COMPONENT_ID = 'src/components/HomeRuntime.tsx#HomeRuntime';
-const HOME_WRAPPER_COMPONENT_ID = 'src/components/Home.tsx#Home';
-const CHEER_WRAPPER_COMPONENT_ID = 'src/components/Cheer.tsx#Cheer';
-const CHEER_RUNTIME_COMPONENT_ID = 'src/components/CheerRuntime.tsx#CheerRuntime';
-const CHEER_DETAIL_COMPONENT_ID = 'src/components/CheerDetail.tsx#CheerDetail';
-const CHEER_DETAIL_PAGE_COMPONENT_ID = 'src/components/CheerDetailPage.tsx#CheerDetailPage';
-const CHEER_EDIT_COMPONENT_ID = 'src/components/CheerEdit.tsx#CheerEdit';
-const CHEER_EDIT_PAGE_COMPONENT_ID = 'src/components/CheerEditPage.tsx#CheerEditPage';
-const DM_PAGE_COMPONENT_ID = 'src/components/DirectMessagePage.tsx#DirectMessagePage';
+const HOME_RUNTIME_COMPONENT_ID = 'src/components/home/HomeRuntime.tsx#HomeRuntime';
+const HOME_WRAPPER_COMPONENT_ID = 'src/components/home/Home.tsx#Home';
+const CHEER_WRAPPER_COMPONENT_ID = 'src/components/cheer/Cheer.tsx#Cheer';
+const CHEER_RUNTIME_COMPONENT_ID = 'src/components/cheer/CheerRuntime.tsx#CheerRuntime';
+const CHEER_DETAIL_COMPONENT_ID = 'src/components/cheer/CheerDetail.tsx#CheerDetail';
+const CHEER_DETAIL_PAGE_COMPONENT_ID = 'src/pages/CheerDetailPage.tsx#CheerDetailPage';
+const CHEER_EDIT_COMPONENT_ID = 'src/components/cheer/CheerEdit.tsx#CheerEdit';
+const CHEER_EDIT_PAGE_COMPONENT_ID = 'src/pages/CheerEditPage.tsx#CheerEditPage';
+const DM_PAGE_COMPONENT_ID = 'src/pages/DirectMessagePage.tsx#DirectMessagePage';
 const DIRECT_MESSAGE_RUNTIME_COMPONENT_ID = 'src/components/dm/DirectMessageRuntime.tsx#DirectMessageRuntime';
-const DM_INBOX_PAGE_COMPONENT_ID = 'src/components/DmInboxPage.tsx#DmInboxPage';
+const DM_INBOX_PAGE_COMPONENT_ID = 'src/pages/DmInboxPage.tsx#DmInboxPage';
 const DM_INBOX_RUNTIME_COMPONENT_ID = 'src/components/dm/DmInboxRuntime.tsx#DmInboxRuntime';
-const MATE_GUIDE_PANEL_COMPONENT_ID = 'src/components/MateGuidePanelRuntime.tsx#MateGuidePanelRuntime';
+const MATE_GUIDE_PANEL_COMPONENT_ID = 'src/components/mate/MateGuidePanelRuntime.tsx#MateGuidePanelRuntime';
 const MY_PAGE_SIDEBAR_MORE_COMPONENT_ID = 'src/components/mypage/MyPageSidebarMoreRuntime.tsx#MyPageSidebarMoreRuntime';
 const MY_PAGE_PROFILE_CARD_COMPONENT_ID = 'src/components/mypage/MyPageProfileCardRuntime.tsx#MyPageProfileCardRuntime';
 const MY_PAGE_SIDEBAR_COMPONENT_ID = 'src/components/mypage/MyPageSidebarRuntime.tsx#MyPageSidebarRuntime';
-const MATE_RESULTS_COMPONENT_ID = 'src/components/MateResultsRuntime.tsx#$default';
-const MATE_MANAGE_APPLICATIONS_COMPONENT_ID = 'src/components/MateManageApplicationsRuntime.tsx#MateManageApplicationsRuntime';
-const MATE_MANAGE_OVERVIEW_COMPONENT_ID = 'src/components/MateManageOverviewRuntime.tsx#MateManageOverviewRuntime';
-const MATE_MANAGE_CONTENT_COMPONENT_ID = 'src/components/MateManageContentRuntime.tsx#MateManageContentRuntime';
-const MATE_MANAGE_EDIT_PANEL_COMPONENT_ID = 'src/components/MateManageEditPanel.tsx#MateManageEditPanel';
-const MATE_MANAGE_COMPONENT_ID = 'src/components/MateManage.tsx#MateManage';
-const MATE_MY_PARTIES_PANEL_COMPONENT_ID = 'src/components/MateMyPartiesPanel.tsx#MateMyPartiesPanel';
+const MATE_RESULTS_COMPONENT_ID = 'src/components/mate/MateResultsRuntime.tsx#$default';
+const MATE_MANAGE_APPLICATIONS_COMPONENT_ID = 'src/components/mate/MateManageApplicationsRuntime.tsx#MateManageApplicationsRuntime';
+const MATE_MANAGE_OVERVIEW_COMPONENT_ID = 'src/components/mate/MateManageOverviewRuntime.tsx#MateManageOverviewRuntime';
+const MATE_MANAGE_CONTENT_COMPONENT_ID = 'src/components/mate/MateManageContentRuntime.tsx#MateManageContentRuntime';
+const MATE_MANAGE_EDIT_PANEL_COMPONENT_ID = 'src/components/mate/MateManageEditPanel.tsx#MateManageEditPanel';
+const MATE_MANAGE_COMPONENT_ID = 'src/components/mate/MateManage.tsx#MateManage';
+const MATE_MY_PARTIES_PANEL_COMPONENT_ID = 'src/components/mate/MateMyPartiesPanel.tsx#MateMyPartiesPanel';
 const ACCOUNT_SETTINGS_ADVANCED_RUNTIME_COMPONENT_ID = 'src/components/mypage/AccountSettingsAdvancedRuntime.tsx#AccountSettingsAdvancedRuntime';
 const ACCOUNT_SETTINGS_SECURITY_RUNTIME_COMPONENT_ID = 'src/components/mypage/AccountSettingsSecurityRuntime.tsx#AccountSettingsSecurityRuntime';
 const ACCOUNT_SETTINGS_SECTION_COMPONENT_ID = 'src/components/mypage/AccountSettingsSection.tsx#AccountSettingsSection';
-const MATE_DETAIL_CONTENT_COMPONENT_ID = 'src/components/MateDetailContentRuntime.tsx#MateDetailContentRuntime';
-const MATE_DETAIL_RUNTIME_COMPONENT_ID = 'src/components/MateDetailRuntime.tsx#MateDetailRuntime';
-const MATE_LIST_CONTROLS_RUNTIME_COMPONENT_ID = 'src/components/MateListControlsRuntime.tsx#MateListControlsRuntime';
-const COACH_BRIEFING_COMPONENT_ID = 'src/components/CoachBriefing.tsx#CoachBriefing';
-const MATE_PAGE_WRAPPER_COMPONENT_ID = 'src/components/MatePage.tsx#MatePage';
-const MYPAGE_WRAPPER_COMPONENT_ID = 'src/components/MyPage.tsx#MyPage';
-const MATE_MANAGE_PAGE_COMPONENT_ID = 'src/components/MateManagePage.tsx#MateManagePage';
-const RANKING_SHARE_PAGE_COMPONENT_ID = 'src/components/RankingPredictionSharePage.tsx#RankingPredictionSharePage';
+const MATE_DETAIL_CONTENT_COMPONENT_ID = 'src/components/mate/MateDetailContentRuntime.tsx#MateDetailContentRuntime';
+const MATE_DETAIL_RUNTIME_COMPONENT_ID = 'src/components/mate/MateDetailRuntime.tsx#MateDetailRuntime';
+const MATE_LIST_CONTROLS_RUNTIME_COMPONENT_ID = 'src/components/mate/MateListControlsRuntime.tsx#MateListControlsRuntime';
+const COACH_BRIEFING_COMPONENT_ID = 'src/components/chatbot/CoachBriefing.tsx#CoachBriefing';
+const MATE_PAGE_WRAPPER_COMPONENT_ID = 'src/pages/MatePage.tsx#MatePage';
+const MYPAGE_WRAPPER_COMPONENT_ID = 'src/pages/MyPage.tsx#MyPage';
+const MATE_MANAGE_PAGE_COMPONENT_ID = 'src/pages/MateManagePage.tsx#MateManagePage';
+const RANKING_SHARE_PAGE_COMPONENT_ID = 'src/pages/RankingPredictionSharePage.tsx#RankingPredictionSharePage';
 const USER_PROFILE_PAGE_COMPONENT_ID = 'src/components/profile/UserProfilePage.tsx#UserProfilePage';
-const PREDICTION_PAGE_COMPONENT_ID = 'src/components/Prediction.tsx#Prediction';
-const PREDICTION_ANIMATED_SECTIONS_COMPONENT_ID = 'src/components/PredictionAnimatedSections.tsx#PredictionAnimatedSections';
-const MATE_PARTY_CARD_COMPONENT_ID = 'src/components/MatePartyCard.tsx#$default';
+const PREDICTION_PAGE_COMPONENT_ID = 'src/components/prediction/Prediction.tsx#Prediction';
+const PREDICTION_ANIMATED_SECTIONS_COMPONENT_ID = 'src/components/prediction/PredictionAnimatedSections.tsx#PredictionAnimatedSections';
+const MATE_PARTY_CARD_COMPONENT_ID = 'src/components/mate/MatePartyCard.tsx#$default';
 const HOME_DEFERRED_SURFACES_COMPONENT_ID = 'src/components/home/HomeDeferredSurfaces.tsx#HomeDeferredSurfaces';
 const HOME_GAME_CARD_INTERACTION_EVENT = 'visual-qa:home-game-card-interaction';
 const HOME_MATCH_PANEL_INTERACTION_EVENT = 'visual-qa:home-match-panel-interaction';
@@ -7677,7 +7677,7 @@ const resolveMateFilterBottomSheetAdapter = (
   };
 
   if (
-    context.componentId !== 'src/components/MateFilterBottomSheet.tsx#MateFilterBottomSheet'
+    context.componentId !== 'src/components/mate/MateFilterBottomSheet.tsx#MateFilterBottomSheet'
     || Object.keys(context.states).sort().join(',') !== 'data,interactions'
     || Object.keys(context.variants).sort().join(',') !== 'favoriteTeam,selection,theme'
   ) {
@@ -8259,8 +8259,8 @@ const resolveHomePullToRefreshAdapter = (
 const resolveCoachAnalysisDialogAdapter = (
   context: ComponentStateAdapterContext,
 ): ComponentStateAdapterResult => {
-  const isDirectRuntime = context.componentId === 'src/components/CoachAnalysisDialogRuntime.tsx#CoachAnalysisDialogRuntime';
-  if (!isDirectRuntime && context.componentId !== 'src/components/CoachAnalysisDialog.tsx#CoachAnalysisDialog') {
+  const isDirectRuntime = context.componentId === 'src/components/chatbot/CoachAnalysisDialogRuntime.tsx#CoachAnalysisDialogRuntime';
+  if (!isDirectRuntime && context.componentId !== 'src/components/chatbot/CoachAnalysisDialog.tsx#CoachAnalysisDialog') {
     throw new Error('coach-analysis.dialog only supports CoachAnalysisDialog and CoachAnalysisDialogRuntime');
   }
   const data = requireStateValueFromMap(context, 'data', {
@@ -9397,7 +9397,7 @@ const resolveConfirmDialogRendererAdapter = (
 
   const adapters: Record<string, ComponentStateAdapter> = {
   'stadium-guide-places': (context) => {
-    if (context.componentId !== 'src/components/StadiumGuidePlacesRuntime.tsx#StadiumGuidePlacesRuntime') {
+    if (context.componentId !== 'src/components/stadium/StadiumGuidePlacesRuntime.tsx#StadiumGuidePlacesRuntime') {
       throw new Error('stadium-guide-places only supports StadiumGuidePlacesRuntime');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions', 'system'].includes(key))) {
@@ -9489,7 +9489,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'stadium-guide-runtime': (context) => {
-    if (context.componentId !== 'src/components/StadiumGuideRuntime.tsx#StadiumGuideRuntime') {
+    if (context.componentId !== 'src/components/stadium/StadiumGuideRuntime.tsx#StadiumGuideRuntime') {
       throw new Error('stadium-guide-runtime only supports StadiumGuideRuntime');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions', 'system'].includes(key))) {
@@ -9587,7 +9587,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'stadium-seat-map-error-boundary': (context) => {
-    if (context.componentId !== 'src/components/StadiumSeatMapStates.tsx#StadiumSeatMapErrorBoundary') {
+    if (context.componentId !== 'src/components/stadium/StadiumSeatMapStates.tsx#StadiumSeatMapErrorBoundary') {
       throw new Error('stadium-seat-map-error-boundary only supports StadiumSeatMapErrorBoundary');
     }
     if (Object.keys(context.states).some((key) => !['data', 'system', 'interactions'].includes(key))) {
@@ -9655,7 +9655,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'stadium.guide': (context) => {
-    if (context.componentId !== 'src/components/StadiumGuide.tsx#StadiumGuide') {
+    if (context.componentId !== 'src/components/stadium/StadiumGuide.tsx#StadiumGuide') {
       throw new Error('stadium.guide only supports StadiumGuide');
     }
     if (Object.keys(context.states).length > 0) {
@@ -10304,7 +10304,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'seat-map-hover-preview': (context) => {
-    if (context.componentId !== 'src/components/SeatMapHoverPreview.tsx#SeatMapHoverPreview') {
+    if (context.componentId !== 'src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview') {
       throw new Error('지원하지 않는 SeatMapHoverPreview component');
     }
     if (Object.keys(context.states).some((axis) => axis !== 'data')
@@ -14529,7 +14529,7 @@ const resolveConfirmDialogRendererAdapter = (
     if (![
       'src/components/chatbot/ChatBotSessionRuntime.tsx#ChatBotSessionRuntime',
       'src/components/chatbot/ChatBotSessionStateRuntime.tsx#ChatBotSessionStateRuntime',
-      'src/components/ChatBotAuthenticatedPanel.tsx#ChatBotAuthenticatedPanel',
+      'src/components/chatbot/ChatBotAuthenticatedPanel.tsx#ChatBotAuthenticatedPanel',
     ].includes(context.componentId)) {
       throw new Error('chatbot.session only supports ChatBotAuthenticatedPanel, ChatBotSessionRuntime, and ChatBotSessionStateRuntime');
     }
@@ -14735,7 +14735,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'chatbot.wrapper': (context) => {
-    if (context.componentId !== 'src/components/ChatBot.tsx#ChatBot') {
+    if (context.componentId !== 'src/components/chatbot/ChatBot.tsx#ChatBot') {
       throw new Error('chatbot.wrapper only supports ChatBot');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -14862,7 +14862,7 @@ const resolveConfirmDialogRendererAdapter = (
   'common.confirm-dialog-renderer': (context) => resolveConfirmDialogRendererAdapter(context),
   'common.error-modal-provider': (context) => resolveErrorModalProviderAdapter(context),
   'cheer.composer-login-prompt': (context) => {
-    if (context.componentId !== 'src/components/CheerComposerLoginPrompt.tsx#CheerComposerLoginPrompt') {
+    if (context.componentId !== 'src/components/cheer/CheerComposerLoginPrompt.tsx#CheerComposerLoginPrompt') {
       throw new Error('cheer.composer-login-prompt only supports CheerComposerLoginPrompt');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -14902,7 +14902,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.composer-runtime': (context) => {
-    if (context.componentId !== 'src/components/CheerComposerRuntime.tsx#CheerComposerRuntime') {
+    if (context.componentId !== 'src/components/cheer/CheerComposerRuntime.tsx#CheerComposerRuntime') {
       throw new Error('cheer.composer-runtime only supports CheerComposerRuntime');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions', 'system'].includes(key))) {
@@ -15021,8 +15021,8 @@ const resolveConfirmDialogRendererAdapter = (
   },
   'cheer.write-modal': (context) => {
     const supportedComponentIds = new Set([
-      'src/components/CheerWriteModal.tsx#CheerWriteModal',
-      'src/components/CheerWriteModal.tsx#CheerWriteModalContent',
+      'src/components/cheer/CheerWriteModal.tsx#CheerWriteModal',
+      'src/components/cheer/CheerWriteModal.tsx#CheerWriteModalContent',
     ]);
     if (!supportedComponentIds.has(context.componentId)) {
       throw new Error('cheer.write-modal only supports CheerWriteModal and CheerWriteModalContent');
@@ -15191,7 +15191,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.comment-modal': (context) => {
-    if (context.componentId !== 'src/components/CommentModal.tsx#CommentModal') {
+    if (context.componentId !== 'src/components/cheer/CommentModal.tsx#CommentModal') {
       throw new Error('cheer.comment-modal only supports CommentModal');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions', 'system'].includes(key))) {
@@ -15427,7 +15427,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.live-event-summary': (context) => {
-    if (context.componentId !== 'src/components/CheerLiveEventSummary.tsx#CheerLiveEventSummary') {
+    if (context.componentId !== 'src/components/cheer/CheerLiveEventSummary.tsx#CheerLiveEventSummary') {
       throw new Error('cheer.live-event-summary only supports CheerLiveEventSummary');
     }
     if (Object.keys(context.states).some((key) => !['data', 'system'].includes(key))) {
@@ -15509,7 +15509,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.live-panel': (context) => {
-    if (context.componentId !== 'src/components/CheerLivePanel.tsx#CheerLivePanel') {
+    if (context.componentId !== 'src/components/cheer/CheerLivePanel.tsx#CheerLivePanel') {
       throw new Error('cheer.live-panel only supports CheerLivePanel');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions', 'system'].includes(key))) {
@@ -15633,7 +15633,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.mobile-bottom-nav': (context) => {
-    if (context.componentId !== 'src/components/CheerMobileBottomNav.tsx#CheerMobileBottomNav') {
+    if (context.componentId !== 'src/components/cheer/CheerMobileBottomNav.tsx#CheerMobileBottomNav') {
       throw new Error('cheer.mobile-bottom-nav only supports CheerMobileBottomNav');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
@@ -15680,7 +15680,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.community-pulse': (context) => {
-    if (context.componentId !== 'src/components/CheerCommunityPulse.tsx#CheerCommunityPulse') {
+    if (context.componentId !== 'src/components/cheer/CheerCommunityPulse.tsx#CheerCommunityPulse') {
       throw new Error('cheer.community-pulse only supports CheerCommunityPulse');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions', 'system'].includes(key))) {
@@ -15761,7 +15761,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.sidebar-panels': (context) => {
-    if (context.componentId !== 'src/components/CheerSidebarPanels.tsx#CheerSidebarPanels') {
+    if (context.componentId !== 'src/components/cheer/CheerSidebarPanels.tsx#CheerSidebarPanels') {
       throw new Error('cheer.sidebar-panels only supports CheerSidebarPanels');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions', 'system'].includes(key))) {
@@ -15902,7 +15902,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.bookmarks-page': (context) => {
-    if (context.componentId !== 'src/components/CheerBookmarksPage.tsx#CheerBookmarksPage') {
+    if (context.componentId !== 'src/pages/CheerBookmarksPage.tsx#CheerBookmarksPage') {
       throw new Error('cheer.bookmarks-page only supports CheerBookmarksPage');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions', 'system'].includes(key))) {
@@ -15930,7 +15930,7 @@ const resolveConfirmDialogRendererAdapter = (
       };
     }
     const child = adapters['cheer.bookmarks']({
-      componentId: 'src/components/CheerBookmarks.tsx#CheerBookmarks',
+      componentId: 'src/components/cheer/CheerBookmarks.tsx#CheerBookmarks',
       states: { data: 'populated', interactions: 'default', system: 'online' },
       variants: { theme },
     });
@@ -15941,7 +15941,7 @@ const resolveConfirmDialogRendererAdapter = (
     return { ...child, props };
   },
   'cheer.bookmarks': (context) => {
-    if (context.componentId !== 'src/components/CheerBookmarks.tsx#CheerBookmarks') {
+    if (context.componentId !== 'src/components/cheer/CheerBookmarks.tsx#CheerBookmarks') {
       throw new Error('cheer.bookmarks only supports CheerBookmarks');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions', 'system'].includes(key))) {
@@ -16035,7 +16035,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.feed-runtime': (context) => {
-    if (context.componentId !== 'src/components/CheerFeedRuntimeContent.tsx#CheerFeedRuntimeContent') {
+    if (context.componentId !== 'src/components/cheer/CheerFeedRuntimeContent.tsx#CheerFeedRuntimeContent') {
       throw new Error('cheer.feed-runtime only supports CheerFeedRuntimeContent');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions', 'system'].includes(key))) {
@@ -16184,7 +16184,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.hot': (context) => {
-    if (context.componentId !== 'src/components/CheerHot.tsx#CheerHot') {
+    if (context.componentId !== 'src/components/cheer/CheerHot.tsx#CheerHot') {
       throw new Error('cheer.hot only supports CheerHot');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions', 'system'].includes(key))) {
@@ -16271,7 +16271,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.card-interactions': (context) => {
-    if (context.componentId !== 'src/components/CheerCardInteractionsRuntime.tsx#CheerCardInteractionsRuntime') {
+    if (context.componentId !== 'src/components/cheer/CheerCardInteractionsRuntime.tsx#CheerCardInteractionsRuntime') {
       throw new Error('cheer.card-interactions only supports CheerCardInteractionsRuntime');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions', 'system'].includes(key))) {
@@ -16428,7 +16428,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.card': (context) => {
-    if (context.componentId !== 'src/components/CheerCard.tsx#CheerCard') {
+    if (context.componentId !== 'src/components/cheer/CheerCard.tsx#CheerCard') {
       throw new Error('cheer.card only supports CheerCard');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -16669,7 +16669,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.detail-stats-body': (context) => {
-    if (context.componentId !== 'src/components/CheerDetailStatsBody.tsx#CheerDetailStatsBody') {
+    if (context.componentId !== 'src/components/cheer/CheerDetailStatsBody.tsx#CheerDetailStatsBody') {
       throw new Error('cheer.detail-stats-body only supports CheerDetailStatsBody');
     }
     if (Object.keys(context.states).some((key) => key !== 'data')) {
@@ -16705,7 +16705,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.detail-stats-aside': (context) => {
-    if (context.componentId !== 'src/components/CheerDetailStatsAsideRuntime.tsx#CheerDetailStatsAsideRuntime') {
+    if (context.componentId !== 'src/components/cheer/CheerDetailStatsAsideRuntime.tsx#CheerDetailStatsAsideRuntime') {
       throw new Error('cheer.detail-stats-aside only supports CheerDetailStatsAsideRuntime');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
@@ -16757,7 +16757,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.detail-comments': (context) => {
-    if (context.componentId !== 'src/components/CheerDetailCommentsPanel.tsx#CheerDetailCommentsPanel') {
+    if (context.componentId !== 'src/components/cheer/CheerDetailCommentsPanel.tsx#CheerDetailCommentsPanel') {
       throw new Error('cheer.detail-comments only supports CheerDetailCommentsPanel');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions', 'system'].includes(key))) {
@@ -16891,7 +16891,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.detail-article': (context) => {
-    if (context.componentId !== 'src/components/CheerDetailArticleRuntime.tsx#CheerDetailArticleRuntime') {
+    if (context.componentId !== 'src/components/cheer/CheerDetailArticleRuntime.tsx#CheerDetailArticleRuntime') {
       throw new Error('cheer.detail-article only supports CheerDetailArticleRuntime');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -17083,7 +17083,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.detail-content': (context) => {
-    if (context.componentId !== 'src/components/CheerDetailContent.tsx#CheerDetailContent') {
+    if (context.componentId !== 'src/components/cheer/CheerDetailContent.tsx#CheerDetailContent') {
       throw new Error('cheer.detail-content only supports CheerDetailContent');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -17399,7 +17399,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.detail-action-bar': (context) => {
-    if (context.componentId !== 'src/components/CheerDetailActionBarRuntime.tsx#CheerDetailActionBarRuntime') {
+    if (context.componentId !== 'src/components/cheer/CheerDetailActionBarRuntime.tsx#CheerDetailActionBarRuntime') {
       throw new Error('cheer.detail-action-bar only supports CheerDetailActionBarRuntime');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -17481,7 +17481,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'repost.modal': (context) => {
-    if (context.componentId !== 'src/components/RepostModal.tsx#RepostModal') {
+    if (context.componentId !== 'src/components/common/RepostModal.tsx#RepostModal') {
       throw new Error('repost.modal only supports RepostModal');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -17607,7 +17607,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'report.modal': (context) => {
-    if (context.componentId !== 'src/components/ReportModal.tsx#ReportModal') {
+    if (context.componentId !== 'src/components/common/ReportModal.tsx#ReportModal') {
       throw new Error('report.modal only supports ReportModal');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -17719,7 +17719,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'quote-repost.editor': (context) => {
-    if (context.componentId !== 'src/components/QuoteRepostEditor.tsx#QuoteRepostEditor') {
+    if (context.componentId !== 'src/components/cheer/QuoteRepostEditor.tsx#QuoteRepostEditor') {
       throw new Error('quote-repost.editor only supports QuoteRepostEditor');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions', 'permissions', 'system'].includes(key))) {
@@ -17833,7 +17833,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'seat-view.gallery': (context) => {
-    if (context.componentId !== 'src/components/SeatViewGallery.tsx#SeatViewGallery') {
+    if (context.componentId !== 'src/components/diary/SeatViewGallery.tsx#SeatViewGallery') {
       throw new Error('seat-view.gallery only supports SeatViewGallery');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions', 'permissions', 'system'].includes(key))) {
@@ -17929,7 +17929,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'cheer.detail-embedded-post': (context) => {
-    if (context.componentId !== 'src/components/CheerDetailEmbeddedPostRuntime.tsx#CheerDetailEmbeddedPostRuntime') {
+    if (context.componentId !== 'src/components/cheer/CheerDetailEmbeddedPostRuntime.tsx#CheerDetailEmbeddedPostRuntime') {
       throw new Error('cheer.detail-embedded-post only supports CheerDetailEmbeddedPostRuntime');
     }
     if (Object.keys(context.states).some((key) => key !== 'data')) {
@@ -17993,7 +17993,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'embedded-post': (context) => {
-    if (context.componentId !== 'src/components/EmbeddedPost.tsx#EmbeddedPost') {
+    if (context.componentId !== 'src/components/cheer/EmbeddedPost.tsx#EmbeddedPost') {
       throw new Error('embedded-post only supports EmbeddedPost');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
@@ -18207,7 +18207,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'chatbot.runtime': (context) => {
-    if (context.componentId !== 'src/components/ChatBotRuntime.tsx#ChatBotRuntime') {
+    if (context.componentId !== 'src/components/chatbot/ChatBotRuntime.tsx#ChatBotRuntime') {
       throw new Error('chatbot.runtime only supports ChatBotRuntime');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -20116,7 +20116,7 @@ const resolveConfirmDialogRendererAdapter = (
       value: `${eventValue}:${value}`,
     });
     const composerChild = adapters['cheer.composer-runtime']({
-      componentId: 'src/components/CheerComposerRuntime.tsx#CheerComposerRuntime',
+      componentId: 'src/components/cheer/CheerComposerRuntime.tsx#CheerComposerRuntime',
       states: {
         data: composerData,
         permissions: permission,
@@ -20126,7 +20126,7 @@ const resolveConfirmDialogRendererAdapter = (
       variants: { feed: 'all', theme },
     });
     const feedChild = adapters['cheer.feed-runtime']({
-      componentId: 'src/components/CheerFeedRuntimeContent.tsx#CheerFeedRuntimeContent',
+      componentId: 'src/components/cheer/CheerFeedRuntimeContent.tsx#CheerFeedRuntimeContent',
       states: {
         data: feedData,
         permissions: permission,
@@ -20136,7 +20136,7 @@ const resolveConfirmDialogRendererAdapter = (
       variants: { feedTab: 'all', theme },
     });
     const sidebarChild = adapters['cheer.sidebar-panels']({
-      componentId: 'src/components/CheerSidebarPanels.tsx#CheerSidebarPanels',
+      componentId: 'src/components/cheer/CheerSidebarPanels.tsx#CheerSidebarPanels',
       states: {
         data: sidebarData,
         interactions: 'default',
@@ -20145,7 +20145,7 @@ const resolveConfirmDialogRendererAdapter = (
       variants: { team: permission === 'user' ? 'selected' : 'all', theme },
     });
     const liveChild = adapters['cheer.live-panel']({
-      componentId: 'src/components/CheerLivePanel.tsx#CheerLivePanel',
+      componentId: 'src/components/cheer/CheerLivePanel.tsx#CheerLivePanel',
       states: {
         data: liveData,
         interactions: 'default',
@@ -20266,7 +20266,7 @@ const resolveConfirmDialogRendererAdapter = (
     const contentFixture = data === 'empty'
       ? null
       : resolveComponentStateAdapter('cheer.detail-content', {
-          componentId: 'src/components/CheerDetailContent.tsx#CheerDetailContent',
+          componentId: 'src/components/cheer/CheerDetailContent.tsx#CheerDetailContent',
           states: {
             data: data === 'single' ? 'single' : data,
             permissions: permission,
@@ -20400,7 +20400,7 @@ const resolveConfirmDialogRendererAdapter = (
     const contentFixture = data === 'empty'
       ? null
       : resolveComponentStateAdapter('cheer.detail-content', {
-          componentId: 'src/components/CheerDetailContent.tsx#CheerDetailContent',
+          componentId: 'src/components/cheer/CheerDetailContent.tsx#CheerDetailContent',
           states: {
             data: data === 'single' || data === 'broken-image' ? 'single' : data,
             permissions: permission,
@@ -20616,7 +20616,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'mypage.runtime': (context) => {
-    if (context.componentId !== 'src/components/MyPageRuntime.tsx#MyPageRuntime'
+    if (context.componentId !== 'src/components/mypage/MyPageRuntime.tsx#MyPageRuntime'
       || Object.keys(context.states).length > 0
       || Object.keys(context.variants).some((key) => !['phase', 'theme'].includes(key))) {
       throw new Error('mypage.runtime only supports its declared phase and theme variants');
@@ -20662,7 +20662,7 @@ const resolveConfirmDialogRendererAdapter = (
   ),
   'coach.briefing-content-card-runtime': (context) => resolvePredictionRuntimeBoundary(
     context,
-    'src/components/CoachBriefingContentCardRuntime.tsx#CoachBriefingContentCardRuntime',
+    'src/components/chatbot/CoachBriefingContentCardRuntime.tsx#CoachBriefingContentCardRuntime',
     'coach.briefing-content-card-runtime',
     'coach-briefing-content-card-runtime-fallback',
     'coach-briefing-content-card-runtime-probe',
@@ -20671,7 +20671,7 @@ const resolveConfirmDialogRendererAdapter = (
   ),
   'coach.briefing-content-runtime': (context) => resolvePredictionRuntimeBoundary(
     context,
-    'src/components/CoachBriefingContentRuntime.tsx#CoachBriefingContentRuntime',
+    'src/components/chatbot/CoachBriefingContentRuntime.tsx#CoachBriefingContentRuntime',
     'coach.briefing-content-runtime',
     'coach-briefing-content-runtime-fallback',
     'coach-briefing-content-runtime-probe',
@@ -21930,7 +21930,7 @@ const resolveConfirmDialogRendererAdapter = (
     });
     const runtimeState = phase === 'runtime'
       ? adapters['mate.apply']({
-        componentId: 'src/components/MateApply.tsx#MateApply',
+        componentId: 'src/components/mate/MateApply.tsx#MateApply',
         states: {
           data: 'single',
           interactions: 'default',
@@ -22603,7 +22603,7 @@ const resolveConfirmDialogRendererAdapter = (
     });
     const runtimeState = phase === 'runtime'
       ? adapters['mate.chat']({
-        componentId: 'src/components/MateChat.tsx#MateChat',
+        componentId: 'src/components/mate/MateChat.tsx#MateChat',
         states: {
           data: 'single',
           interactions: 'default',
@@ -23421,7 +23421,7 @@ const resolveConfirmDialogRendererAdapter = (
     });
     const runtimeState = phase === 'runtime'
       ? adapters['mate.check-in']({
-        componentId: 'src/components/MateCheckIn.tsx#MateCheckIn',
+        componentId: 'src/components/mate/MateCheckIn.tsx#MateCheckIn',
         states: {
           data: 'single',
           permissions: 'mate-member-approved',
@@ -23669,7 +23669,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'mate.view-toggle': (context) => {
-    if (context.componentId !== 'src/components/MateViewToggle.tsx#MateViewToggle') {
+    if (context.componentId !== 'src/components/mate/MateViewToggle.tsx#MateViewToggle') {
       throw new Error('mate.view-toggle only supports MateViewToggle');
     }
     if (Object.keys(context.states).some((key) => key !== 'interactions')) {
@@ -24256,7 +24256,7 @@ const resolveConfirmDialogRendererAdapter = (
     });
     const runtimeState = phase === 'runtime'
       ? adapters['mate.create']({
-        componentId: 'src/components/MateCreate.tsx#MateCreate',
+        componentId: 'src/components/mate/MateCreate.tsx#MateCreate',
         states: {
           data: 'single',
           interactions: 'default',
@@ -26381,7 +26381,7 @@ const resolveConfirmDialogRendererAdapter = (
       );
     };
     if (
-      context.componentId !== 'src/components/ImageLightbox.tsx#ImageLightbox'
+      context.componentId !== 'src/components/common/ImageLightbox.tsx#ImageLightbox'
       || Object.keys(context.states).sort().join(',') !== 'data,interactions'
       || Object.keys(context.variants).sort().join(',') !== 'index,theme'
     ) {
@@ -26476,7 +26476,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'image.grid': (context) => {
-    if (context.componentId !== 'src/components/ImageGrid.tsx#ImageGrid') {
+    if (context.componentId !== 'src/components/common/ImageGrid.tsx#ImageGrid') {
       throw new Error('image.grid only supports ImageGrid');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
@@ -26524,7 +26524,7 @@ const resolveConfirmDialogRendererAdapter = (
   },
   'ranking.prediction': (context) => resolvePredictionRuntimeBoundary(
     context,
-    'src/components/RankingPrediction.tsx#RankingPrediction',
+    'src/components/prediction/RankingPrediction.tsx#RankingPrediction',
     'ranking.prediction',
     'ranking-prediction-fallback',
     'ranking-prediction-probe',
@@ -26533,7 +26533,7 @@ const resolveConfirmDialogRendererAdapter = (
   ),
   'ranking.share': (context) => resolvePredictionRuntimeBoundary(
     context,
-    'src/components/RankingPredictionShare.tsx#RankingPredictionShare',
+    'src/components/prediction/RankingPredictionShare.tsx#RankingPredictionShare',
     'ranking.share',
     'ranking-prediction-share-fallback',
     'ranking-prediction-share-probe',
@@ -26633,7 +26633,7 @@ const resolveConfirmDialogRendererAdapter = (
       );
     };
     if (
-      context.componentId !== 'src/components/RankingPredictionSaveDialog.tsx#RankingPredictionSaveDialog'
+      context.componentId !== 'src/components/prediction/RankingPredictionSaveDialog.tsx#RankingPredictionSaveDialog'
       || Object.keys(context.states).sort().join(',') !== 'data,interactions'
       || Object.keys(context.variants).sort().join(',') !== 'phase,theme'
       || context.states.data !== 'single'
@@ -26696,7 +26696,7 @@ const resolveConfirmDialogRendererAdapter = (
       );
     };
     if (
-      context.componentId !== 'src/components/RankingPredictionCompletionPanel.tsx#RankingPredictionCompletionPanel'
+      context.componentId !== 'src/components/prediction/RankingPredictionCompletionPanel.tsx#RankingPredictionCompletionPanel'
       || Object.keys(context.states).sort().join(',') !== 'data,interactions'
       || Object.keys(context.variants).sort().join(',') !== 'phase,theme'
     ) {
@@ -26772,7 +26772,7 @@ const resolveConfirmDialogRendererAdapter = (
       );
     };
     if (
-      context.componentId !== 'src/components/MateMobileDateFilter.tsx#MateMobileDateFilter'
+      context.componentId !== 'src/components/mate/MateMobileDateFilter.tsx#MateMobileDateFilter'
       || Object.keys(context.states).sort().join(',') !== 'data,interactions'
       || Object.keys(context.variants).sort().join(',') !== 'selection,theme'
     ) {
@@ -26872,7 +26872,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'mate.team-filter-button': (context) => {
-    if (context.componentId !== 'src/components/MateTeamFilterButton.tsx#$default') {
+    if (context.componentId !== 'src/components/mate/MateTeamFilterButton.tsx#$default') {
       throw new Error('mate.team-filter-button only supports the MateTeamFilterButton default export');
     }
     requireStateValue(context, 'data', 'single');
@@ -26916,7 +26916,7 @@ const resolveConfirmDialogRendererAdapter = (
   },
   'mate.filter-bottom-sheet': (context) => resolveMateFilterBottomSheetAdapter(context),
   'mate.popular-searches-panel': (context) => {
-    if (context.componentId !== 'src/components/MatePopularSearchesPanel.tsx#MatePopularSearchesPanel') {
+    if (context.componentId !== 'src/components/mate/MatePopularSearchesPanel.tsx#MatePopularSearchesPanel') {
       throw new Error('mate.popular-searches-panel only supports MatePopularSearchesPanel');
     }
     const data = requireStateValueFromMap(context, 'data', {
@@ -26981,7 +26981,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'mate.recent-searches-panel': (context) => {
-    if (context.componentId !== 'src/components/MateRecentSearchesPanel.tsx#MateRecentSearchesPanel') {
+    if (context.componentId !== 'src/components/mate/MateRecentSearchesPanel.tsx#MateRecentSearchesPanel') {
       throw new Error('mate.recent-searches-panel only supports MateRecentSearchesPanel');
     }
     const data = requireStateValueFromMap(context, 'data', {
@@ -27599,7 +27599,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'common.deferred-markdown': (context) => {
-    if (context.componentId !== 'src/components/DeferredMarkdown.tsx#DeferredMarkdown') {
+    if (context.componentId !== 'src/components/common/DeferredMarkdown.tsx#DeferredMarkdown') {
       throw new Error('common.deferred-markdown only supports DeferredMarkdown');
     }
     if (Object.keys(context.states).some((key) => key !== 'data')) {
@@ -27625,7 +27625,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'gocheok.facility-guide': (context) => {
-    if (context.componentId !== 'src/components/gocheok/GocheokFacilityGuide.tsx#GocheokFacilityGuide') {
+    if (context.componentId !== 'src/components/stadiums/gocheok/GocheokFacilityGuide.tsx#GocheokFacilityGuide') {
       throw new Error('gocheok.facility-guide only supports GocheokFacilityGuide');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
@@ -27671,7 +27671,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'jamsil.baseball-field': (context) => {
-    if (context.componentId !== 'src/components/jamsil/JamsilBaseballField.tsx#JamsilBaseballField') {
+    if (context.componentId !== 'src/components/stadiums/jamsil/JamsilBaseballField.tsx#JamsilBaseballField') {
       throw new Error('jamsil.baseball-field only supports JamsilBaseballField');
     }
     if (Object.keys(context.states).some((key) => key !== 'data')) {
@@ -27697,7 +27697,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'jamsil.sun-overlay': (context) => {
-    if (context.componentId !== 'src/components/jamsil/JamsilSunOverlay.tsx#JamsilSunOverlay') {
+    if (context.componentId !== 'src/components/stadiums/jamsil/JamsilSunOverlay.tsx#JamsilSunOverlay') {
       throw new Error('jamsil.sun-overlay only supports JamsilSunOverlay');
     }
     if (Object.keys(context.states).some((key) => key !== 'data')) {
@@ -28229,7 +28229,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'coach-analysis.launcher': (context) => {
-    if (context.componentId !== 'src/components/CoachAnalysisDialogLauncher.tsx#CoachAnalysisDialogLauncher') {
+    if (context.componentId !== 'src/components/chatbot/CoachAnalysisDialogLauncher.tsx#CoachAnalysisDialogLauncher') {
       throw new Error('coach-analysis.launcher only supports CoachAnalysisDialogLauncher');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
@@ -28789,7 +28789,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'test-error.page': (context) => {
-    if (context.componentId !== 'src/components/TestError.tsx#TestError') {
+    if (context.componentId !== 'src/pages/TestError.tsx#TestError') {
       throw new Error('test-error.page only supports TestError');
     }
     if (Object.keys(context.states).some((key) => key !== 'interactions')) {
@@ -31054,7 +31054,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'stadium.map-fallback': (context) => {
-    if (context.componentId !== 'src/components/StadiumMapFallback.tsx#StadiumMapFallback'
+    if (context.componentId !== 'src/components/stadium/StadiumMapFallback.tsx#StadiumMapFallback'
       || Object.keys(context.states).some((key) => !['data', 'interactions', 'system'].includes(key))
       || Object.keys(context.variants).some((key) => key !== 'theme')) {
       throw new Error('stadium.map-fallback only supports its declared data, interaction, system, and theme axes');
@@ -34405,7 +34405,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'changwon.seat-map': (context) => {
-    if (context.componentId !== 'src/components/changwon/ChangwonSeatMap.tsx#ChangwonSeatMap') {
+    if (context.componentId !== 'src/components/stadiums/changwon/ChangwonSeatMap.tsx#ChangwonSeatMap') {
       throw new Error('changwon.seat-map only supports ChangwonSeatMap');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -34430,7 +34430,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'daegu.seat-map': (context) => {
-    if (context.componentId !== 'src/components/daegu/DaeguSeatMap.tsx#DaeguSeatMap') {
+    if (context.componentId !== 'src/components/stadiums/daegu/DaeguSeatMap.tsx#DaeguSeatMap') {
       throw new Error('daegu.seat-map only supports DaeguSeatMap');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -34455,7 +34455,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'gwangju.seat-map': (context) => {
-    if (context.componentId !== 'src/components/gwangju/GwangjuSeatMap.tsx#GwangjuSeatMap') {
+    if (context.componentId !== 'src/components/stadiums/gwangju/GwangjuSeatMap.tsx#GwangjuSeatMap') {
       throw new Error('gwangju.seat-map only supports GwangjuSeatMap');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -34480,7 +34480,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'daejeon.seat-map': (context) => {
-    if (context.componentId !== 'src/components/daejeon/DaejeonSeatMap.tsx#DaejeonSeatMap') {
+    if (context.componentId !== 'src/components/stadiums/daejeon/DaejeonSeatMap.tsx#DaejeonSeatMap') {
       throw new Error('daejeon.seat-map only supports DaejeonSeatMap');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -34505,7 +34505,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'gocheok.seat-map': (context) => {
-    if (context.componentId !== 'src/components/gocheok/GocheokSeatMap.tsx#GocheokSeatMap') {
+    if (context.componentId !== 'src/components/stadiums/gocheok/GocheokSeatMap.tsx#GocheokSeatMap') {
       throw new Error('gocheok.seat-map only supports GocheokSeatMap');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -34530,7 +34530,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'incheon.seat-map': (context) => {
-    if (context.componentId !== 'src/components/incheon/IncheonSeatMap.tsx#IncheonSeatMap') {
+    if (context.componentId !== 'src/components/stadiums/incheon/IncheonSeatMap.tsx#IncheonSeatMap') {
       throw new Error('incheon.seat-map only supports IncheonSeatMap');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -34555,7 +34555,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'jamsil.seat-map': (context) => {
-    if (context.componentId !== 'src/components/jamsil/JamsilSeatMap.tsx#JamsilSeatMap') {
+    if (context.componentId !== 'src/components/stadiums/jamsil/JamsilSeatMap.tsx#JamsilSeatMap') {
       throw new Error('jamsil.seat-map only supports JamsilSeatMap');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -34580,7 +34580,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'suwon.seat-map': (context) => {
-    if (context.componentId !== 'src/components/suwon/SuwonSeatMap.tsx#SuwonSeatMap') {
+    if (context.componentId !== 'src/components/stadiums/suwon/SuwonSeatMap.tsx#SuwonSeatMap') {
       throw new Error('suwon.seat-map only supports SuwonSeatMap');
     }
     if (Object.keys(context.states).some((key) => !['data', 'permissions', 'interactions'].includes(key))) {
@@ -34645,7 +34645,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'changwon.seat-map-svg': (context) => {
-    if (context.componentId !== 'src/components/changwon/ChangwonSeatMapSvg.tsx#ChangwonSeatMapSvg') {
+    if (context.componentId !== 'src/components/stadiums/changwon/ChangwonSeatMapSvg.tsx#ChangwonSeatMapSvg') {
       throw new Error('changwon.seat-map-svg only supports ChangwonSeatMapSvg');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
@@ -34700,7 +34700,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'daegu.seat-map-svg': (context) => {
-    if (context.componentId !== 'src/components/daegu/DaeguSeatMapSvg.tsx#DaeguSeatMapSvg') {
+    if (context.componentId !== 'src/components/stadiums/daegu/DaeguSeatMapSvg.tsx#DaeguSeatMapSvg') {
       throw new Error('daegu.seat-map-svg only supports DaeguSeatMapSvg');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
@@ -34756,7 +34756,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'daejeon.seat-map-svg': (context) => {
-    if (context.componentId !== 'src/components/daejeon/DaejeonSeatMapSvg.tsx#DaejeonSeatMapSvg') {
+    if (context.componentId !== 'src/components/stadiums/daejeon/DaejeonSeatMapSvg.tsx#DaejeonSeatMapSvg') {
       throw new Error('daejeon.seat-map-svg only supports DaejeonSeatMapSvg');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
@@ -34815,7 +34815,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'incheon.seat-map-svg': (context) => {
-    if (context.componentId !== 'src/components/incheon/IncheonSeatMapSvg.tsx#IncheonSeatMapSvg') {
+    if (context.componentId !== 'src/components/stadiums/incheon/IncheonSeatMapSvg.tsx#IncheonSeatMapSvg') {
       throw new Error('incheon.seat-map-svg only supports IncheonSeatMapSvg');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
@@ -34864,7 +34864,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'incheon.operator-visit-guide': (context) => {
-    if (context.componentId !== 'src/components/incheon/IncheonSeatMap.tsx#IncheonOperatorVisitGuidePanel') {
+    if (context.componentId !== 'src/components/stadiums/incheon/IncheonSeatMap.tsx#IncheonOperatorVisitGuidePanel') {
       throw new Error('incheon.operator-visit-guide only supports IncheonOperatorVisitGuidePanel');
     }
     if (Object.keys(context.states).some((key) => key !== 'data')) {
@@ -34909,7 +34909,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'jamsil.seat-map-svg': (context) => {
-    if (context.componentId !== 'src/components/jamsil/JamsilSeatMapSvg.tsx#JamsilSeatMapSvg') {
+    if (context.componentId !== 'src/components/stadiums/jamsil/JamsilSeatMapSvg.tsx#JamsilSeatMapSvg') {
       throw new Error('jamsil.seat-map-svg only supports JamsilSeatMapSvg');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
@@ -34965,7 +34965,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'suwon.seat-map-svg': (context) => {
-    if (context.componentId !== 'src/components/suwon/SuwonSeatMapSvg.tsx#SuwonSeatMapSvg') {
+    if (context.componentId !== 'src/components/stadiums/suwon/SuwonSeatMapSvg.tsx#SuwonSeatMapSvg') {
       throw new Error('suwon.seat-map-svg only supports SuwonSeatMapSvg');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
@@ -35015,7 +35015,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'gocheok.seat-map-svg': (context) => {
-    if (context.componentId !== 'src/components/gocheok/GocheokSeatMapSvg.tsx#GocheokSeatMapSvg') {
+    if (context.componentId !== 'src/components/stadiums/gocheok/GocheokSeatMapSvg.tsx#GocheokSeatMapSvg') {
       throw new Error('gocheok.seat-map-svg only supports GocheokSeatMapSvg');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
@@ -35071,7 +35071,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'gwangju.seat-map-editor': (context) => {
-    if (context.componentId !== 'src/components/gwangju/GwangjuSeatMapEditor.tsx#GwangjuSeatMapEditor') {
+    if (context.componentId !== 'src/components/stadiums/gwangju/GwangjuSeatMapEditor.tsx#GwangjuSeatMapEditor') {
       throw new Error('gwangju.seat-map-editor only supports GwangjuSeatMapEditor');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
@@ -35093,7 +35093,7 @@ const resolveConfirmDialogRendererAdapter = (
     };
   },
   'gwangju.seat-map-svg': (context) => {
-    if (context.componentId !== 'src/components/gwangju/GwangjuSeatMapSvg.tsx#GwangjuSeatMapSvg') {
+    if (context.componentId !== 'src/components/stadiums/gwangju/GwangjuSeatMapSvg.tsx#GwangjuSeatMapSvg') {
       throw new Error('gwangju.seat-map-svg only supports GwangjuSeatMapSvg');
     }
     if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {

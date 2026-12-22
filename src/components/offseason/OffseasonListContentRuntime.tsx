@@ -1,6 +1,6 @@
 import { lazy, startTransition, Suspense, useState } from 'react';
 
-import ViewportDeferred from '../ViewportDeferred';
+import ViewportDeferred from '../common/ViewportDeferred';
 import { Card } from '../ui/card';
 import {
     OffseasonEmptyState,

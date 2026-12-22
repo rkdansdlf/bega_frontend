@@ -32,7 +32,7 @@ test('manual all selects every suite', () => {
 test('pull request paths select matching suites', () => {
   assert.deepEqual(
     detectFrontendUiImpact([
-      'bega_frontend/src/components/Login.tsx',
+      'bega_frontend/src/components/auth/Login.tsx',
       'bega_frontend/src/components/home/TodayGames.tsx',
     ], 'all', 'pull_request'),
     {
@@ -73,7 +73,7 @@ test('a submodule pointer bump (bare gitlink path) fans out to every suite', () 
 });
 
 test('supports frontend-repository-relative paths', () => {
-  assert.deepEqual(detectFrontendUiImpact(['src/components/Login.tsx'], 'all', 'pull_request'), {
+  assert.deepEqual(detectFrontendUiImpact(['src/components/auth/Login.tsx'], 'all', 'pull_request'), {
     reflow_changed: true,
     pages_changed: true,
     auth_changed: true,

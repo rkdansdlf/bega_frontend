@@ -193,7 +193,7 @@ const runReleasePackage = async () => {
     gateCommands: [
       'node scripts/stadium-seatmap-ops.mjs gwangju trace-review',
       'npm run stadium:gwangju:operator-status',
-      'node --import tsx --test --test-concurrency=1 --test-name-pattern 광주|Gwangju src/components/StadiumGuideRuntimeSeatMaps.test.ts src/components/gwangju/GwangjuSeatMapEditor.test.tsx src/data/gwangjuSeatData.test.ts',
+      'node --import tsx --test --test-concurrency=1 --test-name-pattern 광주|Gwangju src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts src/components/stadiums/gwangju/GwangjuSeatMapEditor.test.tsx src/data/gwangjuSeatData.test.ts',
       'validate existing gwangju trace-review artifacts',
       'node scripts/stadium-seatmap-ops.mjs gwangju release-package',
       'npm run build',
@@ -309,7 +309,7 @@ const runReleaseAudit = async () => {
   
   const expectedStepCommands = [
     'npm run stadium:gwangju:operator-status',
-    'node --import tsx --test --test-concurrency=1 --test-name-pattern 광주|Gwangju src/components/StadiumGuideRuntimeSeatMaps.test.ts src/components/gwangju/GwangjuSeatMapEditor.test.tsx src/data/gwangjuSeatData.test.ts',
+    'node --import tsx --test --test-concurrency=1 --test-name-pattern 광주|Gwangju src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts src/components/stadiums/gwangju/GwangjuSeatMapEditor.test.tsx src/data/gwangjuSeatData.test.ts',
     'validate existing gwangju trace-review artifacts',
     'node scripts/stadium-seatmap-ops.mjs gwangju release-package',
     'npm run build',
@@ -1069,9 +1069,9 @@ const runReleaseScopeGuard = async () => {
     'package.json',
     'reports/bundle-guard-report.json',
     'reports/dist-assets-report.json',
-    'src/components/ChatBotFloatingButton.tsx',
-    'src/components/ChatBotRuntime.tsx',
-    'src/components/MateResultsRuntime.tsx',
+    'src/components/chatbot/ChatBotFloatingButton.tsx',
+    'src/components/chatbot/ChatBotRuntime.tsx',
+    'src/components/mate/MateResultsRuntime.tsx',
     'scripts/gwangju-seatmap-artifact-scope-audit.mjs',
     'scripts/gwangju-seatmap-block-source-duplication-audit.mjs',
     'scripts/gwangju-seatmap-precision-v1-editor-ops.mjs',
@@ -1080,11 +1080,11 @@ const runReleaseScopeGuard = async () => {
     'scripts/gwangju-seatmap-operator-template-ops.mjs',
     'scripts/gwangju-seatmap-operator-intake-write-ops.mjs',
     'scripts/stadium-seatmap-ops.mjs',
-    'src/components/AppRoutes.tsx',
-    'src/components/StadiumGuideRuntimeSeatMaps.test.ts',
-    'src/components/gwangju/GwangjuSeatMapEditor.test.tsx',
-    'src/components/gwangju/GwangjuSeatMapEditor.tsx',
-    'src/components/gwangju/GwangjuSeatMapSvg.tsx',
+    'src/pages/AppRoutes.tsx',
+    'src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts',
+    'src/components/stadiums/gwangju/GwangjuSeatMapEditor.test.tsx',
+    'src/components/stadiums/gwangju/GwangjuSeatMapEditor.tsx',
+    'src/components/stadiums/gwangju/GwangjuSeatMapSvg.tsx',
     'src/data/gwangjuSeatMapEditorDataset.ts',
     'src/data/gwangjuSeatData.test.ts',
     'src/data/gwangjuSeatData.ts',
@@ -1094,8 +1094,8 @@ const runReleaseScopeGuard = async () => {
   const reviewedUntrackedIncludedReleaseFiles = [
     'scripts/gwangju-seatmap-artifact-scope-audit.mjs',
     'scripts/gwangju-seatmap-block-source-duplication-audit.mjs',
-    'src/components/gwangju/GwangjuSeatMapEditor.test.tsx',
-    'src/components/gwangju/GwangjuSeatMapEditor.tsx',
+    'src/components/stadiums/gwangju/GwangjuSeatMapEditor.test.tsx',
+    'src/components/stadiums/gwangju/GwangjuSeatMapEditor.tsx',
     'src/data/gwangjuSeatMapEditorDataset.ts',
   ];
   
@@ -1132,22 +1132,22 @@ const runReleaseScopeGuard = async () => {
     'scripts/sajik-seatmap-hitpath-candidate-review.mjs',    'scripts/sajik-seatmap-editor-scope.mjs',
     'scripts/sajik-seatmap-core-qa.mjs',
     'scripts/stadium-ux-audit.mjs',
-    'src/components/AppRoutes.tsx',
+    'src/pages/AppRoutes.tsx',
     'src/components/DaejeonStadiumUxAuditContract.test.ts',
-    'src/components/HomeRuntime.tsx',
-    'src/components/StadiumGuideRuntime.tsx',
-    'src/components/changwon/ChangwonSeatMap.tsx',
-    'src/components/daegu/DaeguSeatMap.tsx',
-    'src/components/daegu/DaeguSeatMapSvg.tsx',
-    'src/components/daejeon/DaejeonSeatMap.tsx',
-    'src/components/gocheok/GocheokSeatMap.tsx',
-    'src/components/gwangju/GwangjuSeatMap.tsx',
-    'src/components/incheon/IncheonSeatMap.tsx',
-    'src/components/jamsil/JamsilSeatMap.tsx',
-    'src/components/sajik/SajikSeatMap.test.ts',
-    'src/components/sajik/SajikSeatMap.tsx',
-    'src/components/sajik/SajikSeatMapEditor.tsx',
-    'src/components/sajik/SajikSeatMapSvg.tsx',
+    'src/components/home/HomeRuntime.tsx',
+    'src/components/stadium/StadiumGuideRuntime.tsx',
+    'src/components/stadiums/changwon/ChangwonSeatMap.tsx',
+    'src/components/stadiums/daegu/DaeguSeatMap.tsx',
+    'src/components/stadiums/daegu/DaeguSeatMapSvg.tsx',
+    'src/components/stadiums/daejeon/DaejeonSeatMap.tsx',
+    'src/components/stadiums/gocheok/GocheokSeatMap.tsx',
+    'src/components/stadiums/gwangju/GwangjuSeatMap.tsx',
+    'src/components/stadiums/incheon/IncheonSeatMap.tsx',
+    'src/components/stadiums/jamsil/JamsilSeatMap.tsx',
+    'src/components/stadiums/sajik/SajikSeatMap.test.ts',
+    'src/components/stadiums/sajik/SajikSeatMap.tsx',
+    'src/components/stadiums/sajik/SajikSeatMapEditor.tsx',
+    'src/components/stadiums/sajik/SajikSeatMapSvg.tsx',
     'src/components/stadiumSeatMap/SeatMapAttribution.tsx',
     'src/components/stadiumSeatMap/SeatMapBottomSheet.tsx',
     'src/components/stadiumSeatMap/SeatMapDetailPanel.tsx',
@@ -1157,8 +1157,8 @@ const runReleaseScopeGuard = async () => {
     'src/components/stadiumSeatMap/SeatMapTemplateShell.tsx',
     'src/components/stadiumSeatMap/seatMapCommonTypes.ts',
     'src/components/stadiumSeatMap/useSeatMapSelectionState.ts',
-    'src/components/stadiumSeatMapRegistry.tsx',
-    'src/components/suwon/SuwonSeatMap.tsx',
+    'src/components/stadium/stadiumSeatMapRegistry.tsx',
+    'src/components/stadiums/suwon/SuwonSeatMap.tsx',
     'src/data/daeguSeatData.test.ts',
     'src/data/daeguSeatData.ts',
     'src/data/daejeonAnchorVisualBaseline.json',
@@ -1188,19 +1188,19 @@ const runReleaseScopeGuard = async () => {
     'cypress/support/commands.ts',
     'src/api/coach.ts',
     'src/api/ranking.ts',
-    'src/components/AuthenticatedLayoutChrome.tsx',
-    'src/components/CoachAnalysisDialogLauncher.tsx',
-    'src/components/CoachAnalysisDialogResultRuntime.tsx',
-    'src/components/CoachAnalysisDialogRuntime.tsx',
-    'src/components/CoachBriefing.tsx',
-    'src/components/CoachBriefingAutoRuntime.tsx',
-    'src/components/CoachBriefingContentRuntime.tsx',
-    'src/components/CoachBriefingContentCardRuntime.tsx',
+    'src/components/layout/AuthenticatedLayoutChrome.tsx',
+    'src/components/chatbot/CoachAnalysisDialogLauncher.tsx',
+    'src/components/chatbot/CoachAnalysisDialogResultRuntime.tsx',
+    'src/components/chatbot/CoachAnalysisDialogRuntime.tsx',
+    'src/components/chatbot/CoachBriefing.tsx',
+    'src/components/chatbot/CoachBriefingAutoRuntime.tsx',
+    'src/components/chatbot/CoachBriefingContentRuntime.tsx',
+    'src/components/chatbot/CoachBriefingContentCardRuntime.tsx',
     'src/components/GameCard.tsx',
-    'src/components/MatePartyCard.tsx',
-    'src/components/Navbar.tsx',
-    'src/components/PublicNavbar.tsx',
-    'src/components/PublicNavbarDesktopAuthControls.tsx',
+    'src/components/mate/MatePartyCard.tsx',
+    'src/components/layout/Navbar.tsx',
+    'src/components/layout/PublicNavbar.tsx',
+    'src/components/layout/PublicNavbarDesktopAuthControls.tsx',
     'src/components/home/GameCardSkeleton.tsx',
     'src/components/home/HomeMatchPanel.tsx',
     'src/components/home/HomeSecondaryPanels.tsx',
@@ -1265,20 +1265,20 @@ const runReleaseScopeGuard = async () => {
     {
       id: 'shared-static-seatmap-contract',
       reason: 'Static tests lock the Gwangju handoff contract',
-      match: (file) => file === 'src/components/StadiumGuideRuntimeSeatMaps.test.ts',
+      match: (file) => file === 'src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts',
     },
     {
       id: 'gwangju-dev-editor-route',
       reason: 'App routes expose the Gwangju precision editor only in dev mode',
-      match: (file) => file === 'src/components/AppRoutes.tsx' && expectedIncludedReleaseFileSet.has(file),
+      match: (file) => file === 'src/pages/AppRoutes.tsx' && expectedIncludedReleaseFileSet.has(file),
     },
     {
       id: 'gwangju-runtime-component-contract',
       reason: 'Gwangju runtime and dev-only precision editor render official aggregate hit-area geometry',
       match: (file) => [
-        'src/components/gwangju/GwangjuSeatMapEditor.test.tsx',
-        'src/components/gwangju/GwangjuSeatMapEditor.tsx',
-        'src/components/gwangju/GwangjuSeatMapSvg.tsx',
+        'src/components/stadiums/gwangju/GwangjuSeatMapEditor.test.tsx',
+        'src/components/stadiums/gwangju/GwangjuSeatMapEditor.tsx',
+        'src/components/stadiums/gwangju/GwangjuSeatMapSvg.tsx',
       ].includes(file) && expectedIncludedReleaseFileSet.has(file),
     },
     {
@@ -1303,9 +1303,9 @@ const runReleaseScopeGuard = async () => {
       id: 'build-budget-support',
       reason: 'Runtime split support keeps the release build within bundle guard budgets',
       match: (file) => [
-        'src/components/ChatBotFloatingButton.tsx',
-        'src/components/ChatBotRuntime.tsx',
-        'src/components/MateResultsRuntime.tsx',
+        'src/components/chatbot/ChatBotFloatingButton.tsx',
+        'src/components/chatbot/ChatBotRuntime.tsx',
+        'src/components/mate/MateResultsRuntime.tsx',
       ].includes(file),
     },
   ];
@@ -1318,8 +1318,8 @@ const runReleaseScopeGuard = async () => {
         file.startsWith('docs/daegu-')
         || file.startsWith('scripts/daegu-')
         || file.startsWith('src/assets/stadiums/samsung/')
-        || file.startsWith('src/components/daegu/')
-        || file.startsWith('src/components/StadiumGuideRuntimeSeatMaps.daegu')
+        || file.startsWith('src/components/stadiums/daegu/')
+        || file.startsWith('src/components/stadium/StadiumGuideRuntimeSeatMaps.daegu')
         || file.startsWith('src/data/daegu')
       ),
     },
@@ -1329,7 +1329,7 @@ const runReleaseScopeGuard = async () => {
       match: (file) => (
         file.startsWith('docs/daejeon-')
         || file.startsWith('scripts/daejeon-')
-        || file.startsWith('src/components/daejeon/')
+        || file.startsWith('src/components/stadiums/daejeon/')
         || file.startsWith('src/data/daejeon')
         || file.startsWith('reports/stadium/daejeon-')
       ),
@@ -1341,7 +1341,7 @@ const runReleaseScopeGuard = async () => {
         file.startsWith('docs/sajik-')
         || file.startsWith('scripts/sajik-')
         || file.startsWith('src/assets/stadiums/lotte/')
-        || file.startsWith('src/components/sajik/')
+        || file.startsWith('src/components/stadiums/sajik/')
         || file.startsWith('src/data/sajik')
       ),
     },
@@ -1351,7 +1351,7 @@ const runReleaseScopeGuard = async () => {
       match: (file) => (
         file.startsWith('docs/changwon-')
         || file.startsWith('scripts/changwon-')
-        || file.startsWith('src/components/changwon/')
+        || file.startsWith('src/components/stadiums/changwon/')
         || file.startsWith('src/data/changwon')
       ),
     },
@@ -1361,7 +1361,7 @@ const runReleaseScopeGuard = async () => {
       match: (file) => (
         file.startsWith('docs/gocheok-')
         || file.startsWith('scripts/gocheok-')
-        || file.startsWith('src/components/gocheok/')
+        || file.startsWith('src/components/stadiums/gocheok/')
         || file.startsWith('src/data/gocheok')
       ),
     },
@@ -1371,7 +1371,7 @@ const runReleaseScopeGuard = async () => {
       match: (file) => (
         file.startsWith('docs/suwon-')
         || file.startsWith('scripts/suwon-')
-        || file.startsWith('src/components/suwon/')
+        || file.startsWith('src/components/stadiums/suwon/')
         || file.startsWith('src/data/suwon')
       ),
     },
@@ -1381,7 +1381,7 @@ const runReleaseScopeGuard = async () => {
       match: (file) => (
         file.startsWith('docs/jamsil-')
         || file.startsWith('scripts/jamsil-')
-        || file.startsWith('src/components/jamsil/')
+        || file.startsWith('src/components/stadiums/jamsil/')
         || file.startsWith('src/data/jamsil')
       ),
     },
@@ -1391,7 +1391,7 @@ const runReleaseScopeGuard = async () => {
       match: (file) => (
         file.startsWith('docs/incheon-')
         || file.startsWith('scripts/incheon-')
-        || file.startsWith('src/components/incheon/')
+        || file.startsWith('src/components/stadiums/incheon/')
         || file.startsWith('src/data/incheon')
       ),
     },
@@ -1404,8 +1404,8 @@ const runReleaseScopeGuard = async () => {
         'docs/stadium/',
         'scripts/run-stadium-isolated-qa.mjs',
         'scripts/stadium-seatmap-ops.mjs',
-        'src/components/AppRoutes.tsx',
-        'src/components/AuthenticatedStadiumFavoriteToggle.tsx',
+        'src/pages/AppRoutes.tsx',
+        'src/components/stadium/AuthenticatedStadiumFavoriteToggle.tsx',
         'cypress/e2e/stadium.cy.ts',
         'cypress/e2e/stadium-seatmap.cy.ts',
         'cypress/e2e/stadium-seatmap-incheon.cy.ts',
@@ -1415,26 +1415,26 @@ const runReleaseScopeGuard = async () => {
         'cypress/support/stadiumSeatmap.ts',
         'scripts/stadium-ux-audit.mjs',
         'src/components/DaejeonStadiumUxAuditContract.test.ts',
-        'src/components/HomeRuntime.tsx',
-        'src/components/StadiumGuide.css',
-        'src/components/StadiumGuidePlacesRuntime.tsx',
-        'src/components/StadiumGuideRuntime.tsx',
-        'src/components/changwon/ChangwonBottomSheet.tsx',
-        'src/components/changwon/ChangwonSeatMap.tsx',
-        'src/components/changwon/ChangwonSeatMapSvg.tsx',
-        'src/components/daejeon/DaejeonBottomSheet.tsx',
-        'src/components/daejeon/DaejeonSeatMap.tsx',
-        'src/components/gocheok/GocheokBottomSheet.tsx',
-        'src/components/gocheok/GocheokSeatMap.tsx',
-        'src/components/gocheok/GocheokSeatMapSvg.tsx',
-        'src/components/gwangju/GwangjuBottomSheet.tsx',
-        'src/components/gwangju/GwangjuSeatMap.tsx',
-        'src/components/gwangju/GwangjuSeatMapSvg.tsx',
-        'src/components/incheon/IncheonBottomSheet.tsx',
-        'src/components/incheon/IncheonSeatMap.test.tsx',
-        'src/components/incheon/IncheonSeatMap.tsx',
-        'src/components/incheon/IncheonSeatMapSvg.tsx',
-        'src/components/jamsil/JamsilSeatMap.tsx',
+        'src/components/home/HomeRuntime.tsx',
+        'src/components/stadium/StadiumGuide.css',
+        'src/components/stadium/StadiumGuidePlacesRuntime.tsx',
+        'src/components/stadium/StadiumGuideRuntime.tsx',
+        'src/components/stadiums/changwon/ChangwonBottomSheet.tsx',
+        'src/components/stadiums/changwon/ChangwonSeatMap.tsx',
+        'src/components/stadiums/changwon/ChangwonSeatMapSvg.tsx',
+        'src/components/stadiums/daejeon/DaejeonBottomSheet.tsx',
+        'src/components/stadiums/daejeon/DaejeonSeatMap.tsx',
+        'src/components/stadiums/gocheok/GocheokBottomSheet.tsx',
+        'src/components/stadiums/gocheok/GocheokSeatMap.tsx',
+        'src/components/stadiums/gocheok/GocheokSeatMapSvg.tsx',
+        'src/components/stadiums/gwangju/GwangjuBottomSheet.tsx',
+        'src/components/stadiums/gwangju/GwangjuSeatMap.tsx',
+        'src/components/stadiums/gwangju/GwangjuSeatMapSvg.tsx',
+        'src/components/stadiums/incheon/IncheonBottomSheet.tsx',
+        'src/components/stadiums/incheon/IncheonSeatMap.test.tsx',
+        'src/components/stadiums/incheon/IncheonSeatMap.tsx',
+        'src/components/stadiums/incheon/IncheonSeatMapSvg.tsx',
+        'src/components/stadiums/jamsil/JamsilSeatMap.tsx',
         'scripts/stadium-seatmap-standard-shell-pr-scope-guard.mjs',
         'src/components/stadiumSeatMap/SeatMapAttribution.tsx',
         'src/components/stadiumSeatMap/SeatMapBottomSheet.tsx',
@@ -1447,9 +1447,9 @@ const runReleaseScopeGuard = async () => {
         'src/components/stadiumSeatMap/seatMapInteractionUtils.ts',
         'src/components/stadiumSeatMap/seatMapCommonTypes.ts',
         'src/components/stadiumSeatMap/useSeatMapSelectionState.ts',
-        'src/components/stadiumSeatMapRegistry.tsx',
+        'src/components/stadium/stadiumSeatMapRegistry.tsx',
         'src/hooks/useStadiumGuide.ts',
-        'src/components/suwon/SuwonSeatMap.tsx',
+        'src/components/stadiums/suwon/SuwonSeatMap.tsx',
         'src/data/stadiums.ts',
         'src/data/incheonSeatData.test.ts',
         'src/data/incheonSeatData.ts',
@@ -1762,7 +1762,7 @@ const runReleaseScopeGuard = async () => {
       reason: 'Package script changes can be mixed with unrelated script work; current MM status requires manual review.',
     },
     {
-      file: 'src/components/StadiumGuideRuntimeSeatMaps.test.ts',
+      file: 'src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts',
       reason: 'Shared static test file contains multiple stadium contracts and should be reviewed before staging.',
     },
     {
@@ -1770,15 +1770,15 @@ const runReleaseScopeGuard = async () => {
       reason: 'Shared stadium dispatcher can include unrelated stadium command migration; confirm only Gwangju release hunks are intended before staging.',
     },
     {
-      file: 'src/components/ChatBotFloatingButton.tsx',
+      file: 'src/components/chatbot/ChatBotFloatingButton.tsx',
       reason: 'Chatbot launcher support should be reviewed with the chat runtime bundle guard fix.',
     },
     {
-      file: 'src/components/ChatBotRuntime.tsx',
+      file: 'src/components/chatbot/ChatBotRuntime.tsx',
       reason: 'Chatbot runtime auth imports should stay outside the release chat chunk forbidden manifest dependencies.',
     },
     {
-      file: 'src/components/MateResultsRuntime.tsx',
+      file: 'src/components/mate/MateResultsRuntime.tsx',
       reason: 'Build-budget support file should be reviewed with the final bundle guard report.',
     },
     {
@@ -2123,8 +2123,8 @@ const runPrStagingPlan = async () => {
   const reviewedUntrackedIncludedReleaseFiles = new Set([
     'scripts/gwangju-seatmap-artifact-scope-audit.mjs',
     'scripts/gwangju-seatmap-block-source-duplication-audit.mjs',
-    'src/components/gwangju/GwangjuSeatMapEditor.test.tsx',
-    'src/components/gwangju/GwangjuSeatMapEditor.tsx',
+    'src/components/stadiums/gwangju/GwangjuSeatMapEditor.test.tsx',
+    'src/components/stadiums/gwangju/GwangjuSeatMapEditor.tsx',
     'src/data/gwangjuSeatMapEditorDataset.ts',
   ]);
   
@@ -2667,8 +2667,8 @@ const runTargetedStaging = async () => {
   const EXPECTED_REVIEWED_UNTRACKED_FILES = [
     'scripts/gwangju-seatmap-artifact-scope-audit.mjs',
     'scripts/gwangju-seatmap-block-source-duplication-audit.mjs',
-    'src/components/gwangju/GwangjuSeatMapEditor.test.tsx',
-    'src/components/gwangju/GwangjuSeatMapEditor.tsx',
+    'src/components/stadiums/gwangju/GwangjuSeatMapEditor.test.tsx',
+    'src/components/stadiums/gwangju/GwangjuSeatMapEditor.tsx',
     'src/data/gwangjuSeatMapEditorDataset.ts',
   ];
   const allowedReviewStatuses = new Set(['ready', 'review-required']);

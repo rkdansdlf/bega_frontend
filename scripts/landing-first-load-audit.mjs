@@ -62,7 +62,7 @@ const inlinedLandingAssetNames = [
 const stateAuthManifestReferencePatterns = [
   { label: 'authStore', pattern: /src\/store\/authStore|authStore-/i },
   { label: 'AuthBootstrap', pattern: /src\/components\/AuthBootstrap\.tsx|(^|\/)AuthBootstrap-/i },
-  { label: 'RootEntryRouteAuthAware', pattern: /src\/components\/RootEntryRouteAuthAware\.tsx|RootEntryRouteAuthAware-/i },
+  { label: 'RootEntryRouteAuthAware', pattern: /src\/pages\/RootEntryRouteAuthAware\.tsx|RootEntryRouteAuthAware-/i },
   { label: 'vendor-zustand', pattern: /vendor-zustand/i },
 ];
 const stateAuthScriptMarkers = [
@@ -336,8 +336,8 @@ const readManifest = async () => {
   const entries = Object.entries(manifest);
   const entryEntry = entries.find(([key, entry]) => key === 'index.html' || entry?.isEntry);
   const landingEntry = entries.find(([key, entry]) => (
-    key === 'src/components/Landing.tsx'
-    || entry?.src === 'src/components/Landing.tsx'
+    key === 'src/components/landing/Landing.tsx'
+    || entry?.src === 'src/components/landing/Landing.tsx'
     || entry?.name === 'Landing'
   ));
 

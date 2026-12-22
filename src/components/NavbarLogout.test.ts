@@ -27,7 +27,7 @@ const loadLogoutHandler = (
   return runInNewContext(script, { logout, navigate, onClose: () => {} }) as () => Promise<void>;
 };
 
-for (const file of ['./Navbar.tsx', './PublicNavbarMenuPanel.tsx', './PublicNavbarDesktopAuthControls.tsx']) {
+for (const file of ['./layout/Navbar.tsx', './layout/PublicNavbarMenuPanel.tsx', './layout/PublicNavbarDesktopAuthControls.tsx']) {
   for (const result of [true, false]) {
     test(`${file} navigates only after logout resolves ${result}`, async () => {
       let resolve!: (result: boolean) => void;

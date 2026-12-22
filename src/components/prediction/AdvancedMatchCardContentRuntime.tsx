@@ -1,7 +1,7 @@
 import { lazy, Suspense, type ReactNode, useMemo } from 'react';
 
-import TeamLogo from '../TeamLogo';
-import ViewportDeferred from '../ViewportDeferred';
+import TeamLogo from '../common/TeamLogo';
+import ViewportDeferred from '../common/ViewportDeferred';
 import type { Game, GameDetail, GameSummary } from '../../types/prediction';
 import {
   getInningMetaTextStyle,

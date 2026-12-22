@@ -32,8 +32,8 @@ test.before(async () => {
     server: { hmr: false, middlewareMode: true },
   });
   const [cardModule, detailModule, confirmDialogModule] = await Promise.all([
-    viteServer.ssrLoadModule('/src/components/CheerCard.tsx'),
-    viteServer.ssrLoadModule('/src/components/CheerDetailArticleRuntime.tsx'),
+    viteServer.ssrLoadModule('/src/components/cheer/CheerCard.tsx'),
+    viteServer.ssrLoadModule('/src/components/cheer/CheerDetailArticleRuntime.tsx'),
     viteServer.ssrLoadModule('/src/components/contexts/ConfirmDialogContext.tsx'),
   ]);
   CheerCard = cardModule.default as CheerCardComponent;

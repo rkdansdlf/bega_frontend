@@ -9,6 +9,7 @@ interface PredictionMatchesErrorViewProps {
   matchesLoadErrorCode: string | null;
   predictionRecoveryPath: string;
   onReloadMatches: () => void;
+  isRetrying?: boolean;
 }
 
 export default function PredictionMatchesErrorView({
@@ -16,6 +17,7 @@ export default function PredictionMatchesErrorView({
   matchesLoadErrorCode,
   predictionRecoveryPath,
   onReloadMatches,
+  isRetrying = false,
 }: PredictionMatchesErrorViewProps) {
   const isManualDataRequired = isManualBaseballDataRequiredCode(matchesLoadErrorCode);
   const title = isManualDataRequired
@@ -63,9 +65,11 @@ export default function PredictionMatchesErrorView({
               data-testid="prediction-empty-retry"
               size="touch"
               variant="brand"
+              disabled={isRetrying}
+              aria-busy={isRetrying}
               onClick={onReloadMatches}
             >
-              다시 불러오기
+              {isRetrying ? '확인 중' : '다시 불러오기'}
             </Button>
             <Button
               data-testid="prediction-empty-recovery"

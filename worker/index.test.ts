@@ -372,7 +372,7 @@ test('worker spaRoutes stay in sync with AppRoutes', async () => {
   const { readFileSync } = await import('node:fs');
   const { fileURLToPath } = await import('node:url');
   const appRoutesSource = readFileSync(
-    fileURLToPath(new URL('../src/components/AppRoutes.tsx', import.meta.url)),
+    fileURLToPath(new URL('../src/pages/AppRoutes.tsx', import.meta.url)),
     'utf-8',
   );
   const appPaths = [...appRoutesSource.matchAll(/<Route\s+path="([^"]+)"/g)]
