@@ -76,6 +76,31 @@ describe('AI chatbot real integration smoke', () => {
         }
     };
 
+    let configuredRequestOrigin: string | undefined;
+    const resolveRequestOrigin = () => {
+        const configuredOrigin = configuredRequestOrigin;
+        try {
+            if (configuredOrigin?.trim()) {
+                const parsed = new URL(configuredOrigin);
+                if (['http:', 'https:'].includes(parsed.protocol)) {
+                    return parsed.origin;
+                }
+            }
+        } catch {
+            // Fall back to the local frontend origin.
+        }
+
+        const baseOrigin = resolveBaseOrigin();
+        if (!baseOrigin) return undefined;
+
+        const parsed = new URL(baseOrigin);
+        if (parsed.hostname === 'host.docker.internal') {
+            // Docker uses a different connection hostname for the local frontend.
+            parsed.hostname = '127.0.0.1';
+        }
+        return parsed.origin;
+    };
+
     const buildAppUrl = (path: string) => {
         const safePath = path.startsWith('/') ? path : `/${path}`;
         const baseOrigin = resolveBaseOrigin();
@@ -293,11 +318,23 @@ describe('AI chatbot real integration smoke', () => {
 
     before(function () {
         const context = this;
+        let requireRealAi = false;
+        const unavailable = (reason: string) => {
+            if (requireRealAi) {
+                throw new Error(`Required chatbot smoke unavailable: ${reason}`);
+            }
+            cy.log(`Skipping chatbot-real: ${reason}`);
+            context.skip();
+        };
 
-        return resolveBackendBaseUrl().then((backendBaseUrl) => {
+        return cy.env(['REQUIRE_REAL_AI', 'SMOKE_REQUEST_ORIGIN']).then((env) => {
+            requireRealAi = String(env.REQUIRE_REAL_AI).toLowerCase() === 'true';
+            configuredRequestOrigin = typeof env.SMOKE_REQUEST_ORIGIN === 'string'
+                ? env.SMOKE_REQUEST_ORIGIN
+                : undefined;
+        }).then(() => resolveBackendBaseUrl()).then((backendBaseUrl) => {
             if (!backendBaseUrl) {
-                cy.log('Skipping chatbot-real: BACKEND_BASE_URL is not available.');
-                context.skip();
+                unavailable('BACKEND_BASE_URL is not available.');
                 return;
             }
 
@@ -313,8 +350,7 @@ describe('AI chatbot real integration smoke', () => {
             }).then(() => loginAsSmokeUser(backendBaseUrl))
                 .then((loggedIn) => {
                     if (!loggedIn) {
-                        cy.log('Skipping chatbot-real: unable to authenticate smoke user.');
-                        context.skip();
+                        unavailable('unable to authenticate smoke user.');
                         return;
                     }
 
@@ -322,7 +358,7 @@ describe('AI chatbot real integration smoke', () => {
                     // Referer를 자동으로 붙이지 않는다. JWTFilter의 CSRF Referer/Origin
                     // 검사(인증 토큰이 있는 상태변경 요청에 적용)가 이를 차단하므로
                     // 명시적으로 Origin/Referer를 지정해야 한다.
-                    const baseOrigin = resolveBaseOrigin();
+                    const baseOrigin = resolveRequestOrigin();
                     return cy.request({
                         method: 'POST',
                         url: buildAppUrl('/api/ai/chat/stream'),
@@ -338,8 +374,7 @@ describe('AI chatbot real integration smoke', () => {
                         }
 
                         if (isAiStreamUnavailableResponse(probeResponse)) {
-                            cy.log('Skipping chatbot-real: AI stream upstream is not ready.');
-                            context.skip();
+                            unavailable(`AI stream probe returned ${probeResponse.status}.`);
                             return;
                         }
 
@@ -351,6 +386,8 @@ describe('AI chatbot real integration smoke', () => {
 
     it('streams a real chatbot answer without exposing raw internal errors', function () {
         const question = 'KBO를 한 문장으로 소개해줘.';
+        const requestOrigin = resolveRequestOrigin();
+        const requestHeaders = requestOrigin ? { Origin: requestOrigin, Referer: `${requestOrigin}/` } : undefined;
 
         resolveBackendBaseUrl().then((backendBaseUrl) => {
             expect(backendBaseUrl, 'resolved backend url').to.be.a('string').and.not.be.empty;
@@ -385,12 +422,13 @@ describe('AI chatbot real integration smoke', () => {
 
             cy.contains('대화 내용을 불러오는 중입니다.', { timeout: 30000 }).should('not.exist');
             cy.get('@chatbotPanel').within(() => {
-                cy.getBySel('chatbot-tab-conversation').should('have.attr', 'data-state', 'active');
+                cy.getBySel('chatbot-tab-conversation').should('have.attr', 'aria-selected', 'true');
             });
 
             cy.request<ApiEnvelope<{ sessionId?: number }>>({
                 method: 'POST',
                 url: buildAppUrl('/api/ai/chat/sessions'),
+                headers: requestHeaders,
             }).then((createSessionResponse) => {
                 expect(createSessionResponse.status).to.be.oneOf([200, 201]);
                 expect(createSessionResponse.body?.success).to.eq(true);
@@ -401,6 +439,7 @@ describe('AI chatbot real integration smoke', () => {
                 cy.request<ApiEnvelope<{ messageId?: number }>>({
                     method: 'POST',
                     url: buildAppUrl(`/api/ai/chat/sessions/${sessionId}/messages/user`),
+                    headers: requestHeaders,
                     body: {
                         content: question,
                     },
@@ -411,6 +450,7 @@ describe('AI chatbot real integration smoke', () => {
                     cy.request<{ answer?: string; verified?: boolean; cached?: boolean }>({
                         method: 'POST',
                         url: buildAppUrl('/api/ai/chat/completion'),
+                        headers: requestHeaders,
                         body: {
                             question,
                             history: null,
@@ -427,11 +467,12 @@ describe('AI chatbot real integration smoke', () => {
                         cy.request<ApiEnvelope<{ messageId?: number }>>({
                             method: 'POST',
                             url: buildAppUrl(`/api/ai/chat/sessions/${sessionId}/messages/assistant`),
+                            headers: requestHeaders,
                             body: {
                                 content: assistantText,
                                 status: 'COMPLETED',
-                                verified: true,
-                                cached: false,
+                                verified: completionResponse.body?.verified === true,
+                                cached: completionResponse.body?.cached === true,
                                 metadata: {
                                     source: 'chatbot-real-smoke',
                                 },
@@ -461,6 +502,7 @@ describe('AI chatbot real integration smoke', () => {
                             cy.request({
                                 method: 'POST',
                                 url: buildAppUrl(`/api/ai/chat/favorites/${assistantMessageId}`),
+                                headers: requestHeaders,
                             }).then((favoriteResponse) => {
                                 expect(favoriteResponse.status).to.be.oneOf([200, 201]);
                             });
