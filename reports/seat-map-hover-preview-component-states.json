@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-08-31T19:11:54.615Z",
+  "generatedAt": "2026-12-22T16:39:35.823Z",
   "baseUrl": "http://127.0.0.1:5182",
   "scope": "component-states",
   "isolation": "fresh-page-and-storage-per-scenario-with-bounded-module-affine-worker-groups",
@@ -28,145 +28,397 @@
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=boundary-minimum|variant.theme=dark",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-boundary-minimum-variant-theme-dark-bcc2cff7442b.png",
-      "sha256": "c2c650e78a92902c1944c2f78c03196f498dad6f8b91c0b9e5f785792f166a86",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-boundary-minimum-variant-theme-dark-cdd51ba2e609.png",
+      "attempts": 1,
+      "sha256": "b74bca005074234c61b4656158942a6a9d85aeb44292a01d4a46907613de7f55"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=boundary-minimum|variant.theme=light",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-boundary-minimum-variant-theme-ligh-5663720226a2.png",
-      "sha256": "d59e502e59412ce6fcad550f08905c0c80d98e534f35622d9e0ec044e63ec963",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-boundary-minimum-variant-theme-ligh-b18350c5cf7f.png",
+      "attempts": 1,
+      "sha256": "cfb3614d2ed7117fbb83d4a548957c4855a37cdfd8c5b45a56437b704eafeca6"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=empty|variant.theme=dark",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-empty-variant-theme-dark-bb974629e508.png",
-      "sha256": "fc7304f5f15ec11eef860ad371a958304e60f07db2667de210c3c2ed06d7ede8",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-empty-variant-theme-dark-ff42a958ac46.png",
+      "attempts": 1,
+      "sha256": "cf97c538231b33def151d51a248155feb4a393b3674121e9c781d2da7e80ef7d"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=empty|variant.theme=light",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-empty-variant-theme-light-e5160a04dc27.png",
-      "sha256": "1b6ab0027ba97fbd029d51337d202165f2533c64b5cb6927849b7197ff946abb",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-empty-variant-theme-light-d328d568f9ad.png",
+      "attempts": 1,
+      "sha256": "5438da924b73eb5ae184715fdda3f93fd7aa8223c6b3b84c978d305b6ffaf004"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=long-korean|variant.theme=dark",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-long-korean-variant-theme-dark-9c60f4bfbd01.png",
-      "sha256": "b24eecbce7ec4d729f99684cd5859f83b3fd3d586e65d9b0324290b667976ee4",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-long-korean-variant-theme-dark-36e2eb170d11.png",
+      "attempts": 1,
+      "sha256": "83aca7541ef838256a4d3e4444487c947c0df71957e0782d2cb4650c126aaa2f"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=long-korean|variant.theme=light",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-long-korean-variant-theme-light-ea0262fb4993.png",
-      "sha256": "651f0ec5cebefc49907a9de5c715ce9e55adf4a604bc5c7ae04021acfd28abff",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-long-korean-variant-theme-light-cef38b3cc889.png",
+      "attempts": 1,
+      "sha256": "7d821929953744bbfab1fdae527fe362cfbbe9064e0588d86b3c996edfefa0bf"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=maximum-supported|variant.theme=dark",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-maximum-supported-variant-theme-dar-8e63713a7a79.png",
-      "sha256": "bc4fb08275582aacf6a6b85f8456bb2993d01bed20d60964af16f6a004cdb0e2",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-maximum-supported-variant-theme-dar-746c9102b560.png",
+      "attempts": 1,
+      "sha256": "2ec1fc9e1cf14bc60e5158940bce7e5927a285683c1f2ca61a621414aa35f24d"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=maximum-supported|variant.theme=light",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-maximum-supported-variant-theme-lig-f9848590fd5b.png",
-      "sha256": "f5e9a0ba6eb5f578aac7ab543c41229db21390ac4c6bae1c0365e07061669ea8",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-maximum-supported-variant-theme-lig-caa1fafd340c.png",
+      "attempts": 1,
+      "sha256": "10de20072cf207ff2aa1c44934c2423116c6d1fd27dff2457bf14b0f7d9cc7ba"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=null-optional|variant.theme=dark",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-null-optional-variant-theme-dark-322196ac6c21.png",
-      "sha256": "742cfbe1c6ce40f41f63052d923d25a39f2971b92003c4372f1a60935f835f18",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-null-optional-variant-theme-dark-2eef9fdaf7d6.png",
+      "attempts": 1,
+      "sha256": "e479f66fd2b1a973d90352ba432d45fa8777301c5adf9be3c5516ec0acb601ba"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=null-optional|variant.theme=light",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-null-optional-variant-theme-light-0a554b16e033.png",
-      "sha256": "9c8531eb8395658e36e39cc56f911e7eb3d407099cf2ca6acab4df2fd9cb3d34",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-null-optional-variant-theme-light-fdf1c8d230cd.png",
+      "attempts": 1,
+      "sha256": "650d319c7a5b85fb89fc4252e97d79e1b373af30b024900342330d6fe16354e6"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=partial|variant.theme=dark",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-partial-variant-theme-dark-1c7d5b75a5a7.png",
-      "sha256": "8c907cd4e4b76274de48ad4bc160903dd0418fa9c48a73f1e28eb1775e04e0aa",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-partial-variant-theme-dark-a96f057c11ca.png",
+      "attempts": 1,
+      "sha256": "b9369952bfba4052b6bc8bce494f2fca311634a59a4f03b68d236201c0beb534"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=partial|variant.theme=light",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-partial-variant-theme-light-033448de4e9f.png",
-      "sha256": "75deec69bbf38c3b97b28d77ebbdd27b5d3878fa2dd056019fa6a1276e50a6fa",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-partial-variant-theme-light-0ba51aae526c.png",
+      "attempts": 1,
+      "sha256": "e6e28c7f206789df05ee59baed177c72cde2a67bc097a588234c7ad98aca4e5b"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=populated|variant.theme=dark",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-populated-variant-theme-dark-0579f47d0756.png",
-      "sha256": "be84c958540290ae77a6d4292219b4a7675f393ae3adb52d343a39928f005e77",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-populated-variant-theme-dark-c40035bc631d.png",
+      "attempts": 1,
+      "sha256": "47c08fec99446d4832ac4b6df1815dcf08f8ac53ac60a5fb30cb018dae7bfbc0"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=populated|variant.theme=light",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-populated-variant-theme-light-dc938a7c8c49.png",
-      "sha256": "1dadf543108eb940f17b72a8fcbbcb646a3cb4f36279d5fe86698defd0d41559",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-populated-variant-theme-light-f907671d03ee.png",
+      "attempts": 1,
+      "sha256": "9881097a2c5c95dcc99a427285845171dab8b5074c5dbfffba09710671096195"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=single|variant.theme=dark",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-single-variant-theme-dark-f814449fa650.png",
-      "sha256": "68f35ac79611655eaaa6f988131e464d41216fe394a581a132ed6e9003d593ef",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-single-variant-theme-dark-47af126a6fff.png",
+      "attempts": 1,
+      "sha256": "eb22922efa5e7db4d94cef57479cfb4b8b69fd86adbcc8274240602c516b022b"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=single|variant.theme=light",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-single-variant-theme-light-89456047dac9.png",
-      "sha256": "0f2c2de465646b7738498f57965c1ffb760121163add9a0a7b0aafeceb7a0e0d",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-single-variant-theme-light-3bdba867a176.png",
+      "attempts": 1,
+      "sha256": "73e3a3666d9430430fc3feb2a2b0093a3041ac569fea5b820e80352c21780ab6"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=unbroken-token|variant.theme=dark",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-unbroken-token-variant-theme-dark-c2c1fcb833c1.png",
-      "sha256": "2f0c469c9c3f8cbd37756ca3ce7b27fd8776d29b256cdb178a19f1912c0b3fb0",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-unbroken-token-variant-theme-dark-eeda02f35768.png",
+      "attempts": 1,
+      "sha256": "6da559f56b23fa47e779eced4e6eff726bacb5795d598f6f7d687457ac5ef53c"
     },
     {
       "scenarioId": "state:src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview:data=unbroken-token|variant.theme=light",
       "componentId": "src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview",
       "status": "pass",
-      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-unbroken-token-variant-theme-light-57a6a851bd17.png",
-      "sha256": "7b0d942dd5ab4f6c9701e4499374746b0c963f3aa0b8bff31b856d423ab8edb6",
-      "attempts": 1
+      "designIntent": {
+        "profileId": "stadium",
+        "ruleIds": [
+          "interaction.touch-target",
+          "interaction.focus-visible",
+          "layout.text-scale",
+          "motion.reduced",
+          "tokens.semantic-colors",
+          "framework.react-stack-guidance"
+        ]
+      },
+      "touchTargetChecks": {
+        "markedTargetCount": 0
+      },
+      "screenshot": "reports/seat-map-hover-preview-screenshots/seatmaphoverpreview-seatmaphoverpreview-data-unbroken-token-variant-theme-light-6eea44e4882b.png",
+      "attempts": 1,
+      "sha256": "fac8400c9c8dcb0a49b1cc50c01d7d0b793ab4cc71e9d6fecf5e3ebc6b4f1d46"
     }
   ]
 }
