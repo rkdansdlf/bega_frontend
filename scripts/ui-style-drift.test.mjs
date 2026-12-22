@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { collectUiStyleDriftFailures, collectUiStyleDriftFindings } from './ui-style-drift.mjs';
+import { FIXED_SIZE_HINT, collectUiStyleDriftFailures, collectUiStyleDriftFindings } from './ui-style-drift.mjs';
 
 const baseline = { schemaVersion: 1, entries: [] };
 const check = (sources, options = {}) => collectUiStyleDriftFailures({ sources, baseline, ...options });
@@ -118,4 +118,17 @@ test('intentional exceptions remain counted and cannot allow new styles across a
 test('invalid or blanket baseline entries fail closed', () => {
   const failures = check({}, { baseline: { schemaVersion: 1, entries: [{ file: 'src/**', count: 999 }] } });
   assert.ok(failures.some((failure) => failure.includes('baseline')));
+});
+
+test('fixed size failures carry the root font size hint once, other rules do not', () => {
+  const sized = check({ 'src/components/Probe.tsx': "const cls = 'p-[12px] gap-[8px] text-[13px]';" });
+  assert.equal(sized.filter((failure) => failure === FIXED_SIZE_HINT).length, 1);
+  assert.equal(sized.at(-1), FIXED_SIZE_HINT);
+  assert.ok(FIXED_SIZE_HINT.includes('16px root') && FIXED_SIZE_HINT.includes('200%'));
+  const colors = check({ 'src/components/Probe.tsx': "const cls = 'bg-[#1b4338]';" });
+  assert.ok(colors.length > 0 && !colors.includes(FIXED_SIZE_HINT));
+  assert.deepEqual(collectUiStyleDriftFailures({
+    sources: { 'src/components/Probe.tsx': "const cls = 'p-[12px]';" },
+    baseline: { schemaVersion: 1, entries: [{ file: 'src/components/Probe.tsx', rule: 'arbitrary-dimension-spacing', value: 'p-[12px]', count: 1, disposition: 'intentional-exception', reason: 'caps mobile padding at 200% text', owner: 'frontend/design-system' }] },
+  }), []);
 });
