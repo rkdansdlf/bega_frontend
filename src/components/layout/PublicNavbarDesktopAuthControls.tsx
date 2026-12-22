@@ -9,6 +9,7 @@ import {
 } from '../icons/NavbarIcons';
 import { Button } from '../ui/button';
 import { ProfileAvatar } from '../ui/ProfileAvatar';
+import { COMPACT_AUTH_BUTTON_SIZE } from './navbarAuthControlsMetrics';
 
 interface PublicNavbarDesktopAuthControlsProps {
   isAuthBootstrapPending?: boolean;
@@ -20,8 +21,6 @@ interface PublicNavbarDesktopAuthControlsProps {
     userRole?: string;
   };
 }
-
-const COMPACT_AUTH_BUTTON_SIZE = 40;
 
 export default function PublicNavbarDesktopAuthControls({
   isAuthBootstrapPending = false,
