@@ -8,7 +8,7 @@ import {
   PREDICTION_SURFACE_CARD_CLASS,
 } from './predictionUiTokens';
 
-const RankingPrediction = lazy(() => import('../RankingPrediction'));
+const RankingPrediction = lazy(() => import('./RankingPrediction'));
 const PredictionStatsPanel = lazy(() => import('./PredictionStatsPanel'));
 
 interface PredictionRankingTabProps {

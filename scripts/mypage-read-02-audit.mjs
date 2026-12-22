@@ -346,7 +346,7 @@ const main = async () => {
     'src/components/mypage/DiaryStatistics.tsx',
     'src/components/mypage/MyPageSeasonEmptyState.tsx',
     'src/components/mypage/MyPageSeason.css',
-    'src/components/MyPageRuntime.tsx',
+    'src/components/mypage/MyPageRuntime.tsx',
     'scripts/mypage-read-01-fixtures.mjs',
     'scripts/mypage-read-01-audit.mjs',
     'scripts/mypage-read-02-audit.mjs',

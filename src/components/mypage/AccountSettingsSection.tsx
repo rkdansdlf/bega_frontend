@@ -15,8 +15,8 @@ import { ACCOUNT_SETTINGS_REDIRECT_PATH } from '../../utils/authFlow';
 import type { UserProviderDto } from '../../types/profile';
 import type { AccountSettingsSecurityRuntimeVisualQaStateOverride } from './AccountSettingsSecurityRuntime';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import VerificationRequiredDialog from '../VerificationRequiredDialog';
-import ViewportDeferred from '../ViewportDeferred';
+import VerificationRequiredDialog from '../common/VerificationRequiredDialog';
+import ViewportDeferred from '../common/ViewportDeferred';
 import PlainDialog from '../ui/plain-dialog';
 import {
   MyPageLinkIcon,

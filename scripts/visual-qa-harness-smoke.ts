@@ -918,7 +918,7 @@ export const resolveHarnessRequestPolicy = (
   return 'continue';
 };
 
-const HOME_RUNTIME_COMPONENT_ID = 'src/components/HomeRuntime.tsx#HomeRuntime';
+const HOME_RUNTIME_COMPONENT_ID = 'src/components/home/HomeRuntime.tsx#HomeRuntime';
 const PASSWORD_CHANGE_COMPONENT_ID = 'src/components/mypage/PasswordChangeSection.tsx#PasswordChangeSection';
 const DIRECT_MESSAGE_RUNTIME_COMPONENT_ID = 'src/components/dm/DirectMessageRuntime.tsx#DirectMessageRuntime';
 

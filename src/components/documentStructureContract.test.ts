@@ -13,9 +13,9 @@ describe('document structure contract', () => {
   });
 
   it('pages without a visible page title still expose exactly one h1', async () => {
-    const cheer = await readSource('./CheerRuntime.tsx');
+    const cheer = await readSource('./cheer/CheerRuntime.tsx');
     const prediction = await readSource('./prediction/PredictionRuntime.tsx');
-    const offseason = await readSource('./OffSeasonHomePrimaryRuntime.tsx');
+    const offseason = await readSource('./offseason/OffSeasonHomePrimaryRuntime.tsx');
 
     for (const [name, source] of [['cheer', cheer], ['prediction', prediction], ['offseason', offseason]]) {
       assert.equal((source.match(/<h1\b/g) ?? []).length, 1, `${name} has one h1`);
@@ -23,7 +23,7 @@ describe('document structure contract', () => {
   });
 
   it('terms and privacy pages lift markdown headings so h1 is followed by h2', async () => {
-    for (const file of ['./TermsOfService.tsx', './PrivacyPolicy.tsx']) {
+    for (const file of ['../pages/TermsOfService.tsx', '../pages/PrivacyPolicy.tsx']) {
       const source = await readSource(file);
       assert.match(source, /omitFirstHeading headingLevelOffset=\{-1\}/, file);
     }
@@ -31,11 +31,11 @@ describe('document structure contract', () => {
 
   it('stadium, notice and offseason pages do not jump from h1 to h3', async () => {
     for (const file of [
-      './StadiumGuideRuntime.tsx',
-      './NoticePageRuntime.tsx',
-      './OffSeasonHomePrimaryRuntime.tsx',
-      './OffSeasonHomeHighlightsRuntime.tsx',
-      './OffSeasonHomeNewsRuntime.tsx',
+      './stadium/StadiumGuideRuntime.tsx',
+      '../pages/NoticePageRuntime.tsx',
+      './offseason/OffSeasonHomePrimaryRuntime.tsx',
+      './offseason/OffSeasonHomeHighlightsRuntime.tsx',
+      './offseason/OffSeasonHomeNewsRuntime.tsx',
     ]) {
       const source = await readSource(file);
       const levels = [...source.matchAll(/<h([1-6])\b/g)].map((match) => Number(match[1]));

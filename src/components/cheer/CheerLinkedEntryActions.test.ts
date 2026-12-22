@@ -348,7 +348,7 @@ test('eligible Diary read mode enables the cheer control and exposes loading sem
 });
 
 test('Mate action section shows separate friend and host-pending cheer controls only', async () => {
-  const { default: MateDetailActionSection } = await import('../MateDetailActionSection');
+  const { default: MateDetailActionSection } = await import('../mate/MateDetailActionSection');
   const baseProps = {
     party: createParty(),
     actionContext: { eyebrow: '호스트 모드', title: '관리', detail: '상세' },

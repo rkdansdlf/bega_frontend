@@ -4,7 +4,7 @@ import test from 'node:test';
 
 test('landing footer uses real navigation and mobile-safe touch targets', async () => {
   const source = await readFile(new URL('./LandingFooter.tsx', import.meta.url), 'utf8');
-  const styles = await readFile(new URL('../Landing.css', import.meta.url), 'utf8');
+  const styles = await readFile(new URL('./Landing.css', import.meta.url), 'utf8');
 
   assert.doesNotMatch(source, /href="#"/);
   assert.match(source, /to: '\/home'/);

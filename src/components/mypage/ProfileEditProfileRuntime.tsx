@@ -13,13 +13,13 @@ import {
   AlertDescription,
   AlertTitle,
 } from '../ui/alert';
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import PlainDialog from '../ui/plain-dialog';
 import { FRANCHISE_TEAM_IDS, TEAM_DATA } from '../../constants/teams';
 import type { NicknameCheckState } from '../../types/profile';
 
 const TEAM_TEST_HINT = '구단 테스트로 나에게 맞는 응원스타일을 확인해 보세요.';
-const LazyTeamRecommendationTest = lazy(() => import('../TeamRecommendationTest'));
+const LazyTeamRecommendationTest = lazy(() => import('../common/TeamRecommendationTest'));
 
 const getNicknameTextStyle = (state: NicknameCheckState): CSSProperties => {
   switch (state) {

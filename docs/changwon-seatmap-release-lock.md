@@ -71,7 +71,7 @@
 ```bash
 npm run qa:stadium:changwon:release-lock
 npm run stadium:changwon:trace-manifest
-node --import tsx --test src/components/StadiumGuideRuntimeSeatMaps.test.ts
+node --import tsx --test src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts
 npm run test:stadium:seatmaps
 env VITE_SITE_URL=http://localhost:5176 VITE_API_BASE_URL=http://localhost:8080 npm run build
 ```
@@ -108,7 +108,7 @@ env VITE_SITE_URL=http://localhost:5176 VITE_API_BASE_URL=http://localhost:8080 
   - `filterGroups=7`
   - `lowCoverageApprovedExceptions=8`
   - `blockers=0`
-- `node --import tsx --test src/data/changwonSeatData.test.ts src/components/StadiumGuideRuntimeSeatMaps.test.ts`: PASS, 55 tests
+- `node --import tsx --test src/data/changwonSeatData.test.ts src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts`: PASS, 55 tests
 - `node scripts/stadium-seatmap-ops.mjs changwon trace-review`: PASS
   - `Scenarios=2`
   - `Overflow failures=0`

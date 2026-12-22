@@ -949,7 +949,7 @@ test('대구 미검수 polygon 구역별 정밀화 workset은 모든 row를 구�
 ;
 
 test('대구 marker-only 항목은 seat polygon layer와 분리되어 렌더링된다', () => {
-  const source = readFileSync(new URL('../components/daegu/DaeguSeatMapSvg.tsx', import.meta.url), 'utf8');
+  const source = readFileSync(new URL('../components/stadiums/daegu/DaeguSeatMapSvg.tsx', import.meta.url), 'utf8');
   assert.ok(source.includes('data-layer="daegu-seat-polygon-layer"'), 'seat polygon layer should be explicit');
   assert.ok(source.includes('data-layer="daegu-review-polygon-layer"'), 'review-only polygon layer should be explicit');
   assert.ok(source.includes('data-layer="daegu-marker-layer"'), 'marker layer should be explicit');
@@ -1166,8 +1166,8 @@ test('대구 official-only retrace workset은 58개 블럭을 4096 operator 좌�
 });
 
 test('대구 좌석도는 DAEGU_CANONICAL_2026 단일 4096 source만 렌더링한다', () => {
-  const seatMapSource = readFileSync(new URL('../components/daegu/DaeguSeatMap.tsx', import.meta.url), 'utf8');
-  const svgSource = readFileSync(new URL('../components/daegu/DaeguSeatMapSvg.tsx', import.meta.url), 'utf8');
+  const seatMapSource = readFileSync(new URL('../components/stadiums/daegu/DaeguSeatMap.tsx', import.meta.url), 'utf8');
+  const svgSource = readFileSync(new URL('../components/stadiums/daegu/DaeguSeatMapSvg.tsx', import.meta.url), 'utf8');
 
   assert.ok(seatMapSource.includes('DAEGU_CANONICAL_BLOCKS'), 'Daegu seatmap should use the canonical runtime block dataset');
   assert.ok(seatMapSource.includes('DAEGU_CANONICAL_SEATMAP_IMAGE'), 'Daegu seatmap attribution should use the canonical image');
