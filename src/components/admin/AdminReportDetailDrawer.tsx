@@ -97,7 +97,7 @@ export default function AdminReportDetailDrawer({
   const isTerminalAppeal = appealStatus === 'ACCEPTED' || appealStatus === 'REJECTED';
 
   const actions = selectedReportDetail && !reportDetailLoading && !reportDetailError ? (
-    <div className="admin-report-detail-actions w-full space-y-3">
+    <div className="w-full space-y-3">
       {appealStatus && appealStatus !== 'NONE' && (
         <div className="space-y-2">
           <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-3">

@@ -14140,6 +14140,36 @@
       "reason": "Fixed px on purpose: dock items are top-aligned so icons and first label lines share one line when some labels wrap at 200% text (320-390px). 7.4375px equals the old centring offset in the 50px item at normal text, so the dock is pixel-identical there. Found by the click sweep 2026-12-18. Replace only with a px-based token.",
       "owner": "frontend/design-system",
       "sourceCount": 2
+    },
+    {
+      "file": "src/components/admin/AdminPageRuntimeContent.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "mr-[6px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the admin menu's side spacing doubles in rem at 200% text and leaves too little width for a five-letter menu name on a 320px screen, which then splits mid-word. Equal to the old rem value at normal text. Checked by admin-shell-copy-design.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/admin/AdminPageRuntimeContent.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the admin menu's side spacing doubles in rem at 200% text and leaves too little width for a five-letter menu name on a 320px screen, which then splits mid-word. Equal to the old rem value at normal text. Checked by admin-shell-copy-design.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/admin/AdminPageRuntimeContent.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[8px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the admin menu's side spacing doubles in rem at 200% text and leaves too little width for a five-letter menu name on a 320px screen, which then splits mid-word. Equal to the old rem value at normal text. Checked by admin-shell-copy-design.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
     }
   ],
   "sourceSummary": {
