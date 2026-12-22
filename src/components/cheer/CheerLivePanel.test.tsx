@@ -23,7 +23,7 @@ test('CheerLivePanel 오류 상태는 수동 데이터, 동기화 중, 일반 �
   assert.deepEqual(
     getBaseballScheduleErrorPresentation(BASEBALL_DATA_SYNC_PENDING_CODE),
     {
-      message: '야구 데이터 동기화가 진행 중입니다.',
+      message: '야구 데이터를 업데이트하는 중입니다.',
       codeToken: null,
     },
   );

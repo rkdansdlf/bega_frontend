@@ -309,7 +309,7 @@ export default function MateDetailContentRuntime({
         title: pendingApplicationCount > 0 ? '신청을 검토하고 파티를 관리하세요.' : '현재 파티 상태를 관리할 수 있습니다.',
         detail: approvedApplicationCount > 0
           ? '승인된 참여자와 채팅을 열고 체크인 준비를 진행할 수 있습니다.'
-          : (canConvertToSale ? '경기 임박 시 판매 전환도 가능합니다.' : '새 신청이 들어오면 이 영역에서 바로 대응할 수 있습니다.'),
+          : (canConvertToSale ? '경기 임박 시 판매 전환도 가능합니다.' : '새 신청이 들어오면 여기에서 승인하거나 거절할 수 있습니다.'),
       };
     }
     if (isApproved) {

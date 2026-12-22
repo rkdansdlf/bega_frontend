@@ -100,7 +100,7 @@ describe('Mate Chat Image Upload', () => {
 
     cy.get('[data-testid="chat-summary-strip"]').within(() => {
       cy.contains('대화 권한').should('be.visible');
-      cy.contains('거래 흐름').should('be.visible');
+      cy.contains('거래 방식').should('be.visible');
       cy.contains('연결 상태').should('be.visible');
     });
     cy.contains('대화 기록').should('be.visible');

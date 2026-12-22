@@ -144,7 +144,7 @@ export default function SignUp(props: SignUpProps) {
     <AuthLayout>
       <AuthHeader
         title="회원가입"
-        description="응원팀과 프로필 정보를 설정해 BEGA 경험을 바로 시작하세요."
+        description="프로필과 응원팀을 설정하고 가입하세요."
         data-testid="signup-header"
       />
 
@@ -387,7 +387,7 @@ export default function SignUp(props: SignUpProps) {
                 처리 중...
               </span>
             ) : isSuccess ? (
-              <span className="flex items-center justify-center">성공!</span>
+              <span className="flex items-center justify-center">가입 완료</span>
             ) : '회원가입'}
           </Button>
 

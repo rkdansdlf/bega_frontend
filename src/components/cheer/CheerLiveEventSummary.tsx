@@ -72,7 +72,7 @@ export default function CheerLiveEventSummary({
           </p>
           {isManualDataRequired ? (
             <>
-              <p className="mt-1 leading-relaxed">내부 game_events 데이터가 준비되지 않아 임의로 채우지 않습니다. 운영자 데이터 입력 후 갱신됩니다.</p>
+              <p className="mt-1 leading-relaxed">실시간 기록이 아직 없어 임의로 채우지 않습니다. 운영자 데이터 입력 후 갱신됩니다.</p>
               <code className="mt-2 inline-flex rounded border border-amber-300/70 bg-amber-100/70 px-2 py-0.5 text-11 dark:border-amber-300/50 dark:bg-amber-900/30">
                 {MANUAL_BASEBALL_DATA_REQUIRED_CODE}
               </code>
@@ -96,7 +96,7 @@ export default function CheerLiveEventSummary({
                   {event.resultCode || event.eventType ? <span>{event.resultCode || event.eventType}</span> : null}
                 </div>
                 <p className="mt-1 text-body font-semibold leading-relaxed text-slate-900 dark:text-white">
-                  {event.description || '내부 이벤트 설명이 아직 입력되지 않았습니다.'}
+                  {event.description || '상세 내용이 아직 없습니다.'}
                 </p>
               </li>
             );
@@ -106,7 +106,7 @@ export default function CheerLiveEventSummary({
         <div className="mt-3 h-16 animate-skeleton-pulse rounded-xl bg-[var(--cheer-chip-bg)]" />
       ) : !errorMessage ? (
         <p className="mt-3 rounded-xl bg-[var(--cheer-chip-bg)] px-3 py-3 text-caption font-semibold text-slate-500 dark:text-slate-300">
-          내부 경기 이벤트가 등록되면 여기에 실시간으로 표시됩니다.
+          경기 중 주요 장면이 여기에 표시됩니다.
         </p>
       ) : null}
     </section>

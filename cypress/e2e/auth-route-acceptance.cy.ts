@@ -216,7 +216,7 @@ describe('OAuth callback and legacy profile route acceptance', () => {
 
         cy.location('pathname').should('eq', '/login');
         cy.location('search').should('include', 'error=invalid_oauth2_request');
-        cy.contains('OAuth2 인증 요청이 유효하지 않습니다. 다시 시도해주세요.').should('be.visible');
+        cy.contains('소셜 로그인 요청이 올바르지 않습니다. 다시 시도해주세요.').should('be.visible');
         cy.document().then((doc) => {
             const win = doc.defaultView!;
             expect(doc.documentElement.scrollWidth).to.be.at.most(win.innerWidth);

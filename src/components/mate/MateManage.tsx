@@ -325,7 +325,7 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
             : currentParty.status,
         };
       }, {}, viewerScope);
-      toast.success('신청이 승인되었습니다!');
+      toast.success('신청이 승인되었습니다.');
     } catch (error: unknown) {
       console.error('신청 승인 중 오류:', error);
       const errorMessage = getApiErrorMessage(error, '신청 승인에 실패했습니다.');

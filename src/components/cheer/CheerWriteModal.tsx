@@ -432,7 +432,7 @@ export function CheerWriteModalContent({
                                     </div>
                                     <div>
                                         <label htmlFor="cheer-write-source-snapshot-type" className="mb-1 block text-caption font-bold text-slate-500 dark:text-white/70">
-                                            스냅샷 유형 (선택)
+                                            자료 유형 (선택)
                                         </label>
                                         <input
                                             id="cheer-write-source-snapshot-type"
@@ -445,7 +445,7 @@ export function CheerWriteModalContent({
                             )}
                             <AutosizeTextarea
                                 autoFocus
-                                placeholder="지금 우리 팀에게 응원을 남겨주세요!"
+                                placeholder="우리 팀에게 응원을 남겨주세요."
                                 className="w-full resize-none border-none bg-transparent text-base sm:text-19 lg:text-20 leading-relaxed text-[#0f1419] dark:text-white placeholder:text-[#536471] dark:placeholder:text-slate-500 focus:outline-none focus:ring-0 min-h-[150px] sm:min-h-[200px] lg:min-h-[300px]"
                                 minRows={8}
                                 maxRows={15}

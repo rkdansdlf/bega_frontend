@@ -29,7 +29,7 @@ export const useKakaoMap = (selectedStadium: Stadium | null) => {
     }
 
     if (!hasValidCoordinate(selectedStadium.lat) || !hasValidCoordinate(selectedStadium.lng)) {
-      throw new Error('구장 좌표 정보가 없어 지도를 초기화할 수 없습니다.');
+      throw new Error('구장 위치 정보가 없어 지도를 표시할 수 없습니다.');
     }
 
     if (!window.kakao || !window.kakao.maps) {
@@ -66,7 +66,7 @@ export const useKakaoMap = (selectedStadium: Stadium | null) => {
       infowindow.open(newMap, marker);
     } catch (error) {
       console.error('지도 초기화 중 오류:', error);
-      throw new Error('지도를 초기화하는데 실패했습니다.');
+      throw new Error('지도를 표시하지 못했습니다.');
     }
   }, [selectedStadium]);
 

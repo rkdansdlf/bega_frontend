@@ -230,7 +230,7 @@ describe('linked cheer composer mounted lifecycle', () => {
     });
     cy.then(() => harness?.resolveLookup(0, { preview: checkinPreview }));
     cy.contains('직관 인증').should('be.visible');
-    cy.get('[role="dialog"] textarea[placeholder="지금 우리 팀에게 응원을 남겨주세요!"]').type('함께 응원해요');
+    cy.get('[role="dialog"] textarea[placeholder="우리 팀에게 응원을 남겨주세요."]').type('함께 응원해요');
     cy.get('[role="dialog"]').contains('button', '게시하기').click();
     cy.wait('@createLinkedPost');
     cy.get('[data-testid="composer-router-location"]').should('have.text', '/cheer/91');

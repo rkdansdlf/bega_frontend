@@ -640,7 +640,7 @@ export const getAnalysisData = ({
 
     const rawHeadline = raw.match(/### (.*)/)?.[1] || 'AI 분석 리포트';
     const contextFallback = raw.match(/## 🔍 AI 시즌 요약\n([\s\S]*?)\n\n/)?.[1]?.trim()
-        || '데이터를 기반으로 분석된 팀 상태입니다.';
+        || '경기 데이터로 분석한 팀 상태입니다.';
     const normalizedContext = normalizeDashboardContext(rawHeadline, contextFallback);
 
     return {
@@ -653,8 +653,8 @@ export const getAnalysisData = ({
         metrics: [] as CoachMetric[],
         detailed_analysis: normalizeLegacyTextBlock(raw),
         coach_note: normalizeLegacyTextBlock(
-            '기존 형식의 데이터가 감지되었습니다. 상세 리포트를 참고해주세요.',
-            '기존 형식의 데이터가 감지되었습니다. 상세 리포트를 참고해주세요.',
+            '요약이 없는 분석입니다. 상세 리포트를 확인해주세요.',
+            '요약이 없는 분석입니다. 상세 리포트를 확인해주세요.',
         ),
         analysis_summary: '',
         verdict: '',
@@ -705,10 +705,10 @@ function CoachAnalysisResultViewLoadFailureFallback({
     return (
         <div className="rounded-2xl border border-amber-200/80 bg-amber-50/70 p-4 text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/30 dark:text-amber-100">
             <p className="mb-3 text-body font-bold">
-                코치 분석 뷰를 불러오지 못했습니다.
+                코치 분석을 불러오지 못했습니다.
             </p>
             <p className="mb-4 text-15 leading-relaxed text-amber-800/90 dark:text-amber-200/90">
-                일시적인 번들 로딩 이슈 또는 네트워크 오류일 수 있습니다.
+                네트워크 연결을 확인한 뒤 다시 시도해주세요.
             </p>
             <div className="flex flex-wrap items-center gap-2">
                 <Button
@@ -846,7 +846,7 @@ export default function CoachAnalysisDialogResultRuntime({
                             <span className="text-15 font-extrabold">{analysisStep || loadingFallbackMessage}</span>
                         </div>
                         <p className="mt-2 break-keep text-13 font-bold leading-relaxed text-slate-500 dark:text-white">
-                            응답을 C1 코치 리포트 구조로 정리하고 있습니다.
+                            분석 결과를 정리하고 있습니다.
                         </p>
                     {!result && (
                         <div className="mt-5 space-y-3">

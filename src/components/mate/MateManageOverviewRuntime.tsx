@@ -107,19 +107,19 @@ export default function MateManageOverviewRuntime({
       icon: MateTicketIcon,
       label: '티켓 상태',
       value: party.ticketVerified ? '호스트 인증 완료' : '티켓 인증 전',
-      detail: party.ticketVerified ? '상세페이지와 동일한 신뢰 배지가 노출됩니다.' : '참여자에게 인증 배지가 아직 보이지 않습니다.',
+      detail: party.ticketVerified ? '참여자에게 인증 배지가 보입니다.' : '인증하면 참여자에게 배지가 보입니다.',
     },
     {
       icon: MateCheckCircleIcon,
       label: '승인 완료',
       value: `${approvedCount}명`,
-      detail: approvedCount > 0 ? '채팅방과 체크인 흐름을 바로 열 수 있습니다.' : '아직 확정된 참여자가 없습니다.',
+      detail: approvedCount > 0 ? '채팅방에서 약속을 정할 수 있습니다.' : '아직 확정된 참여자가 없습니다.',
     },
     {
       icon: MateClockIcon,
       label: '응답 필요',
       value: responseSummary,
-      detail: pendingCount > 0 ? '빠른 승인/거절이 전환율에 직접 영향을 줍니다.' : '새 신청이 들어오면 여기서 바로 대응합니다.',
+      detail: pendingCount > 0 ? '신청자가 답을 기다리고 있습니다.' : '기다리는 신청이 없습니다.',
     },
   ] satisfies ReadonlyArray<SummaryItemProps>;
   const mateManageContentFallback = (
@@ -162,7 +162,7 @@ export default function MateManageOverviewRuntime({
                         파티 관리
                       </h1>
                       <p className="mt-3 max-w-2xl text-body leading-6 text-gray-600 dark:text-white">
-                        신청 검토, 승인 결정, 채팅 연결, 체크인 준비까지 한 흐름으로 정리합니다.
+                        신청을 승인하거나 거절하고, 승인된 참여자와 채팅할 수 있습니다.
                       </p>
                       <div className="mt-4 flex flex-wrap gap-2">
                         <StatusBadge {...statusMeta} size="md" />

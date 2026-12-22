@@ -191,7 +191,7 @@ export default function DiaryEditModeRuntime({
 
       await handlePhotoUpload(files, 'TICKET_SCAN');
 
-      toast.success('티켓 분석 완료!', {
+      toast.success('티켓 정보를 불러왔습니다.', {
         description: `경기장: ${ticketInfo.stadium || '미확인'} / 날짜: ${ticketInfo.date || '미확인'} / 좌석: ${ticketInfo.section || ''} ${ticketInfo.row || ''} ${ticketInfo.seat || ''}`,
       });
     } catch (error) {

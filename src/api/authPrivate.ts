@@ -10,6 +10,6 @@ export const getLinkToken = async (): Promise<LinkTokenResponse> => {
   try {
     return await privateGet<LinkTokenResponse>('/auth/link-token');
   } catch (error: unknown) {
-    throw new Error(getApiErrorMessage(error, '연동 토큰 발급에 실패했습니다.'));
+    throw new Error(getApiErrorMessage(error, '계정을 연동하지 못했습니다.'));
   }
 };

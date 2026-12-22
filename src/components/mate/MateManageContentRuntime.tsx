@@ -152,7 +152,7 @@ export default function MateManageContentRuntime({
           <div className="space-y-4">
             <div>
               <p className="text-body font-semibold text-gray-800 dark:text-white">신청 현황을 불러오고 있습니다.</p>
-              <p className="mt-1 text-caption text-gray-500 dark:text-white">승인, 거절, 채팅 액션을 곧 사용할 수 있습니다.</p>
+              <p className="mt-1 text-caption text-gray-500 dark:text-white">잠시만 기다려주세요.</p>
             </div>
             <div className="space-y-4 animate-pulse">
               <div className="flex gap-2">
@@ -205,10 +205,10 @@ export default function MateManageContentRuntime({
             <h3 className="mt-2 text-lg font-black text-gray-900 dark:text-white">지금 먼저 할 일</h3>
             <p className="mt-2 text-body leading-6 text-gray-600 dark:text-white">
               {applicationCounts.pending > 0
-                ? `응답 필요 ${applicationCounts.pending}건이 있어 승인/거절이 최우선입니다.`
+                ? `응답을 기다리는 신청이 ${applicationCounts.pending}건 있습니다. 승인 여부를 정해주세요.`
                 : applicationCounts.approved > 0
-                  ? '승인된 참여자와 채팅을 열고 체크인 준비까지 이어서 확인하세요.'
-                  : '새 신청을 기다리면서 파티 정보와 가격 구성을 점검할 수 있습니다.'}
+                  ? '승인된 참여자와 채팅으로 만날 시간과 장소를 정하세요.'
+                  : '아직 신청이 없습니다. 기다리는 동안 파티 정보와 가격을 확인해보세요.'}
             </p>
 
             <div className="mt-4 space-y-2">
@@ -243,19 +243,19 @@ export default function MateManageContentRuntime({
             </div>
 
             <div className={`${mateInsetPanelClass} mt-4 p-4`}>
-              <p className="text-body font-semibold text-gray-900 dark:text-white">관리 기준</p>
+              <p className="text-body font-semibold text-gray-900 dark:text-white">승인 전 확인하세요</p>
               <ul className="mt-3 space-y-2 text-body text-gray-600 dark:text-white">
                 <li className="flex gap-2">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" />
-                  <span>상태와 신뢰 배지를 먼저 보고, 그 다음 금액과 메시지를 확인합니다.</span>
+                  <span>신청자의 인증 배지와 금액, 메시지를 확인하세요.</span>
                 </li>
                 <li className="flex gap-2">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" />
-                  <span>응답 기한이 있는 신청은 같은 세션에서 바로 처리하는 편이 좋습니다.</span>
+                  <span>응답 기한이 있는 신청은 기한 안에 답해주세요.</span>
                 </li>
                 <li className="flex gap-2">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" />
-                  <span>승인 뒤에는 채팅과 체크인 흐름이 열리므로 후속 단계까지 같이 확인합니다.</span>
+                  <span>승인하면 채팅에서 만날 시간과 장소를 정할 수 있습니다.</span>
                 </li>
               </ul>
             </div>
@@ -267,9 +267,9 @@ export default function MateManageContentRuntime({
             <p className={mateMetaLabelClass}>
               보조 관리
             </p>
-            <h3 className="mt-2 text-lg font-black text-gray-900 dark:text-white">보조 관리 영역</h3>
+            <h3 className="mt-2 text-lg font-black text-gray-900 dark:text-white">파티 수정·삭제</h3>
             <p className="mt-2 text-body leading-6 text-gray-600 dark:text-white">
-              수정과 삭제는 승인 결정 뒤에 다루는 보조 액션입니다. 주 판단 흐름과 섞이지 않도록 아래에 분리했습니다.
+              파티 정보를 고치거나 파티를 삭제할 수 있습니다.
             </p>
             <div className="mt-4 space-y-2">
               {canEdit ? (

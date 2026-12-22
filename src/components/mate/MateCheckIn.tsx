@@ -239,7 +239,7 @@ export default function MateCheckIn({ visualQaStateOverride: visualQaStateOverri
           status: 'CHECKED_IN',
         }), {}, viewerScope);
       }
-      toast.success('체크인이 완료되었습니다!');
+      toast.success('체크인이 완료되었습니다.');
     } catch (error) {
       console.error('체크인 중 오류:', error);
       toast.error(getApiErrorMessage(error, '체크인 중 오류가 발생했습니다.'));
@@ -307,12 +307,12 @@ export default function MateCheckIn({ visualQaStateOverride: visualQaStateOverri
                   체크인 인증
                 </p>
                 <h2 className="mt-2 text-xl font-black text-gray-900 dark:text-white">
-                  {qrSessionId ? 'QR 세션이 연결된 체크인' : '수동 체크인 코드 입력'}
+                  {qrSessionId ? 'QR 코드로 체크인' : '수동 체크인 코드 입력'}
                 </h2>
                 <p className="mt-2 text-body leading-6 text-gray-600 dark:text-white">
                   {qrSessionId
-                    ? '현재는 QR 세션으로 체크인할 수 있습니다. 세션이 만료되면 아래 수동 코드로도 진행할 수 있습니다.'
-                    : '직접 진입한 화면입니다. 호스트가 보여준 4자리 수동 체크인 코드를 입력한 뒤 체크인을 진행하세요.'}
+                    ? 'QR 코드로 접속했습니다. 시간이 지나 QR이 만료되면 4자리 코드를 입력해 체크인하세요.'
+                    : '호스트가 보여준 4자리 코드를 입력한 뒤 체크인하세요.'}
                 </p>
               </div>
               <div className="w-full max-w-sm">
@@ -339,7 +339,7 @@ export default function MateCheckIn({ visualQaStateOverride: visualQaStateOverri
                   <p className="mt-2 text-body text-red-600 dark:text-red-400">{manualCodeError}</p>
                 ) : (
                   <p className="mt-2 text-body text-gray-500 dark:text-white">
-                    {qrSessionId ? '수동 코드는 QR 세션 장애 시 백업 수단입니다.' : 'QR 세션 없이도 수동 코드만으로 체크인할 수 있습니다.'}
+                    {qrSessionId ? 'QR 체크인이 되지 않을 때 입력하세요.' : 'QR 코드 없이 이 코드만으로 체크인할 수 있습니다.'}
                   </p>
                 )}
               </div>

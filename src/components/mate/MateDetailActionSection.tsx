@@ -212,7 +212,7 @@ export default function MateDetailActionSection({
         </Button>
       )) : (
         <div className="rounded-13 border border-gray-200 bg-gray-50 p-4 text-13 text-gray-600 dark:border-border dark:bg-secondary/70 dark:text-white">
-          현재 바로 실행할 수 있는 액션은 없습니다. 상태 변화를 기다리거나 목록으로 돌아가세요.
+          지금 할 수 있는 작업이 없습니다.
         </div>
       )}
     </div>

@@ -179,7 +179,7 @@ export default function MateChatViewRuntime({
     },
     {
       icon: MateTicketIcon,
-      label: '거래 흐름',
+      label: '거래 방식',
       value: flowLabel,
       detail: '채팅 중심으로 전달 일정을 조율합니다.',
     },
@@ -289,7 +289,7 @@ export default function MateChatViewRuntime({
                           {isConnected ? '실시간 연결됨' : '재연결 중'}
                         </p>
                         <p className="text-body text-gray-500 dark:text-white [overflow-wrap:anywhere]">
-                          {isConnected ? '읽음 처리와 메시지 수신이 활성화된 상태입니다.' : '전송은 계속 가능하며 연결이 복구되면 동기화됩니다.'}
+                          {isConnected ? '새 메시지가 바로 표시됩니다.' : '메시지는 계속 보낼 수 있고, 다시 연결되면 새 메시지가 표시됩니다.'}
                         </p>
                       </div>
                     </div>
