@@ -165,19 +165,6 @@ function HomeScheduleErrorState({
   );
 }
 
-function HomeScheduleListHeader() {
-  return (
-    <div className="hidden px-3 pb-1 text-11 font-black text-gray-500 dark:text-white lg:grid lg:grid-cols-home-game-card lg:gap-4">
-      <span>시간</span>
-      <span>원정</span>
-      <span className="text-center">경기</span>
-      <span className="text-right">홈</span>
-      <span>구장</span>
-      <span className="text-right">상태</span>
-    </div>
-  );
-}
-
 function HomeScheduleGameList({
   games,
   sourceDate,
@@ -267,7 +254,6 @@ export default function HomeMatchPanel({
           countLabel="일정 확인 중"
           detailLabel="최신 경기 정보"
         />
-        <HomeScheduleListHeader />
         <div className={BOARD_GRID_CLASS}>
           {Array.from({ length: loadingMatchCardCount }, (_, index) => <LoadingCardComponent key={`loading-game-${index}`} />)}
         </div>
@@ -340,7 +326,6 @@ export default function HomeMatchPanel({
         countLabel={`${activeStandardGames.length}경기`}
         detailLabel="승부예측 이동 가능"
       />
-      <HomeScheduleListHeader />
       <HomeScheduleGameList
         games={activeStandardGames}
         shouldMountTeamLogos={shouldMountTeamLogos}
