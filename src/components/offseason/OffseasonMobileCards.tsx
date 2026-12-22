@@ -42,7 +42,7 @@ export function OffseasonMobileCards({
                                 </div>
                                 <div className="min-w-0 space-y-1">
                                     <div className="flex min-w-0 flex-wrap items-center gap-2">
-                                    <p className="min-w-0 break-words text-caption font-bold uppercase tracking-wide text-zinc-400 [overflow-wrap:anywhere] dark:text-white">{teamName}</p>
+                                    <p className="min-w-0 break-words text-caption font-bold text-zinc-400 [overflow-wrap:anywhere] dark:text-white">{teamName}</p>
                                         {item.isBigEvent && (
                                             <OffseasonPill className="rounded-full border border-yellow-200 bg-yellow-100 px-2 py-0.5 text-caption font-black text-yellow-800 dark:border-yellow-900/60 dark:bg-yellow-950/40 dark:text-yellow-200">
                                                 주요

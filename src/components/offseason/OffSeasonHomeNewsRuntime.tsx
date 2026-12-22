@@ -106,7 +106,7 @@ export default function OffSeasonHomeNewsRuntime({
           // The important modifier is required: plain `whitespace-normal` is the
           // same specificity as the base's `whitespace-nowrap`, so the winner is
           // decided by Tailwind's output order, not by class-attribute order.
-          className="h-auto min-h-11 max-w-full break-words !whitespace-normal rounded-full border border-primary/20 bg-white px-6 py-4 text-lg font-bold text-primary shadow-lg [overflow-wrap:anywhere] transition-all hover:bg-primary/5 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-primary sm:px-8 sm:py-6 dark:bg-card"
+          className="h-auto min-h-11 max-w-full break-words !whitespace-normal rounded-full border border-primary/20 bg-white px-6 py-4 text-lg font-bold text-primary shadow-sm [overflow-wrap:anywhere] transition-all hover:bg-primary/5 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-primary sm:px-8 sm:py-6 dark:bg-card"
           data-testid="offseason-home-list-link"
         >
           전체 이적 현황 보러가기 ({movementsCount}건)
