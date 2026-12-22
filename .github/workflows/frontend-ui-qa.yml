@@ -399,6 +399,30 @@ jobs:
       artifact_paths: |
         cypress/screenshots/**
 
+  recovered-state-e2e:
+    # Loading, error and large-text state specs (docs/design-integrity-escape-analysis.md §15), against a production build.
+    needs: detect-changes
+    uses: ./.github/workflows/_frontend-node-suite.yml
+    permissions:
+      contents: read
+    with:
+      timeout_minutes: 45
+      env_exports: |
+        VITE_API_BASE_URL=/api
+        VITE_MATE_REQUIRE_SOCIAL_VERIFICATION=false
+        VITE_GOOGLE_SITE_VERIFICATION=ciGoogleVerificationToken2026
+        VITE_NAVER_SITE_VERIFICATION=ciNaverVerificationToken2026
+        VITE_KAKAO_MAP_KEY=ciKakaoMapKey
+      run_script: |
+        VITE_SITE_URL=http://127.0.0.1:4177 CYPRESS_APP_SERVER=preview \
+          scripts/ci-cypress-included.sh 4177 cypress/e2e/admin-game-status-read-design.cy.ts,cypress/e2e/admin-place-delete-dialog-design.cy.ts,cypress/e2e/qa-legal-pages-large-text-visual.cy.ts,cypress/e2e/mate-manage-delete-entry.cy.ts,cypress/e2e/dm-inbox-visual-acceptance.cy.ts,cypress/e2e/stadium-state-responsive-visual.cy.ts,cypress/e2e/mate-selling-capability-design.cy.ts
+      summary_script: |
+        echo "### Recovered State E2E" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Production build: admin-game-status-read-design, admin-place-delete-dialog-design, qa-legal-pages-large-text-visual, mate-manage-delete-entry, dm-inbox-visual-acceptance, stadium-state-responsive-visual, mate-selling-capability-design" >> "${GITHUB_STEP_SUMMARY}"
+      artifact_name: frontend-recovered-state-e2e-artifacts
+      artifact_paths: |
+        cypress/screenshots/**
+
   design-intent-qa:
     needs: detect-changes
     if: ${{ (github.event_name == 'pull_request' && needs.detect-changes.outputs.design_intent_changed == 'true') || (github.event_name == 'workflow_dispatch' && (github.event.inputs.suite == 'design-intent' || github.event.inputs.suite == 'all')) }}

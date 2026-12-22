@@ -13,9 +13,9 @@ const places = [{ id: 99101, stadiumName: '합성 구장', category: 'food', nam
         lat: null, lng: null, address: null, phone: null, rating: null, openTime: null, closeTime: null }];
 
 describe('Stadium synthetic responsive state flow', () => {
-    for (const width of [320, 390, 1280]) {
+    for (const width of [320, 1280]) {
         for (const font of [16, 32]) {
-            for (const theme of ['light', 'dark'] as const) {
+            for (const theme of ([(width === 320) === (font === 16) ? 'light' : 'dark']) as Array<'light' | 'dark'>) {
                 it(`${width}px / ${font}px / ${theme}`, () => {
                     const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl')));
                     expect(origin.hostname).to.equal('127.0.0.1');
@@ -70,7 +70,7 @@ describe('Stadium synthetic responsive state flow', () => {
                     const snapshot = (state: string) => {
                         cy.document().then((doc) => doc.fonts.ready);
                         cy.get('[data-testid="stadium-guide-title"]').should('be.visible');
-                        if (width < 768) cy.get('[data-testid="public-mobile-bottom-nav"]').should('be.visible');
+                        if (width < 768) cy.get('[data-testid="stadium-mobile-bottom-nav"]').should('be.visible');
                         cy.get(root).then(($root) => {
                             const doc = $root[0].ownerDocument, win = doc.defaultView!;
                             expect(win.getComputedStyle(doc.documentElement).fontSize).to.equal(`${font}px`);

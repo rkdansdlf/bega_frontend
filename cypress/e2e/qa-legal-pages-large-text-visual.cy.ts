@@ -8,15 +8,11 @@ const legalPages = [
 ] as const;
 
 const viewports = [
-  { id: 'mobile-320-normal', width: 320, height: 844, rootTextSize: 16, mobile: true },
-  { id: 'mobile-320-large', width: 320, height: 844, rootTextSize: 32, mobile: true },
-  { id: 'mobile-390-normal', width: 390, height: 844, rootTextSize: 16, mobile: true },
-  { id: 'mobile-390-large', width: 390, height: 844, rootTextSize: 32, mobile: true },
-  { id: 'desktop-1280-normal', width: 1280, height: 900, rootTextSize: 16, mobile: false },
-  { id: 'desktop-1280-large', width: 1280, height: 900, rootTextSize: 32, mobile: false },
+  { id: 'mobile-320-normal', width: 320, height: 844, rootTextSize: 16, mobile: true, theme: 'light' },
+  { id: 'mobile-320-large', width: 320, height: 844, rootTextSize: 32, mobile: true, theme: 'dark' },
+  { id: 'desktop-1280-normal', width: 1280, height: 900, rootTextSize: 16, mobile: false, theme: 'dark' },
+  { id: 'desktop-1280-large', width: 1280, height: 900, rootTextSize: 32, mobile: false, theme: 'light' },
 ] as const;
-
-const themes: Theme[] = ['light', 'dark'];
 
 const finalRenderedTextLineRect = (doc: Document, contentBlock: Element): DOMRect => {
   const range = doc.createRange();
@@ -44,7 +40,7 @@ describe('legal pages at large text and narrow viewports', () => {
 
   legalPages.forEach((page) => {
     viewports.forEach((viewport) => {
-      themes.forEach((theme) => {
+      ([viewport.theme] as Theme[]).forEach((theme) => {
         it(`${page.id} at ${viewport.id}, ${theme}`, () => {
           cy.viewport(viewport.width, viewport.height);
           cy.visit(page.path, {

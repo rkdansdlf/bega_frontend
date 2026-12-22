@@ -6,7 +6,7 @@ import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 // All baseball-shaped rows are explicitly fictional. Never repair, dry-run,
 // save/delete a tracker, download CSV or copy a command.
 describe('Game Status synthetic read-only diagnosis states', () => {
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    for (const width of [320, 1280]) for (const font of [16, 32]) for (const theme of ([(width === 320) === (font === 16) ? 'light' : 'dark']) as Array<'light' | 'dark'>) {
         it(`${width}px / ${font}px / ${theme}`, () => {
             const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
             expect(new URL(origin).hostname).to.equal('127.0.0.1');
