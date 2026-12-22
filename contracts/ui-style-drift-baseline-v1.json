@@ -14130,6 +14130,36 @@
       "reason": "Fixed px on purpose: dock items are top-aligned so icons and first label lines share one line when some labels wrap at 200% text (320-390px). 7.4375px equals the old centring offset in the 50px item at normal text, so the dock is pixel-identical there. Found by the click sweep 2026-12-18. Replace only with a px-based token.",
       "owner": "frontend/design-system",
       "sourceCount": 2
+    },
+    {
+      "file": "src/components/offseason/OffseasonMovementDetailPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[20px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason movement detail sheet header left the player name a 58px column beside the team logo and stacked it one syllable per line, 320px tall (offseason-list-state-visual, 2026-12-22). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/offseason/OffseasonMovementDetailPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason movement detail sheet header left the player name a 58px column beside the team logo and stacked it one syllable per line, 320px tall (offseason-list-state-visual, 2026-12-22). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/offseason/OffseasonMovementDetailPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason movement detail sheet header left the player name a 58px column beside the team logo and stacked it one syllable per line, 320px tall (offseason-list-state-visual, 2026-12-22). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
     }
   ],
   "sourceSummary": {

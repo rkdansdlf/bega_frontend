@@ -50,10 +50,10 @@ export function OffseasonMovementDetailPanel({
     const showRawRemarks = remarks && remarks !== summary;
     const body = (
         <div className="min-w-0 space-y-5 [overflow-wrap:anywhere]">
-            <div className="rounded-28 border border-emerald-200/80 bg-[#173b34] p-5 text-white shadow-[0_24px_60px_-36px_rgba(16,37,32,0.95)] dark:border-emerald-950/40 dark:bg-[#173b34]">
+            <div className="rounded-28 border border-emerald-200/80 bg-[#173b34] p-[20px] text-white sm:p-5 shadow-[0_24px_60px_-36px_rgba(16,37,32,0.95)] dark:border-emerald-950/40 dark:bg-[#173b34]">
                 <div className="flex min-w-0 flex-col items-stretch gap-4 sm:flex-row sm:items-start sm:justify-between">
-                    <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-                        <div className="rounded-3xl border border-white/10 bg-white/[0.08] p-3 shadow-sm backdrop-blur-sm">
+                    <div className="flex min-w-0 items-center gap-[12px] sm:gap-4">
+                        <div className="rounded-3xl border border-white/10 bg-white/[0.08] p-[12px] shadow-sm backdrop-blur-sm sm:p-3">
                             <TeamLogo team={teamName} size={40} />
                         </div>
                         <div className="min-w-0 space-y-2">
@@ -65,7 +65,7 @@ export function OffseasonMovementDetailPanel({
                             </div>
                             <div>
                                 <p className="break-words text-caption font-bold uppercase tracking-[0.2em] text-emerald-100/65 [overflow-wrap:anywhere]">{teamName}</p>
-                                <h3 className="mt-1 break-words text-2xl font-black tracking-tight text-white [overflow-wrap:anywhere]">{movement.player}</h3>
+                                <h3 className="mt-1 break-words text-[length:min(1.5rem,10vw)] font-black leading-[calc(4/3)] sm:text-2xl tracking-tight text-white [overflow-wrap:anywhere]">{movement.player}</h3>
                             </div>
                         </div>
                     </div>
@@ -213,7 +213,7 @@ export function OffseasonMovementDetailPanel({
                 : 'max-h-[88vh] max-w-3xl !rounded-32 border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950'
             }
             bodyClassName={isMobile
-                ? '!max-h-[calc(90vh-4.5rem)] !overflow-y-auto !px-4 !pb-6 !pt-2'
+                ? '!max-h-[calc(90vh-4.5rem)] !overflow-y-auto !px-[16px] !pb-6 !pt-2'
                 : '!max-h-[calc(88vh-4.5rem)] !overflow-y-auto !p-6'
             }
         >
