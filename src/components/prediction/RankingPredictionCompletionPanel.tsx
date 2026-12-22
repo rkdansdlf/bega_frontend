@@ -68,7 +68,7 @@ export default function RankingPredictionCompletionPanel({
         </div>
       ) : null}
 
-      <p className="mb-4 text-body font-semibold text-slate-600 dark:text-white/75">모든 팀이 배치되었습니다!</p>
+      <p className="mb-4 text-body font-semibold text-slate-600 dark:text-white/75">모든 팀을 배치했습니다.</p>
 
       {!isPredictionSaved && !alreadySaved ? (
         <Button

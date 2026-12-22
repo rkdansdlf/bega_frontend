@@ -571,7 +571,7 @@ export default function CheerComposerRuntime({
             return;
         }
         if (!hasFavoriteTeam) {
-            toast.warning('마이페이지에서 응원팀을 설정해주세요!');
+            toast.warning('마이페이지에서 응원팀을 설정해주세요.');
             return;
         }
         const trimmedContent = composerContent.trim();
@@ -656,7 +656,7 @@ export default function CheerComposerRuntime({
                     <div className="min-w-0 flex-1">
                         <AutosizeTextarea
                             data-testid="cheer-composer-input"
-                            placeholder="지금 우리 팀에게 응원을 남겨주세요!"
+                            placeholder="우리 팀에게 응원을 남겨주세요."
                             className="w-full resize-none border-none bg-transparent text-base text-[#0f1419] placeholder:text-[#536471] focus:outline-none focus:ring-0 dark:text-white dark:placeholder:text-slate-500 sm:text-body"
                             minRows={2}
                             maxRows={10}

@@ -73,7 +73,7 @@ export default function MateCheckInContentRuntime({
   const statusPhase = visualQaStateOverride?.statusPhase ?? 'runtime';
   const rosterPhase = visualQaStateOverride?.rosterPhase ?? 'runtime';
   const actionPhase = visualQaStateOverride?.actionPhase ?? 'runtime';
-  const sessionLabel = qrSessionId ? 'QR 세션 진입' : '일반 진입';
+  const sessionLabel = qrSessionId ? 'QR 코드' : '직접 접속';
   const otherCheckIns = useMemo(
     () => checkInStatus.filter((checkIn) => !hasSameMateUserIdentity(
       { handle: checkIn.userHandle },
@@ -168,7 +168,7 @@ export default function MateCheckInContentRuntime({
       data-testid="mate-check-in-action-fallback"
       role="status"
       aria-busy="true"
-      aria-label="체크인 액션 준비 중"
+      aria-label="체크인 버튼 준비 중"
       className="min-w-0"
     >
       <Card className={`hidden overflow-hidden p-5 lg:sticky lg:top-6 lg:block ${mateSectionCardClass}`}>
@@ -181,7 +181,7 @@ export default function MateCheckInContentRuntime({
       </Card>
       <div className={`${mateMobileBarClass} lg:hidden`}>
         <div className="mx-auto min-w-0 max-w-6xl overflow-hidden">
-          <p className="text-body font-semibold text-gray-700 dark:text-white">체크인 액션을 준비하고 있습니다.</p>
+          <p className="text-body font-semibold text-gray-700 dark:text-white">체크인 버튼을 준비하고 있습니다.</p>
           <div className="mt-3 grid grid-cols-2 gap-2 animate-pulse">
             <div className="h-11 rounded-xl bg-muted dark:bg-white/10" />
             <div className="h-11 rounded-xl bg-muted dark:bg-white/10" />
@@ -222,7 +222,7 @@ export default function MateCheckInContentRuntime({
           {qrSessionId && (
             <Alert className="border-sky-200 bg-sky-50 dark:border-sky-900 dark:bg-sky-950/20">
               <AlertDescription className="text-body text-sky-800 dark:text-sky-200">
-                QR 코드로 체크인 링크가 연결되었습니다. 세션 정보는 이번 체크인 인증에만 사용됩니다.
+                QR 코드로 접속했습니다. QR 정보는 이번 체크인에만 사용됩니다.
               </AlertDescription>
             </Alert>
           )}

@@ -26,7 +26,7 @@ export function OffseasonDesktopTable({
             <div className="flex min-w-0 items-center justify-between gap-3 rounded-28 border border-zinc-200/80 bg-white px-5 py-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
                 <div className="min-w-0 space-y-1">
                     <p className="text-15 font-semibold text-zinc-600 dark:text-white">
-                        헤드라인 {headlineCount}건, 금액 표기 {amountVisibleCount}건 포함
+                        주요 이적 {headlineCount}건, 금액 표기 {amountVisibleCount}건 포함
                     </p>
                 </div>
                 <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
@@ -126,7 +126,6 @@ export function OffseasonDesktopTable({
                                             <p className="text-15 font-black tabular-nums tracking-tight text-zinc-900 dark:text-white">
                                                 {formatDateLabel(item.date)}
                                             </p>
-                                            <p className="text-caption font-semibold text-zinc-400 dark:text-white">ID #{item.id}</p>
                                         </div>
                                     </div>
                                 </TableCell>
@@ -160,7 +159,7 @@ export function OffseasonDesktopTable({
                                         </div>
                                         {item.isBigEvent && (
                                                 <OffseasonPill className="rounded-full border border-yellow-200 bg-yellow-100 px-2 py-0.5 text-caption font-black text-yellow-800 dark:border-yellow-900/60 dark:bg-yellow-950/40 dark:text-yellow-200">
-                                                    헤드라인 이동
+                                                    주요 이적
                                                 </OffseasonPill>
                                             )}
                                     </div>

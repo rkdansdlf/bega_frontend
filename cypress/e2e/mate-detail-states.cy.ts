@@ -406,7 +406,7 @@ describe('MateDetail state coverage', () => {
     visitWithAuth('/mate/not-a-party-id');
 
     cy.contains('파티를 불러오지 못했습니다').should('be.visible');
-    cy.contains('유효하지 않은 파티 ID입니다.').should('be.visible');
+    cy.contains('잘못된 파티 주소입니다.').should('be.visible');
   });
 
   it('preserves the mate detail redirect target when auth bootstrap returns 401', () => {

@@ -87,7 +87,7 @@ describe('Prediction exact match-route guest state evidence', () => {
             });
             const retry = () => { align('[data-testid="prediction-empty-retry"]'); cy.get('[data-testid="prediction-empty-retry"]').click({ scrollBehavior: false }); };
             visit(`/prediction/matches/${gameId}?date=${date}`);
-            cy.contains('h3', '데이터 워밍업 중...', { timeout: 20000 }).should('exist'); capture('held-loading-text', 'h3', '데이터 워밍업 중...');
+            cy.contains('h3', '경기를 불러오는 중...', { timeout: 20000 }).should('exist'); capture('held-loading-text', 'h3', '경기를 불러오는 중...');
             cy.then(() => release()); cy.wait('@bootstrap-manual').then(({ request, response }) => {
                 expect(response?.statusCode).to.equal(503); expect(new URL(request.url).searchParams.get('gameId')).to.equal(gameId);
                 expect(new URL(request.url).searchParams.get('date')).to.equal(date);
@@ -104,7 +104,7 @@ describe('Prediction exact match-route guest state evidence', () => {
             // Current route adapter omits invalid path IDs from effective query input;
             // it does not promise to redirect/normalize the address itself.
             cy.contains('h3', '예정된 경기 일정이 없습니다', { timeout: 20000 }).should('exist'); capture('invalid-id-ignored-at-boundary', 'h3', '예정된 경기 일정이 없습니다');
-            cy.document().then((doc) => observations.push({ state: 'invalid-id-guidance', copyPresent: doc.body.innerText.includes('gameId 형식이 유효하지 않아') }));
+            cy.document().then((doc) => observations.push({ state: 'invalid-id-guidance', copyPresent: doc.body.innerText.includes('링크의 경기 정보가 올바르지 않아') }));
             cy.getCookie('Authorization').should('not.exist');
             cy.then(() => {
                 expect(blockedMutations.filter(({ path }) => /\/predictions(?:\/|$)|\/ai(?:\/|$)/.test(path))).to.deep.equal([]);

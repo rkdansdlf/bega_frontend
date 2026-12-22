@@ -347,7 +347,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
     const submissionScope = viewerScope;
     setIsSubmitting(true);
 
-    const applyMessage = message || (isSelling ? '티켓 구매 신청합니다.' : '함께 즐거운 관람 부탁드립니다!');
+    const applyMessage = message || (isSelling ? '티켓 구매 신청합니다.' : '함께 즐거운 관람 부탁드립니다.');
 
     try {
       if (isSelling && primaryAmount <= 0) {
@@ -527,7 +527,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
             </div>
             {/* 모바일(2열)에서는 반쪽 타일(호스트·현재 상태)이 짝을 이루도록 전폭 타일을 맨 뒤로 보낸다. md 이상(4열)은 DOM 순서 그대로. */}
             <div className={`${insetPanelClass} order-last col-span-2 p-3 md:order-none md:col-span-1`}>
-              <p className={mateMetaLabelClass}>신뢰 신호</p>
+              <p className={mateMetaLabelClass}>인증 정보</p>
               <p className="mt-1 min-w-0 break-keep text-body font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{summaryTrustLabel}</p>
             </div>
             <div className={`${insetPanelClass} p-3`}>
@@ -544,7 +544,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
               <h3 className="font-bold text-primary">소개 메시지</h3>
             </div>
             <p className="mb-4 text-body text-gray-500 dark:text-white">
-              승인 여부를 판단하는 핵심 정보입니다. 관람 스타일과 거래 조율 의사를 간단히 적어주세요.
+              호스트가 승인할 때 참고합니다. 관람 스타일과 전달 방법을 간단히 적어주세요.
             </p>
             <label htmlFor="message" className="mb-2 block text-body font-semibold text-gray-900 dark:text-white">
               호스트에게 전달할 메시지
@@ -553,7 +553,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
               id="message"
               value={message}
               onChange={(e) => setMessage(e.target.value)}
-              placeholder="자기소개와 함께 야구를 즐기고 싶은 마음을 전해주세요..."
+              placeholder="예: 3루에서 조용히 보는 편이고, 경기 30분 전에 도착해요."
               className="min-h-[120px] mb-2 border-gray-200 bg-white dark:border-border dark:bg-card/70"
               maxLength={200}
             />

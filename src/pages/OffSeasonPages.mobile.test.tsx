@@ -7,6 +7,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { StaticRouter } from 'react-router-dom';
 
 import type { Ranking } from '../types/home';
+import { resolveOffseasonSeasonContext } from '../utils/offseasonSeason';
 import type { OffseasonMovement } from '../components/offseason/offseasonListTypes';
 
 type ModuleNextLoad = (url: string, context: unknown) => unknown;
@@ -198,6 +199,54 @@ test('offseason home replaces unverified award and postseason claims with a manu
   assert.match(html, /요청한 시즌 결과는 아직 준비되지 않았습니다/);
   assert.match(html, /운영자가 검증된 내부 자료를 제공하면 다시 표시됩니다/);
   assert.doesNotMatch(html, /시상식 결과|2025 포스트시즌 결과|최종 순위|QA_ONLY|V3/);
+});
+
+const renderHighlightsForSeason = (completedSeasonYear: number | undefined, isLargeScreen: boolean) => renderAt(
+  OffSeasonHomeHighlightsRuntime as unknown as ComponentType<Record<string, unknown>>,
+  {
+    awards: [{ award: 'QA_AWARD', playerName: 'QA_PLAYER', team: 'QA_TEAM', stats: 'QA_STATS' }],
+    rankings: [visualQaRanking],
+    isLargeScreen,
+    completedSeasonYear,
+  },
+);
+
+for (const [layout, isLargeScreen] of [['mobile', false], ['desktop', true]] as const) {
+  test(`offseason home shows the ${layout} postseason bracket for the season it belongs to`, () => {
+    const html = renderHighlightsForSeason(2025, isLargeScreen);
+
+    assert.match(html, /2025 포스트시즌 결과/);
+    assert.match(html, /와일드카드/);
+    assert.match(html, /한국시리즈/);
+    assert.doesNotMatch(html, /data-testid="offseason-postseason-unavailable"/);
+    // The championship count has no verified internal source.
+    assert.doesNotMatch(html, /V\d/);
+  });
+
+  test(`offseason home never shows the ${layout} postseason bracket under another season`, () => {
+    for (const seasonYear of [2024, 2026, 2027, undefined]) {
+      const html = renderHighlightsForSeason(seasonYear, isLargeScreen);
+
+      assert.match(html, /data-testid="offseason-postseason-unavailable"/);
+      assert.match(html, /포스트시즌 결과는 아직 준비되지 않았습니다/);
+      assert.doesNotMatch(html, /와일드카드|플레이오프|한국시리즈|V3|>(?:NC|삼성|SSG|한화|LG)</);
+      // Awards and standings are fetched per season, so they stay visible.
+      assert.match(html, /시상식 결과/);
+      assert.match(html, /QA_PLAYER/);
+      assert.match(html, /최종 순위/);
+      assert.match(html, /VISUAL QA 테스트 구단/);
+    }
+  });
+}
+
+test('the postseason bracket disappears when the KST season boundary passes', () => {
+  const renderOn = (date: string) => renderHighlightsForSeason(
+    resolveOffseasonSeasonContext(new Date(date)).completedSeasonYear,
+    false,
+  );
+
+  assert.match(renderOn('2026-10-31T23:59:59+09:00'), /와일드카드/);
+  assert.match(renderOn('2026-11-01T00:00:00+09:00'), /data-testid="offseason-postseason-unavailable"/);
 });
 
 test('offseason home keeps navigation, badges, awards, and long copy inside 320px', () => {

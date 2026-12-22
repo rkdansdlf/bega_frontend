@@ -7852,7 +7852,7 @@ const createMateDetailQrPanelFixture = (data: string) => {
       ? '2099-05-01T19:30:00+09:00'
       : null,
     qrSessionError: data === 'request-error-recovery'
-      ? '체크인 QR 세션을 불러오지 못했습니다.'
+      ? 'QR 코드를 만들지 못했습니다.'
       : data === 'long-korean'
         ? longCopy
         : data === 'unbroken-token'
@@ -19702,7 +19702,7 @@ const resolveConfirmDialogRendererAdapter = (
         rankingsError: isError,
         displayedRankings,
         rankingDataVisibilityMessage: pressureCopy,
-        rankingStatusHintMessage: '현재 시즌의 팀 순위 집계 데이터가 없습니다.',
+        rankingStatusHintMessage: '이번 시즌 팀 순위가 아직 없습니다.',
         rankingPlaceholderRows: Math.max(0, 10 - displayedRankings.length),
         homeDashboardCardHeightClass: 'min-h-[238px] lg:h-[650px]',
         teamRankingCardHeightClass: 'min-h-[320px] lg:h-[650px]',
@@ -23637,8 +23637,8 @@ const resolveConfirmDialogRendererAdapter = (
       : data === 'unbroken-token'
         ? `SESSION${'UNBROKEN'.repeat(24)}`
         : entry === 'qr'
-          ? 'QR 세션 진입'
-          : '일반 진입';
+          ? 'QR 코드'
+          : '직접 접속';
 
     return {
       props: {
@@ -33362,6 +33362,8 @@ const resolveConfirmDialogRendererAdapter = (
     return {
       props: {
         awards: homeData.awards,
+        // The static postseason bracket only renders for this season.
+        completedSeasonYear: 2025,
         isLargeScreen: !isMobile,
         rankings: homeData.rankings,
       },

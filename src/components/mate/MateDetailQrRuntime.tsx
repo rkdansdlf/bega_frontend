@@ -152,7 +152,7 @@ export default function MateDetailQrRuntime({
       setQrCheckInUrl(fallbackCheckInUrl);
       setManualCode(null);
       qrSessionExpiresAtRef.current = null;
-      setQrSessionError(resolveMateDetailErrorMessage(error, 'QR 세션을 발급하지 못했습니다.'));
+      setQrSessionError(resolveMateDetailErrorMessage(error, 'QR 코드를 만들지 못했습니다.'));
     } finally {
       if (isMountedRef.current) {
         setIsQrLoading(false);

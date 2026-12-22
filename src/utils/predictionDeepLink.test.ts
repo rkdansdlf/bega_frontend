@@ -44,7 +44,7 @@ test('sanitizePredictionDeepLinkParams removes invalid params with notice', () =
 
   assert.equal(result.normalizedGameId, '');
   assert.equal(result.normalizedDate, '');
-  assert.match(result.invalidNotice || '', /gameId 형식/);
+  assert.match(result.invalidNotice || '', /링크의 경기 정보가 올바르지 않아/);
   assert.equal(result.nextSearchParams.has('gameId'), false);
   assert.equal(result.nextSearchParams.has('date'), false);
 });
@@ -139,10 +139,10 @@ test('buildDeepLinkNotFoundMessage includes validation and targets', () => {
   const message = buildDeepLinkNotFoundMessage(
     'GAME-1',
     '2026-03-07',
-    '요청 경로의 date 형식이 유효하지 않아 링크를 무시했습니다.'
+    '링크의 날짜가 올바르지 않아 적용하지 않았습니다.'
   );
 
-  assert.match(message, /date 형식/);
+  assert.match(message, /링크의 날짜가 올바르지 않아/);
   assert.match(message, /GAME-1/);
   assert.match(message, /2026-03-07/);
 });

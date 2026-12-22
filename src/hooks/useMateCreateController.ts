@@ -213,7 +213,7 @@ export function useMateCreateController({
       return;
     }
     if (createdPartyId) {
-      toast.success('파티가 생성되었습니다!');
+      toast.success('파티가 생성되었습니다.');
       navigate(`/mate/${createdPartyId}`);
       return;
     }

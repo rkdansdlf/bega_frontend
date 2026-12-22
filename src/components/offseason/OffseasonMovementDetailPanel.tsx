@@ -75,7 +75,7 @@ export function OffseasonMovementDetailPanel({
                 {[
                     { label: '이동 날짜', value: formatDateLabel(movement.date) },
                     { label: '팀', value: `${teamName} (${movement.team})` },
-                    { label: '계약 금액', value: amountLabel || '비공개 또는 파싱 불가' },
+                    { label: '계약 금액', value: amountLabel || '정보 없음' },
                     { label: '분류 상태', value: statusLabel },
                 ].map((item) => (
                     <div
@@ -98,7 +98,7 @@ export function OffseasonMovementDetailPanel({
             <div className="rounded-3xl border border-zinc-200 bg-zinc-50/80 p-5 dark:border-zinc-800 dark:bg-zinc-950/70">
                 <div className="flex items-center justify-between gap-3">
                     <div>
-                        <p className="text-15 font-bold text-zinc-900 dark:text-white">수집된 상세 데이터</p>
+                        <p className="text-15 font-bold text-zinc-900 dark:text-white">계약 세부 내용</p>
                     </div>
                     {hasStructuredFacts && (
                         <OffseasonPill className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-caption font-bold text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
@@ -120,7 +120,7 @@ export function OffseasonMovementDetailPanel({
                     </div>
                 ) : (
                     <p className="mt-4 text-15 font-semibold leading-relaxed text-zinc-500 dark:text-white">
-                        계약 조건, 상대 구단, 반대급부 같은 구조화 필드는 아직 등록되지 않았습니다.
+                        계약 조건, 상대 구단, 반대급부 정보가 아직 없습니다.
                     </p>
                 )}
             </div>
@@ -166,23 +166,9 @@ export function OffseasonMovementDetailPanel({
                     </div>
                 ) : (
                     <p className="mt-4 text-15 font-semibold leading-relaxed text-zinc-500 dark:text-white">
-                        구단 발표명, 기사 링크, 발표 시각이 아직 수집되지 않았습니다.
+                        출처 정보가 아직 없습니다.
                     </p>
                 )}
-            </div>
-
-            <div className="rounded-3xl border border-zinc-200 bg-zinc-50/80 p-5 dark:border-zinc-800 dark:bg-zinc-950/70">
-                <div className="flex flex-wrap items-center gap-2">
-                    <OffseasonPill className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-caption font-semibold text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
-                        데이터 ID #{movement.id}
-                    </OffseasonPill>
-                    <OffseasonPill className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-caption font-semibold text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
-                        팀 코드 {movement.team}
-                    </OffseasonPill>
-                </div>
-                <p className="mt-3 text-15 font-semibold leading-relaxed text-zinc-500 dark:text-white">
-                    상세 패널은 요약, 계약 구조, 출처, 원문 메모를 분리해서 보여주도록 확장되었습니다.
-                </p>
             </div>
 
             <div className="flex justify-end">
@@ -210,9 +196,7 @@ export function OffseasonMovementDetailPanel({
             }
         >
             <p className="text-15 font-semibold text-zinc-500 dark:text-white">
-                {isMobile
-                    ? '선택한 선수 이동의 요약, 계약 구조, 출처 정보를 한 번에 확인할 수 있습니다.'
-                    : '선택한 선수 이동의 요약, 원문 메모, 구조화 필드, 출처를 한 번에 확인할 수 있습니다.'}
+                계약 내용과 출처를 확인하세요.
             </p>
             {body}
         </PlainDialog>

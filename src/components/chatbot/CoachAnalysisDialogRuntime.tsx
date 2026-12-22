@@ -598,7 +598,7 @@ export default function CoachAnalysisDialogRuntime({
                                 <span className="text-15 font-extrabold">{analysisStep || ANALYSIS_LOADING_FALLBACK_MESSAGE}</span>
                             </div>
                             <p className="mt-2 break-keep text-13 font-bold leading-relaxed text-[#64748b] dark:text-white">
-                                C1 코치 분석을 홈팀 기준으로 자동 생성하고 있습니다.
+                                홈팀 기준으로 분석을 만들고 있습니다.
                             </p>
                             <div className="mt-5 space-y-3">
                                 {[1, 2, 3, 4].map((i) => (
@@ -621,7 +621,7 @@ export default function CoachAnalysisDialogRuntime({
                             >
                                 <div className="mb-1 flex items-center gap-2 text-11 font-extrabold">
                                     <span className="rounded bg-amber-200 px-1.5 py-0.5 text-amber-900 dark:bg-amber-900/60 dark:text-amber-100">초안</span>
-                                    <span className="text-amber-700 dark:text-amber-200">근거 검증 전 생성 중 · 확정 결과로 대체됩니다</span>
+                                    <span className="text-amber-700 dark:text-amber-200">아직 확인 중인 초안입니다 · 완료되면 최종 결과로 바뀝니다</span>
                                 </div>
                                 <p className="whitespace-pre-wrap break-words font-semibold">{previewText}</p>
                             </div>

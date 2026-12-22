@@ -77,7 +77,7 @@ export default function TeamRecommendationTest({
     >
         <h2 className="sr-only">응원구단 추천 테스트</h2>
         <p className="sr-only">
-          7개의 질문에 답하여 당신에게 맞는 KBO 구단을 찾아보세요
+          질문 7개에 답하고 나와 맞는 KBO 구단을 찾아보세요
         </p>
         <button
           type="button"
@@ -227,7 +227,7 @@ export default function TeamRecommendationTest({
                   </span>
                 </div>
                 <h3 className="mb-3 text-primary">
-                  당신에게 추천하는 팀은
+                  추천하는 팀은
                 </h3>
               </div>
 

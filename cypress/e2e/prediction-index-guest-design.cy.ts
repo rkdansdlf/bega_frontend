@@ -69,7 +69,7 @@ describe('Prediction index clean-guest day-query states', () => {
                 observations.push({ state, word: text, lines: rects.length }); if (rects.length !== 1) findings.push(`${state}: ${text} split across ${rects.length} lines`);
             });
             const retry = () => { cy.get('[data-testid="prediction-empty-retry"]').then(($el) => align($el[0])); cy.get('[data-testid="prediction-empty-retry"]').click({ scrollBehavior: false }); };
-            cy.contains('main h3', '데이터 워밍업 중...', { timeout: 20000 }).should('exist'); capture('held-loading', () => cy.contains('main h3', '데이터 워밍업 중...'));
+            cy.contains('main h3', '경기를 불러오는 중...', { timeout: 20000 }).should('exist'); capture('held-loading', () => cy.contains('main h3', '경기를 불러오는 중...'));
             cy.then(() => release()); cy.wait('@day-manual').its('response.statusCode').should('equal', 409);
             cy.get(error).should('contain.text', '야구 데이터 준비가 필요합니다').and('contain.text', '운영자가 데이터를 제공하면 다시 확인할 수 있습니다.');
             capture('manual-data-required', () => cy.get(error)); measureError('manual'); word('manual-title', () => cy.get(`${error} h3`), '필요합니다');

@@ -540,7 +540,7 @@ export default function CheerDetailCommentsPanel({
               ...surfaceTintStyle,
             }}
             >
-            아직 댓글이 없습니다. 첫 댓글로 응원의 흐름을 시작해보세요.
+            아직 댓글이 없습니다. 첫 댓글을 남겨보세요.
           </div>
         </>
       ) : (

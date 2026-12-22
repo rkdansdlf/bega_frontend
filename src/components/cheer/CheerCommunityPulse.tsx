@@ -91,7 +91,7 @@ export default function CheerCommunityPulse({
       <section className="rounded-2xl border border-border/70 bg-white p-4 dark:border-border dark:bg-card">
         <div>
           <h2 className="text-body font-black text-slate-900 dark:text-white">주간 포인트 리더</h2>
-          <p className="mt-1 text-caption font-semibold text-slate-500 dark:text-slate-300">내부 리더보드 주간 집계 기준</p>
+          <p className="mt-1 text-caption font-semibold text-slate-500 dark:text-slate-300">이번 주 리더보드 점수 기준</p>
         </div>
         {weeklyLeaderboardState === 'loading' ? (
           <div className="mt-3 space-y-2">

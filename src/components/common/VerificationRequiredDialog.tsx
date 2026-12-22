@@ -143,8 +143,8 @@ export default function VerificationRequiredDialog({
                         <ul className="list-disc space-y-1 pl-5">
                             {isSecurityMode ? (
                                 <>
-                                    <li>등록된 인증 수단을 통해 비정상 접근을 방지합니다.</li>
-                                    <li>민감한 계정 변경 동작은 추가 확인 후에만 적용됩니다.</li>
+                                    <li>본인이 맞는지 한 번 더 확인합니다.</li>
+                                    <li>확인을 마쳐야 계정 변경이 적용됩니다.</li>
                                 </>
                             ) : (
                                 <>

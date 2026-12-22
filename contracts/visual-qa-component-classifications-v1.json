@@ -5483,6 +5483,15 @@
       "exportName": "default"
     },
     {
+      "id": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx#POSTSEASON_BRACKET_SEASON_YEAR",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/offseason/OffSeasonHomeNewsRuntime.tsx#OffSeasonHomeNewsRuntime",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",

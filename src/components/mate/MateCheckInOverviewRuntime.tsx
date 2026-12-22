@@ -97,7 +97,7 @@ export default function MateCheckInOverviewRuntime({
   const flowLabel = getPartyFlowLabel(party.status);
   const stadiumDisplayName = formatStadiumDisplayName(party.stadium);
   const roleLabel = isHost ? '호스트 모드' : '참여자 모드';
-  const sessionLabel = qrSessionId ? 'QR 세션 진입' : '일반 진입';
+  const sessionLabel = qrSessionId ? 'QR 코드' : '직접 접속';
   const currentStateLabel = allCheckedIn
     ? '전원 도착 완료'
     : isCheckedIn
@@ -138,13 +138,13 @@ export default function MateCheckInOverviewRuntime({
       value: isCheckedIn ? '체크인 완료' : '아직 미완료',
       detail: isCheckedIn && myCheckIn
         ? `${new Date(myCheckIn.checkedInAt).toLocaleString('ko-KR')} 기록`
-        : 'QR 세션 또는 4자리 수동 코드로 체크인할 수 있습니다.',
+        : 'QR 코드나 4자리 코드로 체크인할 수 있습니다.',
     },
     {
       icon: MateQrCodeIcon,
-      label: '진입 방식',
+      label: '접속 방법',
       value: sessionLabel,
-      detail: qrSessionId ? '상세페이지 QR 링크를 통해 연결되었습니다.' : '직접 진입한 체크인 화면입니다.',
+      detail: qrSessionId ? '파티의 QR 코드로 접속했습니다.' : 'QR 코드 없이 접속했습니다.',
     },
   ];
 
@@ -168,7 +168,7 @@ export default function MateCheckInOverviewRuntime({
                   체크인
                 </h1>
                 <p className="mt-3 max-w-2xl text-body leading-6 text-gray-600 [overflow-wrap:anywhere] dark:text-white">
-                  경기장 도착 상태와 전체 진행률을 한 화면에서 확인합니다. 개인 인증과 그룹 진행 상황을 분리해서 보여줍니다.
+                  경기장에 도착하면 체크인하고, 다른 참여자의 도착 여부를 확인하세요.
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <StatusBadge {...statusMeta} size="md" />
@@ -182,7 +182,7 @@ export default function MateCheckInOverviewRuntime({
                     <MatePill className="border border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-900/60 dark:bg-sky-950/35 dark:text-sky-300">
                       <span className="flex min-w-0 items-center gap-1 [overflow-wrap:anywhere]">
                         <MateQrCodeIcon className="h-3.5 w-3.5 shrink-0" />
-                        QR 세션
+                        QR 코드
                       </span>
                     </MatePill>
                   )}
