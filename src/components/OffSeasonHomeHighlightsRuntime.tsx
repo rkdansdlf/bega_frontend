@@ -68,7 +68,7 @@ export default function OffSeasonHomeHighlightsRuntime({
 
         {featuredAward ? (
           <div className="grid grid-cols-1 gap-4 md:gap-6 lg:grid-cols-2">
-            <Card className="overflow-hidden border-none bg-white ring-1 ring-black/5 transition-all hover:shadow-xl dark:bg-background dark:ring-white/10">
+            <Card className="overflow-hidden border-none bg-white ring-1 ring-black/5 dark:bg-background dark:ring-white/10">
               <div className="flex h-full flex-col justify-between gap-6 p-5">
                 <div className="flex items-center gap-5">
                   <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-gray-100 bg-gray-50 shadow-sm dark:border-border dark:bg-card md:h-20 md:w-20">
@@ -92,7 +92,7 @@ export default function OffSeasonHomeHighlightsRuntime({
             {secondaryAwards.length > 0 ? (
               <div className="grid gap-4">
                 {secondaryAwards.map((award) => (
-                  <Card key={`${award.award}-${award.playerName}`} className="overflow-hidden border-none bg-white ring-1 ring-black/5 transition-all hover:shadow-lg dark:bg-background dark:ring-white/10">
+                  <Card key={`${award.award}-${award.playerName}`} className="overflow-hidden border-none bg-white ring-1 ring-black/5 dark:bg-background dark:ring-white/10">
                     <div className="flex items-center gap-4 p-4 md:p-5">
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gray-100 bg-gray-50 shadow-sm dark:border-border dark:bg-card md:h-14 md:w-14">
                         <TeamLogo team={award.team} size={32} className="md:h-10 md:w-10" />
@@ -123,7 +123,7 @@ export default function OffSeasonHomeHighlightsRuntime({
           <h2 className="text-xl md:text-2xl font-black text-primary">{completedSeasonYear ? `${completedSeasonYear} ` : ''}포스트시즌 결과</h2>
         </div>
 
-        <Card className="p-4 md:p-10 overflow-x-auto bg-white dark:bg-card border border-gray-200 dark:border-border shadow-xl rounded-2xl md:rounded-3xl">
+        <Card className="p-4 md:p-10 overflow-x-auto bg-white dark:bg-card border border-gray-200 dark:border-border shadow-sm rounded-2xl md:rounded-3xl">
           {!hasPostseasonBracket ? (
             <div data-testid="offseason-postseason-unavailable" role="status">
               <p className="text-lg font-bold text-gray-900 dark:text-white">
@@ -196,7 +196,7 @@ export default function OffSeasonHomeHighlightsRuntime({
                   <span className="text-caption font-bold text-yellow-600 dark:text-yellow-400">한국시리즈</span>
                 </div>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-3 px-4 py-3 bg-gradient-to-r from-primary to-[#1a3c34] rounded-xl shadow-lg">
+                  <div className="flex items-center gap-3 px-4 py-3 bg-primary-deep rounded-xl">
                     <span className="text-caption font-bold text-emerald-200 w-6">1위</span>
                     <TeamLogo team="LG" size={24} />
                     <span className="font-bold text-white">LG</span>
@@ -285,7 +285,7 @@ export default function OffSeasonHomeHighlightsRuntime({
                 <div className="flex flex-col gap-8 relative">
                   <div className="absolute left-[-48px] bottom-[30px] w-[48px] h-[2px] bg-primary"></div>
 
-                  <div className="flex items-center gap-3 px-5 py-4 bg-gradient-to-r from-primary to-[#1a3c34] rounded-xl shadow-lg shadow-emerald-900/20 border-none w-60 sm:scale-110">
+                  <div className="flex items-center gap-3 px-5 py-4 bg-primary-deep rounded-xl border-none w-60 sm:scale-110">
                     <span className="text-15 font-bold text-emerald-200 w-8">1위</span>
                     <TeamLogo team="LG" size={32} />
                     <span className="font-bold text-white text-lg">LG</span>
@@ -310,10 +310,10 @@ export default function OffSeasonHomeHighlightsRuntime({
           <h2 className="text-xl md:text-2xl font-black text-primary">최종 순위</h2>
         </div>
 
-        <Card className="overflow-hidden shadow-2xl border border-gray-200 dark:border-border bg-white dark:bg-card rounded-2xl md:rounded-3xl">
+        <Card className="overflow-hidden shadow-sm border border-gray-200 dark:border-border bg-white dark:bg-card rounded-2xl md:rounded-3xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left">
-              <thead className="bg-gray-100 dark:bg-secondary text-gray-600 dark:text-white uppercase border-b border-gray-200 dark:border-border">
+              <thead className="bg-gray-100 dark:bg-secondary text-gray-600 dark:text-white border-b border-gray-200 dark:border-border">
                 <tr>
                   <th className="py-4 px-4 md:px-6 font-bold text-15">순위</th>
                   <th className="py-4 px-4 md:px-6 font-bold text-15">팀명</th>
