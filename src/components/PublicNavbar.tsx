@@ -9,7 +9,10 @@ import { useBodyScrollLock } from '../hooks/useBodyScrollLock';
 import ThemeToggleButton from './ThemeToggleButton';
 import NavbarNotificationControls from './NavbarNotificationControls';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import { useNavbarNavCrowding } from '../hooks/useNavbarNavCrowding';
 import { mergeNavbarCompactProgress, useNavbarViewportCompactProgress } from '../hooks/useNavbarViewportCompactProgress';
+import { getDesktopAuthControlsCompactSavings } from './navbarAuthControlsMetrics';
+import { isAdminRole } from '../store/authStore';
 import { publicNavbarNavItems, type PublicNavbarNavItemId } from './publicNavbarNavItems';
 import {
   NavbarCloseIcon as CloseIcon,
@@ -98,6 +101,9 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
   const isAuthBootstrapPending = visualQaStateOverride?.isAuthBootstrapPending
     ?? liveAuthState.isAuthBootstrapPending;
   const isLoggedIn = visualQaStateOverride?.isLoggedIn ?? liveAuthState.isLoggedIn;
+  const isAdmin = visualQaStateOverride
+    ? isAdminRole(visualQaStateOverride.userRole)
+    : liveAuthState.isAdmin;
   const isDesktop = visualQaStateOverride?.isDesktop ?? liveIsDesktop;
   const isMenuOpen = visualQaStateOverride?.isMenuOpen ?? liveIsMenuOpen;
   const isMobileMenuMounted = visualQaStateOverride?.isMobileMenuMounted
@@ -119,7 +125,24 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
   const viewportFitProgress = visualQaStateOverride?.viewportFitProgress
     ?? liveViewportFitProgress;
   const scrollChromeProgress = isLoggedIn ? fastCompactProgress : compactProgress;
-  const authControlsCompactProgress = mergeNavbarCompactProgress(scrollChromeProgress, viewportFitProgress);
+  const capsuleRef = useRef<HTMLDivElement | null>(null);
+  const brandLinkRef = useRef<HTMLAnchorElement | null>(null);
+  const navSegmentRef = useRef<HTMLDivElement | null>(null);
+  const rightControlsRef = useRef<HTMLDivElement | null>(null);
+  const isNavCrowded = useNavbarNavCrowding({
+    enabled: isDesktop,
+    authControlsCompactSavings: getDesktopAuthControlsCompactSavings({ isAuthBootstrapPending, isLoggedIn, isAdmin }),
+    isAuthControlsCompactElsewhere: mergeNavbarCompactProgress(scrollChromeProgress, viewportFitProgress) > 0,
+    capsuleRef,
+    brandRef: brandLinkRef,
+    navSegmentRef,
+    rightControlsRef,
+  });
+  const authControlsCompactProgress = mergeNavbarCompactProgress(
+    scrollChromeProgress,
+    viewportFitProgress,
+    isNavCrowded ? 1 : 0,
+  );
   const strongestCompactProgress = Math.max(scrollChromeProgress, viewportFitProgress);
   const isScrollCenteredLayout = scrollChromeProgress >= 0.75;
   const logoSubtitleProgress = Math.min(1, shrinkProgress * 1.6);
@@ -137,7 +160,6 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
   const menuToggleButtonRef = useRef<HTMLButtonElement | null>(null);
   const menuPopupRef = useRef<HTMLDivElement | null>(null);
   const preMenuFocusRef = useRef<HTMLElement | null>(null);
-  const navSegmentRef = useRef<HTMLDivElement | null>(null);
   const navButtonRefs = useRef<Record<PublicNavbarNavItemId, HTMLAnchorElement | null>>({
     cheer: null,
     stadium: null,
@@ -367,6 +389,7 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
       />
       {/* Glass capsule */}
       <div
+        ref={capsuleRef}
         data-testid="navbar-capsule"
         className={cn(
           'navbar-capsule-mobile relative flex h-auto min-h-12 flex-wrap items-center justify-between gap-2 rounded-full border px-3 transition-all duration-[240ms] ease-[var(--navbar-motion-ease)] lg:left-1/2 lg:grid lg:min-h-[var(--navbar-capsule-height)] lg:w-[var(--navbar-capsule-width)] lg:max-w-[calc(100vw-1rem)] lg:grid-cols-navbar-capsule lg:items-center lg:gap-[var(--navbar-capsule-gap)] lg:-translate-x-1/2 lg:px-[var(--navbar-capsule-px)]',
@@ -378,6 +401,7 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
         <Link
           to="/home"
           aria-label="BEGA BASEBALL GUIDE 홈"
+          ref={brandLinkRef}
           className="navbar-home-link flex min-h-11 items-center gap-2 shrink-0 group rounded-full px-1 lg:justify-self-start"
         >
           <img
@@ -455,12 +479,18 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
 
         {/* Right controls */}
         <div
+          ref={rightControlsRef}
           data-testid="navbar-right-controls"
           className="flex min-w-0 flex-wrap items-center justify-self-end"
           style={rightControlsStyle}
         >
           {shouldShowTopThemeToggle && (
-            <ThemeToggleButton className={navIconToggleClass} iconClassName={navIconSizeClass} />
+            <ThemeToggleButton
+              className={navIconToggleClass}
+              iconClassName={navIconSizeClass}
+              style={navIconButtonStyle}
+              iconStyle={navIconSizeStyle}
+            />
           )}
 
           {shouldShowDesktopNotificationButton && (

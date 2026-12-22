@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { useTheme } from '../hooks/useTheme';
 import {
   NavbarMoonIcon as FirstLoadMoonIcon,
@@ -7,6 +8,8 @@ import {
 interface ThemeToggleButtonProps {
   className?: string;
   iconClassName?: string;
+  style?: CSSProperties;
+  iconStyle?: CSSProperties;
   ariaLabelDark?: string;
   ariaLabelLight?: string;
 }
@@ -14,6 +17,8 @@ interface ThemeToggleButtonProps {
 export default function ThemeToggleButton({
   className = '',
   iconClassName = 'h-6 w-6',
+  style,
+  iconStyle,
   ariaLabelDark = '다크 모드로 변경',
   ariaLabelLight = '라이트 모드로 변경',
 }: ThemeToggleButtonProps) {
@@ -39,11 +44,12 @@ export default function ThemeToggleButton({
       onClick={handleThemeToggle}
       aria-label={isDarkMode ? ariaLabelLight : ariaLabelDark}
       className={`relative inline-flex min-h-11 min-w-11 items-center justify-center p-2 rounded-full transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 text-gray-700 hover:text-gray-900 dark:text-white dark:hover:text-white hover:bg-gray-100 dark:hover:bg-input/50 ${className}`}
+      style={style}
     >
       {isDarkMode ? (
-        <FirstLoadSunIcon className={iconClassName} />
+        <FirstLoadSunIcon className={iconClassName} style={iconStyle} />
       ) : (
-        <FirstLoadMoonIcon className={iconClassName} />
+        <FirstLoadMoonIcon className={iconClassName} style={iconStyle} />
       )}
     </button>
   );
