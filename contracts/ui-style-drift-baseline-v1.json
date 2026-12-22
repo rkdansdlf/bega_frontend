@@ -4932,6 +4932,16 @@
       "sourceCount": 1
     },
     {
+      "file": "src/components/admin/AdminAiHealthWindow.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "margin-inline:-12px",
+      "disposition": "unresolved",
+      "reason": "Pulls the controls out by the panel's own 12px minimum side padding; a rem margin doubles at 200% text, passes that padding and is clipped.",
+      "owner": "frontend/design-system",
+      "count": 1,
+      "sourceCount": 1
+    },
+    {
       "file": "src/components/admin/AdminAiReleaseDecisionRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-h-[520px]",

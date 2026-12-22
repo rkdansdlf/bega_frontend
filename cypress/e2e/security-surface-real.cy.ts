@@ -245,7 +245,11 @@ describe('Security surface real smoke', () => {
       });
   };
 
-  const createAccount = (email: string, password: string, handle: string) => {
+  const createAccount = (
+    email: string,
+    password: string,
+    handle: string
+  ): Cypress.Chainable<{ email: string; password: string } | undefined> => {
     return resolveRequiredPolicyConsents()
       .then((policyConsents) => resolveBackendBaseUrl().then((backendBaseUrl) => {
         if (!backendBaseUrl) return;
@@ -272,7 +276,7 @@ describe('Security surface real smoke', () => {
 
         expect(signupResponse.status).to.eq(201);
         return { email, password };
-      });
+      }) as unknown as Cypress.Chainable<{ email: string; password: string } | undefined>;
   };
 
   const resolveUiLoginCredentials = (): Cypress.Chainable<{ email: string; password: string } | undefined> => {

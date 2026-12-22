@@ -33,6 +33,13 @@ export const resolveAdminRouteAccess = ({
   shouldAttemptBootstrap = false,
   userRole,
 }: AdminRouteAccessState & { currentLocation: string }): AdminRouteAccess => {
+  // A second profile check can start after the console is on screen (AuthBootstrap loads late).
+  // Keep a confirmed admin's page mounted: a spinner would drop scroll and input and refetch everything.
+  // A failed check or a role change clears or updates the user, and the rules below apply then.
+  if (isLoggedIn && isAdminRole(userRole)) {
+    return { kind: 'allow' };
+  }
+
   if (isAuthLoading || (!isLoggedIn && shouldAttemptBootstrap)) {
     return { kind: 'loading' };
   }

@@ -17,7 +17,8 @@ interface NativeDateNode {
 describe('Admin AI health summary card readability', () => {
     const geometryOnly = Cypress.expose('healthGeometryOnly') === true;
     const wideOnly = Cypress.expose('healthWideOnly') === true;
-    for (const width of geometryOnly ? [320, 1280] : wideOnly ? [768, 1024] : [320, 390, 1280]) for (const font of geometryOnly || wideOnly ? [32] : [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // Four of the original 12 cells: 390px and the second theme caught nothing these miss (docs §13-3).
+    for (const width of geometryOnly ? [320, 1280] : wideOnly ? [768, 1024] : [320, 1280]) for (const font of geometryOnly || wideOnly ? [32] : [16, 32]) for (const theme of (geometryOnly || wideOnly ? ['light', 'dark'] : [(width === 320) === (font === 16) ? 'light' : 'dark']) as Array<'light' | 'dark'>) {
         it(`${width} / ${font} / ${theme}`, () => {
             const origin = new URL(String(Cypress.config('baseUrl'))).origin, id = `${width}-${font}-${theme}`;
             expect(new URL(origin).hostname).to.equal('127.0.0.1');

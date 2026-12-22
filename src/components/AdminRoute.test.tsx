@@ -52,6 +52,13 @@ test('admin route stays in loading while a persisted session bootstrap is pendin
   }), { kind: 'loading' });
 });
 
+test('admin route keeps a confirmed admin on the page while the profile is checked again', () => {
+  const recheck = { currentLocation: '/admin', isAuthLoading: true };
+  assert.deepEqual(resolveAdminRouteAccess({ ...recheck, isLoggedIn: true, userRole: 'ROLE_ADMIN' }), { kind: 'allow' });
+  assert.deepEqual(resolveAdminRouteAccess({ ...recheck, isLoggedIn: true, userRole: 'ROLE_USER' }), { kind: 'loading' });
+  assert.deepEqual(resolveAdminRouteAccess({ ...recheck, isLoggedIn: false, userRole: 'ROLE_ADMIN' }), { kind: 'loading' });
+});
+
 test('admin route exposes an injected outlet only for an authorized deterministic state', () => {
   const html = renderToStaticMarkup(
     <MemoryRouter initialEntries={['/admin']}>
