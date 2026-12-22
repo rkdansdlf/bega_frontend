@@ -16,6 +16,10 @@ interface AwardData {
   stats: string;
 }
 
+// The bracket below is static markup for this season only. No internal API provides bracket rows,
+// so any other season shows a notice instead of these results.
+const POSTSEASON_BRACKET_SEASON_YEAR = 2025;
+
 interface OffSeasonHomeHighlightsRuntimeProps {
   awards: AwardData[];
   rankings: Ranking[];
@@ -50,6 +54,7 @@ export default function OffSeasonHomeHighlightsRuntime({
   }
 
   const [featuredAward, ...secondaryAwards] = awards;
+  const hasPostseasonBracket = completedSeasonYear === POSTSEASON_BRACKET_SEASON_YEAR;
 
   return (
     <div className="space-y-8" data-testid="offseason-home-highlights-runtime">
@@ -119,7 +124,16 @@ export default function OffSeasonHomeHighlightsRuntime({
         </div>
 
         <Card className="p-4 md:p-10 overflow-x-auto bg-white dark:bg-card border border-gray-200 dark:border-border shadow-xl rounded-2xl md:rounded-3xl">
-          {!isLargeScreen ? (
+          {!hasPostseasonBracket ? (
+            <div data-testid="offseason-postseason-unavailable" role="status">
+              <p className="text-lg font-bold text-gray-900 dark:text-white">
+                포스트시즌 결과는 아직 준비되지 않았습니다.
+              </p>
+              <p className="mt-2 text-sm text-gray-600 dark:text-white">
+                운영자가 검증된 내부 자료를 제공하면 표시됩니다.
+              </p>
+            </div>
+          ) : !isLargeScreen ? (
             <div className="flex flex-col gap-4 py-2">
               <div className="relative pl-8 pb-4 border-l-2 border-gray-300 dark:border-border">
                 <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-gray-300 dark:bg-border"></div>

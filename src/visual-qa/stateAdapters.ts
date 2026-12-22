@@ -33362,6 +33362,8 @@ const resolveConfirmDialogRendererAdapter = (
     return {
       props: {
         awards: homeData.awards,
+        // The static postseason bracket only renders for this season.
+        completedSeasonYear: 2025,
         isLargeScreen: !isMobile,
         rankings: homeData.rankings,
       },
