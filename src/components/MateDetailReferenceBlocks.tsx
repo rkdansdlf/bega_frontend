@@ -77,7 +77,7 @@ const formatRelativeActivity = (lastActiveAt?: string | null) => {
 };
 
 const formatResponseTime = (minutes?: number | null) => {
-  if (minutes == null) return '응답 데이터 수집 중';
+  if (minutes == null) return '응답 기록 없음';
   if (minutes < 60) return `평균 ${minutes}분 내 응답`;
   return `평균 ${Math.max(1, Math.round(minutes / 60))}시간 내 응답`;
 };

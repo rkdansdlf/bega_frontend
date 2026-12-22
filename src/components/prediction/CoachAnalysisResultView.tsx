@@ -771,11 +771,11 @@ function RiskEmptyState({ isReviewMode }: { isReviewMode: boolean }) {
                 <p style={{ margin: 0, fontSize: 13.5, fontWeight: 800, lineHeight: 1.4, color: t.textColor, wordBreak: 'keep-all' }}>
                     {isReviewMode
                         ? '경기에서 두드러진 리스크 요인이 나타나지 않았습니다.'
-                        : '현재 데이터 기준 특이 리스크가 식별되지 않았습니다.'}
+                        : '지금까지의 기록에서는 눈에 띄는 위험 요인이 없습니다.'}
                 </p>
                 {!isReviewMode && (
                     <p style={{ margin: '4px 0 0', fontSize: 12.5, fontWeight: 600, lineHeight: 1.5, color: t.subColor, wordBreak: 'keep-all' }}>
-                        데이터가 더 들어오면 회차 분포·영향 방향으로 업데이트됩니다.
+                        기록이 더 쌓이면 이닝별 위험 요인을 보여줍니다.
                     </p>
                 )}
             </div>

@@ -395,7 +395,7 @@ export default function AccountSettingsSecurityRuntime({
                 disabled={visualQaStateOverride?.isDeleteOtherSessionsPending ?? deleteOtherSessionsMutation.isPending}
                 onClick={handleDeleteOtherSessions}
               >
-                {deleteOtherSessionsMutation.isPending ? '세션 정리 중...' : '다른 기기에서 로그아웃'}
+                {deleteOtherSessionsMutation.isPending ? '로그아웃 중...' : '다른 기기에서 로그아웃'}
               </Button>
             )}
           </div>

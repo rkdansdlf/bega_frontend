@@ -84,14 +84,14 @@ function OperationNoticePanel() {
         </div>
       ) : (
         <div className="mt-3 rounded-lg bg-amber-50 px-3 py-2.5 text-12 font-bold leading-relaxed text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-          오늘 유효한 운영자 제공 동선 공지가 없습니다. {GOCHEOK_OPERATOR_FACILITY_DATA_REQUIREMENT.pendingLabel}
+          오늘 등록된 동선 공지가 없습니다. {GOCHEOK_OPERATOR_FACILITY_DATA_REQUIREMENT.pendingLabel}
         </div>
       )}
     </div>
   );
 }
 
-function MissingFacilityImage({ image, mode }: { image: GocheokFacilityGuideImage; mode: 'light' | 'dark' }) {
+function MissingFacilityImage({ image }: { image: GocheokFacilityGuideImage }) {
   return (
     <div
       data-testid="gocheok-facility-asset-required"
@@ -102,14 +102,7 @@ function MissingFacilityImage({ image, mode }: { image: GocheokFacilityGuideImag
       </div>
       <div className="text-sm font-black text-slate-900 dark:text-white">{image.label}</div>
       <p className="mx-auto mt-1 max-w-sm text-12 font-semibold leading-relaxed text-slate-600 dark:text-white">
-        공식 시설현황 이미지를 repo asset으로 추가하면 이 위치에 표시됩니다.
-      </p>
-      <div className="mt-3 rounded-lg bg-white/75 px-3 py-2 text-left text-11 font-semibold text-slate-600 shadow-sm dark:bg-slate-900/70 dark:text-white">
-        <div>필요 파일: {image.requiredAssetFileName}</div>
-        <div>저장 위치: {image.imagePath}</div>
-      </div>
-      <p className="mt-2 text-10 font-semibold text-slate-500 dark:text-white">
-        {mode === 'dark' ? '다크 모드' : '라이트 모드'}에서도 외부 이미지는 hotlink하지 않습니다.
+        공식 시설 안내 이미지가 준비되면 여기에 표시됩니다.
       </p>
     </div>
   );
@@ -127,7 +120,7 @@ function FacilityImageCard({
   const src = resolveFacilityImageUrl(image);
 
   if (!src) {
-    return <MissingFacilityImage image={image} mode={mode} />;
+    return <MissingFacilityImage image={image} />;
   }
 
   return (

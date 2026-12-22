@@ -99,7 +99,7 @@ export default function AccountSettingsAdvancedRuntime({
               </span>
             </div>
             <p className="mb-4 text-body text-muted-foreground">
-              현재 사용 중인 기기를 제외한 나머지 로그인 세션을 정리합니다. 공용 기기나 더 이상 쓰지 않는 기기에서 로그인한 적이 있다면 사용하세요.
+              지금 쓰는 기기를 뺀 모든 기기에서 로그아웃합니다. 공용 기기에서 로그인한 적이 있다면 사용하세요.
             </p>
             <Button
               variant="outline"
@@ -108,10 +108,10 @@ export default function AccountSettingsAdvancedRuntime({
               disabled={isDeleteOtherSessionsPending || !hasOtherDeviceSessions}
               className="w-full"
             >
-              {isDeleteOtherSessionsPending ? '세션 정리 중...' : '다른 기기에서 로그아웃'}
+              {isDeleteOtherSessionsPending ? '로그아웃 중...' : '다른 기기에서 로그아웃'}
             </Button>
             {!hasOtherDeviceSessions && (
-              <p className="mt-2 text-body text-muted-foreground">지금은 정리할 다른 기기 세션이 없습니다.</p>
+              <p className="mt-2 text-body text-muted-foreground">로그인된 다른 기기가 없습니다.</p>
             )}
           </div>
 
@@ -255,9 +255,9 @@ export default function AccountSettingsAdvancedRuntime({
         <div className="space-y-3 text-body text-muted-foreground">
           <p>탈퇴 예약을 진행하면 즉시 로그아웃되며, 7일 후 최종 삭제 절차가 진행됩니다.</p>
           <ul className="list-disc list-inside space-y-1">
-            <li>유예 기간 동안 로그인과 토큰 재발급이 차단됩니다.</li>
+            <li>7일 동안은 로그인할 수 없습니다.</li>
             <li>이메일로 전달된 복구 링크로 7일 안에 예약을 취소할 수 있습니다.</li>
-            <li>유예 기간이 지나면 기존과 동일한 데이터 정리 절차가 시작됩니다.</li>
+            <li>7일이 지나면 계정 데이터 삭제가 시작됩니다.</li>
           </ul>
           <p>본인이 직접 요청한 경우에만 아래 확인을 진행해 주세요.</p>
         </div>

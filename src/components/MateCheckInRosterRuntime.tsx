@@ -74,7 +74,7 @@ export default function MateCheckInRosterRuntime({
         <div className="min-w-0">
           <h2 className="text-xl font-black text-gray-900 dark:text-white">체크인 현황</h2>
           <p className="mt-2 text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white">
-            이름이 확인된 참여자와 호스트의 도착 상태를 먼저 보여주고, 남은 인원은 수량으로 표시합니다.
+            호스트와 참여자의 도착 여부를 확인하세요.
           </p>
         </div>
         <Button
@@ -183,7 +183,7 @@ export default function MateCheckInRosterRuntime({
           <EmptyState
             icon={MateUsersIcon}
             title="아직 체크인 기록이 없습니다"
-            description="첫 체크인이 시작되면 이 영역에 참여자 상태가 순서대로 표시됩니다."
+            description="참여자가 체크인하면 여기에 표시됩니다."
           />
         ) : null}
       </div>

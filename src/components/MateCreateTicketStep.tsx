@@ -186,7 +186,7 @@ export default function MateCreateTicketStep({
       </Alert>
 
       <div className="mt-4 flex min-w-0 flex-col items-center gap-3 border-t border-dashed border-gray-200 pt-4">
-        <p className="text-center text-body text-gray-500 dark:text-gray-400 [overflow-wrap:anywhere]">OCR이 실패하면 같은 파일 또는 다른 파일로 다시 시도해주세요.</p>
+        <p className="text-center text-body text-gray-500 dark:text-gray-400 [overflow-wrap:anywhere]">티켓을 읽지 못하면 다시 시도하거나 다른 사진을 올려주세요.</p>
         {showDevelopmentFixture && (
           <button
             type="button"

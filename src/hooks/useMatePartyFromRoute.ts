@@ -45,7 +45,7 @@ export function useMatePartyFromRoute(id?: string): MatePartyRouteState {
   const error = !id
     ? null
     : routePartyId === null
-      ? '유효하지 않은 파티 ID입니다.'
+      ? '잘못된 파티 주소입니다.'
       : statusCode === 404
         ? '삭제되었거나 존재하지 않는 파티입니다.'
         : statusCode === 403

@@ -108,7 +108,7 @@ test('signup renders deterministic availability, pressure, loading, and success 
     showPassword: false,
     showConfirmPassword: false,
   });
-  assert.match(successHtml, /성공!/);
+  assert.match(successHtml, /가입 완료/);
 });
 
 test('signup keeps visibility, recommendation, and login controls mobile-sized and focus-visible', () => {

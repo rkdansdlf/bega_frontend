@@ -607,7 +607,7 @@ describe('Prediction Coach Briefing Regression', () => {
     cy.wait('@coachAnalyzeFailedLocked');
     cy.get('@coachAnalyzeFailedLocked.all').its('length').should('be.gte', 1);
     getCoachBriefingCard()
-      .should('contain.text', '현재 브리핑 캐시가 잠겨 있습니다');
+      .should('contain.text', '지금은 브리핑을 볼 수 없습니다');
   });
 
 

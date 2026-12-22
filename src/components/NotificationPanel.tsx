@@ -426,7 +426,7 @@ export default function NotificationPanel({
               새로운 알림이 없습니다
             </p>
             <p className="break-words text-body text-gray-500 dark:text-gray-300">
-              {activeTab === 'ALL' ? '새로운 소식이 도착하면 알려드릴게요!' : '해당 카테고리의 알림이 없습니다.'}
+              {activeTab === 'ALL' ? '새 알림이 오면 여기에 표시됩니다.' : '해당 카테고리의 알림이 없습니다.'}
             </p>
           </div>
         ) : (

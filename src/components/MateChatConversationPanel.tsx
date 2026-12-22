@@ -162,7 +162,7 @@ export default function MateChatConversationPanel({
             </p>
             <h2 className="mt-2 min-w-0 break-keep text-lg font-black text-gray-900 [overflow-wrap:anywhere] dark:text-white">대화 기록</h2>
             <p className="mt-1 min-w-0 break-keep text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white">
-              공용 일정, 전달 시간, 체크인 준비는 이 대화 흐름을 기준으로 정리합니다.
+              만날 시간과 장소, 티켓 전달 방법을 정해보세요.
             </p>
           </div>
           <span

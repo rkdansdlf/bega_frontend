@@ -99,7 +99,7 @@ export default function ChatBotHistoryTab({
   return (
     <div className="flex h-full flex-col" data-testid="chatbot-history-tab">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <p className="m-0 text-body text-muted-foreground">최근 세션을 다시 열거나 새 대화를 시작할 수 있습니다.</p>
+        <p className="m-0 text-body text-muted-foreground">최근 대화를 다시 열거나 새 대화를 시작할 수 있습니다.</p>
         <button
           type="button"
           onClick={() => { void handleCreateSession(); }}

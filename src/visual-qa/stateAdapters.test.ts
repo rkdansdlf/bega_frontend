@@ -14031,7 +14031,7 @@ test('mate check-in status adapter maps entry, progress, pressure, and actions f
   });
   assert.equal(ready.props.isCheckedIn, false);
   assert.equal(ready.props.progressValue, 0);
-  assert.equal(ready.props.sessionLabel, '일반 진입');
+  assert.equal(ready.props.sessionLabel, '직접 접속');
   assert.equal(ready.captureSelector, '[data-testid="mate-check-in-status"]');
 
   const qrWaiting = resolveComponentStateAdapter('mate.check-in-status', {
@@ -14040,7 +14040,7 @@ test('mate check-in status adapter maps entry, progress, pressure, and actions f
     variants: { state: 'waiting', entry: 'qr', theme: 'dark' },
   });
   assert.equal(qrWaiting.props.isCheckedIn, true);
-  assert.equal(qrWaiting.props.sessionLabel, 'QR 세션 진입');
+  assert.equal(qrWaiting.props.sessionLabel, 'QR 코드');
   assert.equal(qrWaiting.props.progressValue, 50);
 
   const maximum = resolveComponentStateAdapter('mate.check-in-status', {

@@ -139,7 +139,7 @@ export default function ProfileEditProfileRuntime({
           <Alert variant="destructive" className="animate-in fade-in">
             <MyPageAlertCircleIcon className="h-4 w-4" />
             <AlertTitle>입력값을 확인해주세요</AlertTitle>
-            <AlertDescription>필드 아래 오류 메시지를 수정한 뒤 저장해 주세요.</AlertDescription>
+            <AlertDescription>표시된 항목을 고친 뒤 저장해주세요.</AlertDescription>
           </Alert>
         )}
 
@@ -323,7 +323,7 @@ export default function ProfileEditProfileRuntime({
                     </div>
                   </div>
                   <p className="text-body text-muted-foreground">
-                    앱처럼 빠르게 열어서 응원구단을 선택할 수 있습니다. {TEAM_TEST_HINT}
+                    {TEAM_TEST_HINT}
                   </p>
                 </div>
               )}

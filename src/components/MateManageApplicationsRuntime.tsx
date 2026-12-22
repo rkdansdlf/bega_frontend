@@ -210,7 +210,7 @@ export default function MateManageApplicationsRuntime({
               진행 안내
             </p>
             <div className="mt-2 space-y-2 text-body text-gray-700 dark:text-white">
-              <p>채팅에서 전달 일정/장소를 확정하고 체크인 단계로 이어집니다.</p>
+              <p>승인하면 채팅에서 전달 일정과 장소를 정하고, 경기 당일 체크인합니다.</p>
             </div>
           </div>
 
@@ -220,10 +220,10 @@ export default function MateManageApplicationsRuntime({
             </p>
             <p className="mt-2 text-body leading-6 text-gray-600 dark:text-white">
               {tabKey === 'pending'
-                ? '이 신청은 승인/거절을 먼저 결정해야 다음 흐름이 열립니다.'
+                ? '승인하면 채팅을 시작할 수 있습니다.'
                 : tabKey === 'approved'
-                  ? '승인된 참여자는 채팅과 체크인 흐름으로 이어집니다.'
-                  : '거절된 신청은 기록만 유지되며 추가 액션이 필요하지 않습니다.'}
+                  ? '채팅으로 만날 시간과 장소를 정하세요.'
+                  : '거절한 신청입니다. 더 할 일은 없습니다.'}
             </p>
 
             {tabKey === 'pending' ? (
@@ -284,7 +284,7 @@ export default function MateManageApplicationsRuntime({
               </div>
             ) : (
               <div className="mt-4 rounded-xl border border-dashed border-gray-200 bg-white/80 px-4 py-3 text-body text-gray-500 dark:border-border/70 dark:bg-card/60 dark:text-white">
-                거절 처리된 신청은 보관용 상태입니다. 후속 조치는 필요하지 않습니다.
+                거절한 신청은 기록으로만 남습니다.
               </div>
             )}
           </div>
@@ -300,9 +300,9 @@ export default function MateManageApplicationsRuntime({
           <p className={mateMetaLabelClass}>
             신청 검토
           </p>
-          <h2 className="mt-2 text-xl font-black text-gray-900 dark:text-white">신청 검토와 후속 진행</h2>
+          <h2 className="mt-2 text-xl font-black text-gray-900 dark:text-white">신청 목록</h2>
           <p className="mt-2 text-body text-gray-600 dark:text-white">
-            카드마다 신뢰 신호, 금액 기준, 채팅 진행 방식, 응답 기한을 확인한 뒤 바로 액션을 진행합니다.
+            인증 배지, 금액, 응답 기한을 확인하고 승인하거나 거절하세요.
           </p>
         </div>
         <div className={`${mateInsetPanelClass} p-4 text-body text-gray-600 dark:text-white`}>
@@ -311,7 +311,7 @@ export default function MateManageApplicationsRuntime({
             {applicationCounts.pending > 0
               ? `대기 신청 ${applicationCounts.pending}건을 먼저 처리하세요.`
               : applicationCounts.approved > 0
-                ? '승인된 참여자와 채팅/체크인 준비로 넘어갈 수 있습니다.'
+                ? '승인된 참여자와 채팅으로 만날 약속을 정하세요.'
                 : '새 신청을 기다리는 상태입니다.'}
           </p>
         </div>
@@ -354,7 +354,7 @@ export default function MateManageApplicationsRuntime({
               <EmptyState
                 icon={MateUsersIcon}
                 title="대기 중인 신청이 없습니다"
-                description="새 신청이 들어오면 이 탭에서 바로 검토할 수 있습니다. 상세페이지 CTA와 연결된 첫 판단 지점입니다."
+                description="새 신청이 들어오면 여기에서 승인하거나 거절할 수 있습니다."
               />
             ) : (
               selectedApplications.map((application) => renderApplicationCard(application, 'pending'))
@@ -366,7 +366,7 @@ export default function MateManageApplicationsRuntime({
               <EmptyState
                 icon={MateCheckCircleIcon}
                 title="승인된 신청이 없습니다"
-                description="참여가 확정되면 여기서 채팅과 체크인 연결 흐름을 이어갈 수 있습니다."
+                description="신청을 승인하면 여기에 표시됩니다."
               />
             ) : (
               selectedApplications.map((application) => renderApplicationCard(application, 'approved'))
@@ -378,7 +378,7 @@ export default function MateManageApplicationsRuntime({
               <EmptyState
                 icon={MateXCircleIcon}
                 title="거절된 신청이 없습니다"
-                description="거절된 신청은 기록만 유지됩니다. 이후 다시 검토할 항목은 없습니다."
+                description="거절한 신청은 여기에 기록으로 남습니다."
               />
             ) : (
               selectedApplications.map((application) => renderApplicationCard(application, 'rejected'))

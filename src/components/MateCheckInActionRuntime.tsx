@@ -128,15 +128,15 @@ export default function MateCheckInActionRuntime({
             <ul className="mt-3 space-y-2 text-body text-gray-600 dark:text-white">
               <li className="flex gap-2">
                 <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" />
-                <span>개인 체크인이 먼저 완료되어야 그룹 진행률이 올라갑니다.</span>
+                <span>내가 체크인하면 전체 진행률에 반영됩니다.</span>
               </li>
               <li className="flex gap-2">
                 <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" />
-                <span>QR 세션 진입 여부와 관계없이 기록 기준은 동일합니다.</span>
+                <span>QR 코드와 4자리 코드 중 어느 것으로 체크인해도 똑같이 기록됩니다.</span>
               </li>
               <li className="flex gap-2">
                 <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" />
-                <span>전원 체크인이 끝나면 체크인 절차가 마무리됩니다.</span>
+                <span>모두 체크인하면 완료됩니다.</span>
               </li>
             </ul>
           </div>

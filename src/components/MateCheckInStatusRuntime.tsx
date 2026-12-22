@@ -140,7 +140,7 @@ export default function MateCheckInStatusRuntime({
             <div className="min-w-0">
               <h2 className="text-xl font-black text-gray-900 dark:text-white">체크인 완료</h2>
               <p className="mt-2 text-body leading-6 text-gray-600 [overflow-wrap:anywhere] dark:text-white">
-                체크인 시간이 기록되었습니다. 이제 다른 참여자의 도착 상태 또는 최종 완료 단계를 확인하면 됩니다.
+                체크인 시간이 기록되었습니다.
               </p>
               <div className={`${mateInsetPanelClass} mt-4 min-w-0 p-4 text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white`}>
                 체크인 시간: {myCheckIn ? new Date(myCheckIn.checkedInAt).toLocaleString('ko-KR') : '-'}
@@ -178,7 +178,7 @@ export default function MateCheckInStatusRuntime({
           <div className="min-w-0">
             <h2 className="text-xl font-black text-gray-900 dark:text-white">전체 체크인 진행률</h2>
             <p className="mt-2 text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white">
-              개인 체크인과 별개로 전체 인원이 얼마나 도착했는지 보여줍니다.
+              지금까지 도착한 인원입니다.
             </p>
           </div>
           <StatusBadge
@@ -205,7 +205,7 @@ export default function MateCheckInStatusRuntime({
               <p className="mt-2 text-lg font-bold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{safeRemainingCount}명</p>
             </div>
             <div className={`${mateInsetPanelClass} p-4`}>
-              <p className={mateMetaLabelClass}>진입 방식</p>
+              <p className={mateMetaLabelClass}>접속 방법</p>
               <p className="mt-2 text-lg font-bold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{sessionLabel}</p>
             </div>
           </div>

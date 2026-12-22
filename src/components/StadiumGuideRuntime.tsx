@@ -287,8 +287,8 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
               data-testid="stadium-guide-description"
               className="stadium-guide-muted min-w-0 w-full max-w-none text-sm leading-relaxed text-gray-700 dark:text-white/90 sm:text-base"
             >
-              전국 KBO 야구장의 상세한 위치 정보부터 명당 자리, 주변 맛집까지
-              직관을 위한 모든 필수 정보를 베가(BEGA)에서 확인하세요.
+              KBO 구장의 위치와 좌석 시야, 주변 맛집을
+              확인하세요.
             </p>
           </div>
         </section>

@@ -108,7 +108,7 @@ export default function CheerSidebarPanels({
                 </div>
                 {teamId === 'all' ? (
                 <p className="mt-3 text-body leading-relaxed text-[#64748B] dark:text-white font-bold">
-                    모든 팀의 흐름을 한 번에 확인하세요.
+                    팀을 선택하면 팀 정보를 볼 수 있습니다.
                 </p>
                 ) : isTeamMetadataLoading ? (
                     <div className="mt-3 space-y-2">

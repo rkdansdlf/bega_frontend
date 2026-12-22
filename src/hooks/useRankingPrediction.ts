@@ -219,7 +219,7 @@ export const useRankingPrediction = () => {
     if (!isPageViewerReady) return;
     if (isComplete) {
       completePrediction();
-      toast.success('순위 예측이 완료되었습니다!');
+      toast.success('순위 예측이 완료되었습니다.');
     }
   };
 
@@ -251,7 +251,7 @@ export const useRankingPrediction = () => {
       });
       if (!isViewerQueryScopeCurrent(scope)) return;
 
-      toast.success(`${currentSeason} 시즌 예측이 저장되었습니다!`);
+      toast.success(`${currentSeason} 시즌 예측이 저장되었습니다.`);
       setShowSaveDialog(false);
       setAlreadySaved(true);
       setIsPredictionSaved(true);
@@ -340,7 +340,7 @@ export const useRankingPrediction = () => {
         ],
       });
 
-      toast.success('카카오톡 공유 창이 열렸습니다!');
+      toast.success('카카오톡 공유 창이 열렸습니다.');
     } catch (error) {
       console.error('카카오톡 공유 실패:', error);
       toast.error('카카오톡 공유에 실패했습니다.');
