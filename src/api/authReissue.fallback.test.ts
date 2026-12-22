@@ -115,9 +115,15 @@ const driveBusyPeer = async (
   storage: Storage,
   dispatchStorageChange: (event: Partial<StorageEvent>) => void,
   isSettled: () => boolean,
+  storageListenerCount: () => number,
 ): Promise<void> => {
   const foreign = () => JSON.stringify({ owner: 'busy-' + Math.random(), expiresAt: Date.now() + AUTH_REISSUE_MARKER_TTL_MS * 3 });
   storage.setItem(AUTH_REISSUE_PENDING_STORAGE_KEY, foreign());
+  // The loops below count event-loop turns, not time. Under CI load the code under test can still be
+  // inside a cold dynamic import (authStore loads ../api/auth lazily) when they run out; it then waits
+  // on a mocked timer nobody ticks and node cancels the test. Start driving only once the claim is
+  // waiting on the busy peer's marker.
+  await waitFor(() => isSettled() || storageListenerCount() >= 2, 'claim is waiting on the busy peer');
   for (let i = 0; i < 400 && !isSettled(); i += 1) {
     await flushMicrotasks();
     storage.removeItem(AUTH_REISSUE_PENDING_STORAGE_KEY);
@@ -934,7 +940,7 @@ test('without Web Locks three tabs racing on one expired session all recover wit
 });
 
 test('without Web Locks a claim that keeps losing after every wake-up ends as AuthReissueClaimLostError without sending a reissue', async (t) => {
-  const { storage, dispatchStorageChange } = installBrowserWithoutWebLocks(t);
+  const { storage, dispatchStorageChange, storageListenerCount } = installBrowserWithoutWebLocks(t);
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
   let calls = 0;
   t.mock.method(globalThis, 'fetch', async () => {
@@ -944,7 +950,7 @@ test('without Web Locks a claim that keeps losing after every wake-up ends as Au
 
   let done = false;
   const settled = requestAuthReissue().then(() => null, (error: unknown) => error).finally(() => { done = true; });
-  await driveBusyPeer(t, storage, dispatchStorageChange, () => done);
+  await driveBusyPeer(t, storage, dispatchStorageChange, () => done, storageListenerCount);
   const error = await settled;
   assert.ok(error instanceof AuthReissueClaimLostError, 'claim loss is reported distinctly');
   assert.ok(error instanceof AuthOperationSupersededError, 'and still counts as superseded');
@@ -971,7 +977,7 @@ test('without Web Locks a reissue 5xx keeps the bootstrap hint and only records 
 });
 
 test('without Web Locks a lost claim clears the bootstrap hint and the failure cooldown is recorded', async (t) => {
-  const { storage, dispatchStorageChange } = installBrowserWithoutWebLocks(t);
+  const { storage, dispatchStorageChange, storageListenerCount } = installBrowserWithoutWebLocks(t);
   t.mock.timers.enable({ apis: ['setTimeout', 'Date'] });
   useAuthStore.getState().reset();
   setPersistedAuthBootstrapHint(true);
@@ -983,7 +989,7 @@ test('without Web Locks a lost claim clears the bootstrap hint and the failure c
 
   let done = false;
   const bootstrap = useAuthStore.getState().fetchProfileAndAuthenticate().finally(() => { done = true; });
-  await driveBusyPeer(t, storage, dispatchStorageChange, () => done);
+  await driveBusyPeer(t, storage, dispatchStorageChange, () => done, storageListenerCount);
 
   assert.equal(await bootstrap, false);
   assert.equal(hasPersistedAuthBootstrapHint(), false, 'a lost claim ends the spinner by clearing the hint');

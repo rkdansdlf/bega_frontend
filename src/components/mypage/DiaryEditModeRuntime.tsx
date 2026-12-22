@@ -267,9 +267,9 @@ export default function DiaryEditModeRuntime({
           <button
             type="button"
             onClick={() => updateForm({ type: 'attended' })}
-            className={`flex-1 rounded-lg transition-all ${
+            className={`flex-1 rounded-lg transition-colors ${
               diaryForm.type === 'attended'
-                ? 'scale-105 shadow-md'
+                ? ''
                 : 'bg-muted'
             }`}
             style={
@@ -292,9 +292,9 @@ export default function DiaryEditModeRuntime({
           <button
             type="button"
             onClick={() => updateForm({ type: 'scheduled' })}
-            className={`flex-1 rounded-lg transition-all ${
+            className={`flex-1 rounded-lg transition-colors ${
               diaryForm.type === 'scheduled'
-                ? 'scale-105 shadow-md'
+                ? ''
                 : 'bg-muted'
             }`}
             style={
@@ -328,9 +328,9 @@ export default function DiaryEditModeRuntime({
                 type="button"
                 onFocus={keepFocusedEmojiVisible}
                 onClick={() => updateForm({ emoji: item.emoji, emojiName: item.name })}
-                className={`flex min-w-[80px] flex-col items-center gap-2 rounded-xl px-3 py-2 transition-all ${
+                className={`flex min-w-[80px] flex-col items-center gap-2 rounded-xl px-3 py-2 transition-colors ${
                   diaryForm.emojiName === item.name
-                    ? 'scale-110 bg-card shadow-md'
+                    ? 'bg-card'
                     : 'bg-muted hover:bg-muted/80'
                 }`}
               >
@@ -497,9 +497,7 @@ export default function DiaryEditModeRuntime({
                 key={value}
                 type="button"
                 onClick={() => updateForm({ winningName: value })}
-                className={`flex-1 transform rounded-xl border-2 px-4 py-4 transition-all ${
-                  isSelected ? 'scale-105 shadow-lg' : 'hover:scale-105'
-                }`}
+                className="flex-1 rounded-xl border-2 px-4 py-4 transition-colors"
                 style={
                   isSelected
                     ? {

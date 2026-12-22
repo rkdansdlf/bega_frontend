@@ -457,7 +457,7 @@ export default function AccountSettingsSecurityRuntime({
       </section>
 
       <section className="border-t border-border pt-6">
-        <div className="rounded-xl border border-border bg-gradient-to-br from-muted/80 via-card to-card p-5">
+        <div className="rounded-xl border border-border bg-muted/40 p-5">
           <div className="mypage-account-advanced-layout flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="mypage-account-advanced-copy flex flex-col items-center text-center sm:items-start sm:text-left">
               <div className="space-y-1.5">
