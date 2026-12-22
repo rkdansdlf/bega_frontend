@@ -40,7 +40,7 @@ describe('Account recovery token privacy', () => {
       statusCode: 200, body: { success: true, data: { scheduledFor: '2099-12-31T09:00:00Z' } },
     }).as('fallbackInfo');
     cy.intercept('GET', '**/theme-init.js*', { forceNetworkError: true });
-    cy.intercept('GET', '**/src/components/AccountDeletionRecovery.tsx*', (request) => {
+    cy.intercept('GET', '**/src/components/auth/AccountDeletionRecovery.tsx*', (request) => {
       moduleRequested = true;
       return gate.then(() => request.continue());
     }).as('recoveryEntry');
@@ -64,7 +64,7 @@ describe('Account recovery token privacy', () => {
     let moduleRequested = false;
     const gate = new Cypress.Promise<void>((resolve) => { releaseModule = resolve; });
     cy.intercept({ pathname: '/api/**' }, { statusCode: 503, body: { message: 'unmocked API' } });
-    cy.intercept('GET', '**/src/components/AccountDeletionRecovery.tsx*', (request) => {
+    cy.intercept('GET', '**/src/components/auth/AccountDeletionRecovery.tsx*', (request) => {
       moduleRequested = true;
       return gate.then(() => request.continue());
     }).as('recoveryModule');

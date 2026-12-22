@@ -18,8 +18,9 @@ import './commands';
 // Only those two folders are passed through. Specs intercept other source modules on purpose
 // (chatbot-modal-a11y delays ChatBotSessionRuntime.tsx to show its loading fallback,
 // auth.cy.ts and account-recovery-token-privacy watch /src/main.tsx), and a wider
-// pass-through silently disables those handlers.
-const STUB_SHADOWED_SOURCE_MODULE = /^\/src\/(?:api|components\/auth)\//;
+// pass-through silently disables those handlers. AccountDeletionRecovery.tsx is left out for the same
+// reason: account-recovery-token-privacy holds it back to check the address before it loads.
+const STUB_SHADOWED_SOURCE_MODULE = /^\/src\/(?:api\/|components\/auth\/(?!AccountDeletionRecovery\.tsx))/;
 beforeEach(() => {
     cy.intercept({ pathname: STUB_SHADOWED_SOURCE_MODULE, middleware: true }, (req) => {
         req.continue();

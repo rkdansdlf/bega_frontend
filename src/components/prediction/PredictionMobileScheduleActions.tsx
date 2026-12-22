@@ -9,7 +9,7 @@ import {
   parsePredictionScheduleDateKey,
 } from '../../utils/predictionSchedulePreviewModel';
 import { buildPredictionListPath } from '../../utils/predictionDeepLink';
-import MobilePageActions, { mobilePageActionClass, mobilePageActionLabelClass } from '../MobilePageActions';
+import MobilePageActions, { mobilePageActionClass, mobilePageActionLabelClass } from '../layout/MobilePageActions';
 import { Button } from '../ui/button';
 import { PredictionCalendarDaysIcon, PredictionTrendingUpIcon } from './PredictionShellIcons';
 

@@ -10,8 +10,8 @@ import { createServer, type Plugin } from 'vite';
 import * as contentModule from './OffseasonMovementAdminPanelContent';
 import type { OffseasonMovementAdminPanelContentProps } from './OffseasonMovementAdminPanelContent';
 import { resolveComponentStateAdapter } from '../../visual-qa/stateAdapters';
-import { createViteCacheDir } from '../viteTestCacheDir';
-import { newScaledPage, scaledTimeout } from '../browserTestTimeouts';
+import { createViteCacheDir } from '../common/viteTestCacheDir';
+import { newScaledPage, scaledTimeout } from '../common/browserTestTimeouts';
 
 const contentSource = readFileSync(new URL('./OffseasonMovementAdminPanelContent.tsx', import.meta.url), 'utf8');
 const resultsSource = readFileSync(new URL('./OffseasonMovementAdminResultsRuntime.tsx', import.meta.url), 'utf8');

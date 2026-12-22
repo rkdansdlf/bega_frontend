@@ -1,6 +1,6 @@
 import type { DiaryStatistics } from '../../types/diary';
 import { useDiaryStatistics } from '../../hooks/useDiaryStatistics';
-import LoadingSpinner from '../LoadingSpinner';
+import LoadingSpinner from '../common/LoadingSpinner';
 import BadgeShowcase from './BadgeShowcase';
 import {
   MyPageCrownIcon,

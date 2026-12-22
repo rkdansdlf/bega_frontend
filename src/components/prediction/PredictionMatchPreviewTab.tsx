@@ -36,7 +36,7 @@ import {
   PREDICTION_SURFACE_CARD_CLASS,
 } from './predictionUiTokens';
 
-const TeamLogo = lazy(() => import('../TeamLogo'));
+const TeamLogo = lazy(() => import('../common/TeamLogo'));
 
 interface PredictionMatchPreviewTabProps {
   currentDateGames: Game[];

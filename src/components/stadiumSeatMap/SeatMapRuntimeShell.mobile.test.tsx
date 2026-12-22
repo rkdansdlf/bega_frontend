@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { chromium, type Browser } from 'playwright';
 import { createServer, type Plugin, type ViteDevServer } from 'vite';
-import { newScaledPage, scaledTimeout } from '../browserTestTimeouts';
+import { newScaledPage, scaledTimeout } from '../common/browserTestTimeouts';
 
 const componentId = 'src/components/stadiumSeatMap/SeatMapRuntimeShell.tsx#SeatMapRuntimeShell';
 const pagePath = '/__seat-map-runtime-shell-test.html';
@@ -48,7 +48,7 @@ const createRuntimeShellPlugin = (): Plugin => ({
     return id === entryPath ? moduleId : undefined;
   },
   transform(code, id) {
-    if (!id.split('?')[0].endsWith('/src/components/StadiumSeatMapStates.tsx')) return undefined;
+    if (!id.split('?')[0].endsWith('/src/components/stadium/StadiumSeatMapStates.tsx')) return undefined;
     if (!overflowMutation) return undefined;
     const withoutWidthContainment = code.replace('max-w-full break-words ', '');
     assert.notEqual(withoutWidthContainment, code, 'SeatMapRuntimeShell max-width mutation target missing');

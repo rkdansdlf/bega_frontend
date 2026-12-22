@@ -2,7 +2,8 @@ full-mate-regression:
   - changed-files:
       - any-glob-to-any-file:
           - "src/api/mate*.ts"
-          - "src/components/Mate*.tsx"
+          - "src/components/mate/*.tsx"
+          - "src/pages/Mate*Page.tsx"
           - "src/hooks/mate*.ts"
           - "src/store/mate*.ts"
           - "src/types/mate.ts"

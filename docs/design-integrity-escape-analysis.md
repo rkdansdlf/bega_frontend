@@ -746,7 +746,7 @@ workflow에 이름이 없는 스펙 가운데 실서버가 필요한 `*-real`을
 
 빌드를 `vite preview`로 띄우고 한 스펙에서 3건 실패하면 멈추게 해 돌린 결과(수정 전 앱 코드), 95개가 그대로 통과했다. 세 갈래 이상을 함께 돌린 측정이라, 실패는 단독 재실행 전까지 확정이 아니다.
 
-개발 서버에는 공용 문제가 하나 더 있었다. `**/auth/**` 스텁(61개 스펙)이 `/src/components/auth/AuthLayout.tsx`까지 가로채 인증 화면이 아예 뜨지 않았다. §10-6의 `**/api/**`와 같은 문제라 `cypress/support/e2e.ts`의 통과 규칙에 그 폴더를 더했다.
+개발 서버에는 공용 문제가 하나 더 있었다. `**/auth/**` 스텁(61개 스펙)이 `/src/components/auth/AuthLayout.tsx`까지 가로채 인증 화면이 아예 뜨지 않았다. §10-6의 `**/api/**`와 같은 문제라 `cypress/support/e2e.ts`의 통과 규칙에 그 폴더를 더했다. `account-recovery-token-privacy`가 일부러 붙잡는 `AccountDeletionRecovery.tsx`만 뺐다.
 
 ### 13-2. 이번에 고친 것
 

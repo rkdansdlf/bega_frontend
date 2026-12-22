@@ -1,6 +1,6 @@
 import { lazy, Suspense, type KeyboardEvent } from 'react';
 
-const LazyTeamLogo = lazy(() => import('../TeamLogo'));
+const LazyTeamLogo = lazy(() => import('../common/TeamLogo'));
 
 const HOME_TEAM_FULL_NAME_BY_CODE: Record<string, string> = {
   LG: 'LG 트윈스',

@@ -1,6 +1,6 @@
 import { createElement, useState } from 'react';
 
-import RankingPredictionSaveDialog from '../RankingPredictionSaveDialog';
+import RankingPredictionSaveDialog from '../prediction/RankingPredictionSaveDialog';
 
 function rankingPredictionSaveDialogStatefulHost({
   initialOpen,

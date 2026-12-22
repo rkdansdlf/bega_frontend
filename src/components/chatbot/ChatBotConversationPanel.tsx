@@ -1,6 +1,6 @@
 import { memo, type FormEvent, type KeyboardEvent, type MouseEvent, type RefObject } from 'react';
 
-import DeferredMarkdown from '../DeferredMarkdown';
+import DeferredMarkdown from '../common/DeferredMarkdown';
 import {
   ChatBotConversationBrainCircuitIcon as ChatBotBrainCircuitIcon,
   ChatBotConversationCheckIcon as ChatBotCheckIcon,

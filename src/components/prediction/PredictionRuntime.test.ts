@@ -57,8 +57,8 @@ test('PredictionRuntime는 ranking 탭 청크를 post-paint idle에 선로딩한
     /import \{ schedulePredictionPostPaintIdleWork \} from '\.\.\/\.\.\/utils\/predictionDeferredWork';/
   );
   assert.match(source, /const loadPredictionRankingTab = \(\) => import\('\.\/PredictionRankingTab'\);/);
-  assert.match(source, /const loadPredictionAnimatedSections = \(\) => import\('\.\.\/PredictionAnimatedSections'\);/);
-  assert.match(source, /const loadRankingPrediction = \(\) => import\('\.\.\/RankingPrediction'\);/);
+  assert.match(source, /const loadPredictionAnimatedSections = \(\) => import\('\.\/PredictionAnimatedSections'\);/);
+  assert.match(source, /const loadRankingPrediction = \(\) => import\('\.\/RankingPrediction'\);/);
   assert.match(source, /const loadPredictionStatsPanel = \(\) => import\('\.\/PredictionStatsPanel'\);/);
   assert.match(source, /schedulePredictionPostPaintIdleWork\(\(\) => \{\s*preloadPredictionRankingTabResources\(isLoggedIn\);/);
 });
@@ -108,7 +108,7 @@ test('getInitialPredictionTab은 ?tab=ranking이면 ranking 탭으로 진입한�
 
 test('ranking login redirects preserve the current prediction route', async () => {
   const hookSource = readFileSync(new URL('../../hooks/useRankingPrediction.ts', import.meta.url), 'utf8');
-  const componentSource = readFileSync(new URL('../RankingPrediction.tsx', import.meta.url), 'utf8');
+  const componentSource = readFileSync(new URL('./RankingPrediction.tsx', import.meta.url), 'utf8');
 
   assert.match(hookSource, /useLocation/);
   assert.match(hookSource, /`\$\{location\.pathname\}\$\{location\.search\}\$\{location\.hash\}`/);
