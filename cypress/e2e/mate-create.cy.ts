@@ -98,7 +98,7 @@ describe('Mate Create Flow', () => {
     uploadTicketImage();
     cy.wait('@analyzeTicket');
     cy.contains('파일 업로드 완료, AI 분석 실패').should('be.visible');
-    cy.contains('OCR이 실패하면 같은 파일 또는 다른 파일로 다시 시도해주세요.').should('be.visible');
+    cy.contains('티켓을 읽지 못하면 다시 시도하거나 다른 사진을 올려주세요.').should('be.visible');
 
     cy.contains('button', '다시 시도').click();
     cy.wait('@analyzeTicket');

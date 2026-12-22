@@ -4,7 +4,7 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import type { CheerPost, EmbeddedPost as EmbeddedPostType } from '../../src/api/cheerApi';
-import CheerCard from '../../src/components/CheerCard';
+import CheerCard from '../../src/components/cheer/CheerCard';
 import { ConfirmDialogProvider } from '../../src/components/contexts/ConfirmDialogContext';
 
 const embeddedRecruitment: EmbeddedPostType = {

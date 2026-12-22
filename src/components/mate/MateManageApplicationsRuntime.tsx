@@ -1,0 +1,422 @@
+import { type ComponentType, type ReactNode, type SVGProps } from 'react';
+
+import type { Application, BadgeType } from '../../types/mate';
+import { cn } from '../../lib/utils';
+import {
+  getBadgeMeta,
+  mateInsetPanelClass,
+  mateMetaLabelClass,
+  mateSectionCardClass,
+  mateSubtlePanelClass,
+} from '../../utils/mateFlowUi';
+import {
+  MateAlertCircleIcon,
+  MateArrowRightCircleIcon,
+  MateCheckCircleIcon,
+  MateClockIcon,
+  MateMessageSquareIcon,
+  MateShieldIcon,
+  MateStarIcon,
+  MateTicketIcon,
+  MateUsersIcon,
+  MateXCircleIcon,
+} from '../icons/MateFlowIcons';
+import { Button } from '../ui/button';
+import { Card } from '../ui/card';
+import type { MateManageApplicationTabKey } from './MateManageContentRuntime';
+
+type MateIconComponent = ComponentType<SVGProps<SVGSVGElement>>;
+
+interface MateManageApplicationsRuntimeProps {
+  pendingApplications: Application[];
+  approvedApplications: Application[];
+  rejectedApplications: Application[];
+  applicationCounts: { pending: number; approved: number; rejected: number };
+  selectedApplicationTab: MateManageApplicationTabKey;
+  applicationPage: number;
+  applicationTotalPages: number;
+  onApplicationPageChange: (page: number) => void;
+  onSelectApplicationTab: (tab: MateManageApplicationTabKey) => void;
+  processingApplicationId?: string | number | null;
+  remainingSlots?: number | null;
+  onApprove: (applicationId: string | number) => void;
+  onReject: (applicationId: string | number) => void;
+  onOpenChat: () => void;
+  onOpenCheckIn: () => void;
+}
+
+const APPLICATION_TABS: ReadonlyArray<{ key: MateManageApplicationTabKey; label: string }> = [
+  { key: 'pending', label: '대기' },
+  { key: 'approved', label: '승인' },
+  { key: 'rejected', label: '거절' },
+];
+
+function EmptyState({
+  icon: Icon,
+  title,
+  description,
+}: {
+  icon: MateIconComponent;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className={`${mateSubtlePanelClass} flex min-h-[240px] flex-col items-center justify-center px-6 py-10 text-center`}>
+      <div className="rounded-full bg-gray-100 p-4 dark:bg-secondary/80">
+        <Icon className="h-8 w-8 text-gray-400 dark:text-white" />
+      </div>
+      <p className="mt-4 text-base font-semibold text-gray-900 dark:text-white">{title}</p>
+      <p className="mt-2 max-w-sm text-body leading-6 text-gray-500 dark:text-white">{description}</p>
+    </div>
+  );
+}
+
+function InlineBadge({ className, children }: { className?: string; children: ReactNode }) {
+  return (
+    <span className={cn('inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-body font-semibold', className)}>
+      {children}
+    </span>
+  );
+}
+
+const getDeadlineText = (deadline?: string) => {
+  if (!deadline) {
+    return null;
+  }
+
+  const now = new Date();
+  const deadlineDate = new Date(deadline);
+  const diffMs = deadlineDate.getTime() - now.getTime();
+  if (diffMs <= 0) {
+    return '기한 만료';
+  }
+
+  const hours = Math.floor(diffMs / (1000 * 60 * 60));
+  const minutes = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+  if (hours > 0) {
+    return `${hours}시간 ${minutes}분 남음`;
+  }
+  return `${minutes}분 남음`;
+};
+
+const getBadgeIcon = (badge: BadgeType) => {
+  if (badge === 'VERIFIED') {
+    return <MateShieldIcon className="h-3.5 w-3.5" />;
+  }
+  if (badge === 'TRUSTED') {
+    return <MateStarIcon className="h-3.5 w-3.5" />;
+  }
+  return null;
+};
+
+export default function MateManageApplicationsRuntime({
+  pendingApplications,
+  approvedApplications,
+  rejectedApplications,
+  applicationCounts,
+  selectedApplicationTab,
+  applicationPage,
+  applicationTotalPages,
+  onApplicationPageChange,
+  onSelectApplicationTab,
+  processingApplicationId = null,
+  remainingSlots = null,
+  onApprove,
+  onReject,
+  onOpenChat,
+  onOpenCheckIn,
+}: MateManageApplicationsRuntimeProps) {
+  const selectedApplications = selectedApplicationTab === 'pending'
+    ? pendingApplications
+    : selectedApplicationTab === 'approved'
+      ? approvedApplications
+      : rejectedApplications;
+
+  const isPartyFull = remainingSlots !== null && remainingSlots <= 0;
+  const isProcessingAny = processingApplicationId !== null;
+
+  const renderApplicationCard = (app: Application, tabKey: MateManageApplicationTabKey) => {
+    const isProcessingThis = processingApplicationId !== null && String(processingApplicationId) === String(app.id);
+    const badgeMeta = getBadgeMeta(app.applicantBadge);
+    const responseDeadline = getDeadlineText(app.responseDeadline);
+    const createdAt = new Date(app.createdAt).toLocaleString('ko-KR');
+    const tabTone = tabKey === 'pending'
+      ? 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900/60 dark:bg-amber-950/35 dark:text-amber-300'
+      : tabKey === 'approved'
+        ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/35 dark:text-emerald-300'
+        : 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/35 dark:text-rose-300';
+    const tabLabel = tabKey === 'pending' ? '응답 대기' : tabKey === 'approved' ? '승인 완료' : '거절됨';
+
+    return (
+      <Card
+        key={app.id}
+        className={`gap-0 overflow-hidden p-0 ${mateSectionCardClass}`}
+        data-testid={`manage-application-${tabKey}`}
+      >
+        <div className="border-b border-gray-200/80 px-5 py-5 dark:border-border/70">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-lg font-bold text-gray-900 dark:text-white">{app.applicantName}</p>
+                {badgeMeta && (
+                  <InlineBadge className={cn(badgeMeta.className)}>
+                    <span className="flex items-center gap-1">
+                      {getBadgeIcon(app.applicantBadge)}
+                      {badgeMeta.label}
+                    </span>
+                  </InlineBadge>
+                )}
+                <InlineBadge className={cn(tabTone)}>{tabLabel}</InlineBadge>
+                {app.ticketVerified && (
+                  <InlineBadge className="border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/35 dark:text-emerald-300">
+                    <span className="flex items-center gap-1">
+                      <MateTicketIcon className="h-3.5 w-3.5" />
+                      티켓 인증
+                    </span>
+                  </InlineBadge>
+                )}
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-3 text-body text-gray-500 dark:text-white">
+                <span className="inline-flex items-center gap-1">
+                  <MateStarIcon className="h-3.5 w-3.5 fill-yellow-400 text-yellow-400" />
+                  평점 {app.applicantRating.toFixed(1)}
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <MateClockIcon className="h-3.5 w-3.5" />
+                  신청 {createdAt}
+                </span>
+                {responseDeadline && tabKey === 'pending' && (
+                  <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-body font-semibold text-amber-700 dark:border-amber-900/60 dark:bg-amber-950/35 dark:text-amber-300">
+                    <MateAlertCircleIcon className="h-3.5 w-3.5" />
+                    응답 기한 {responseDeadline}
+                  </span>
+                )}
+              </div>
+            </div>
+            <div className={`${mateInsetPanelClass} min-w-[240px] p-4`}>
+              <p className={mateMetaLabelClass}>
+                신청 메시지
+              </p>
+              <p className="mt-2 text-body leading-6 text-gray-700 dark:text-white">
+                {app.message || '전달된 메시지가 없습니다.'}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid gap-4 px-5 py-5 xl:grid-cols-[minmax(0,1fr)_320px]">
+          <div className={`${mateInsetPanelClass} p-4`}>
+            <p className={mateMetaLabelClass}>
+              진행 안내
+            </p>
+            <div className="mt-2 space-y-2 text-body text-gray-700 dark:text-white">
+              <p>승인하면 채팅에서 전달 일정과 장소를 정하고, 경기 당일 체크인합니다.</p>
+            </div>
+          </div>
+
+          <div className={`${mateInsetPanelClass} p-4`}>
+            <p className={mateMetaLabelClass}>
+              다음 단계
+            </p>
+            <p className="mt-2 text-body leading-6 text-gray-600 dark:text-white">
+              {tabKey === 'pending'
+                ? '승인하면 채팅을 시작할 수 있습니다.'
+                : tabKey === 'approved'
+                  ? '채팅으로 만날 시간과 장소를 정하세요.'
+                  : '거절한 신청입니다. 더 할 일은 없습니다.'}
+            </p>
+
+            {tabKey === 'pending' ? (
+              <>
+              {remainingSlots !== null && (
+                <p
+                  data-testid={`mate-manage-application-slots-${app.id}`}
+                  className={cn(
+                    'mt-3 text-body font-semibold',
+                    isPartyFull ? 'text-red-600 dark:text-red-300' : 'text-gray-700 dark:text-white',
+                  )}
+                >
+                  {isPartyFull
+                    ? '모집 인원이 모두 찼습니다. 이 신청은 승인할 수 없고 거절만 가능합니다.'
+                    : `승인하면 남은 자리가 ${remainingSlots}자리 → ${remainingSlots - 1}자리가 됩니다.`}
+                </p>
+              )}
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                <Button
+                  data-testid={`mate-manage-application-approve-${app.id}`}
+                  onClick={() => onApprove(app.id)}
+                  disabled={isProcessingAny || isPartyFull}
+                  style={{ minHeight: 44 }}
+                  className="flex-1 bg-primary text-white"
+                >
+                  <MateCheckCircleIcon className="mr-2 h-4 w-4" />
+                  {isProcessingThis ? '처리 중…' : '승인'}
+                </Button>
+                <Button
+                  data-testid={`mate-manage-application-reject-${app.id}`}
+                  onClick={() => onReject(app.id)}
+                  disabled={isProcessingAny}
+                  variant="outline"
+                  style={{ minHeight: 44 }}
+                  className="flex-1 border-red-200 text-red-600 hover:text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-300 dark:hover:text-red-300 dark:hover:bg-red-950/30"
+                >
+                  <MateXCircleIcon className="mr-2 h-4 w-4" />
+                  거절
+                </Button>
+              </div>
+              </>
+            ) : tabKey === 'approved' ? (
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+                <Button data-testid="mate-manage-application-chat" onClick={onOpenChat} style={{ minHeight: 44 }} className="flex-1 bg-primary text-white">
+                  <MateMessageSquareIcon className="mr-2 h-4 w-4" />
+                  채팅방 입장
+                </Button>
+                <Button
+                  data-testid="mate-manage-application-checkin"
+                  onClick={onOpenCheckIn}
+                  variant="outline"
+                  style={{ minHeight: 44 }}
+                  className="flex-1 border-violet-300 text-violet-700 hover:bg-violet-50 dark:border-violet-900 dark:text-violet-300 dark:hover:bg-violet-950/30"
+                >
+                  <MateArrowRightCircleIcon className="mr-2 h-4 w-4" />
+                  체크인 연결
+                </Button>
+              </div>
+            ) : (
+              <div className="mt-4 rounded-xl border border-dashed border-gray-200 bg-white/80 px-4 py-3 text-body text-gray-500 dark:border-border/70 dark:bg-card/60 dark:text-white">
+                거절한 신청은 기록으로만 남습니다.
+              </div>
+            )}
+          </div>
+        </div>
+      </Card>
+    );
+  };
+
+  return (
+    <Card className={`p-[clamp(12px,4vw,24px)] sm:p-6 ${mateSectionCardClass}`} data-testid="mate-manage-applications-runtime">
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <p className={mateMetaLabelClass}>
+            신청 검토
+          </p>
+          <h2 className="mt-2 text-xl font-black text-gray-900 dark:text-white">신청 목록</h2>
+          <p className="mt-2 text-body text-gray-600 dark:text-white">
+            인증 배지, 금액, 응답 기한을 확인하고 승인하거나 거절하세요.
+          </p>
+        </div>
+        <div className={`${mateInsetPanelClass} p-4 text-body text-gray-600 dark:text-white`}>
+          <p className="font-semibold text-gray-900 dark:text-white">지금 우선순위</p>
+          <p className="mt-1">
+            {applicationCounts.pending > 0
+              ? `대기 신청 ${applicationCounts.pending}건을 먼저 처리하세요.`
+              : applicationCounts.approved > 0
+                ? '승인된 참여자와 채팅으로 만날 약속을 정하세요.'
+                : '새 신청을 기다리는 상태입니다.'}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-6">
+        <div className="grid h-auto w-full grid-cols-3 gap-1 rounded-xl border border-gray-200/70 bg-white p-1.5 dark:border-white/5 dark:bg-card">
+          {APPLICATION_TABS.map((tab) => {
+            const count = tab.key === 'pending'
+              ? applicationCounts.pending
+              : tab.key === 'approved'
+                ? applicationCounts.approved
+                : applicationCounts.rejected;
+            const isActive = selectedApplicationTab === tab.key;
+
+            return (
+              <button
+                type="button"
+                key={tab.key}
+                data-testid={`mate-manage-applications-tab-${tab.key}`}
+                onClick={() => onSelectApplicationTab(tab.key)}
+                aria-pressed={isActive}
+                style={{ minHeight: 44 }}
+                className={cn(
+                  'rounded-lg px-2 py-2 text-body font-semibold transition-colors',
+                  isActive
+                    ? 'bg-primary text-primary-foreground shadow-sm'
+                    : 'text-gray-500 hover:bg-primary/10 hover:text-primary dark:text-white dark:hover:text-emerald-300',
+                )}
+              >
+                {tab.label} ({count})
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-6 space-y-4">
+          {selectedApplicationTab === 'pending' && (
+            pendingApplications.length === 0 ? (
+              <EmptyState
+                icon={MateUsersIcon}
+                title="대기 중인 신청이 없습니다"
+                description="새 신청이 들어오면 여기에서 승인하거나 거절할 수 있습니다."
+              />
+            ) : (
+              selectedApplications.map((application) => renderApplicationCard(application, 'pending'))
+            )
+          )}
+
+          {selectedApplicationTab === 'approved' && (
+            approvedApplications.length === 0 ? (
+              <EmptyState
+                icon={MateCheckCircleIcon}
+                title="승인된 신청이 없습니다"
+                description="신청을 승인하면 여기에 표시됩니다."
+              />
+            ) : (
+              selectedApplications.map((application) => renderApplicationCard(application, 'approved'))
+            )
+          )}
+
+          {selectedApplicationTab === 'rejected' && (
+            rejectedApplications.length === 0 ? (
+              <EmptyState
+                icon={MateXCircleIcon}
+                title="거절된 신청이 없습니다"
+                description="거절한 신청은 여기에 기록으로 남습니다."
+              />
+            ) : (
+              selectedApplications.map((application) => renderApplicationCard(application, 'rejected'))
+            )
+          )}
+        </div>
+        {applicationTotalPages > 1 && (
+          <nav
+            aria-label="신청 페이지 이동"
+            data-testid="mate-manage-application-pagination"
+            className="mt-5 flex items-center justify-between gap-3"
+          >
+            <Button
+              type="button"
+              variant="outline"
+              size="touch"
+              aria-label="이전 신청 페이지"
+              disabled={applicationPage === 0}
+              onClick={() => onApplicationPageChange(applicationPage - 1)}
+            >
+              이전
+            </Button>
+            <span data-testid="mate-manage-application-page-count" className="text-body text-gray-600 dark:text-white">
+              {applicationPage + 1} / {applicationTotalPages}
+            </span>
+            <Button
+              type="button"
+              variant="outline"
+              size="touch"
+              aria-label="다음 신청 페이지"
+              disabled={applicationPage + 1 >= applicationTotalPages}
+              onClick={() => onApplicationPageChange(applicationPage + 1)}
+            >
+              다음
+            </Button>
+          </nav>
+        )}
+      </div>
+    </Card>
+  );
+}

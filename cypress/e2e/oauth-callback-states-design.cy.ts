@@ -8,7 +8,7 @@ describe('OAuth callback local synthetic guidance states', () => {
             expect(new URL(origin).hostname).to.equal('127.0.0.1');
             const page = '[data-testid="oauth-callback-page"]', error = '[data-testid="oauth-callback-error"]';
             const retry = '[data-testid="oauth-callback-retry"]', back = '[data-testid="oauth-callback-return-login"]';
-            const invalidCopy = 'OAuth2 인증 요청이 유효하지 않습니다. 다시 시도해주세요.';
+            const invalidCopy = '소셜 로그인 요청이 올바르지 않습니다. 다시 시도해주세요.';
             let phase: 'unavailable' | 'throttled' | 'notfound' = 'unavailable', release!: () => void, foreignBlocked = 0;
             const gate = new Cypress.Promise<void>((resolve) => { release = resolve; });
             let releaseThrottled!: () => void;

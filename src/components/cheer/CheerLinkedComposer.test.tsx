@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer, type ViteDevServer } from 'vite';
 
 import type { LinkedContent, LinkedPostLookup, ShareMode } from '../../api/cheerApi';
-import type { CheerWritePayload } from '../CheerWriteModal';
+import type { CheerWritePayload } from './CheerWriteModal';
 import {
   type LinkedPostTarget,
 } from './CheerPresentation';
@@ -91,9 +91,9 @@ test.before(async () => {
       name: 'linked-composer-test-shims',
       enforce: 'pre',
       resolveId(source, importer) {
-        if (!importer?.endsWith('/src/components/CheerWriteModal.tsx')) return null;
-        if (source === '../store/authStore') return '\0linked-composer-auth-store';
-        if (source === './ui/autosize-textarea') return '\0linked-composer-autosize-textarea';
+        if (!importer?.endsWith('/src/components/cheer/CheerWriteModal.tsx')) return null;
+        if (source === '../../store/authStore') return '\0linked-composer-auth-store';
+        if (source === '../ui/autosize-textarea') return '\0linked-composer-autosize-textarea';
         return null;
       },
       load(id) {
@@ -119,7 +119,7 @@ test.before(async () => {
     },
     server: { hmr: false, middlewareMode: true },
   });
-  const modalModule = await viteServer.ssrLoadModule('/src/components/CheerWriteModal.tsx');
+  const modalModule = await viteServer.ssrLoadModule('/src/components/cheer/CheerWriteModal.tsx');
   CheerWriteModalContent = modalModule.CheerWriteModalContent as ComponentType<ModalContentProps>;
   submitCheerWriteModalDraft = modalModule.submitCheerWriteModalDraft as SubmitModalDraft;
 });

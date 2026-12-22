@@ -1,4 +1,4 @@
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import {
   PREDICTION_BRAND_TEXT_CLASS,
   PREDICTION_SOFT_CHIP_CLASS,

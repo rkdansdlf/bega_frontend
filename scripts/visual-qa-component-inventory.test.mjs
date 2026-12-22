@@ -146,7 +146,7 @@ test('classifications must be exact: missing symbols and stale entries are repor
 test('source discovery follows the checked-in contract and excludes tests', async () => {
   const contract = await loadCoverageContract(COVERAGE_CONTRACT_PATH);
   const files = await discoverComponentSourceFiles(contract);
-  assert.ok(files.some((file) => file.endsWith('/src/components/AppRoutes.tsx')));
+  assert.ok(files.some((file) => file.endsWith('/src/pages/AppRoutes.tsx')));
   assert.ok(files.some((file) => file.endsWith('/src/pages/LeaderboardPage.tsx')));
   assert.ok(files.every((file) => !/\.(?:test|spec)\.tsx$/.test(file)));
 });
@@ -172,7 +172,7 @@ test('the real inventory includes exported and internal symbols with stable uniq
   const contract = await loadCoverageContract(COVERAGE_CONTRACT_PATH);
   const report = await scanComponentInventory({ contract });
   assert.ok(report.symbols.length > 0);
-  assert.ok(report.symbols.some(({ id }) => id === 'src/components/AppRoutes.tsx#AppRoutes'));
+  assert.ok(report.symbols.some(({ id }) => id === 'src/pages/AppRoutes.tsx#AppRoutes'));
   assert.ok(report.symbols.some(({ id }) => id === 'src/components/prediction/PredictionShellIcons.tsx#BaseIcon'));
   assert.equal(new Set(report.symbols.map(({ id }) => id)).size, report.symbols.length);
   assert.equal(report.summary.symbols, report.symbols.length);
@@ -361,16 +361,16 @@ test('reviewed zero-DOM runtime components stay behavior-only', async () => {
   const manifest = JSON.parse(await readFile(DEFAULT_CLASSIFICATION_PATH, 'utf8'));
   const byId = new Map(manifest.components.map((entry) => [entry.id, entry]));
   const zeroDomRuntimeIds = [
-    'src/components/AuthBootstrap.tsx#AuthBootstrap',
-    'src/components/AuthSessionSync.tsx#AuthSessionSync',
-    'src/components/AuthenticatedNotificationSocketBridge.tsx#AuthenticatedNotificationSocketBridge',
-    'src/components/CoachBriefingAutoRuntime.tsx#CoachBriefingAutoRuntime',
+    'src/components/auth/AuthBootstrap.tsx#AuthBootstrap',
+    'src/components/auth/AuthSessionSync.tsx#AuthSessionSync',
+    'src/components/layout/AuthenticatedNotificationSocketBridge.tsx#AuthenticatedNotificationSocketBridge',
+    'src/components/chatbot/CoachBriefingAutoRuntime.tsx#CoachBriefingAutoRuntime',
     'src/components/debug/ChaosRenderProbe.tsx#ChaosRenderProbe',
     'src/components/home/HomeAuthBridge.tsx#HomeAuthBridge',
     'src/components/prediction/PredictionMatchVoteControllerRuntime.tsx#PredictionMatchVoteControllerRuntime',
-    'src/components/PredictionQueryGuard.tsx#PredictionQueryGuard',
-    'src/components/ScrollToTop.tsx#ScrollToTop',
-    'src/components/TestError.tsx#RenderCrash',
+    'src/components/prediction/PredictionQueryGuard.tsx#PredictionQueryGuard',
+    'src/components/layout/ScrollToTop.tsx#ScrollToTop',
+    'src/pages/TestError.tsx#RenderCrash',
   ];
   for (const id of zeroDomRuntimeIds) {
     assert.equal(byId.get(id)?.classification, 'behavior-only', id);

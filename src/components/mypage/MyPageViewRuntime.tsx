@@ -2,7 +2,7 @@ import { lazy, Suspense } from 'react';
 import type { ReactNode } from 'react';
 
 import type { ViewMode } from '../../types/profile';
-import LoadingSpinner from '../LoadingSpinner';
+import LoadingSpinner from '../common/LoadingSpinner';
 
 const DiaryStatistics = lazy(() => import('./Diarystatistics'));
 const BadgesSection = lazy(() => import('./BadgesSection'));

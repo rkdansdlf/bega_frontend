@@ -24,7 +24,7 @@ const readStateManifestEntries = () => {
 };
 
 test('app query provider preserves provider, outlet, guard, and global error bindings', () => {
-  const source = readSource('./AppQueryProvider.tsx');
+  const source = readSource('./layout/AppQueryProvider.tsx');
 
   assert.match(source, /<QueryClientProvider client=\{queryClient\}>/);
   assert.match(source, /<ConfirmDialogProvider>/);
@@ -34,7 +34,7 @@ test('app query provider preserves provider, outlet, guard, and global error bin
 });
 
 test('authenticated chrome keeps deterministic runtime seams development-only', () => {
-  const source = readSource('./AuthenticatedLayoutChrome.tsx');
+  const source = readSource('./layout/AuthenticatedLayoutChrome.tsx');
 
   assert.match(source, /import\.meta\.env\.DEV/);
   assert.match(source, /isChatBotRequestedOverride/);
@@ -50,32 +50,32 @@ test('authenticated chrome keeps deterministic runtime seams development-only', 
 test('app provider caller bindings reuse only executable direct host scenarios', () => {
   const expectedHosts = new Map<string, string[]>([
     [
-      'src/components/AppRoutes.tsx#AppQueryProvider',
+      'src/pages/AppRoutes.tsx#AppQueryProvider',
       [
-        'state:src/components/AppQueryProvider.tsx#AppQueryProvider:data=single|variant.content=outlet',
+        'state:src/components/layout/AppQueryProvider.tsx#AppQueryProvider:data=single|variant.content=outlet',
       ],
     ],
     [
-      'src/components/Layout.tsx#AuthenticatedLayoutChrome',
+      'src/components/layout/Layout.tsx#AuthenticatedLayoutChrome',
       [
-        'state:src/components/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome:permissions=anonymous|variant.chatbot=launcher|variant.route=mate-action',
-        'state:src/components/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome:permissions=anonymous|variant.chatbot=launcher|variant.route=regular',
-        'state:src/components/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome:permissions=anonymous|variant.chatbot=open|variant.route=regular',
-        'state:src/components/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome:permissions=user|variant.chatbot=launcher|variant.route=mate-action',
-        'state:src/components/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome:permissions=user|variant.chatbot=launcher|variant.route=regular',
-        'state:src/components/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome:permissions=user|variant.chatbot=open|variant.route=regular',
+        'state:src/components/layout/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome:permissions=anonymous|variant.chatbot=launcher|variant.route=mate-action',
+        'state:src/components/layout/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome:permissions=anonymous|variant.chatbot=launcher|variant.route=regular',
+        'state:src/components/layout/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome:permissions=anonymous|variant.chatbot=open|variant.route=regular',
+        'state:src/components/layout/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome:permissions=user|variant.chatbot=launcher|variant.route=mate-action',
+        'state:src/components/layout/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome:permissions=user|variant.chatbot=launcher|variant.route=regular',
+        'state:src/components/layout/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome:permissions=user|variant.chatbot=open|variant.route=regular',
       ],
     ],
     [
-      'src/components/MatePage.tsx#AppQueryProvider',
+      'src/pages/MatePage.tsx#AppQueryProvider',
       [
-        'state:src/components/AppQueryProvider.tsx#AppQueryProvider:data=single|variant.content=provided',
+        'state:src/components/layout/AppQueryProvider.tsx#AppQueryProvider:data=single|variant.content=provided',
       ],
     ],
     [
       'src/components/prediction/PredictionRuntime.tsx#AppQueryProvider',
       [
-        'state:src/components/AppQueryProvider.tsx#AppQueryProvider:data=single|variant.content=provided',
+        'state:src/components/layout/AppQueryProvider.tsx#AppQueryProvider:data=single|variant.content=provided',
       ],
     ],
   ]);
@@ -88,22 +88,22 @@ test('app provider caller bindings reuse only executable direct host scenarios',
     assert.deepEqual(entry?.render?.hostScenarioIds, hostScenarioIds);
   }
 
-  const appRoutes = readSource('./AppRoutes.tsx');
+  const appRoutes = readSource('../pages/AppRoutes.tsx');
   assert.match(appRoutes, /const AppQueryProvider = lazy\(\(\) =>/);
   assert.match(appRoutes, /<Route element=\{<AppQueryProvider \/>\}>/);
 
-  const matePage = readSource('./MatePage.tsx');
-  assert.match(matePage, /const AppQueryProvider = lazy\(\(\) => import\('\.\/AppQueryProvider'\)\)/);
+  const matePage = readSource('../pages/MatePage.tsx');
+  assert.match(matePage, /const AppQueryProvider = lazy\(\(\) => import\('\.\.\/components\/layout\/AppQueryProvider'\)\)/);
   assert.match(
     matePage,
     /<AppQueryProvider>\s*\{runtimeOverride !== undefined \? runtimeOverride : <MateRuntime \/>\}\s*<\/AppQueryProvider>/,
   );
 
   const predictionRuntime = readSource('./prediction/PredictionRuntime.tsx');
-  assert.match(predictionRuntime, /const AppQueryProvider = lazy\(\(\) => import\('\.\.\/AppQueryProvider'\)\)/);
+  assert.match(predictionRuntime, /const AppQueryProvider = lazy\(\(\) => import\('\.\.\/layout\/AppQueryProvider'\)\)/);
   assert.match(predictionRuntime, /<AppQueryProvider>[\s\S]*<\/AppQueryProvider>/);
 
-  const layout = readSource('./Layout.tsx');
+  const layout = readSource('./layout/Layout.tsx');
   assert.match(layout, /const AuthenticatedLayoutChrome = lazy\(\(\) => import\('\.\/AuthenticatedLayoutChrome'\)\)/);
   assert.match(layout, /shouldMountChatChrome && authenticatedLayoutChromePhase === 'resolved' && \(/);
   assert.match(layout, /<AuthenticatedLayoutChromeComponent enableAuthenticatedServices=\{authenticated\} \/>/);

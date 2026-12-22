@@ -17,7 +17,7 @@ import { getApiErrorMessage } from '../../utils/errorUtils';
 import { useAuthAccessActions } from '../../store/authStore';
 import { PRIVATE_QUERY_KEYS } from '../../utils/privateQueryKeys';
 import { useViewerQueryScope } from '../../hooks/useViewerQueryScope';
-import VerificationRequiredDialog from '../VerificationRequiredDialog';
+import VerificationRequiredDialog from '../common/VerificationRequiredDialog';
 import { Button } from '../ui/button';
 import MyPageSeasonEmptyState from './MyPageSeasonEmptyState';
 import AccountSettingsReadError from './AccountSettingsReadError';
@@ -395,7 +395,7 @@ export default function AccountSettingsSecurityRuntime({
                 disabled={visualQaStateOverride?.isDeleteOtherSessionsPending ?? deleteOtherSessionsMutation.isPending}
                 onClick={handleDeleteOtherSessions}
               >
-                {deleteOtherSessionsMutation.isPending ? '세션 정리 중...' : '다른 기기에서 로그아웃'}
+                {deleteOtherSessionsMutation.isPending ? '로그아웃 중...' : '다른 기기에서 로그아웃'}
               </Button>
             )}
           </div>
@@ -457,7 +457,7 @@ export default function AccountSettingsSecurityRuntime({
       </section>
 
       <section className="border-t border-border pt-6">
-        <div className="rounded-xl border border-border bg-gradient-to-br from-muted/80 via-card to-card p-5">
+        <div className="rounded-xl border border-border bg-muted/40 p-5">
           <div className="mypage-account-advanced-layout flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="mypage-account-advanced-copy flex flex-col items-center text-center sm:items-start sm:text-left">
               <div className="space-y-1.5">

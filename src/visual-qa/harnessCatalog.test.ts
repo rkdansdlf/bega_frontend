@@ -28,7 +28,7 @@ test('component-state catalog encodes intentional null-render branches as expect
 
   assert.equal(expectedAbsent.length, 20);
   assert.deepEqual(countsByComponent, {
-    'src/components/ImageGrid.tsx#ImageGrid': 2,
+    'src/components/common/ImageGrid.tsx#ImageGrid': 2,
     'src/components/prediction/PredictionErrorOverlay.tsx#PredictionErrorOverlay': 8,
     'src/components/prediction/PredictionTopNotice.tsx#PredictionTopNotice': 10,
   });
@@ -193,7 +193,7 @@ test('HomeRuntime catalog covers route-owned bootstrap phases, transitions, and 
       constraints?: unknown[];
     }>;
   };
-  const componentId = 'src/components/HomeRuntime.tsx#HomeRuntime';
+  const componentId = 'src/components/home/HomeRuntime.tsx#HomeRuntime';
   const component = contract.components.find(({ id }) => id === componentId);
   assert.ok(component);
   assert.equal(component.status, 'registered');
@@ -232,8 +232,8 @@ test('HomeRuntime catalog covers route-owned bootstrap phases, transitions, and 
   assert.deepEqual(new Set(scenarios.map(({ states }) => states.interactions)), new Set(['default', 'retry', 'next-date', 'cta']));
   assert.deepEqual(new Set(scenarios.map(({ variants }) => variants.theme)), new Set(['light', 'dark']));
   assert.ok(scenarios.every(({ file, moduleKey, exportName, adapterId }) => (
-    file === 'src/components/HomeRuntime.tsx'
-      && moduleKey === '../components/HomeRuntime.tsx'
+    file === 'src/components/home/HomeRuntime.tsx'
+      && moduleKey === '../components/home/HomeRuntime.tsx'
       && exportName === 'default'
       && adapterId === 'home.runtime'
   )));
@@ -258,7 +258,7 @@ test('Home wrapper catalog covers only its production lazy boundary phases', asy
       constraints?: unknown[];
     }>;
   };
-  const componentId = 'src/components/Home.tsx#Home';
+  const componentId = 'src/components/home/Home.tsx#Home';
   const component = contract.components.find(({ id }) => id === componentId);
   assert.ok(component);
   assert.equal(component.status, 'registered');
@@ -279,8 +279,8 @@ test('Home wrapper catalog covers only its production lazy boundary phases', asy
   assert.equal(scenarios.length, 2);
   assert.deepEqual(scenarios.map(({ variants }) => variants.phase), ['fallback', 'resolved']);
   assert.ok(scenarios.every(({ file, moduleKey, exportName, adapterId }) => (
-    file === 'src/components/Home.tsx'
-      && moduleKey === '../components/Home.tsx'
+    file === 'src/components/home/Home.tsx'
+      && moduleKey === '../components/home/Home.tsx'
       && exportName === 'default'
       && adapterId === 'home.wrapper'
   )));
@@ -510,7 +510,7 @@ test('StadiumSeatMapErrorBoundary catalog exposes the complete error and recover
       variants?: { dimensions?: Array<{ name: string; values: string[] }> };
     }>;
   };
-  const componentId = 'src/components/StadiumSeatMapStates.tsx#StadiumSeatMapErrorBoundary';
+  const componentId = 'src/components/stadium/StadiumSeatMapStates.tsx#StadiumSeatMapErrorBoundary';
   const component = contract.components.find(({ id }) => id === componentId);
   assert.ok(component);
   assert.equal(component.status, 'registered');
@@ -533,8 +533,8 @@ test('StadiumSeatMapErrorBoundary catalog exposes the complete error and recover
   assert.equal(scenarios.length, 60);
   assert.equal(new Set(scenarios.map(({ id }) => id)).size, 60);
   assert.ok(scenarios.every(({ file, moduleKey, exportName, renderAccess, adapterId }) => (
-    file === 'src/components/StadiumSeatMapStates.tsx'
-      && moduleKey === '../components/StadiumSeatMapStates.tsx'
+    file === 'src/components/stadium/StadiumSeatMapStates.tsx'
+      && moduleKey === '../components/stadium/StadiumSeatMapStates.tsx'
       && exportName === 'StadiumSeatMapErrorBoundary'
       && renderAccess === 'module-export'
       && adapterId === 'stadium-seat-map-error-boundary'
@@ -1050,7 +1050,7 @@ test('automatic icon scenarios include every module-export gallery symbol exactl
 });
 
 test('SeatMapHoverPreview expands exactly its 18 direct leaf scenarios', async () => {
-  const componentId = 'src/components/SeatMapHoverPreview.tsx#SeatMapHoverPreview';
+  const componentId = 'src/components/stadium/SeatMapHoverPreview.tsx#SeatMapHoverPreview';
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
     'utf8',
@@ -1074,8 +1074,8 @@ test('SeatMapHoverPreview expands exactly its 18 direct leaf scenarios', async (
   assert.deepEqual(new Set(scenarios.map(({ states }) => states.data)), new Set(dataValues));
   assert.deepEqual(new Set(scenarios.map(({ variants }) => variants.theme)), new Set(['light', 'dark']));
   assert.ok(scenarios.every(({ file, moduleKey, exportName, renderAccess, adapterId, interactionPlan }) => (
-    file === 'src/components/SeatMapHoverPreview.tsx'
-      && moduleKey === '../components/SeatMapHoverPreview.tsx'
+    file === 'src/components/stadium/SeatMapHoverPreview.tsx'
+      && moduleKey === '../components/stadium/SeatMapHoverPreview.tsx'
       && exportName === 'default'
       && renderAccess === 'module-export'
       && adapterId === 'seat-map-hover-preview'
@@ -1083,7 +1083,7 @@ test('SeatMapHoverPreview expands exactly its 18 direct leaf scenarios', async (
   )));
   assert.ok(scenarios.every(({ id }) => {
     const resolved = resolveHarnessScenario(id);
-    return resolved?.componentId === componentId && resolved.file === 'src/components/SeatMapHoverPreview.tsx';
+    return resolved?.componentId === componentId && resolved.file === 'src/components/stadium/SeatMapHoverPreview.tsx';
   }));
 });
 
@@ -1115,12 +1115,12 @@ test('registered component states expand to executable adapter-backed scenarios'
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/AppBrowserShell.tsx#AppBrowserShell'
+      componentId === 'src/components/layout/AppBrowserShell.tsx#AppBrowserShell'
     )).length,
     2,
   );
   const appRoutes = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-    componentId === 'src/components/AppRoutes.tsx#AppRoutes'
+    componentId === 'src/pages/AppRoutes.tsx#AppRoutes'
   ));
   assert.equal(appRoutes.length, 8);
   assert.deepEqual(
@@ -1133,108 +1133,108 @@ test('registered component states expand to executable adapter-backed scenarios'
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/Login.tsx#Login'
+      componentId === 'src/components/auth/Login.tsx#Login'
     )).length,
     1912,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/SignUp.tsx#SignUp'
+      componentId === 'src/components/auth/SignUp.tsx#SignUp'
     )).length,
     2776,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/OAuthCallback.tsx#OAuthCallback'
+      componentId === 'src/components/auth/OAuthCallback.tsx#OAuthCallback'
     )).length,
     42,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/OAuthEmailChallengeConfirm.tsx#OAuthEmailChallengeConfirm'
+      componentId === 'src/components/auth/OAuthEmailChallengeConfirm.tsx#OAuthEmailChallengeConfirm'
     )).length,
     42,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/NoticePage.tsx#NoticePage'
+      componentId === 'src/pages/NoticePage.tsx#NoticePage'
     )).length,
     4,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/NoticePageRuntime.tsx#NoticePageRuntime'
+      componentId === 'src/pages/NoticePageRuntime.tsx#NoticePageRuntime'
     )).length,
     508,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/PasswordReset.tsx#PasswordReset'
+      componentId === 'src/components/auth/PasswordReset.tsx#PasswordReset'
     )).length,
     136,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/PasswordResetConfirm.tsx#PasswordResetConfirm'
+      componentId === 'src/components/auth/PasswordResetConfirm.tsx#PasswordResetConfirm'
     )).length,
     960,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/AppShellRuntime.tsx#AppShellRuntime'
+      componentId === 'src/components/layout/AppShellRuntime.tsx#AppShellRuntime'
     )).length,
     8,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/AuthBootstrapGate.tsx#AuthBootstrapGate'
+      componentId === 'src/components/auth/AuthBootstrapGate.tsx#AuthBootstrapGate'
     )).length,
     5,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/AuthSessionBoundary.tsx#AuthSessionBoundary'
+      componentId === 'src/components/auth/AuthSessionBoundary.tsx#AuthSessionBoundary'
     )).length,
     7,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/AppQueryProvider.tsx#AppQueryProvider'
+      componentId === 'src/components/layout/AppQueryProvider.tsx#AppQueryProvider'
     )).length,
     4,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome'
+      componentId === 'src/components/layout/AuthenticatedLayoutChrome.tsx#AuthenticatedLayoutChrome'
     )).length,
     6,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/AuthenticatedLayoutToaster.tsx#AuthenticatedLayoutToaster'
+      componentId === 'src/components/layout/AuthenticatedLayoutToaster.tsx#AuthenticatedLayoutToaster'
     )).length,
     2,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/Layout.tsx#Layout'
+      componentId === 'src/components/layout/Layout.tsx#Layout'
     )).length,
     306,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/Navbar.tsx#Navbar'
+      componentId === 'src/components/layout/Navbar.tsx#Navbar'
     )).length,
     7074,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/PublicNavbar.tsx#PublicNavbar'
+      componentId === 'src/components/layout/PublicNavbar.tsx#PublicNavbar'
     )).length,
     3924,
   );
   const publicDesktopAuthControls = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-    componentId === 'src/components/PublicNavbarDesktopAuthControls.tsx#PublicNavbarDesktopAuthControls'
+    componentId === 'src/components/layout/PublicNavbarDesktopAuthControls.tsx#PublicNavbarDesktopAuthControls'
   ));
   assert.equal(publicDesktopAuthControls.length, 168);
   assert.deepEqual(Object.fromEntries(['default', 'hover', 'focus-visible', 'pressed'].map((interaction) => [
@@ -1263,60 +1263,60 @@ test('registered component states expand to executable adapter-backed scenarios'
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/ProtectedRoute.tsx#ProtectedRoute'
+      componentId === 'src/pages/ProtectedRoute.tsx#ProtectedRoute'
     )).length,
     5,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/PublicOnlyAuthRoute.tsx#PublicOnlyAuthRoute'
+      componentId === 'src/pages/PublicOnlyAuthRoute.tsx#PublicOnlyAuthRoute'
     )).length,
     8,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/SimpleMarkdownContent.tsx#SimpleMarkdownContent'
+      componentId === 'src/components/common/SimpleMarkdownContent.tsx#SimpleMarkdownContent'
     )).length,
     52,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/EndOfFeed.tsx#EndOfFeed'
+      componentId === 'src/components/common/EndOfFeed.tsx#EndOfFeed'
     )).length,
     8,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/Footer.tsx#Footer'
+      componentId === 'src/components/layout/Footer.tsx#Footer'
     )).length,
     14,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/AchievementCelebrationOverlay.tsx#AchievementCelebrationOverlay'
+      componentId === 'src/components/mypage/AchievementCelebrationOverlay.tsx#AchievementCelebrationOverlay'
     )).length,
     40,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/NotFound.tsx#NotFound'
+      componentId === 'src/pages/NotFound.tsx#NotFound'
     )).length,
     14,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/ChatBotFloatingButton.tsx#ChatBotFloatingButton'
+      componentId === 'src/components/chatbot/ChatBotFloatingButton.tsx#ChatBotFloatingButton'
     )).length,
     32,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/PublicNavbarDmUnreadBadge.tsx#PublicNavbarDmUnreadBadge'
+      componentId === 'src/components/layout/PublicNavbarDmUnreadBadge.tsx#PublicNavbarDmUnreadBadge'
     )).length,
     9,
   );
   const publicNavbarMenuPanel = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-    componentId === 'src/components/PublicNavbarMenuPanel.tsx#PublicNavbarMenuPanel'
+    componentId === 'src/components/layout/PublicNavbarMenuPanel.tsx#PublicNavbarMenuPanel'
   ));
   assert.equal(publicNavbarMenuPanel.length, 1190);
   assert.deepEqual(Object.fromEntries(['default', 'hover', 'focus-visible', 'pressed'].map((interaction) => [
@@ -1356,19 +1356,19 @@ test('registered component states expand to executable adapter-backed scenarios'
   });
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/AuthenticatedStadiumFavoriteToggle.tsx#AuthenticatedStadiumFavoriteToggle'
+      componentId === 'src/components/stadium/AuthenticatedStadiumFavoriteToggle.tsx#AuthenticatedStadiumFavoriteToggle'
     )).length,
     40,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/MateTodayCountBadge.tsx#MateTodayCountBadge'
+      componentId === 'src/components/mate/MateTodayCountBadge.tsx#MateTodayCountBadge'
     )).length,
     11,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-      componentId === 'src/components/CheerThemeControl.tsx#CheerThemeControl'
+      componentId === 'src/components/cheer/CheerThemeControl.tsx#CheerThemeControl'
     )).length,
     160,
   );
@@ -1749,7 +1749,7 @@ test('registered component states expand to executable adapter-backed scenarios'
       && interactionPlan === undefined
     )));
   const themeToggleScenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-    componentId === 'src/components/ThemeToggleButton.tsx#ThemeToggleButton'
+    componentId === 'src/components/common/ThemeToggleButton.tsx#ThemeToggleButton'
   ));
   assert.equal(themeToggleScenarios.length, 32);
   assert.deepEqual(Object.fromEntries(['default', 'hover', 'focus-visible', 'selected'].map((interaction) => [
@@ -1769,19 +1769,19 @@ test('registered component states expand to executable adapter-backed scenarios'
     ['default', 'private-navbar', 'public-navbar', 'menu-panel'].includes(variants.usage)
   )));
   const termsScenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-    componentId === 'src/components/TermsOfService.tsx#TermsOfService'
+    componentId === 'src/pages/TermsOfService.tsx#TermsOfService'
   ));
   assert.equal(termsScenarios.length, 2);
   assert.deepEqual(new Set(termsScenarios.map(({ variants }) => variants.theme)), new Set(['light', 'dark']));
   assert.ok(termsScenarios.every(({ interactionPlan }) => interactionPlan === undefined));
   const privacyScenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-    componentId === 'src/components/PrivacyPolicy.tsx#PrivacyPolicy'
+    componentId === 'src/pages/PrivacyPolicy.tsx#PrivacyPolicy'
   ));
   assert.equal(privacyScenarios.length, 2);
   assert.deepEqual(new Set(privacyScenarios.map(({ variants }) => variants.theme)), new Set(['light', 'dark']));
   assert.ok(privacyScenarios.every(({ interactionPlan }) => interactionPlan === undefined));
   const teamLogoScenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-    componentId === 'src/components/TeamLogo.tsx#TeamLogo'
+    componentId === 'src/components/common/TeamLogo.tsx#TeamLogo'
   ));
   assert.equal(teamLogoScenarios.length, 272);
   assert.deepEqual(new Set(teamLogoScenarios.map(({ states }) => states.data)), new Set([
@@ -1819,7 +1819,7 @@ test('registered component states expand to executable adapter-backed scenarios'
   ]));
   assert.ok(teamLogoScenarios.every(({ interactionPlan }) => interactionPlan === undefined));
   const teamRecommendationScenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-    componentId === 'src/components/TeamRecommendationTest.tsx#TeamRecommendationTest'
+    componentId === 'src/components/common/TeamRecommendationTest.tsx#TeamRecommendationTest'
   ));
   assert.equal(teamRecommendationScenarios.length, 252);
   assert.deepEqual(Object.fromEntries(['default', 'hover', 'focus-visible', 'pressed', 'selected'].map((interaction) => [
@@ -2023,16 +2023,17 @@ test('registered component states expand to executable adapter-backed scenarios'
     )));
   const offseasonPublicDirect = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
     componentId.startsWith('src/components/OffSeason')
+      || componentId.startsWith('src/pages/OffSeason')
       || componentId.startsWith('src/components/offseason/')
   ));
   assert.equal(new Set(offseasonPublicDirect.map(({ componentId }) => componentId)).size, 17);
   assert.ok(offseasonPublicDirect.some(({ componentId, variants }) => (
-    componentId === 'src/components/OffSeasonHome.tsx#OffSeasonHome'
+    componentId === 'src/components/offseason/OffSeasonHome.tsx#OffSeasonHome'
       && variants.openingState === 'started'
       && variants.layout === 'mobile'
   )));
   assert.ok(offseasonPublicDirect.some(({ componentId, states, interactionPlan }) => (
-    componentId === 'src/components/OffSeasonList.tsx#OffSeasonList'
+    componentId === 'src/components/offseason/OffSeasonList.tsx#OffSeasonList'
       && states.interactions === 'input'
       && interactionPlan?.targetId === 'search'
   )));
@@ -2042,7 +2043,7 @@ test('registered component states expand to executable adapter-backed scenarios'
       && interactionPlan?.targetId === 'movement-first'
   )));
   const offseasonListScenarios = offseasonPublicDirect.filter(({ componentId }) => (
-    componentId === 'src/components/OffSeasonList.tsx#OffSeasonList'
+    componentId === 'src/components/offseason/OffSeasonList.tsx#OffSeasonList'
   ));
   assert.deepEqual(
     new Set(offseasonListScenarios
@@ -2568,9 +2569,9 @@ test('mate list control leaves resolve lower-camel wrappers with exact direct ma
     'src/components/visual-qa/MateListControlLeavesHarnesses.tsx',
   );
   const expected = new Map([
-    ['src/components/MateStatusTabs.tsx#MateStatusTabs', { count: 21, exportName: 'mateStatusTabsVisualQaHarness' }],
-    ['src/components/MateSortDropdown.tsx#MateSortDropdown', { count: 30, exportName: 'mateSortDropdownVisualQaHarness' }],
-    ['src/components/MateSeatFilterButtons.tsx#MateSeatFilterButtons', { count: 28, exportName: 'mateSeatFilterButtonsVisualQaHarness' }],
+    ['src/components/mate/MateStatusTabs.tsx#MateStatusTabs', { count: 21, exportName: 'mateStatusTabsVisualQaHarness' }],
+    ['src/components/mate/MateSortDropdown.tsx#MateSortDropdown', { count: 30, exportName: 'mateSortDropdownVisualQaHarness' }],
+    ['src/components/mate/MateSeatFilterButtons.tsx#MateSeatFilterButtons', { count: 28, exportName: 'mateSeatFilterButtonsVisualQaHarness' }],
   ]);
   for (const [componentId, contract] of expected) {
     const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter((scenario) => (
@@ -2583,7 +2584,7 @@ test('mate list control leaves resolve lower-camel wrappers with exact direct ma
   }
 
   const status = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-    componentId === 'src/components/MateStatusTabs.tsx#MateStatusTabs'
+    componentId === 'src/components/mate/MateStatusTabs.tsx#MateStatusTabs'
   ));
   assert.deepEqual(Object.fromEntries(['default', 'hover', 'focus-visible', 'pressed', 'selected', 'keyboard-navigation'].map((interaction) => [
     interaction,
@@ -2591,7 +2592,7 @@ test('mate list control leaves resolve lower-camel wrappers with exact direct ma
   ])), { default: 8, hover: 3, 'focus-visible': 1, pressed: 4, selected: 4, 'keyboard-navigation': 1 });
 
   const sort = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-    componentId === 'src/components/MateSortDropdown.tsx#MateSortDropdown'
+    componentId === 'src/components/mate/MateSortDropdown.tsx#MateSortDropdown'
   ));
   assert.deepEqual(Object.fromEntries(['default', 'hover', 'focus-visible', 'pressed', 'open', 'selected', 'keyboard-navigation'].map((interaction) => [
     interaction,
@@ -2599,7 +2600,7 @@ test('mate list control leaves resolve lower-camel wrappers with exact direct ma
   ])), { default: 12, hover: 4, 'focus-visible': 4, pressed: 4, open: 1, selected: 3, 'keyboard-navigation': 2 });
 
   const seat = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
-    componentId === 'src/components/MateSeatFilterButtons.tsx#MateSeatFilterButtons'
+    componentId === 'src/components/mate/MateSeatFilterButtons.tsx#MateSeatFilterButtons'
   ));
   assert.deepEqual(Object.fromEntries(['default', 'hover', 'focus-visible', 'pressed', 'selected', 'keyboard-navigation'].map((interaction) => [
     interaction,
@@ -2608,8 +2609,8 @@ test('mate list control leaves resolve lower-camel wrappers with exact direct ma
 });
 
 test('mate mobile date filter resolves exact 55 direct states and four hosted root aliases', async () => {
-  const componentId = 'src/components/MateMobileDateFilter.tsx#MateMobileDateFilter';
-  const hostedId = 'src/components/MateListControlsRuntime.tsx#MateMobileDateFilter';
+  const componentId = 'src/components/mate/MateMobileDateFilter.tsx#MateMobileDateFilter';
+  const hostedId = 'src/components/mate/MateListControlsRuntime.tsx#MateMobileDateFilter';
   const moduleFile = 'src/components/visual-qa/MateMobileDateFilterHarness.tsx';
   const moduleKey = componentModuleKey(moduleFile);
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter((scenario) => (
@@ -2632,10 +2633,10 @@ test('mate mobile date filter resolves exact 55 direct states and four hosted ro
   const entry = manifest.components.find(({ id }) => id === componentId);
   const hosted = manifest.components.find(({ id }) => id === hostedId);
   const expectedHostScenarioIds = [
-    'state:src/components/Mate.tsx#Mate:data=single|variant.phase=results-fallback|variant.theme=light',
-    'state:src/components/Mate.tsx#Mate:data=single|variant.phase=results-fallback|variant.theme=dark',
-    'state:src/components/Mate.tsx#Mate:data=single|variant.phase=runtime|variant.theme=light',
-    'state:src/components/Mate.tsx#Mate:data=single|variant.phase=runtime|variant.theme=dark',
+    'state:src/components/mate/Mate.tsx#Mate:data=single|variant.phase=results-fallback|variant.theme=light',
+    'state:src/components/mate/Mate.tsx#Mate:data=single|variant.phase=results-fallback|variant.theme=dark',
+    'state:src/components/mate/Mate.tsx#Mate:data=single|variant.phase=runtime|variant.theme=light',
+    'state:src/components/mate/Mate.tsx#Mate:data=single|variant.phase=runtime|variant.theme=dark',
   ];
 
   assert.equal(entry?.status, 'registered');
@@ -2645,7 +2646,7 @@ test('mate mobile date filter resolves exact 55 direct states and four hosted ro
   assert.equal(entry?.render?.moduleFile, moduleFile);
   assert.equal(scenarios.length, 55);
   assert.ok(scenarios.every((scenario) => scenario.moduleKey === moduleKey));
-  assert.ok(scenarios.every((scenario) => scenario.file === 'src/components/MateMobileDateFilter.tsx'));
+  assert.ok(scenarios.every((scenario) => scenario.file === 'src/components/mate/MateMobileDateFilter.tsx'));
   assert.deepEqual(
     new Set(scenarios.map(({ states }) => states.data)),
     new Set(['empty', 'single', 'long-korean', 'boundary-minimum', 'maximum-supported']),
@@ -2678,7 +2679,7 @@ test('mate mobile date filter resolves exact 55 direct states and four hosted ro
 });
 
 test('QA-only direct module overrides fail closed for unknown modules and mismatched exports', () => {
-  const componentFilePath = 'src/components/MateStatusTabs.tsx';
+  const componentFilePath = 'src/components/mate/MateStatusTabs.tsx';
   const moduleFile = 'src/components/visual-qa/MateListControlLeavesHarnesses.tsx';
   assert.equal(
     resolveDirectModuleFile(componentFilePath, undefined, 'MateStatusTabs'),
@@ -2698,7 +2699,7 @@ test('QA-only direct module overrides fail closed for unknown modules and mismat
   );
   assert.equal(
     resolveDirectModuleFile(
-      'src/components/MateMobileDateFilter.tsx',
+      'src/components/mate/MateMobileDateFilter.tsx',
       'src/components/visual-qa/MateMobileDateFilterHarness.tsx',
       'mateMobileDateFilterVisualQaHarness',
     ),
@@ -2706,7 +2707,7 @@ test('QA-only direct module overrides fail closed for unknown modules and mismat
   );
   assert.throws(
     () => resolveDirectModuleFile(
-      'src/components/MateMobileDateFilter.tsx',
+      'src/components/mate/MateMobileDateFilter.tsx',
       moduleFile,
       'mateMobileDateFilterVisualQaHarness',
     ),
@@ -2807,8 +2808,8 @@ test('module federation fallback controls resolve exact 48 and 21 direct matrice
 });
 
 test('ranking prediction save dialog resolves the exact 25-state direct matrix only', async () => {
-  const componentId = 'src/components/RankingPredictionSaveDialog.tsx#RankingPredictionSaveDialog';
-  const hostedId = 'src/components/RankingPrediction.tsx#RankingPredictionSaveDialog';
+  const componentId = 'src/components/prediction/RankingPredictionSaveDialog.tsx#RankingPredictionSaveDialog';
+  const hostedId = 'src/components/prediction/RankingPrediction.tsx#RankingPredictionSaveDialog';
   const moduleFile = 'src/components/visual-qa/RankingPredictionSaveDialogHarness.tsx';
   const moduleKey = componentModuleKey(moduleFile);
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter((scenario) => (
@@ -2843,7 +2844,7 @@ test('ranking prediction save dialog resolves the exact 25-state direct matrix o
   assert.equal(new Set(scenarios.map(({ id }) => id)).size, 25);
   assert.equal(new Set(scenarios.map(({ stateCombinationId }) => stateCombinationId)).size, 25);
   assert.ok(scenarios.every((scenario) => scenario.moduleKey === moduleKey));
-  assert.ok(scenarios.every((scenario) => scenario.file === 'src/components/RankingPredictionSaveDialog.tsx'));
+  assert.ok(scenarios.every((scenario) => scenario.file === 'src/components/prediction/RankingPredictionSaveDialog.tsx'));
   assert.deepEqual(Object.fromEntries(
     ['default', 'hover', 'focus-visible', 'pressed', 'selected', 'keyboard-navigation'].map((interaction) => [
       interaction,
@@ -2866,7 +2867,7 @@ test('ranking prediction save dialog resolves the exact 25-state direct matrix o
 
   assert.equal(
     resolveDirectModuleFile(
-      'src/components/RankingPredictionSaveDialog.tsx',
+      'src/components/prediction/RankingPredictionSaveDialog.tsx',
       moduleFile,
       'rankingPredictionSaveDialogVisualQaHarness',
     ),
@@ -2874,7 +2875,7 @@ test('ranking prediction save dialog resolves the exact 25-state direct matrix o
   );
   assert.throws(
     () => resolveDirectModuleFile(
-      'src/components/RankingPrediction.tsx',
+      'src/components/prediction/RankingPrediction.tsx',
       moduleFile,
       'rankingPredictionSaveDialogVisualQaHarness',
     ),
@@ -2882,7 +2883,7 @@ test('ranking prediction save dialog resolves the exact 25-state direct matrix o
   );
   assert.throws(
     () => resolveDirectModuleFile(
-      'src/components/RankingPredictionSaveDialog.tsx',
+      'src/components/prediction/RankingPredictionSaveDialog.tsx',
       'src/components/visual-qa/MateMobileDateFilterHarness.tsx',
       'rankingPredictionSaveDialogVisualQaHarness',
     ),
@@ -2891,7 +2892,7 @@ test('ranking prediction save dialog resolves the exact 25-state direct matrix o
 });
 
 test('ImageLightbox resolves exactly 42 legal direct states without a hosted occurrence', async () => {
-  const componentId = 'src/components/ImageLightbox.tsx#ImageLightbox';
+  const componentId = 'src/components/common/ImageLightbox.tsx#ImageLightbox';
   const moduleFile = 'src/components/visual-qa/ImageLightboxHarness.tsx';
   const moduleKey = componentModuleKey(moduleFile);
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter((scenario) => (
@@ -2920,7 +2921,7 @@ test('ImageLightbox resolves exactly 42 legal direct states without a hosted occ
   assert.equal(new Set(scenarios.map(({ id }) => id)).size, 42);
   assert.equal(new Set(scenarios.map(({ stateCombinationId }) => stateCombinationId)).size, 42);
   assert.ok(scenarios.every((scenario) => scenario.moduleKey === moduleKey));
-  assert.ok(scenarios.every((scenario) => scenario.file === 'src/components/ImageLightbox.tsx'));
+  assert.ok(scenarios.every((scenario) => scenario.file === 'src/components/common/ImageLightbox.tsx'));
   assert.deepEqual(Object.fromEntries(
     ['default', 'hover', 'focus-visible', 'pressed', 'selected', 'keyboard-navigation'].map((interaction) => [
       interaction,
@@ -2954,7 +2955,7 @@ test('ImageLightbox resolves exactly 42 legal direct states without a hosted occ
 
   assert.equal(
     resolveDirectModuleFile(
-      'src/components/ImageLightbox.tsx',
+      'src/components/common/ImageLightbox.tsx',
       moduleFile,
       'imageLightboxVisualQaHarness',
     ),
@@ -2962,7 +2963,7 @@ test('ImageLightbox resolves exactly 42 legal direct states without a hosted occ
   );
   assert.throws(
     () => resolveDirectModuleFile(
-      'src/components/ImageGrid.tsx',
+      'src/components/common/ImageGrid.tsx',
       moduleFile,
       'imageLightboxVisualQaHarness',
     ),
@@ -2970,7 +2971,7 @@ test('ImageLightbox resolves exactly 42 legal direct states without a hosted occ
   );
   assert.throws(
     () => resolveDirectModuleFile(
-      'src/components/ImageLightbox.tsx',
+      'src/components/common/ImageLightbox.tsx',
       'src/components/visual-qa/RankingPredictionSaveDialogHarness.tsx',
       'imageLightboxVisualQaHarness',
     ),
@@ -2979,8 +2980,8 @@ test('ImageLightbox resolves exactly 42 legal direct states without a hosted occ
 });
 
 test('ranking completion panel resolves exactly 44 legal direct states and keeps its host pending', async () => {
-  const componentId = 'src/components/RankingPredictionCompletionPanel.tsx#RankingPredictionCompletionPanel';
-  const hostedId = 'src/components/RankingPrediction.tsx#RankingPredictionCompletionPanel';
+  const componentId = 'src/components/prediction/RankingPredictionCompletionPanel.tsx#RankingPredictionCompletionPanel';
+  const hostedId = 'src/components/prediction/RankingPrediction.tsx#RankingPredictionCompletionPanel';
   const moduleFile = 'src/components/visual-qa/RankingPredictionCompletionPanelHarness.tsx';
   const moduleKey = componentModuleKey(moduleFile);
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter((scenario) => (
@@ -3015,7 +3016,7 @@ test('ranking completion panel resolves exactly 44 legal direct states and keeps
   assert.equal(new Set(scenarios.map(({ id }) => id)).size, 44);
   assert.equal(new Set(scenarios.map(({ stateCombinationId }) => stateCombinationId)).size, 44);
   assert.ok(scenarios.every(({ moduleKey: key }) => key === moduleKey));
-  assert.ok(scenarios.every(({ file }) => file === 'src/components/RankingPredictionCompletionPanel.tsx'));
+  assert.ok(scenarios.every(({ file }) => file === 'src/components/prediction/RankingPredictionCompletionPanel.tsx'));
   assert.deepEqual(Object.fromEntries(
     ['default', 'hover', 'focus-visible', 'pressed', 'selected', 'keyboard-navigation'].map((interaction) => [
       interaction,
@@ -3050,7 +3051,7 @@ test('ranking completion panel resolves exactly 44 legal direct states and keeps
 
   assert.equal(
     resolveDirectModuleFile(
-      'src/components/RankingPredictionCompletionPanel.tsx',
+      'src/components/prediction/RankingPredictionCompletionPanel.tsx',
       moduleFile,
       'rankingPredictionCompletionPanelVisualQaHarness',
     ),
@@ -3058,7 +3059,7 @@ test('ranking completion panel resolves exactly 44 legal direct states and keeps
   );
   assert.throws(
     () => resolveDirectModuleFile(
-      'src/components/RankingPrediction.tsx',
+      'src/components/prediction/RankingPrediction.tsx',
       moduleFile,
       'rankingPredictionCompletionPanelVisualQaHarness',
     ),
@@ -3066,7 +3067,7 @@ test('ranking completion panel resolves exactly 44 legal direct states and keeps
   );
   assert.throws(
     () => resolveDirectModuleFile(
-      'src/components/RankingPredictionCompletionPanel.tsx',
+      'src/components/prediction/RankingPredictionCompletionPanel.tsx',
       moduleFile,
       'RankingPredictionCompletionPanel',
     ),
@@ -4045,9 +4046,10 @@ test('offseason public route tree has no pending direct or hosted visual symbol'
   };
   const offseasonEntries = manifest.components.filter(({ id }) => (
     id.startsWith('src/components/OffSeason')
+      || id.startsWith('src/pages/OffSeason')
       || id.startsWith('src/components/offseason/')
-      || id === 'src/components/AppRoutes.tsx#OffSeasonHomePage'
-      || id === 'src/components/AppRoutes.tsx#OffSeasonListPage'
+      || id === 'src/pages/AppRoutes.tsx#OffSeasonHomePage'
+      || id === 'src/pages/AppRoutes.tsx#OffSeasonListPage'
   ));
 
   assert.equal(offseasonEntries.length, 32);
@@ -4071,7 +4073,7 @@ test('public landing tree classifies every visual symbol and reports new pending
    */
   const publicLandingVisualIds = classificationManifest.components
     .filter(({ classification, id }) => classification === 'visual'
-      && (id === 'src/components/Landing.tsx#Landing' || id.startsWith('src/components/landing/')))
+      && (id === 'src/components/landing/Landing.tsx#Landing' || id.startsWith('src/components/landing/')))
     .map(({ id }) => id);
   const pending = manifest.components.filter(({ id, status }) => (
     publicLandingVisualIds.includes(id) && status !== 'registered'
@@ -4091,7 +4093,7 @@ test('public landing tree classifies every visual symbol and reports new pending
 });
 
 test('lazy emoji picker has exhaustive mobile inventory, pressure, size, and interaction scenarios', async () => {
-  const componentId = 'src/components/LazyEmojiPicker.tsx#LazyEmojiPicker';
+  const componentId = 'src/components/common/LazyEmojiPicker.tsx#LazyEmojiPicker';
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
     'utf8',
@@ -4118,11 +4120,11 @@ test('lazy emoji picker has exhaustive mobile inventory, pressure, size, and int
 
 test('mate page isolates both lazy fallbacks and the resolved runtime in each theme', async () => {
   const componentIds = [
-    'src/components/Mate.tsx#Mate',
-    'src/components/Mate.tsx#MateControlsFallback',
-    'src/components/Mate.tsx#MateListControlsRuntime',
-    'src/components/Mate.tsx#MateResultsFallback',
-    'src/components/Mate.tsx#MateResultsRuntime',
+    'src/components/mate/Mate.tsx#Mate',
+    'src/components/mate/Mate.tsx#MateControlsFallback',
+    'src/components/mate/Mate.tsx#MateListControlsRuntime',
+    'src/components/mate/Mate.tsx#MateResultsFallback',
+    'src/components/mate/Mate.tsx#MateResultsRuntime',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -4161,10 +4163,10 @@ test('mate page isolates both lazy fallbacks and the resolved runtime in each th
 
 test('mate apply owns exhaustive flow, fault, pressure, ticket, and interaction scenarios', async () => {
   const componentIds = [
-    'src/components/MateApply.tsx#MateApply',
-    'src/components/MateApply.tsx#MateApplyTicketVerificationPanel',
-    'src/components/MateApply.tsx#MatePill',
-    'src/components/MateApply.tsx#SectionDivider',
+    'src/components/mate/MateApply.tsx#MateApply',
+    'src/components/mate/MateApply.tsx#MateApplyTicketVerificationPanel',
+    'src/components/mate/MateApply.tsx#MatePill',
+    'src/components/mate/MateApply.tsx#SectionDivider',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -4210,10 +4212,10 @@ test('mate apply owns exhaustive flow, fault, pressure, ticket, and interaction 
 
 test('mate apply page isolates the lazy fallback and resolved runtime in each theme', async () => {
   const componentIds = [
-    'src/components/AppRoutes.tsx#MateApplyPage',
-    'src/components/MateApplyPage.tsx#MateApplyFallback',
-    'src/components/MateApplyPage.tsx#MateApplyPage',
-    'src/components/MateApplyPage.tsx#MateApplyRuntime',
+    'src/pages/AppRoutes.tsx#MateApplyPage',
+    'src/pages/MateApplyPage.tsx#MateApplyFallback',
+    'src/pages/MateApplyPage.tsx#MateApplyPage',
+    'src/pages/MateApplyPage.tsx#MateApplyRuntime',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -4247,7 +4249,7 @@ test('mate apply page isolates the lazy fallback and resolved runtime in each th
 });
 
 test('mate ticket verification covers every visible phase and metadata pressure class', async () => {
-  const componentId = 'src/components/MateApplyTicketVerificationPanel.tsx#MateApplyTicketVerificationPanel';
+  const componentId = 'src/components/mate/MateApplyTicketVerificationPanel.tsx#MateApplyTicketVerificationPanel';
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
     'utf8',
@@ -4275,9 +4277,9 @@ test('mate ticket verification covers every visible phase and metadata pressure 
 
 test('mate chat covers every route, permission, pressure, action, and approved fallback state', async () => {
   const componentIds = [
-    'src/components/MateChat.tsx#LazyMateChatAccessStateRuntime',
-    'src/components/MateChat.tsx#LazyMateChatApprovedRuntime',
-    'src/components/MateChat.tsx#MateChat',
+    'src/components/mate/MateChat.tsx#LazyMateChatAccessStateRuntime',
+    'src/components/mate/MateChat.tsx#LazyMateChatApprovedRuntime',
+    'src/components/mate/MateChat.tsx#MateChat',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -4333,8 +4335,8 @@ test('mate chat covers every route, permission, pressure, action, and approved f
 
 test('mate chat access runtime covers every denial state, pressure class, and action target', async () => {
   const componentIds = [
-    'src/components/MateChatAccessStateRuntime.tsx#MateChatAccessStateRuntime',
-    'src/components/MateChatAccessStateRuntime.tsx#MateChatStateLayout',
+    'src/components/mate/MateChatAccessStateRuntime.tsx#MateChatAccessStateRuntime',
+    'src/components/mate/MateChatAccessStateRuntime.tsx#MateChatStateLayout',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -4374,8 +4376,8 @@ test('mate chat access runtime covers every denial state, pressure class, and ac
 
 test('mate chat approved runtime covers every valid data, permission, transport, and phase combination', async () => {
   const componentIds = [
-    'src/components/MateChatApprovedRuntime.tsx#MateChatApprovedRuntime',
-    'src/components/MateChatApprovedRuntime.tsx#LazyMateChatViewRuntime',
+    'src/components/mate/MateChatApprovedRuntime.tsx#MateChatApprovedRuntime',
+    'src/components/mate/MateChatApprovedRuntime.tsx#LazyMateChatViewRuntime',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -4429,7 +4431,7 @@ test('mate chat approved runtime covers every valid data, permission, transport,
 });
 
 test('mate chat composer covers every valid message, media, connection, theme, and control state', async () => {
-  const componentId = 'src/components/MateChatComposerPanel.tsx#MateChatComposerPanel';
+  const componentId = 'src/components/mate/MateChatComposerPanel.tsx#MateChatComposerPanel';
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
     'utf8',
@@ -4461,10 +4463,10 @@ test('mate chat composer covers every valid message, media, connection, theme, a
 
 test('mate chat conversation covers every valid message, role, history, ownership, composer, and control state', async () => {
   const componentIds = [
-    'src/components/MateChatConversationPanel.tsx#ChatEmptyState',
-    'src/components/MateChatConversationPanel.tsx#MateChatComposerPanel',
-    'src/components/MateChatConversationPanel.tsx#MateChatConversationPanel',
-    'src/components/MateChatConversationPanel.tsx#SectionDivider',
+    'src/components/mate/MateChatConversationPanel.tsx#ChatEmptyState',
+    'src/components/mate/MateChatConversationPanel.tsx#MateChatComposerPanel',
+    'src/components/mate/MateChatConversationPanel.tsx#MateChatConversationPanel',
+    'src/components/mate/MateChatConversationPanel.tsx#SectionDivider',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -4518,9 +4520,9 @@ test('mate chat conversation covers every valid message, role, history, ownershi
 
 test('mate chat page isolates the lazy fallback and resolved runtime in each theme', async () => {
   const componentIds = [
-    'src/components/MateChatPage.tsx#MateChatFallback',
-    'src/components/MateChatPage.tsx#MateChatPage',
-    'src/components/MateChatPage.tsx#MateChatRuntime',
+    'src/pages/MateChatPage.tsx#MateChatFallback',
+    'src/pages/MateChatPage.tsx#MateChatPage',
+    'src/pages/MateChatPage.tsx#MateChatRuntime',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -4555,10 +4557,10 @@ test('mate chat page isolates the lazy fallback and resolved runtime in each the
 
 test('mate chat view covers role, transport, metadata pressure, child loading, and every header action', async () => {
   const componentIds = [
-    'src/components/MateChatViewRuntime.tsx#MateChatConversationPanel',
-    'src/components/MateChatViewRuntime.tsx#MateChatViewRuntime',
-    'src/components/MateChatViewRuntime.tsx#MatePill',
-    'src/components/MateChatViewRuntime.tsx#SummaryItem',
+    'src/components/mate/MateChatViewRuntime.tsx#MateChatConversationPanel',
+    'src/components/mate/MateChatViewRuntime.tsx#MateChatViewRuntime',
+    'src/components/mate/MateChatViewRuntime.tsx#MatePill',
+    'src/components/mate/MateChatViewRuntime.tsx#SummaryItem',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -4604,8 +4606,8 @@ test('mate chat view covers role, transport, metadata pressure, child loading, a
 
 test('mate check-in covers route recovery, entry mode, validation, lazy content, and owned actions', async () => {
   const componentIds = [
-    'src/components/MateCheckIn.tsx#MateCheckIn',
-    'src/components/MateCheckIn.tsx#MateCheckInContentRuntime',
+    'src/components/mate/MateCheckIn.tsx#MateCheckIn',
+    'src/components/mate/MateCheckIn.tsx#MateCheckInContentRuntime',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -4652,7 +4654,7 @@ test('mate check-in covers route recovery, entry mode, validation, lazy content,
 });
 
 test('mate check-in action covers role, progress, numeric pressure, and every mobile action', async () => {
-  const componentId = 'src/components/MateCheckInActionRuntime.tsx#MateCheckInActionRuntime';
+  const componentId = 'src/components/mate/MateCheckInActionRuntime.tsx#MateCheckInActionRuntime';
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
     'utf8',
@@ -4693,11 +4695,11 @@ test('mate check-in action covers role, progress, numeric pressure, and every mo
 
 test('mate check-in content covers child boundaries, roles, progress, transport, and density', async () => {
   const componentIds = [
-    'src/components/MateCheckInContentRuntime.tsx#MateCheckInActionRuntime',
-    'src/components/MateCheckInContentRuntime.tsx#MateCheckInContentRuntime',
-    'src/components/MateCheckInContentRuntime.tsx#MateCheckInOverviewRuntime',
-    'src/components/MateCheckInContentRuntime.tsx#MateCheckInRosterRuntime',
-    'src/components/MateCheckInContentRuntime.tsx#MateCheckInStatusRuntime',
+    'src/components/mate/MateCheckInContentRuntime.tsx#MateCheckInActionRuntime',
+    'src/components/mate/MateCheckInContentRuntime.tsx#MateCheckInContentRuntime',
+    'src/components/mate/MateCheckInContentRuntime.tsx#MateCheckInOverviewRuntime',
+    'src/components/mate/MateCheckInContentRuntime.tsx#MateCheckInRosterRuntime',
+    'src/components/mate/MateCheckInContentRuntime.tsx#MateCheckInStatusRuntime',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -4743,9 +4745,9 @@ test('mate check-in content covers child boundaries, roles, progress, transport,
 
 test('mate check-in overview covers owned pressure and every hosted leaf', async () => {
   const componentIds = [
-    'src/components/MateCheckInOverviewRuntime.tsx#MateCheckInOverviewRuntime',
-    'src/components/MateCheckInOverviewRuntime.tsx#MatePill',
-    'src/components/MateCheckInOverviewRuntime.tsx#SummaryItem',
+    'src/components/mate/MateCheckInOverviewRuntime.tsx#MateCheckInOverviewRuntime',
+    'src/components/mate/MateCheckInOverviewRuntime.tsx#MatePill',
+    'src/components/mate/MateCheckInOverviewRuntime.tsx#SummaryItem',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -4792,9 +4794,9 @@ test('mate check-in overview covers owned pressure and every hosted leaf', async
 
 test('mate check-in page isolates both lazy phases and hosted declarations', async () => {
   const componentIds = [
-    'src/components/MateCheckInPage.tsx#MateCheckInFallback',
-    'src/components/MateCheckInPage.tsx#MateCheckInPage',
-    'src/components/MateCheckInPage.tsx#MateCheckInRuntime',
+    'src/pages/MateCheckInPage.tsx#MateCheckInFallback',
+    'src/pages/MateCheckInPage.tsx#MateCheckInPage',
+    'src/pages/MateCheckInPage.tsx#MateCheckInRuntime',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -4829,8 +4831,8 @@ test('mate check-in page isolates both lazy phases and hosted declarations', asy
 
 test('mate check-in roster covers roles, density, progress, chat, and hosted empty state', async () => {
   const componentIds = [
-    'src/components/MateCheckInRosterRuntime.tsx#EmptyState',
-    'src/components/MateCheckInRosterRuntime.tsx#MateCheckInRosterRuntime',
+    'src/components/mate/MateCheckInRosterRuntime.tsx#EmptyState',
+    'src/components/mate/MateCheckInRosterRuntime.tsx#MateCheckInRosterRuntime',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -4870,8 +4872,8 @@ test('mate check-in roster covers roles, density, progress, chat, and hosted emp
 
 test('mate check-in status covers entry, progress, pressure, actions, and hosted progress bar', async () => {
   const componentIds = [
-    'src/components/MateCheckInStatusRuntime.tsx#MateCheckInStatusRuntime',
-    'src/components/MateCheckInStatusRuntime.tsx#ProgressBar',
+    'src/components/mate/MateCheckInStatusRuntime.tsx#MateCheckInStatusRuntime',
+    'src/components/mate/MateCheckInStatusRuntime.tsx#ProgressBar',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -4913,14 +4915,14 @@ test('mate check-in status covers entry, progress, pressure, actions, and hosted
 
 test('mate create covers every lazy phase, pressure case, navigation state, and hosted declaration', async () => {
   const componentIds = [
-    'src/components/MateCreate.tsx#MateCreate',
-    'src/components/MateCreate.tsx#MateCreateConfirmDialog',
-    'src/components/MateCreate.tsx#MateCreateDescriptionStep',
-    'src/components/MateCreate.tsx#MateCreateMatchStep',
-    'src/components/MateCreate.tsx#MateCreateSeatStep',
-    'src/components/MateCreate.tsx#MateCreateStepFallback',
-    'src/components/MateCreate.tsx#MateCreateTicketStep',
-    'src/components/MateCreate.tsx#VerificationRequiredDialog',
+    'src/components/mate/MateCreate.tsx#MateCreate',
+    'src/components/mate/MateCreate.tsx#MateCreateConfirmDialog',
+    'src/components/mate/MateCreate.tsx#MateCreateDescriptionStep',
+    'src/components/mate/MateCreate.tsx#MateCreateMatchStep',
+    'src/components/mate/MateCreate.tsx#MateCreateSeatStep',
+    'src/components/mate/MateCreate.tsx#MateCreateStepFallback',
+    'src/components/mate/MateCreate.tsx#MateCreateTicketStep',
+    'src/components/mate/MateCreate.tsx#VerificationRequiredDialog',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -4978,18 +4980,18 @@ test('mate create covers every lazy phase, pressure case, navigation state, and 
     .filter(({ id }) => id !== componentIds[0])
     .map(({ id, render }) => [id, render?.hostScenarioIds?.length]));
   assert.deepEqual(hostedCounts, {
-    'src/components/MateCreate.tsx#MateCreateConfirmDialog': 4,
-    'src/components/MateCreate.tsx#MateCreateDescriptionStep': 4,
-    'src/components/MateCreate.tsx#MateCreateMatchStep': 4,
-    'src/components/MateCreate.tsx#MateCreateSeatStep': 4,
-    'src/components/MateCreate.tsx#MateCreateStepFallback': 8,
-    'src/components/MateCreate.tsx#MateCreateTicketStep': 4,
-    'src/components/MateCreate.tsx#VerificationRequiredDialog': 4,
+    'src/components/mate/MateCreate.tsx#MateCreateConfirmDialog': 4,
+    'src/components/mate/MateCreate.tsx#MateCreateDescriptionStep': 4,
+    'src/components/mate/MateCreate.tsx#MateCreateMatchStep': 4,
+    'src/components/mate/MateCreate.tsx#MateCreateSeatStep': 4,
+    'src/components/mate/MateCreate.tsx#MateCreateStepFallback': 8,
+    'src/components/mate/MateCreate.tsx#MateCreateTicketStep': 4,
+    'src/components/mate/MateCreate.tsx#VerificationRequiredDialog': 4,
   });
 });
 
 test('mate create confirmation covers every valid summary branch, pressure case, and action state', async () => {
-  const componentId = 'src/components/MateCreateConfirmDialog.tsx#MateCreateConfirmDialog';
+  const componentId = 'src/components/mate/MateCreateConfirmDialog.tsx#MateCreateConfirmDialog';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter((scenario) => (
     scenario.componentId === componentId
   ));
@@ -5029,7 +5031,7 @@ test('mate create confirmation covers every valid summary branch, pressure case,
 });
 
 test('mate create description covers count thresholds, validation, tag inventory, and mobile interactions', async () => {
-  const componentId = 'src/components/MateCreateDescriptionStep.tsx#MateCreateDescriptionStep';
+  const componentId = 'src/components/mate/MateCreateDescriptionStep.tsx#MateCreateDescriptionStep';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter((scenario) => (
     scenario.componentId === componentId
   ));
@@ -5060,7 +5062,7 @@ test('mate create description covers count thresholds, validation, tag inventory
 });
 
 test('mate create match covers transport outcomes, manual fallback, result selection, and pressure', async () => {
-  const componentId = 'src/components/MateCreateMatchStep.tsx#MateCreateMatchStep';
+  const componentId = 'src/components/mate/MateCreateMatchStep.tsx#MateCreateMatchStep';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter((scenario) => (
     scenario.componentId === componentId
   ));
@@ -5089,9 +5091,9 @@ test('mate create match covers transport outcomes, manual fallback, result selec
 
 test('mate create page isolates both lazy phases and hosted declarations', async () => {
   const componentIds = [
-    'src/components/MateCreatePage.tsx#MateCreateFallback',
-    'src/components/MateCreatePage.tsx#MateCreatePage',
-    'src/components/MateCreatePage.tsx#MateCreateRuntime',
+    'src/pages/MateCreatePage.tsx#MateCreateFallback',
+    'src/pages/MateCreatePage.tsx#MateCreatePage',
+    'src/pages/MateCreatePage.tsx#MateCreateRuntime',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -5126,8 +5128,8 @@ test('mate create page isolates both lazy phases and hosted declarations', async
 
 test('mate detail page isolates both lazy phases and hosts the resolved runtime declaration', async () => {
   const componentIds = [
-    'src/components/MateDetail.tsx#MateDetail',
-    'src/components/MateDetail.tsx#MateDetailRuntime',
+    'src/components/mate/MateDetail.tsx#MateDetail',
+    'src/components/mate/MateDetail.tsx#MateDetailRuntime',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
@@ -5159,7 +5161,7 @@ test('mate detail page isolates both lazy phases and hosts the resolved runtime 
 });
 
 test('mate detail action dialogs cover both forms, pressure, pending, selection, validation, theme, and controls', () => {
-  const componentId = 'src/components/MateDetailActionDialogs.tsx#MateDetailActionDialogs';
+  const componentId = 'src/components/mate/MateDetailActionDialogs.tsx#MateDetailActionDialogs';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId: id }) => (
     id === componentId
   ));
@@ -5188,8 +5190,8 @@ test('mate detail action dialogs cover both forms, pressure, pending, selection,
 });
 
 test('mate detail action-dialog lazy binding hosts every non-interactive form combination', async () => {
-  const lazyComponentId = 'src/components/MateDetailContentRuntime.tsx#LazyMateDetailActionDialogs';
-  const childComponentId = 'src/components/MateDetailActionDialogs.tsx#MateDetailActionDialogs';
+  const lazyComponentId = 'src/components/mate/MateDetailContentRuntime.tsx#LazyMateDetailActionDialogs';
+  const childComponentId = 'src/components/mate/MateDetailActionDialogs.tsx#MateDetailActionDialogs';
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
     'utf8',
@@ -5217,7 +5219,7 @@ test('mate detail action-dialog lazy binding hosts every non-interactive form co
 });
 
 test('mate detail action section covers every data-permission pair, owned surface, pending branch, and control', () => {
-  const componentId = 'src/components/MateDetailActionSection.tsx#MateDetailActionSection';
+  const componentId = 'src/components/mate/MateDetailActionSection.tsx#MateDetailActionSection';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId: id }) => (
     id === componentId
   ));
@@ -5286,7 +5288,7 @@ test('mate detail action section covers every data-permission pair, owned surfac
 });
 
 test('mate detail action-section lazy binding hosts the resolved light and dark handoff', async () => {
-  const componentId = 'src/components/MateDetailContentRuntime.tsx#LazyMateDetailActionSection';
+  const componentId = 'src/components/mate/MateDetailContentRuntime.tsx#LazyMateDetailActionSection';
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
     'utf8',
@@ -5299,8 +5301,8 @@ test('mate detail action-section lazy binding hosts the resolved light and dark 
   };
   const entry = manifest.components.find(({ id }) => id === componentId);
   const expectedHostScenarioIds = [
-    'state:src/components/MateDetailActionSection.tsx#MateDetailActionSection:data=single|permissions=mate-host|interactions=default|variant.actions=maximum|variant.pending=idle|variant.surface=desktop-rail|variant.theme=light',
-    'state:src/components/MateDetailActionSection.tsx#MateDetailActionSection:data=single|permissions=mate-host|interactions=default|variant.actions=maximum|variant.pending=idle|variant.surface=desktop-rail|variant.theme=dark',
+    'state:src/components/mate/MateDetailActionSection.tsx#MateDetailActionSection:data=single|permissions=mate-host|interactions=default|variant.actions=maximum|variant.pending=idle|variant.surface=desktop-rail|variant.theme=light',
+    'state:src/components/mate/MateDetailActionSection.tsx#MateDetailActionSection:data=single|permissions=mate-host|interactions=default|variant.actions=maximum|variant.pending=idle|variant.surface=desktop-rail|variant.theme=dark',
   ];
 
   assert.equal(entry?.status, 'registered');
@@ -5309,7 +5311,7 @@ test('mate detail action-section lazy binding hosts the resolved light and dark 
 });
 
 test('mate host reviews modal covers every query outcome, pressure state, theme, and close control', () => {
-  const componentId = 'src/components/MateHostReviewsModal.tsx#MateHostReviewsModal';
+  const componentId = 'src/components/mate/MateHostReviewsModal.tsx#MateHostReviewsModal';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId: id }) => (
     id === componentId
   ));
@@ -5338,8 +5340,8 @@ test('mate host reviews modal covers every query outcome, pressure state, theme,
 });
 
 test('mate host reviews lazy binding hosts every non-interactive query outcome', async () => {
-  const lazyComponentId = 'src/components/MateDetailInfoSections.tsx#LazyMateHostReviewsModal';
-  const childComponentId = 'src/components/MateHostReviewsModal.tsx#MateHostReviewsModal';
+  const lazyComponentId = 'src/components/mate/MateDetailInfoSections.tsx#LazyMateHostReviewsModal';
+  const childComponentId = 'src/components/mate/MateHostReviewsModal.tsx#MateHostReviewsModal';
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
     'utf8',
@@ -5367,7 +5369,7 @@ test('mate host reviews lazy binding hosts every non-interactive query outcome',
 });
 
 test('mate detail reviews cover every admitted permission, query outcome, pressure state, theme, and control', () => {
-  const componentId = 'src/components/MateDetailReviewsSection.tsx#MateDetailReviewsSection';
+  const componentId = 'src/components/mate/MateDetailReviewsSection.tsx#MateDetailReviewsSection';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId: id }) => (
     id === componentId
   ));
@@ -5412,7 +5414,7 @@ test('mate detail reviews cover every admitted permission, query outcome, pressu
 });
 
 test('mate detail seat view covers every photo count, pressure state, theme, and both controls', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailSeatViewBlock';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailSeatViewBlock';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId: id }) => (
     id === componentId
   ));
@@ -5444,7 +5446,7 @@ test('mate detail seat view covers every photo count, pressure state, theme, and
 });
 
 test('mate detail host covers every identity, image, metric pressure, theme, and both controls', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailHostBlock';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailHostBlock';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId: id }) => (
     id === componentId
   ));
@@ -5484,7 +5486,7 @@ test('mate detail host covers every identity, image, metric pressure, theme, and
 });
 
 test('mate detail intro covers optional copy, verification, pressure, maximum tags, and both themes', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailIntroBlock';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailIntroBlock';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId: id }) => (
     id === componentId
   ));
@@ -5511,7 +5513,7 @@ test('mate detail intro covers optional copy, verification, pressure, maximum ta
 });
 
 test('mate detail review covers empty, rating bounds, pressure, maximum inventory, action availability, and themes', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailReviewBlock';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailReviewBlock';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId: id }) => (
     id === componentId
   ));
@@ -5549,7 +5551,7 @@ test('mate detail review covers empty, rating bounds, pressure, maximum inventor
 });
 
 test('mate detail reference card covers empty, normal, Korean, unbroken content, and both themes', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailReferenceCard';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailReferenceCard';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId: id }) => (
     id === componentId
   ));
@@ -5569,7 +5571,7 @@ test('mate detail reference card covers empty, normal, Korean, unbroken content,
 });
 
 test('mate detail hero covers date and matchup pressure, both layouts, favorite states, themes, and toggle feedback', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailHeroBlock';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailHeroBlock';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId: id }) => (
     id === componentId
   ));
@@ -5599,7 +5601,7 @@ test('mate detail hero covers date and matchup pressure, both layouts, favorite 
 });
 
 test('mate detail participation covers bounded capacity, roster pressure, every status tone, and both themes', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailParticipationBlock';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailParticipationBlock';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId: id }) => (
     id === componentId
   ));
@@ -5633,7 +5635,7 @@ test('mate detail participation covers bounded capacity, roster pressure, every 
 });
 
 test('mate detail price covers missing and zero values, payment branches, sale mode, maximum currency, and themes', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailPriceBox';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailPriceBox';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId: id }) => (
     id === componentId
   ));
@@ -5653,7 +5655,7 @@ test('mate detail price covers missing and zero values, payment branches, sale m
 });
 
 test('mate detail QR hint covers locked and available permissions, themes, and available interactions', () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#MateDetailQrHint';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailQrHint';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId: id }) => (
     id === componentId
   ));
@@ -5682,7 +5684,7 @@ test('mate detail QR hint covers locked and available permissions, themes, and a
 });
 
 test('mate detail reference badge hosts pressure, metric, hashtag, and theme evidence from registered leaves', async () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#ReferenceBadge';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#ReferenceBadge';
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
     'utf8',
@@ -5695,12 +5697,12 @@ test('mate detail reference badge hosts pressure, metric, hashtag, and theme evi
   };
   const entry = manifest.components.find(({ id }) => id === componentId);
   const expectedHostScenarioIds = [
-    'state:src/components/MateDetailReferenceBlocks.tsx#MateDetailSeatViewBlock:data=unbroken-token|interactions=default|variant.theme=light',
-    'state:src/components/MateDetailReferenceBlocks.tsx#MateDetailSeatViewBlock:data=unbroken-token|interactions=default|variant.theme=dark',
-    'state:src/components/MateDetailReferenceBlocks.tsx#MateDetailHostBlock:data=maximum-supported|interactions=default|variant.theme=light',
-    'state:src/components/MateDetailReferenceBlocks.tsx#MateDetailHostBlock:data=maximum-supported|interactions=default|variant.theme=dark',
-    'state:src/components/MateDetailReferenceBlocks.tsx#MateDetailIntroBlock:data=maximum-supported|variant.theme=light',
-    'state:src/components/MateDetailReferenceBlocks.tsx#MateDetailIntroBlock:data=maximum-supported|variant.theme=dark',
+    'state:src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailSeatViewBlock:data=unbroken-token|interactions=default|variant.theme=light',
+    'state:src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailSeatViewBlock:data=unbroken-token|interactions=default|variant.theme=dark',
+    'state:src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailHostBlock:data=maximum-supported|interactions=default|variant.theme=light',
+    'state:src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailHostBlock:data=maximum-supported|interactions=default|variant.theme=dark',
+    'state:src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailIntroBlock:data=maximum-supported|variant.theme=light',
+    'state:src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailIntroBlock:data=maximum-supported|variant.theme=dark',
   ];
   const executableScenarioIds = new Set(AUTOMATIC_COMPONENT_STATE_SCENARIOS.map(({ id }) => id));
 
@@ -5711,7 +5713,7 @@ test('mate detail reference badge hosts pressure, metric, hashtag, and theme evi
 });
 
 test('mate detail section title hosts plain, badge-extra, action-extra, pressure, and theme evidence', async () => {
-  const componentId = 'src/components/MateDetailReferenceBlocks.tsx#SectionTitle';
+  const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#SectionTitle';
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
     'utf8',
@@ -5724,12 +5726,12 @@ test('mate detail section title hosts plain, badge-extra, action-extra, pressure
   };
   const entry = manifest.components.find(({ id }) => id === componentId);
   const expectedHostScenarioIds = [
-    'state:src/components/MateDetailReferenceBlocks.tsx#MateDetailSeatViewBlock:data=unbroken-token|interactions=default|variant.theme=light',
-    'state:src/components/MateDetailReferenceBlocks.tsx#MateDetailSeatViewBlock:data=unbroken-token|interactions=default|variant.theme=dark',
-    'state:src/components/MateDetailReferenceBlocks.tsx#MateDetailIntroBlock:data=long-korean|variant.theme=light',
-    'state:src/components/MateDetailReferenceBlocks.tsx#MateDetailIntroBlock:data=long-korean|variant.theme=dark',
-    'state:src/components/MateDetailReferenceBlocks.tsx#MateDetailReviewBlock:data=maximum-supported|interactions=default|variant.theme=light',
-    'state:src/components/MateDetailReferenceBlocks.tsx#MateDetailReviewBlock:data=maximum-supported|interactions=default|variant.theme=dark',
+    'state:src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailSeatViewBlock:data=unbroken-token|interactions=default|variant.theme=light',
+    'state:src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailSeatViewBlock:data=unbroken-token|interactions=default|variant.theme=dark',
+    'state:src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailIntroBlock:data=long-korean|variant.theme=light',
+    'state:src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailIntroBlock:data=long-korean|variant.theme=dark',
+    'state:src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailReviewBlock:data=maximum-supported|interactions=default|variant.theme=light',
+    'state:src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailReviewBlock:data=maximum-supported|interactions=default|variant.theme=dark',
   ];
   const executableScenarioIds = new Set(AUTOMATIC_COMPONENT_STATE_SCENARIOS.map(({ id }) => id));
 
@@ -5740,7 +5742,7 @@ test('mate detail section title hosts plain, badge-extra, action-extra, pressure
 });
 
 test('mate detail inline badge hosts the reviewed light and dark handoff', async () => {
-  const componentId = 'src/components/MateDetailReviewsSection.tsx#InlineBadge';
+  const componentId = 'src/components/mate/MateDetailReviewsSection.tsx#InlineBadge';
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
     'utf8',
@@ -5753,8 +5755,8 @@ test('mate detail inline badge hosts the reviewed light and dark handoff', async
   };
   const entry = manifest.components.find(({ id }) => id === componentId);
   const expectedHostScenarioIds = [
-    'state:src/components/MateDetailReviewsSection.tsx#MateDetailReviewsSection:data=reviewed|permissions=approved-member|interactions=default|system=online|variant.theme=light',
-    'state:src/components/MateDetailReviewsSection.tsx#MateDetailReviewsSection:data=reviewed|permissions=approved-member|interactions=default|system=online|variant.theme=dark',
+    'state:src/components/mate/MateDetailReviewsSection.tsx#MateDetailReviewsSection:data=reviewed|permissions=approved-member|interactions=default|system=online|variant.theme=light',
+    'state:src/components/mate/MateDetailReviewsSection.tsx#MateDetailReviewsSection:data=reviewed|permissions=approved-member|interactions=default|system=online|variant.theme=dark',
   ];
 
   assert.equal(entry?.status, 'registered');
@@ -5763,8 +5765,8 @@ test('mate detail inline badge hosts the reviewed light and dark handoff', async
 });
 
 test('mate detail reviews lazy binding hosts every non-interactive admitted combination', async () => {
-  const lazyComponentId = 'src/components/MateDetailInfoSections.tsx#LazyMateDetailReviewsSection';
-  const childComponentId = 'src/components/MateDetailReviewsSection.tsx#MateDetailReviewsSection';
+  const lazyComponentId = 'src/components/mate/MateDetailInfoSections.tsx#LazyMateDetailReviewsSection';
+  const childComponentId = 'src/components/mate/MateDetailReviewsSection.tsx#MateDetailReviewsSection';
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),
     'utf8',
@@ -5792,7 +5794,7 @@ test('mate detail reviews lazy binding hosts every non-interactive admitted comb
 });
 
 test('mate create field label covers pressure copy and every production presentation branch', () => {
-  const componentId = 'src/components/MateCreatePrimitives.tsx#FieldLabel';
+  const componentId = 'src/components/mate/MateCreatePrimitives.tsx#FieldLabel';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter((scenario) => (
     scenario.componentId === componentId
   ));
@@ -5821,7 +5823,7 @@ test('mate create field label covers pressure copy and every production presenta
 });
 
 test('mate create seat pricing covers numeric boundaries, copy pressure, themes, and every control', () => {
-  const componentId = 'src/components/MateCreateSeatPricingFields.tsx#MateCreateSeatPricingFields';
+  const componentId = 'src/components/mate/MateCreateSeatPricingFields.tsx#MateCreateSeatPricingFields';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter((scenario) => (
     scenario.componentId === componentId
   ));
@@ -5869,7 +5871,7 @@ test('mate create seat pricing covers numeric boundaries, copy pressure, themes,
 });
 
 test('mate create seat selection covers every production inventory, selection, pressure state, and control', () => {
-  const componentId = 'src/components/MateCreateSeatSelectionFields.tsx#MateCreateSeatSelectionFields';
+  const componentId = 'src/components/mate/MateCreateSeatSelectionFields.tsx#MateCreateSeatSelectionFields';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter((scenario) => (
     scenario.componentId === componentId
   ));
@@ -5917,10 +5919,10 @@ test('mate create seat selection covers every production inventory, selection, p
 
 test('mate create seat step covers every lazy-boundary composition and hosts its internal visuals', async () => {
   const componentIds = [
-    'src/components/MateCreateSeatStep.tsx#MateCreateSeatPricingFields',
-    'src/components/MateCreateSeatStep.tsx#MateCreateSeatSelectionFields',
-    'src/components/MateCreateSeatStep.tsx#MateCreateSeatStep',
-    'src/components/MateCreateSeatStep.tsx#SeatStepFallback',
+    'src/components/mate/MateCreateSeatStep.tsx#MateCreateSeatPricingFields',
+    'src/components/mate/MateCreateSeatStep.tsx#MateCreateSeatSelectionFields',
+    'src/components/mate/MateCreateSeatStep.tsx#MateCreateSeatStep',
+    'src/components/mate/MateCreateSeatStep.tsx#SeatStepFallback',
   ];
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter((scenario) => (
     scenario.componentId === componentIds[2]
@@ -5962,7 +5964,7 @@ test('mate create seat step covers every lazy-boundary composition and hosts its
 });
 
 test('mate create ticket step covers every reachable scanner, validation, pressure, theme, and control state', async () => {
-  const componentId = 'src/components/MateCreateTicketStep.tsx#MateCreateTicketStep';
+  const componentId = 'src/components/mate/MateCreateTicketStep.tsx#MateCreateTicketStep';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter((scenario) => (
     scenario.componentId === componentId
   ));
@@ -6021,7 +6023,7 @@ test('mate create ticket step covers every reachable scanner, validation, pressu
 });
 
 test('mate date rail covers every supported density, selection boundary, expansion, theme, and control state', async () => {
-  const componentId = 'src/components/MateDateRailFilter.tsx#MateDateRailFilter';
+  const componentId = 'src/components/mate/MateDateRailFilter.tsx#MateDateRailFilter';
   const scenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter((scenario) => (
     scenario.componentId === componentId
   ));
@@ -7146,9 +7148,9 @@ test('interaction catalog rejects click positions outside finite nonnegative cli
 });
 
 test('global error Root, Content, and lazy host cover exactly 22, 35, and 16 legal scenarios', async () => {
-  const rootComponentId = 'src/components/GlobalErrorDialog.tsx#GlobalErrorDialog';
-  const contentComponentId = 'src/components/GlobalErrorDialogContent.tsx#GlobalErrorDialogContent';
-  const lazyComponentId = 'src/components/GlobalErrorDialog.tsx#LazyGlobalErrorDialogContent';
+  const rootComponentId = 'src/components/common/GlobalErrorDialog.tsx#GlobalErrorDialog';
+  const contentComponentId = 'src/components/common/GlobalErrorDialogContent.tsx#GlobalErrorDialogContent';
+  const lazyComponentId = 'src/components/common/GlobalErrorDialog.tsx#LazyGlobalErrorDialogContent';
   const rootScenarios = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(
     ({ componentId }) => componentId === rootComponentId,
   );

@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import LeaderboardRow, { LeaderboardEntry } from './LeaderboardRow';
 import NewsTicker, { TickerMessage } from './NewsTicker';
-import ViewportDeferred from '../ViewportDeferred';
+import ViewportDeferred from '../common/ViewportDeferred';
 import type {
   UserLeaderboardStats,
   PowerupInventory as PowerupInventoryState,

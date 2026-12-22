@@ -480,7 +480,7 @@ const runMarkerTransitionReview = async () => {
     '',
     '- `node scripts/stadium-seatmap-ops.mjs sajik marker-transition-review`',
     '- `node scripts/stadium-seatmap-ops.mjs sajik dataset-export --check`',
-    '- `node --import tsx --test src/data/sajikSeatData.test.ts src/components/sajik/SajikSeatMap.test.ts`',
+    '- `node --import tsx --test src/data/sajikSeatData.test.ts src/components/stadiums/sajik/SajikSeatMap.test.ts`',
     '- `node scripts/stadium-seatmap-ops.mjs sajik editor-regression`',
     '- `node scripts/stadium-seatmap-ops.mjs sajik pr-scope-guard`',
     '',
@@ -585,12 +585,12 @@ const runPrScopeGuard = async () => {
   const isCanonicalSajikFile = (file) => file === 'package.json'
     || file === 'scripts/stadium-seatmap-ops.mjs'
     || file === 'scripts/stadium-ux-audit.mjs'
-    || file === 'src/components/AppRoutes.tsx'
-    || file === 'src/components/StadiumGuideRuntimeSeatMaps.test.ts'
+    || file === 'src/pages/AppRoutes.tsx'
+    || file === 'src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts'
     || file === 'src/utils/seatMapPolygonValidator.ts'
     || file.startsWith('docs/sajik-seatmap-')
     || file.startsWith('scripts/sajik-seatmap-')
-    || file.startsWith('src/components/sajik/')
+    || file.startsWith('src/components/stadiums/sajik/')
     || file.startsWith('src/data/sajik')
     || file.startsWith('src/assets/stadiums/lotte/sajik-');
 
@@ -611,12 +611,12 @@ const runPrScopeGuard = async () => {
     || file.startsWith('scripts/incheon-')
     || file.startsWith('scripts/jamsil-')
     || file.startsWith('scripts/suwon-')
-    || file.startsWith('src/components/daegu/')
-    || file.startsWith('src/components/daejeon/')
-    || file.startsWith('src/components/gwangju/')
-    || file.startsWith('src/components/incheon/')
-    || file.startsWith('src/components/jamsil/')
-    || file.startsWith('src/components/suwon/')
+    || file.startsWith('src/components/stadiums/daegu/')
+    || file.startsWith('src/components/stadiums/daejeon/')
+    || file.startsWith('src/components/stadiums/gwangju/')
+    || file.startsWith('src/components/stadiums/incheon/')
+    || file.startsWith('src/components/stadiums/jamsil/')
+    || file.startsWith('src/components/stadiums/suwon/')
     || file.startsWith('src/data/daegu')
     || file.startsWith('src/data/daejeon')
     || file.startsWith('src/data/gwangju')

@@ -19,7 +19,7 @@ test('production Tailwind scans product sources but excludes visual QA and test 
   const files = (await glob(getTailwindContent({ includeVisualQa: false }), { cwd: root }))
     .map((file) => file.replace(/^\.\//, ''));
   assert.ok(files.includes('src/main.tsx'));
-  assert.ok(files.includes('src/components/StadiumGuideRuntime.tsx'));
+  assert.ok(files.includes('src/components/stadium/StadiumGuideRuntime.tsx'));
   assert.ok(!files.includes('src/visual-qa/stateAdapters.ts'));
   assert.ok(!files.includes('src/visual-qa/harnessCatalog.ts'));
   assert.deepEqual(files.filter((file) => /\.(?:test|spec)\.[jt]sx?$/.test(file)), []);

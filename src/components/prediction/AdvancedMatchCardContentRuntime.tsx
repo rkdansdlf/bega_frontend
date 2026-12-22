@@ -1,7 +1,7 @@
 import { lazy, Suspense, type ReactNode, useMemo } from 'react';
 
-import TeamLogo from '../TeamLogo';
-import ViewportDeferred from '../ViewportDeferred';
+import TeamLogo from '../common/TeamLogo';
+import ViewportDeferred from '../common/ViewportDeferred';
 import type { Game, GameDetail, GameSummary } from '../../types/prediction';
 import {
   getInningMetaTextStyle,
@@ -471,7 +471,7 @@ export default function AdvancedMatchCardContentRuntime({
               <div className="flex min-w-0 items-start gap-2">
                 <PredictionWarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
                 <div>
-                  <p className="font-bold">AI 코치 상세 분석은 수동 데이터 입력 후 제공됩니다.</p>
+                  <p className="font-bold">AI 코치 상세 분석은 경기 데이터 입력 후 제공됩니다.</p>
                   <p className="mt-1 leading-relaxed">{PREDICTION_MANUAL_COACH_MESSAGE}</p>
                 </div>
               </div>

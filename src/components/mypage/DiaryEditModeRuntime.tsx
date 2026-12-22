@@ -191,7 +191,7 @@ export default function DiaryEditModeRuntime({
 
       await handlePhotoUpload(files, 'TICKET_SCAN');
 
-      toast.success('티켓 분석 완료!', {
+      toast.success('티켓 정보를 불러왔습니다.', {
         description: `경기장: ${ticketInfo.stadium || '미확인'} / 날짜: ${ticketInfo.date || '미확인'} / 좌석: ${ticketInfo.section || ''} ${ticketInfo.row || ''} ${ticketInfo.seat || ''}`,
       });
     } catch (error) {
@@ -267,9 +267,9 @@ export default function DiaryEditModeRuntime({
           <button
             type="button"
             onClick={() => updateForm({ type: 'attended' })}
-            className={`flex-1 rounded-lg transition-all ${
+            className={`flex-1 rounded-lg transition-colors ${
               diaryForm.type === 'attended'
-                ? 'scale-105 shadow-md'
+                ? ''
                 : 'bg-muted'
             }`}
             style={
@@ -292,9 +292,9 @@ export default function DiaryEditModeRuntime({
           <button
             type="button"
             onClick={() => updateForm({ type: 'scheduled' })}
-            className={`flex-1 rounded-lg transition-all ${
+            className={`flex-1 rounded-lg transition-colors ${
               diaryForm.type === 'scheduled'
-                ? 'scale-105 shadow-md'
+                ? ''
                 : 'bg-muted'
             }`}
             style={
@@ -328,9 +328,9 @@ export default function DiaryEditModeRuntime({
                 type="button"
                 onFocus={keepFocusedEmojiVisible}
                 onClick={() => updateForm({ emoji: item.emoji, emojiName: item.name })}
-                className={`flex min-w-[80px] flex-col items-center gap-2 rounded-xl px-3 py-2 transition-all ${
+                className={`flex min-w-[80px] flex-col items-center gap-2 rounded-xl px-3 py-2 transition-colors ${
                   diaryForm.emojiName === item.name
-                    ? 'scale-110 bg-card shadow-md'
+                    ? 'bg-card'
                     : 'bg-muted hover:bg-muted/80'
                 }`}
               >
@@ -497,9 +497,7 @@ export default function DiaryEditModeRuntime({
                 key={value}
                 type="button"
                 onClick={() => updateForm({ winningName: value })}
-                className={`flex-1 transform rounded-xl border-2 px-4 py-4 transition-all ${
-                  isSelected ? 'scale-105 shadow-lg' : 'hover:scale-105'
-                }`}
+                className="flex-1 rounded-xl border-2 px-4 py-4 transition-colors"
                 style={
                   isSelected
                     ? {

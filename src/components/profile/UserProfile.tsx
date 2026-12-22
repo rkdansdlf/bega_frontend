@@ -325,7 +325,7 @@ export default function UserProfile({
                         height={96}
                         showRing
                         ringClassName="p-1 bg-white/95 dark:bg-border shadow-sm"
-                        className="shadow-xl"
+                        className="shadow-sm"
                     />
                 </div>
 

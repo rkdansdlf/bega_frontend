@@ -1,6 +1,6 @@
-import { CalendarDaysIcon, InfoIcon, TrendingUpIcon } from '../icons/OffseasonIcons';
+import { CalendarDaysIcon, TrendingUpIcon } from '../icons/OffseasonIcons';
 import { getTeamKoreanName } from '../../utils/teamNames';
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import { OffseasonMovement } from './offseasonListTypes';
 import { OffseasonPill, OffseasonSectionPill } from './offseasonUi';
 import { formatDateLabel, formatRemarks, getDisplayAmount, getMovementSummary } from './offseasonListUtils';
@@ -42,7 +42,7 @@ export function OffseasonMobileCards({
                                 </div>
                                 <div className="min-w-0 space-y-1">
                                     <div className="flex min-w-0 flex-wrap items-center gap-2">
-                                    <p className="min-w-0 break-words text-caption font-bold uppercase tracking-wide text-zinc-400 [overflow-wrap:anywhere] dark:text-white">{teamName}</p>
+                                    <p className="min-w-0 break-words text-caption font-bold text-zinc-400 [overflow-wrap:anywhere] dark:text-white">{teamName}</p>
                                         {item.isBigEvent && (
                                             <OffseasonPill className="rounded-full border border-yellow-200 bg-yellow-100 px-2 py-0.5 text-caption font-black text-yellow-800 dark:border-yellow-900/60 dark:bg-yellow-950/40 dark:text-yellow-200">
                                                 주요
@@ -72,14 +72,6 @@ export function OffseasonMobileCards({
                             <p className="min-w-0 break-words text-15 font-semibold leading-relaxed text-zinc-700 [overflow-wrap:anywhere] dark:text-white">
                                 {formatRemarks(summary)}
                             </p>
-                        </div>
-
-                        <div className="flex items-center justify-between text-caption font-semibold text-zinc-400 dark:text-white">
-                            <span className="inline-flex items-center gap-1">
-                                <InfoIcon className="h-3.5 w-3.5" />
-                                ID #{item.id}
-                            </span>
-                            <span>{item.team}</span>
                         </div>
                     </article>
                 );

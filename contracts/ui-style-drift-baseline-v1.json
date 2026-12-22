@@ -12,7 +12,7 @@
   },
   "entries": [
     {
-      "file": "src/components/AchievementCelebrationOverlay.tsx",
+      "file": "src/components/mypage/AchievementCelebrationOverlay.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "inset:0px",
       "disposition": "unresolved",
@@ -22,7 +22,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/AchievementCelebrationOverlay.tsx",
+      "file": "src/components/mypage/AchievementCelebrationOverlay.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "borderRadius:20px",
       "count": 1,
@@ -32,7 +32,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/AchievementCelebrationOverlay.tsx",
+      "file": "src/components/mypage/AchievementCelebrationOverlay.tsx",
       "rule": "hardcoded-brand-color",
       "value": "#173b34",
       "count": 1,
@@ -42,7 +42,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/AchievementCelebrationOverlay.tsx",
+      "file": "src/components/mypage/AchievementCelebrationOverlay.tsx",
       "rule": "hardcoded-brand-color",
       "value": "#2d5f4f",
       "count": 4,
@@ -52,7 +52,7 @@
       "sourceCount": 4
     },
     {
-      "file": "src/components/AchievementCelebrationOverlay.tsx",
+      "file": "src/components/mypage/AchievementCelebrationOverlay.tsx",
       "rule": "hardcoded-brand-color",
       "value": "#2f6c5c",
       "count": 1,
@@ -62,7 +62,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/AdminPage.css",
+      "file": "src/components/admin/AdminPage.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "bottom:-1px",
       "disposition": "unresolved",
@@ -72,7 +72,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/AdminPage.css",
+      "file": "src/components/admin/AdminPage.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:2px",
       "disposition": "unresolved",
@@ -82,7 +82,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/AdminPage.css",
+      "file": "src/components/admin/AdminPage.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:8px",
       "disposition": "unresolved",
@@ -92,7 +92,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/AdminPage.css",
+      "file": "src/components/admin/AdminPage.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "inset:-2px",
       "disposition": "unresolved",
@@ -102,7 +102,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/AdminPage.css",
+      "file": "src/components/admin/AdminPage.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:8px",
       "disposition": "unresolved",
@@ -112,7 +112,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/AdminPage.css",
+      "file": "src/components/admin/AdminPage.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:1px",
       "count": 1,
@@ -122,7 +122,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/AdminPage.css",
+      "file": "src/components/admin/AdminPage.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:4px",
       "count": 2,
@@ -132,7 +132,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/ChatBot.css",
+      "file": "src/components/chatbot/ChatBot.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-left:0.125rem",
       "disposition": "unresolved",
@@ -142,7 +142,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/ChatBot.css",
+      "file": "src/components/chatbot/ChatBot.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:9999px",
       "count": 1,
@@ -152,7 +152,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/ChatBot.css",
+      "file": "src/components/chatbot/ChatBot.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:12px",
       "count": 1,
@@ -162,7 +162,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/ChatBotAuthenticatedPanel.tsx",
+      "file": "src/components/chatbot/ChatBotAuthenticatedPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[600px]",
       "disposition": "unresolved",
@@ -172,7 +172,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/ChatBotFloatingButton.tsx",
+      "file": "src/components/chatbot/ChatBotFloatingButton.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[4.5rem]",
       "disposition": "unresolved",
@@ -182,7 +182,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/ChatBotFloatingButton.tsx",
+      "file": "src/components/chatbot/ChatBotFloatingButton.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[4.5rem]",
       "disposition": "unresolved",
@@ -192,7 +192,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/ChatBotRuntime.tsx",
+      "file": "src/components/chatbot/ChatBotRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[600px]",
       "disposition": "unresolved",
@@ -202,7 +202,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/ChatBotRuntime.tsx",
+      "file": "src/components/chatbot/ChatBotRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[220px]",
       "disposition": "unresolved",
@@ -212,7 +212,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/ChatBotRuntime.tsx",
+      "file": "src/components/chatbot/ChatBotRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[44px]",
       "disposition": "unresolved",
@@ -222,7 +222,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/ChatBotRuntime.tsx",
+      "file": "src/components/chatbot/ChatBotRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[44px]",
       "disposition": "unresolved",
@@ -232,7 +232,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/CheerBookmarks.tsx",
+      "file": "src/components/cheer/CheerBookmarks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[46px]",
       "disposition": "unresolved",
@@ -242,7 +242,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerBookmarks.tsx",
+      "file": "src/components/cheer/CheerBookmarks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[1200px]",
       "disposition": "unresolved",
@@ -252,7 +252,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerBookmarks.tsx",
+      "file": "src/components/cheer/CheerBookmarks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[200px]",
       "disposition": "unresolved",
@@ -262,7 +262,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerBookmarks.tsx",
+      "file": "src/components/cheer/CheerBookmarks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[264px]",
       "disposition": "unresolved",
@@ -272,7 +272,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerBookmarks.tsx",
+      "file": "src/components/cheer/CheerBookmarks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[270px]",
       "disposition": "unresolved",
@@ -282,7 +282,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerBookmarks.tsx",
+      "file": "src/components/cheer/CheerBookmarks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[46px]",
       "disposition": "unresolved",
@@ -292,7 +292,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerBookmarks.tsx",
+      "file": "src/components/cheer/CheerBookmarks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[68px]",
       "disposition": "unresolved",
@@ -302,7 +302,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerCard.tsx",
+      "file": "src/components/cheer/CheerCard.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[420px]",
       "disposition": "unresolved",
@@ -312,7 +312,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/CheerCardInteractionsRuntime.tsx",
+      "file": "src/components/cheer/CheerCardInteractionsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[420px]",
       "disposition": "unresolved",
@@ -322,7 +322,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerDetail.tsx",
+      "file": "src/components/cheer/CheerDetail.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[980px]",
       "disposition": "unresolved",
@@ -332,7 +332,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerDetailArticleRuntime.tsx",
+      "file": "src/components/cheer/CheerDetailArticleRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[44px]",
       "disposition": "unresolved",
@@ -342,7 +342,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerDetailCommentsPanel.tsx",
+      "file": "src/components/cheer/CheerDetailCommentsPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[54px]",
       "disposition": "unresolved",
@@ -352,7 +352,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerDetailContent.tsx",
+      "file": "src/components/cheer/CheerDetailContent.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[44px]",
       "disposition": "unresolved",
@@ -362,7 +362,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerDetailStatsAsideRuntime.tsx",
+      "file": "src/components/cheer/CheerDetailStatsAsideRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[44px]",
       "disposition": "unresolved",
@@ -372,7 +372,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerDetailStatsBody.tsx",
+      "file": "src/components/cheer/CheerDetailStatsBody.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[108px]",
       "disposition": "unresolved",
@@ -382,7 +382,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/CheerEdit.tsx",
+      "file": "src/components/cheer/CheerEdit.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[300px]",
       "disposition": "unresolved",
@@ -392,7 +392,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerFeedRuntimeContent.tsx",
+      "file": "src/components/cheer/CheerFeedRuntimeContent.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[220px]",
       "disposition": "unresolved",
@@ -402,7 +402,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerLivePanel.tsx",
+      "file": "src/components/cheer/CheerLivePanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[88px]",
       "disposition": "unresolved",
@@ -412,7 +412,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerMobileBottomNav.tsx",
+      "file": "src/components/cheer/CheerMobileBottomNav.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[18px]",
       "disposition": "unresolved",
@@ -422,7 +422,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/CheerMobileBottomNav.tsx",
+      "file": "src/components/cheer/CheerMobileBottomNav.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[38px]",
       "disposition": "unresolved",
@@ -432,7 +432,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerMobileBottomNav.tsx",
+      "file": "src/components/cheer/CheerMobileBottomNav.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[42px]",
       "disposition": "unresolved",
@@ -442,7 +442,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerMobileBottomNav.tsx",
+      "file": "src/components/cheer/CheerMobileBottomNav.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[18px]",
       "disposition": "unresolved",
@@ -452,7 +452,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/CheerMobileBottomNav.tsx",
+      "file": "src/components/cheer/CheerMobileBottomNav.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[38px]",
       "disposition": "unresolved",
@@ -462,7 +462,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerMobileBottomNav.tsx",
+      "file": "src/components/cheer/CheerMobileBottomNav.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[42px]",
       "disposition": "unresolved",
@@ -472,7 +472,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerMobileBottomNav.tsx",
+      "file": "src/components/cheer/CheerMobileBottomNav.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "text-[10.5px]",
       "count": 2,
@@ -482,7 +482,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/CheerRuntime.tsx",
+      "file": "src/components/cheer/CheerRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[46px]",
       "disposition": "unresolved",
@@ -492,7 +492,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerRuntime.tsx",
+      "file": "src/components/cheer/CheerRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[1008px]",
       "disposition": "unresolved",
@@ -502,7 +502,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerRuntime.tsx",
+      "file": "src/components/cheer/CheerRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[1136px]",
       "disposition": "unresolved",
@@ -512,7 +512,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerRuntime.tsx",
+      "file": "src/components/cheer/CheerRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[200px]",
       "disposition": "unresolved",
@@ -522,7 +522,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerRuntime.tsx",
+      "file": "src/components/cheer/CheerRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[264px]",
       "disposition": "unresolved",
@@ -532,7 +532,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerRuntime.tsx",
+      "file": "src/components/cheer/CheerRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[270px]",
       "disposition": "unresolved",
@@ -542,7 +542,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerRuntime.tsx",
+      "file": "src/components/cheer/CheerRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[46px]",
       "disposition": "unresolved",
@@ -552,7 +552,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerRuntime.tsx",
+      "file": "src/components/cheer/CheerRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[68px]",
       "disposition": "unresolved",
@@ -562,7 +562,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerSidebarPanels.tsx",
+      "file": "src/components/cheer/CheerSidebarPanels.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[140px]",
       "disposition": "unresolved",
@@ -572,7 +572,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerSidebarPanels.tsx",
+      "file": "src/components/cheer/CheerSidebarPanels.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[188px]",
       "disposition": "unresolved",
@@ -582,7 +582,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerWriteModal.tsx",
+      "file": "src/components/cheer/CheerWriteModal.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[600px]",
       "disposition": "unresolved",
@@ -592,7 +592,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerWriteModal.tsx",
+      "file": "src/components/cheer/CheerWriteModal.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[800px]",
       "disposition": "unresolved",
@@ -602,7 +602,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerWriteModal.tsx",
+      "file": "src/components/cheer/CheerWriteModal.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[150px]",
       "disposition": "unresolved",
@@ -612,7 +612,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerWriteModal.tsx",
+      "file": "src/components/cheer/CheerWriteModal.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[200px]",
       "disposition": "unresolved",
@@ -622,7 +622,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerWriteModal.tsx",
+      "file": "src/components/cheer/CheerWriteModal.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[300px]",
       "disposition": "unresolved",
@@ -632,7 +632,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachAnalysisDialog.tsx",
+      "file": "src/components/chatbot/CoachAnalysisDialog.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[700px]",
       "disposition": "unresolved",
@@ -642,7 +642,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachAnalysisDialog.tsx",
+      "file": "src/components/chatbot/CoachAnalysisDialog.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[18rem]",
       "disposition": "unresolved",
@@ -652,7 +652,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachAnalysisDialogRuntime.tsx",
+      "file": "src/components/chatbot/CoachAnalysisDialogRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[14px]",
       "disposition": "unresolved",
@@ -662,7 +662,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachAnalysisDialogRuntime.tsx",
+      "file": "src/components/chatbot/CoachAnalysisDialogRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[18px]",
       "disposition": "unresolved",
@@ -672,7 +672,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachAnalysisDialogRuntime.tsx",
+      "file": "src/components/chatbot/CoachAnalysisDialogRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[1080px]",
       "disposition": "unresolved",
@@ -682,7 +682,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachAnalysisDialogRuntime.tsx",
+      "file": "src/components/chatbot/CoachAnalysisDialogRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[22px]",
       "disposition": "unresolved",
@@ -692,7 +692,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachAnalysisDialogRuntime.tsx",
+      "file": "src/components/chatbot/CoachAnalysisDialogRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "py-[18px]",
       "disposition": "unresolved",
@@ -702,7 +702,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachAnalysisDialogRuntime.tsx",
+      "file": "src/components/chatbot/CoachAnalysisDialogRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[18px]",
       "disposition": "unresolved",
@@ -712,7 +712,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachAnalysisDialogRuntime.tsx",
+      "file": "src/components/chatbot/CoachAnalysisDialogRuntime.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "text-[12.5px]",
       "count": 2,
@@ -722,7 +722,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/CoachAnalysisDialogRuntime.tsx",
+      "file": "src/components/chatbot/CoachAnalysisDialogRuntime.tsx",
       "rule": "hardcoded-brand-color",
       "value": "#173b34",
       "count": 2,
@@ -732,7 +732,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/CoachAnalysisDialogRuntime.tsx",
+      "file": "src/components/chatbot/CoachAnalysisDialogRuntime.tsx",
       "rule": "hardcoded-brand-color",
       "value": "#2d5f4f",
       "count": 3,
@@ -742,7 +742,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/CoachAnalysisDialogRuntime.tsx",
+      "file": "src/components/chatbot/CoachAnalysisDialogRuntime.tsx",
       "rule": "hardcoded-brand-color",
       "value": "#2f6c5c",
       "count": 1,
@@ -752,7 +752,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachBriefing.tsx",
+      "file": "src/components/chatbot/CoachBriefing.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[240px]",
       "disposition": "unresolved",
@@ -762,7 +762,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:2px",
       "disposition": "unresolved",
@@ -772,7 +772,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[14px]",
       "disposition": "unresolved",
@@ -782,7 +782,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[7px]",
       "disposition": "unresolved",
@@ -792,7 +792,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:140px",
       "disposition": "unresolved",
@@ -802,7 +802,7 @@
       "sourceCount": 4
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:80px",
       "disposition": "unresolved",
@@ -812,7 +812,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "inset:0px",
       "disposition": "unresolved",
@@ -822,7 +822,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[2rem]",
       "disposition": "unresolved",
@@ -832,7 +832,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "mt-[7px]",
       "disposition": "unresolved",
@@ -842,7 +842,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[14px]",
       "disposition": "unresolved",
@@ -852,7 +852,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[7px]",
       "disposition": "unresolved",
@@ -862,7 +862,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:140px",
       "disposition": "unresolved",
@@ -872,7 +872,7 @@
       "sourceCount": 4
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:80px",
       "disposition": "unresolved",
@@ -882,7 +882,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "fontSize:11px",
       "count": 1,
@@ -892,7 +892,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "fontSize:34px",
       "count": 1,
@@ -902,7 +902,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "text-[11.5px]",
       "count": 1,
@@ -912,7 +912,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "text-[12.5px]",
       "count": 2,
@@ -922,7 +922,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "text-[14.5px]",
       "count": 2,
@@ -932,7 +932,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "hardcoded-brand-color",
       "value": "#173b34",
       "count": 1,
@@ -942,7 +942,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "hardcoded-brand-color",
       "value": "#2d5f4f",
       "count": 2,
@@ -952,7 +952,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/CommentModal.tsx",
+      "file": "src/components/cheer/CommentModal.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "left-[19px]",
       "disposition": "unresolved",
@@ -962,7 +962,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CommentModal.tsx",
+      "file": "src/components/cheer/CommentModal.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[600px]",
       "disposition": "unresolved",
@@ -972,7 +972,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CommentModal.tsx",
+      "file": "src/components/cheer/CommentModal.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[120px]",
       "disposition": "unresolved",
@@ -982,7 +982,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/GlobalErrorDialog.tsx",
+      "file": "src/components/common/GlobalErrorDialog.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "left:1rem",
       "disposition": "unresolved",
@@ -992,7 +992,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/GlobalErrorDialog.tsx",
+      "file": "src/components/common/GlobalErrorDialog.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "right:1rem",
       "disposition": "unresolved",
@@ -1002,7 +1002,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/GlobalErrorDialogContent.tsx",
+      "file": "src/components/common/GlobalErrorDialogContent.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "borderRadius:0.75rem",
       "count": 1,
@@ -1012,7 +1012,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/GlobalErrorDialogContent.tsx",
+      "file": "src/components/common/GlobalErrorDialogContent.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "fontSize:0.875rem",
       "count": 1,
@@ -1022,7 +1022,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/HomeRuntime.css",
+      "file": "src/components/home/HomeRuntime.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:44px",
       "disposition": "unresolved",
@@ -1032,7 +1032,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/HomeRuntime.css",
+      "file": "src/components/home/HomeRuntime.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-height:44px",
       "disposition": "unresolved",
@@ -1042,7 +1042,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/HomeRuntime.css",
+      "file": "src/components/home/HomeRuntime.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-width:44px",
       "disposition": "unresolved",
@@ -1052,7 +1052,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/HomeRuntime.css",
+      "file": "src/components/home/HomeRuntime.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-inline:12px",
       "disposition": "unresolved",
@@ -1062,7 +1062,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/HomeRuntime.css",
+      "file": "src/components/home/HomeRuntime.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-inline:16px",
       "disposition": "unresolved",
@@ -1072,7 +1072,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/HomeRuntime.css",
+      "file": "src/components/home/HomeRuntime.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:44px",
       "disposition": "unresolved",
@@ -1082,7 +1082,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/HomeRuntime.tsx",
+      "file": "src/components/home/HomeRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[44px]",
       "disposition": "unresolved",
@@ -1092,7 +1092,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/HomeRuntime.tsx",
+      "file": "src/components/home/HomeRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[168px]",
       "disposition": "unresolved",
@@ -1102,7 +1102,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/HomeRuntime.tsx",
+      "file": "src/components/home/HomeRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[240px]",
       "disposition": "unresolved",
@@ -1112,7 +1112,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/HomeRuntime.tsx",
+      "file": "src/components/home/HomeRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[44px]",
       "disposition": "unresolved",
@@ -1122,7 +1122,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/HomeRuntime.tsx",
+      "file": "src/components/home/HomeRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[44px]",
       "disposition": "unresolved",
@@ -1132,7 +1132,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/HomeRuntime.tsx",
+      "file": "src/components/home/HomeRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "pl-[18px]",
       "disposition": "unresolved",
@@ -1142,7 +1142,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/HomeRuntime.tsx",
+      "file": "src/components/home/HomeRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[44px]",
       "disposition": "unresolved",
@@ -1152,7 +1152,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/ImageLightbox.tsx",
+      "file": "src/components/common/ImageLightbox.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "minHeight:12rem",
       "disposition": "unresolved",
@@ -1162,7 +1162,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "bottom:8px",
       "disposition": "unresolved",
@@ -1172,7 +1172,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:10px",
       "disposition": "unresolved",
@@ -1182,7 +1182,7 @@
       "sourceCount": 11
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:11px",
       "disposition": "unresolved",
@@ -1192,7 +1192,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:12px",
       "disposition": "unresolved",
@@ -1202,7 +1202,7 @@
       "sourceCount": 8
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:13px",
       "disposition": "unresolved",
@@ -1212,7 +1212,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:14px",
       "disposition": "unresolved",
@@ -1222,7 +1222,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:16px",
       "disposition": "unresolved",
@@ -1232,7 +1232,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:18px",
       "disposition": "unresolved",
@@ -1242,7 +1242,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:1px",
       "disposition": "unresolved",
@@ -1252,7 +1252,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:20px",
       "disposition": "unresolved",
@@ -1262,7 +1262,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:22px",
       "disposition": "unresolved",
@@ -1272,7 +1272,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:24px",
       "disposition": "unresolved",
@@ -1282,7 +1282,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:3px",
       "disposition": "unresolved",
@@ -1292,7 +1292,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:44px",
       "disposition": "unresolved",
@@ -1302,7 +1302,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:4px",
       "disposition": "unresolved",
@@ -1312,7 +1312,7 @@
       "sourceCount": 5
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:5px",
       "disposition": "unresolved",
@@ -1322,7 +1322,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:6px",
       "disposition": "unresolved",
@@ -1332,7 +1332,7 @@
       "sourceCount": 10
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:7px",
       "disposition": "unresolved",
@@ -1342,7 +1342,7 @@
       "sourceCount": 7
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:8px",
       "disposition": "unresolved",
@@ -1352,7 +1352,7 @@
       "sourceCount": 16
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:9px",
       "disposition": "unresolved",
@@ -1362,7 +1362,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:10px",
       "disposition": "unresolved",
@@ -1372,7 +1372,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:13px",
       "disposition": "unresolved",
@@ -1382,7 +1382,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:16px",
       "disposition": "unresolved",
@@ -1392,7 +1392,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:18px",
       "disposition": "unresolved",
@@ -1402,7 +1402,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:190px",
       "disposition": "unresolved",
@@ -1412,7 +1412,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:1px",
       "disposition": "unresolved",
@@ -1422,7 +1422,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:20px",
       "disposition": "unresolved",
@@ -1432,7 +1432,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:22px",
       "disposition": "unresolved",
@@ -1442,7 +1442,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:24px",
       "disposition": "unresolved",
@@ -1452,7 +1452,7 @@
       "sourceCount": 4
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:26px",
       "disposition": "unresolved",
@@ -1462,7 +1462,7 @@
       "sourceCount": 4
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:30px",
       "disposition": "unresolved",
@@ -1472,7 +1472,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:32px",
       "disposition": "unresolved",
@@ -1482,7 +1482,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:34px",
       "disposition": "unresolved",
@@ -1492,7 +1492,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:36px",
       "disposition": "unresolved",
@@ -1502,7 +1502,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:44px",
       "disposition": "unresolved",
@@ -1512,7 +1512,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:4px",
       "disposition": "unresolved",
@@ -1522,7 +1522,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:50px",
       "disposition": "unresolved",
@@ -1532,7 +1532,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:5px",
       "disposition": "unresolved",
@@ -1542,7 +1542,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:6px",
       "disposition": "unresolved",
@@ -1552,7 +1552,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:7px",
       "disposition": "unresolved",
@@ -1562,7 +1562,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:8px",
       "disposition": "unresolved",
@@ -1572,7 +1572,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:9px",
       "disposition": "unresolved",
@@ -1582,7 +1582,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "left:-10px",
       "disposition": "unresolved",
@@ -1592,7 +1592,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-bottom:14px",
       "disposition": "unresolved",
@@ -1602,7 +1602,7 @@
       "sourceCount": 4
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-bottom:16px",
       "disposition": "unresolved",
@@ -1612,7 +1612,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-bottom:18px",
       "disposition": "unresolved",
@@ -1622,7 +1622,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-bottom:36px",
       "disposition": "unresolved",
@@ -1632,7 +1632,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-bottom:9px",
       "disposition": "unresolved",
@@ -1642,7 +1642,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-inline:5px",
       "disposition": "unresolved",
@@ -1652,7 +1652,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-inline:8px",
       "disposition": "unresolved",
@@ -1662,7 +1662,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-left:14px",
       "disposition": "unresolved",
@@ -1672,7 +1672,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-right:-4px",
       "disposition": "unresolved",
@@ -1682,7 +1682,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-right:2px",
       "disposition": "unresolved",
@@ -1692,7 +1692,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-top:10px",
       "disposition": "unresolved",
@@ -1702,7 +1702,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-top:11px",
       "disposition": "unresolved",
@@ -1712,7 +1712,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-top:12px",
       "disposition": "unresolved",
@@ -1722,7 +1722,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-top:14px",
       "disposition": "unresolved",
@@ -1732,7 +1732,7 @@
       "sourceCount": 4
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-top:18px",
       "disposition": "unresolved",
@@ -1742,7 +1742,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-top:28px",
       "disposition": "unresolved",
@@ -1752,7 +1752,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-top:2px",
       "disposition": "unresolved",
@@ -1762,7 +1762,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-top:4px",
       "disposition": "unresolved",
@@ -1772,7 +1772,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-top:5px",
       "disposition": "unresolved",
@@ -1782,7 +1782,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-top:7px",
       "disposition": "unresolved",
@@ -1792,7 +1792,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-width:1120px",
       "disposition": "unresolved",
@@ -1802,7 +1802,7 @@
       "sourceCount": 7
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-width:280px",
       "disposition": "unresolved",
@@ -1812,7 +1812,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-width:510px",
       "disposition": "unresolved",
@@ -1822,7 +1822,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-width:540px",
       "disposition": "unresolved",
@@ -1832,7 +1832,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-width:640px",
       "disposition": "unresolved",
@@ -1842,7 +1842,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-width:720px",
       "disposition": "unresolved",
@@ -1852,7 +1852,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-height:44px",
       "disposition": "unresolved",
@@ -1862,7 +1862,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-height:48px",
       "disposition": "unresolved",
@@ -1872,7 +1872,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-height:52px",
       "disposition": "unresolved",
@@ -1882,7 +1882,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-width:72px",
       "disposition": "unresolved",
@@ -1892,7 +1892,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-width:8px",
       "disposition": "unresolved",
@@ -1902,7 +1902,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-width:92px",
       "disposition": "unresolved",
@@ -1912,7 +1912,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-block:12px",
       "disposition": "unresolved",
@@ -1922,7 +1922,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-inline:10px",
       "disposition": "unresolved",
@@ -1932,7 +1932,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-inline:12px",
       "disposition": "unresolved",
@@ -1942,7 +1942,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-inline:14px",
       "disposition": "unresolved",
@@ -1952,7 +1952,7 @@
       "sourceCount": 4
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-inline:16px",
       "disposition": "unresolved",
@@ -1962,7 +1962,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-inline:20px",
       "disposition": "unresolved",
@@ -1972,7 +1972,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-inline:4px",
       "disposition": "unresolved",
@@ -1982,7 +1982,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-top:24px",
       "disposition": "unresolved",
@@ -1992,7 +1992,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding:1px",
       "disposition": "unresolved",
@@ -2002,7 +2002,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding:3px",
       "disposition": "unresolved",
@@ -2012,7 +2012,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "right:-10px",
       "disposition": "unresolved",
@@ -2022,7 +2022,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "right:12px",
       "disposition": "unresolved",
@@ -2032,7 +2032,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "top:10px",
       "disposition": "unresolved",
@@ -2042,7 +2042,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "top:24px",
       "disposition": "unresolved",
@@ -2052,7 +2052,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:104px",
       "disposition": "unresolved",
@@ -2062,7 +2062,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:116px",
       "disposition": "unresolved",
@@ -2072,7 +2072,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:128px",
       "disposition": "unresolved",
@@ -2082,7 +2082,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:12px",
       "disposition": "unresolved",
@@ -2092,7 +2092,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:13px",
       "disposition": "unresolved",
@@ -2102,7 +2102,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:14px",
       "disposition": "unresolved",
@@ -2112,7 +2112,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:16px",
       "disposition": "unresolved",
@@ -2122,7 +2122,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:18px",
       "disposition": "unresolved",
@@ -2132,7 +2132,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:1px",
       "disposition": "unresolved",
@@ -2142,7 +2142,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:20px",
       "disposition": "unresolved",
@@ -2152,7 +2152,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:22px",
       "disposition": "unresolved",
@@ -2162,7 +2162,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:24px",
       "disposition": "unresolved",
@@ -2172,7 +2172,7 @@
       "sourceCount": 4
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:26px",
       "disposition": "unresolved",
@@ -2182,7 +2182,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:29px",
       "disposition": "unresolved",
@@ -2192,7 +2192,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:2px",
       "disposition": "unresolved",
@@ -2202,7 +2202,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:30px",
       "disposition": "unresolved",
@@ -2212,7 +2212,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:32px",
       "disposition": "unresolved",
@@ -2222,7 +2222,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:36px",
       "disposition": "unresolved",
@@ -2232,7 +2232,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:44px",
       "disposition": "unresolved",
@@ -2242,7 +2242,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:7px",
       "disposition": "unresolved",
@@ -2252,7 +2252,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:10px",
       "count": 6,
@@ -2262,7 +2262,7 @@
       "sourceCount": 6
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:12px",
       "count": 5,
@@ -2272,7 +2272,7 @@
       "sourceCount": 5
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:14px",
       "count": 2,
@@ -2282,7 +2282,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:16px",
       "count": 2,
@@ -2292,7 +2292,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:1px",
       "count": 2,
@@ -2302,7 +2302,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:20px",
       "count": 2,
@@ -2312,7 +2312,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:24px",
       "count": 1,
@@ -2322,7 +2322,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:28px",
       "count": 1,
@@ -2332,7 +2332,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:3px",
       "count": 1,
@@ -2342,7 +2342,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:8px",
       "count": 2,
@@ -2352,7 +2352,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:999px",
       "count": 28,
@@ -2362,7 +2362,7 @@
       "sourceCount": 28
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:99px",
       "count": 1,
@@ -2372,7 +2372,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:10.5px",
       "count": 6,
@@ -2382,7 +2382,7 @@
       "sourceCount": 6
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:10px",
       "count": 4,
@@ -2392,7 +2392,7 @@
       "sourceCount": 4
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:11.5px",
       "count": 4,
@@ -2402,7 +2402,7 @@
       "sourceCount": 4
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:11px",
       "count": 8,
@@ -2412,7 +2412,7 @@
       "sourceCount": 8
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:12.5px",
       "count": 7,
@@ -2422,7 +2422,7 @@
       "sourceCount": 7
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:12px",
       "count": 11,
@@ -2432,7 +2432,7 @@
       "sourceCount": 11
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:13.5px",
       "count": 3,
@@ -2442,7 +2442,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:13px",
       "count": 16,
@@ -2452,7 +2452,7 @@
       "sourceCount": 16
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:14.5px",
       "count": 2,
@@ -2462,7 +2462,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:14px",
       "count": 5,
@@ -2472,7 +2472,7 @@
       "sourceCount": 5
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:15.5px",
       "count": 1,
@@ -2482,7 +2482,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:15px",
       "count": 6,
@@ -2492,7 +2492,7 @@
       "sourceCount": 6
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:16px",
       "count": 6,
@@ -2502,7 +2502,7 @@
       "sourceCount": 6
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:17px",
       "count": 1,
@@ -2512,7 +2512,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:18px",
       "count": 1,
@@ -2522,7 +2522,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:19px",
       "count": 1,
@@ -2532,7 +2532,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:22px",
       "count": 1,
@@ -2542,7 +2542,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:24px",
       "count": 2,
@@ -2552,7 +2552,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:26px",
       "count": 1,
@@ -2562,7 +2562,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:27px",
       "count": 1,
@@ -2572,7 +2572,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:30px",
       "count": 1,
@@ -2582,7 +2582,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:32px",
       "count": 1,
@@ -2592,7 +2592,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:40px",
       "count": 1,
@@ -2602,7 +2602,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:7.5px",
       "count": 1,
@@ -2612,7 +2612,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:7px",
       "count": 1,
@@ -2622,7 +2622,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:8.5px",
       "count": 8,
@@ -2632,7 +2632,7 @@
       "sourceCount": 8
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:8px",
       "count": 3,
@@ -2642,7 +2642,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:9.5px",
       "count": 10,
@@ -2652,7 +2652,7 @@
       "sourceCount": 10
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:9px",
       "count": 6,
@@ -2662,7 +2662,7 @@
       "sourceCount": 6
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "hardcoded-brand-color",
       "value": "#173b34",
       "count": 7,
@@ -2672,7 +2672,7 @@
       "sourceCount": 7
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "hardcoded-brand-color",
       "value": "#2d5f4f",
       "count": 24,
@@ -2682,7 +2682,7 @@
       "sourceCount": 24
     },
     {
-      "file": "src/components/Landing.css",
+      "file": "src/components/landing/Landing.css",
       "rule": "hardcoded-brand-color",
       "value": "#63b39b",
       "count": 12,
@@ -2992,7 +2992,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Mate.css",
+      "file": "src/components/mate/Mate.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:0.375rem",
       "disposition": "unresolved",
@@ -3002,7 +3002,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Mate.css",
+      "file": "src/components/mate/Mate.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:0.5rem",
       "disposition": "unresolved",
@@ -3012,7 +3012,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Mate.css",
+      "file": "src/components/mate/Mate.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:2.25rem",
       "disposition": "unresolved",
@@ -3022,7 +3022,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Mate.css",
+      "file": "src/components/mate/Mate.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-bottom:0.5rem",
       "disposition": "unresolved",
@@ -3032,7 +3032,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/Mate.css",
+      "file": "src/components/mate/Mate.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-width:3.25rem",
       "disposition": "unresolved",
@@ -3042,7 +3042,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Mate.css",
+      "file": "src/components/mate/Mate.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-width:3.5rem",
       "disposition": "unresolved",
@@ -3052,7 +3052,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Mate.css",
+      "file": "src/components/mate/Mate.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-block:0.5rem",
       "disposition": "unresolved",
@@ -3062,7 +3062,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Mate.css",
+      "file": "src/components/mate/Mate.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-inline:0.5rem",
       "disposition": "unresolved",
@@ -3072,7 +3072,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Mate.css",
+      "file": "src/components/mate/Mate.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-top:0.75rem",
       "disposition": "unresolved",
@@ -3082,7 +3082,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Mate.tsx",
+      "file": "src/components/mate/Mate.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[22px]",
       "disposition": "unresolved",
@@ -3092,7 +3092,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Mate.tsx",
+      "file": "src/components/mate/Mate.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[304px]",
       "disposition": "unresolved",
@@ -3102,7 +3102,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Mate.tsx",
+      "file": "src/components/mate/Mate.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[420px]",
       "disposition": "unresolved",
@@ -3112,7 +3112,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Mate.tsx",
+      "file": "src/components/mate/Mate.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[1440px]",
       "disposition": "unresolved",
@@ -3122,7 +3122,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateApply.tsx",
+      "file": "src/components/mate/MateApply.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[30rem]",
       "disposition": "unresolved",
@@ -3132,7 +3132,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateApply.tsx",
+      "file": "src/components/mate/MateApply.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[120px]",
       "disposition": "unresolved",
@@ -3142,7 +3142,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateApply.tsx",
+      "file": "src/components/mate/MateApply.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[150px]",
       "disposition": "unresolved",
@@ -3152,7 +3152,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateApply.tsx",
+      "file": "src/components/mate/MateApply.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[170px]",
       "disposition": "unresolved",
@@ -3162,7 +3162,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChat.tsx",
+      "file": "src/components/mate/MateChat.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "minHeight:420px",
       "disposition": "unresolved",
@@ -3172,7 +3172,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatConversationPanel.tsx",
+      "file": "src/components/mate/MateChatConversationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[240px]",
       "disposition": "unresolved",
@@ -3182,7 +3182,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateChatConversationPanel.tsx",
+      "file": "src/components/mate/MateChatConversationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[360px]",
       "disposition": "unresolved",
@@ -3192,7 +3192,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateChatConversationPanel.tsx",
+      "file": "src/components/mate/MateChatConversationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[420px]",
       "disposition": "unresolved",
@@ -3202,7 +3202,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatViewRuntime.tsx",
+      "file": "src/components/mate/MateChatViewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[28rem]",
       "disposition": "unresolved",
@@ -3212,7 +3212,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatViewRuntime.tsx",
+      "file": "src/components/mate/MateChatViewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[320px]",
       "disposition": "unresolved",
@@ -3222,7 +3222,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatViewRuntime.tsx",
+      "file": "src/components/mate/MateChatViewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[280px]",
       "disposition": "unresolved",
@@ -3232,7 +3232,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateCheckIn.tsx",
+      "file": "src/components/mate/MateCheckIn.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[28rem]",
       "disposition": "unresolved",
@@ -3242,7 +3242,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateCheckInOverviewRuntime.tsx",
+      "file": "src/components/mate/MateCheckInOverviewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[320px]",
       "disposition": "unresolved",
@@ -3252,7 +3252,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateCheckInOverviewRuntime.tsx",
+      "file": "src/components/mate/MateCheckInOverviewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[280px]",
       "disposition": "unresolved",
@@ -3262,7 +3262,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateCheckInRosterRuntime.tsx",
+      "file": "src/components/mate/MateCheckInRosterRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[220px]",
       "disposition": "unresolved",
@@ -3272,7 +3272,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateCheckInStatusRuntime.tsx",
+      "file": "src/components/mate/MateCheckInStatusRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[320px]",
       "disposition": "unresolved",
@@ -3282,7 +3282,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateCheckInStatusRuntime.tsx",
+      "file": "src/components/mate/MateCheckInStatusRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[280px]",
       "disposition": "unresolved",
@@ -3292,7 +3292,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateCreateDescriptionStep.tsx",
+      "file": "src/components/mate/MateCreateDescriptionStep.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[150px]",
       "disposition": "unresolved",
@@ -3302,7 +3302,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateCreateMatchStep.tsx",
+      "file": "src/components/mate/MateCreateMatchStep.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[60px]",
       "disposition": "unresolved",
@@ -3312,7 +3312,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateCreateSeatSelectionFields.tsx",
+      "file": "src/components/mate/MateCreateSeatSelectionFields.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[7rem]",
       "disposition": "unresolved",
@@ -3322,7 +3322,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailActionSection.tsx",
+      "file": "src/components/mate/MateDetailActionSection.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[3px]",
       "disposition": "unresolved",
@@ -3332,7 +3332,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailActionSection.tsx",
+      "file": "src/components/mate/MateDetailActionSection.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "paddingBottom:0.75rem",
       "disposition": "unresolved",
@@ -3342,7 +3342,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailActionSection.tsx",
+      "file": "src/components/mate/MateDetailActionSection.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "paddingTop:0.75rem",
       "disposition": "unresolved",
@@ -3352,7 +3352,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailActionSection.tsx",
+      "file": "src/components/mate/MateDetailActionSection.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[18px]",
       "disposition": "unresolved",
@@ -3362,7 +3362,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailActionSection.tsx",
+      "file": "src/components/mate/MateDetailActionSection.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "py-[15px]",
       "disposition": "unresolved",
@@ -3372,7 +3372,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailActionSection.tsx",
+      "file": "src/components/mate/MateDetailActionSection.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[3px]",
       "disposition": "unresolved",
@@ -3382,7 +3382,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailInfoSections.tsx",
+      "file": "src/components/mate/MateDetailInfoSections.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[112px]",
       "disposition": "unresolved",
@@ -3392,7 +3392,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailQrPanel.tsx",
+      "file": "src/components/mate/MateDetailQrPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "maxWidth:160px",
       "disposition": "unresolved",
@@ -3402,7 +3402,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[17px]",
       "disposition": "unresolved",
@@ -3412,7 +3412,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[21px]",
       "disposition": "unresolved",
@@ -3422,7 +3422,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[22px]",
       "disposition": "unresolved",
@@ -3432,7 +3432,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[38px]",
       "disposition": "unresolved",
@@ -3442,7 +3442,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[3px]",
       "disposition": "unresolved",
@@ -3452,7 +3452,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "marginTop:-0.25rem",
       "disposition": "unresolved",
@@ -3462,7 +3462,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "maxHeight:8rem",
       "disposition": "unresolved",
@@ -3472,7 +3472,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[104px]",
       "disposition": "unresolved",
@@ -3482,7 +3482,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "p-[18px]",
       "disposition": "unresolved",
@@ -3492,7 +3492,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "p-[9px]",
       "disposition": "unresolved",
@@ -3502,7 +3502,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[13px]",
       "disposition": "unresolved",
@@ -3512,7 +3512,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "py-[22px]",
       "disposition": "unresolved",
@@ -3522,7 +3522,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[104px]",
       "disposition": "unresolved",
@@ -3532,7 +3532,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[17px]",
       "disposition": "unresolved",
@@ -3542,7 +3542,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[21px]",
       "disposition": "unresolved",
@@ -3552,7 +3552,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[22px]",
       "disposition": "unresolved",
@@ -3562,7 +3562,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[38px]",
       "disposition": "unresolved",
@@ -3572,7 +3572,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[3px]",
       "disposition": "unresolved",
@@ -3582,7 +3582,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "text-[11.5px]",
       "count": 6,
@@ -3592,7 +3592,7 @@
       "sourceCount": 6
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "text-[12.5px]",
       "count": 1,
@@ -3602,7 +3602,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailReferenceBlocks.tsx",
+      "file": "src/components/mate/MateDetailReferenceBlocks.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "text-[13.5px]",
       "count": 1,
@@ -3612,7 +3612,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailRuntime.tsx",
+      "file": "src/components/mate/MateDetailRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[18px]",
       "disposition": "unresolved",
@@ -3622,7 +3622,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailRuntime.tsx",
+      "file": "src/components/mate/MateDetailRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[1080px]",
       "disposition": "unresolved",
@@ -3632,7 +3632,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateDetailRuntime.tsx",
+      "file": "src/components/mate/MateDetailRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[1120px]",
       "disposition": "unresolved",
@@ -3642,7 +3642,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateDetailRuntime.tsx",
+      "file": "src/components/mate/MateDetailRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[720px]",
       "disposition": "unresolved",
@@ -3652,7 +3652,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateDetailRuntime.tsx",
+      "file": "src/components/mate/MateDetailRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "mb-[18px]",
       "disposition": "unresolved",
@@ -3662,7 +3662,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailRuntime.tsx",
+      "file": "src/components/mate/MateDetailRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[560px]",
       "disposition": "unresolved",
@@ -3672,7 +3672,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateDetailRuntime.tsx",
+      "file": "src/components/mate/MateDetailRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[18px]",
       "disposition": "unresolved",
@@ -3682,7 +3682,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateListControlsRuntime.tsx",
+      "file": "src/components/mate/MateListControlsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[10px]",
       "disposition": "unresolved",
@@ -3692,7 +3692,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateListControlsRuntime.tsx",
+      "file": "src/components/mate/MateListControlsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[22px]",
       "disposition": "unresolved",
@@ -3702,7 +3702,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateListControlsRuntime.tsx",
+      "file": "src/components/mate/MateListControlsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[326px]",
       "disposition": "unresolved",
@@ -3712,7 +3712,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateListControlsRuntime.tsx",
+      "file": "src/components/mate/MateListControlsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[46px]",
       "disposition": "unresolved",
@@ -3722,7 +3722,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateListControlsRuntime.tsx",
+      "file": "src/components/mate/MateListControlsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[82px]",
       "disposition": "unresolved",
@@ -3732,7 +3732,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateListControlsRuntime.tsx",
+      "file": "src/components/mate/MateListControlsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "mb-[14px]",
       "disposition": "unresolved",
@@ -3742,7 +3742,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateManage.tsx",
+      "file": "src/components/mate/MateManage.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[240px]",
       "disposition": "unresolved",
@@ -3752,7 +3752,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateManageApplicationsRuntime.tsx",
+      "file": "src/components/mate/MateManageApplicationsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[240px]",
       "disposition": "unresolved",
@@ -3762,7 +3762,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateManageApplicationsRuntime.tsx",
+      "file": "src/components/mate/MateManageApplicationsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[240px]",
       "disposition": "unresolved",
@@ -3772,7 +3772,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateManageOverviewRuntime.tsx",
+      "file": "src/components/mate/MateManageOverviewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[28rem]",
       "disposition": "unresolved",
@@ -3782,7 +3782,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateManageOverviewRuntime.tsx",
+      "file": "src/components/mate/MateManageOverviewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[320px]",
       "disposition": "unresolved",
@@ -3792,7 +3792,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateManageOverviewRuntime.tsx",
+      "file": "src/components/mate/MateManageOverviewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[280px]",
       "disposition": "unresolved",
@@ -3802,7 +3802,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateMobileDateFilter.tsx",
+      "file": "src/components/mate/MateMobileDateFilter.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[68px]",
       "disposition": "unresolved",
@@ -3812,7 +3812,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateMobileDateFilter.tsx",
+      "file": "src/components/mate/MateMobileDateFilter.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[82px]",
       "disposition": "unresolved",
@@ -3822,7 +3822,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateMyPartiesPanel.tsx",
+      "file": "src/components/mate/MateMyPartiesPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[74px]",
       "disposition": "unresolved",
@@ -3832,7 +3832,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MatePartyCard.tsx",
+      "file": "src/components/mate/MatePartyCard.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[10px]",
       "disposition": "unresolved",
@@ -3842,7 +3842,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MatePartyCard.tsx",
+      "file": "src/components/mate/MatePartyCard.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[3px]",
       "disposition": "unresolved",
@@ -3852,7 +3852,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MatePartyCard.tsx",
+      "file": "src/components/mate/MatePartyCard.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "p-[14px]",
       "disposition": "unresolved",
@@ -3862,7 +3862,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MatePartyCard.tsx",
+      "file": "src/components/mate/MatePartyCard.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[36px]",
       "disposition": "unresolved",
@@ -3872,7 +3872,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MatePartyCard.tsx",
+      "file": "src/components/mate/MatePartyCard.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[3px]",
       "disposition": "unresolved",
@@ -3882,7 +3882,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MatePartyCard.tsx",
+      "file": "src/components/mate/MatePartyCard.tsx",
       "rule": "hardcoded-brand-color",
       "value": "#2d5f4f",
       "count": 1,
@@ -3892,7 +3892,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateResultsRuntime.tsx",
+      "file": "src/components/mate/MateResultsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[10px]",
       "disposition": "unresolved",
@@ -3902,7 +3902,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateResultsRuntime.tsx",
+      "file": "src/components/mate/MateResultsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[150px]",
       "disposition": "unresolved",
@@ -3912,7 +3912,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateResultsRuntime.tsx",
+      "file": "src/components/mate/MateResultsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "p-[14px]",
       "disposition": "unresolved",
@@ -3922,7 +3922,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateSortDropdown.tsx",
+      "file": "src/components/mate/MateSortDropdown.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[46px]",
       "disposition": "unresolved",
@@ -3932,7 +3932,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateTodayCountBadge.tsx",
+      "file": "src/components/mate/MateTodayCountBadge.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[9rem]",
       "disposition": "unresolved",
@@ -3942,7 +3942,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateViewToggle.tsx",
+      "file": "src/components/mate/MateViewToggle.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[38px]",
       "disposition": "unresolved",
@@ -3952,7 +3952,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateViewToggle.tsx",
+      "file": "src/components/mate/MateViewToggle.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[46px]",
       "disposition": "unresolved",
@@ -3962,7 +3962,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateViewToggle.tsx",
+      "file": "src/components/mate/MateViewToggle.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[38px]",
       "disposition": "unresolved",
@@ -3972,7 +3972,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MyPage.tsx",
+      "file": "src/pages/MyPage.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[1400px]",
       "disposition": "unresolved",
@@ -3982,7 +3982,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MyPageRuntime.tsx",
+      "file": "src/components/mypage/MyPageRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[1240px]",
       "disposition": "unresolved",
@@ -3992,7 +3992,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Navbar.tsx",
+      "file": "src/components/layout/Navbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:24px",
       "disposition": "unresolved",
@@ -4002,7 +4002,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Navbar.tsx",
+      "file": "src/components/layout/Navbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:44px",
       "disposition": "unresolved",
@@ -4012,7 +4012,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Navbar.tsx",
+      "file": "src/components/layout/Navbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[14px]",
       "disposition": "unresolved",
@@ -4022,7 +4022,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Navbar.tsx",
+      "file": "src/components/layout/Navbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[16px]",
       "disposition": "unresolved",
@@ -4032,7 +4032,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/Navbar.tsx",
+      "file": "src/components/layout/Navbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "minHeight:44px",
       "disposition": "unresolved",
@@ -4042,7 +4042,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Navbar.tsx",
+      "file": "src/components/layout/Navbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "minWidth:44px",
       "disposition": "unresolved",
@@ -4052,7 +4052,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Navbar.tsx",
+      "file": "src/components/layout/Navbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding:10px",
       "disposition": "unresolved",
@@ -4062,7 +4062,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Navbar.tsx",
+      "file": "src/components/layout/Navbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:24px",
       "disposition": "unresolved",
@@ -4072,7 +4072,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Navbar.tsx",
+      "file": "src/components/layout/Navbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:44px",
       "disposition": "unresolved",
@@ -4082,7 +4082,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Navbar.tsx",
+      "file": "src/components/layout/Navbar.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "text-[10.5px]",
       "count": 2,
@@ -4092,7 +4092,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/NavbarNotificationControls.tsx",
+      "file": "src/components/layout/NavbarNotificationControls.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[360px]",
       "disposition": "unresolved",
@@ -4102,7 +4102,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/NavbarNotificationControls.tsx",
+      "file": "src/components/layout/NavbarNotificationControls.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[300px]",
       "disposition": "unresolved",
@@ -4112,7 +4112,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/NavbarNotificationControls.tsx",
+      "file": "src/components/layout/NavbarNotificationControls.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[360px]",
       "disposition": "unresolved",
@@ -4122,7 +4122,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/NavigationMenu.css",
+      "file": "src/components/layout/NavigationMenu.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:12px",
       "disposition": "unresolved",
@@ -4132,7 +4132,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/NavigationMenu.css",
+      "file": "src/components/layout/NavigationMenu.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:8px",
       "disposition": "unresolved",
@@ -4142,7 +4142,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/NavigationMenu.css",
+      "file": "src/components/layout/NavigationMenu.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:32px",
       "disposition": "unresolved",
@@ -4152,7 +4152,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/NavigationMenu.css",
+      "file": "src/components/layout/NavigationMenu.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-height:44px",
       "disposition": "unresolved",
@@ -4162,7 +4162,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/NavigationMenu.css",
+      "file": "src/components/layout/NavigationMenu.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-height:48px",
       "disposition": "unresolved",
@@ -4172,7 +4172,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/NavigationMenu.css",
+      "file": "src/components/layout/NavigationMenu.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-inline:12px",
       "disposition": "unresolved",
@@ -4182,7 +4182,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/NavigationMenu.css",
+      "file": "src/components/layout/NavigationMenu.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-inline:16px",
       "disposition": "unresolved",
@@ -4192,7 +4192,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/NavigationMenu.css",
+      "file": "src/components/layout/NavigationMenu.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-inline:4px",
       "disposition": "unresolved",
@@ -4202,7 +4202,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/NavigationMenu.css",
+      "file": "src/components/layout/NavigationMenu.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:32px",
       "disposition": "unresolved",
@@ -4212,7 +4212,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/NavigationMenu.css",
+      "file": "src/components/layout/NavigationMenu.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:24px",
       "count": 1,
@@ -4222,7 +4222,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/NavigationMenu.css",
+      "file": "src/components/layout/NavigationMenu.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:28px",
       "count": 1,
@@ -4232,7 +4232,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/NotificationPanel.tsx",
+      "file": "src/components/mypage/NotificationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[300px]",
       "disposition": "unresolved",
@@ -4242,7 +4242,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/NotificationPanel.tsx",
+      "file": "src/components/mypage/NotificationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[96px]",
       "disposition": "unresolved",
@@ -4252,7 +4252,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonHomeHighlightsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "bottom-[26px]",
       "disposition": "unresolved",
@@ -4262,7 +4262,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/OffSeasonHomeHighlightsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "bottom-[30px]",
       "disposition": "unresolved",
@@ -4272,7 +4272,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonHomeHighlightsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[2px]",
       "disposition": "unresolved",
@@ -4282,7 +4282,7 @@
       "sourceCount": 6
     },
     {
-      "file": "src/components/OffSeasonHomeHighlightsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[340px]",
       "disposition": "unresolved",
@@ -4292,7 +4292,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonHomeHighlightsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[380px]",
       "disposition": "unresolved",
@@ -4302,7 +4302,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonHomeHighlightsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[400px]",
       "disposition": "unresolved",
@@ -4312,7 +4312,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonHomeHighlightsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "left-[-48px]",
       "disposition": "unresolved",
@@ -4322,7 +4322,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/OffSeasonHomeHighlightsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "left-[-9px]",
       "disposition": "unresolved",
@@ -4332,7 +4332,7 @@
       "sourceCount": 4
     },
     {
-      "file": "src/components/OffSeasonHomeHighlightsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[70px]",
       "disposition": "unresolved",
@@ -4342,7 +4342,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonHomeHighlightsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[680px]",
       "disposition": "unresolved",
@@ -4352,7 +4352,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonHomeHighlightsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[760px]",
       "disposition": "unresolved",
@@ -4362,7 +4362,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonHomeHighlightsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[800px]",
       "disposition": "unresolved",
@@ -4372,7 +4372,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonHomeHighlightsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "right-[-48px]",
       "disposition": "unresolved",
@@ -4382,7 +4382,7 @@
       "sourceCount": 6
     },
     {
-      "file": "src/components/OffSeasonHomeHighlightsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "top-[-46px]",
       "disposition": "unresolved",
@@ -4392,7 +4392,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/OffSeasonHomeHighlightsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[2px]",
       "disposition": "unresolved",
@@ -4402,7 +4402,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/OffSeasonHomeHighlightsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeHighlightsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[48px]",
       "disposition": "unresolved",
@@ -4412,7 +4412,7 @@
       "sourceCount": 6
     },
     {
-      "file": "src/components/OffSeasonHomePrimaryRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomePrimaryRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[300px]",
       "disposition": "unresolved",
@@ -4422,7 +4422,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonHomePrimaryRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomePrimaryRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[500px]",
       "disposition": "unresolved",
@@ -4432,7 +4432,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonHomePrimaryRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomePrimaryRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[300px]",
       "disposition": "unresolved",
@@ -4442,7 +4442,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonHomePrimaryRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomePrimaryRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[500px]",
       "disposition": "unresolved",
@@ -4452,7 +4452,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonList.tsx",
+      "file": "src/components/offseason/OffSeasonList.tsx",
       "rule": "hardcoded-brand-color",
       "value": "#173b34",
       "disposition": "unresolved",
@@ -4462,7 +4462,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/OffSeasonListPage.tsx",
+      "file": "src/pages/OffSeasonListPage.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[420px]",
       "disposition": "unresolved",
@@ -4472,7 +4472,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonListPage.tsx",
+      "file": "src/pages/OffSeasonListPage.tsx",
       "rule": "hardcoded-brand-color",
       "value": "#173b34",
       "count": 1,
@@ -4482,7 +4482,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/PublicNavbar.tsx",
+      "file": "src/components/layout/PublicNavbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:24px",
       "disposition": "unresolved",
@@ -4492,7 +4492,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/PublicNavbar.tsx",
+      "file": "src/components/layout/PublicNavbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:44px",
       "disposition": "unresolved",
@@ -4502,7 +4502,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/PublicNavbar.tsx",
+      "file": "src/components/layout/PublicNavbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "minHeight:44px",
       "disposition": "unresolved",
@@ -4512,7 +4512,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/PublicNavbar.tsx",
+      "file": "src/components/layout/PublicNavbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "minWidth:44px",
       "disposition": "unresolved",
@@ -4522,7 +4522,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/PublicNavbar.tsx",
+      "file": "src/components/layout/PublicNavbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding:10px",
       "disposition": "unresolved",
@@ -4532,7 +4532,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/PublicNavbar.tsx",
+      "file": "src/components/layout/PublicNavbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:24px",
       "disposition": "unresolved",
@@ -4542,7 +4542,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/PublicNavbar.tsx",
+      "file": "src/components/layout/PublicNavbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:44px",
       "disposition": "unresolved",
@@ -4552,7 +4552,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/PublicNavbar.tsx",
+      "file": "src/components/layout/PublicNavbar.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "text-[10.5px]",
       "count": 2,
@@ -4562,7 +4562,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/PublicNavbarDesktopAuthControls.tsx",
+      "file": "src/components/layout/PublicNavbarDesktopAuthControls.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[26px]",
       "disposition": "unresolved",
@@ -4572,7 +4572,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/PublicNavbarDesktopAuthControls.tsx",
+      "file": "src/components/layout/PublicNavbarDesktopAuthControls.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[40px]",
       "disposition": "unresolved",
@@ -4582,7 +4582,7 @@
       "sourceCount": 5
     },
     {
-      "file": "src/components/PublicNavbarDesktopAuthControls.tsx",
+      "file": "src/components/layout/PublicNavbarDesktopAuthControls.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[40px]",
       "disposition": "unresolved",
@@ -4592,7 +4592,7 @@
       "sourceCount": 8
     },
     {
-      "file": "src/components/PublicNavbarDesktopAuthControls.tsx",
+      "file": "src/components/layout/PublicNavbarDesktopAuthControls.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "paddingBottom:0px",
       "disposition": "unresolved",
@@ -4602,7 +4602,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/PublicNavbarDesktopAuthControls.tsx",
+      "file": "src/components/layout/PublicNavbarDesktopAuthControls.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "paddingTop:0px",
       "disposition": "unresolved",
@@ -4612,7 +4612,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/PublicNavbarDesktopAuthControls.tsx",
+      "file": "src/components/layout/PublicNavbarDesktopAuthControls.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "size-[16px]",
       "disposition": "unresolved",
@@ -4622,7 +4622,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/PublicNavbarDesktopAuthControls.tsx",
+      "file": "src/components/layout/PublicNavbarDesktopAuthControls.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[26px]",
       "disposition": "unresolved",
@@ -4632,7 +4632,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/PublicNavbarDesktopAuthControls.tsx",
+      "file": "src/components/layout/PublicNavbarDesktopAuthControls.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[40px]",
       "disposition": "unresolved",
@@ -4642,7 +4642,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/QuoteRepostEditor.tsx",
+      "file": "src/components/cheer/QuoteRepostEditor.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[500px]",
       "disposition": "unresolved",
@@ -4652,7 +4652,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/QuoteRepostEditor.tsx",
+      "file": "src/components/cheer/QuoteRepostEditor.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[100px]",
       "disposition": "unresolved",
@@ -4662,7 +4662,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/RankingPredictionCompletionPanel.tsx",
+      "file": "src/components/prediction/RankingPredictionCompletionPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[60px]",
       "disposition": "unresolved",
@@ -4672,7 +4672,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/RankingPredictionCompletionPanel.tsx",
+      "file": "src/components/prediction/RankingPredictionCompletionPanel.tsx",
       "rule": "hardcoded-brand-color",
       "value": "#2d5f4f",
       "count": 5,
@@ -4682,7 +4682,7 @@
       "sourceCount": 5
     },
     {
-      "file": "src/components/RankingPredictionCompletionPanel.tsx",
+      "file": "src/components/prediction/RankingPredictionCompletionPanel.tsx",
       "rule": "hardcoded-brand-color",
       "value": "#2f6c5c",
       "count": 2,
@@ -4692,7 +4692,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/ReportModal.tsx",
+      "file": "src/components/common/ReportModal.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[425px]",
       "disposition": "unresolved",
@@ -4702,7 +4702,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/RepostModal.tsx",
+      "file": "src/components/common/RepostModal.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[340px]",
       "disposition": "unresolved",
@@ -4712,7 +4712,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/ReviewDialog.tsx",
+      "file": "src/components/common/ReviewDialog.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[400px]",
       "disposition": "unresolved",
@@ -4722,7 +4722,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/ReviewDialog.tsx",
+      "file": "src/components/common/ReviewDialog.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[80px]",
       "disposition": "unresolved",
@@ -4732,7 +4732,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/SeatMapHoverPreview.tsx",
+      "file": "src/components/stadium/SeatMapHoverPreview.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[76px]",
       "disposition": "intentional-exception",
@@ -4742,7 +4742,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuide.css",
+      "file": "src/components/stadium/StadiumGuide.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:420px",
       "disposition": "unresolved",
@@ -4752,7 +4752,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuide.css",
+      "file": "src/components/stadium/StadiumGuide.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:500px",
       "disposition": "unresolved",
@@ -4762,7 +4762,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuide.css",
+      "file": "src/components/stadium/StadiumGuide.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:550px",
       "disposition": "unresolved",
@@ -4772,7 +4772,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuide.css",
+      "file": "src/components/stadium/StadiumGuide.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-bottom:1.25rem",
       "disposition": "unresolved",
@@ -4782,7 +4782,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuide.css",
+      "file": "src/components/stadium/StadiumGuide.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-bottom:1rem",
       "disposition": "unresolved",
@@ -4792,7 +4792,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuide.css",
+      "file": "src/components/stadium/StadiumGuide.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-height:500px",
       "disposition": "unresolved",
@@ -4802,7 +4802,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuide.css",
+      "file": "src/components/stadium/StadiumGuide.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:8px",
       "disposition": "unresolved",
@@ -4812,7 +4812,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuide.css",
+      "file": "src/components/stadium/StadiumGuide.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:10px",
       "count": 2,
@@ -4822,7 +4822,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/StadiumGuidePlacesRuntime.tsx",
+      "file": "src/components/stadium/StadiumGuidePlacesRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[6.5rem]",
       "disposition": "unresolved",
@@ -4832,7 +4832,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuideRuntime.tsx",
+      "file": "src/components/stadium/StadiumGuideRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[86px]",
       "disposition": "unresolved",
@@ -4842,7 +4842,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuideRuntime.tsx",
+      "file": "src/components/stadium/StadiumGuideRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[108px]",
       "disposition": "unresolved",
@@ -4852,7 +4852,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuideRuntime.tsx",
+      "file": "src/components/stadium/StadiumGuideRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[132px]",
       "disposition": "unresolved",
@@ -4862,7 +4862,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuideRuntime.tsx",
+      "file": "src/components/stadium/StadiumGuideRuntime.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "rounded-[1.35rem]",
       "count": 1,
@@ -4872,7 +4872,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuideRuntime.tsx",
+      "file": "src/components/stadium/StadiumGuideRuntime.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "rounded-[1.75rem]",
       "count": 2,
@@ -4882,7 +4882,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/StadiumGuideRuntime.tsx",
+      "file": "src/components/stadium/StadiumGuideRuntime.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "rounded-[2.5rem]",
       "count": 2,
@@ -4892,7 +4892,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/StadiumGuideRuntime.tsx",
+      "file": "src/components/stadium/StadiumGuideRuntime.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "rounded-[2rem]",
       "count": 1,
@@ -4902,7 +4902,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumSeatMapStates.tsx",
+      "file": "src/components/stadium/StadiumSeatMapStates.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[320px]",
       "disposition": "intentional-exception",
@@ -4912,7 +4912,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumSeatMapStates.tsx",
+      "file": "src/components/stadium/StadiumSeatMapStates.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[360px]",
       "disposition": "intentional-exception",
@@ -4922,7 +4922,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/WelcomeGuide.tsx",
+      "file": "src/components/home/WelcomeGuide.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[52px]",
       "disposition": "unresolved",
@@ -5622,7 +5622,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/changwon/ChangwonSeatMap.tsx",
+      "file": "src/components/stadiums/changwon/ChangwonSeatMap.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[220px]",
       "disposition": "intentional-exception",
@@ -5632,7 +5632,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/changwon/ChangwonSeatMap.tsx",
+      "file": "src/components/stadiums/changwon/ChangwonSeatMap.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[220px]",
       "disposition": "intentional-exception",
@@ -5642,7 +5642,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/changwon/ChangwonSeatMap.tsx",
+      "file": "src/components/stadiums/changwon/ChangwonSeatMap.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[300px]",
       "disposition": "intentional-exception",
@@ -5652,7 +5652,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/changwon/ChangwonSeatMapSvg.tsx",
+      "file": "src/components/stadiums/changwon/ChangwonSeatMapSvg.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[360px]",
       "disposition": "intentional-exception",
@@ -5662,7 +5662,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/changwon/ChangwonSeatMapSvg.tsx",
+      "file": "src/components/stadiums/changwon/ChangwonSeatMapSvg.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[3rem]",
       "disposition": "intentional-exception",
@@ -5742,7 +5742,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/daegu/DaeguSeatMap.tsx",
+      "file": "src/components/stadiums/daegu/DaeguSeatMap.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-h-[520px]",
       "disposition": "intentional-exception",
@@ -5752,7 +5752,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/daegu/DaeguSeatMap.tsx",
+      "file": "src/components/stadiums/daegu/DaeguSeatMap.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[180px]",
       "disposition": "intentional-exception",
@@ -5762,7 +5762,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/daegu/DaeguSeatMap.tsx",
+      "file": "src/components/stadiums/daegu/DaeguSeatMap.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[220px]",
       "disposition": "intentional-exception",
@@ -5772,7 +5772,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/daegu/DaeguSeatMapSvg.tsx",
+      "file": "src/components/stadiums/daegu/DaeguSeatMapSvg.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[360px]",
       "disposition": "intentional-exception",
@@ -5782,7 +5782,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/daejeon/DaejeonSeatMap.tsx",
+      "file": "src/components/stadiums/daejeon/DaejeonSeatMap.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-h-[420px]",
       "disposition": "intentional-exception",
@@ -5792,7 +5792,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/daejeon/DaejeonSeatMap.tsx",
+      "file": "src/components/stadiums/daejeon/DaejeonSeatMap.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[220px]",
       "disposition": "intentional-exception",
@@ -5802,7 +5802,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/daejeon/DaejeonSeatMapSvg.tsx",
+      "file": "src/components/stadiums/daejeon/DaejeonSeatMapSvg.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[360px]",
       "disposition": "intentional-exception",
@@ -5832,7 +5832,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/gocheok/GocheokFacilityGuide.tsx",
+      "file": "src/components/stadiums/gocheok/GocheokFacilityGuide.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[180px]",
       "disposition": "unresolved",
@@ -5842,7 +5842,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/gocheok/GocheokFacilityGuide.tsx",
+      "file": "src/components/stadiums/gocheok/GocheokFacilityGuide.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[240px]",
       "disposition": "unresolved",
@@ -5852,7 +5852,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/gocheok/GocheokSeatMap.tsx",
+      "file": "src/components/stadiums/gocheok/GocheokSeatMap.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[220px]",
       "disposition": "intentional-exception",
@@ -5862,7 +5862,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/gocheok/GocheokSeatMapSvg.tsx",
+      "file": "src/components/stadiums/gocheok/GocheokSeatMapSvg.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[360px]",
       "disposition": "intentional-exception",
@@ -5872,7 +5872,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/gwangju/GwangjuSeatMap.tsx",
+      "file": "src/components/stadiums/gwangju/GwangjuSeatMap.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[220px]",
       "disposition": "intentional-exception",
@@ -5882,7 +5882,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/gwangju/GwangjuSeatMapEditor.tsx",
+      "file": "src/components/stadiums/gwangju/GwangjuSeatMapEditor.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[640px]",
       "disposition": "intentional-exception",
@@ -5892,7 +5892,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/gwangju/GwangjuSeatMapEditor.tsx",
+      "file": "src/components/stadiums/gwangju/GwangjuSeatMapEditor.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[680px]",
       "disposition": "intentional-exception",
@@ -5902,7 +5902,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/gwangju/GwangjuSeatMapSvg.tsx",
+      "file": "src/components/stadiums/gwangju/GwangjuSeatMapSvg.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[360px]",
       "disposition": "intentional-exception",
@@ -6202,7 +6202,7 @@
       "sourceCount": 5
     },
     {
-      "file": "src/components/incheon/IncheonSeatMap.tsx",
+      "file": "src/components/stadiums/incheon/IncheonSeatMap.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[150px]",
       "disposition": "intentional-exception",
@@ -6212,7 +6212,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/incheon/IncheonSeatMapSvg.tsx",
+      "file": "src/components/stadiums/incheon/IncheonSeatMapSvg.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[360px]",
       "disposition": "intentional-exception",
@@ -6222,7 +6222,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/jamsil/JamsilSeatMapSvg.tsx",
+      "file": "src/components/stadiums/jamsil/JamsilSeatMapSvg.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[360px]",
       "disposition": "intentional-exception",
@@ -6232,7 +6232,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/jamsil/JamsilSeatMapSvg.tsx",
+      "file": "src/components/stadiums/jamsil/JamsilSeatMapSvg.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[560px]",
       "disposition": "intentional-exception",
@@ -11162,7 +11162,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/sajik/SajikSeatMapEditor.tsx",
+      "file": "src/components/stadiums/sajik/SajikSeatMapEditor.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[1680px]",
       "disposition": "intentional-exception",
@@ -11172,7 +11172,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/sajik/SajikSeatMapSvg.tsx",
+      "file": "src/components/stadiums/sajik/SajikSeatMapSvg.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[360px]",
       "disposition": "intentional-exception",
@@ -11182,7 +11182,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/simple-markdown-content.css",
+      "file": "src/components/common/simple-markdown-content.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "margin-top:0.375rem",
       "disposition": "unresolved",
@@ -11192,7 +11192,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/simple-markdown-content.css",
+      "file": "src/components/common/simple-markdown-content.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-left:1.5rem",
       "disposition": "unresolved",
@@ -11202,7 +11202,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/simple-markdown-content.css",
+      "file": "src/components/common/simple-markdown-content.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-left:1rem",
       "disposition": "unresolved",
@@ -11212,7 +11212,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/simple-markdown-content.css",
+      "file": "src/components/common/simple-markdown-content.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding:1rem",
       "disposition": "unresolved",
@@ -11222,7 +11222,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/simple-markdown-content.css",
+      "file": "src/components/common/simple-markdown-content.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:0.25rem",
       "count": 1,
@@ -11232,7 +11232,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/simple-markdown-content.css",
+      "file": "src/components/common/simple-markdown-content.css",
       "rule": "arbitrary-typography-radius",
       "value": "border-radius:0.5rem",
       "count": 1,
@@ -11242,7 +11242,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/simple-markdown-content.css",
+      "file": "src/components/common/simple-markdown-content.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:0.875rem",
       "count": 1,
@@ -11252,7 +11252,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/simple-markdown-content.css",
+      "file": "src/components/common/simple-markdown-content.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:0.9375rem",
       "count": 1,
@@ -11262,7 +11262,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/simple-markdown-content.css",
+      "file": "src/components/common/simple-markdown-content.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:1.125rem",
       "count": 1,
@@ -11272,7 +11272,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/simple-markdown-content.css",
+      "file": "src/components/common/simple-markdown-content.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:1.375rem",
       "count": 1,
@@ -11282,7 +11282,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/simple-markdown-content.css",
+      "file": "src/components/common/simple-markdown-content.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:1.75rem",
       "count": 1,
@@ -11292,7 +11292,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/simple-markdown-content.css",
+      "file": "src/components/common/simple-markdown-content.css",
       "rule": "arbitrary-typography-radius",
       "value": "font-size:1rem",
       "count": 2,
@@ -11402,7 +11402,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/suwon/SuwonSeatMap.tsx",
+      "file": "src/components/stadiums/suwon/SuwonSeatMap.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[150px]",
       "disposition": "intentional-exception",
@@ -12882,7 +12882,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/StadiumMapFallback.tsx",
+      "file": "src/components/stadium/StadiumMapFallback.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[280px]",
       "disposition": "intentional-exception",
@@ -12892,7 +12892,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumMapFallback.tsx",
+      "file": "src/components/stadium/StadiumMapFallback.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[528px]",
       "disposition": "intentional-exception",
@@ -12922,7 +12922,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/AdminPage.css",
+      "file": "src/components/admin/AdminPage.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-height:44px",
       "count": 1,
@@ -12932,7 +12932,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/AdminPage.css",
+      "file": "src/components/admin/AdminPage.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-width:44px",
       "count": 1,
@@ -12942,7 +12942,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/AdminPage.css",
+      "file": "src/components/admin/AdminPage.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding:12px",
       "count": 2,
@@ -12952,7 +12952,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/CheerCard.mobile.css",
+      "file": "src/components/cheer/CheerCard.mobile.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-inline:12px",
       "count": 1,
@@ -12962,7 +12962,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerCard.mobile.css",
+      "file": "src/components/cheer/CheerCard.mobile.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:12px",
       "count": 1,
@@ -12972,7 +12972,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerCard.mobile.css",
+      "file": "src/components/cheer/CheerCard.mobile.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "row-gap:4px",
       "count": 1,
@@ -12982,7 +12982,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerCard.mobile.css",
+      "file": "src/components/cheer/CheerCard.mobile.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-width:44px",
       "count": 1,
@@ -12992,7 +12992,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerCard.mobile.css",
+      "file": "src/components/cheer/CheerCard.mobile.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-height:44px",
       "count": 1,
@@ -13002,7 +13002,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerCard.mobile.css",
+      "file": "src/components/cheer/CheerCard.mobile.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:44px",
       "count": 1,
@@ -13012,7 +13012,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerCard.mobile.css",
+      "file": "src/components/cheer/CheerCard.mobile.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:44px",
       "count": 1,
@@ -13022,7 +13022,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/legal-document.css",
+      "file": "src/pages/legal-document.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-left:24px",
       "count": 1,
@@ -13032,7 +13032,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Login.css",
+      "file": "src/components/auth/Login.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:0.25rem",
       "count": 1,
@@ -13042,7 +13042,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Login.css",
+      "file": "src/components/auth/Login.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-right:0.75rem",
       "count": 1,
@@ -13072,7 +13072,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Navbar.tsx",
+      "file": "src/components/layout/Navbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "left:8px",
       "count": 1,
@@ -13082,7 +13082,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Navbar.tsx",
+      "file": "src/components/layout/Navbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "right:8px",
       "count": 1,
@@ -13092,7 +13092,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Navbar.tsx",
+      "file": "src/components/layout/Navbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "columnGap:2px",
       "count": 1,
@@ -13102,7 +13102,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Navbar.tsx",
+      "file": "src/components/layout/Navbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "paddingInline:4px",
       "count": 1,
@@ -13112,7 +13112,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Navbar.tsx",
+      "file": "src/components/layout/Navbar.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "text-[0.65625rem]",
       "count": 2,
@@ -13122,7 +13122,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/PasswordResetConfirm.css",
+      "file": "src/components/auth/PasswordResetConfirm.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:0.25rem",
       "count": 1,
@@ -13132,7 +13132,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/PasswordResetConfirm.css",
+      "file": "src/components/auth/PasswordResetConfirm.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-right:0.75rem",
       "count": 1,
@@ -13142,7 +13142,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/PublicNavbar.tsx",
+      "file": "src/components/layout/PublicNavbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "left:8px",
       "count": 1,
@@ -13152,7 +13152,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/PublicNavbar.tsx",
+      "file": "src/components/layout/PublicNavbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "right:8px",
       "count": 1,
@@ -13162,7 +13162,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/PublicNavbar.tsx",
+      "file": "src/components/layout/PublicNavbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "columnGap:2px",
       "count": 1,
@@ -13172,7 +13172,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/PublicNavbar.tsx",
+      "file": "src/components/layout/PublicNavbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "paddingInline:4px",
       "count": 1,
@@ -13182,7 +13182,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/PublicNavbar.tsx",
+      "file": "src/components/layout/PublicNavbar.tsx",
       "rule": "arbitrary-typography-radius",
       "value": "text-[0.65625rem]",
       "count": 2,
@@ -13212,7 +13212,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/SignUp.css",
+      "file": "src/components/auth/SignUp.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:0.25rem",
       "count": 1,
@@ -13222,7 +13222,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/SignUp.css",
+      "file": "src/components/auth/SignUp.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding-right:0.75rem",
       "count": 1,
@@ -13232,7 +13232,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuide.css",
+      "file": "src/components/stadium/StadiumGuide.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:44px",
       "count": 1,
@@ -13242,7 +13242,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuide.css",
+      "file": "src/components/stadium/StadiumGuide.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:44px",
       "count": 1,
@@ -13252,7 +13252,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuide.css",
+      "file": "src/components/stadium/StadiumGuide.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "padding:8px",
       "count": 1,
@@ -13262,7 +13262,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuide.css",
+      "file": "src/components/stadium/StadiumGuide.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:24px",
       "count": 1,
@@ -13272,7 +13272,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuide.css",
+      "file": "src/components/stadium/StadiumGuide.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:24px",
       "count": 1,
@@ -13282,7 +13282,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuidePlacesRuntime.tsx",
+      "file": "src/components/stadium/StadiumGuidePlacesRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "minHeight:44px",
       "count": 1,
@@ -13292,7 +13292,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuideRuntime.tsx",
+      "file": "src/components/stadium/StadiumGuideRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[86px]",
       "count": 1,
@@ -13302,7 +13302,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/StadiumGuideRuntime.tsx",
+      "file": "src/components/stadium/StadiumGuideRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "minHeight:44px",
       "count": 1,
@@ -13312,7 +13312,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachAnalysisDialogRuntime.tsx",
+      "file": "src/components/chatbot/CoachAnalysisDialogRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-x-[14px]",
       "count": 1,
@@ -13322,7 +13322,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CoachAnalysisDialogRuntime.tsx",
+      "file": "src/components/chatbot/CoachAnalysisDialogRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[16px]",
       "count": 3,
@@ -13332,7 +13332,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/CoachBriefingContentCardRuntime.tsx",
+      "file": "src/components/chatbot/CoachBriefingContentCardRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[16px]",
       "count": 1,
@@ -13382,7 +13382,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/NavbarNotificationControls.tsx",
+      "file": "src/components/layout/NavbarNotificationControls.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "p-[8px]",
       "count": 1,
@@ -13392,7 +13392,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/NotificationPanel.tsx",
+      "file": "src/components/mypage/NotificationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[12px]",
       "count": 7,
@@ -13402,7 +13402,7 @@
       "sourceCount": 7
     },
     {
-      "file": "src/components/NotificationPanel.tsx",
+      "file": "src/components/mypage/NotificationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "py-[8px]",
       "count": 2,
@@ -13412,7 +13412,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/NotificationPanel.tsx",
+      "file": "src/components/mypage/NotificationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[8px]",
       "count": 4,
@@ -13422,7 +13422,7 @@
       "sourceCount": 4
     },
     {
-      "file": "src/components/NotificationPanel.tsx",
+      "file": "src/components/mypage/NotificationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "py-[12px]",
       "count": 1,
@@ -13432,7 +13432,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/NotificationPanel.tsx",
+      "file": "src/components/mypage/NotificationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "pr-[52px]",
       "count": 1,
@@ -13472,7 +13472,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/PrivacyPolicy.tsx",
+      "file": "src/pages/PrivacyPolicy.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[12px]",
       "count": 2,
@@ -13482,7 +13482,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/TermsOfService.tsx",
+      "file": "src/pages/TermsOfService.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[12px]",
       "count": 2,
@@ -13492,7 +13492,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Mate.css",
+      "file": "src/components/mate/Mate.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "row-gap:6px",
       "count": 1,
@@ -13502,7 +13502,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Mate.css",
+      "file": "src/components/mate/Mate.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "row-gap:8px",
       "count": 1,
@@ -13512,7 +13512,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Mate.css",
+      "file": "src/components/mate/Mate.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "column-gap:2px",
       "count": 1,
@@ -13522,7 +13522,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Mate.css",
+      "file": "src/components/mate/Mate.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "width:16px",
       "count": 1,
@@ -13532,7 +13532,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Mate.css",
+      "file": "src/components/mate/Mate.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "height:16px",
       "count": 1,
@@ -13542,7 +13542,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Mate.css",
+      "file": "src/components/mate/Mate.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:8px",
       "count": 1,
@@ -13552,7 +13552,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/Mate.css",
+      "file": "src/components/mate/Mate.css",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap:4px",
       "count": 1,
@@ -13562,7 +13562,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatComposerPanel.tsx",
+      "file": "src/components/mate/MateChatComposerPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "p-[12px]",
       "count": 2,
@@ -13572,7 +13572,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateChatComposerPanel.tsx",
+      "file": "src/components/mate/MateChatComposerPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[8px]",
       "count": 1,
@@ -13582,7 +13582,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatComposerPanel.tsx",
+      "file": "src/components/mate/MateChatComposerPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[44px]",
       "count": 2,
@@ -13592,7 +13592,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateChatComposerPanel.tsx",
+      "file": "src/components/mate/MateChatComposerPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[44px]",
       "count": 3,
@@ -13602,7 +13602,7 @@
       "sourceCount": 3
     },
     {
-      "file": "src/components/MateChatComposerPanel.tsx",
+      "file": "src/components/mate/MateChatComposerPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[44px]",
       "count": 2,
@@ -13612,7 +13612,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateChatComposerPanel.tsx",
+      "file": "src/components/mate/MateChatComposerPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[44px]",
       "count": 2,
@@ -13622,7 +13622,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateChatComposerPanel.tsx",
+      "file": "src/components/mate/MateChatComposerPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[12px]",
       "count": 1,
@@ -13632,7 +13632,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatComposerPanel.tsx",
+      "file": "src/components/mate/MateChatComposerPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "space-y-[4px]",
       "count": 1,
@@ -13642,7 +13642,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatComposerPanel.tsx",
+      "file": "src/components/mate/MateChatComposerPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "pl-[20px]",
       "count": 1,
@@ -13652,7 +13652,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatConversationPanel.tsx",
+      "file": "src/components/mate/MateChatConversationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[12px]",
       "count": 2,
@@ -13662,7 +13662,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateChatConversationPanel.tsx",
+      "file": "src/components/mate/MateChatConversationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "py-[12px]",
       "count": 1,
@@ -13672,7 +13672,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatConversationPanel.tsx",
+      "file": "src/components/mate/MateChatConversationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[8px]",
       "count": 1,
@@ -13682,7 +13682,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatConversationPanel.tsx",
+      "file": "src/components/mate/MateChatConversationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[44px]",
       "count": 2,
@@ -13692,7 +13692,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateChatConversationPanel.tsx",
+      "file": "src/components/mate/MateChatConversationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[44px]",
       "count": 1,
@@ -13702,7 +13702,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatConversationPanel.tsx",
+      "file": "src/components/mate/MateChatConversationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "p-[12px]",
       "count": 1,
@@ -13712,7 +13712,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatConversationPanel.tsx",
+      "file": "src/components/mate/MateChatConversationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[12px]",
       "count": 1,
@@ -13722,7 +13722,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatConversationPanel.tsx",
+      "file": "src/components/mate/MateChatConversationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[8px]",
       "count": 1,
@@ -13732,7 +13732,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatConversationPanel.tsx",
+      "file": "src/components/mate/MateChatConversationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "py-[4px]",
       "count": 1,
@@ -13742,7 +13742,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatConversationPanel.tsx",
+      "file": "src/components/mate/MateChatConversationPanel.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "pr-[8px]",
       "count": 1,
@@ -13752,7 +13752,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatViewRuntime.tsx",
+      "file": "src/components/mate/MateChatViewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "p-[12px]",
       "count": 2,
@@ -13762,7 +13762,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateChatViewRuntime.tsx",
+      "file": "src/components/mate/MateChatViewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[8px]",
       "count": 6,
@@ -13772,7 +13772,7 @@
       "sourceCount": 6
     },
     {
-      "file": "src/components/MateChatViewRuntime.tsx",
+      "file": "src/components/mate/MateChatViewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "p-[6px]",
       "count": 1,
@@ -13782,7 +13782,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatViewRuntime.tsx",
+      "file": "src/components/mate/MateChatViewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[8px]",
       "count": 1,
@@ -13792,7 +13792,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatViewRuntime.tsx",
+      "file": "src/components/mate/MateChatViewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "py-[4px]",
       "count": 1,
@@ -13802,7 +13802,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatViewRuntime.tsx",
+      "file": "src/components/mate/MateChatViewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[12px]",
       "count": 2,
@@ -13812,7 +13812,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateChatViewRuntime.tsx",
+      "file": "src/components/mate/MateChatViewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[12px]",
       "count": 2,
@@ -13822,7 +13822,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/MateChatViewRuntime.tsx",
+      "file": "src/components/mate/MateChatViewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[56px]",
       "count": 1,
@@ -13832,7 +13832,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatViewRuntime.tsx",
+      "file": "src/components/mate/MateChatViewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[56px]",
       "count": 1,
@@ -13842,7 +13842,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateManageApplicationsRuntime.tsx",
+      "file": "src/components/mate/MateManageApplicationsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "minHeight:44px",
       "count": 5,
@@ -13852,7 +13852,7 @@
       "sourceCount": 5
     },
     {
-      "file": "src/components/MatePartyCard.tsx",
+      "file": "src/components/mate/MatePartyCard.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[44px]",
       "count": 1,
@@ -13862,7 +13862,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MatePartyCard.tsx",
+      "file": "src/components/mate/MatePartyCard.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[44px]",
       "count": 1,
@@ -13872,7 +13872,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MatePartyCard.tsx",
+      "file": "src/components/mate/MatePartyCard.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[8px]",
       "count": 2,
@@ -13882,7 +13882,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/CheerMobileBottomNav.tsx",
+      "file": "src/components/cheer/CheerMobileBottomNav.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "-mt-[20px]",
       "count": 1,
@@ -13892,7 +13892,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/CheerMobileBottomNav.tsx",
+      "file": "src/components/cheer/CheerMobileBottomNav.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "-mt-[24px]",
       "count": 1,
@@ -13902,7 +13902,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/HomeRuntime.tsx",
+      "file": "src/components/home/HomeRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[16px]",
       "count": 1,
@@ -13912,7 +13912,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/HomeRuntime.tsx",
+      "file": "src/components/home/HomeRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "py-[12px]",
       "count": 1,
@@ -13922,7 +13922,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/HomeRuntime.tsx",
+      "file": "src/components/home/HomeRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[16px]",
       "count": 1,
@@ -13932,7 +13932,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/HomeRuntime.tsx",
+      "file": "src/components/home/HomeRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[24px]",
       "count": 1,
@@ -13942,7 +13942,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/HomeRuntime.tsx",
+      "file": "src/components/home/HomeRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "py-[16px]",
       "count": 1,
@@ -13962,7 +13962,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonHomeNewsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeNewsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "p-[16px]",
       "count": 2,
@@ -13972,7 +13972,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/OffSeasonHomeNewsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeNewsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[16px]",
       "count": 2,
@@ -13982,7 +13982,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/OffSeasonHomeNewsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeNewsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "h-[48px]",
       "count": 2,
@@ -13992,7 +13992,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/OffSeasonHomeNewsRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomeNewsRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[48px]",
       "count": 2,
@@ -14002,7 +14002,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/OffSeasonHomePrimaryRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomePrimaryRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "space-y-[16px]",
       "count": 1,
@@ -14012,7 +14012,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonHomePrimaryRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomePrimaryRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[16px]",
       "count": 2,
@@ -14022,7 +14022,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/OffSeasonHomePrimaryRuntime.tsx",
+      "file": "src/components/offseason/OffSeasonHomePrimaryRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "py-[16px]",
       "count": 2,
@@ -14032,7 +14032,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/CheerDetailArticleRuntime.tsx",
+      "file": "src/components/cheer/CheerDetailArticleRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[16px]",
       "count": 2,
@@ -14042,7 +14042,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/CheerDetailContent.tsx",
+      "file": "src/components/cheer/CheerDetailContent.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[16px]",
       "count": 1,
@@ -14052,7 +14052,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/MateChatViewRuntime.tsx",
+      "file": "src/components/mate/MateChatViewRuntime.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "-ml-[8px]",
       "count": 1,
@@ -14072,7 +14072,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonList.tsx",
+      "file": "src/components/offseason/OffSeasonList.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[16px]",
       "count": 2,
@@ -14082,7 +14082,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/OffSeasonList.tsx",
+      "file": "src/components/offseason/OffSeasonList.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "gap-[12px]",
       "count": 1,
@@ -14092,7 +14092,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonList.tsx",
+      "file": "src/components/offseason/OffSeasonList.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "p-[12px]",
       "count": 1,
@@ -14102,7 +14102,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/OffSeasonListPage.tsx",
+      "file": "src/pages/OffSeasonListPage.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[16px]",
       "count": 2,
@@ -14112,7 +14112,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/Navbar.tsx",
+      "file": "src/components/layout/Navbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "pt-[7.4375px]",
       "count": 2,
@@ -14122,7 +14122,7 @@
       "sourceCount": 2
     },
     {
-      "file": "src/components/PublicNavbar.tsx",
+      "file": "src/components/layout/PublicNavbar.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "pt-[7.4375px]",
       "count": 2,
@@ -14156,7 +14156,7 @@
       "resolution": "DS-1/DS-2 exact-value token reuse; new occurrences are rejected"
     },
     {
-      "file": "src/components/ReviewDialog.tsx",
+      "file": "src/components/common/ReviewDialog.tsx",
       "rule": "unsupported-semantic-color",
       "value": "bg-input-background",
       "disposition": "unresolved",

@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import { Button } from '../ui/button';
 import type { PredictionUserVoteResolutionState } from '../../hooks/predictionHookShared';
 import type { Game, VoteTeam } from '../../types/prediction';

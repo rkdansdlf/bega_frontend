@@ -13,7 +13,7 @@ import {
 
 describe('desktop auth controls metrics', () => {
   it('match the literal widths the auth controls render with', async () => {
-    const source = await readFile(new URL('../PublicNavbarDesktopAuthControls.tsx', import.meta.url), 'utf8');
+    const source = await readFile(new URL('./PublicNavbarDesktopAuthControls.tsx', import.meta.url), 'utf8');
 
     assert.match(source, new RegExp(`authButtonStyle\\(${AUTH_PENDING_BUTTON_EXPANDED_WIDTH}\\)`));
     assert.match(source, new RegExp(`style=\\{authButtonStyle\\(${ADMIN_BUTTON_EXPANDED_WIDTH}\\)\\}`));

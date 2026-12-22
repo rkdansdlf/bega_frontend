@@ -45,7 +45,7 @@ export function OffseasonInsightsPanel({
             <div className="px-1">
                 <h2 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white">현재 필터 요약</h2>
                 <p className="mt-1 text-15 font-semibold text-zinc-500 dark:text-white">
-                    지금 보이는 결과 기준으로 가장 활발한 팀, 구분 비중, 주요 이적을 바로 훑어볼 수 있습니다.
+                    선택한 조건에서 이적이 많은 팀과 주요 이적입니다.
                 </p>
             </div>
 
@@ -57,7 +57,6 @@ export function OffseasonInsightsPanel({
                                 <Building2Icon className="h-5 w-5" />
                             </div>
                             <div>
-                                <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">Active Teams</p>
                                 <p className="text-lg font-black tracking-tight text-zinc-900 dark:text-white">가장 활발한 구단</p>
                             </div>
                         </div>
@@ -68,7 +67,7 @@ export function OffseasonInsightsPanel({
                                     className="flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50/80 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950/70"
                                 >
                                     <div className="flex min-w-0 items-center gap-3">
-                                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-900 text-caption font-black text-white dark:bg-white dark:text-white">
+                                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-900 text-caption font-black text-white dark:bg-white dark:text-zinc-900">
                                             {index + 1}
                                         </span>
                                         <div className="min-w-0">
@@ -88,7 +87,6 @@ export function OffseasonInsightsPanel({
                 <Card className="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
                     <div className="space-y-4 p-5">
                         <div>
-                            <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">Section Mix</p>
                             <p className="text-lg font-black tracking-tight text-zinc-900 dark:text-white">구분별 비중</p>
                         </div>
                         <div className="space-y-3">
@@ -117,7 +115,6 @@ export function OffseasonInsightsPanel({
                                 <NewspaperIcon className="h-5 w-5" />
                             </div>
                             <div>
-                            <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">Headlines</p>
                                 <p className="text-lg font-black tracking-tight text-zinc-900 dark:text-white">지금 볼 만한 이동</p>
                             </div>
                         </div>
@@ -132,7 +129,7 @@ export function OffseasonInsightsPanel({
                                 >
                                     <div className="flex flex-wrap items-center justify-between gap-3">
                                         <div className="min-w-0">
-                                            <p className="break-words text-caption font-black uppercase tracking-[0.18em] text-zinc-500 [overflow-wrap:anywhere] dark:text-zinc-400">
+                                            <p className="break-words text-caption font-bold tabular-nums text-zinc-500 [overflow-wrap:anywhere] dark:text-zinc-400">
                                                 {formatDateLabel(movement.date)}
                                             </p>
                                             <p className="mt-1 break-words text-15 font-black tracking-tight text-zinc-900 [overflow-wrap:anywhere] dark:text-white">

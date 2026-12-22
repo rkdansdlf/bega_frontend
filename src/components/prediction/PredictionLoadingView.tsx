@@ -23,7 +23,7 @@ export default function PredictionLoadingView({ topNotice }: PredictionLoadingVi
             <PredictionBaseballIcon className="h-14 w-14 animate-spin motion-reduce:animate-none" />
           </div>
           <h3 className="mt-4 text-18 font-extrabold tracking-normal text-slate-950 dark:text-white">
-            데이터 워밍업 중...
+            경기를 불러오는 중...
           </h3>
           <p className="mt-1 text-13 font-semibold leading-relaxed text-slate-500 dark:text-white/70">
             Tip · 경기 시작 전까지 예측을 변경할 수 있어요.

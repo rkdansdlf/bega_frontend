@@ -3,7 +3,7 @@ name: Frontend Prediction Performance
 on:
   pull_request:
     paths:
-      - "src/components/Prediction.tsx"
+      - "src/components/prediction/Prediction.tsx"
       - "src/components/prediction/**"
       - "src/hooks/usePrediction.ts"
       - "src/hooks/usePrediction*.ts"

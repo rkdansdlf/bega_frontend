@@ -383,7 +383,7 @@ function createPostwriteGateReport() {
     blockers,
     warnings: [],
     nextAction: blockers.length === 0
-      ? 'Run node --import tsx --test --test-concurrency=1 --test-name-pattern "광주|Gwangju" src/components/StadiumGuideRuntimeSeatMaps.test.ts src/components/gwangju/GwangjuSeatMapEditor.test.tsx src/data/gwangjuSeatData.test.ts and npm run build.'
+      ? 'Run node --import tsx --test --test-concurrency=1 --test-name-pattern "광주|Gwangju" src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts src/components/stadiums/gwangju/GwangjuSeatMapEditor.test.tsx src/data/gwangjuSeatData.test.ts and npm run build.'
       : 'Fix postwrite gate blockers before release verification.',
   };
 }

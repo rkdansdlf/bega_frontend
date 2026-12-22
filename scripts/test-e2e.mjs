@@ -75,7 +75,7 @@ let targetUrl = resolvedFrontendTarget?.baseUrl || `http://${defaultHost}:${defa
 const VITE_SOURCE_HEALTH_PROBES = [
   '/src/main.tsx',
   '/src/App.tsx',
-  '/src/components/Home.tsx',
+  '/src/components/home/Home.tsx',
 ];
 
 const hasViteErrorOverlay = (body) => (

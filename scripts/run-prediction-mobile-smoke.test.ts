@@ -8,7 +8,7 @@ const runnerUrl = new URL('./run-prediction-mobile-smoke.mjs', import.meta.url);
 const runnerPath = fileURLToPath(runnerUrl);
 const cypressRunPath = fileURLToPath(new URL('./cypress-run.mjs', import.meta.url));
 const smokeSpecPath = fileURLToPath(new URL('../cypress/e2e/prediction-mobile-smoke.cy.ts', import.meta.url));
-const rankingPredictionPath = fileURLToPath(new URL('../src/components/RankingPrediction.tsx', import.meta.url));
+const rankingPredictionPath = fileURLToPath(new URL('../src/components/prediction/RankingPrediction.tsx', import.meta.url));
 
 test('prediction mobile smoke presets use the repo-local smoke runner', () => {
   const source = qaPresetsSource();

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { chromium, type Browser } from 'playwright';
 import { createServer, type Plugin, type ViteDevServer } from 'vite';
-import { newScaledPage } from '../browserTestTimeouts';
+import { newScaledPage } from '../common/browserTestTimeouts';
 
 const pagePath = '/__seat-map-legend-test.html';
 const entryPath = '/__seat-map-legend-test.tsx';

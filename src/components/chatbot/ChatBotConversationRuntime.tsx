@@ -50,19 +50,19 @@ type RateLimitCopy = {
 
 const TYPING_PHASE_HINTS: Record<TypingPhase, TypingHintGroup[]> = {
   1: [
-    { category: '상황형', weight: 5, texts: ['야구 장면을 정렬하고 있어요. 잠깐만 응답 포인트를 맞추고 있어요.', '핵심 장면을 골라 흐름대로 정리 중이에요.', '요청하신 포인트를 다시 한 번 다듬고 있어요.'] },
-    { category: '신뢰형', weight: 3, texts: ['데이터의 문맥을 정리해 정확한 답변으로 붙들어 넣고 있어요.', '근거 기반 순서로 답안을 정렬하고 있어요.'] },
-    { category: '유머형', weight: 2, texts: ['잠시 타격 준비! 말이 완성될 위치를 잡고 있어요.', '타자처럼 타이밍 맞춰 문장을 준비 중이에요.'] },
+    { category: '상황형', weight: 5, texts: ['질문을 살펴보고 있어요.', '답변에 필요한 내용을 찾고 있어요.', '답변을 준비하고 있어요.'] },
+    { category: '신뢰형', weight: 3, texts: ['관련 기록을 찾아보고 있어요.', '찾은 내용을 정리하고 있어요.'] },
+    { category: '유머형', weight: 2, texts: ['타석에 들어서는 중이에요.', '타이밍을 맞추고 있어요.'] },
   ],
   2: [
-    { category: '상황형', weight: 4, texts: ['요청량이 조금 많아요. 더 정확한 답변으로 정리 중이에요.', '많은 구간을 한 번 더 정렬해 응답 품질을 맞추고 있어요.', '동시 처리량이 높아 확인 과정을 늘리고 있어요.'] },
-    { category: '신뢰형', weight: 4, texts: ['실시간 기록을 재확인해 오차를 줄이고 있어요.', '출처와 수치를 다시 매칭해 정합성을 맞추고 있어요.'] },
-    { category: '유머형', weight: 2, texts: ['투구가 조금 빡빡하네요. 추가 교차검증 중이에요.', '방금 전달한 장면을 한 번 더 리플레이하고 있어요.'] },
+    { category: '상황형', weight: 4, texts: ['답변이 조금 늦어지고 있어요.', '아직 답변을 만들고 있어요.', '조금만 더 기다려 주세요.'] },
+    { category: '신뢰형', weight: 4, texts: ['답변할 내용을 확인하고 있어요.', '답변을 정리하고 있어요.'] },
+    { category: '유머형', weight: 2, texts: ['풀카운트까지 왔네요. 조금만 기다려 주세요.', '생각보다 긴 승부네요.'] },
   ],
   3: [
-    { category: '상황형', weight: 5, texts: ['요청이 누적되어 최종 정리 중이에요. 정확도를 최우선으로 처리하고 있어요.', '남은 집계 라인을 마무리해 최종 답변으로 결합 중이에요.', '응답 품질 검수를 마친 뒤 한 번에 전달 준비 중이에요.'] },
-    { category: '신뢰형', weight: 4, texts: ['최종 교차체크를 진행하고 있습니다. 조금만 더 기다려 주세요.', '데이터 정합성 경로를 재확인해 마무리 중입니다.'] },
-    { category: '유머형', weight: 1, texts: ['야구장 점검 중처럼 마지막 정렬 라운드를 돌고 있어요.'] },
+    { category: '상황형', weight: 5, texts: ['답변이 평소보다 오래 걸리고 있어요.', '아직 처리 중이에요. 조금만 더 기다려 주세요.', '답변이 오면 바로 보여드릴게요.'] },
+    { category: '신뢰형', weight: 4, texts: ['답변을 기다리고 있어요.', '오래 걸려서 죄송해요. 계속 처리하고 있어요.'] },
+    { category: '유머형', weight: 1, texts: ['연장전에 들어갔어요. 조금만 더 기다려 주세요.'] },
   ],
 };
 
@@ -283,24 +283,24 @@ export default function ChatBotConversationRuntime({
 
     if (rateLimitStage === 1) {
       return {
-        main: '전 경기 실시간 스탯을 집계하고 있습니다. 더욱 정확한 답변을 위해 잠시 숫자를 정리할 시간이 필요해요.',
-        guide: `약 ${rateLimitCountdown}초 후에 다시 질문하실 수 있습니다. 작성하신 내용은 그대로 보관 중이에요.`,
+        main: '요청이 많아 지금은 답변할 수 없습니다.',
+        guide: `약 ${rateLimitCountdown}초 후에 다시 질문할 수 있습니다. 작성한 내용은 그대로 남아 있습니다.`,
         buttonBase: '다시 시도',
       };
     }
 
     if (rateLimitStage === 2) {
       return {
-        main: '데이터 정합성을 유지하기 위해 추가 집계가 진행 중입니다.',
-        guide: `안정적인 답변을 위해 ${rateLimitCountdown}초만 더 기다려 주세요. 잠시 후 버튼이 활성화됩니다.`,
-        buttonBase: '데이터 다시 요청',
+        main: '아직 요청이 많아 답변할 수 없습니다.',
+        guide: `${rateLimitCountdown}초 후에 다시 시도할 수 있습니다.`,
+        buttonBase: '다시 시도',
       };
     }
 
     return {
-      main: '현재 데이터 집계 요청이 매우 많아 처리 대기 중입니다.',
-      guide: `시스템을 재정비하는 중입니다. ${rateLimitCountdown}초 후에 다시 시도해 주시거나, 잠시 후에 다시 방문해 주세요.`,
-      buttonBase: '최종 재시도',
+      main: '요청이 계속 많아 답변할 수 없습니다.',
+      guide: `${rateLimitCountdown}초 후에 다시 시도하거나 나중에 다시 질문해 주세요.`,
+      buttonBase: '다시 시도',
     };
   })();
 

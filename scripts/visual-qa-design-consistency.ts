@@ -13,11 +13,11 @@ import {
 const ids = {
   kit: 'src/components/ui/UIKitPreview.tsx#UIKitPreview',
   home: 'src/components/home/HomeSecondaryPanels.tsx#HomeSecondaryPanels',
-  cheer: 'src/components/CheerRuntime.tsx#CheerRuntime',
-  controls: 'src/components/MateListControlsRuntime.tsx#MateListControlsRuntime',
-  row: 'src/components/MatePartyCard.tsx#PartyRow',
-  compact: 'src/components/MatePartyCard.tsx#PartyCompact',
-  tabs: 'src/components/MateStatusTabs.tsx#MateStatusTabs',
+  cheer: 'src/components/cheer/CheerRuntime.tsx#CheerRuntime',
+  controls: 'src/components/mate/MateListControlsRuntime.tsx#MateListControlsRuntime',
+  row: 'src/components/mate/MatePartyCard.tsx#PartyRow',
+  compact: 'src/components/mate/MatePartyCard.tsx#PartyCompact',
+  tabs: 'src/components/mate/MateStatusTabs.tsx#MateStatusTabs',
 };
 const primitives = ['button.tsx#Button', 'plain-button.tsx#Button', 'input.tsx#Input', 'textarea.tsx#Textarea', 'status-badge.tsx#StatusBadge'];
 type MatrixCase = { scenario: AutomaticComponentStateScenario; width: number; zoom: number; phase: string; theme: string };

@@ -1,5 +1,5 @@
-import NotificationPanel from '../NotificationPanel';
-import type { NotificationPanelProps } from '../NotificationPanel';
+import NotificationPanel from './NotificationPanel';
+import type { NotificationPanelProps } from './NotificationPanel';
 
 export type AlertsSectionProps = {
   notificationPanelPropsOverride?: NotificationPanelProps;
