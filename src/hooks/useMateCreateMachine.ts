@@ -288,7 +288,10 @@ export function useMateCreateMachine(): UseMateCreateMachineReturn {
       if (!isViewerQueryScopeCurrent(requestScope)) return;
 
       verificationTokenRef.current = ticketInfo.verificationToken ?? null;
-      updateFormData(getTicketPatch(ticketInfo));
+      updateFormData({
+        ...getTicketPatch(ticketInfo),
+        ticketFile: file,
+      });
       setStep(2);
     } catch (error) {
       if (!isViewerQueryScopeCurrent(requestScope)) return;
