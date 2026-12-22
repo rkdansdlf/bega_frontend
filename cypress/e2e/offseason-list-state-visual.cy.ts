@@ -75,38 +75,54 @@ describe('Offseason list synthetic guest state matrix', () => {
                                 return { text: el.textContent, width: rect.width, height: rect.height, left: rect.left, right: rect.right,
                                     clientWidth: el.clientWidth, scrollWidth: el.scrollWidth, clientHeight: el.clientHeight, scrollHeight: el.scrollHeight, scrollableTable };
                             }).filter(Boolean);
-                            // Hero copy must break only between words. Korean wraps between syllables by default, which
-                            // split "스토/브리그" and "있/게" without overflowing anything, so the bounds check above missed it.
-                            const hero = detail ? null : root.querySelector('h1')?.closest('section');
-                            const heroWords: Array<{ word: string; lines: number }> = [];
-                            if (hero) for (const el of Array.from(hero.querySelectorAll<HTMLElement>('h1,p,span'))) {
-                                if (el.querySelector('h1,p,span') || !el.textContent?.trim()) continue;
-                                const glyphs: Array<{ ch: string; top: number; height: number } | null> = [];
-                                const walker = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-                                for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
-                                    for (let i = 0; i < node.length; i++) {
-                                        if (/\s/.test(node.data[i])) { glyphs.push(null); continue; }
-                                        const range = doc.createRange();
-                                        range.setStart(node, i);
-                                        range.setEnd(node, i + 1);
-                                        const box = range.getClientRects()[0];
-                                        if (box) glyphs.push({ ch: node.data[i], top: box.top, height: box.height });
-                                    }
-                                    glyphs.push(null); // a text node boundary (such as <br>) also ends a word
+                            // Copy must break only between words. Korean wraps between syllables by default, which split
+                            // "스토/브리그" and "있/게" without overflowing anything, so the bounds check above missed it.
+                            // A word may wrap inside itself only when it is wider than its line: that is what
+                            // [overflow-wrap:anywhere] on long names and amounts is for, and it stays allowed,
+                            // unless the line is so narrow that every glyph lands on a line of its own.
+                            type Glyph = { ch: string; top: number; height: number; width: number; line: number };
+                            const words: Array<{ word: string; lines: number; width: number; line: number }> = [];
+                            const lineBox = (node: Node) => {
+                                let el = node.parentElement;
+                                while (el && ['inline', 'contents'].includes(win.getComputedStyle(el).display)) el = el.parentElement;
+                                if (!el) return 0;
+                                const style = win.getComputedStyle(el);
+                                return el.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+                            };
+                            const textWalker = doc.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+                            for (let node = textWalker.nextNode() as Text | null; node; node = textWalker.nextNode() as Text | null) {
+                                const parent = node.parentElement;
+                                if (!parent || !node.data.trim() || win.getComputedStyle(parent).visibility === 'hidden' || !parent.getClientRects().length) continue;
+                                const line = lineBox(node);
+                                const glyphs: Array<Glyph | null> = [];
+                                for (let i = 0; i < node.length; i++) {
+                                    if (/\s/.test(node.data[i])) { glyphs.push(null); continue; }
+                                    const range = doc.createRange();
+                                    range.setStart(node, i);
+                                    range.setEnd(node, i + 1);
+                                    const box = range.getClientRects()[0];
+                                    if (box) glyphs.push({ ch: node.data[i], top: box.top, height: box.height, width: box.width, line });
                                 }
-                                let word: Array<{ ch: string; top: number; height: number }> = [];
+                                let word: Glyph[] = [];
+                                // A text node boundary (an element edge or <br>) also ends a word.
                                 for (const glyph of [...glyphs, null]) {
                                     if (glyph) { word.push(glyph); continue; }
                                     if (word.length) {
+                                        const text = word.map((g) => g.ch).join('');
                                         const lineTops = word.reduce<number[]>((tops, g) => (tops.some((t) => Math.abs(t - g.top) < g.height / 2) ? tops : [...tops, g.top]), []);
-                                        heroWords.push({ word: word.map((g) => g.ch).join(''), lines: lineTops.length });
-                                        if (lineTops.length > 1) issues.push(`${state}: hero word split across lines ${word.map((g) => g.ch).join('')}`);
+                                        const wordWidth = word.reduce((sum, g) => sum + g.width, 0);
+                                        words.push({ word: text, lines: lineTops.length, width: Math.round(wordWidth), line: Math.round(line) });
+                                        // One glyph per line is never an intended wrap, however narrow the line: it is a
+                                        // box squeezed below one word (the desktop "TRADE" badge at 200% text).
+                                        if (lineTops.length > 1 && lineTops.length === word.length) issues.push(`${state}: word stacked one glyph per line ${text} (${Math.round(line)}px line)`);
+                                        else if (lineTops.length > 1 && wordWidth <= line + 0.5) issues.push(`${state}: word split across lines ${text} (${Math.round(wordWidth)}px word, ${Math.round(line)}px line)`);
                                     }
                                     word = [];
                                 }
                             }
-                            if (!detail && !heroWords.some((w) => w.word === '스토브리그')) issues.push(`${state}: hero copy not measured`);
-                            checkpoints.push({ state, documentWidth: doc.documentElement.scrollWidth, copy, heroWords });
+                            // Fail rather than pass vacuously if the walk measured nothing it is known to cover.
+                            if (!words.some((w) => w.word === (detail ? '합성선수가' : '스토브리그'))) issues.push(`${state}: copy words not measured`);
+                            checkpoints.push({ state, documentWidth: doc.documentElement.scrollWidth, copy, splitWords: words.filter((w) => w.lines > 1) });
                             if (!detail) win.scrollTo(0, 0);
                         });
                         cy.screenshot(`offseason-list-${id}-${state}-top`, { capture: 'viewport' });

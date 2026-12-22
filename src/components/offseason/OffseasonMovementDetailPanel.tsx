@@ -201,8 +201,8 @@ export function OffseasonMovementDetailPanel({
             contentTestId="offseason-movement-detail"
             placement={isMobile ? 'bottom' : 'center'}
             className={isMobile
-                ? 'max-h-[90vh] max-w-none !rounded-b-none !rounded-t-32 border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950'
-                : 'max-h-[88vh] max-w-3xl !rounded-32 border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950'
+                ? 'break-keep max-h-[90vh] max-w-none !rounded-b-none !rounded-t-32 border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950'
+                : 'break-keep max-h-[88vh] max-w-3xl !rounded-32 border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950'
             }
             bodyClassName={isMobile
                 ? '!max-h-[calc(90vh-4.5rem)] !overflow-y-auto !px-[16px] !pb-6 !pt-2'
