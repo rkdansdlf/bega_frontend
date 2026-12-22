@@ -291,7 +291,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                                     <br className="sm:hidden" /> 전체 이적 현황
                                 </h1>
                                 <p className="max-w-2xl text-15 font-semibold leading-relaxed text-emerald-100/80 md:text-base">
-                                    검색, 팀 필터, 구분 필터를 한 번에 묶어 원하는 선수 이동을 빠르게 좁혀볼 수 있게 정리했습니다.
+                                    선수 이름, 팀, 이적 유형으로 찾아보세요.
                                 </p>
                             </div>
                             <div className="flex flex-wrap items-center gap-2 text-caption font-semibold text-emerald-100/75">

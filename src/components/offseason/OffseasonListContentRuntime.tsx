@@ -123,7 +123,7 @@ export function OffseasonListContentRuntime({
                     <div className="min-w-0">
                         <h2 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white">이적 타임라인</h2>
                         <p className="mt-1 text-15 font-semibold text-zinc-500 dark:text-white">
-                            {isMobile ? '모바일 카드 보기' : '데스크톱 테이블 보기'}로 현재 필터 결과를 확인하세요.
+                            선택한 조건에 맞는 이적 소식입니다.
                         </p>
                     </div>
                     {!isMobile && (
@@ -153,7 +153,7 @@ export function OffseasonListContentRuntime({
                                     현재 조건에 맞는 이적 {filteredList.length}건
                                 </p>
                                 <p className="break-words text-caption font-semibold text-zinc-500 [overflow-wrap:anywhere] dark:text-white">
-                                    선수, 팀, 계약 내용을 같은 구조로 보여주도록 목록을 정리했습니다.
+                                    선수를 누르면 계약 내용과 출처를 볼 수 있습니다.
                                 </p>
                             </div>
                             {bigOnly && (
