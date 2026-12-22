@@ -23,7 +23,7 @@ import { useTheme } from '../hooks/useTheme';
 import ThemeToggleButton from './ThemeToggleButton';
 import NavbarNotificationControls from './NavbarNotificationControls';
 import PublicNavbarDesktopAuthControls from './PublicNavbarDesktopAuthControls';
-import { getDesktopAuthControlsCompactSavings } from './navbarAuthControlsMetrics';
+import { getDesktopAuthControlsCompactSavings } from './layout/navbarAuthControlsMetrics';
 
 import { useAnimatedPresence } from '../hooks/useAnimatedPresence';
 import { useBodyScrollLock } from '../hooks/useBodyScrollLock';

@@ -9,7 +9,7 @@ import {
 } from './icons/NavbarIcons';
 import { Button } from './ui/button';
 import { ProfileAvatar } from './ui/ProfileAvatar';
-import { COMPACT_AUTH_BUTTON_SIZE } from './navbarAuthControlsMetrics';
+import { COMPACT_AUTH_BUTTON_SIZE } from './layout/navbarAuthControlsMetrics';
 
 interface PublicNavbarDesktopAuthControlsProps {
   isAuthBootstrapPending?: boolean;

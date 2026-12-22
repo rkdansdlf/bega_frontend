@@ -11,7 +11,7 @@ import NavbarNotificationControls from './NavbarNotificationControls';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useNavbarNavCrowding } from '../hooks/useNavbarNavCrowding';
 import { mergeNavbarCompactProgress, useNavbarViewportCompactProgress } from '../hooks/useNavbarViewportCompactProgress';
-import { getDesktopAuthControlsCompactSavings } from './navbarAuthControlsMetrics';
+import { getDesktopAuthControlsCompactSavings } from './layout/navbarAuthControlsMetrics';
 import { isAdminRole } from '../store/authStore';
 import { publicNavbarNavItems, type PublicNavbarNavItemId } from './publicNavbarNavItems';
 import {

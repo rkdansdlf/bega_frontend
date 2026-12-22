@@ -1,5 +1,5 @@
 // Fixed px widths of the desktop auth controls in PublicNavbarDesktopAuthControls. They live here, not
-// in that (lazily loaded) module, so both navbars can read them without pulling it into their chunk.
+// in that (lazily loaded) module (../PublicNavbarDesktopAuthControls.tsx), so both navbars can read them without pulling it into their chunk.
 // Keep them in step with the literal widths passed to the buttons there (ResponsiveTextScaleContract
 // pins those literals).
 export const COMPACT_AUTH_BUTTON_SIZE = 40;
