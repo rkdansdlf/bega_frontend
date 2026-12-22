@@ -28,7 +28,7 @@ export function OffseasonSectionPill({
   return (
     <OffseasonPill
       className={joinClassNames(
-        'px-3 py-1 text-caption font-black uppercase tracking-wide',
+        'px-3 py-1 text-caption font-black',
         getSectionColor(section),
         className,
       )}
