@@ -1019,7 +1019,7 @@ const runChangeGuard = async () => {
   ];
 
   const WATCH_DIRECTORIES = [
-    'src/components/daejeon',
+    'src/components/stadiums/daejeon',
     'src/components/stadium/daejeon',
     'src/components/stadium',
     'scripts',
@@ -1112,7 +1112,7 @@ const runChangeGuard = async () => {
     assertGuard(report.coordinateChangeImpactSummary?.counts?.missingImpact === 0, 'release gate coordinateChangeImpactSummary missingImpact must be 0');
 
     const expectedCommands = [
-      'node --import tsx --test --test-concurrency=1 --test-name-pattern=대전 src/data/daejeonSeatData.test.ts src/components/StadiumGuideRuntimeSeatMaps.test.ts',
+      'node --import tsx --test --test-concurrency=1 --test-name-pattern=대전 src/data/daejeonSeatData.test.ts src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts',
       'node scripts/stadium-seatmap-ops.mjs daejeon evidence',
       'node scripts/stadium-seatmap-ops.mjs daejeon visual-diff',
       'node scripts/stadium-seatmap-ops.mjs daejeon geometry-diff',
@@ -3590,7 +3590,7 @@ const runReleaseGate = async () => {
         '--test-concurrency=1',
         '--test-name-pattern=대전',
         'src/data/daejeonSeatData.test.ts',
-        'src/components/StadiumGuideRuntimeSeatMaps.test.ts',
+        'src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts',
       ],
     },
     {

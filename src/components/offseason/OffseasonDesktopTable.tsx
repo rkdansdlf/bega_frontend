@@ -1,6 +1,6 @@
 import { ArrowUpDownIcon } from '../icons/OffseasonIcons';
 import { getTeamKoreanName } from '../../utils/teamNames';
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import { OffseasonMovement, SORT_OPTIONS, SortOrder } from './offseasonListTypes';
 import { OffseasonPill, OffseasonSectionPill } from './offseasonUi';

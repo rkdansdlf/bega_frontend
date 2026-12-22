@@ -1,4 +1,4 @@
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 
 export interface TeamRankRowTeam {
   rank: number;

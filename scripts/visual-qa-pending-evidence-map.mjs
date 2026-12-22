@@ -24,7 +24,7 @@ const ROUTE_FLOW_EXPECTED_CASES = new Set(
 
 const EVIDENCE_CANDIDATES = [
   {
-    pendingId: 'src/components/AppRoutes.tsx#Home',
+    pendingId: 'src/pages/AppRoutes.tsx#Home',
     route: '/home',
     evidenceKind: 'real-home-flow',
     flowGroups: ['home'],
@@ -32,35 +32,35 @@ const EVIDENCE_CANDIDATES = [
     note: 'The route-flow asserts fixture-backed home content, a primary action, and next-date navigation on the real /home route.',
   },
   {
-    pendingId: 'src/components/AppRoutes.tsx#MyPage',
+    pendingId: 'src/pages/AppRoutes.tsx#MyPage',
     route: '/mypage',
     evidenceKind: 'route-with-child-flows',
     flowGroups: ['mypage'],
     note: 'The protected route reaches the real MyPage runtime and then exercises the stats and ticket-dialog flows.',
   },
   {
-    pendingId: 'src/components/MyPageRuntime.tsx#TicketUploadModal',
+    pendingId: 'src/components/mypage/MyPageRuntime.tsx#TicketUploadModal',
     route: '/mypage',
     evidenceKind: 'real-ticket-modal-flow',
     flow: 'dialog',
     note: 'The route-flow opens the actual ticket upload modal, focuses cancel, and closes it with Escape.',
   },
   {
-    pendingId: 'src/components/AppRoutes.tsx#StadiumGuide',
+    pendingId: 'src/pages/AppRoutes.tsx#StadiumGuide',
     route: '/stadium',
     evidenceKind: 'real-route-flow',
     flowGroups: ['stadium'],
     note: 'The public stadium route reaches the real seat-map surface and focuses the guide selector.',
   },
   {
-    pendingId: 'src/components/StadiumGuide.tsx#StadiumGuide',
+    pendingId: 'src/components/stadium/StadiumGuide.tsx#StadiumGuide',
     route: '/stadium',
     evidenceKind: 'real-route-flow',
     flow: 'normal',
     note: 'The real StadiumGuide surface is observed through the seat-map focus flow.',
   },
   {
-    pendingId: 'src/components/StadiumGuide.tsx#StadiumGuideRuntime',
+    pendingId: 'src/components/stadium/StadiumGuide.tsx#StadiumGuideRuntime',
     route: '/stadium',
     evidenceKind: 'real-route-flow',
     flow: 'normal',

@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import AppBrowserShell from './components/AppBrowserShell';
+import AppBrowserShell from './components/layout/AppBrowserShell';
 import ErrorBoundary from './components/common/ErrorBoundary';
 
 const ChaosRenderProbe = import.meta.env.DEV

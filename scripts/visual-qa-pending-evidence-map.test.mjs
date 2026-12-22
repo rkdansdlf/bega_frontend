@@ -12,9 +12,9 @@ test('maps real route-flow evidence without promoting pending entries', () => {
     classification: {
       entries: [
         {
-          id: 'src/components/MyPageRuntime.tsx#TicketUploadModal',
+          id: 'src/components/mypage/MyPageRuntime.tsx#TicketUploadModal',
           reason: 'hosted-parent-or-route-resolution-required',
-          source: { path: 'src/components/MyPageRuntime.tsx', symbol: 'TicketUploadModal' },
+          source: { path: 'src/components/mypage/MyPageRuntime.tsx', symbol: 'TicketUploadModal' },
         },
       ],
     },
@@ -35,7 +35,7 @@ test('maps real route-flow evidence without promoting pending entries', () => {
               focusPartiallyObscured: [],
               myPageEvidence: {
                 source: {
-                  source: 'src/components/MyPageRuntime.tsx',
+                  source: 'src/components/mypage/MyPageRuntime.tsx',
                   symbol: 'MyPageRuntime',
                   route: '/mypage',
                 },
@@ -65,9 +65,9 @@ test('preserves multiple source identities and assertion IDs for a shared route 
   const links = buildPendingEvidenceMap({
     classification: {
       entries: [{
-        id: 'src/components/AppRoutes.tsx#StadiumGuide',
+        id: 'src/pages/AppRoutes.tsx#StadiumGuide',
         reason: 'hosted-route-evidence-required',
-        source: { path: 'src/components/AppRoutes.tsx', symbol: 'StadiumGuide' },
+        source: { path: 'src/pages/AppRoutes.tsx', symbol: 'StadiumGuide' },
       }],
     },
     routeFlow: {
@@ -86,8 +86,8 @@ test('preserves multiple source identities and assertion IDs for a shared route 
               focusPartiallyObscured: [],
               stadiumEvidence: {
                 sourceIdentities: [
-                  { source: 'src/components/AppRoutes.tsx', symbol: 'StadiumGuide' },
-                  { source: 'src/components/StadiumGuide.tsx', symbol: 'StadiumGuideRuntime' },
+                  { source: 'src/pages/AppRoutes.tsx', symbol: 'StadiumGuide' },
+                  { source: 'src/components/stadium/StadiumGuide.tsx', symbol: 'StadiumGuideRuntime' },
                 ],
               },
               stadiumAssertionIds: ['stadium-seat-map-missing'],
@@ -101,17 +101,17 @@ test('preserves multiple source identities and assertion IDs for a shared route 
   });
   assert.equal(links.length, 1);
   assert.deepEqual(links[0].evidence[0].sourceIdentities, [
-    { source: 'src/components/AppRoutes.tsx', symbol: 'StadiumGuide' },
-    { source: 'src/components/StadiumGuide.tsx', symbol: 'StadiumGuideRuntime' },
+    { source: 'src/pages/AppRoutes.tsx', symbol: 'StadiumGuide' },
+    { source: 'src/components/stadium/StadiumGuide.tsx', symbol: 'StadiumGuideRuntime' },
   ]);
   assert.deepEqual(links[0].evidence[0].assertionIds, ['stadium-seat-map-missing']);
 });
 
 const homeClassification = {
   entries: [{
-    id: 'src/components/AppRoutes.tsx#Home',
+    id: 'src/pages/AppRoutes.tsx#Home',
     reason: 'hosted-route-evidence-required',
-    source: { path: 'src/components/AppRoutes.tsx', symbol: 'Home' },
+    source: { path: 'src/pages/AppRoutes.tsx', symbol: 'Home' },
   }],
 };
 
@@ -129,7 +129,7 @@ const homeResult = (overrides = {}) => ({
         focusObscured: [],
         focusPartiallyObscured: [],
         homeEvidence: {
-          source: { source: 'src/components/HomeRuntime.tsx', symbol: 'HomeRuntime', route: '/home' },
+          source: { source: 'src/components/home/HomeRuntime.tsx', symbol: 'HomeRuntime', route: '/home' },
         },
         homeAssertionIds: ['home-priority-panel-missing'],
         homeAssertionFailures: [],
@@ -159,8 +159,8 @@ test('rejects evidence with missing assertions, wrong scope, browser, or phase',
 test('rejects evidence whose embedded source or validator hashes do not match the current context', () => {
   const routeFlowResult = homeResult({
     evidenceManifest: [{
-      contractComponentIds: ['src/components/AppRoutes.tsx#Home'],
-      sources: [{ source: 'src/components/HomeRuntime.tsx', sourceSnapshotSha256: '1'.repeat(64) }],
+      contractComponentIds: ['src/pages/AppRoutes.tsx#Home'],
+      sources: [{ source: 'src/components/home/HomeRuntime.tsx', sourceSnapshotSha256: '1'.repeat(64) }],
       validator: 'homeAssertions',
       validatorScriptSha256: '2'.repeat(64),
       fixtureRegistrySha256: '3'.repeat(64),
@@ -179,7 +179,7 @@ test('rejects evidence whose embedded source or validator hashes do not match th
       evidenceContext: {
         validatorScriptSha256: '4'.repeat(64),
         fixtureRegistrySha256: '5'.repeat(64),
-        sourceSnapshots: { 'src/components/HomeRuntime.tsx': '6'.repeat(64) },
+        sourceSnapshots: { 'src/components/home/HomeRuntime.tsx': '6'.repeat(64) },
       },
     }),
     [],
@@ -205,8 +205,8 @@ test('requires route-flow output when an active candidate exists', () => {
 test('does not treat malformed route-flow references as valid evidence', () => {
   const baseResult = homeResult({
     evidenceManifest: [{
-      contractComponentIds: ['src/components/AppRoutes.tsx#Home'],
-      sources: [{ source: 'src/components/HomeRuntime.tsx', sourceSnapshotSha256: '1'.repeat(64) }],
+      contractComponentIds: ['src/pages/AppRoutes.tsx#Home'],
+      sources: [{ source: 'src/components/home/HomeRuntime.tsx', sourceSnapshotSha256: '1'.repeat(64) }],
       validator: 'homeAssertions',
       validatorScriptSha256: '2'.repeat(64),
       fixtureRegistrySha256: '3'.repeat(64),
@@ -222,7 +222,7 @@ test('does not treat malformed route-flow references as valid evidence', () => {
   const context = {
     validatorScriptSha256: '2'.repeat(64),
     fixtureRegistrySha256: '3'.repeat(64),
-    sourceSnapshots: { 'src/components/HomeRuntime.tsx': '1'.repeat(64) },
+    sourceSnapshots: { 'src/components/home/HomeRuntime.tsx': '1'.repeat(64) },
   };
   assert.deepEqual(validateRouteFlowReference({
     routeFlow: { results: [baseResult] },
@@ -250,15 +250,15 @@ test('accepts the required mobile matrix when additional supported desktop cases
   const context = {
     validatorScriptSha256: '2'.repeat(64),
     fixtureRegistrySha256: '3'.repeat(64),
-    sourceSnapshots: { 'src/components/HomeRuntime.tsx': '1'.repeat(64) },
+    sourceSnapshots: { 'src/components/home/HomeRuntime.tsx': '1'.repeat(64) },
   };
   const resultFor = (browser, width, zoom) => homeResult({
     browser,
     width,
     zoom,
     evidenceManifest: [{
-      contractComponentIds: ['src/components/AppRoutes.tsx#Home'],
-      sources: [{ source: 'src/components/HomeRuntime.tsx', sourceSnapshotSha256: '1'.repeat(64) }],
+      contractComponentIds: ['src/pages/AppRoutes.tsx#Home'],
+      sources: [{ source: 'src/components/home/HomeRuntime.tsx', sourceSnapshotSha256: '1'.repeat(64) }],
       validator: 'homeAssertions',
       validatorScriptSha256: '2'.repeat(64),
       fixtureRegistrySha256: '3'.repeat(64),

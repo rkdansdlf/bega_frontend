@@ -161,7 +161,7 @@ test('routes that must be visited logged out are all inside the public list', ()
 });
 
 test('every route in AppRoutes.tsx is either audited or explicitly excluded', () => {
-  const source = readFileSync(new URL('../src/components/AppRoutes.tsx', import.meta.url), 'utf8');
+  const source = readFileSync(new URL('../src/pages/AppRoutes.tsx', import.meta.url), 'utf8');
   const declared = [...source.matchAll(/path="([^"]+)"/g)].map((m) => m[1]);
 
   // Developer-only internal tools stay out of the user-facing route matrix.

@@ -10,7 +10,7 @@ const indexCssSource = readFileSync(new URL('../src/index.css', import.meta.url)
 const viteConfigSource = readFileSync(new URL('../vite.config.ts', import.meta.url), 'utf8');
 const bundleGuardSource = readFileSync(new URL('./bundle-guard.mjs', import.meta.url), 'utf8');
 const mainEntrySource = readFileSync(new URL('../src/main.tsx', import.meta.url), 'utf8');
-const landingSource = readFileSync(new URL('../src/components/Landing.tsx', import.meta.url), 'utf8');
+const landingSource = readFileSync(new URL('../src/components/landing/Landing.tsx', import.meta.url), 'utf8');
 const landingAssetsSource = readFileSync(new URL('../src/components/landing/landingAssets.ts', import.meta.url), 'utf8');
 const landingClosingSource = readFileSync(new URL('../src/components/landing/LandingClosing.tsx', import.meta.url), 'utf8');
 const landingPhonePreviewSource = readFileSync(new URL('../src/components/landing/LandingPhonePreview.tsx', import.meta.url), 'utf8');
@@ -33,7 +33,7 @@ const readLandingComponentTree = (directoryUrl: URL): Array<{ file: string; sour
   })
 );
 const landingComponentTreeSources = [
-  { file: new URL('../src/components/Landing.tsx', import.meta.url).pathname, source: landingSource },
+  { file: new URL('../src/components/landing/Landing.tsx', import.meta.url).pathname, source: landingSource },
   ...readLandingComponentTree(new URL('../src/components/landing/', import.meta.url)),
 ];
 const coreWebVitalsTelemetrySource = readFileSync(new URL('../src/utils/coreWebVitalsTelemetry.ts', import.meta.url), 'utf8');
@@ -46,19 +46,19 @@ const predictionRuntimeSource = readFileSync(
   new URL('../src/components/prediction/PredictionRuntime.tsx', import.meta.url),
   'utf8',
 );
-const appRoutesSource = readFileSync(new URL('../src/components/AppRoutes.tsx', import.meta.url), 'utf8');
-const rootEntryRouteSource = readFileSync(new URL('../src/components/RootEntryRoute.tsx', import.meta.url), 'utf8');
-const rootEntryRouteAuthAwareSource = readFileSync(new URL('../src/components/RootEntryRouteAuthAware.tsx', import.meta.url), 'utf8');
-const layoutSource = readFileSync(new URL('../src/components/Layout.tsx', import.meta.url), 'utf8');
-const authenticatedLayoutChromeSource = readFileSync(new URL('../src/components/AuthenticatedLayoutChrome.tsx', import.meta.url), 'utf8');
-const authenticatedLayoutToasterSource = readFileSync(new URL('../src/components/AuthenticatedLayoutToaster.tsx', import.meta.url), 'utf8');
-const authenticatedNotificationSocketBridgeSource = readFileSync(new URL('../src/components/AuthenticatedNotificationSocketBridge.tsx', import.meta.url), 'utf8');
-const authBootstrapGateSource = readFileSync(new URL('../src/components/AuthBootstrapGate.tsx', import.meta.url), 'utf8');
-const appShellRuntimeSource = readFileSync(new URL('../src/components/AppShellRuntime.tsx', import.meta.url), 'utf8');
+const appRoutesSource = readFileSync(new URL('../src/pages/AppRoutes.tsx', import.meta.url), 'utf8');
+const rootEntryRouteSource = readFileSync(new URL('../src/pages/RootEntryRoute.tsx', import.meta.url), 'utf8');
+const rootEntryRouteAuthAwareSource = readFileSync(new URL('../src/pages/RootEntryRouteAuthAware.tsx', import.meta.url), 'utf8');
+const layoutSource = readFileSync(new URL('../src/components/layout/Layout.tsx', import.meta.url), 'utf8');
+const authenticatedLayoutChromeSource = readFileSync(new URL('../src/components/layout/AuthenticatedLayoutChrome.tsx', import.meta.url), 'utf8');
+const authenticatedLayoutToasterSource = readFileSync(new URL('../src/components/layout/AuthenticatedLayoutToaster.tsx', import.meta.url), 'utf8');
+const authenticatedNotificationSocketBridgeSource = readFileSync(new URL('../src/components/layout/AuthenticatedNotificationSocketBridge.tsx', import.meta.url), 'utf8');
+const authBootstrapGateSource = readFileSync(new URL('../src/components/auth/AuthBootstrapGate.tsx', import.meta.url), 'utf8');
+const appShellRuntimeSource = readFileSync(new URL('../src/components/layout/AppShellRuntime.tsx', import.meta.url), 'utf8');
 const homeApiSource = readFileSync(new URL('../src/api/home.ts', import.meta.url), 'utf8');
 const homeCoreApiSource = readFileSync(new URL('../src/api/homeCore.ts', import.meta.url), 'utf8');
-const homeRuntimeSource = readFileSync(new URL('../src/components/HomeRuntime.tsx', import.meta.url), 'utf8');
-const homeSource = readFileSync(new URL('../src/components/Home.tsx', import.meta.url), 'utf8');
+const homeRuntimeSource = readFileSync(new URL('../src/components/home/HomeRuntime.tsx', import.meta.url), 'utf8');
+const homeSource = readFileSync(new URL('../src/components/home/Home.tsx', import.meta.url), 'utf8');
 const homeTypesSource = readFileSync(new URL('../src/types/home.ts', import.meta.url), 'utf8');
 const homeRouteStateSource = readFileSync(new URL('../src/utils/homeRouteState.ts', import.meta.url), 'utf8');
 const homeGameGroupingSource = readFileSync(new URL('../src/utils/homeGameGrouping.ts', import.meta.url), 'utf8');
@@ -75,16 +75,16 @@ const homeMatchPanelErrorStateSource = readFileSync(new URL('../src/components/h
 const homeScheduledMatchPanelSource = readFileSync(new URL('../src/components/home/HomeScheduledMatchPanel.tsx', import.meta.url), 'utf8');
 const homeGameCardSource = readFileSync(new URL('../src/components/home/HomeGameCard.tsx', import.meta.url), 'utf8');
 const gameCardSkeletonSource = readFileSync(new URL('../src/components/home/GameCardSkeleton.tsx', import.meta.url), 'utf8');
-const navbarSource = readFileSync(new URL('../src/components/Navbar.tsx', import.meta.url), 'utf8');
-const publicNavbarSource = readFileSync(new URL('../src/components/PublicNavbar.tsx', import.meta.url), 'utf8');
-const publicNavbarDmUnreadBadgeSource = readFileSync(new URL('../src/components/PublicNavbarDmUnreadBadge.tsx', import.meta.url), 'utf8');
-const cheerMobileBottomNavSource = readFileSync(new URL('../src/components/CheerMobileBottomNav.tsx', import.meta.url), 'utf8');
-const mobilePageActionsSource = readFileSync(new URL('../src/components/MobilePageActions.tsx', import.meta.url), 'utf8');
-const cheerRuntimeSource = readFileSync(new URL('../src/components/CheerRuntime.tsx', import.meta.url), 'utf8');
-const cheerFeedRuntimeContentSource = readFileSync(new URL('../src/components/CheerFeedRuntimeContent.tsx', import.meta.url), 'utf8');
-const cheerSidebarPanelsSource = readFileSync(new URL('../src/components/CheerSidebarPanels.tsx', import.meta.url), 'utf8');
-const matePageSource = readFileSync(new URL('../src/components/MatePage.tsx', import.meta.url), 'utf8');
-const appQueryProviderSource = readFileSync(new URL('../src/components/AppQueryProvider.tsx', import.meta.url), 'utf8');
+const navbarSource = readFileSync(new URL('../src/components/layout/Navbar.tsx', import.meta.url), 'utf8');
+const publicNavbarSource = readFileSync(new URL('../src/components/layout/PublicNavbar.tsx', import.meta.url), 'utf8');
+const publicNavbarDmUnreadBadgeSource = readFileSync(new URL('../src/components/layout/PublicNavbarDmUnreadBadge.tsx', import.meta.url), 'utf8');
+const cheerMobileBottomNavSource = readFileSync(new URL('../src/components/cheer/CheerMobileBottomNav.tsx', import.meta.url), 'utf8');
+const mobilePageActionsSource = readFileSync(new URL('../src/components/layout/MobilePageActions.tsx', import.meta.url), 'utf8');
+const cheerRuntimeSource = readFileSync(new URL('../src/components/cheer/CheerRuntime.tsx', import.meta.url), 'utf8');
+const cheerFeedRuntimeContentSource = readFileSync(new URL('../src/components/cheer/CheerFeedRuntimeContent.tsx', import.meta.url), 'utf8');
+const cheerSidebarPanelsSource = readFileSync(new URL('../src/components/cheer/CheerSidebarPanels.tsx', import.meta.url), 'utf8');
+const matePageSource = readFileSync(new URL('../src/pages/MatePage.tsx', import.meta.url), 'utf8');
+const appQueryProviderSource = readFileSync(new URL('../src/components/layout/AppQueryProvider.tsx', import.meta.url), 'utf8');
 const uiButtonSource = readFileSync(new URL('../src/components/ui/button.tsx', import.meta.url), 'utf8');
 const uiInputSource = readFileSync(new URL('../src/components/ui/input.tsx', import.meta.url), 'utf8');
 const uiTextareaSource = readFileSync(new URL('../src/components/ui/textarea.tsx', import.meta.url), 'utf8');
@@ -93,10 +93,10 @@ const uiPlainButtonSource = readFileSync(new URL('../src/components/ui/plain-but
 const tailwindConfigSource = readFileSync(new URL('../tailwind.config.js', import.meta.url), 'utf8');
 const dialogShadowSources = [
   '../src/components/ui/plain-dialog.tsx',
-  '../src/components/ReviewDialog.tsx',
+  '../src/components/common/ReviewDialog.tsx',
   '../src/components/home/HomeSecondaryPanels.tsx',
-  '../src/components/MateCreateConfirmDialog.tsx',
-  '../src/components/VerificationRequiredDialog.tsx',
+  '../src/components/mate/MateCreateConfirmDialog.tsx',
+  '../src/components/common/VerificationRequiredDialog.tsx',
   '../src/components/profile/UserListModal.tsx',
   '../src/components/profile/UserProfileModal.tsx',
   '../src/components/profile/BlockButton.tsx',
@@ -194,7 +194,7 @@ test('keeps the redesigned landing CTA-free, local-asset-only, and lazy below th
     assert.ok(bundleGuardSource.includes(`'${forbiddenImport}'`));
   }
   assert.ok(bundleGuardSource.includes("label: 'Landing static closure avoids screenshot-era assets'"));
-  assert.ok(bundleGuardSource.includes("entrypoints: ['src/components/Landing.tsx']"));
+  assert.ok(bundleGuardSource.includes("entrypoints: ['src/components/landing/Landing.tsx']"));
   assert.ok(bundleGuardSource.includes('findForbiddenManifestClosureReferences('));
 });
 
@@ -242,7 +242,7 @@ test('audits the redesigned landing first load with current assets and lazy clos
   assert.ok(landingFirstLoadAuditSource.includes("page.locator('[data-testid=\"landing-closing\"]')"));
   assert.ok(landingFirstLoadAuditSource.includes("waitForVisibleTestId(page, 'landing-closing-mascot'"));
   assert.ok(landingFirstLoadAuditSource.includes('afterClosingDeferredRequests'));
-  assert.ok(landingFirstLoadAuditSource.includes("key === 'src/components/Landing.tsx'"));
+  assert.ok(landingFirstLoadAuditSource.includes("key === 'src/components/landing/Landing.tsx'"));
   assert.ok(landingFirstLoadAuditSource.includes("entry?.name === 'Landing'"));
   for (const obsoleteContract of [
     'LandingFeaturesRuntime',
@@ -286,10 +286,10 @@ test('reveals the performance prerender shell before delayed React hydration', (
 test('preloads /home route chunks before nested lazy route rendering', () => {
   assert.ok(appRoutesSource.includes("const shouldPreloadInitialHomeRoute = /^\\/home\\/?$/.test(initialPathname);"));
   assert.ok(appRoutesSource.includes('const shouldPreloadInitialPublicLayoutRoute = shouldPreloadInitialHomeRoute || shouldPreloadInitialPredictionRoute || shouldPreloadInitialCheerRoute || shouldPreloadInitialMateRoute;'));
-  assert.ok(appRoutesSource.includes("const initialLayoutModulePromise = shouldPreloadInitialPublicLayoutRoute ? import('./Layout') : null;"));
-  assert.ok(appRoutesSource.includes("const initialHomeModulePromise = shouldPreloadInitialHomeRoute ? import('./Home') : null;"));
-  assert.ok(appRoutesSource.includes("void import('./home/HomeMatchPanel');"));
-  assert.ok(appRoutesSource.includes("lazy(() => initialHomeModulePromise ?? import('./Home'))"));
+  assert.ok(appRoutesSource.includes("const initialLayoutModulePromise = shouldPreloadInitialPublicLayoutRoute ? import('../components/layout/Layout') : null;"));
+  assert.ok(appRoutesSource.includes("const initialHomeModulePromise = shouldPreloadInitialHomeRoute ? import('../components/home/Home') : null;"));
+  assert.ok(appRoutesSource.includes("void import('../components/home/HomeMatchPanel');"));
+  assert.ok(appRoutesSource.includes("lazy(() => initialHomeModulePromise ?? import('../components/home/Home'))"));
   assert.match(
     appRoutesSource,
     /<Route element={<Layout authenticated={false} \/>}>\s*<Route path="\/home" element={<Home \/>} \/>/,
@@ -326,7 +326,7 @@ test('keeps the /prediction shell outside the query provider critical path', () 
   );
   assert.equal(appQueryProviderRouteGroup.includes('<Route path="/prediction" element={<Prediction />} />'), false);
 
-  assert.ok(predictionRuntimeSource.includes("const AppQueryProvider = lazy(() => import('../AppQueryProvider'));"));
+  assert.ok(predictionRuntimeSource.includes("const AppQueryProvider = lazy(() => import('../layout/AppQueryProvider'));"));
   assert.match(
     predictionRuntimeSource,
     /<Suspense fallback={<PredictionLoadingView topNotice={null} \/>}>\s*<AppQueryProvider>[\s\S]*?<\/AppQueryProvider>\s*<\/Suspense>/,
@@ -337,8 +337,8 @@ test('keeps the /prediction shell outside the query provider critical path', () 
   )?.[0];
   assert.ok(predictionFirstLoadGuard);
   assert.ok(predictionFirstLoadGuard.includes("label: '/prediction shell first-load static closure'"));
-  assert.ok(predictionFirstLoadGuard.includes("'src/components/Layout.tsx'"));
-  assert.equal(predictionFirstLoadGuard.includes("'src/components/AppQueryProvider.tsx'"), false);
+  assert.ok(predictionFirstLoadGuard.includes("'src/components/layout/Layout.tsx'"));
+  assert.equal(predictionFirstLoadGuard.includes("'src/components/layout/AppQueryProvider.tsx'"), false);
 });
 
 test('defers /prediction ranking preloads beyond the LCP window', () => {
@@ -362,17 +362,17 @@ test('keeps the /prediction match runtime behind the query provider fallback', (
 test('preloads /cheer route chunks before nested lazy route rendering', () => {
   assert.ok(appRoutesSource.includes("const shouldPreloadInitialCheerRoute = /^\\/cheer(?:\\/write)?\\/?$/.test(initialPathname);"));
   assert.ok(appRoutesSource.includes('const shouldPreloadInitialAppQueryProviderRoute = shouldPreloadInitialCheerRoute;'));
-  assert.ok(appRoutesSource.includes("const initialAppQueryProviderModulePromise = shouldPreloadInitialAppQueryProviderRoute ? import('./AppQueryProvider') : null;"));
-  assert.ok(appRoutesSource.includes("const initialCheerModulePromise = shouldPreloadInitialCheerRoute ? import('./Cheer') : null;"));
+  assert.ok(appRoutesSource.includes("const initialAppQueryProviderModulePromise = shouldPreloadInitialAppQueryProviderRoute ? import('../components/layout/AppQueryProvider') : null;"));
+  assert.ok(appRoutesSource.includes("const initialCheerModulePromise = shouldPreloadInitialCheerRoute ? import('../components/cheer/Cheer') : null;"));
   assert.match(
     appRoutesSource,
-    /if \(shouldPreloadInitialCheerRoute\) \{\s*void import\('\.\/CheerRuntime'\);\s*void import\('\.\/CheerComposerRuntime'\);\s*\}/,
+    /if \(shouldPreloadInitialCheerRoute\) \{\s*void import\('\.\.\/components\/cheer\/CheerRuntime'\);\s*void import\('\.\.\/components\/cheer\/CheerComposerRuntime'\);\s*\}/,
   );
-  assert.equal(appRoutesSource.includes("void import('./CheerFeedRuntimeContent');"), false);
+  assert.equal(appRoutesSource.includes("void import('../components/cheer/CheerFeedRuntimeContent');"), false);
   assert.equal(appRoutesSource.includes('shouldPreloadInitialCheerSidebar'), false);
-  assert.equal(appRoutesSource.includes("void import('./CheerSidebarPanels');"), false);
-  assert.ok(appRoutesSource.includes("const AppQueryProvider = lazy(() => initialAppQueryProviderModulePromise ?? import('./AppQueryProvider'));"));
-  assert.ok(appRoutesSource.includes("const Cheer = lazy(() => initialCheerModulePromise ?? import('./Cheer'));"));
+  assert.equal(appRoutesSource.includes("void import('../components/cheer/CheerSidebarPanels');"), false);
+  assert.ok(appRoutesSource.includes("const AppQueryProvider = lazy(() => initialAppQueryProviderModulePromise ?? import('../components/layout/AppQueryProvider'));"));
+  assert.ok(appRoutesSource.includes("const Cheer = lazy(() => initialCheerModulePromise ?? import('../components/cheer/Cheer'));"));
   assert.match(
     appRoutesSource,
     /<Route path="\/cheer" element={<Cheer \/>} \/>/,
@@ -385,9 +385,9 @@ test('preloads /cheer route chunks before nested lazy route rendering', () => {
     /route: '\/cheer first-load',[\s\S]*?\n\s*},\n/,
   )?.[0];
   assert.ok(cheerFirstLoadGuard);
-  assert.ok(cheerFirstLoadGuard.includes("'src/components/AppQueryProvider.tsx'"));
-  assert.equal(cheerFirstLoadGuard.includes("'src/components/CheerFeedRuntimeContent.tsx'"), false);
-  assert.equal(cheerFirstLoadGuard.includes("'src/components/CheerComposerRuntime.tsx'"), false);
+  assert.ok(cheerFirstLoadGuard.includes("'src/components/layout/AppQueryProvider.tsx'"));
+  assert.equal(cheerFirstLoadGuard.includes("'src/components/cheer/CheerFeedRuntimeContent.tsx'"), false);
+  assert.equal(cheerFirstLoadGuard.includes("'src/components/cheer/CheerComposerRuntime.tsx'"), false);
   assert.ok(cheerFirstLoadGuard.includes('maxJsGzipBytes: 155_000'));
 });
 
@@ -425,7 +425,7 @@ test('preloads /mate public route shells in parallel', () => {
 });
 
 test('loads React Query only for the authenticated /mate runtime', () => {
-  assert.ok(matePageSource.includes("const AppQueryProvider = lazy(() => import('./AppQueryProvider'));"));
+  assert.ok(matePageSource.includes("const AppQueryProvider = lazy(() => import('../components/layout/AppQueryProvider'));"));
   assert.match(
     matePageSource,
     /<AppQueryProvider>[\s\S]*?runtimeOverride !== undefined \? runtimeOverride : <MateRuntime \/>[\s\S]*?<\/AppQueryProvider>/,
@@ -442,8 +442,8 @@ test('loads React Query only for the authenticated /mate runtime', () => {
   assert.ok(mateGuestFirstLoadGuard);
   assert.ok(mateGuestFirstLoadGuard.includes("label: '/mate guest first-load static closure'"));
   assert.ok(mateGuestFirstLoadGuard.includes('maxJsGzipBytes: 90_000'));
-  assert.equal(mateGuestFirstLoadGuard.includes("'src/components/AppQueryProvider.tsx'"), false);
-  assert.equal(mateGuestFirstLoadGuard.includes("'src/components/Mate.tsx'"), false);
+  assert.equal(mateGuestFirstLoadGuard.includes("'src/components/layout/AppQueryProvider.tsx'"), false);
+  assert.equal(mateGuestFirstLoadGuard.includes("'src/components/mate/Mate.tsx'"), false);
 });
 
 test('keeps the /mate guest LCP heading on a native font without adding a global utility', () => {
@@ -470,7 +470,7 @@ test('reserves /cheer feed and sidebar space to prevent CLS', () => {
 
 test('defers the below-fold cheer ad slot outside the feed static closure', () => {
   assert.equal(cheerFeedRuntimeContentSource.includes("import AdSlot from './ads/AdSlot';"), false);
-  assert.ok(cheerFeedRuntimeContentSource.includes("const AdSlot = lazy(() => import('./ads/AdSlot'));"));
+  assert.ok(cheerFeedRuntimeContentSource.includes("const AdSlot = lazy(() => import('../ads/AdSlot'));"));
   assert.ok(cheerFeedRuntimeContentSource.includes('<Suspense fallback={null}>'));
 });
 
@@ -498,10 +498,10 @@ test('groups tiny /home first-load helpers to reduce pre-card request fanout', (
 
 test('keeps root landing preload out of the /home first-load path', () => {
   assert.ok(appRoutesSource.includes("import RootEntryRoute from './RootEntryRoute';"));
-  assert.ok(rootEntryRouteSource.includes("const Landing = lazy(() => import('./Landing'));"));
-  assert.ok(rootEntryRouteAuthAwareSource.includes("const Landing = lazy(() => import('./Landing'));"));
-  assert.equal(rootEntryRouteSource.includes("const landingModulePromise = import('./Landing');"), false);
-  assert.equal(rootEntryRouteAuthAwareSource.includes("const landingModulePromise = import('./Landing');"), false);
+  assert.ok(rootEntryRouteSource.includes("const Landing = lazy(() => import('../components/landing/Landing'));"));
+  assert.ok(rootEntryRouteAuthAwareSource.includes("const Landing = lazy(() => import('../components/landing/Landing'));"));
+  assert.equal(rootEntryRouteSource.includes("const landingModulePromise = import('../components/landing/Landing');"), false);
+  assert.equal(rootEntryRouteAuthAwareSource.includes("const landingModulePromise = import('../components/landing/Landing');"), false);
 });
 
 test('defers public home chat chrome outside the first card critical path', () => {
@@ -570,19 +570,19 @@ test('keeps the app critical path free of font requests and defers Pretendard un
 });
 
 test('keeps authenticated layout realtime and toaster internals out of the chrome shell', () => {
-  assert.equal(authenticatedLayoutChromeSource.includes("from '../hooks/useNotificationSocket'"), false);
-  assert.equal(authenticatedLayoutChromeSource.includes("from './ui/sonner'"), false);
-  assert.equal(authenticatedLayoutChromeSource.includes("import ChatBotFloatingButton from './ChatBotFloatingButton';"), false);
+  assert.equal(authenticatedLayoutChromeSource.includes("from '../../hooks/useNotificationSocket'"), false);
+  assert.equal(authenticatedLayoutChromeSource.includes("from '../ui/sonner'"), false);
+  assert.equal(authenticatedLayoutChromeSource.includes("import ChatBotFloatingButton from '../chatbot/ChatBotFloatingButton';"), false);
   assert.ok(authenticatedLayoutChromeSource.includes("const AuthenticatedLayoutToaster = lazy(() => import('./AuthenticatedLayoutToaster'));"));
   assert.ok(authenticatedLayoutChromeSource.includes("const AuthenticatedNotificationSocketBridge = lazy(() => import('./AuthenticatedNotificationSocketBridge'));"));
-  assert.ok(authenticatedLayoutChromeSource.includes("const ChatBotFloatingButton = lazy(() => import('./ChatBotFloatingButton'));"));
+  assert.ok(authenticatedLayoutChromeSource.includes("const ChatBotFloatingButton = lazy(() => import('../chatbot/ChatBotFloatingButton'));"));
   assert.ok(authenticatedLayoutChromeSource.includes('enableAuthenticatedServices = true'));
   assert.ok(authenticatedLayoutChromeSource.includes('const shouldMountToaster = enableAuthenticatedServices || isChatBotRequested;'));
-  assert.ok(authenticatedLayoutToasterSource.includes("import { Toaster } from './ui/sonner';"));
-  assert.ok(authenticatedNotificationSocketBridgeSource.includes("import { useNotificationSocket } from '../hooks/useNotificationSocket';"));
+  assert.ok(authenticatedLayoutToasterSource.includes("import { Toaster } from '../ui/sonner';"));
+  assert.ok(authenticatedNotificationSocketBridgeSource.includes("import { useNotificationSocket } from '../../hooks/useNotificationSocket';"));
   assert.ok(bundleGuardSource.includes('AuthenticatedLayoutChrome manifest avoids eager realtime and toaster internals'));
   assert.ok(bundleGuardSource.includes("'src/hooks/useNotificationSocket.ts'"));
-  assert.ok(bundleGuardSource.includes("'src/components/ChatBotFloatingButton.tsx'"));
+  assert.ok(bundleGuardSource.includes("'src/components/chatbot/ChatBotFloatingButton.tsx'"));
 });
 
 test('defers public navbar DM query runtime outside the navbar shell', () => {
@@ -612,7 +612,7 @@ test('keeps the /home first-card panel on the home-only card implementation', ()
 test('defers home ad slot outside the first-card critical path', () => {
   assert.equal(homeRuntimeSource.includes("import AdSlot from './ads/AdSlot';"), false);
   assert.equal(homeRuntimeSource.includes("const LazyAdSlot = lazy(() => import('./ads/AdSlot'));"), false);
-  assert.ok(homeRuntimeSource.includes("const LazyHomeDeferredSurfaces = lazy(() => import('./home/HomeDeferredSurfaces'));"));
+  assert.ok(homeRuntimeSource.includes("const LazyHomeDeferredSurfaces = lazy(() => import('./HomeDeferredSurfaces'));"));
   assert.ok(homeDeferredSurfacesSource.includes("const LazyAdSlot = lazy(() => import('../ads/AdSlot'));"));
   assert.ok(homeDeferredSurfacesSource.includes('const [shouldMountAdSlot, setShouldMountAdSlot] = useState(false);'));
   assert.ok(homeDeferredSurfacesSource.includes('const HOME_DEFERRED_AD_SLOT_DELAY_MS = 400;'));
@@ -621,8 +621,8 @@ test('defers home ad slot outside the first-card critical path', () => {
 });
 
 test('defers home secondary panels with a real post-card delay before idle work', () => {
-  assert.equal(homeRuntimeSource.includes("const LazyHomeSecondaryPanels = lazy(() => import('./home/HomeSecondaryPanelsContainer'));"), false);
-  assert.ok(homeRuntimeSource.includes("const LazyHomeDeferredSurfaces = lazy(() => import('./home/HomeDeferredSurfaces'));"));
+  assert.equal(homeRuntimeSource.includes("const LazyHomeSecondaryPanels = lazy(() => import('./HomeSecondaryPanelsContainer'));"), false);
+  assert.ok(homeRuntimeSource.includes("const LazyHomeDeferredSurfaces = lazy(() => import('./HomeDeferredSurfaces'));"));
   assert.ok(homeRuntimeSource.includes('const [isHomeFirstCardReady, setIsHomeFirstCardReady] = useState(false);'));
   assert.ok(homeRuntimeSource.includes('setIsHomeFirstCardReady(false);'));
   assert.ok(homeRuntimeSource.includes('setIsHomeFirstCardReady(true);'));
@@ -670,7 +670,7 @@ test('defers home secondary panels with a real post-card delay before idle work'
 test('keeps the home recovery banner eager so network-status UI never waits on a chunk fetch', () => {
   // a71d5450: the banner reports bad network conditions, so it must not need an extra chunk fetch
   // exactly when the network is bad. It stays out of the first-card static path via HomeRuntime itself.
-  assert.ok(homeRuntimeSource.includes("import HomeRecoveryBanner from './home/HomeRecoveryBanner';"));
+  assert.ok(homeRuntimeSource.includes("import HomeRecoveryBanner from './HomeRecoveryBanner';"));
   assert.ok(homeRuntimeSource.includes('<HomeRecoveryBanner'));
   assert.equal(homeRuntimeSource.includes('LazyHomeRecoveryBanner'), false);
   assert.equal(homeRuntimeSource.includes('MANUAL_BASEBALL_DATA_REQUIRED_MESSAGE'), false);
@@ -719,7 +719,7 @@ test('defers home match error UI outside the successful first-card static path',
 
 test('keeps inactive league arrays out of the /home first-card calculation path', () => {
   assert.ok(homeGameGroupingSource.includes('export const summarizeHomeLeagueGames'));
-  assert.ok(homeRuntimeSource.includes("import { groupGamesBySourceDate, summarizeHomeLeagueGames } from '../utils/homeGameGrouping';"));
+  assert.ok(homeRuntimeSource.includes("import { groupGamesBySourceDate, summarizeHomeLeagueGames } from '../../utils/homeGameGrouping';"));
   assert.equal(homeRuntimeSource.includes('partitionGamesByLeague(games)'), false);
   assert.ok(homeRuntimeSource.includes('() => summarizeHomeLeagueGames(games, activeLeagueTab)'));
   assert.ok(homeRuntimeSource.includes('activeStandardGames,'));
@@ -775,14 +775,14 @@ test('defers home live polling runtime outside the first-card critical path', ()
   assert.ok(homeRuntimeSource.includes('startTimeoutId = globalThis.setTimeout(() =>'));
   assert.ok(homeRuntimeSource.includes('timeout: HOME_LIVE_POLLING_IDLE_TIMEOUT_MS'));
   assert.ok(homeRuntimeSource.includes('window.cancelIdleCallback(startIdleCallbackId);'));
-  assert.ok(homeRuntimeSource.includes("import('../utils/liveGame')"));
-  assert.ok(homeRuntimeSource.includes("import('../api/prediction')"));
+  assert.ok(homeRuntimeSource.includes("import('../../utils/liveGame')"));
+  assert.ok(homeRuntimeSource.includes("import('../../api/prediction')"));
   assert.ok(homeRuntimeSource.includes('selectHomeLivePollingGameIds(games, scheduledGames, selectedDateKey)'));
 });
 
 test('defers home load telemetry formatting outside the first-card critical path', () => {
   assert.ok(homeRuntimeSource.includes('const HOME_LOAD_TELEMETRY_IDLE_TIMEOUT_MS = 1800;'));
-  assert.ok(homeRuntimeSource.includes("import('../utils/homeLoadTelemetry')"));
+  assert.ok(homeRuntimeSource.includes("import('../../utils/homeLoadTelemetry')"));
   assert.ok(homeRuntimeSource.includes('requestIdleCallback(loadTelemetry'));
   assert.equal(homeRuntimeSource.includes('homeLoadLogContext'), false);
   assert.equal(homeRuntimeSource.includes("console.info('[HomeLoad]'"), false);
@@ -836,8 +836,8 @@ test('keeps public shell icon bundle out of the /home first-card path', () => {
 });
 
 test('defers home team logos outside the HomeMatchPanel static import path', () => {
-  assert.equal(homeGameCardSource.includes("import TeamLogo from '../TeamLogo';"), false);
-  assert.ok(homeGameCardSource.includes("const LazyTeamLogo = lazy(() => import('../TeamLogo'));"));
+  assert.equal(homeGameCardSource.includes("import TeamLogo from '../common/TeamLogo';"), false);
+  assert.ok(homeGameCardSource.includes("const LazyTeamLogo = lazy(() => import('../common/TeamLogo'));"));
   assert.ok(homeGameCardSource.includes('function HomeTeamLogoFallback'));
   assert.ok(homeGameCardSource.includes('shouldMountTeamLogo = true'));
   assert.ok(homeGameCardSource.includes('if (!shouldMount)'));
@@ -852,7 +852,7 @@ test('defers home team logos outside the HomeMatchPanel static import path', () 
   assert.ok(homeScheduledMatchPanelSource.includes('shouldMountTeamLogos: boolean;'));
   assert.ok(homeScheduledMatchPanelSource.includes('shouldMountTeamLogo={shouldMountTeamLogos}'));
   assert.ok(bundleGuardSource.includes('HomeMatchPanel manifest avoids eager team logo'));
-  assert.ok(bundleGuardSource.includes("'src/components/TeamLogo.tsx', 'TeamLogo-'"));
+  assert.ok(bundleGuardSource.includes("'src/components/common/TeamLogo.tsx', 'TeamLogo-'"));
 });
 
 test('defers home auth runtime and query client outside the first-card static path', () => {
@@ -863,12 +863,12 @@ test('defers home auth runtime and query client outside the first-card static pa
   assert.equal(homeRuntimeSource.includes('getHomeBootstrapQueryOptions'), false);
   assert.equal(homeRuntimeSource.includes('getHomeScopedNavigationQueryOptions'), false);
   assert.equal(homeRuntimeSource.includes('loadHomeQueryClient'), false);
-  assert.equal(homeRuntimeSource.includes("const LazyHomeAuthBridge = lazy(() => import('./home/HomeAuthBridge'));"), false);
+  assert.equal(homeRuntimeSource.includes("const LazyHomeAuthBridge = lazy(() => import('./HomeAuthBridge'));"), false);
   assert.equal(homeRuntimeSource.includes('LazyHomeAuthBridge'), false);
   assert.equal(homeRuntimeSource.includes('shouldMountHomeAuthBridge'), false);
-  assert.equal(homeRuntimeSource.includes("const LazyHomeQueryProvider = lazy(() => import('./home/HomeQueryProvider'));"), false);
+  assert.equal(homeRuntimeSource.includes("const LazyHomeQueryProvider = lazy(() => import('./HomeQueryProvider'));"), false);
   assert.equal(homeRuntimeSource.includes('<LazyHomeQueryProvider>'), false);
-  assert.ok(homeRuntimeSource.includes("const LazyHomeDeferredSurfaces = lazy(() => import('./home/HomeDeferredSurfaces'));"));
+  assert.ok(homeRuntimeSource.includes("const LazyHomeDeferredSurfaces = lazy(() => import('./HomeDeferredSurfaces'));"));
   assert.ok(homeDeferredSurfacesSource.includes("const LazyHomeAuthBridge = lazy(() => import('./HomeAuthBridge'));"));
   assert.ok(homeDeferredSurfacesSource.includes("const LazyHomeQueryProvider = lazy(() => import('./HomeQueryProvider'));"));
   assert.ok(homeDeferredSurfacesSource.includes('<LazyHomeQueryProvider>'));
@@ -888,16 +888,16 @@ test('defers home auth runtime and query client outside the first-card static pa
 });
 
 test('keeps /home runtime on hook-free home core APIs', () => {
-  assert.ok(homeRuntimeSource.includes("} from '../api/homeCore';"));
-  assert.equal(homeRuntimeSource.includes("} from '../api/home';"), false);
+  assert.ok(homeRuntimeSource.includes("} from '../../api/homeCore';"));
+  assert.equal(homeRuntimeSource.includes("} from '../../api/home';"), false);
   assert.equal(homeRuntimeSource.includes('@tanstack/react-query'), false);
   assert.equal(homeRuntimeSource.includes('getHomeBootstrapQueryOptions'), false);
   assert.equal(homeRuntimeSource.includes('getHomeScopedNavigationQueryOptions'), false);
   assert.ok(homeRuntimeSource.includes('fetchHomeScopedNavigation'));
   assert.ok(homeRuntimeSource.includes('shouldRetryHomeBootstrapQuery'));
-  assert.equal(homeRuntimeSource.includes("from './ui/button'"), false);
-  assert.equal(homeRuntimeSource.includes("from '../utils/errorUtils'"), false);
-  assert.ok(homeRuntimeSource.includes("} from '../utils/manualBaseballDataContract';"));
+  assert.equal(homeRuntimeSource.includes("from '../ui/button'"), false);
+  assert.equal(homeRuntimeSource.includes("from '../../utils/errorUtils'"), false);
+  assert.ok(homeRuntimeSource.includes("} from '../../utils/manualBaseballDataContract';"));
   assert.ok(homeApiSource.includes("import { useQuery } from '@tanstack/react-query';"));
   assert.ok(homeApiSource.includes("} from './homeCore';"));
   assert.equal(homeCoreApiSource.includes('@tanstack/react-query'), false);
@@ -905,8 +905,8 @@ test('keeps /home runtime on hook-free home core APIs', () => {
 });
 
 test('keeps /home scheduled classification out of prediction deep-link logic', () => {
-  assert.equal(homeRuntimeSource.includes("from '../utils/predictionHomeLogic'"), false);
-  assert.ok(homeRuntimeSource.includes("from '../utils/homeScheduleClassification'"));
+  assert.equal(homeRuntimeSource.includes("from '../../utils/predictionHomeLogic'"), false);
+  assert.ok(homeRuntimeSource.includes("from '../../utils/homeScheduleClassification'"));
   assert.ok(homeRuntimeSource.includes('hasPrimaryScheduledGame'));
   assert.ok(homeRuntimeSource.includes('if (hasPrimaryScheduledGame(scheduledGames))'));
   assert.equal(homeRuntimeSource.includes('const { primary: upcomingScheduled } = partitionScheduledGames(scheduledGames);'), false);

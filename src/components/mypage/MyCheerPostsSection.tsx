@@ -4,8 +4,8 @@ import {
   useMyCheerPosts,
   type MyCheerPostsVisualQaStateOverride,
 } from '../../hooks/useMyCheerPosts';
-import CheerCard from '../CheerCard';
-import LoadingSpinner from '../LoadingSpinner';
+import CheerCard from '../cheer/CheerCard';
+import LoadingSpinner from '../common/LoadingSpinner';
 
 function MyCheerPostsContent({ visualQaStateOverride }: {
   visualQaStateOverride?: MyCheerPostsVisualQaStateOverride;

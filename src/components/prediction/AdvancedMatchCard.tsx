@@ -1,7 +1,7 @@
 import React, { Fragment, ReactNode, Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { Card } from '../ui/card';
 import { StatusBadge } from '../ui/status-badge';
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import { useTheme } from '../../hooks/useTheme';
 import type { PredictionUserVoteResolutionState } from '../../hooks/predictionHookShared';
 import {

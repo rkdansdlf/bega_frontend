@@ -20,7 +20,7 @@ import {
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import PlainDialog from '../ui/plain-dialog';
-import ViewportDeferred from '../ViewportDeferred';
+import ViewportDeferred from '../common/ViewportDeferred';
 import {
   fetchAdminClientErrorDashboard,
   fetchAdminClientErrorEventDetail,
