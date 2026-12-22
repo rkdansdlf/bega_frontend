@@ -321,7 +321,10 @@ describe('Prediction Lazy Load', () => {
             token: 'prediction-lazy-load-token',
             persistedAuthHint: true,
             resetStorage: true,
-            onBeforeLoad,
+            onBeforeLoad: (win) => {
+                win.performance.setResourceTimingBufferSize(2000);
+                onBeforeLoad?.(win);
+            },
         });
         cy.contains('전력분석실', { timeout: 20000 }).should('be.visible');
         if (waitForMatchDayAlias) {

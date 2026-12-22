@@ -245,6 +245,11 @@ describe('Home error UX', () => {
   });
 
   it('recovers public auth controls after home refresh when deferred bootstrap succeeds', () => {
+    cy.intercept('GET', '**/api/dm/rooms/my*', {
+      statusCode: 200,
+      body: { success: true, data: [] },
+    });
+
     cy.intercept('GET', '**/api/home/bootstrap*', {
       statusCode: 200,
       body: buildBootstrapResponse('2026-03-16', '2026-03-15', '2026-03-17'),
@@ -587,6 +592,56 @@ describe('Home error UX', () => {
     cy.get('@consoleWarn').should('have.been.calledWithMatch', '[HomeBootstrap] Business conflict while loading bootstrap:');
   });
 
+  it('keeps the home panel visible while retrying a manual-data response', () => {
+    let retry = false;
+    let retryRequested = false;
+    let retryCount = 0;
+    let releaseRetry = () => {};
+    const retryGate = new Promise<void>((resolve) => { releaseRetry = resolve; });
+
+    cy.intercept('GET', '**/api/home/bootstrap*', async (req) => {
+      if (!retry) {
+        req.reply({ statusCode: 409, body: buildManualDataRequiredResponse('home.schedule') });
+        return;
+      }
+      retryRequested = true;
+      retryCount += 1;
+      req.alias = 'homeRetry';
+      await retryGate;
+      req.reply({
+        statusCode: 200,
+        body: buildBootstrapResponse('2026-03-16', '2026-03-15', '2026-03-17'),
+      });
+    });
+    cy.intercept('GET', '**/api/home/widgets*', { statusCode: 200, body: buildWidgetsResponse() });
+
+    visitHomePage({ path: '/home', authenticated: false, resetStorage: true });
+    cy.contains('야구 데이터 준비가 필요합니다', { timeout: 15000 }).should('be.visible');
+    cy.then(() => { retry = true; });
+    cy.get('[data-testid="home-match-priority-panel"] button').contains('다시 시도').click();
+    cy.wrap(null).should(() => { expect(retryRequested).to.equal(true); });
+    cy.get('[data-testid="home-match-priority-panel"] button').contains('다시 시도').click();
+    cy.then(() => { expect(retryCount).to.equal(1); });
+    cy.window().then((win) => new Cypress.Promise<boolean[]>((resolve) => {
+      const frames: boolean[] = [];
+      const sample = () => {
+        const panel = win.document.querySelector('[data-testid="home-match-priority-panel"]');
+        const rect = panel?.getBoundingClientRect();
+        const style = panel && win.getComputedStyle(panel);
+        frames.push(Boolean(rect && rect.width > 0 && rect.height > 0 && style
+          && style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) > 0));
+        if (frames.length >= 20) resolve(frames);
+        else win.requestAnimationFrame(sample);
+      };
+      win.requestAnimationFrame(sample);
+    })).then((frames) => {
+      releaseRetry();
+      expect(frames.every(Boolean), 'panel visible during retry').to.equal(true);
+    });
+    cy.wait('@homeRetry').its('response.statusCode').should('equal', 200);
+    cy.contains('경기가 없는 날입니다.').should('be.visible');
+  });
+
   it('shows manual-data-required details only to admin users', () => {
     cy.intercept('GET', '**/api/home/bootstrap*', {
       delay: 700,
@@ -644,6 +699,36 @@ describe('Home error UX', () => {
     cy.contains('KBO LEAGUE', { timeout: 15000 }).should('be.visible');
     cy.get('@getMeAnonymous.all').should('have.length', 0);
     getHomeAuthRequestTraces().should('deep.equal', []);
+  });
+
+  it('keeps the recovery banner mounted while retrying a failed bootstrap', () => {
+    let retry = false;
+    let releaseRetry = () => {};
+    const retryGate = new Promise<void>((resolve) => { releaseRetry = resolve; });
+
+    cy.intercept('GET', '**/api/home/bootstrap*', async (req) => {
+      if (!retry) {
+        req.reply({ statusCode: 500, body: { message: 'forced-bootstrap-failure' } });
+        return;
+      }
+      req.alias = 'homeRecoveryRetry';
+      await retryGate;
+      req.reply({ statusCode: 200, body: buildBootstrapResponse('2026-03-16', '2026-03-15', '2026-03-17') });
+    });
+    cy.intercept('GET', '**/api/home/widgets*', { statusCode: 200, body: buildWidgetsResponse() });
+    visitHomePage({ path: '/home', authenticated: false, resetStorage: true });
+    cy.get('[data-testid="home-global-recovery"]', { timeout: 15000 }).should('be.visible').then(($banner) => {
+      const banner = $banner[0];
+      retry = true;
+      cy.wrap($banner).contains('button', '전체 다시 시도').click();
+      cy.get('[data-testid="home-global-recovery"]').should(($current) => {
+        expect($current[0]).to.equal(banner);
+        expect($current.find('button')).to.be.disabled;
+      });
+      cy.then(() => releaseRetry());
+    });
+    cy.wait('@homeRecoveryRetry').its('response.statusCode').should('equal', 200);
+    cy.get('[data-testid="home-global-recovery"]').should('not.exist');
   });
 
   it('shows connection fallback when bootstrap returns 500 without looping', () => {
