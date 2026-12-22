@@ -89,3 +89,15 @@ test('서로 다른 고정 치수는 작은 축으로 정규화해 원형을 유
   assert.match(html, /height="24"/);
   assert.doesNotMatch(html, /width:96px/);
 });
+
+test('fallback 배경은 이름 첫 글자에 따라 정해지는 단색이다', () => {
+  const backgrounds = ['A', 'B', 'C', 'D', 'E', 'F'].map((name) => {
+    const html = renderToStaticMarkup(createElement(ProfileAvatar, { alt: name, fallbackName: name }));
+    assert.doesNotMatch(html, /gradient|from-|to-/);
+    const match = html.match(/bg-[a-z]+-700/);
+    assert.ok(match, html);
+    return match[0];
+  });
+
+  assert.equal(new Set(backgrounds).size, 6);
+});
