@@ -9,7 +9,8 @@ interface ThemeToggleButtonProps {
   className?: string;
   iconClassName?: string;
   style?: CSSProperties;
-  iconStyle?: CSSProperties;
+  /** Icon size in px via the SVG width/height attributes; pass an empty iconClassName so no class overrides it. */
+  iconSize?: number;
   ariaLabelDark?: string;
   ariaLabelLight?: string;
 }
@@ -18,7 +19,7 @@ export default function ThemeToggleButton({
   className = '',
   iconClassName = 'h-6 w-6',
   style,
-  iconStyle,
+  iconSize,
   ariaLabelDark = '다크 모드로 변경',
   ariaLabelLight = '라이트 모드로 변경',
 }: ThemeToggleButtonProps) {
@@ -47,9 +48,9 @@ export default function ThemeToggleButton({
       style={style}
     >
       {isDarkMode ? (
-        <FirstLoadSunIcon className={iconClassName} style={iconStyle} />
+        <FirstLoadSunIcon className={iconClassName} size={iconSize} />
       ) : (
-        <FirstLoadMoonIcon className={iconClassName} style={iconStyle} />
+        <FirstLoadMoonIcon className={iconClassName} size={iconSize} />
       )}
     </button>
   );
