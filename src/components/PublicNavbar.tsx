@@ -156,6 +156,8 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
   const navIconButtonStyle: CSSProperties = { height: 44, width: 44, minHeight: 44, minWidth: 44, padding: 10, flexShrink: 0 };
   const menuToggleButtonStyle: CSSProperties = { height: 44, width: 44, minHeight: 44, minWidth: 44, flexShrink: 0 };
   const navIconSizeStyle: CSSProperties = { height: 24, width: 24 };
+  // The theme icon has always been 20px (h-5 w-5); pin it in px so 200% root text cannot grow it past the 44px button.
+  const navThemeIconSizeStyle: CSSProperties = { height: 20, width: 20 };
 
   const menuToggleButtonRef = useRef<HTMLButtonElement | null>(null);
   const menuPopupRef = useRef<HTMLDivElement | null>(null);
@@ -489,7 +491,7 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
               className={navIconToggleClass}
               iconClassName={navIconSizeClass}
               style={navIconButtonStyle}
-              iconStyle={navIconSizeStyle}
+              iconStyle={navThemeIconSizeStyle}
             />
           )}
 
