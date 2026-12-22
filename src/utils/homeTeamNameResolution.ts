@@ -1,4 +1,4 @@
-import { resolveTeamDisplayName } from '../components/TeamLogo';
+import { resolveTeamDisplayName } from '../components/common/TeamLogo';
 import { getFullTeamName, TEAM_NAME_TO_ID, TEAM_ID_TO_CODE } from '../constants/teams';
 
 export const getRankingDisplayName = (teamId: string, teamName: string): string => {

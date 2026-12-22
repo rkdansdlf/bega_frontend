@@ -11,8 +11,8 @@ test('audit binds selected harness evidence to profile rules and preserves scree
   const audit = buildDesignIntentAudit({
     profiles: ['mate'],
     scenarios: [{
-      id: 'state:src/components/MateChatComposerPanel.tsx#MateChatComposerPanel:interactions=focus-visible',
-      componentId: 'src/components/MateChatComposerPanel.tsx#MateChatComposerPanel',
+      id: 'state:src/components/mate/MateChatComposerPanel.tsx#MateChatComposerPanel:interactions=focus-visible',
+      componentId: 'src/components/mate/MateChatComposerPanel.tsx#MateChatComposerPanel',
       profileId: 'mate',
       interaction: 'focus-visible',
       states: { interactions: 'focus-visible' },
@@ -21,8 +21,8 @@ test('audit binds selected harness evidence to profile rules and preserves scree
     harnessReport: {
       summary: { ok: true, passed: 1, failed: 0, total: 1 },
       results: [{
-        scenarioId: 'state:src/components/MateChatComposerPanel.tsx#MateChatComposerPanel:interactions=focus-visible',
-        componentId: 'src/components/MateChatComposerPanel.tsx#MateChatComposerPanel',
+        scenarioId: 'state:src/components/mate/MateChatComposerPanel.tsx#MateChatComposerPanel:interactions=focus-visible',
+        componentId: 'src/components/mate/MateChatComposerPanel.tsx#MateChatComposerPanel',
         status: 'pass',
         screenshot: 'reports/screenshots/mate-focus.png',
         designIntent: {
@@ -65,7 +65,7 @@ test('audit binds selected harness evidence to profile rules and preserves scree
 test('audit fails when a selected profile has no harness result', () => {
   const audit = buildDesignIntentAudit({
     profiles: ['auth'],
-    scenarios: [{ id: 'state:auth', componentId: 'src/components/Login.tsx#Login' }],
+    scenarios: [{ id: 'state:auth', componentId: 'src/components/auth/Login.tsx#Login' }],
     harnessReport: { summary: { ok: false, passed: 0, failed: 0, total: 0 }, results: [] },
   });
 

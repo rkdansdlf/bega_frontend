@@ -3,7 +3,7 @@ import { lazy, Suspense } from 'react';
 import type { Game, GameDetail } from '../../types/prediction';
 import type { CoachAnalysisType, CoachRequestMode } from '../../utils/coachBriefingRequestDescriptor';
 
-const CoachBriefing = lazy(() => import('../CoachBriefing'));
+const CoachBriefing = lazy(() => import('../chatbot/CoachBriefing'));
 
 type SeasonTeamContext = {
   rank: number;

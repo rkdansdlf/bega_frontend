@@ -17,8 +17,8 @@ const inlineSvgElementPattern = new RegExp(
 );
 
 const compatibilityIconModulePaths = [
-  'components/MateIcons.tsx',
-  'components/NotificationIcons.tsx',
+  'components/mate/MateIcons.tsx',
+  'components/mypage/NotificationIcons.tsx',
   'components/chatbot/ChatBotIcons.tsx',
   'components/home/HomeIcons.tsx',
   'components/icons/CheerIcons.tsx',
@@ -31,7 +31,7 @@ const compatibilityIconModulePaths = [
 ];
 
 const routeScopedInlineIconModulePaths = [
-  'components/AdminIcons.tsx',
+  'components/admin/AdminIcons.tsx',
   'components/admin/AdminDetailIcons.tsx',
   'components/admin/AdminPanelIcons.tsx',
   'components/icons/AuthFlowIcons.tsx',

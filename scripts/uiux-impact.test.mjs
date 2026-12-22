@@ -15,7 +15,7 @@ test('shared tokens and shared contracts fan out to every design profile', () =>
 
 test('page implementation and page profile changes stay scoped', () => {
   assert.deepEqual(resolveDesignIntentImpact([
-    'src/components/MateFilterBottomSheet.tsx',
+    'src/components/mate/MateFilterBottomSheet.tsx',
     'design-system/bega/pages/mate.md',
   ]), { changed: true, profiles: ['mate'] });
 });

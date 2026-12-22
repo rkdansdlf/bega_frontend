@@ -12,7 +12,7 @@ import { useMediaQuery } from '../../hooks/useMediaQuery';
 // react-markdown(+remark-gfm, ~50-70KB)은 오직 여기서만 쓰이고 기본 접힘 "상세 리포트" 안에 있다.
 // 펼칠 때만 청크를 받도록 lazy 분리한다.
 const CoachMarkdown = lazy(() => import('../common/CoachMarkdown'));
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import { resolveWinProbabilityDisplay } from '../../utils/coachWinProbability';
 import {
     getCoachReviewOutcomeLabel,

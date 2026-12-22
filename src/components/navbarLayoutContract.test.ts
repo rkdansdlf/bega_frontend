@@ -16,9 +16,9 @@ const readNumericConstant = (source: string, constantName: string): number => {
 describe('navbar desktop layout contract', () => {
   it('keeps the logo visible and all desktop shells at the top in document flow', async () => {
     const [layoutSource, publicNavbarSource, authenticatedNavbarSource] = await Promise.all([
-      readComponentSource('./Layout.tsx'),
-      readComponentSource('./PublicNavbar.tsx'),
-      readComponentSource('./Navbar.tsx'),
+      readComponentSource('./layout/Layout.tsx'),
+      readComponentSource('./layout/PublicNavbar.tsx'),
+      readComponentSource('./layout/Navbar.tsx'),
     ]);
 
     assert.doesNotMatch(layoutSource, />\s*B\s*</, 'lazy fallback must not expose the text-only B mark');
@@ -38,8 +38,8 @@ describe('navbar desktop layout contract', () => {
 
   it('reserves the logged-in compact capsule width in both desktop navbar shells', async () => {
     const [publicNavbarSource, authenticatedNavbarSource] = await Promise.all([
-      readComponentSource('./PublicNavbar.tsx'),
-      readComponentSource('./Navbar.tsx'),
+      readComponentSource('./layout/PublicNavbar.tsx'),
+      readComponentSource('./layout/Navbar.tsx'),
     ]);
 
     assert.equal(

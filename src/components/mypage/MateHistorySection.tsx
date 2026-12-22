@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useMateHistory } from '../../hooks/useMateHistory';
 import { MateHistoryTab, MateParty } from '../../types/mate';
 import MateHistoryCard from './MateHistoryCard';
-import LoadingSpinner from '../LoadingSpinner';
+import LoadingSpinner from '../common/LoadingSpinner';
 
 export interface MateHistorySectionVisualQaTabState {
   parties: MateParty[];

@@ -37,7 +37,7 @@ test('pre-harness gate includes the Mate mobile date filter actual regression ex
     scripts?: Record<string, string>;
   };
   const preHarnessCommand = packageJson.scripts?.['previsual-qa:harness:test'] ?? '';
-  const testPath = 'src/components/MateMobileDateFilter.mobile.test.tsx';
+  const testPath = 'src/components/mate/MateMobileDateFilter.mobile.test.tsx';
 
   assert.equal(preHarnessCommand.split(testPath).length - 1, 1);
 });
@@ -741,7 +741,7 @@ test('specific component selection preserves request order and rejects unknown i
   );
 
   const states = selectHarnessScenarios('component-states');
-  const loadingSpinnerId = 'src/components/LoadingSpinner.tsx#LoadingSpinner';
+  const loadingSpinnerId = 'src/components/common/LoadingSpinner.tsx#LoadingSpinner';
   const loadingSpinnerStates = selectRequestedScenarios(states, [loadingSpinnerId]);
   assert.equal(loadingSpinnerStates.length, 312);
   assert.ok(loadingSpinnerStates.every(({ componentId }) => componentId === loadingSpinnerId));

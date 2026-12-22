@@ -82,7 +82,7 @@ test('manifest render expectations identify only the declared intentional no-nod
       .then(JSON.parse),
   ]);
   const expectedCounts = new Map([
-    ['src/components/ImageGrid.tsx#ImageGrid', 2],
+    ['src/components/common/ImageGrid.tsx#ImageGrid', 2],
     ['src/components/prediction/PredictionErrorOverlay.tsx#PredictionErrorOverlay', 8],
     ['src/components/prediction/PredictionTopNotice.tsx#PredictionTopNotice', 10],
   ]);

@@ -8,7 +8,7 @@ import { formatTimeAgo } from '../../utils/time';
 import { formatStadiumDisplayName } from '../../utils/stadiumDisplay';
 import { getMateStatusBadgeMeta } from '../../utils/statusBadgeMeta';
 import { useAuthProfileSnapshot } from '../../store/authStore';
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import AdSlot from '../ads/AdSlot';
 import {
   HomeSecondaryChevronLeftIcon as ChevronLeftIcon,
@@ -25,7 +25,7 @@ import { Skeleton } from '../ui/skeleton';
 import { StatusBadge } from '../ui/status-badge';
 import TeamRankRow from './TeamRankRow';
 
-const LazyWelcomeGuide = lazy(() => import('../WelcomeGuide'));
+const LazyWelcomeGuide = lazy(() => import('./WelcomeGuide'));
 const LazyCalendarComponent = lazy(async () => {
   const module = await import('../ui/calendar');
   return { default: module.Calendar };
