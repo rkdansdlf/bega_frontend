@@ -50,7 +50,9 @@
 
 @container admin-ai-health-window (max-width: 480px) {
   .admin-ai-health-controls {
-    margin-inline: calc(-1 * theme(spacing[3]));
+    /* The panel's side padding is at least 12px at any text size; a rem margin doubles at
+       200% text, passes that padding and gets clipped by the panel's overflow: hidden. */
+    margin-inline: -12px;
   }
 
   .admin-ai-health-current-value {

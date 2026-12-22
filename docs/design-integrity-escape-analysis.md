@@ -267,8 +267,14 @@ npm run design-snapshots:update   # 의도한 변경일 때 후보 기준 이미
 | auth-secondary-pages-visual-acceptance | 20 | 20 | 4 | 유지 | 0 |
 | logout-revocation | 13 | 13 | 3 | 유지 | 0 |
 | design-responsive-regression (§8-11) | 38 | 22 | 7 (보강 전 6) | 7/7 | 0 |
+| account-recovery-read-design (§13-3) | 12 | 4 | 4 | 4/4 | 0 |
+| admin-ai-health-summary-regression (§13-3) | 12 | 4 | 4 | 4/4 | 0 |
+| admin-ai-artifacts-design (§13-3) | 12 | 4 | 4 | 4/4 | 0 |
+| admin-ai-presets-design (§13-3) | 12 | 4 | 4 | 4/4 | 0 |
+| admin-ai-eval-cases-design (§13-3) | 12 | 4 | 4 | 4/4 | 0 |
+| admin-ai-read-states-design (§13-3) | 12 | 4 | 4 | 4/4 | 0 |
 
-줄일 수 있었던 칸은 같은 컴포넌트를 다른 경로에서 반복하거나(독), 같은 레이아웃 구간의 더 넓은 폭에서 넘침을 반복하는 칸(북마크 390, Mate 932x430)뿐이었다. 테마는 모든 스펙에서 한쪽 테마만 잡는 결함이 있었다. 이번 측정에서 더 큰 성과는 칸 축소가 아니라 단언 누락 3건(MyPage 통계 문구 잘림, 코치 카드 글자 세로 쌓임, 홈 날짜 버튼이 독에 붙음)을 찾은 것이다. 셋 다 사람이 화면을 보면 바로 보이는 결함인데 스펙은 통과했다.
+줄일 수 있었던 칸은 같은 컴포넌트를 다른 경로에서 반복하거나(독), 같은 레이아웃 구간의 더 넓은 폭에서 넘침을 반복하는 칸(북마크 390, Mate 932x430)뿐이었다. 테마는 §13-3의 6개를 뺀 모든 스펙에서 한쪽 테마만 잡는 결함이 있었다. 이번 측정에서 더 큰 성과는 칸 축소가 아니라 단언 누락 3건(MyPage 통계 문구 잘림, 코치 카드 글자 세로 쌓임, 홈 날짜 버튼이 독에 붙음)을 찾은 것이다. 셋 다 사람이 화면을 보면 바로 보이는 결함인데 스펙은 통과했다.
 
 ### 8-11. `design-responsive-regression.cy.ts` (38 → 22개)
 
@@ -727,3 +733,83 @@ PR 147(모바일 하단 바 개편)이 들어온 `main`에서 두 단계 클릭 
 - 기준: 이모지 여정 두 개가 수정 전 4건 실패, 수정 후 0건. 결함 주입 검사에 "선택기가 대화상자 본문 아래로 열림" 결함과 "버튼 위로 열림" 정상 변경을 더했다. 31/31 검출, 오탐 0/11.
 - 1280x900·720·644·600·540, 390x844·640·560에서 선택기가 대화상자 안에 다 들어온다.
 - 남은 위험: 열린 뒤 창 크기를 바꾸면 다시 재지 않는다. `dm-thread-mobile-light` 기준 이미지는 변경과 무관하게 챗봇 마스코트 아이콘에서 0 또는 113픽셀 차이가 번갈아 나온다(로컬, 변경 전 소스에서도 같다).
+
+## 13. CI 밖 스펙 복구 2차 (2026-12-22)
+
+### 13-1. 전체 훑기
+
+workflow에 이름이 없는 스펙 가운데 실서버가 필요한 `*-real`을 뺀 나머지를 모두 돌렸다. 가장 큰 발견은 결함보다 실행 환경이다. 많은 스펙이 **개발 서버가 아니라 프로덕션 빌드를 상대로** 쓰였다.
+
+- `/api`와 정적 파일 말고는 503으로 막는 스펙은 개발 서버의 `/src/*.tsx`를 못 불러와 빈 화면에서 실패한다.
+- 요청 횟수를 세는 스펙은 개발 빌드의 StrictMode가 효과를 두 번 실행해 실패한다.
+- 반대로 `/src`나 `cypress/support/*Harness.tsx`를 직접 불러오는 스펙은 개발 서버에서만 돈다.
+
+빌드를 `vite preview`로 띄우고 한 스펙에서 3건 실패하면 멈추게 해 돌린 결과(수정 전 앱 코드), 95개가 그대로 통과했다. 세 갈래 이상을 함께 돌린 측정이라, 실패는 단독 재실행 전까지 확정이 아니다.
+
+개발 서버에는 공용 문제가 하나 더 있었다. `**/auth/**` 스텁(61개 스펙)이 `/src/components/auth/AuthLayout.tsx`까지 가로채 인증 화면이 아예 뜨지 않았다. §10-6의 `**/api/**`와 같은 문제라 `cypress/support/e2e.ts`의 통과 규칙에 그 폴더를 더했다. `account-recovery-token-privacy`가 일부러 붙잡는 `AccountDeletionRecovery.tsx`만 뺐다.
+
+### 13-2. 이번에 고친 것
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 관리자 AI 운영 | 목록이 비어 있거나 503이면 간격 없이 다시 요청했다. 빈 응답에서 10초에 4,586번. 저장한 초안이 없는 정상 상태도 해당한다 | 화면을 열 때 한 번만 읽는다(10초에 3번). 다시 읽기는 새로고침 버튼으로 한다 |
+| 관리자 화면 전체 | 화면이 뜬 뒤 로그인 확인 요청이 한 번 더 시작되면 스피너로 바뀌었다가 처음부터 다시 만들어졌다. 스크롤과 입력이 사라지고 목록을 두 번 읽는다. 프로덕션 빌드에서 40번 중 3번 | 관리자로 확인된 사용자는 다시 확인하는 동안 화면을 유지한다(`ProtectedRoute`와 같은 규칙). 확인이 실패하거나 권한이 바뀌면 전처럼 내보낸다 |
+| 모든 화면 이동 | 맨 위로 올리는 동작이 화면을 그린 뒤에 실행돼, 그 사이의 스크롤을 되돌렸다. 80번 중 1번 | 그리기 전에 올린다(`useLayoutEffect`). 두 수정 뒤 80번 모두 정상 |
+| 탈퇴 취소 오류 화면 | 문장과 "다시 확인하기"가 한 줄에 놓여 320px·200%에서 글자가 한 자씩 세로로 쌓였다 | 위아래로 놓는다 |
+| 인증 화면 공통 | 설명과 상태 문구가 단어 중간에서 줄바꿈됐다. 휴대폰 옆 여백이 200% 글자에서 두 배가 됐다 | `word-break: keep-all`, 휴대폰 옆 여백을 px로 고정(16px 글자에서는 크기가 거의 같다. 상태 카드만 320px에서 18px → 12.8px) |
+| 탈퇴 취소 "다시 확인하기" | 640px 이상에서 44px보다 작았다 | `size="touch"` |
+| 관리자 AI 건강 패널 | 200% 글자에서 음수 여백이 패널 안쪽 여백보다 커져 왼쪽 글자가 잘렸다 | 음수 여백을 12px로 고정 |
+| 관리자 AI 평가 카드 | 두 겹 여백이 200%에서 두 배가 돼 "KEYWORDS"가 넘쳤다 | 휴대폰 여백 12px, 휴대폰에서는 대문자로 바꾸지 않는다 |
+
+테스트 쪽 수정:
+
+- 관리자 AI 스펙 3개는 자동 반복 요청을 정상 동작으로 적어 두었다. 이제 오류 뒤 0.5초 동안 다시 읽지 않는 것을 확인하고 새로고침을 누른다. `read-states`는 반복 요청을 기록만 했는데 이제 실패로 처리한다.
+- `artifacts`, `presets`는 응답을 일부러 10초 넘게 붙잡아 Cypress의 콜백 시간 한도에 걸렸다. 두 스펙의 한도만 60초로 늘렸다. 단언은 그대로다.
+- `leaderboard`는 목록이 뜨기 전에 맨 아래로 내려 POWER-UPS 구역에 닿지 못할 때가 있었다. 목록이 보인 뒤 내린다(6번 반복 통과).
+- `home-auth-navigation`은 주소가 바뀐 직후, 곧 교체될 이전 화면의 상단 바 버튼을 눌러 60번 중 4번 실패했다. 홈 화면이 뜬 뒤 누른다(60번 모두 통과).
+- `account-recovery-token-privacy`는 `VITE_CLIENT_ERROR_REPORTING_ENABLED=true`인 개발 서버가 필요하다. 앱 결함은 없었다. 다만 `cy.go('forward')` 뒤의 문구가 이동 전과 같아 검사가 즉시 통과했고, 끝나지 않은 이동이 다음 테스트의 `cy.visit`을 멈추게 했다. 이동이 끝난 것을 확인하도록 고쳤다(그 구간 반복: 수정 전 12번째에서 멈춤, 수정 후 180/180).
+- `admin-ai-health-window-design`은 지웠다. `admin-ai-health-summary-regression`이 같은 단언 전부에 제목 검사를 더한 파일이다.
+- `security-surface-real`의 타입 오류 2건을 고쳤다. 실행 동작은 그대로이고, 실서버가 없어 돌려 보지는 못했다.
+
+### 13-3. 매트릭스 측정 (12 → 4칸)
+
+앱 복사본에 결함을 심어 빌드하고 스펙 6개를 12칸 전부 돌렸다. A는 rem 여백과 단어 끊김, B는 44px 미만 버튼, C는 상태 결함(반복 요청, 숨은 현재 값, 가로 배치), D는 1024px 이상에서만 나는 넘침, E는 무해한 변경(모서리, 테두리 색)이다. 표는 결함을 잡은 칸 수다.
+
+| 스펙 | A | B | C | D | E(대조군) |
+|---|---|---|---|---|---|
+| admin-ai-artifacts-design | 4/12 | 12/12 | 12/12 | 4/12 | 0/12 |
+| admin-ai-eval-cases-design | 6/12 | 12/12 | 12/12 | 4/12 | 0/12 |
+| admin-ai-health-summary-regression | 6/12 | 12/12 | 12/12 | 4/12 | 0/12 |
+| account-recovery-read-design | 12/12 | 2/12 | 4/12 | 4/12 | 0/12 |
+| admin-ai-presets-design | 6/12 | 12/12 | 12/12 | 4/12 | 0/12 |
+| admin-ai-read-states-design | 6/12 | 12/12 | 12/12 | 4/12 | 0/12 |
+
+- 밝은 테마와 다크 테마의 결과가 모든 쌍에서 같았다. 관리자 화면은 다크 전용이고, 탈퇴 취소 스펙은 위치와 크기만 잰다.
+- 390px는 320px가 놓친 것을 하나도 잡지 못했다.
+- 그래서 320px·1280px × 16px·32px의 4칸만 남기고 테마는 칸마다 번갈아 쓴다. 줄인 매트릭스에 A-D를 다시 심은 결과: 스펙 6개 × 결함 4종을 24/24 다시 잡았다. 대조군 오탐은 12칸 측정에서 0/72다.
+
+### 13-4. CI 편입
+
+새 작업 `recovered-e2e`가 개발 서버 12개와 프로덕션 빌드 6개를 돌린다. `scripts/ci-cypress-included.sh`에 `CYPRESS_APP_SERVER=preview`를 더했다. CI와 같은 명령을 로컬에서 돌려 92/92 통과, 약 11분 걸렸다(한도 40분).
+
+### 13-5. 다음 묶음
+
+프로덕션 빌드에서 이미 통과해 CI에 넣기만 하면 되는 후보: `admin-client-errors-states-design`, `admin-community-states-design`, `admin-dark-only-theme`, `admin-menu-keyboard-design`, `admin-offseason-read-states-design`, `admin-role-dialog-design`, `admin-users-states-design`, `auth-page-visual-acceptance`, `auth-recovery-large-text-visual`, `auth-route-acceptance`, `badge`, `chaos-auth-session`, `chaos-backend-errors`, `cheer-api-outage-fallback`, `cheer-board`, `cheer-detail-visual-acceptance`, `cheer-edit-image-safety`, `cheer-edit-states-design`, `cheer-edit-visual-acceptance`, `cheer-guest-states-design`, `cheer-mobile-nav`, `cheer-pagination-end-state`, `cheer-visual-audit`, `diary-editor-responsive-visual`, `diary-emoji-keyboard-design`, `dm-conversation-large-text-visual`, `dm-conversation-visual-acceptance`, `dm-inbox`, `first-slice-ui`, `home-compact-cheer-responsive`, `home-error-ux`, `home-featured-mates`, `home-game-card-metadata-design`, `home-information-priority`, `home-onboarding-compact`, `home-secondary-deferred`, `home-to-prediction`, `landing-keyboard-calibration`, `mate-applications-pagination`, `mate-chat-upload`, `mate-checkin-qr-host-visual`, `mate-checkin-responsive-visual`, `mate-create-states-design`, `mate-detail-lazy-load`, `mate-detail-states`, `mate-execution-flow`, `mate-flow-policy`, `mate-guest-design`, `mate-list-url-state`, `mate-mobile-smoke`, `mate-party-card-responsive-design`, `mate-qr-refresh`, `mate-seat-gallery-api-error`, `mate-seat-gallery-focus-local`, `mobile-layout-touch-regression`, `mypage-chatbot-tabs-responsive-visual`, `mypage-mate-history-states-design`, `mypage-more-connections`, `mypage-own-cheer-states-design`, `mypage-password-entry`, `mypage-stats-short-viewport`, `mypage-tab-health`, `not-found-responsive-visual`, `notification-responsive-visual`, `oauth-email-challenge-confirm`, `offseason-list-findings-capture`, `p0-ui-qa`, `page-route-coverage`, `password-reset-request-state-visual`, `prediction-coach-briefing`, `prediction-date-boundary`, `prediction-detail-stability`, `prediction-index-guest-design`, `prediction-live-inning-score`, `prediction-match-states-design`, `prediction-schedule-logo-other-responsive`, `prediction-schedule-logo-responsive`, `prediction-status-recovery`, `public-bottom-nav-diagnostic`, `public-profile-keyboard-visual`, `public-profile-refetch-design`, `public-profile-responsive-visual`, `qa-leaderboard-empty-responsive`, `qa-legal-pages-responsive`, `qa-prediction-deeplink-responsive`, `qa-ranking-share-responsive`, `root-auth-bootstrap-design`, `signup-helper-measurement`, `signup-state-responsive-visual`, `stadium-gallery-image-responsive`, `stadium-seatmap-jamsil`, `stadium-seatmap-shared`, `stadium-seatmap`, `team-logo-fallback-visual`, `url-capture`
+
+실패한 스펙의 첫 증상별 묶음(원인은 아직 확인하지 않았다):
+
+| 증상 | 스펙 |
+|---|---|
+| 주소가 `127.0.0.1:5214`여야 한다 | `not-found-short-*` 7개, `not-found-static-synthetic` |
+| 개발 서버 모듈이나 하네스가 필요하다 | `cheer-composer-lifecycle`, `cheer-linked-content-navigation`, `cheer-linked-entry-actions`, `diary-session-isolation`, `plan-a-viewer-cache-screen`, `plain-dialog-react-lifecycle` |
+| 관리자 사용자 목록을 한 번이 아니라 두 번 읽는다. 13-2의 관리자 화면 결함이 원인이다. 수정 뒤 결과는 표 아래 | `admin-report-focus`, `admin-report-reverse-focus`, `admin-report-nested-confirm`, `admin-seat-view-focus`, `admin-community-delete-dialog`, `admin-user-delete-dialog`, `admin-stats-unknown`, `admin-shell-copy` |
+| 응답을 10초 넘게 붙잡아 Cypress 한도에 걸린다 | `admin-place-delete-dialog`, `stadium-state-responsive-visual`, `mate-selling-capability` |
+| 토큰 재발급 요청 수가 1이어야 하는데 0이다 | `oauth-email-confirm-*` 5개 |
+| 스펙이 디자인 결함을 보고한다 | `admin-game-status-read`(읽기 실패를 정상 빈 상태로 표시), `qa-legal-pages-large-text`(200% 글자에서 목록 들여쓰기 2배), `mate-manage-delete-entry`(삭제 버튼이 가려짐), `dm-inbox-visual-acceptance`(머리말에 가려짐) |
+
+관리자 화면 결함을 고친 뒤 위 8개를 전체 칸으로 다시 돌렸다. 6개가 모두 통과했다(`admin-community-delete-dialog`, `admin-report-focus`, `admin-report-nested-confirm`, `admin-report-reverse-focus`, `admin-stats-unknown`, `admin-user-delete-dialog`). 남은 2개는 처음으로 끝까지 돌아 진짜 디자인 결함을 보고했다.
+
+- `admin-shell-copy` 10/12: 320px·200% 글자에서 메뉴 이름 두 개("클라이언트 오류", "오프시즌" 항목)가 단어 중간에서 끊긴다.
+- `admin-seat-view-focus` 20/24: 1280px·16px에서 좌석 사진 상세 버튼 두 개의 초점 테두리가 가려진다.
+
+이 스펙들은 칸이 많아 하나에 몇 분씩 걸린다. 다음 묶음에서 두 결함을 고치고 매트릭스를 측정한 뒤 CI에 넣는다.

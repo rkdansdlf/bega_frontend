@@ -8,8 +8,10 @@ import type { AdminCoachAutoBriefOpsHealth } from '../../src/types/admin';
 describe('Admin AI artifact list read and focus presentation', () => {
     const focusOnly = Cypress.expose('artifactFocusOnly') === true;
     const boundaryOnly = Cypress.expose('artifactBoundaryOnly') === true;
-    for (const width of boundaryOnly ? [1023, 1024] : focusOnly ? [320, 1280] : [320, 390, 1280]) for (const font of boundaryOnly || focusOnly ? [32] : [16, 32]) for (const theme of ['light', 'dark'] as const) {
-        it(`${width} / ${font} / ${theme}`, () => {
+    // Four of the original 12 cells: 390px and the second theme caught nothing these miss (docs §13-3).
+    for (const width of boundaryOnly ? [1023, 1024] : focusOnly ? [320, 1280] : [320, 1280]) for (const font of boundaryOnly || focusOnly ? [32] : [16, 32]) for (const theme of (focusOnly || boundaryOnly ? ['light', 'dark'] : [(width === 320) === (font === 16) ? 'light' : 'dark']) as Array<'light' | 'dark'>) {
+        // Held replies are intercept callbacks, and Cypress fails one that outlives defaultCommandTimeout.
+        it(`${width} / ${font} / ${theme}`, { defaultCommandTimeout: 60000 }, () => {
             const origin = new URL(String(Cypress.config('baseUrl'))).origin, id = `${width}-${font}-${theme}`;
             expect(new URL(origin).hostname).to.equal('127.0.0.1');
             const viewer = { id: 990773, email: 'artifact-ui@example.invalid', name: '합성 관리자', handle: 'synthetic_artifacts', role: 'ROLE_ADMIN', hasPassword: true, favoriteTeam: null, profileImageUrl: null };
@@ -116,7 +118,10 @@ describe('Admin AI artifact list read and focus presentation', () => {
             };
             cy.contains(list, '목록을 불러오는 중').should('exist'); sample('initial-held');
             cy.then(() => gates[0].release()); cy.wait('@artifacts-1');
-            cy.wrap(null).should(() => expect(requests).to.deep.equal([1, 2])); sample('after503-repeat-held');
+            // One failed read stays failed: no automatic repeat until the refresh button is pressed.
+            cy.get(error).should('have.attr', 'role', 'alert').and('not.be.empty'); cy.wait(500); cy.then(() => expect(requests).to.deep.equal([1])); sample('after503-error');
+            align(refresh); cy.get(refresh).click({ scrollBehavior: false });
+            cy.wrap(null).should(() => expect(requests).to.deep.equal([1, 2])); sample('after503-refresh-held');
             cy.then(() => gates[1].release()); cy.wait('@artifacts-2');
             const assertRows = () => {
                 cy.get(list).children('[data-testid^="admin-ai-artifact-"]').should(($rows) => expect(Array.from($rows, (node) => node.getAttribute('data-testid'))).to.deep.equal(['admin-ai-artifact-UI_ART_A', 'admin-ai-artifact-UI_ART_B']));

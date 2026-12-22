@@ -293,12 +293,12 @@ export default function AccountDeletionRecovery({
                 </p>
               </AuthStatusPanel>
             ) : error && !canRecover ? (
-              <AuthStatusPanel tone="error" data-testid="account-recovery-status-panel" role="alert">
+              <AuthStatusPanel tone="error" className="flex-col" data-testid="account-recovery-status-panel" role="alert">
                 <p className="min-w-0 break-words text-body font-semibold [overflow-wrap:anywhere]">
                   {error}
                 </p>
                 {token ? (
-                  <Button type="button" variant="brand" onClick={() => {
+                  <Button type="button" variant="brand" size="touch" onClick={() => {
                     setError('');
                     setIsLoading(true);
                     setRetryCount((count) => count + 1);

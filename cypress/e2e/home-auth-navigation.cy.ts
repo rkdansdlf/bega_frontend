@@ -76,6 +76,8 @@ describe('Home navigation auth persistence', () => {
   const navigateHomeFromMyPage = () => {
     cy.get('[data-testid="navbar-capsule"] a[aria-label="BEGA BASEBALL GUIDE 홈"]').click();
     cy.location('pathname').should('eq', '/home');
+    // The address changes first; the MyPage navbar stays until the home page replaces it.
+    cy.contains('h1, h2', 'KBO LEAGUE', { timeout: 20000 }).should('be.visible');
   };
 
   it('keeps the authenticated UI when the navbar logo returns home from MyPage', () => {

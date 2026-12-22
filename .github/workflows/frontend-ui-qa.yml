@@ -341,6 +341,37 @@ jobs:
       artifact_paths: |
         cypress/screenshots/**
 
+  recovered-e2e:
+    # Specs recovered from outside CI (docs/design-integrity-escape-analysis.md §13).
+    needs: detect-changes
+    uses: ./.github/workflows/_frontend-node-suite.yml
+    permissions:
+      contents: read
+    with:
+      timeout_minutes: 40
+      env_exports: |
+        VITE_API_BASE_URL=/api
+        VITE_MATE_REQUIRE_SOCIAL_VERIFICATION=false
+        VITE_GOOGLE_SITE_VERIFICATION=ciGoogleVerificationToken2026
+        VITE_NAVER_SITE_VERIFICATION=ciNaverVerificationToken2026
+        VITE_KAKAO_MAP_KEY=ciKakaoMapKey
+      # No VITE_GA4_MEASUREMENT_ID: admin-ai-eval-cases-design allows the web font as the only external request.
+      # The dev server sends client error reports only with the reporting flag, which account-recovery-token-privacy checks.
+      run_script: |
+        VITE_SITE_URL=http://127.0.0.1:5176 \
+          scripts/ci-cypress-included.sh 5176 cypress/e2e/login-cta-redirect.cy.ts,cypress/e2e/auth-signup-availability.cy.ts,cypress/e2e/auth-signup-policy-consent.cy.ts,cypress/e2e/home-calendar.cy.ts,cypress/e2e/home-scoped-navigation.cy.ts,cypress/e2e/home-auth-navigation.cy.ts,cypress/e2e/leaderboard.cy.ts,cypress/e2e/leaderboard-error-word-wrap.cy.ts,cypress/e2e/notification.cy.ts,cypress/e2e/footer-responsive-layout.cy.ts,cypress/e2e/account-read-override.cy.ts
+        VITE_SITE_URL=http://127.0.0.1:5178 VITE_CLIENT_ERROR_REPORTING_ENABLED=true \
+          scripts/ci-cypress-included.sh 5178 cypress/e2e/account-recovery-token-privacy.cy.ts
+        VITE_SITE_URL=http://127.0.0.1:4176 CYPRESS_APP_SERVER=preview \
+          scripts/ci-cypress-included.sh 4176 cypress/e2e/account-recovery-read-design.cy.ts,cypress/e2e/admin-ai-health-summary-regression.cy.ts,cypress/e2e/admin-ai-artifacts-design.cy.ts,cypress/e2e/admin-ai-presets-design.cy.ts,cypress/e2e/admin-ai-eval-cases-design.cy.ts,cypress/e2e/admin-ai-read-states-design.cy.ts
+      summary_script: |
+        echo "### Recovered E2E" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Dev server: login-cta-redirect, auth-signup-availability, auth-signup-policy-consent, home-calendar, home-scoped-navigation, home-auth-navigation, leaderboard, leaderboard-error-word-wrap, notification, footer-responsive-layout, account-read-override, account-recovery-token-privacy" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Production build: account-recovery-read-design, admin-ai-health-summary-regression, admin-ai-artifacts-design, admin-ai-presets-design, admin-ai-eval-cases-design, admin-ai-read-states-design" >> "${GITHUB_STEP_SUMMARY}"
+      artifact_name: frontend-recovered-e2e-artifacts
+      artifact_paths: |
+        cypress/screenshots/**
+
   design-intent-qa:
     needs: detect-changes
     if: ${{ (github.event_name == 'pull_request' && needs.detect-changes.outputs.design_intent_changed == 'true') || (github.event_name == 'workflow_dispatch' && (github.event.inputs.suite == 'design-intent' || github.event.inputs.suite == 'all')) }}
