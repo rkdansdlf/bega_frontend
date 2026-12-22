@@ -273,14 +273,14 @@ npm run design-snapshots:update   # 의도한 변경일 때 후보 기준 이미
 | admin-ai-presets-design (§13-3) | 12 | 4 | 4 | 4/4 | 0 |
 | admin-ai-eval-cases-design (§13-3) | 12 | 4 | 4 | 4/4 | 0 |
 | admin-ai-read-states-design (§13-3) | 12 | 4 | 4 | 4/4 | 0 |
-| admin-report-focus-design (§14-3) | 24 | 4 | 4 | 확인 중 | 0 |
-| admin-report-reverse-focus-design (§14-3) | 24 | 4 | 4 | 확인 중 | 0 |
-| admin-report-nested-confirm-design (§14-3) | 24 | 4 | 4 | 확인 중 | 0 |
-| admin-seat-view-focus-design (§14-3) | 24 | 4 | 4 | 확인 중 | 0 |
-| admin-community-delete-dialog-design (§14-3) | 24 | 8 | 5 | 확인 중 | 0 |
-| admin-user-delete-dialog-design (§14-3) | 24 | 4 | 4 | 확인 중 | 0 |
-| admin-stats-unknown-design (§14-3) | 12 | 4 | 3 | 확인 중 | 0 |
-| admin-shell-copy-design (§14-3) | 12 | 4 | 3 | 확인 중 | 0 |
+| admin-report-focus-design (§14-3) | 24 | 4 | 4 | 4/4 | 0 |
+| admin-report-reverse-focus-design (§14-3) | 24 | 4 | 4 | 4/4 | 0 |
+| admin-report-nested-confirm-design (§14-3) | 24 | 4 | 4 | 4/4 | 0 |
+| admin-seat-view-focus-design (§14-3) | 24 | 4 | 4 | 4/4 | 0 |
+| admin-community-delete-dialog-design (§14-3) | 24 | 8 | 5 | 5/5 | 0 |
+| admin-user-delete-dialog-design (§14-3) | 24 | 4 | 4 | 4/4 | 0 |
+| admin-stats-unknown-design (§14-3) | 12 | 4 | 3 | 3/3 | 0 |
+| admin-shell-copy-design (§14-3) | 12 | 4 | 3 | 3/3 | 0 |
 
 줄일 수 있었던 칸은 같은 컴포넌트를 다른 경로에서 반복하거나(독), 같은 레이아웃 구간의 더 넓은 폭에서 넘침을 반복하는 칸(북마크 390, Mate 932x430)뿐이었다. 테마는 §13-3의 6개를 뺀 모든 스펙에서 한쪽 테마만 잡는 결함이 있었다. 이번 측정에서 더 큰 성과는 칸 축소가 아니라 단언 누락 3건(MyPage 통계 문구 잘림, 코치 카드 글자 세로 쌓임, 홈 날짜 버튼이 독에 붙음)을 찾은 것이다. 셋 다 사람이 화면을 보면 바로 보이는 결함인데 스펙은 통과했다.
 
@@ -907,11 +907,11 @@ z-index 50을 쓰는 오래된 창(응원 글쓰기, 마이페이지 일부, 구
 - C는 밝은 테마만 잡는다. 테마를 칸마다 번갈아 쓰면 밝은 칸이 둘 남아 놓치지 않는다. 게시글과 메이트는 창이 달라 각각 4칸을 남긴다.
 - 유저 삭제는 일반 관리자가 잡은 것을 슈퍼 관리자가 모두 잡고, F의 전용 열은 슈퍼 관리자만 잡는다. 그래서 슈퍼 관리자 4칸을 남겼다.
 
-줄인 매트릭스의 재탐지는 확인 중이다. 대조군 오탐은 0/120이다.
+줄인 매트릭스에 A-F를 다시 심은 결과, 전체 칸이 잡았던 스펙·결함 쌍 31개를 31/31 다시 잡았다. 재탐지는 main의 상단 바 수정(#189)을 합친 코드로 했다. 대조군 오탐은 0/120이다.
 
 ### 14-4. CI 편입
 
-새 작업 `recovered-admin-e2e`가 프로덕션 빌드로 8개를 돌린다.
+새 작업 `recovered-admin-e2e`가 프로덕션 빌드로 8개를 돌린다. CI와 같은 명령을 로컬에서 돌려 36/36 통과, 빌드까지 약 16분 걸렸다(한도 45분).
 
 ### 14-5. 다음 묶음
 
