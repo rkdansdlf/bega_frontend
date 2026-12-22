@@ -219,6 +219,8 @@ for (const [layout, isLargeScreen] of [['mobile', false], ['desktop', true]] as 
     assert.match(html, /와일드카드/);
     assert.match(html, /한국시리즈/);
     assert.doesNotMatch(html, /data-testid="offseason-postseason-unavailable"/);
+    // The championship count has no verified internal source.
+    assert.doesNotMatch(html, /V\d/);
   });
 
   test(`offseason home never shows the ${layout} postseason bracket under another season`, () => {

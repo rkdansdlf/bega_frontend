@@ -200,7 +200,6 @@ export default function OffSeasonHomeHighlightsRuntime({
                     <span className="text-caption font-bold text-emerald-200 w-6">1위</span>
                     <TeamLogo team="LG" size={24} />
                     <span className="font-bold text-white">LG</span>
-                    <OffseasonPill className="ml-auto border-none bg-yellow-400 px-2 py-0.5 text-caption text-black">V3</OffseasonPill>
                   </div>
                   <div className="flex items-center gap-3 px-3 py-2 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border opacity-70">
                     <span className="text-caption font-bold text-gray-500 dark:text-white w-6">PO</span>
@@ -290,7 +289,6 @@ export default function OffSeasonHomeHighlightsRuntime({
                     <span className="text-15 font-bold text-emerald-200 w-8">1위</span>
                     <TeamLogo team="LG" size={32} />
                     <span className="font-bold text-white text-lg">LG</span>
-                    <OffseasonPill className="ml-auto border-none bg-yellow-400 px-2 py-0.5 text-caption text-black">V3</OffseasonPill>
                   </div>
                   <div className="flex items-center gap-3 px-4 py-3 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border w-60 opacity-70">
                     <span className="text-15 font-bold text-gray-500 dark:text-white w-8">PO</span>
