@@ -91,9 +91,9 @@ test('emoji picker callers keep the trigger reachable and anchor the mobile popu
   // the anchored-popover hook: opened below the scrolling body it landed under the fold (3-4% visible).
   for (const source of [writeSource, commentSource]) {
     assert.match(source, /absolute left-0 z-50 \$\{emojiPlacement\.above \? 'bottom-full mb-2' : 'top-full mt-2'\}/);
-    assert.match(source, /useAnchoredPopoverPlacement\(showEmojiPicker, emojiPickerRef, emojiPopupRef, EMOJI_PICKER_SIZE\)/);
+    assert.match(source, /useAnchoredPopoverPlacement\(showEmojiPicker, emojiPickerRef, emojiPopupRef, emojiPickerSize\)/);
   }
   assert.doesNotMatch(writeSource, /sm:left-auto sm:right-0/);
-  assert.match(writeSource, /EMOJI_PICKER_SIZE = \{ width: 300, height: 320 \}/);
-  assert.match(writeSource, /onEmojiSelect=\{handleEmojiSelect\}\s*height=\{EMOJI_PICKER_SIZE\.height\}/);
+  assert.match(writeSource, /emojiPickerSize = \{ width: 300, height: 320 \}/);
+  assert.match(writeSource, /onEmojiSelect=\{handleEmojiSelect\}\s*height=\{emojiPickerSize\.height\}/);
 });

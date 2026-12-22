@@ -137,6 +137,11 @@ const capture = async (browser, baseUrl, screen) => {
       .some((el) => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.top < innerHeight && r.bottom > 0; }),
     null, { timeout: 10_000 }).catch(() => { throw new Error(`${screen.name}: loading placeholders still on screen`); });
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    // Settle every image before the shot: the dock's chatbot mascot is a 4776x5000 PNG drawn at 20px,
+    // and Chrome rasters it differently (113px) depending on whether its decode finished before the
+    // first paint. Wait for each decode, then two frames so the decoded images are repainted.
+    await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode().catch(() => {}))));
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await page.waitForTimeout(300);
     return await page.screenshot({ animations: 'disabled' });
   } finally {

@@ -24,7 +24,7 @@ import {
 
 // Opened below a dialog's scrolling body, the picker landed under its fold (3-4% visible);
 // the hook flips it above the button or scrolls it into view, and keeps it inside the dialog.
-const EMOJI_PICKER_SIZE = { width: 300, height: 320 };
+const emojiPickerSize = { width: 300, height: 320 };
 
 export interface CheerWritePayload {
     content: string;
@@ -174,7 +174,7 @@ export function CheerWriteModalContent({
     const fileInputRef = useRef<HTMLInputElement | null>(null);
     const emojiPickerRef = useRef<HTMLDivElement>(null);
     const emojiPopupRef = useRef<HTMLDivElement>(null);
-    const emojiPlacement = useAnchoredPopoverPlacement(showEmojiPicker, emojiPickerRef, emojiPopupRef, EMOJI_PICKER_SIZE);
+    const emojiPlacement = useAnchoredPopoverPlacement(showEmojiPicker, emojiPickerRef, emojiPopupRef, emojiPickerSize);
     const previewsRef = useRef(previews);
     useEffect(() => { previewsRef.current = previews; }, [previews]);
 
@@ -515,7 +515,7 @@ export function CheerWriteModalContent({
                                                 <LazyEmojiPicker
                                                     isDarkMode={isDarkMode}
                                                     onEmojiSelect={handleEmojiSelect}
-                                                    height={EMOJI_PICKER_SIZE.height}
+                                                    height={emojiPickerSize.height}
                                                 />
                                             </div>
                                         )}

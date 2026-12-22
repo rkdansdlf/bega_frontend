@@ -20,7 +20,7 @@ import PlainDialog from './ui/plain-dialog';
 
 // Opened below a dialog's scrolling body, the picker landed under its fold (3-4% visible);
 // the hook flips it above the button or scrolls it into view, and keeps it inside the dialog.
-const EMOJI_PICKER_SIZE = { width: 300, height: 400 };
+const emojiPickerSize = { width: 300, height: 400 };
 
 export interface CommentModalVisualQaStateOverride {
     content?: string;
@@ -61,7 +61,7 @@ export default function CommentModal({
     const [showEmojiPicker, setShowEmojiPicker] = useState(visualQaStateOverride?.showEmojiPicker ?? false);
     const emojiPickerRef = useRef<HTMLDivElement>(null);
     const emojiPopupRef = useRef<HTMLDivElement>(null);
-    const emojiPlacement = useAnchoredPopoverPlacement(showEmojiPicker, emojiPickerRef, emojiPopupRef, EMOJI_PICKER_SIZE);
+    const emojiPlacement = useAnchoredPopoverPlacement(showEmojiPicker, emojiPickerRef, emojiPopupRef, emojiPickerSize);
     const resolvedPostId = targetPostId ?? post.id;
     const postProfileImageUrl = post.authorProfileImageUrl
         ? post.authorProfileImageUrl.includes('/assets/') || post.authorProfileImageUrl.includes('/src/assets/')
