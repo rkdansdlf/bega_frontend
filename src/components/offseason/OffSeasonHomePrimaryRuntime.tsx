@@ -143,7 +143,7 @@ export default function OffSeasonHomePrimaryRuntime({
             <div className="min-w-0">
               <OffseasonPill className="mb-3 border-none bg-yellow-400 px-3 py-1 text-15 font-bold text-gray-900 md:mb-4">{stoveLeagueLabel}</OffseasonPill>
               <h1 className="mb-2 text-xl text-white sm:text-2xl md:text-4xl" style={{ fontWeight: 900 }}>스토브리그 하이라이트</h1>
-              <p className="text-base text-white md:text-lg">다가오는 새로운 시즌을 준비하는 뜨거운 기록들</p>
+              <p className="text-base text-white md:text-lg">FA 계약과 트레이드 등 비시즌 주요 소식</p>
             </div>
             <div className="w-full min-w-0 max-w-full rounded-xl border border-white/10 bg-black/20 p-3 text-white md:w-fit md:rounded-2xl md:p-4 md:text-right">
               <div className="mb-1 text-13 font-semibold text-white/85 md:text-15">오프시즌 상태</div>

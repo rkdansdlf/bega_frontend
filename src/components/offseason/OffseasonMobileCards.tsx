@@ -1,4 +1,4 @@
-import { CalendarDaysIcon, InfoIcon, TrendingUpIcon } from '../icons/OffseasonIcons';
+import { CalendarDaysIcon, TrendingUpIcon } from '../icons/OffseasonIcons';
 import { getTeamKoreanName } from '../../utils/teamNames';
 import TeamLogo from '../common/TeamLogo';
 import { OffseasonMovement } from './offseasonListTypes';
@@ -72,14 +72,6 @@ export function OffseasonMobileCards({
                             <p className="min-w-0 break-words text-15 font-semibold leading-relaxed text-zinc-700 [overflow-wrap:anywhere] dark:text-white">
                                 {formatRemarks(summary)}
                             </p>
-                        </div>
-
-                        <div className="flex items-center justify-between text-caption font-semibold text-zinc-400 dark:text-white">
-                            <span className="inline-flex items-center gap-1">
-                                <InfoIcon className="h-3.5 w-3.5" />
-                                ID #{item.id}
-                            </span>
-                            <span>{item.team}</span>
                         </div>
                     </article>
                 );

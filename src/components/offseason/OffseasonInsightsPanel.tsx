@@ -45,7 +45,7 @@ export function OffseasonInsightsPanel({
             <div className="px-1">
                 <h2 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white">현재 필터 요약</h2>
                 <p className="mt-1 text-15 font-semibold text-zinc-500 dark:text-white">
-                    지금 보이는 결과 기준으로 가장 활발한 팀, 구분 비중, 주요 이적을 바로 훑어볼 수 있습니다.
+                    선택한 조건에서 이적이 많은 팀과 주요 이적입니다.
                 </p>
             </div>
 
