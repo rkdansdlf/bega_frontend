@@ -224,7 +224,7 @@ test('SeatMapHoverPreview persisted evidence has exact scenario identity and PNG
   assert.ok(report.results.every((result) => result.componentId === componentId));
   const screenshots = await Promise.all(report.results.map(async ({ screenshot, sha256 }) => {
     assert.ok(screenshot.startsWith(`${report.screenshots.directory}/`), `${screenshot} must stay inside its component directory`);
-    const path = new URL(`../../${screenshot}`, import.meta.url);
+    const path = new URL(`../../../${screenshot}`, import.meta.url);
     const bytes = await readFile(path);
     assert.ok(bytes.byteLength > 0, `${screenshot} must be nonzero`);
     assert.match(sha256, /^[a-f0-9]{64}$/, `${screenshot} must include a SHA-256`);
