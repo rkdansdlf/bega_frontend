@@ -133,7 +133,9 @@ export function OffseasonDesktopTable({
                                     ? 'border-emerald-200 bg-emerald-50/75 dark:border-emerald-900/50 dark:bg-emerald-950/20'
                                     : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/90'
                                     }`}>
-                                    <OffseasonSectionPill section={item.section} />
+                                    {/* The table scrolls sideways, so keep the label whole: [overflow-wrap:anywhere] made its
+                                        minimum width one letter, and at 200% text "TRADE" stacked a letter per line. */}
+                                    <OffseasonSectionPill section={item.section} className="![overflow-wrap:normal]" />
                                 </TableCell>
                                 <TableCell className={`border-y px-3 py-4 align-top ${item.isBigEvent
                                     ? 'border-emerald-200 bg-emerald-50/75 dark:border-emerald-900/50 dark:bg-emerald-950/20'

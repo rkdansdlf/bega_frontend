@@ -2,7 +2,11 @@
 /**
  * Codemod — replace arbitrary Tailwind utilities with named design tokens.
  *
- * Pixel-invariant by construction:
+ * Pixel-invariant at a 16px root font size only. text-caption/text-body and
+ * rounded-lg/xl/2xl/3xl are rem values: at 200% user text they double, while
+ * the px values they replace stay put. Check 320px width at 200% text before
+ * applying, and keep px values that cap mobile size on purpose (see
+ * docs/design-tokens.md section 6). By rule:
  *  - Typography: arbitrary `text-[NNpx]` set font-size only (line-height comes
  *    from cascade). They map to font-size-only tokens (text-body/text-caption/
  *    text-NN) defined in tailwind.config.js — NOT to Tailwind's default scale
@@ -95,4 +99,5 @@ console.log(`\n[codemod] kind=${kind} dir=${rootDir} ${dryRun ? '(DRY RUN)' : '(
 console.log(`files changed: ${filesChanged}  |  replacements: ${totalReplacements}`);
 console.log('\nreplacement breakdown:');
 [...tally.entries()].sort((a, b) => b[1] - a[1]).forEach(([k, v]) => console.log(`  ${String(v).padStart(4)}  ${k}`));
+console.log('\nnote: rem tokens equal these px values only at a 16px root; check 200% text before applying.');
 if (unmapped.size) console.log(`\n⚠ UNMAPPED (left as-is, add to map): ${[...unmapped].join(', ')}`);
