@@ -57,8 +57,6 @@ interface ProviderMeta {
   key: ProviderKey;
   label: string;
   icon: ReactElement;
-  connectedClass: string;
-  disconnectedClass: string;
 }
 
 const PROVIDERS: ProviderMeta[] = [
@@ -75,10 +73,6 @@ const PROVIDERS: ProviderMeta[] = [
         </svg>
       </div>
     ),
-    connectedClass:
-      'from-muted/70 to-card border-border text-muted-foreground',
-    disconnectedClass:
-      'from-muted/60 to-card border-border text-muted-foreground',
   },
   {
     key: 'kakao',
@@ -94,10 +88,6 @@ const PROVIDERS: ProviderMeta[] = [
         k
       </div>
     ),
-    connectedClass:
-      'from-muted/70 to-card border-border text-muted-foreground',
-    disconnectedClass:
-      'from-muted/60 to-card border-border text-muted-foreground',
   },
   {
     key: 'naver',
@@ -113,10 +103,6 @@ const PROVIDERS: ProviderMeta[] = [
         N
       </div>
     ),
-    connectedClass:
-      'from-muted/70 to-card border-border text-muted-foreground',
-    disconnectedClass:
-      'from-muted/60 to-card border-border text-muted-foreground',
   },
 ];
 
@@ -294,7 +280,7 @@ export default function AccountSettingsSection({
     return (
       <div
         key={provider.key}
-        className={`mypage-account-provider-card rounded-xl border px-4 py-3 bg-gradient-to-br ${isConnected ? provider.connectedClass : provider.disconnectedClass}`}
+        className="mypage-account-provider-card rounded-xl border border-border bg-muted/40 px-4 py-3 text-muted-foreground"
       >
         <div className="mypage-account-provider-layout flex items-start justify-between gap-3">
           <div className="mypage-account-provider-identity flex items-center gap-3 min-w-0">
