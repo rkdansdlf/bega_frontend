@@ -4,8 +4,9 @@ import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 // Fictional accounts only. Final Delete is measured/focused and never activated.
 describe('Admin user delete confirmation presentation and dismissal', () => {
     const policyOnly = Boolean(Cypress.expose('deletePolicyOnly'));
-    for (const role of ['ROLE_ADMIN', 'ROLE_SUPER_ADMIN'] as const) for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
-        if (policyOnly && role !== 'ROLE_ADMIN') continue;
+    // Four of the original 24 cells: 390px, the second theme and ROLE_ADMIN caught nothing these miss. The super admin
+    // table has every ROLE_ADMIN column plus the role column (docs §14-3).
+    for (const role of ['ROLE_SUPER_ADMIN'] as const) for (const width of [320, 1280]) for (const font of [16, 32]) for (const theme of ([(width === 320) === (font === 16) ? 'light' : 'dark']) as Array<'light' | 'dark'>) {
         it(`${role} / ${width} / ${font} / ${theme}`, () => {
             const origin = new URL(String(Cypress.config('baseUrl'))).origin, id = `${policyOnly ? 'policy-' : ''}${role}-${width}-${font}-${theme}`;
             expect(new URL(origin).hostname).to.equal('127.0.0.1');

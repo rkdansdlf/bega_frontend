@@ -19,12 +19,13 @@ export default function ChatBotFloatingButton({
     ? 'h-12 w-12 sm:h-[4.5rem] sm:w-[4.5rem]'
     : 'h-16 w-16 sm:h-[4.5rem] sm:w-[4.5rem]';
 
+  // Above the sticky header (60) and below every dialog (80 and up), so it never covers dialog buttons.
   return (
     <button
       type="button"
       data-testid={testId}
       onClick={onClick}
-      className={`fixed z-[9999] inline-flex items-center justify-center rounded-full
+      className={`fixed z-[70] inline-flex items-center justify-center rounded-full
                   ${sizeClassName} bg-primary-dark text-white
                   shadow-md hover:bg-primary-hover active:bg-primary-deep
                   transition-colors duration-200 active:scale-95
