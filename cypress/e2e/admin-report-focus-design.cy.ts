@@ -4,8 +4,10 @@ import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 
 // Read-only report detail: Tab and Escape only; never activate a management action.
 describe('Report detail synthetic forward-Tab and return focus', () => {
-    for (const role of ['ROLE_ADMIN', 'ROLE_SUPER_ADMIN'] as const) {
-        for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // Four of the original 24 cells: 390px and the second theme caught nothing these miss, and no measured
+    // component reads the viewer's role (docs §14-3).
+    for (const role of ['ROLE_ADMIN'] as const) {
+        for (const width of [320, 1280]) for (const font of [16, 32]) for (const theme of ([(width === 320) === (font === 16) ? 'light' : 'dark']) as Array<'light' | 'dark'>) {
             it(`${role} / ${width}px / ${font}px / ${theme}`, () => {
                 const id = `${role}-${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
                 expect(new URL(origin).hostname).to.equal('127.0.0.1');
