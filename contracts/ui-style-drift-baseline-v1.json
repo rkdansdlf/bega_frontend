@@ -14142,6 +14142,36 @@
       "sourceCount": 2
     },
     {
+      "file": "src/components/offseason/OffseasonMovementDetailPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[20px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason movement detail sheet header left the player name a 58px column beside the team logo and stacked it one syllable per line, 320px tall (offseason-list-state-visual, 2026-12-22). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/offseason/OffseasonMovementDetailPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason movement detail sheet header left the player name a 58px column beside the team logo and stacked it one syllable per line, 320px tall (offseason-list-state-visual, 2026-12-22). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/offseason/OffseasonMovementDetailPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the rem token of the same 16px-root value doubles at 200% root text. At 320px/200% the offseason movement detail sheet header left the player name a 58px column beside the team logo and stacked it one syllable per line, 320px tall (offseason-list-state-visual, 2026-12-22). Replace only with a px-based token.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
       "file": "src/components/admin/AdminPageRuntimeContent.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "mr-[6px]",

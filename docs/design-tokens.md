@@ -58,15 +58,15 @@ KBO Platform 프론트엔드의 브랜드 색상은 **[src/index.css](../src/ind
 
 ### 타이포 ([tailwind.config.js](../tailwind.config.js) `theme.extend.fontSize`)
 - **font-size 전용**(line-height 미지정)으로 정의 → cascade line-height를 보존. Tailwind 기본 `text-base/sm/xs`(line-height 동반)로 매핑하지 **않습니다**.
-- 시맨틱: `text-body`(=`var(--font-body-size)`, 16px) · `text-caption`(=`var(--font-caption-size)`, 14px).
+- 시맨틱: `text-body`(=`var(--font-body-size)`, 1rem) · `text-caption`(=`var(--font-caption-size)`, 0.875rem). 16px·14px는 루트 글자 16px일 때 값이다.
 - 숫자: `text-8 … text-160` (`text-11`, `text-13`, `text-15`, `text-17` 등 — px 그대로).
 
 ### 반경 ([tailwind.config.js](../tailwind.config.js) `theme.extend.borderRadius`)
-- Tailwind 기본 정확 일치값 재사용: 8px→`rounded-lg`, 12px→`rounded-xl`, 16px→`rounded-2xl`, 24px→`rounded-3xl`.
+- Tailwind 기본값 재사용: 8px→`rounded-lg`, 12px→`rounded-xl`, 16px→`rounded-2xl`, 24px→`rounded-3xl`. 이 넷은 rem이라 루트 글자 16px에서만 정확히 같다.
 - 그 외: `rounded-7 … rounded-56` (방향 변형 `rounded-t-20` 등 동일 토큰 사용).
 
 ### codemod
-- 임의값 치환은 [scripts/codemod-arbitrary-classes.mjs](../scripts/codemod-arbitrary-classes.mjs)(매핑 테이블 + `--dry-run`/`--dir`/`--kind`)로 수행. 새 크기 추가 시 이 매핑과 위 토큰을 함께 갱신.
+- 임의값 치환은 [scripts/codemod-arbitrary-classes.mjs](../scripts/codemod-arbitrary-classes.mjs)(매핑 테이블 + `--dry-run`/`--dir`/`--kind`)로 수행. 새 크기 추가 시 이 매핑과 위 토큰을 함께 갱신. 매핑의 rem 토큰은 아래 "고정 px와 rem 토큰" 조건을 따른다.
 
 ### 투명도 단계 ([tailwind.config.js](../tailwind.config.js) `theme.extend.opacity`)
 - Tailwind 3.4는 `theme.opacity`에 없는 단계(`bg-white/72`, `dark:border-white/8` 등)를 **오류 없이 아무 CSS도 만들지 않습니다.** 그래서 요소가 배경·테두리를 조용히 잃습니다.
@@ -79,6 +79,12 @@ KBO Platform 프론트엔드의 브랜드 색상은 **[src/index.css](../src/ind
 - TypeScript AST의 스타일 문자열·템플릿·인라인 값과 CSS 선언을 검사합니다. 신규 브랜드 hex/RGB, 미등록 의미 색상 유틸리티, 단순 px/rem 타이포·반경·크기·간격, 선언되지 않은 `var(--token)`이 기준선 횟수를 넘으면 실패합니다.
 - baseline은 원본 HEAD의 기존 항목을 명시하며, 이번에 해결한 항목은 허용 횟수를 줄이거나 제거했습니다. 기준선 전체를 현재 소스로 자동 갱신하여 새 결함을 수용하지 않습니다. 예외 변경에는 정확한 파일·값·사유·담당 범위를 기록합니다.
 - 구단색·AI Coach·레트로·정밀 좌석도는 의도된 표현을 유지합니다. 기존 고정 크기는 일괄 반올림하지 않습니다. `var`, `calc`, 백분율 및 SVG 좌표는 정적 크기 치환 대상에서 제외합니다.
+- **고정 px와 rem 토큰.** px 값과 숫자가 같은 rem 토큰(`p-[12px]`과 `p-3`, `gap-[8px]`과 `gap-2`, `text-[14px]`과 `text-caption`, `--space-12`)은 루트 글자 16px에서만 같은 값이다. 사용자가 글자를 200%로 키우면 rem 토큰은 두 배가 되고 px는 그대로다. 그래서 "같은 값 치환"은 화면을 바꾼다.
+  - px를 토큰으로 바꾸기 전에 320px 폭·200% 글자에서 화면을 확인한다. 반응형 시각 스펙(`*-state-visual`, `mate-visual`)은 32px 루트로 이 조건을 잰다.
+  - 큰 글자에서 모바일 간격·크기를 묶으려고 둔 px(`px-[16px] sm:px-6`처럼 `sm:` 이상은 토큰)는 의도된 값이다. 지우지 말고 기준선에 사유와 함께 둔다. 사유에는 어느 화면이 몇 px로 무너졌는지 적는다.
+  - 글자 크기를 묶을 때는 px 대신 `text-[length:min(1.5rem,10vw)]`처럼 rem과 화면 폭 중 작은 값을 쓸 수 있다. 이 형태는 드리프트 검사 대상이 아니다.
+  - 정책 게이트가 크기·간격·타이포·반경 드리프트로 실패하면 이 조건을 한 줄로 안내한다.
+  - 사례: b671742(`p-[14px]`→`p-3.5` 등 39건)가 320px/200%에서 Mate 카드를 무너뜨려 되돌렸다. 이적 목록 히어로·상세 시트도 같은 원인이었다([design-integrity-escape-analysis.md](design-integrity-escape-analysis.md) §10-3, §12-12, §12-20).
 - CSS 변수 선언은 전역 수집하므로 실제 selector scope와 cascade 유효성까지 증명하지 않습니다. 동적 스타일·임의 표현식의 의미와 화면상의 대비·잘림은 실제 Visual QA로 확인합니다.
 
 ## 7. 공통 컴포넌트 계약 (2026-10-13)

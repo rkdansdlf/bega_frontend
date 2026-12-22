@@ -260,7 +260,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
 
     return (
         <div
-            className="min-h-screen bg-[#f4f7f5] pb-24 transition-colors dark:bg-[#000000]"
+            className="min-h-screen break-keep bg-[#f4f7f5] pb-24 transition-colors dark:bg-[#000000]"
             data-testid="offseason-list-runtime"
         >
             <div className="mx-auto flex max-w-7xl flex-col gap-6 px-[16px] py-6 sm:px-6 md:gap-8 md:py-10">

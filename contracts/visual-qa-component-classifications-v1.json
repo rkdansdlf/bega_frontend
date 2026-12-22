@@ -5832,15 +5832,6 @@
       "renderAccess": "hosted"
     },
     {
-      "id": "src/components/layout/PublicNavbarDesktopAuthControls.tsx#COMPACT_AUTH_BUTTON_SIZE",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=literal",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
       "id": "src/components/layout/PublicNavbarDesktopAuthControls.tsx#PublicNavbarDesktopAuthControls",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
