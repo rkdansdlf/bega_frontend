@@ -13,6 +13,7 @@ import { useAuthProfileSnapshot } from '../store/authStore';
 import { ProfileAvatar } from './ui/ProfileAvatar';
 import type { CheerPostType, LinkedContent, ShareMode } from '../api/cheerApi';
 import LazyEmojiPicker from './LazyEmojiPicker';
+import { useAnchoredPopoverPlacement } from '../hooks/useAnchoredPopoverPlacement';
 import PlainDialog from './ui/plain-dialog';
 import CheerLinkedContentCard from './cheer/CheerLinkedContentCard';
 import {
@@ -20,6 +21,10 @@ import {
     getCheerContentLength,
     isCheerContentWithinLimits,
 } from '../utils/cheerContentLimits';
+
+// Opened below a dialog's scrolling body, the picker landed under its fold (3-4% visible);
+// the hook flips it above the button or scrolls it into view, and keeps it inside the dialog.
+const emojiPickerSize = { width: 300, height: 320 };
 
 export interface CheerWritePayload {
     content: string;
@@ -168,6 +173,8 @@ export function CheerWriteModalContent({
     const isDarkMode = resolvedTheme === 'dark' || theme === 'dark';
     const fileInputRef = useRef<HTMLInputElement | null>(null);
     const emojiPickerRef = useRef<HTMLDivElement>(null);
+    const emojiPopupRef = useRef<HTMLDivElement>(null);
+    const emojiPlacement = useAnchoredPopoverPlacement(showEmojiPicker, emojiPickerRef, emojiPopupRef, emojiPickerSize);
     const previewsRef = useRef(previews);
     useEffect(() => { previewsRef.current = previews; }, [previews]);
 
@@ -499,13 +506,16 @@ export function CheerWriteModalContent({
                                             <SmileIcon className="w-5 h-5" />
                                         </button>
                                         {showEmojiPicker && (
-                                            <div className="absolute top-full left-0 z-50 mt-2">
-                                                {/* The emoji button sits at the toolbar's left edge: right-aligned at sm+ the picker grew past
-                                                    the dialog's left edge and its first two columns were clipped; 400px also ran past the bottom. */}
+                                            <div
+                                                ref={emojiPopupRef}
+                                                className={`absolute left-0 z-50 ${emojiPlacement.above ? 'bottom-full mb-2' : 'top-full mt-2'}`}
+                                                style={emojiPlacement.offsetX ? { left: emojiPlacement.offsetX } : undefined}
+                                            >
+                                                {/* Left-aligned: right-aligned at sm+ it grew past the dialog's left edge (docs §12-18). */}
                                                 <LazyEmojiPicker
                                                     isDarkMode={isDarkMode}
                                                     onEmojiSelect={handleEmojiSelect}
-                                                    height={320}
+                                                    height={emojiPickerSize.height}
                                                 />
                                             </div>
                                         )}

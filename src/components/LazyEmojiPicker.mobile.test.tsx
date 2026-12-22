@@ -87,8 +87,13 @@ test('emoji picker callers keep the trigger reachable and anchor the mobile popu
   assert.match(commentSource, /aria-label="이모지 선택"/);
   assert.match(commentSource, /h-11 w-11[^"\n]*focus-visible:ring-2/);
   // The trigger sits at the toolbar's left edge, so the picker opens rightward at every width: right-aligned
-  // at sm+ it grew past the dialog's left edge and its first columns were clipped.
-  assert.match(writeSource, /absolute top-full left-0 z-50 mt-2">/);
+  // at sm+ it grew past the dialog's left edge and its first columns were clipped. Both dialogs place it with
+  // the anchored-popover hook: opened below the scrolling body it landed under the fold (3-4% visible).
+  for (const source of [writeSource, commentSource]) {
+    assert.match(source, /absolute left-0 z-50 \$\{emojiPlacement\.above \? 'bottom-full mb-2' : 'top-full mt-2'\}/);
+    assert.match(source, /useAnchoredPopoverPlacement\(showEmojiPicker, emojiPickerRef, emojiPopupRef, emojiPickerSize\)/);
+  }
   assert.doesNotMatch(writeSource, /sm:left-auto sm:right-0/);
-  assert.match(writeSource, /onEmojiSelect=\{handleEmojiSelect\}\s*height=\{320\}/);
+  assert.match(writeSource, /emojiPickerSize = \{ width: 300, height: 320 \}/);
+  assert.match(writeSource, /onEmojiSelect=\{handleEmojiSelect\}\s*height=\{emojiPickerSize\.height\}/);
 });
