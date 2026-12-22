@@ -289,22 +289,24 @@ describe('Security surface real smoke', () => {
       }
 
       const uniqueSuffix = Date.now().toString().slice(-8);
+      const email = `it_ui_security_${uniqueSuffix}@example.com`;
+      const password = fallbackLoginPassword;
       return createAccount(
-        `it_ui_security_${uniqueSuffix}@example.com`,
-        fallbackLoginPassword,
+        email,
+        password,
         `itui${uniqueSuffix}`,
       ).then((created) => {
         if (!created) {
           return undefined;
         }
 
-        return loginWithCredentials(created.email, created.password).then((canLogin) => {
+        return loginWithCredentials(email, password).then((canLogin) => {
           if (!canLogin) {
             return undefined;
           }
 
           cy.clearCookies();
-          return created;
+          return { email, password };
         });
       });
     }) as unknown as Cypress.Chainable<{ email: string; password: string } | undefined>;
