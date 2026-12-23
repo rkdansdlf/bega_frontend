@@ -94905,6 +94905,56 @@
       "constraints": []
     },
     {
+      "id": "src/components/home/HomeGameCard.tsx#FinalScoreRow",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/home/HomeGameCard.tsx#HomeGameCard:data=populated|interactions=default|variant.logo=normal|variant.theme=light",
+          "state:src/components/home/HomeGameCard.tsx#HomeGameCard:data=populated|interactions=default|variant.logo=normal|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The hosted leaf is mounted by direct parent src/components/home/HomeGameCard.tsx#HomeGameCard; payload coverage remains with the parent contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeGameCard.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted leaf does not make an independent authorization decision.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeGameCard.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership remains with the direct parent or child contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeGameCard.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted leaf performs no independent transport request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeGameCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/home/HomeGameCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/home/HomeGameCard.tsx#HomeDeferredTeamLogo",
       "status": "registered",
       "renderAccess": "hosted",
@@ -95716,56 +95766,6 @@
         "data": {
           "notApplicable": {
             "reason": "The hosted home schedule game list is mounted by its direct parent runtime; payload and interaction coverage stays with the parent or direct child contract.",
-            "owner": "frontend-home",
-            "testEvidence": "src/components/home/HomeMatchPanel.tsx"
-          }
-        },
-        "permissions": {
-          "notApplicable": {
-            "reason": "The hosted leaf does not make an independent authorization decision.",
-            "owner": "frontend-home",
-            "testEvidence": "src/components/home/HomeMatchPanel.tsx"
-          }
-        },
-        "interactions": {
-          "notApplicable": {
-            "reason": "Interaction ownership remains with the direct parent or child component contract.",
-            "owner": "frontend-home",
-            "testEvidence": "src/components/home/HomeMatchPanel.tsx"
-          }
-        },
-        "system": {
-          "notApplicable": {
-            "reason": "The hosted leaf performs no independent transport request.",
-            "owner": "frontend-home",
-            "testEvidence": "src/components/home/HomeMatchPanel.tsx"
-          }
-        }
-      },
-      "variants": {
-        "notApplicable": {
-          "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
-          "owner": "frontend-home",
-          "testEvidence": "src/components/home/HomeMatchPanel.tsx"
-        }
-      },
-      "constraints": []
-    },
-    {
-      "id": "src/components/home/HomeMatchPanel.tsx#HomeScheduleListHeader",
-      "status": "registered",
-      "renderAccess": "hosted",
-      "render": {
-        "mode": "hosted",
-        "hostScenarioIds": [
-          "state:src/components/home/HomeMatchPanel.tsx#HomeMatchPanel:data=populated|interactions=default|system=idle|variant.tab=regular|variant.theme=light",
-          "state:src/components/home/HomeMatchPanel.tsx#HomeMatchPanel:data=populated|interactions=default|system=idle|variant.tab=regular|variant.theme=dark"
-        ]
-      },
-      "axes": {
-        "data": {
-          "notApplicable": {
-            "reason": "The hosted home schedule list header is mounted by its direct parent runtime; payload and interaction coverage stays with the parent or direct child contract.",
             "owner": "frontend-home",
             "testEvidence": "src/components/home/HomeMatchPanel.tsx"
           }
