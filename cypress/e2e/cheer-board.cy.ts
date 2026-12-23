@@ -250,10 +250,17 @@ describe('Cheer Board', () => {
                             isOwner: false,
                             ...feed.other,
                         }),
+                        makePost({
+                            id: 3,
+                            content: 'A post right below the others.',
+                            author: 'ThirdUser',
+                            authorId: 125,
+                            authorHandle: 'thirduser',
+                        }),
                     ],
                     last: true,
                     totalPages: 1,
-                    totalElements: 2,
+                    totalElements: 3,
                     size: 20,
                     number: 0
                 }
@@ -441,11 +448,11 @@ describe('Cheer Board', () => {
         it('should update an owned post', () => {
             const updatedContent = 'This is an edited test post.';
 
-            cy.intercept('GET', '**/api/cheer/posts/1', {
+            cy.intercept('GET', '**/api/cheer/posts/1', (req) => req.reply({
                 statusCode: 200,
                 body: {
                     id: 1,
-                    content: 'This is a test post content.',
+                    content: feed.owned?.content ?? 'This is a test post content.',
                     author: 'TestUser',
                     authorId: 123,
                     authorHandle: 'testuser',
@@ -473,7 +480,7 @@ describe('Cheer Board', () => {
                     images: [],
                     imageUrls: []
                 }
-            }).as('getPostForEdit');
+            })).as('getPostForEdit');
 
             cy.intercept('GET', '**/api/cheer/posts/1/images', {
                 statusCode: 200,
@@ -532,7 +539,9 @@ describe('Cheer Board', () => {
                 .its('request.url')
                 .should('include', '/api/cheer/posts/1');
             cy.location('pathname').should('eq', '/cheer/1');
-            cy.contains('게시글이 수정되었습니다.').should('be.visible');
+            // Wait for the detail page: the edit page's own layout can still show the message until then.
+            cy.get('[data-testid="cheer-detail-article"]').should('be.visible').and('contain.text', updatedContent);
+            cy.contains('[role="status"]', '게시글이 수정되었습니다.').should('be.visible');
         });
 
         it('should update an owned post with a newly uploaded image', () => {
@@ -677,6 +686,14 @@ describe('Cheer Board', () => {
 
             getNonOwnedPostCard().find('button[aria-label*="리포스트"]').click();
             cy.get('[role="menu"], [role="dialog"]').should('be.visible');
+            // The next card must not paint over the open menu.
+            cy.get('[role="menu"] [role="menuitem"]').should('have.length', 2).and(($items) => {
+                $items.each((_, item) => {
+                    const box = item.getBoundingClientRect();
+                    const hit = item.ownerDocument.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+                    expect(item.contains(hit), `${item.textContent} receives the pointer`).to.eq(true);
+                });
+            });
             cy.get('[role="menu"], [role="dialog"]').contains('button', /^리포스트$/).first().click();
             cy.wait('@toggleRepost')
                 .its('request.url')

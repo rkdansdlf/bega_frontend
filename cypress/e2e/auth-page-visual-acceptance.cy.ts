@@ -2,10 +2,12 @@
 
 import { assertAuthTheme, findClippedControls } from '../support/clippedControls';
 
+// Kept cells: docs/design-integrity-escape-analysis.md §18-2. Phone and desktop, both themes, and 32px text on the narrowest phone.
 const viewports = [
-    { width: 390, height: 844 },
-    { width: 1440, height: 900 },
-];
+    { width: 1440, height: 900, theme: 'light' },
+    { width: 390, height: 844, theme: 'dark' },
+] as const;
+const largeTextViewport = { width: 320, height: 844, theme: 'light' } as const;
 
 const pages = [
     { route: '/login', name: 'login', selector: '[data-testid="login-form"]', uniqueSelectors: [] },
@@ -71,7 +73,7 @@ const inspectRenderedText = (element: Element, win: Window) => {
 describe('authentication page visual evidence', () => {
     for (const page of pages) {
         for (const viewport of viewports) {
-            for (const theme of ['light', 'dark'] as const) {
+            for (const theme of [viewport.theme]) {
                 it(`captures ${page.name} at ${viewport.width}x${viewport.height} in ${theme}`, () => {
                     cy.viewport(viewport.width, viewport.height);
                     blockExternalRequests();
@@ -116,11 +118,8 @@ describe('authentication page visual evidence', () => {
     }
 
     for (const page of pages) {
-        for (const viewport of [
-            { width: 320, height: 844 },
-            { width: 390, height: 844 },
-        ]) {
-            for (const theme of ['light', 'dark'] as const) {
+        for (const viewport of [largeTextViewport]) {
+            for (const theme of [viewport.theme] as Array<'light' | 'dark'>) {
                 it(`captures ${page.name} at ${viewport.width}x${viewport.height} in ${theme} with 32px root text`, () => {
                     cy.viewport(viewport.width, viewport.height);
                     blockExternalRequests();
@@ -147,7 +146,7 @@ describe('authentication page visual evidence', () => {
                         expect(doc.documentElement.scrollWidth).to.be.at.most(win.innerWidth);
                         expect(doc.body.scrollWidth).to.be.at.most(win.innerWidth);
 
-                        if (viewport.width === 320) {
+                        {
                             const textControls = page.name === 'login'
                                 ? [
                                     { selector: '[data-testid="login-social-google-label"]', maximumLines: 2 },

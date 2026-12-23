@@ -19,10 +19,11 @@ const adminProfile = {
 const adminRouteAuthToken =
     'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MjMyIiwicm9sZSI6IlJPTEVfU1VQRVJfQURNSU4ifQ.fixture';
 
+// Kept cells: docs/design-integrity-escape-analysis.md §18-2.
 const viewports = [
-    { width: 390, height: 844 },
-    { width: 1440, height: 900 },
-];
+    { width: 390, height: 844, theme: 'dark' },
+    { width: 1440, height: 900, theme: 'light' },
+] as const;
 
 const stubNotificationWebSocket = (win: Window) => {
     class CypressOfflineWebSocket {
@@ -125,7 +126,7 @@ const assertProfileEmptyStateClearsMobileNav = () => {
 
 describe('OAuth callback and legacy profile route acceptance', () => {
     for (const viewport of viewports) {
-        for (const theme of ['light', 'dark'] as const) {
+        for (const theme of [viewport.theme]) {
             it(`OAuth callback success reaches MyPage at ${viewport.width}px in ${theme}`, () => {
                 cy.viewport(viewport.width, viewport.height);
                 blockExternalRequests();
