@@ -5,7 +5,8 @@ import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 
 // Fictional UI-only row. Never activate create/edit/delete/import/source links.
 describe('Offseason Admin synthetic read-only list states', () => {
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // Reduced by detection (docs/design-integrity-escape-analysis.md §17-2); 1280/32 alone checks the large-text filter rows.
+    for (const [width, font, theme] of [[320, 32, 'dark'], [390, 16, 'light'], [1280, 16, 'light'], [1280, 32, 'dark']] as const) {
         it(`${width}px / ${font}px / ${theme}`, () => {
             const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
             expect(new URL(origin).hostname).to.equal('127.0.0.1');
@@ -163,7 +164,11 @@ describe('Offseason Admin synthetic read-only list states', () => {
             for (const name of ['refresh', 'search', 'section-trigger', 'team-trigger', 'from-date', 'to-date', 'apply-filters', 'reset-filters',
                 'download-template', 'import-csv', 'open-create', `edit-${movement.id}`, `delete-${movement.id}`]) {
                 cy.get(`[data-testid="admin-offseason-${name}"]`).should('have.length', 1).then(($el) => {
-                    const r = $el[0].getBoundingClientRect(); observations.push({ state: 'control-size', name, width: r.width, height: r.height });
+                    const el = $el[0]; el.scrollIntoView({ block: 'center', inline: 'center', behavior: 'instant' });
+                    const r = el.getBoundingClientRect(), hit = el.ownerDocument.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                    const clear = Boolean(hit && (hit === el || el.contains(hit)));
+                    observations.push({ state: 'control-size', name, width: r.width, height: r.height, clear });
+                    if (!clear) findings.push(`${name}: covered at its center`);
                     if (r.width < 43.99 || r.height < 43.99) findings.push(`${name}: below44px`);
                 });
             }

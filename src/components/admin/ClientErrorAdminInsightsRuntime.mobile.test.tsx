@@ -219,3 +219,11 @@ test('client error insights renders nullable alerts and every visual badge combi
   assert.equal((html.match(/>메시지 없음<\/p>/g) ?? []).length, 12);
   assert.equal((html.match(/failure: MOCK_DELIVERY_FAILURE/g) ?? []).length, 6);
 });
+
+test('client error insights do not present a failed read as an empty history', () => {
+  const html = renderToStaticMarkup(createElement(ClientErrorAdminInsightsRuntime, { dashboard: null, failed: true }));
+
+  assert.match(html, /최근 피드백을 불러오지 못했습니다\./);
+  assert.match(html, /최근 알림 이력을 불러오지 못했습니다\./);
+  assert.doesNotMatch(html, /없습니다\./);
+});

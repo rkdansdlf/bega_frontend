@@ -419,18 +419,27 @@ export default function AdminCommunityRuntime({
     }
     if (activeTab === 'users' && !usersLoaded) {
       void loadUsers(searchTerm || undefined);
+    }
+  }, [activeTab, searchTerm, usersLoaded, visualQaStateOverride]);
+
+  // One effect per list: a shared one refetched posts or mates whenever a late users response arrived.
+  useEffect(() => {
+    if (visualQaStateOverride) {
       return;
     }
-
     if (activeTab === 'posts' && !postsLoaded) {
       void loadPosts();
+    }
+  }, [activeTab, postsLoaded, visualQaStateOverride]);
+
+  useEffect(() => {
+    if (visualQaStateOverride) {
       return;
     }
-
     if (activeTab === 'parties' && !matesLoaded) {
       void loadMates();
     }
-  }, [activeTab, matesLoaded, postsLoaded, searchTerm, usersLoaded, visualQaStateOverride]);
+  }, [activeTab, matesLoaded, visualQaStateOverride]);
 
   const usersPanelProps: ComponentProps<typeof UsersAdminPanelComponent> = {
     searchTerm,
