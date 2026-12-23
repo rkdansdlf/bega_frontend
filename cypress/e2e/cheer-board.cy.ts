@@ -289,7 +289,9 @@ describe('Cheer Board', () => {
 
             // Should trigger a new request with sort parameter
             cy.wait('@getPopularPosts');
-            cy.contains('Popular post 1').should('be.visible');
+            // The side panel lists popular posts too, so look at the feed cards themselves.
+            card('Popular post 1').should('be.visible');
+            card('Another test post.').should('not.exist');
         });
 
         it('should render cheer avatar frames and composer ring with stable sizing', () => {
