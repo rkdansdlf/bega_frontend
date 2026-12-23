@@ -59,10 +59,11 @@ export const useDiaryStatistics = (visualQaStateOverride?: DiaryStatisticsVisual
   // ========== Fetch Statistics ==========
   // ========== Fetch Statistics ==========
   const {
-    data: statistics = getInitialStatistics(),
+    data: queryStatistics,
     isLoading,
     isError,
     error,
+    refetch: refetchStatistics,
   } = useQuery<DiaryStatistics>({
     queryKey: PRIVATE_QUERY_KEYS.diaryStatistics(viewerScope),
     queryFn: () => fetchDiaryStatistics(), // Error handled by useEffect below
@@ -79,7 +80,7 @@ export const useDiaryStatistics = (visualQaStateOverride?: DiaryStatisticsVisual
   }, [error]);
 
   const diaryEntries = visualQaStateOverride?.diaryEntries ?? queryDiaryEntries;
-  const effectiveStatistics = visualQaStateOverride?.statistics ?? statistics;
+  const effectiveStatistics = visualQaStateOverride?.statistics ?? queryStatistics ?? getInitialStatistics();
 
   // ========== Emoji Statistics ==========
   const emojiStats = useMemo(() => {
@@ -97,5 +98,8 @@ export const useDiaryStatistics = (visualQaStateOverride?: DiaryStatisticsVisual
     isLoading: visualQaStateOverride?.isLoading ?? isLoading,
     isError,
     diaryEntries,
+    // 이미 받은 통계가 있으면 재조회가 실패해도 값을 유지한다.
+    isStatisticsUnavailable: isError && queryStatistics === undefined,
+    refetchStatistics,
   };
 };

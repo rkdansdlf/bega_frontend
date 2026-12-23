@@ -2,6 +2,7 @@ import type { DiaryStatistics } from '../../types/diary';
 import { useDiaryStatistics } from '../../hooks/useDiaryStatistics';
 import LoadingSpinner from '../LoadingSpinner';
 import BadgeShowcase from './BadgeShowcase';
+import MyPageSeasonEmptyState from './MyPageSeasonEmptyState';
 import {
   MyPageCrownIcon,
   MyPageMapPinIcon,
@@ -36,6 +37,34 @@ export default function BadgesSection({
 
   if (isLoading) {
     return <LoadingSpinner size="lg" text="배지 도감을 불러오는 중..." fullScreen={false} />;
+  }
+
+  if (visualQaStateOverride === undefined && liveState.isStatisticsUnavailable) {
+    return (
+      <section
+        className="mypage-season-section mypage-season-section--error"
+        data-screen-label="배지 도감"
+        data-testid="mypage-badge-error"
+      >
+        <div className="mypage-season-head">
+          <div>
+            <h1>배지 도감</h1>
+            <p>직관 기록 기반으로 획득한 배지를 확인해요</p>
+          </div>
+        </div>
+
+        <div role="alert">
+          <MyPageSeasonEmptyState
+            icon={<MyPageTicketIcon />}
+            title="배지 정보를 불러오지 못했어요"
+            description="획득한 배지는 그대로예요. 잠시 후 다시 시도해 주세요."
+            actionLabel="다시 시도"
+            onAction={() => void liveState.refetchStatistics()}
+            tone="danger"
+          />
+        </div>
+      </section>
+    );
   }
 
   return (

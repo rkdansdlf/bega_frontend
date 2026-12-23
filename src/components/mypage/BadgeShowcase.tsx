@@ -24,7 +24,7 @@ const BADGES: BadgeInfo[] = [
     { id: 'ticket', name: '첫 직관', icon: MyPageTicketIcon, description: '첫 다이어리 작성', color: 'var(--mp-accent)' },
     { id: 'flame', name: '불꽃 응원단', icon: MyPageFlameIcon, description: '10경기 이상 직관', color: 'var(--mp-gold)' },
     { id: 'map-pin', name: '구장 마스터', icon: MyPageMapPinIcon, description: '3개 이상 구장 방문', color: 'var(--mp-fg)' },
-    { id: 'sparkles', name: '승리요정', icon: MyPageSparklesIcon, description: '승률 60% 이상 (10경기+)', color: 'var(--mp-win)' },
+    { id: 'sparkles', name: '승리요정', icon: MyPageSparklesIcon, description: '승률 60%+ (10경기+)', color: 'var(--mp-win)' },
     { id: 'crown', name: '레전드', icon: MyPageCrownIcon, description: '50경기 이상 직관', color: 'var(--mp-fg-muted)' },
 ];
 
@@ -54,7 +54,15 @@ export default function BadgeShowcase({ earnedBadges = [] }: BadgeShowcaseProps)
                                 )}
                             </div>
                             <div className="mypage-season-badge-name">{badge.name}</div>
-                            <div className="mypage-season-badge-desc">{badge.description}</div>
+                            <div className="mypage-season-badge-desc">
+                                {/* "(10경기+)"처럼 기호가 섞인 단어가 줄 중간에서 끊기지 않게 단어 단위로 묶는다. */}
+                                {badge.description.split(' ').map((word, index) => (
+                                    <React.Fragment key={word}>
+                                        {index > 0 && ' '}
+                                        <span className="whitespace-nowrap">{word}</span>
+                                    </React.Fragment>
+                                ))}
+                            </div>
                             <span className={`mypage-season-badge-state ${isEarned ? 'is-earned' : ''}`}>
                                 {statusLabel}
                             </span>

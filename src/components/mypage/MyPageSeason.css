@@ -1688,6 +1688,10 @@ button.mypage-season-cell:focus-visible {
   transition: filter 0.14s ease, transform 0.14s ease;
 }
 
+.mypage-season-section--error .mypage-season-empty-action {
+  min-height: 44px;
+}
+
 .mypage-season-empty-action:hover {
   filter: brightness(1.05);
   transform: translateY(-1px);

@@ -33,7 +33,7 @@ describe('My Page badge read states with non-production diary fixtures', () => {
       const empty = fixture(0, 0, []), partial = fixture(10, 5, badgeIds.slice(0, 3)), full = fixture(50, 30, badgeIds);
       const reads: string[] = [], mutations: string[] = [], unexpected: string[] = [], findings: string[] = [];
       const observations: Array<Record<string, unknown>> = [];
-      let mode: 'error' | 'empty' | 'partial' | 'full' = 'error', foreignBlocked = 0, profileReads = 0, finished = false, release!: () => void;
+      let mode: 'error' | 'retry' | 'empty' | 'partial' | 'full' = 'error', foreignBlocked = 0, profileReads = 0, finished = false, release!: () => void;
       const gate = new Cypress.Promise<void>((resolve) => { release = resolve; });
       const persist = () => cy.then(() => cy.writeFile(`${Cypress.config('screenshotsFolder')}/badges-${id}.json`, {
         width, font, theme, pressureOnly, reads, mutations, unexpected, findings, observations, foreignBlocked, profileReads, finished,
@@ -61,7 +61,7 @@ describe('My Page badge read states with non-production diary fixtures', () => {
         reads.push(`${mode}:${endpoint}`); req.alias = endpoint;
         if (mode === 'error') return gate.then(() => req.reply(endpoint === 'entries'
           ? { body: [] } : { statusCode: 503, body: { message: '합성 배지 통계 조회 실패' } }));
-        const data = mode === 'empty' ? empty : mode === 'partial' ? partial : full;
+        const data = mode === 'empty' ? empty : mode === 'partial' || mode === 'retry' ? partial : full;
         return req.reply({ body: endpoint === 'entries' ? data.entries : data.statistics });
       });
       const visit = () => cy.visit('/mypage?view=badges', { onBeforeLoad(win) {
@@ -122,11 +122,22 @@ describe('My Page badge read states with non-production diary fixtures', () => {
       cy.viewport(width, width === 1280 ? 900 : 844); visit();
       cy.contains('배지 도감을 불러오는 중...').should('exist'); cy.get(catalog).should('not.exist'); sample('.mypage-season-view-scope', 'held');
       cy.then(() => release()); cy.wait('@entries'); cy.wait('@statistics'); cy.wait('@statistics');
-      cy.get(catalog).should('exist'); assertBadges(empty); sample(catalog, 'failed-overview');
-      cy.get(catalog).then(($el) => {
-        const hasFailure = /불러오지 못|실패|오류/.test($el.text()); observations.push({ state: 'failure-status', hasFailure, earned: 0 });
-        if (!hasFailure) findings.push('statistics503: zero/unearned catalogue without failure message');
+      // A failed read is not evidence of zero records: no catalogue numbers or badge states may be shown.
+      const failure = '[data-testid="mypage-badge-error"]', retry = `${failure} .mypage-season-empty-action`;
+      cy.get(failure).should('exist'); cy.get(catalog).should('not.exist'); cy.get(showcase).should('not.exist'); sample(failure, 'failed-overview');
+      cy.get(`${failure} [role="alert"]`).then(($el) => {
+        const hasFailure = /불러오지 못/.test($el.text()); observations.push({ state: 'failure-status', hasFailure });
+        if (!hasFailure) findings.push('statistics503: no failure message');
+        if (/미획득|획득 완료|\d+회/.test($el[0].closest(failure)!.textContent ?? '')) findings.push('statistics503: badge state or count shown without data');
       });
+      align(retry); cy.get(retry).then(($el) => {
+        const el = $el[0], r = el.getBoundingClientRect(), hit = el.ownerDocument.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+        observations.push({ state: 'failure-retry', width: r.width, height: r.height });
+        if (r.width < 43.99 || r.height < 43.99) findings.push('statistics503: retry below44px');
+        if (!(hit && (hit === el || el.contains(hit)))) findings.push('statistics503: retry obscured');
+      });
+      cy.then(() => { mode = 'retry'; }); cy.get(retry).click({ scrollBehavior: false }); cy.wait('@statistics');
+      cy.get(failure).should('not.exist'); assertBadges(partial);
       for (const [nextMode, data] of [['empty', empty], ['partial', partial], ['full', full]] as const) {
         cy.then(() => { mode = nextMode; }); visit(); cy.wait('@entries'); cy.wait('@statistics'); assertBadges(data);
         sample(catalog, `${nextMode}-overview`); sample(showcase, `${nextMode}-badges`); criteria(nextMode);
@@ -139,7 +150,7 @@ describe('My Page badge read states with non-production diary fixtures', () => {
       });
       cy.then(() => {
         expect(reads.filter((value) => value.endsWith(':entries'))).to.deep.equal(['error:entries','empty:entries','partial:entries','full:entries']);
-        expect(reads.filter((value) => value.endsWith(':statistics'))).to.deep.equal(['error:statistics','error:statistics','empty:statistics','partial:statistics','full:statistics']);
+        expect(reads.filter((value) => value.endsWith(':statistics'))).to.deep.equal(['error:statistics','error:statistics','retry:statistics','empty:statistics','partial:statistics','full:statistics']);
         expect(mutations).to.deep.equal([]); expect(unexpected).to.deep.equal([]); finished = true;
       }); persist(); cy.then(() => expect(findings, 'bounded design findings').to.deep.equal([]));
     });
