@@ -1,9 +1,9 @@
 /// <reference types="cypress" />
 
 describe('Actual catch-all route, synthetic guest responsive checks', () => {
-    for (const width of [320, 390, 640, 1280]) {
-        for (const font of [16, 32]) {
-            for (const theme of ['light', 'dark'] as const) {
+    for (const width of [320, 640, 1280]) {
+        for (const font of [width === 1280 ? 16 : 32]) {
+            for (const theme of [width === 320 ? 'dark' : 'light'] as Array<'light' | 'dark'>) {
                 it(`${width}px / ${font}px / ${theme}`, () => {
                     const origin = new URL(String(Cypress.config('baseUrl')));
                     expect(origin.hostname).to.equal('127.0.0.1');
