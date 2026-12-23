@@ -40,7 +40,7 @@ describe('Admin community list design states', () => {
                         let writes = 0, pending = 0, release!: () => void, releaseRest!: () => void;
                         const gate = new Cypress.Promise<void>((resolve) => { release = resolve; });
                         const restGate = new Cypress.Promise<void>((resolve) => { releaseRest = resolve; });
-                        let usersGate = Cypress.Promise.resolve(), releaseUsers!: () => void;
+                        let usersGate = Cypress.Promise.resolve(), releaseUsers!: () => void, usersHeld = false;
                         const persist = () => cy.writeFile(`${Cypress.config('screenshotsFolder')}/admin-community-${id}.json`, {
                             tab, width, font, theme, role: admin.role, browserCacheDisabled: true, findings, observations, responses, writes,
                         });
@@ -60,7 +60,10 @@ describe('Admin community list design states', () => {
                         cy.intercept('**/auth/**', { statusCode: 503, body: {} });
                         cy.intercept('GET', '**/auth/mypage*', { statusCode: 200, body: { success: true, data: admin } });
                         cy.intercept('GET', '**/api/admin/stats*', { statusCode: 200, body: { success: true, data: { totalUsers: 1, totalPosts: 2, totalMates: 2 } } });
-                        cy.intercept('GET', '**/api/admin/users*', (req) => usersGate.then(() => req.reply({ statusCode: 200, body: { success: true, data: [] } }))).as('users');
+                        cy.intercept('GET', '**/api/admin/users*', (req) => {
+                            usersHeld = true;
+                            return usersGate.then(() => req.reply({ statusCode: 200, body: { success: true, data: [] } }));
+                        }).as('users');
                         cy.intercept('GET', '**/api/chat/my/unread-counts', { statusCode: 200, body: { success: true, data: 0 } });
                         cy.intercept('GET', '**/api/notifications/my*', { statusCode: 200, body: [] });
                         cy.intercept('GET', `**/api/admin/${kind}`, (req) => {
@@ -81,14 +84,15 @@ describe('Admin community list design states', () => {
                             command: 'Network.setCacheDisabled', params: { cacheDisabled: true },
                         }));
                         const visit = (lateUsers = false) => {
-                            if (lateUsers) cy.then(() => { usersGate = new Cypress.Promise<void>((resolve) => { releaseUsers = resolve; }); });
+                            if (lateUsers) cy.then(() => { usersHeld = false; usersGate = new Cypress.Promise<void>((resolve) => { releaseUsers = resolve; }); });
                             cy.visit('/admin', { onBeforeLoad(win) {
                                 win.localStorage.clear(); win.sessionStorage.clear();
                                 seedCypressAuthState(win, admin, undefined, { theme });
                                 win.document.documentElement.style.fontSize = `${font}px`;
                                 win.document.documentElement.style.scrollBehavior = 'auto';
                             } });
-                            if (!lateUsers) cy.wait('@users');
+                            if (lateUsers) cy.wrap(null).should(() => expect(usersHeld, 'held users request observed').to.equal(true));
+                            else cy.wait('@users');
                             cy.get(`[data-testid="admin-tab-${tab}"]`, { timeout: 20000 }).then(($el) => $el[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
                             cy.get(`[data-testid="admin-tab-${tab}"]`).click();
                             cy.get(panel).should('exist');
