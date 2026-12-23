@@ -282,6 +282,7 @@ jobs:
       env_exports: |
         VITE_SITE_URL=${{ vars.VITE_SITE_URL || 'https://www.begabaseball.xyz' }}
         VITE_API_BASE_URL=${{ vars.VITE_API_BASE_URL || 'https://api.begabaseball.xyz' }}
+        CWV_LAB_MOCK_ALL_API=${{ github.event_name == 'pull_request' }}
       run_script: |
         npm run gate:cwv:lab
       summary_script: |

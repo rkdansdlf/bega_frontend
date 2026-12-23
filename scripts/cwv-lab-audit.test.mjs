@@ -12,6 +12,7 @@ const labScriptPath = path.join(scriptDir, 'cwv-lab-audit.mjs');
 
 const writeMockPlaywrightModule = (filePath) => {
   writeFileSync(filePath, `
+import { writeFileSync } from 'node:fs';
 const metricNumber = (name, fallback) => {
   const value = Number(process.env[name] || fallback);
   return Number.isFinite(value) ? value : fallback;
@@ -28,14 +29,54 @@ const createLocator = () => ({
   click: async () => undefined,
 });
 
-const createPage = () => ({
+// Replays sample requests through the registered routes, newest first, the way
+// Playwright resolves them, and logs how each one was answered.
+const SAMPLE_REQUESTS = [
+  { method: 'GET', url: 'https://api.example.test/api/leaderboard' },
+  { method: 'OPTIONS', url: 'https://api.example.test/api/leaderboard' },
+  { method: 'GET', url: 'https://api.example.test/api/auth/mypage' },
+  { method: 'GET', url: 'http://127.0.0.1:5180/assets/api/chunk.js' },
+];
+
+const matches = (matcher, url) => (
+  typeof matcher === 'function'
+    ? matcher(new URL(url))
+    : new URL(url).pathname.startsWith(matcher.replace('**', '').replace('*', ''))
+);
+
+const replayRequests = async (routes) => {
+  const results = [];
+  for (const sample of SAMPLE_REQUESTS) {
+    const entry = routes.findLast(([matcher]) => matches(matcher, sample.url));
+    let response = null;
+    await entry?.[1]({
+      request: () => ({
+        url: () => sample.url,
+        method: () => sample.method,
+        headers: () => ({}),
+      }),
+      fulfill: async (value) => {
+        response = value;
+      },
+    });
+    results.push({ ...sample, status: response?.status ?? null });
+  }
+  return results;
+};
+
+const createPage = (routes = []) => ({
   addInitScript: async () => undefined,
-  route: async () => undefined,
+  route: async (matcher, handler) => {
+    routes.push([matcher, handler]);
+  },
   getByRole: () => createLocator(),
   locator: () => createLocator(),
-  goto: async () => ({
-    status: () => 200,
-  }),
+  goto: async () => {
+    if (process.env.CWV_LAB_MOCK_REQUEST_LOG) {
+      writeFileSync(process.env.CWV_LAB_MOCK_REQUEST_LOG, JSON.stringify(await replayRequests(routes)));
+    }
+    return { status: () => 200 };
+  },
   evaluate: async (fn) => {
     const source = String(fn);
     if (source.includes('window.__cwvLabPendingAction') && source.includes('return startTime')) {
@@ -210,4 +251,42 @@ test('cwv lab audit-only mode records review without failing the process', () =>
   assert.equal(report.summaries.every((summary) => summary.officialLabAssessment === 'pass'), true);
   assert.equal(report.summaries.every((summary) => summary.strictLabAssessment === 'review'), true);
   assert.match(markdown, /- Mode: audit-only/);
+});
+
+const replayStatuses = (env = {}, extraArgs = []) => {
+  const fixture = createFixture();
+  const logPath = path.join(fixture.root, 'requests.json');
+  const result = runLabAudit(fixture, {
+    CWV_LAB_MOCK_ALL_API: '',
+    ...env,
+    CWV_LAB_MOCK_REQUEST_LOG: logPath,
+  }, extraArgs);
+
+  assert.equal(result.status, 0, result.stderr || result.stdout);
+  return {
+    statuses: JSON.parse(readFileSync(logPath, 'utf8')).map((entry) => entry.status),
+    report: JSON.parse(readFileSync(fixture.jsonPath, 'utf8')),
+  };
+};
+
+test('cwv lab mocks every /api/* request when CWV_LAB_MOCK_ALL_API is set', () => {
+  const { statuses, report } = replayStatuses({ CWV_LAB_MOCK_ALL_API: 'true' });
+
+  // catch-all GET, preflight, specific mock still wins, asset path untouched
+  assert.deepEqual(statuses, [200, 204, 401, null]);
+  assert.equal(report.mockAllApi, true);
+});
+
+test('cwv lab leaves unmocked /api/* requests live by default', () => {
+  const { statuses, report } = replayStatuses();
+
+  assert.deepEqual(statuses, [null, null, 401, null]);
+  assert.equal(report.mockAllApi, false);
+});
+
+test('cwv lab --live-api overrides CWV_LAB_MOCK_ALL_API', () => {
+  const { statuses, report } = replayStatuses({ CWV_LAB_MOCK_ALL_API: 'true' }, ['--live-api']);
+
+  assert.deepEqual(statuses, [null, null, 401, null]);
+  assert.equal(report.mockAllApi, false);
 });
