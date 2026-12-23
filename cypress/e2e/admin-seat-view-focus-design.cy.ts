@@ -2,6 +2,7 @@
 
 import type { AdminSeatView } from '../../src/types/admin';
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { isDevModulePath } from '../support/devModulePath';
 
 // Focus only: never activate approval, classification, reward or memo submission.
 describe('Admin seat-view detail forward keyboard and return focus', () => {
@@ -39,7 +40,7 @@ describe('Admin seat-view detail forward keyboard and return focus', () => {
                         return req.reply({ forceNetworkError: true, log: false });
                     }
                     if (url.pathname !== '/admin' && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-                        && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
+                        && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
                 });
                 cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => { unexpectedReads.push(new URL(req.url).pathname); req.reply({ statusCode: 503, body: {} }); });
                 cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, (req) => { unexpectedReads.push(new URL(req.url).pathname); req.reply({ statusCode: 401, body: {} }); });

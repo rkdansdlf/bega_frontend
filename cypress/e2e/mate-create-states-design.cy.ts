@@ -4,6 +4,7 @@ const noScrollSelectOptions: Partial<Cypress.SelectOptions> & { scrollBehavior: 
 
 import { seedCypressAuthState } from '../support/auth';
 import { getMateCreateDraftStorageKey } from '../../src/utils/mateCreateDraft';
+import { isDevModulePath } from '../support/devModulePath';
 
 // Future dates/space/seats are explicitly fictional, not repaired baseball facts.
 // Only the exact OCR POST is fulfilled locally; party/payment writes stay blocked.
@@ -47,7 +48,7 @@ describe('Mate create staged synthetic design evidence', () => {
                             blockedWrites++; return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_MUTATION' });
                         }
                         if (url.pathname !== '/mate/create' && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-                            && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
+                            && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
                     });
                     cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
                     cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, { statusCode: 503, body: {} });

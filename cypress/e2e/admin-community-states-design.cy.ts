@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { isDevModulePath } from '../support/devModulePath';
 
 // Fictional local moderation records, not real people, posts, games or teams.
 const admin = { id: 99400, email: 'admin-states@example.invalid', name: '합성 관리자',
@@ -50,7 +51,7 @@ describe('Admin community list design states', () => {
                             }
                             if (url.origin !== origin.origin) return req.reply({ forceNetworkError: true, log: false });
                             if (!['/admin'].includes(url.pathname) && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-                                && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) {
+                                && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) {
                                 req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
                             }
                         });

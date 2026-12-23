@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { isDevModulePath } from '../support/devModulePath';
 
 describe('Inbox local-only request lifecycle and row presentation', () => {
     for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
@@ -25,7 +26,7 @@ describe('Inbox local-only request lifecycle and row presentation', () => {
                 if (url.origin !== origin) { foreignBlocked++; return req.reply({ forceNetworkError: true, log: false }); }
                 if (mutation) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_MUTATION' });
                 if (url.pathname !== '/messages' && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-                    && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
+                    && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
             });
             cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
             cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, { statusCode: 401, body: {} });

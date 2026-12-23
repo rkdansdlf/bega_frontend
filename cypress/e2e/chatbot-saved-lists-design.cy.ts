@@ -2,6 +2,7 @@
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 import type { ChatFavoriteItem, ChatSessionSummary } from '../../src/types/chatbot';
+import { isDevModulePath } from '../support/devModulePath';
 
 describe('Saved chatbot lists from My Page without conversation mutations', () => {
   for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
@@ -39,7 +40,7 @@ describe('Saved chatbot lists from My Page without conversation mutations', () =
         }
         if (url.origin !== origin) { foreignBlocked++; return req.reply({ forceNetworkError: true, log: false }); }
         if (!['/mypage', '/offline.html'].includes(url.pathname) && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-          && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) {
+          && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) {
           unexpected.push(`route:${url.pathname}`); return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
         }
       });

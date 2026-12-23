@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { isDevModulePath } from '../support/devModulePath';
 
 // Read-only fictional reports. Never activate moderation or appeal decisions.
 describe('Admin reports list and detail design evidence', () => {
@@ -39,7 +40,7 @@ describe('Admin reports list and detail design evidence', () => {
                         }
                         if (url.origin !== origin.origin) return req.reply({ forceNetworkError: true, log: false });
                         if (url.pathname !== '/admin' && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-                            && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) {
+                            && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) {
                             req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
                         }
                     });

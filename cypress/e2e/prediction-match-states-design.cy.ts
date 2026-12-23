@@ -1,4 +1,5 @@
 /// <reference types="cypress" />
+import { isDevModulePath } from '../support/devModulePath';
 
 // Only fictional IDs, empty schedules and explicit manual-data/error contracts.
 // No real game records, generated baseball facts, provider calls or votes.
@@ -22,7 +23,7 @@ describe('Prediction exact match-route guest state evidence', () => {
                 if (url.origin !== origin.origin) { foreignBlocked++; return req.reply({ forceNetworkError: true, log: false }); }
                 if (mutation) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_MUTATION' });
                 if (!url.pathname.startsWith('/prediction') && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-                    && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
+                    && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
             });
             cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
             cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, { statusCode: 401, body: {} });

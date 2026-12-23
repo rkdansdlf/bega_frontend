@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { isDevModulePath } from '../support/devModulePath';
 
 // Fictional local accounts only; do not activate deletion or role changes.
 describe('Admin users state and role presentation', () => {
@@ -40,7 +41,7 @@ describe('Admin users state and role presentation', () => {
                             }
                             if (url.origin !== origin.origin) return req.reply({ forceNetworkError: true, log: false });
                             if (url.pathname !== '/admin' && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-                                && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) {
+                                && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) {
                                 req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
                             }
                         });

@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { isDevModulePath } from '../support/devModulePath';
 
 // Non-production fiction only; no real game, ticket, photo, account or venue.
 const user = { id: 99270, email: 'gallery@example.invalid', name: '합성 갤러리 참여자',
@@ -34,7 +35,7 @@ describe('Mate seat gallery synthetic responsive states', () => {
                             return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_MUTATION' });
                         }
                         if (url.origin !== origin.origin) return req.reply({ forceNetworkError: true, log: false });
-                        const frontend = url.pathname === `/mate/${party.id}` || /\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname);
+                        const frontend = url.pathname === `/mate/${party.id}` || /\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) || isDevModulePath(url.pathname);
                         if (!frontend && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')) {
                             req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_LOCAL_ROUTE' });
                         }

@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { isDevModulePath } from '../support/devModulePath';
 
 // Native forward Tab only. Never activate a menu or management action.
 describe('Admin menu synthetic role and forward-Tab visibility', () => {
@@ -29,7 +30,7 @@ describe('Admin menu synthetic role and forward-Tab visibility', () => {
                         return req.reply({ forceNetworkError: true, log: false });
                     }
                     if (url.pathname !== '/admin' && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-                        && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
+                        && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
                 });
                 cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => { unexpectedReads.push(new URL(req.url).pathname); req.reply({ statusCode: 503, body: {} }); });
                 cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, (req) => { unexpectedReads.push(new URL(req.url).pathname); req.reply({ statusCode: 401, body: {} }); });

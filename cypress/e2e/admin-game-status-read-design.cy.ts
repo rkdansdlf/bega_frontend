@@ -2,6 +2,7 @@
 
 import type { AdminGameStatusMismatch, AdminGameStatusMismatchBatchResult } from '../../src/types/admin';
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { isDevModulePath } from '../support/devModulePath';
 
 // All baseball-shaped rows are explicitly fictional. Never repair, dry-run,
 // save/delete a tracker, download CSV or copy a command.
@@ -39,7 +40,7 @@ describe('Game Status synthetic read-only diagnosis states', () => {
                     return req.reply({ forceNetworkError: true, log: false });
                 }
                 if (url.pathname !== '/admin' && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-                    && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
+                    && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
             });
             cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => { unexpectedReads.push(new URL(req.url).pathname); req.reply({ statusCode: 503, body: {} }); });
             cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, (req) => { unexpectedReads.push(new URL(req.url).pathname); req.reply({ statusCode: 401, body: {} }); });

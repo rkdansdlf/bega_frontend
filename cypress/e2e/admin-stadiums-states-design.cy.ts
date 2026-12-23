@@ -2,6 +2,7 @@
 
 import type { AdminStadium, Place } from '../../src/api/admin';
 import { seedCypressAuthState } from '../support/auth';
+import { isDevModulePath } from '../support/devModulePath';
 
 // Synthetic places only. Open/cancel forms and deletion confirmation, but never submit or delete.
 describe('Admin stadium/place read-only design states', () => {
@@ -38,7 +39,7 @@ describe('Admin stadium/place read-only design states', () => {
                         }
                         if (url.origin !== origin.origin) return req.reply({ forceNetworkError: true, log: false });
                         if (url.pathname !== '/admin' && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-                            && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
+                            && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
                     });
                     cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
                     cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, { statusCode: 503, body: {} });

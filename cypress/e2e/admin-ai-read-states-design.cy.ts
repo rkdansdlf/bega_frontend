@@ -2,6 +2,7 @@
 
 import type { AdminCoachAutoBriefOpsHealth } from '../../src/types/admin';
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { isDevModulePath } from '../support/devModulePath';
 
 // Read-only synthetic UI. Never generate/evaluate/save a draft or copy a command.
 describe('Admin AI initial reads and health states', () => {
@@ -48,7 +49,7 @@ describe('Admin AI initial reads and health states', () => {
                     return req.reply({ forceNetworkError: true, log: false });
                 }
                 if (url.pathname !== '/admin' && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-                    && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) {
+                    && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) {
                     return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
                 }
             });

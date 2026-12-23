@@ -1,4 +1,5 @@
 /// <reference types="cypress" />
+import { isDevModulePath } from '../support/devModulePath';
 
 describe('Actual catch-all route, synthetic guest responsive checks', () => {
     for (const width of [320, 390, 1280]) {
@@ -20,7 +21,7 @@ describe('Actual catch-all route, synthetic guest responsive checks', () => {
                         }
                         if (url.pathname === '/sw.js') return req.reply({ statusCode: 404, body: '' });
                         if (!['/terms', missingPath, '/home', '/', '/favicon.ico', '/manifest.json', '/theme-init.js', '/performance-shell-init.js'].includes(url.pathname)
-                            && !url.pathname.startsWith('/assets/') && !url.pathname.startsWith('/api/')) {
+                            && !url.pathname.startsWith('/assets/') && !isDevModulePath(url.pathname) && !url.pathname.startsWith('/api/')) {
                             return req.reply({ statusCode: 404, body: {} });
                         }
                     });

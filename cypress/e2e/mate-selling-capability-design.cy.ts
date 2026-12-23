@@ -2,6 +2,7 @@
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 import type { MatePaymentCapability } from '../../src/types/mate';
+import { isDevModulePath } from '../support/devModulePath';
 
 // Fictional UI-only party; no real game, account, venue, price, ticket or payment.
 const party = { id: 990051, hostId: 990052, hostHandle: 'synthetic_seller', hostName: '합성 판매자', hostBadge: 'NEW',
@@ -33,7 +34,7 @@ describe('Mate selling capability presentation without submission', () => {
         }
         if (url.origin !== origin) { foreignBlocked++; return req.reply({ forceNetworkError: true, log: false }); }
         if (url.pathname !== route && url.pathname !== '/offline.html' && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-          && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) {
+          && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) {
           unexpected.push(`route:${url.pathname}`); return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
         }
       });

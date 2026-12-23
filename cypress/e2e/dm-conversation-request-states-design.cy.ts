@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { isDevModulePath } from '../support/devModulePath';
 
 // Bootstrap POST is intercepted locally; never send, delete or mark real messages read.
 describe('DM conversation request-state design', () => {
@@ -29,7 +30,7 @@ describe('DM conversation request-state design', () => {
         }
         if (url.origin !== origin) { foreignBlocked++; return req.reply({ forceNetworkError: true, log: false }); }
         if (url.pathname !== route && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-          && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
+          && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
       });
       cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => { unexpected.push(`${req.method} ${new URL(req.url).pathname}`); req.reply({ statusCode: 503, body: {} }); });
       cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, (req) => { unexpected.push(new URL(req.url).pathname); req.reply({ statusCode: 401, body: {} }); });

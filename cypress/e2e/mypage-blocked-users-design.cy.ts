@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { isDevModulePath } from '../support/devModulePath';
 
 describe('My Page blocked users read states without unblock actions', () => {
   const boundaryOnly = Cypress.expose('blockedBoundaryOnly') === true;
@@ -35,7 +36,7 @@ describe('My Page blocked users read states without unblock actions', () => {
         }
         if (url.origin !== origin) { foreignBlocked++; return req.reply({ forceNetworkError: true, log: false }); }
         if (!['/mypage', '/offline.html'].includes(url.pathname) && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-          && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) {
+          && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) {
           unexpected.push(`route:${url.pathname}`); return req.reply({ statusCode: 503, body: {} });
         }
       });

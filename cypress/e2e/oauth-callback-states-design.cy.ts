@@ -1,4 +1,5 @@
 /// <reference types="cypress" />
+import { isDevModulePath } from '../support/devModulePath';
 
 describe('OAuth callback local synthetic guidance states', () => {
     for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
@@ -30,7 +31,7 @@ describe('OAuth callback local synthetic guidance states', () => {
                 }
                 if (mutation) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_MUTATION' });
                 if (!['/oauth/callback', '/login'].includes(url.pathname) && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-                    && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
+                    && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
             });
             cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => {
                 recordUnexpectedRead(req); req.reply({ statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });

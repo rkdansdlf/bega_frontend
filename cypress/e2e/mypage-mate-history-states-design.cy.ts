@@ -2,6 +2,7 @@
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 import type { MateParty } from '../../src/types/mate';
+import { isDevModulePath } from '../support/devModulePath';
 
 // These are fictional UI records, not real baseball games, venues or applications.
 const makeParty = (index: number): MateParty => ({ id: 990100 + index, hostId: 990099, hostHandle: 'synthetic_history_host',
@@ -41,7 +42,7 @@ describe('My Page mate history supported read states', () => {
         }
         if (url.origin !== origin) { foreignBlocked++; return req.reply({ forceNetworkError: true, log: false }); }
         if (!['/mypage', '/offline.html'].includes(url.pathname) && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
-          && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) {
+          && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname) && !isDevModulePath(url.pathname)) {
           unexpected.push(`route:${url.pathname}`); return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
         }
       });
