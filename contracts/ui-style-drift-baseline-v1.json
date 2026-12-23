@@ -12422,7 +12422,7 @@
       "sourceCount": 6
     },
     {
-      "file": "src/visual-qa/stateAdapters.ts",
+      "file": "src/visual-qa/adapters/mate.ts",
       "rule": "arbitrary-dimension-spacing",
       "value": "max-w-[1100px]",
       "disposition": "unresolved",
@@ -12438,8 +12438,18 @@
       "disposition": "unresolved",
       "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
       "owner": "frontend/design-system",
-      "count": 5,
-      "sourceCount": 5
+      "count": 2,
+      "sourceCount": 2
+    },
+    {
+      "file": "src/visual-qa/adapters/mate.ts",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "max-w-[1120px]",
+      "disposition": "unresolved",
+      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
+      "owner": "frontend/design-system",
+      "count": 3,
+      "sourceCount": 3
     },
     {
       "file": "src/visual-qa/stateAdapters.ts",
@@ -12508,8 +12518,18 @@
       "disposition": "unresolved",
       "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
       "owner": "frontend/design-system",
-      "count": 43,
-      "sourceCount": 42
+      "count": 40,
+      "sourceCount": 39
+    },
+    {
+      "file": "src/visual-qa/adapters/mate.ts",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "max-w-[320px]",
+      "disposition": "unresolved",
+      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
+      "owner": "frontend/design-system",
+      "count": 3,
+      "sourceCount": 3
     },
     {
       "file": "src/visual-qa/stateAdapters.ts",
@@ -12528,8 +12548,18 @@
       "disposition": "unresolved",
       "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
       "owner": "frontend/design-system",
-      "count": 14,
-      "sourceCount": 14
+      "count": 11,
+      "sourceCount": 11
+    },
+    {
+      "file": "src/visual-qa/adapters/mate.ts",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "max-w-[360px]",
+      "disposition": "unresolved",
+      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
+      "owner": "frontend/design-system",
+      "count": 3,
+      "sourceCount": 3
     },
     {
       "file": "src/visual-qa/stateAdapters.ts",
@@ -12578,8 +12608,18 @@
       "disposition": "unresolved",
       "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
       "owner": "frontend/design-system",
-      "count": 12,
-      "sourceCount": 12
+      "count": 9,
+      "sourceCount": 9
+    },
+    {
+      "file": "src/visual-qa/adapters/mate.ts",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "max-w-[520px]",
+      "disposition": "unresolved",
+      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
+      "owner": "frontend/design-system",
+      "count": 3,
+      "sourceCount": 3
     },
     {
       "file": "src/visual-qa/stateAdapters.ts",
@@ -12608,8 +12648,18 @@
       "disposition": "unresolved",
       "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
       "owner": "frontend/design-system",
-      "count": 68,
-      "sourceCount": 68
+      "count": 66,
+      "sourceCount": 66
+    },
+    {
+      "file": "src/visual-qa/adapters/mate.ts",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "max-w-[720px]",
+      "disposition": "unresolved",
+      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
+      "owner": "frontend/design-system",
+      "count": 2,
+      "sourceCount": 2
     },
     {
       "file": "src/visual-qa/stateAdapters.ts",
@@ -12638,8 +12688,18 @@
       "disposition": "unresolved",
       "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
       "owner": "frontend/design-system",
-      "count": 25,
-      "sourceCount": 25
+      "count": 21,
+      "sourceCount": 21
+    },
+    {
+      "file": "src/visual-qa/adapters/mate.ts",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "max-w-[960px]",
+      "disposition": "unresolved",
+      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
+      "owner": "frontend/design-system",
+      "count": 4,
+      "sourceCount": 4
     },
     {
       "file": "src/visual-qa/stateAdapters.ts",
@@ -12788,8 +12848,18 @@
       "disposition": "unresolved",
       "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
       "owner": "frontend/design-system",
-      "count": 154,
-      "sourceCount": 154
+      "count": 100,
+      "sourceCount": 100
+    },
+    {
+      "file": "src/visual-qa/adapters/mate.ts",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "min-h-[844px]",
+      "disposition": "unresolved",
+      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
+      "owner": "frontend/design-system",
+      "count": 54,
+      "sourceCount": 54
     },
     {
       "file": "src/visual-qa/stateAdapters.ts",
@@ -12838,8 +12908,18 @@
       "disposition": "unresolved",
       "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
       "owner": "frontend/design-system",
-      "count": 133,
-      "sourceCount": 131
+      "count": 84,
+      "sourceCount": 82
+    },
+    {
+      "file": "src/visual-qa/adapters/mate.ts",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "w-[320px]",
+      "disposition": "unresolved",
+      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
+      "owner": "frontend/design-system",
+      "count": 49,
+      "sourceCount": 49
     },
     {
       "file": "src/visual-qa/stateAdapters.ts",
@@ -12852,7 +12932,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/visual-qa/stateAdapters.ts",
+      "file": "src/visual-qa/adapters/mate.ts",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[360px]",
       "disposition": "unresolved",
@@ -12862,7 +12942,7 @@
       "sourceCount": 1
     },
     {
-      "file": "src/visual-qa/stateAdapters.ts",
+      "file": "src/visual-qa/adapters/mate.ts",
       "rule": "arbitrary-dimension-spacing",
       "value": "w-[960px]",
       "disposition": "intentional-exception",
