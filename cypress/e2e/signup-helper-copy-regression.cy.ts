@@ -22,7 +22,7 @@ describe('Signup helper copy and password reachability', () => {
                 if (url.origin !== origin) { foreignUrls.push(url.href); return req.reply({ forceNetworkError: true }); }
                 if (mutation) return req.reply({ statusCode: 503, body: {} });
                 if (url.pathname === '/sw.js') return req.reply({ statusCode: 404, body: '' });
-                if (!['/signup', '/', '/favicon.ico', '/manifest.json', '/theme-init.js', '/performance-shell-init.js'].includes(url.pathname) && !url.pathname.startsWith('/assets/') && !isDevModulePath(url.pathname)) {
+                if (!['/signup', '/', '/favicon.ico', '/manifest.json', '/theme-init.js', '/performance-shell-init.js', '/recovery-token-bootstrap.js', '/pretendard-loader.js'].includes(url.pathname) && !url.pathname.startsWith('/assets/') && !isDevModulePath(url.pathname)) {
                     unknown.push(`${req.method} ${url.pathname}`);
                     return req.reply({ statusCode: 503, body: {} });
                 }
