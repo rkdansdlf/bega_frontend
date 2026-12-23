@@ -180,6 +180,8 @@ describe('Diary viewer-session isolation', () => {
       releaseViewerBEntries?.();
     });
     cy.wait('@getViewerScopedDiaryEntries');
+    // The form is rebuilt after the response; checking right away would pass before a leaked draft is applied.
+    cy.wait(300);
     cy.get('input[placeholder="구역 (예: 1루 레드석)"]').should('have.value', '');
   });
 });

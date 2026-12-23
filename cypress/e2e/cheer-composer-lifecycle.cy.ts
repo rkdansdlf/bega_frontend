@@ -71,6 +71,9 @@ describe('linked cheer composer mounted lifecycle', () => {
     harness = null;
   });
 
+  // A late result changes the screen a few ticks later; checking right away would pass before it lands.
+  const letLateResultLand = () => cy.wait(300);
+
   it('gates auth, surfaces loading before import, and dedupes StrictMode lookup', () => {
     mount((mounted) => {
       mounted.holdNextImport();
@@ -123,6 +126,7 @@ describe('linked cheer composer mounted lifecycle', () => {
     });
     cy.get('[data-testid="composer-router-location"]').should('have.text', '/cheer/82');
     cy.then(() => harness?.rejectLookup(0, new Error('STALE_CHECKIN_ERROR')));
+    letLateResultLand();
     cy.get('[data-testid="composer-router-location"]').should('have.text', '/cheer/82');
   });
 
@@ -146,24 +150,34 @@ describe('linked cheer composer mounted lifecycle', () => {
 
   it('invalidates a linked request when the route becomes an ordinary write', () => {
     mount();
+    cy.wrap(null).should(() => {
+      expect(harness?.getLookupCalls()).to.deep.equal([{ diaryId: 12 }]);
+    });
     cy.then(() => {
       harness?.setRoute({
         openComposerOnMount: true,
         linkedRouteRequested: false,
         linkedTarget: null,
       });
-      harness?.resolveLookup(0, { postId: 83, preview: checkinPreview });
     });
+    // Answer only after React has committed the new route; in the same tick the result would not be late.
+    cy.contains('새 응원글 작성').should('be.visible');
+    cy.then(() => harness?.resolveLookup(0, { postId: 83, preview: checkinPreview }));
+    letLateResultLand();
     cy.get('[data-testid="composer-router-location"]').should('have.text', '/cheer/write');
     cy.contains('새 응원글 작성').should('be.visible');
   });
 
   it('ignores late navigation and state callbacks after composer unmount', () => {
     mount();
-    cy.then(() => {
-      harness?.unmountComposer();
-      harness?.resolveLookup(0, { postId: 84, preview: checkinPreview });
+    cy.wrap(null).should(() => {
+      expect(harness?.getLookupCalls()).to.deep.equal([{ diaryId: 12 }]);
     });
+    cy.contains('연결 대상을 확인하는 중...').should('be.visible');
+    cy.then(() => harness?.unmountComposer());
+    cy.contains('연결 대상을 확인하는 중...').should('not.exist');
+    cy.then(() => harness?.resolveLookup(0, { postId: 84, preview: checkinPreview }));
+    letLateResultLand();
     cy.get('[data-testid="composer-router-location"]').should('have.text', '/cheer/write');
     cy.contains('새 응원글 작성').should('not.exist');
   });
