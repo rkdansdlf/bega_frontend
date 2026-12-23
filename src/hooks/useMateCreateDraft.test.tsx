@@ -169,7 +169,8 @@ test('preserves in-memory ticketFile across initial mount effect when viewer sco
     };
 
     const ticketFile = new File(['ticket'], 'ticket.png', { type: 'image/png' });
-    let latest: ReturnType<typeof UseMateCreateDraft> | null = null;
+    // Assigned inside the render callback; the cast stops TypeScript narrowing it to null.
+    let latest = null as ReturnType<typeof UseMateCreateDraft> | null;
     let uploadedBeforeEffect = false;
 
     function Harness() {
@@ -218,7 +219,8 @@ test('reloads viewer-scoped draft and clears previous ticketFile when viewer or 
     );
 
     const ticketFile = new File(['ticket'], 'ticket.png', { type: 'image/png' });
-    let latest: ReturnType<typeof UseMateCreateDraft> | null = null;
+    // Assigned inside the render callback; the cast stops TypeScript narrowing it to null.
+    let latest = null as ReturnType<typeof UseMateCreateDraft> | null;
 
     function Harness() {
       latest = useMateCreateDraft();
