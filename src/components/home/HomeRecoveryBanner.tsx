@@ -8,7 +8,7 @@ import {
 interface HomeRecoveryBannerProps {
   loadFailureReason: HomeLoadFailureReason | null;
   manualDataRequest: ManualBaseballDataRequest | null;
-  isRetrying: boolean;
+  isRetrying?: boolean;
   onRetry: () => void;
 }
 
@@ -19,7 +19,7 @@ const HOME_RECOVERY_WARNING_ICON_CLASS = 'text-24 font-black leading-none text-a
 export default function HomeRecoveryBanner({
   loadFailureReason,
   manualDataRequest,
-  isRetrying,
+  isRetrying = false,
   onRetry,
 }: HomeRecoveryBannerProps) {
   const isManualDataError = loadFailureReason === 'manual-data-required';
@@ -75,9 +75,10 @@ export default function HomeRecoveryBanner({
           onClick={onRetry}
           disabled={isRetrying}
           aria-busy={isRetrying}
-          className={`${HOME_RECOVERY_BUTTON_CLASS} w-full border-amber-300 bg-white text-amber-800 hover:bg-amber-100 dark:border-amber-700/70 dark:bg-amber-950/30 dark:text-amber-200 dark:hover:bg-amber-900/40 sm:ml-auto sm:w-auto`}
+          className={`${HOME_RECOVERY_BUTTON_CLASS} w-full border-amber-300 bg-white text-amber-800 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-amber-700/70 dark:bg-amber-950/30 dark:text-amber-200 dark:hover:bg-amber-900/40 sm:ml-auto sm:w-auto`}
         >
-          <span className={`${HOME_RECOVERY_REFRESH_ICON_CLASS} ${isRetrying ? 'animate-spin' : ''}`} aria-hidden="true" /> 전체 다시 시도
+          <span className={`${HOME_RECOVERY_REFRESH_ICON_CLASS}${isRetrying ? ' animate-spin' : ''}`} aria-hidden="true" />
+          {isRetrying ? '다시 시도 중...' : '전체 다시 시도'}
         </button>
       </div>
     </div>

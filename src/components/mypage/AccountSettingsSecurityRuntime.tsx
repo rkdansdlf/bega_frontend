@@ -107,9 +107,6 @@ export default function AccountSettingsSecurityRuntime({
   const deviceSessions = visualQaStateOverride?.deviceSessions ?? deviceSessionsQuery.data ?? [];
   const isSessionLoading = visualQaStateOverride?.isSessionLoading ?? deviceSessionsQuery.isLoading;
   const isSessionError = visualQaStateOverride?.isSessionError ?? deviceSessionsQuery.isError;
-  const sessionError = visualQaStateOverride?.sessionErrorMessage
-    ? new Error(visualQaStateOverride.sessionErrorMessage)
-    : deviceSessionsQuery.error;
   const refetchDeviceSessions = deviceSessionsQuery.refetch;
   const hasSessionData = visualQaStateOverride === undefined ? deviceSessionsQuery.data !== undefined : deviceSessions.length > 0;
 
@@ -309,7 +306,6 @@ export default function AccountSettingsSecurityRuntime({
       <section className="mypage-account-sessions mb-8">
         <h3 className="mb-4 text-body font-semibold text-muted-foreground">현재 기기</h3>
         {isSessionError && <AccountSettingsReadError source="sessions" title="기기 정보를 불러오지 못했습니다."
-          description={<>다시 시도해 주세요.{sessionError instanceof Error ? ` (${sessionError.message})` : ''}</>}
           isRetrying={deviceSessionsQuery.isFetching} onRetry={visualQaStateOverride === undefined ? refetchDeviceSessions : undefined} />}
         {isSessionLoading ? (
           <p className="text-body text-muted-foreground">기기 정보를 불러오는 중입니다.</p>

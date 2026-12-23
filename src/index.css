@@ -425,6 +425,16 @@
       position: static;
     }
   }
+  /* 같이가요 신청 하단 CTA 바도 같은 기준(320px·200% = 약 10rem)으로 풀어 준다.
+     fixed 잔디 장식이 컨테이너 기준으로 바뀌지 않도록 본문·CTA 바만 감싼다. */
+  .mate-apply-column {
+    container: mate-apply-column / inline-size;
+  }
+  @container mate-apply-column (max-width: 15rem) {
+    .mate-dock {
+      position: static;
+    }
+  }
   .mate-chat-scroll {
     max-height: 55dvh;
   }
