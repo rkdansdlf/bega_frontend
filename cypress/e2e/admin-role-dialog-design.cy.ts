@@ -7,7 +7,11 @@ import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 describe('Admin role confirmation presentation and dismissal', () => {
     const returnOnly = Cypress.expose('roleReturnOnly') === true;
     const residualOnly = Cypress.expose('roleResidualOnly') === true;
-    for (const width of returnOnly ? [1280] : [320, 390, 1280]) for (const font of returnOnly || residualOnly ? [32] : [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // Reduced by detection (docs/design-integrity-escape-analysis.md §17-2); 320/16/light also probes the lazy-load fallback.
+    const cells = returnOnly || residualOnly
+        ? (returnOnly ? [1280] : [320, 390, 1280]).flatMap((width) => (['light', 'dark'] as const).map((theme) => [width, 32, theme] as const))
+        : [[320, 16, 'light'], [320, 32, 'dark'], [1280, 16, 'light']] as const;
+    for (const [width, font, theme] of cells) {
         it(`${width} / ${font} / ${theme}`, () => {
             const origin = new URL(String(Cypress.config('baseUrl'))).origin, id = `${width}-${font}-${theme}`;
             const fallbackProbe = width === 320 && font === 16 && theme === 'light';

@@ -376,7 +376,7 @@ jobs:
         cypress/screenshots/**
 
   recovered-admin-e2e:
-    # Admin dialog, focus and layout specs (docs/design-integrity-escape-analysis.md §14), against a production build.
+    # Admin dialog, focus and layout specs (docs/design-integrity-escape-analysis.md §14, §17), against a production build.
     needs: detect-changes
     uses: ./.github/workflows/_frontend-node-suite.yml
     permissions:
@@ -391,10 +391,10 @@ jobs:
         VITE_KAKAO_MAP_KEY=ciKakaoMapKey
       run_script: |
         VITE_SITE_URL=http://127.0.0.1:4176 CYPRESS_APP_SERVER=preview \
-          scripts/ci-cypress-included.sh 4176 cypress/e2e/admin-report-focus-design.cy.ts,cypress/e2e/admin-report-reverse-focus-design.cy.ts,cypress/e2e/admin-report-nested-confirm-design.cy.ts,cypress/e2e/admin-seat-view-focus-design.cy.ts,cypress/e2e/admin-community-delete-dialog-design.cy.ts,cypress/e2e/admin-user-delete-dialog-design.cy.ts,cypress/e2e/admin-stats-unknown-design.cy.ts,cypress/e2e/admin-shell-copy-design.cy.ts
+          scripts/ci-cypress-included.sh 4176 cypress/e2e/admin-report-focus-design.cy.ts,cypress/e2e/admin-report-reverse-focus-design.cy.ts,cypress/e2e/admin-report-nested-confirm-design.cy.ts,cypress/e2e/admin-seat-view-focus-design.cy.ts,cypress/e2e/admin-community-delete-dialog-design.cy.ts,cypress/e2e/admin-user-delete-dialog-design.cy.ts,cypress/e2e/admin-stats-unknown-design.cy.ts,cypress/e2e/admin-shell-copy-design.cy.ts,cypress/e2e/admin-client-errors-states-design.cy.ts,cypress/e2e/admin-community-states-design.cy.ts,cypress/e2e/admin-dark-only-theme.cy.ts,cypress/e2e/admin-menu-keyboard-design.cy.ts,cypress/e2e/admin-offseason-read-states-design.cy.ts,cypress/e2e/admin-role-dialog-design.cy.ts,cypress/e2e/admin-users-states-design.cy.ts
       summary_script: |
         echo "### Recovered Admin E2E" >> "${GITHUB_STEP_SUMMARY}"
-        echo "- Production build: admin-report-focus-design, admin-report-reverse-focus-design, admin-report-nested-confirm-design, admin-seat-view-focus-design, admin-community-delete-dialog-design, admin-user-delete-dialog-design, admin-stats-unknown-design, admin-shell-copy-design" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Production build: admin-report-focus-design, admin-report-reverse-focus-design, admin-report-nested-confirm-design, admin-seat-view-focus-design, admin-community-delete-dialog-design, admin-user-delete-dialog-design, admin-stats-unknown-design, admin-shell-copy-design, admin-client-errors-states-design, admin-community-states-design, admin-dark-only-theme, admin-menu-keyboard-design, admin-offseason-read-states-design, admin-role-dialog-design, admin-users-states-design" >> "${GITHUB_STEP_SUMMARY}"
       artifact_name: frontend-recovered-admin-e2e-artifacts
       artifact_paths: |
         cypress/screenshots/**
