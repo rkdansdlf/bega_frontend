@@ -13,6 +13,7 @@ import { requestLoadTrace } from '../../utils/requestLoadTrace';
 const PublicNavbar = lazy(() => import('./PublicNavbar'));
 const Navbar = lazy(() => import('./Navbar'));
 const AuthenticatedLayoutChrome = lazy(() => import('./AuthenticatedLayoutChrome'));
+const LayoutToaster = lazy(() => import('./AuthenticatedLayoutToaster'));
 const Footer = lazy(() => import('./Footer'));
 const HOME_FIRST_CARD_READY_EVENT = 'bega:home-first-card-ready';
 const PUBLIC_HOME_CHROME_MIN_DEFER_DELAY_MS = 1200;
@@ -119,6 +120,9 @@ export default function Layout(props: LayoutProps) {
   const shouldMountChatChrome = shouldShowChatLauncher && (
     !isPublicHomeRoute || publicHomeChromeReadyStage >= PUBLIC_HOME_CHROME_CHAT_READY_STAGE
   );
+  // The layout chrome brings its own toaster and PredictionRuntime renders one itself. Every other
+  // public route needs this one, or messages such as a failed like or a saved edit are never shown.
+  const shouldMountToaster = !shouldShowChatLauncher && !/^\/prediction(?:\/|$)/.test(location.pathname);
   const shouldMountPublicNavbar = !isPublicHomeRoute || publicHomeChromeReadyStage >= PUBLIC_HOME_CHROME_NAV_READY_STAGE;
 
   useEffect(() => {
@@ -352,6 +356,11 @@ export default function Layout(props: LayoutProps) {
           <AuthenticatedLayoutChromeComponent enableAuthenticatedServices={authenticated} />
         </Suspense>
       )}
+      {shouldMountToaster ? (
+        <Suspense fallback={null}>
+          <LayoutToaster />
+        </Suspense>
+      ) : null}
     </>
   );
 

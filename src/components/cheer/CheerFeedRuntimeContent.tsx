@@ -414,7 +414,8 @@ export default function CheerFeedRuntimeContent({
                                         key={virtualItem.key}
                                         data-index={virtualItem.index}
                                         ref={virtualizer.measureElement}
-                                        className="absolute inset-x-0 top-0 px-4 pb-4"
+                                        // Each row is its own stacking context, so the row with an open menu must be lifted above the next rows.
+                                        className="absolute inset-x-0 top-0 px-4 pb-4 has-[[role=menu]]:z-10"
                                         style={{
                                             transform: `translateY(${virtualItem.start - virtualizer.options.scrollMargin}px)`,
                                         }}
