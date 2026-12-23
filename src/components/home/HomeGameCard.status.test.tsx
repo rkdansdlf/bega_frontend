@@ -84,7 +84,31 @@ test('HomeGameCard still shows final outcome labels for completed games', () => 
   const markup = render(createGame({ gameStatus: 'COMPLETED', homeScore: 5, awayScore: 2 }));
 
   assert.match(ariaLabelOf(markup), /KT 위즈 2 패, LG 트윈스 5 승/);
-  assert.match(markup, />종료</);
+  assert.match(markup, />경기 종료</);
+});
+
+for (const [awayScore, homeScore, winnerScore] of [[3, 10, 10], [10, 3, 10]]) {
+  test(`HomeGameCard displays a single two-row result with one visible winner for ${awayScore}–${homeScore}`, () => {
+    const markup = render(createGame({ gameStatus: 'COMPLETED', awayScore, homeScore }));
+
+    const labels = [...markup.matchAll(/aria-label="(\d+점[^"]*)"/g)].map((match) => match[1]);
+    assert.deepEqual(labels, [`${awayScore}점, ${awayScore > homeScore ? '승' : '패'}`, `${homeScore}점, ${homeScore > awayScore ? '승' : '패'}`]);
+    assert.equal([...markup.matchAll(/>승리</g)].length, 1);
+    const rows = markup.split('data-testid="home-final-score-row"').slice(1);
+    assert.equal(rows.length, 2);
+    for (const row of rows) {
+      assert.equal(row.includes('>승리<'), row.includes(`aria-label="${winnerScore}점, 승"`));
+    }
+  });
+}
+
+test('HomeGameCard does not display a winner for a draw or a pending result', () => {
+  const draw = render(createGame({ gameStatus: 'DRAW', homeScore: 3, awayScore: 3 }));
+  const pending = render(createGame({ gameStatus: 'UNRESOLVED_MISSING', homeScore: 5, awayScore: 2 }));
+  assert.match(draw, />무승부</);
+  assert.match(pending, />결과 확인 중</);
+  assert.doesNotMatch(draw, />승리</);
+  assert.doesNotMatch(pending, />승리</);
 });
 
 test('HomeGameCard score badges carry no win/loss for live games', () => {
@@ -93,6 +117,7 @@ test('HomeGameCard score badges carry no win/loss for live games', () => {
 
   assert.ok(badgeLabels.length >= 2, `expected score badges, got ${JSON.stringify(badgeLabels)}`);
   for (const label of badgeLabels) assert.match(label, /^\d+점$/);
+  assert.doesNotMatch(markup, />승리</);
 });
 
 test('HomeGameCard score badges keep win/loss for completed games', () => {

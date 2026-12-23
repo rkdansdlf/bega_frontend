@@ -900,11 +900,13 @@ export const usePredictionSchedule = ({
       toastKey: 'list_load_success',
       stage: forced ? 'LIST_RETRY' : 'LIST_LOAD',
     });
-    setMatchesLoadState('idle');
+    if (!forced) {
+      setMatchesLoadState('idle');
+      setMatchesLoadErrorMessage(null);
+      setMatchesLoadErrorCode(null);
+    }
     setPastRangeLoadState('idle');
     setFutureRangeLoadState('idle');
-    setMatchesLoadErrorMessage(null);
-    setMatchesLoadErrorCode(null);
     setPastRangeLoadErrorMessage(null);
     setFutureRangeLoadErrorMessage(null);
     const hasDeepLinkSeed = Boolean(deepLinkGameId || deepLinkDate);
@@ -1073,6 +1075,9 @@ export const usePredictionSchedule = ({
   ]);
 
   const reloadMatches = useCallback(() => {
+    if (isFetchingAllGamesRef.current) {
+      return;
+    }
     emitFlowEvent('onListRetry', 'LIST', {
       recoverable: true,
       copyKey: 'network_error_message',
