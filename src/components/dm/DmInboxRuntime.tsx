@@ -133,6 +133,8 @@ export default function DmInboxRuntime({
   });
   const rooms = visualQaStateOverride?.rooms ?? inboxQuery.data ?? [];
   const isLoading = visualQaStateOverride?.isLoading ?? inboxQuery.isLoading;
+  // 이미 받은 목록이 있으면 재조회가 실패해도 목록을 유지한다.
+  const isInitialLoadError = inboxQuery.isError && inboxQuery.data === undefined;
 
   const handleRoomClick = (room: DmInboxRoom) => {
     visualQaStateOverride?.onRoomClick?.(room);
@@ -163,6 +165,19 @@ export default function DmInboxRuntime({
                 </div>
               </div>
             ))}
+          </div>
+        ) : isInitialLoadError ? (
+          <div className="py-20 text-center" role="alert" data-testid="dm-inbox-error">
+            <p className="text-body text-gray-600 dark:text-gray-300">메시지를 불러오지 못했습니다.</p>
+            <button
+              type="button"
+              data-testid="dm-inbox-retry"
+              disabled={inboxQuery.isFetching}
+              onClick={() => void inboxQuery.refetch()}
+              className="mt-3 min-h-11 rounded-full border border-gray-200 px-4 py-2 text-body font-bold text-gray-700 hover:bg-gray-50 disabled:opacity-60 dark:border-border dark:text-white dark:hover:bg-input/50"
+            >
+              다시 시도
+            </button>
           </div>
         ) : rooms.length === 0 ? (
           <EmptyState />

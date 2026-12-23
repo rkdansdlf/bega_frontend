@@ -44,6 +44,28 @@ describe('DM Inbox', () => {
         cy.contains('팔로우한 사용자의 프로필에서 메시지를 보내보세요').should('be.visible');
     });
 
+    it('shows a retryable error instead of the empty state when the list fails to load', () => {
+        let healthy = false;
+        cy.intercept('GET', '**/api/dm/rooms/my', (req) => {
+            req.reply(healthy
+                ? { statusCode: 200, body: { success: true, data: [mockRoom] } }
+                : { statusCode: 503, body: { success: false, message: 'unavailable' } });
+        }).as('getDmInbox');
+
+        cy.visit('/messages');
+
+        cy.get('[data-testid="dm-inbox-error"]', { timeout: 20000 })
+            .should('be.visible')
+            .and('contain.text', '메시지를 불러오지 못했습니다.');
+        cy.contains('아직 대화가 없습니다').should('not.exist');
+
+        cy.then(() => { healthy = true; });
+        cy.get('[data-testid="dm-inbox-retry"]').click();
+
+        cy.get('[data-testid="dm-inbox-room-row"]').should('have.length', 1);
+        cy.get('[data-testid="dm-inbox-error"]').should('not.exist');
+    });
+
     it('renders conversation list when rooms exist', () => {
         cy.intercept('GET', '**/api/dm/rooms/my', {
             statusCode: 200,
