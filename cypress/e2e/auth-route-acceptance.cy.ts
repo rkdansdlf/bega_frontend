@@ -142,7 +142,6 @@ describe('OAuth callback and legacy profile route acceptance', () => {
                     onBeforeLoad(win) {
                         stubNotificationWebSocket(win);
                         win.localStorage.setItem('kbo-theme', theme);
-                        win.document.documentElement.classList.add(theme);
                     },
                 });
 
@@ -152,7 +151,7 @@ describe('OAuth callback and legacy profile route acceptance', () => {
                 cy.get('[data-testid="mypage-prototype-shell"]', { timeout: 20000 }).should('be.visible');
                 cy.contains('Visual Route User').should('be.visible');
                 cy.get('[data-testid="oauth-callback-page"]').should('not.exist');
-                cy.get('html').should('have.class', theme);
+                cy.get('html').should(theme === 'dark' ? 'have.class' : 'not.have.class', 'dark');
                 cy.document().then((doc) => {
                     const win = doc.defaultView!;
                     expect(doc.documentElement.scrollWidth).to.be.at.most(win.innerWidth);
@@ -184,14 +183,13 @@ describe('OAuth callback and legacy profile route acceptance', () => {
                 cy.visit('/mypage/visual-route-user', {
                     onBeforeLoad(win) {
                         win.localStorage.setItem('kbo-theme', theme);
-                        win.document.documentElement.classList.add(theme);
                     },
                 });
 
                 cy.location('pathname', { timeout: 20000 }).should('eq', '/profile/@visual-route-user');
                 cy.wait('@getPublicProfile');
                 cy.wait('@getPublicPosts');
-                cy.get('html').should('have.class', theme);
+                cy.get('html').should(theme === 'dark' ? 'have.class' : 'not.have.class', 'dark');
                 cy.contains('Visual Route User').should('be.visible');
                 cy.get('[data-testid="mypage-season-sidebar"]').should('not.exist');
                 cy.document().then((doc) => {

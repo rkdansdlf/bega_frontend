@@ -149,6 +149,10 @@ describe('Cheer Board', () => {
         ...overrides,
     });
 
+    // What the list endpoint returns; mutations below change it so a refetch agrees with the server.
+    let feed: { owned: Record<string, unknown> | null; other: Record<string, unknown> };
+    const card = (content: string) => cy.contains('[data-testid="cheer-post-card"]', content);
+
     const getOwnedPostCard = () =>
         cy.get('button[aria-label="게시글 옵션"]').first().closest('div.group');
     const getNonOwnedPostCard = () =>
@@ -158,6 +162,7 @@ describe('Cheer Board', () => {
             .first();
 
     beforeEach(() => {
+        feed = { owned: {}, other: {} };
         cy.mockAPI();
         cy.intercept('GET', '**/auth/mypage*', {
             statusCode: 200,
@@ -214,7 +219,7 @@ describe('Cheer Board', () => {
                 statusCode: 200,
                 body: {
                     content: [
-                        makePost({
+                        ...(feed.owned ? [makePost({
                             id: 1,
                             content: 'This is a test post content.',
                             comments: 2,
@@ -223,7 +228,8 @@ describe('Cheer Board', () => {
                             likeCount: 5,
                             views: 100,
                             isOwner: true,
-                        }),
+                            ...feed.owned,
+                        })] : []),
                         makePost({
                             id: 2,
                             content: 'Another test post.',
@@ -242,6 +248,7 @@ describe('Cheer Board', () => {
                             liked: true,
                             views: 200,
                             isOwner: false,
+                            ...feed.other,
                         }),
                     ],
                     last: true,
@@ -372,7 +379,7 @@ describe('Cheer Board', () => {
             cy.wait('@createPost');
 
             // Check for the new post - it should appear via optimistic update or refetch
-            cy.contains(content, { timeout: 10000 }).should('be.visible');
+            card(content).should('be.visible');
         });
 
         it('should create a new post with uploaded images', () => {
@@ -410,7 +417,7 @@ describe('Cheer Board', () => {
             cy.wait('@putCheerMediaUpload');
             cy.wait('@finalizeCheerMediaUpload');
             cy.wait('@createPostWithImage');
-            cy.contains(content, { timeout: 10000 }).should('be.visible');
+            card(content).should('be.visible');
         });
 
         it('should toggle like on a post', () => {
@@ -475,6 +482,7 @@ describe('Cheer Board', () => {
 
             cy.intercept('PUT', '**/api/cheer/posts/1', (req) => {
                 expect(req.body.content).to.eq(updatedContent);
+                feed.owned = { content: updatedContent };
                 req.reply({
                     statusCode: 200,
                     body: {
@@ -523,6 +531,8 @@ describe('Cheer Board', () => {
             cy.wait('@updatePost')
                 .its('request.url')
                 .should('include', '/api/cheer/posts/1');
+            cy.location('pathname').should('eq', '/cheer/1');
+            cy.contains('게시글이 수정되었습니다.').should('be.visible');
         });
 
         it('should update an owned post with a newly uploaded image', () => {
@@ -570,6 +580,7 @@ describe('Cheer Board', () => {
 
             cy.intercept('PUT', '**/api/cheer/posts/1', (req) => {
                 expect(req.body.content).to.eq(updatedContent);
+                feed.owned = { content: updatedContent };
                 expect(req.body.images).to.deep.equal(['media/cheer/123/8100.webp']);
                 req.reply({
                     statusCode: 200,
@@ -624,11 +635,13 @@ describe('Cheer Board', () => {
             cy.wait('@updatePostWithImage')
                 .its('request.url')
                 .should('include', '/api/cheer/posts/1');
+            cy.location('pathname').should('eq', '/cheer/1');
         });
 
         it('should delete an owned post', () => {
-            cy.intercept('DELETE', '**/api/cheer/posts/1', {
-                statusCode: 200
+            cy.intercept('DELETE', '**/api/cheer/posts/1', (req) => {
+                feed.owned = null;
+                req.reply({ statusCode: 200 });
             }).as('deletePost');
 
             cy.get('button[aria-label="게시글 옵션"]').should('have.length', 1);
@@ -639,18 +652,21 @@ describe('Cheer Board', () => {
             cy.wait('@deletePost')
                 .its('request.url')
                 .should('include', '/api/cheer/posts/1');
+            cy.contains('This is a test post content.').should('not.exist');
+            card('Another test post.').should('be.visible');
         });
 
         it('should toggle bookmark on a post', () => {
-            cy.intercept('POST', '**/api/cheer/posts/1/bookmark', {
-                statusCode: 200,
-                body: { bookmarked: true, count: 1 }
+            cy.intercept('POST', '**/api/cheer/posts/1/bookmark', (req) => {
+                feed.owned = { bookmarked: true, isBookmarked: true, bookmarkCount: 1 };
+                req.reply({ statusCode: 200, body: { bookmarked: true, count: 1 } });
             }).as('toggleBookmark');
 
             getOwnedPostCard().find('button[aria-label="북마크"]').click();
             cy.wait('@toggleBookmark')
                 .its('request.url')
                 .should('include', '/api/cheer/posts/1/bookmark');
+            getOwnedPostCard().find('button[aria-label="북마크 취소"]').should('have.attr', 'aria-pressed', 'true');
         });
 
         it('should toggle repost on a post', () => {
@@ -661,11 +677,11 @@ describe('Cheer Board', () => {
 
             getNonOwnedPostCard().find('button[aria-label*="리포스트"]').click();
             cy.get('[role="menu"], [role="dialog"]').should('be.visible');
-            // 메뉴 버튼이 sticky navbar에 가려지는 케이스를 회피한다.
-            cy.get('[role="menu"], [role="dialog"]').contains('button', /^리포스트$/).first().click({ force: true });
+            cy.get('[role="menu"], [role="dialog"]').contains('button', /^리포스트$/).first().click();
             cy.wait('@toggleRepost')
                 .its('request.url')
                 .should('include', '/api/cheer/posts/2/repost');
+            getNonOwnedPostCard().find('button[aria-label="리포스트 취소 (현재 1회)"]').should('have.attr', 'aria-pressed', 'true');
         });
     });
 });

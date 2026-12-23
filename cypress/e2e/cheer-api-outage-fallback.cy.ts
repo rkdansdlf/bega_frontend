@@ -50,6 +50,12 @@ describe('Cheer API outage fallback', () => {
           cy.contains('데이터를 불러오지 못했습니다').should('be.visible');
           cy.contains('button', '다시 시도').should('be.visible');
         });
+      // The retry button asks the server again and the section recovers without a reload.
+      cy.get('@cheerPostsUnavailable.all').then((before) => {
+        cy.contains('[data-testid="cheer-feed-error-state"] button', '다시 시도').click();
+        cy.get('@cheerPostsUnavailable.all').should('have.length.greaterThan', before.length);
+      });
+      cy.get('[data-testid="cheer-feed-error-state"]').should('be.visible');
       cy.contains('h1', '문제가 발생했습니다').should('not.exist');
       cy.window().then((window) => {
         const observedWindow = window as CheerWindow;
