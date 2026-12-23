@@ -108,6 +108,11 @@ body:has([data-admin-route-theme='dark']) {
     margin-left: auto;
   }
 
+  /* A native select cannot wrap its text, so give it the width its rem padding would take. */
+  .admin-ai-eval-card select.admin-ai-eval-control {
+    padding-inline: 8px;
+  }
+
   .admin-ai-eval-title > span,
   .admin-ai-eval-description,
   .admin-ai-eval-case-label {

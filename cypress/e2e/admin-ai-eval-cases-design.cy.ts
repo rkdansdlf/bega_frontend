@@ -162,7 +162,7 @@ describe('Admin AI evaluation catalog read presentation', () => {
                 });
             };
             sampleSiblingAiCardLayout();
-            cy.get(select).should('be.disabled').and('contain.text', '평가 케이스 로딩 중'); cy.get(run).should('be.disabled'); sample('initial-held');
+            cy.get(select).should('be.disabled').and('contain.text', '로딩 중'); cy.get(run).should('be.disabled'); sample('initial-held');
             cy.then(() => gates[0].release()); cy.wait('@eval-cases-1');
             // One failed read stays failed: no automatic repeat until the refresh button is pressed.
             cy.get(error).should('have.attr', 'role', 'alert').and('not.be.empty'); cy.wait(500); cy.then(() => expect(requests).to.deep.equal([1])); sample('after503-error');
@@ -206,7 +206,7 @@ describe('Admin AI evaluation catalog read presentation', () => {
             cy.wrap(null).should(() => expect(requests).to.deep.equal([1, 2, 3, 4])); cy.then(() => gates[3].release()); cy.wait('@eval-cases-4');
             cy.get(error).should('not.exist'); assertData(); sample('recovered');
             align(scenario); cy.get(scenario).select('UI_EMPTY', noScrollSelectOptions);
-            cy.get(select).should('be.disabled').and('contain.text', '시나리오용 케이스 없음'); cy.get(keywords).should('not.exist'); cy.get(error).should('not.exist'); sample('filtered-empty');
+            cy.get(select).should('be.disabled').and('contain.text', '없음'); cy.get(keywords).should('not.exist'); cy.get(error).should('not.exist'); sample('filtered-empty');
             align(scenario); cy.get(scenario).select('UI_ALPHA', noScrollSelectOptions); cy.get(select).should('have.value', 'CASE_A');
             cy.get(keywords).children().should(($nodes) => expect(Array.from($nodes, (node) => node.textContent)).to.deep.equal(['alpha', 'safe']));
             cy.get(run).should('be.disabled'); sample('filter-return');
