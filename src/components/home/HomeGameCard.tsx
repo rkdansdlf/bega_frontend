@@ -440,27 +440,32 @@ function FinalScoreRow({
   const isWinner = outcome === '승';
 
   return (
-    <div className={`grid min-w-0 grid-cols-[auto_minmax(0,1fr)_auto_minmax(2.75rem,auto)] items-center gap-2 rounded-lg border px-2.5 py-2 sm:gap-3 sm:px-3 ${isWinner
+    <div data-testid="home-final-score-row" className={`flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border px-2.5 py-2 sm:gap-x-3 sm:px-3 ${isWinner
       ? 'border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/50'
       : 'border-transparent bg-gray-50 dark:bg-white/[0.04]'}`}>
-      <HomeDeferredTeamLogo team={team} label={name} size={36} className="h-9 w-9 shrink-0" shouldMount={shouldMountTeamLogo} />
-      <div className="min-w-0">
-        <p className="break-words text-15 font-black leading-tight text-gray-950 dark:text-white">{name}</p>
-        <p className="mt-0.5 text-12 font-medium text-gray-600 dark:text-gray-300">{side}</p>
+      {/* At large text sizes the identity takes the whole row and the result wraps below it. */}
+      <div className="flex min-w-[min(100%,8.5rem)] flex-1 flex-wrap items-center gap-x-2 gap-y-1">
+        <HomeDeferredTeamLogo team={team} label={name} size={36} className="h-9 w-9 shrink-0" shouldMount={shouldMountTeamLogo} />
+        <div className="min-w-[min(100%,4rem)] flex-1">
+          <p className="break-words text-15 font-black leading-tight text-gray-950 dark:text-white">{name}</p>
+          <p className="mt-0.5 text-12 font-medium text-gray-600 dark:text-gray-300">{side}</p>
+        </div>
       </div>
-      {isWinner ? (
-        <span className="whitespace-nowrap rounded-md bg-emerald-700 px-1.5 py-0.5 text-12 font-bold text-white dark:bg-emerald-300 dark:text-emerald-950">
-          승리
+      <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2">
+        {isWinner ? (
+          <span className="whitespace-nowrap rounded-md bg-emerald-700 px-1.5 py-0.5 text-12 font-bold text-white dark:bg-emerald-300 dark:text-emerald-950">
+            승리
+          </span>
+        ) : null}
+        <span
+          className={`min-w-11 text-right text-3xl font-black leading-none tracking-tight tabular-nums lg:text-4xl ${isWinner
+            ? 'text-emerald-800 dark:text-emerald-200'
+            : 'text-gray-800 dark:text-gray-200'}`}
+          aria-label={`${score}점, ${outcome}`}
+        >
+          {score}
         </span>
-      ) : null}
-      <span
-        className={`col-start-4 text-right text-3xl font-black leading-none tracking-tight tabular-nums lg:text-4xl ${isWinner
-          ? 'text-emerald-800 dark:text-emerald-200'
-          : 'text-gray-800 dark:text-gray-200'}`}
-        aria-label={`${score}점, ${outcome}`}
-      >
-        {score}
-      </span>
+      </div>
     </div>
   );
 }

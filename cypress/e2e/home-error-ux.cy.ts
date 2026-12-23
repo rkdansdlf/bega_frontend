@@ -445,6 +445,32 @@ describe('Home error UX', () => {
     cy.contains('야구 데이터 준비가 필요합니다').should('not.exist');
   });
 
+  it('keeps the final score inside the card at 320px with 200% text', () => {
+    cy.intercept('GET', '**/api/home/bootstrap*', {
+      statusCode: 200,
+      body: buildBootstrapResponseWithGames(),
+    }).as('getHomeBootstrapWithGames');
+    cy.intercept('GET', '**/api/home/widgets*', {
+      statusCode: 200,
+      body: buildWidgetsResponse(2026),
+    });
+    cy.viewport(320, 844);
+    visitHomePage({ path: '/home?date=2026-06-23', authenticated: false, resetStorage: true });
+    cy.wait('@getHomeBootstrapWithGames');
+    cy.document().then((doc) => { doc.documentElement.style.fontSize = '32px'; });
+
+    cy.get('[data-testid="home-final-score-row"]', { timeout: 15000 }).should('have.length', 2).each(($row) => {
+      const row = $row[0].getBoundingClientRect();
+      const score = $row.find('[aria-label*="점"]')[0].getBoundingClientRect();
+      const name = $row.find('p')[0];
+      expect(score.right, 'score inside row').to.be.at.most(row.right + 0.5);
+      expect(score.left, 'score inside row').to.be.at.least(row.left - 0.5);
+      expect(name.clientWidth, 'team name width').to.be.at.least(64);
+      expect(name.scrollWidth, 'team name overflow').to.be.at.most(name.clientWidth + 1);
+    });
+    cy.screenshot('home-final-score-320-200', { capture: 'viewport' });
+  });
+
   it('uses backend partial loadState to avoid scheduled inline errors on section timeout', () => {
     cy.intercept('GET', '**/api/home/bootstrap*', {
       statusCode: 200,

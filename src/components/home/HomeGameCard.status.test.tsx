@@ -94,7 +94,11 @@ for (const [awayScore, homeScore, winnerScore] of [[3, 10, 10], [10, 3, 10]]) {
     const labels = [...markup.matchAll(/aria-label="(\d+점[^"]*)"/g)].map((match) => match[1]);
     assert.deepEqual(labels, [`${awayScore}점, ${awayScore > homeScore ? '승' : '패'}`, `${homeScore}점, ${homeScore > awayScore ? '승' : '패'}`]);
     assert.equal([...markup.matchAll(/>승리</g)].length, 1);
-    assert.match(markup, new RegExp(`>승리<.*?aria-label="${winnerScore}점, 승"`));
+    const rows = markup.split('data-testid="home-final-score-row"').slice(1);
+    assert.equal(rows.length, 2);
+    for (const row of rows) {
+      assert.equal(row.includes('>승리<'), row.includes(`aria-label="${winnerScore}점, 승"`));
+    }
   });
 }
 
