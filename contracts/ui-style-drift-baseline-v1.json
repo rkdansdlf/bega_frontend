@@ -94,6 +94,16 @@
     {
       "file": "src/components/admin/AdminPage.css",
       "rule": "arbitrary-dimension-spacing",
+      "value": "padding-inline:8px",
+      "disposition": "intentional-exception",
+      "reason": "Below 640px the eval case select keeps px inline padding: at 320px / 200% text its rem padding doubled and clipped the placeholder.",
+      "owner": "frontend/design-system",
+      "count": 1,
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/admin/AdminPage.css",
+      "rule": "arbitrary-dimension-spacing",
       "value": "inset:-2px",
       "disposition": "unresolved",
       "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
