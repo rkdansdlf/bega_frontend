@@ -116,3 +116,10 @@ test('client error trend chart removes duplicate low-value ticks and repeated-la
     console.error = originalError;
   }
 });
+
+test('client error trend chart does not present a failed read as an empty chart', () => {
+  const html = renderToStaticMarkup(createElement(ClientErrorTrendChart, { chartData: [], loading: false, failed: true }));
+
+  assert.match(html, /차트 데이터를 불러오지 못했습니다\./);
+  assert.doesNotMatch(html, /표시할 데이터가 없습니다\./);
+});

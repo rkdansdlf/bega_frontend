@@ -32,10 +32,10 @@ describe('Client Errors synthetic read-only states', () => {
             let release!: () => void, releaseDetail!: () => void;
             const gate = new Cypress.Promise<void>((resolve) => { release = resolve; });
             const detailGate = new Cypress.Promise<void>((resolve) => { releaseDetail = resolve; });
-            const mutations: string[] = [], unexpectedReads: string[] = [], visualFindings: string[] = [], pendingVisualFindings: string[] = [], behaviorFindings: string[] = [];
+            const mutations: string[] = [], unexpectedReads: string[] = [], visualFindings: string[] = [], behaviorFindings: string[] = [];
             const replies: Array<Record<string, unknown>> = [], observations: Array<Record<string, unknown>> = [];
             const persist = () => cy.writeFile(`${Cypress.config('screenshotsFolder')}/client-errors-${id}.json`, {
-                width, font, requestedTheme: theme, phase, detailPhase, foreignBlocked, mutations, unexpectedReads, replies, observations, visualFindings, pendingVisualFindings, behaviorFindings,
+                width, font, requestedTheme: theme, phase, detailPhase, foreignBlocked, mutations, unexpectedReads, replies, observations, visualFindings, behaviorFindings,
             });
             cy.intercept({ url: '**', middleware: true }, (req) => {
                 const url = new URL(req.url);
@@ -206,7 +206,7 @@ describe('Client Errors synthetic read-only states', () => {
             for (const name of ['window', 'refresh', 'bucket', 'source', 'status', 'route', 'fingerprint-input', 'search', 'previous', 'next', `detail-${event.eventId}`]) {
                 cy.get(`[data-testid="admin-client-error-${name}"]`).should('have.length', 1).then(($el) => {
                     const r = $el[0].getBoundingClientRect(); observations.push({ state: 'control-size', name, width: r.width, height: r.height });
-                    if (r.width < 43.99 || r.height < 43.99) pendingVisualFindings.push(`${name}: below44px`);
+                    if (r.width < 43.99 || r.height < 43.99) visualFindings.push(`${name}: below44px`);
                 });
             }
             cy.then(() => {
@@ -219,6 +219,7 @@ describe('Client Errors synthetic read-only states', () => {
                 observations.push({ finished: true });
             }); cy.then(persist);
             cy.then(() => expect(visualFindings, 'Client Errors visual findings').to.deep.equal([]));
+            cy.then(() => expect(behaviorFindings, 'Client Errors failed reads and recovery').to.deep.equal([]));
         });
     }
 });

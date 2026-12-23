@@ -147,7 +147,7 @@ function MonitoringCard({
   tone,
 }: {
   label: string;
-  value: number;
+  value: number | string;
   tone: 'api' | 'runtime' | 'feedback';
 }) {
   const toneClass = {
@@ -330,7 +330,11 @@ export function ClientErrorAdminPanel({
   const [currentPage, setCurrentPage] = useState(() => visualQaStateOverride?.currentPage ?? 0);
   const [loadingDashboard, setLoadingDashboard] = useState(() => visualQaStateOverride?.loadingDashboard ?? false);
   const [loadingEvents, setLoadingEvents] = useState(() => visualQaStateOverride?.loadingEvents ?? false);
-  const [panelError, setPanelError] = useState<string | null>(() => visualQaStateOverride?.panelError ?? null);
+  // Kept per read, so a list that failed is never shown as an empty one and one recovery clears only its own error.
+  const [dashboardError, setDashboardError] = useState<string | null>(null);
+  const [eventsError, setEventsError] = useState<string | null>(null);
+  const [detailError, setDetailError] = useState<string | null>(null);
+  const panelError = visualQaStateOverride?.panelError ?? dashboardError ?? eventsError ?? detailError;
   const [detailOpen, setDetailOpen] = useState(() => visualQaStateOverride?.detailOpen ?? false);
   const [detailLoading, setDetailLoading] = useState(() => visualQaStateOverride?.detailLoading ?? false);
   const [selectedEvent, setSelectedEvent] = useState<AdminClientErrorEventDetail | null>(
@@ -353,13 +357,13 @@ export function ClientErrorAdminPanel({
     }
 
     setLoadingDashboard(true);
-    setPanelError(null);
+    setDashboardError(null);
     try {
       const data = await fetchAdminClientErrorDashboard(timeRange);
       setDashboard(data);
     } catch (error) {
       console.error('클라이언트 에러 대시보드 조회 오류:', error);
-      setPanelError(getApiErrorMessage(error, '클라이언트 에러 대시보드를 불러오지 못했습니다.'));
+      setDashboardError(getApiErrorMessage(error, '클라이언트 에러 대시보드를 불러오지 못했습니다.'));
     } finally {
       setLoadingDashboard(false);
     }
@@ -371,7 +375,7 @@ export function ClientErrorAdminPanel({
     }
 
     setLoadingEvents(true);
-    setPanelError(null);
+    setEventsError(null);
     try {
       const data = await fetchAdminClientErrorEvents({
         bucket: filters.bucket !== 'all' ? filters.bucket : undefined,
@@ -389,7 +393,7 @@ export function ClientErrorAdminPanel({
       setCurrentPage(data.number ?? page);
     } catch (error) {
       console.error('클라이언트 에러 이벤트 조회 오류:', error);
-      setPanelError(getApiErrorMessage(error, '클라이언트 에러 이벤트를 불러오지 못했습니다.'));
+      setEventsError(getApiErrorMessage(error, '클라이언트 에러 이벤트를 불러오지 못했습니다.'));
     } finally {
       setLoadingEvents(false);
     }
@@ -434,6 +438,7 @@ export function ClientErrorAdminPanel({
     if (visualQaStateOverride) {
       return;
     }
+    setDetailError(null);
     await Promise.all([loadDashboard(), loadEvents(currentPage)]);
   };
 
@@ -443,13 +448,14 @@ export function ClientErrorAdminPanel({
     }
     setDetailOpen(true);
     setDetailLoading(true);
+    setDetailError(null);
     try {
       const detail = await fetchAdminClientErrorEventDetail(eventId);
       setSelectedEvent(detail);
     } catch (error) {
       console.error('클라이언트 에러 상세 조회 오류:', error);
       setSelectedEvent(null);
-      setPanelError(getApiErrorMessage(error, '클라이언트 에러 상세를 불러오지 못했습니다.'));
+      setDetailError(getApiErrorMessage(error, '클라이언트 에러 상세를 불러오지 못했습니다.'));
     } finally {
       setDetailLoading(false);
     }
@@ -465,11 +471,15 @@ export function ClientErrorAdminPanel({
     setSelectedEvent(null);
   };
 
+  const dashboardFailed = dashboardError !== null && dashboard === null;
+  const emptyTotal = dashboardFailed ? '—' : 0;
+
   const chartProps: ComponentProps<typeof ClientErrorTrendChart> = {
     chartData,
     loading: loadingDashboard,
+    failed: dashboardFailed,
   };
-  const insightsProps: ComponentProps<typeof ClientErrorAdminInsightsRuntime> = { dashboard };
+  const insightsProps: ComponentProps<typeof ClientErrorAdminInsightsRuntime> = { dashboard, failed: dashboardFailed };
   const detailProps: ComponentProps<typeof ClientErrorAdminDetailRuntime> = {
     open: detailOpen,
     detailLoading,
@@ -571,7 +581,7 @@ export function ClientErrorAdminPanel({
             data-testid="admin-client-error-refresh"
             aria-label="클라이언트 에러 새로고침"
             onClick={() => void handleRefresh()}
-            className="min-h-11 rounded-xl border-slate-700 bg-slate-800/70 text-slate-100 hover:bg-slate-700"
+            className="min-h-11 sm:min-h-11 rounded-xl border-slate-700 bg-slate-800/70 text-slate-100 hover:bg-slate-700"
           >
             <AdminRefreshIcon className="mr-2 h-4 w-4" />
             새로고침
@@ -589,9 +599,9 @@ export function ClientErrorAdminPanel({
       ) : null}
 
       <div className="grid min-w-0 gap-4 md:grid-cols-3">
-        <MonitoringCard label="API Events" value={dashboard?.totals.api ?? 0} tone="api" />
-        <MonitoringCard label="Runtime Events" value={dashboard?.totals.runtime ?? 0} tone="runtime" />
-        <MonitoringCard label="Feedback" value={dashboard?.totals.feedback ?? 0} tone="feedback" />
+        <MonitoringCard label="API Events" value={dashboard?.totals.api ?? emptyTotal} tone="api" />
+        <MonitoringCard label="Runtime Events" value={dashboard?.totals.runtime ?? emptyTotal} tone="runtime" />
+        <MonitoringCard label="Feedback" value={dashboard?.totals.feedback ?? emptyTotal} tone="feedback" />
       </div>
 
       <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
@@ -660,7 +670,7 @@ export function ClientErrorAdminPanel({
               </button>
             )) : (
               <div role="status" aria-live="polite" className="rounded-2xl border border-dashed border-slate-800 px-4 py-10 text-center text-caption text-slate-400">
-                집계할 fingerprint가 없습니다.
+                {dashboardFailed ? '집계를 불러오지 못했습니다.' : '집계할 fingerprint가 없습니다.'}
               </div>
             )}
           </div>
@@ -776,7 +786,7 @@ export function ClientErrorAdminPanel({
                 <tr className="border-b border-slate-800">
                   <td colSpan={6} role="status" aria-live="polite" className="p-2 py-12 text-center align-middle text-slate-400">
                     <div data-testid="admin-client-error-status-copy" className="ml-0 mr-auto w-full min-w-0 max-w-[calc(100cqw-16px)] text-center [overflow-wrap:anywhere]">
-                      조건에 맞는 이벤트가 없습니다.
+                      {eventsError ? '이벤트를 불러오지 못했습니다.' : '조건에 맞는 이벤트가 없습니다.'}
                     </div>
                   </td>
                 </tr>
@@ -810,7 +820,7 @@ export function ClientErrorAdminPanel({
                         data-testid={`admin-client-error-detail-${event.eventId}`}
                         aria-label={`이벤트 ${event.eventId} 상세 보기`}
                         onClick={() => void handleOpenDetail(event.eventId)}
-                        className="min-h-11 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-white"
+                        className="min-h-11 sm:min-h-11 rounded-xl text-slate-200 hover:bg-slate-800 hover:text-white"
                       >
                         열기
                       </Button>
@@ -824,7 +834,9 @@ export function ClientErrorAdminPanel({
 
         <div className="mt-4 flex min-w-0 flex-wrap items-start justify-between gap-3 text-caption text-slate-400">
           <span className="min-w-0 [overflow-wrap:anywhere]">
-            총 {eventsPage.totalElements.toLocaleString()}건 중 {(eventsPage.number ?? 0) + 1} / {Math.max(eventsPage.totalPages, 1)} 페이지
+            {eventsError && eventsPage.content.length === 0
+              ? '이벤트 수를 확인하지 못했습니다.'
+              : `총 ${eventsPage.totalElements.toLocaleString()}건 중 ${(eventsPage.number ?? 0) + 1} / ${Math.max(eventsPage.totalPages, 1)} 페이지`}
           </span>
           <div className="flex w-full items-center gap-2 sm:w-auto">
             <Button
@@ -834,7 +846,7 @@ export function ClientErrorAdminPanel({
               aria-label="이전 이벤트 페이지"
               disabled={(eventsPage.number ?? 0) <= 0 || loadingEvents}
               onClick={() => void loadEvents(Math.max((eventsPage.number ?? 0) - 1, 0))}
-              className="min-h-11 flex-1 rounded-xl border-slate-700 bg-slate-800/70 text-slate-100 hover:bg-slate-700 sm:flex-none"
+              className="min-h-11 sm:min-h-11 flex-1 rounded-xl border-slate-700 bg-slate-800/70 text-slate-100 hover:bg-slate-700 sm:flex-none"
             >
               이전
             </Button>
@@ -845,7 +857,7 @@ export function ClientErrorAdminPanel({
               aria-label="다음 이벤트 페이지"
               disabled={eventsPage.last || loadingEvents}
               onClick={() => void loadEvents((eventsPage.number ?? 0) + 1)}
-              className="min-h-11 flex-1 rounded-xl border-slate-700 bg-slate-800/70 text-slate-100 hover:bg-slate-700 sm:flex-none"
+              className="min-h-11 sm:min-h-11 flex-1 rounded-xl border-slate-700 bg-slate-800/70 text-slate-100 hover:bg-slate-700 sm:flex-none"
             >
               다음
             </Button>

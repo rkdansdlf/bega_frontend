@@ -8,6 +8,7 @@ type ClientErrorTrendPoint = {
 interface ClientErrorTrendChartProps {
   chartData: ClientErrorTrendPoint[];
   loading: boolean;
+  failed?: boolean;
 }
 
 const CHART_WIDTH = 720;
@@ -39,6 +40,7 @@ const truncatePaintedLabel = (label: string) => {
 export default function ClientErrorTrendChart({
   chartData,
   loading,
+  failed = false,
 }: ClientErrorTrendChartProps) {
   if (loading || chartData.length === 0) {
     return (
@@ -53,7 +55,7 @@ export default function ClientErrorTrendChart({
           aria-busy={loading ? 'true' : undefined}
           className="flex h-full min-h-24 items-center justify-center text-slate-400"
         >
-          {loading ? '로딩 중...' : '표시할 데이터가 없습니다.'}
+          {loading ? '로딩 중...' : failed ? '차트 데이터를 불러오지 못했습니다.' : '표시할 데이터가 없습니다.'}
         </div>
       </div>
     );
