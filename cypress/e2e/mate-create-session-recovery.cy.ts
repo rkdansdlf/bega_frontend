@@ -174,8 +174,12 @@ describe('Mate Create Session Recovery', () => {
     cy.get('#ticketPrice').clear().type('22000');
     cy.contains('button', '다음').click();
 
-    cy.get('#description').clear().type('세션 만료 후에도 이어서 작성할 소개글입니다.');
-    cy.contains('button', '파티 만들기').click();
+    cy.contains('파티 소개').should('be.visible');
+    cy.get('#description')
+      .clear()
+      .type('세션 만료 후에도 이어서 작성할 소개글입니다.')
+      .should('have.value', '세션 만료 후에도 이어서 작성할 소개글입니다.');
+    cy.get('[data-testid="mate-create-submit"]').should('be.enabled').click();
     cy.contains('button', '확인').click();
 
     cy.wait('@createPartyUnauthorized');

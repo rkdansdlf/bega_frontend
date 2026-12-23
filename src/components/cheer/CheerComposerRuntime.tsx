@@ -739,7 +739,7 @@ export default function CheerComposerRuntime({
             </section>
 
             {isLinkedRouteLoading ? (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 text-body font-bold text-white">
+                <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/40 px-4 text-body font-bold text-white">
                     연결 대상을 확인하는 중...
                 </div>
             ) : null}
@@ -747,7 +747,7 @@ export default function CheerComposerRuntime({
             {hasMountedWriteModal ? (
                 <Suspense
                     fallback={isWriteModalOpen ? (
-                        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 text-body font-bold text-white">
+                        <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/40 px-4 text-body font-bold text-white">
                             작성 모달을 불러오는 중...
                         </div>
                     ) : null}

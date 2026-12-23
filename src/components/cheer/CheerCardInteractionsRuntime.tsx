@@ -447,7 +447,7 @@ export default function CheerCardInteractionsRuntime({
                 {hasMountedCommentModal && (
                     <Suspense
                         fallback={isCommentModalOpen ? (
-                            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 text-body font-bold text-white">
+                            <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/40 px-4 text-body font-bold text-white">
                                 댓글 모달을 불러오는 중...
                             </div>
                         ) : null}
@@ -464,7 +464,7 @@ export default function CheerCardInteractionsRuntime({
                 {hasMountedQuoteEditor && (
                     <Suspense
                         fallback={isQuoteEditorOpen ? (
-                            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 text-body font-bold text-white">
+                            <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/40 px-4 text-body font-bold text-white">
                                 인용 작성기를 불러오는 중...
                             </div>
                         ) : null}

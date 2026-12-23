@@ -52,3 +52,15 @@ test('mate apply preserves the filtered-list return path when leaving the page',
   assert.match(source, /const returnTo/);
   assert.match(source, /navigate\(`\/mate\/\$\{id\}`, \{ state: \{ returnTo \} \}\)/);
 });
+
+test('mate apply bottom bar unsticks inside a narrow text-scaled container', async () => {
+  const [source, css] = await Promise.all([
+    readFile(sourceUrl, 'utf8'),
+    readFile(new URL('../../index.css', import.meta.url), 'utf8'),
+  ]);
+
+  assert.match(source, /className="mate-apply-column min-w-0"[\s\S]*mobile-bottom-bar \$\{mateMobileBarClass\}[\s\S]*<VerificationRequiredDialog/);
+  assert.doesNotMatch(source, /mate-apply-column[\s\S]*src=\{grassDecor\}/);
+  assert.match(css, /\.mate-apply-column \{\s*container: mate-apply-column \/ inline-size;/);
+  assert.match(css, /@container mate-apply-column \(max-width: 15rem\) \{\s*\.mate-dock \{\s*position: static;/);
+});
