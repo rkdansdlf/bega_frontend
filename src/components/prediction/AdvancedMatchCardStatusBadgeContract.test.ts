@@ -23,7 +23,7 @@ test('AdvancedMatchCard는 공용 StatusBadge 메타로 경기 상태 배지를 
   assert.match(advancedMatchCardSource, /import \{ getGameStatusBadgeMeta \} from '\.\.\/\.\.\/utils\/statusBadgeMeta';/);
   assert.match(advancedMatchCardSource, /<StatusBadge\s+data-testid="prediction-status-badge"/);
   assert.match(advancedMatchCardSource, /\{\.\.\.getGameStatusBadgeMeta\(statusCode, scheduledStateLabel\)\}/);
-  assert.match(advancedMatchCardSource, /className={`absolute top-0 backdrop-blur \${isScheduledLayout \? 'text-sky-700 dark:text-sky-300' : ''}`}/);
+  assert.match(advancedMatchCardSource, /className={`backdrop-blur \${isScheduledLayout \? 'text-sky-700 dark:text-sky-300' : ''}`}/);
   assert.doesNotMatch(advancedMatchCardSource, /PredictionWarningTriangleIcon/);
 });
 
