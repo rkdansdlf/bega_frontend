@@ -331,6 +331,20 @@ const getCypressEnvValue = (args, key) => args.some((arg, index) => {
   return false;
 });
 
+const appendCypressEnvValue = (args, value) => {
+  for (let index = args.length - 1; index >= 0; index -= 1) {
+    if (args[index] === '--env' && args[index + 1]) {
+      args[index + 1] = `${args[index + 1]},${value}`;
+      return;
+    }
+    if (args[index].startsWith('--env=')) {
+      args[index] = `${args[index]},${value}`;
+      return;
+    }
+  }
+  args.push('--env', value);
+};
+
 const resolveBackendBaseUrlFromEnv = () => {
   const candidates = [
     process.env.BACKEND_BASE_URL,
@@ -534,7 +548,7 @@ try {
   }
   const backendBaseUrl = resolveBackendBaseUrlFromEnv();
   if (backendBaseUrl && !getCypressEnvValue(baseCypressArgs, 'BACKEND_BASE_URL')) {
-    baseCypressArgs.push('--env', `BACKEND_BASE_URL=${backendBaseUrl}`);
+    appendCypressEnvValue(baseCypressArgs, `BACKEND_BASE_URL=${backendBaseUrl}`);
   } else {
     if (!backendBaseUrl) {
       console.log('Running without BACKEND_BASE_URL. security-surface-real will be skipped unless provided.');

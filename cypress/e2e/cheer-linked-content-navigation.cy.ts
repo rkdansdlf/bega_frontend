@@ -16,6 +16,7 @@ describe('linked cheer navigation ownership', () => {
 
   it('lets the embedded QUOTE recruitment CTA child target own /mate/42 without competing /cheer/:id navigation', () => {
     let defaultTarget = '';
+    let cancelledByApp = false;
 
     cy.visit('/__cheer-linked-content-test');
     cy.window().then(async (window) => {
@@ -30,6 +31,10 @@ describe('linked cheer navigation ownership', () => {
         if (!link) return;
         defaultTarget = link.getAttribute('href') ?? '';
         event.preventDefault();
+        // The line above keeps the test page in place, so note separately whether the app cancels the link.
+        event.preventDefault = () => {
+          cancelledByApp = true;
+        };
       }, { capture: true });
 
       root = harness.mountCheerLinkedContentNavigationHarness(container);
@@ -42,7 +47,10 @@ describe('linked cheer navigation ownership', () => {
       cy.wrap(childTarget).click();
     });
 
-    cy.then(() => expect(defaultTarget).to.equal('/mate/42'));
+    cy.then(() => {
+      expect(defaultTarget).to.equal('/mate/42');
+      expect(cancelledByApp, 'app cancels the party link').to.equal(false);
+    });
     cy.get('[data-testid="router-location"]').should('have.text', '/quote');
   });
 });
