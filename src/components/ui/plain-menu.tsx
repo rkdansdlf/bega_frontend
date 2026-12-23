@@ -13,6 +13,8 @@ interface PlainMenuProps {
   role?: 'menu' | 'dialog';
   viewportBounded?: boolean;
   viewportBottomBoundarySelector?: string;
+  /** With `viewportBounded`, opens above the trigger when the panel does not fit below and there is more room above. */
+  flipToFit?: boolean;
 }
 
 export default function PlainMenu({
@@ -27,6 +29,7 @@ export default function PlainMenu({
   role = 'menu',
   viewportBounded = false,
   viewportBottomBoundarySelector,
+  flipToFit = false,
 }: PlainMenuProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -72,7 +75,7 @@ export default function PlainMenu({
       const viewportWidth = document.documentElement.clientWidth;
       const viewportHeight = window.innerHeight;
       const gutter = 16;
-      const panelTop = Math.min(
+      const belowTop = Math.min(
         Math.max(gutter, triggerBounds.bottom + 8),
         Math.max(gutter, viewportHeight - gutter),
       );
@@ -92,7 +95,21 @@ export default function PlainMenu({
         : viewportHeight;
 
       panel.style.maxWidth = `${Math.max(0, viewportWidth - gutter * 2)}px`;
-      panel.style.maxHeight = `${Math.max(0, Math.min(viewportHeight * 0.7, viewportBottom - panelTop - gutter))}px`;
+
+      let panelTop = belowTop;
+      let availableHeight = viewportBottom - belowTop - gutter;
+      if (flipToFit) {
+        // Drop the previous inline limit so the panel reports the height it wants.
+        panel.style.maxHeight = '';
+        const desiredHeight = panel.getBoundingClientRect().height;
+        const aboveBottom = Math.min(triggerBounds.top - 8, viewportBottom - gutter);
+        const availableAbove = aboveBottom - gutter;
+        if (desiredHeight > availableHeight && availableAbove > availableHeight) {
+          availableHeight = availableAbove;
+          panelTop = aboveBottom - Math.min(desiredHeight, viewportHeight * 0.7, availableAbove);
+        }
+      }
+      panel.style.maxHeight = `${Math.max(0, Math.min(viewportHeight * 0.7, availableHeight))}px`;
       panel.style.right = 'auto';
       panel.style.top = '0px';
       panel.style.left = '0px';
@@ -133,7 +150,7 @@ export default function PlainMenu({
       window.removeEventListener('scroll', updatePosition, true);
       document.removeEventListener('transitionend', handleAncestorTransitionEnd, true);
     };
-  }, [align, open, viewportBottomBoundarySelector, viewportBounded]);
+  }, [align, flipToFit, open, viewportBottomBoundarySelector, viewportBounded]);
 
   const panel = open ? (
     <div

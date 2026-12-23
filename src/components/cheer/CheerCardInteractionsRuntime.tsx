@@ -19,6 +19,9 @@ import {
 } from '../icons/CheerCardIcons';
 import PlainMenu from '../ui/plain-menu';
 
+// /cheer replaces the global tab bar with its own page-action bar; profile and mypage cards keep the tab bar.
+const MOBILE_BOTTOM_NAV_SELECTOR = 'nav[data-mobile-page-actions], nav[data-mobile-global-nav]';
+
 const LazyCommentModal = lazy(() => import('./CommentModal'));
 const LazyQuoteRepostEditor = lazy(() => import('./QuoteRepostEditor'));
 
@@ -282,6 +285,8 @@ export default function CheerCardInteractionsRuntime({
                 onOpenChange={setIsRepostMenuOpen}
                 align="start"
                 viewportBounded
+                viewportBottomBoundarySelector={MOBILE_BOTTOM_NAV_SELECTOR}
+                flipToFit
                 panelClassName="w-48 overflow-hidden p-0"
                 trigger={(
                     <button
