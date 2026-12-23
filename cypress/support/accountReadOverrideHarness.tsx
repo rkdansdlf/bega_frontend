@@ -11,7 +11,7 @@ export function mountAccountReadOverrideHarness(container: Element) {
         createElement(MemoryRouter, null, createElement(AccountSettingsSecurityRuntime, {
             visualQaStateOverride: {
                 deviceSessions: [], isSessionLoading: false, isSessionError: true,
-                sessionErrorMessage: 'Synthetic read failure', securityEvents: [], isSecurityEventsLoading: false,
+                securityEvents: [], isSecurityEventsLoading: false,
             },
         })),
     ));
