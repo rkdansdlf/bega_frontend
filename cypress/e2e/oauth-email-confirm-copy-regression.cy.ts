@@ -122,7 +122,7 @@ describe('OAuth email confirmation error and action copy readability', () => {
       cy.location('search').should('eq', '?continue=%2Flogin');
       cy.then(() => {
         expect(calls).to.equal(2); expect(writes).to.deep.equal([]); expect(unknown).to.deep.equal([]);
-        expect(blockedReissue).to.equal(1);
+        expect(blockedReissue, 'confirm page never bootstraps a session').to.equal(0);
         expect(foreign.every((url) => url === 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css')).to.equal(true);
       });
       cy.then(() => cy.writeFile(`${Cypress.config('screenshotsFolder')}/oauth-email-copy-${id}.json`, { width, font, theme, calls, writes, unknown, foreign, blockedReissue, observations, findings, finished: true }));

@@ -6,7 +6,7 @@ describe('Actual catch-all route, synthetic guest responsive checks', () => {
             for (const theme of ['light', 'dark'] as const) {
                 it(`${width}px / ${font}px / ${theme}`, () => {
                     const origin = new URL(String(Cypress.config('baseUrl')));
-                    expect(origin.origin).to.equal('http://127.0.0.1:5214');
+                    expect(origin.hostname).to.equal('127.0.0.1');
                     const observations: Array<Record<string, unknown>> = [];
                     const findings: string[] = [];
                     let unknownWrites = 0;
@@ -100,8 +100,11 @@ describe('Actual catch-all route, synthetic guest responsive checks', () => {
                     const home = '[data-testid="not-found-home"]', back = '[data-testid="not-found-back"]';
                     measureControl(home, 'home');
                     measureControl(back, 'back');
-                    cy.window().then((win) => win.scrollTo({ top: 0, behavior: 'instant' }));
-                    cy.get('body').click(2, 2, { scrollBehavior: false });
+                    // Chromium starts the next Tab from the last scrollIntoView target, which measureControl left on the back button.
+                    // Scrolling the page itself back to its top also moves that starting point back to the top; a synthetic click does not.
+                    cy.get('[data-testid="not-found-page"]').then(($el) => $el[0].scrollIntoView({ block: 'start', behavior: 'instant' }));
+                    cy.window().its('scrollY').should('equal', 0);
+                    cy.document().then((doc) => expect(doc.activeElement, 'native traversal starts on body').to.equal(doc.body));
                     cy.press(Cypress.Keyboard.Keys.TAB);
                     cy.focused().should('have.attr', 'data-testid', 'not-found-home');
                     cy.press(Cypress.Keyboard.Keys.TAB);

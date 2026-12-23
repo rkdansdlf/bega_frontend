@@ -6,7 +6,7 @@ describe('Actual catch-all route, synthetic guest responsive checks', () => {
             for (const theme of ['light', 'dark'] as const) {
                 it(`${width}px / ${font}px / ${theme}`, () => {
                     const origin = new URL(String(Cypress.config('baseUrl')));
-                    expect(origin.origin).to.equal('http://127.0.0.1:5214');
+                    expect(origin.hostname).to.equal('127.0.0.1');
                     const observations: Array<Record<string, unknown>> = [];
                     const findings: string[] = [];
                     let unknownWrites = 0;

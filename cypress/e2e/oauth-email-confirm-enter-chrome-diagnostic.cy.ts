@@ -138,7 +138,7 @@ describe('OAuth email Enter Chrome blocked-request diagnostic', () => {
       }));
       cy.then(() => {
         expect(calls).to.equal(2); expect(writes).to.deep.equal([]); expect(unknown).to.deep.equal([]);
-        expect(blockedReissue).to.equal(1);
+        expect(blockedReissue, 'confirm page never bootstraps a session').to.equal(0);
         expect(nativeKeys.every((event) => event.trusted)).to.equal(true);
         if (reachedRetry) { expect(nativeKeys.filter((event) => event.key === 'Enter')).to.have.length(1); expect(retryClicks).to.deep.equal([true]); }
         expect(foreign.every((url) => url === 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css')).to.equal(true);
