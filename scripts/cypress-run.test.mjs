@@ -309,6 +309,31 @@ test('test-e2e Docker path forwards CYPRESS_SKIP_VERIFY through the Cypress runn
   }
 });
 
+test('test-e2e preserves caller Cypress env when adding the backend URL', () => {
+  for (const envArgs of [
+    ['--env', 'REQUIRE_REAL_AI=true'],
+    ['--env=REQUIRE_REAL_AI=true'],
+  ]) {
+    const project = createFakeProject();
+    try {
+      const result = runTestE2e(project, ['--no-server', ...envArgs], {
+        BACKEND_BASE_URL: 'http://127.0.0.1:8080',
+      });
+      assert.equal(result.status, 0, result.stderr || result.stdout);
+      const npmRun = readCommandLog(project.logPath).find(
+        (entry) => entry.command === 'npm' && entry.args[0] === 'run',
+      );
+      const envOptions = npmRun.args.filter((arg) => arg === '--env' || arg.startsWith('--env='));
+      assert.equal(envOptions.length, 1);
+      const args = npmRun.args.join(' ');
+      assert.match(args, /REQUIRE_REAL_AI=true/);
+      assert.match(args, /BACKEND_BASE_URL=http:\/\/127\.0\.0\.1:8080/);
+    } finally {
+      project.cleanup();
+    }
+  }
+});
+
 test('Cypress qa presets keep global cache and Docker flows distinct', () => {
   assert.deepEqual(printPreset('cypress', 'run'), {
     command: 'node',

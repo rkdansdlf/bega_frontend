@@ -9779,6 +9779,15 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/home/HomeGameCard.tsx#FinalScoreRow",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/home/HomeGameCard.tsx#HomeDeferredTeamLogo",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -9974,15 +9983,6 @@
     },
     {
       "id": "src/components/home/HomeMatchPanel.tsx#HomeScheduleGameList",
-      "classification": "visual",
-      "basis": "reviewed-jsx-callable",
-      "reason": "The callable contains JSX and is included as a visual React render unit.",
-      "testEvidence": "visual-qa-component-inventory containsJsx=true",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
-      "id": "src/components/home/HomeMatchPanel.tsx#HomeScheduleListHeader",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
       "reason": "The callable contains JSX and is included as a visual React render unit.",
