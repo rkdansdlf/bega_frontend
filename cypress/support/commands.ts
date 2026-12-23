@@ -182,7 +182,7 @@ Cypress.Commands.add('failOnUnexpectedApi401', () => {
         });
     });
 
-    cy.intercept({ url: '**/auth/**', middleware: true }, (req) => {
+    cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/, middleware: true }, (req) => {
         req.on('response', (res) => {
             if (res.statusCode === 401) {
                 throw new Error(`Unexpected auth 401 during authenticated Cypress spec: ${req.method} ${req.url}`);

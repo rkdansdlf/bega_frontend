@@ -27,7 +27,7 @@ describe('Signup helper copy and password reachability', () => {
                 }
             });
             cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => { unknown.push(`${req.method} ${req.url}`); req.reply({ statusCode: 503, body: {} }); });
-            cy.intercept('**/auth/**', (req) => { unknown.push(`${req.method} ${req.url}`); req.reply({ statusCode: 401, body: {} }); });
+            cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, (req) => { unknown.push(`${req.method} ${req.url}`); req.reply({ statusCode: 401, body: {} }); });
             cy.intercept('GET', `${origin}/api/auth/mypage`, { statusCode: 401, body: {} });
             cy.intercept('GET', `${origin}/api/auth/policies/required`, { body: { success: true, data: { policies: ['TERMS', 'PRIVACY', 'DATA_DISCLAIMER'].map((policyType) => ({ policyType, version: '2026-02-26', required: true })) } } });
             cy.viewport(width, 844); cy.clearCookies();

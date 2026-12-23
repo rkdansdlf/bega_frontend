@@ -34,7 +34,7 @@ describe('Admin AI presets read and selected focus states', () => {
                 if (url.origin !== origin) { foreign++; return req.reply({ forceNetworkError: true }); }
             });
             cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => { unknown.push(`${req.method} ${req.url}`); req.reply({ statusCode: 503, body: {} }); });
-            cy.intercept('**/auth/**', (req) => { unknown.push(`${req.method} ${req.url}`); req.reply({ statusCode: 401, body: {} }); });
+            cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, (req) => { unknown.push(`${req.method} ${req.url}`); req.reply({ statusCode: 401, body: {} }); });
             cy.intercept('GET', `${origin}/api/auth/mypage`, { body: { success: true, data: toAuthApiUser(viewer) } });
             cy.intercept('GET', `${origin}/api/admin/stats`, { body: { success: true, data: { totalUsers: 1, totalPosts: 0, totalMates: 0 } } });
             cy.intercept('GET', `${origin}/api/admin/users*`, (req) => {

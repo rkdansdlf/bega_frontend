@@ -32,7 +32,7 @@ describe('My Page password presentation without password writes', () => {
         }
       });
       cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => { unexpected.push(`${req.method} ${req.url}`); req.reply({ statusCode: 503, body: {} }); });
-      cy.intercept('**/auth/**', (req) => { unexpected.push(`${req.method} ${req.url}`); req.reply({ statusCode: 401, body: {} }); });
+      cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, (req) => { unexpected.push(`${req.method} ${req.url}`); req.reply({ statusCode: 401, body: {} }); });
       cy.intercept('GET', `${origin}/api/auth/mypage`, (req) => {
         reads.push('profile'); req.reply({ body: { success: true, data: toAuthApiUser(viewer) } });
       });

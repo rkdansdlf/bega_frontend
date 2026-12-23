@@ -45,7 +45,7 @@ describe('Admin users state and role presentation', () => {
                             }
                         });
                         cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
-                        cy.intercept('**/auth/**', { statusCode: 503, body: {} });
+                        cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, { statusCode: 503, body: {} });
                         cy.intercept('GET', '**/auth/mypage*', { statusCode: 200, body: { success: true, data: profile } });
                         cy.intercept('GET', '**/api/admin/stats*', { statusCode: 200,
                             body: { success: true, data: { totalUsers: 4, totalPosts: 0, totalMates: 0 } } });

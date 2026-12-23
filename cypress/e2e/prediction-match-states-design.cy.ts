@@ -25,7 +25,7 @@ describe('Prediction exact match-route guest state evidence', () => {
                     && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
             });
             cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
-            cy.intercept('**/auth/**', { statusCode: 401, body: {} });
+            cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, { statusCode: 401, body: {} });
             cy.intercept('GET', '**/api/auth/mypage*', { statusCode: 401, body: {} });
             cy.intercept('GET', '**/api/predictions/bootstrap*', (req) => {
                 const currentPhase = phase, url = new URL(req.url); req.alias = `bootstrap-${currentPhase}`;

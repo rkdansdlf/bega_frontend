@@ -46,7 +46,7 @@ describe('Stadium gallery synthetic image states', () => {
                     cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => {
                         req.reply({ statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
                     });
-                    cy.intercept('**/auth/**', { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_AUTH' } });
+                    cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_AUTH' } });
                     cy.intercept('GET', '**/auth/mypage*', { statusCode: 401, body: {} });
                     cy.intercept('POST', '**/auth/reissue*', { statusCode: 401, body: {} });
                     cy.intercept('GET', '**/api/stadiums', { statusCode: 200, body: [{

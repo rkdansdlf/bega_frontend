@@ -32,7 +32,7 @@ describe('DM conversation request-state design', () => {
           && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
       });
       cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => { unexpected.push(`${req.method} ${new URL(req.url).pathname}`); req.reply({ statusCode: 503, body: {} }); });
-      cy.intercept('**/auth/**', (req) => { unexpected.push(new URL(req.url).pathname); req.reply({ statusCode: 401, body: {} }); });
+      cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, (req) => { unexpected.push(new URL(req.url).pathname); req.reply({ statusCode: 401, body: {} }); });
       cy.intercept('GET', `${origin}/api/auth/mypage`, { body: { success: true, data: toAuthApiUser(viewer) } });
       cy.intercept('GET', `${origin}/api/dm/rooms/my`, { body: { success: true, data: [] } });
       cy.intercept('GET', `${origin}/api/chat/my/unread-counts`, { body: { success: true, data: 0 } });

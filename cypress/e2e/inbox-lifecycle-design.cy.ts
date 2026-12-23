@@ -28,7 +28,7 @@ describe('Inbox local-only request lifecycle and row presentation', () => {
                     && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
             });
             cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
-            cy.intercept('**/auth/**', { statusCode: 401, body: {} });
+            cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, { statusCode: 401, body: {} });
             cy.intercept('GET', '**/api/auth/mypage*', { statusCode: 200, body: { success: true, data: toAuthApiUser(viewer) } });
             cy.intercept('GET', '**/api/chat/my/unread-counts*', { statusCode: 200, body: { success: true, data: 0 } });
             cy.intercept('GET', '**/api/notifications/my*', { statusCode: 200, body: [] });

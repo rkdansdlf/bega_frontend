@@ -45,7 +45,7 @@ const stubApiBoundary = () => {
         statusCode: 503,
         body: { success: false, code: 'SYNTHETIC_UNSTUBBED_API' },
     });
-    cy.intercept('**/auth/**', {
+    cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, {
         statusCode: 401,
         body: { success: false, code: 'UNAUTHORIZED' },
     });

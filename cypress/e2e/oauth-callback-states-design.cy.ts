@@ -35,7 +35,7 @@ describe('OAuth callback local synthetic guidance states', () => {
             cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => {
                 recordUnexpectedRead(req); req.reply({ statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
             });
-            cy.intercept('**/auth/**', (req) => {
+            cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, (req) => {
                 recordUnexpectedRead(req); req.reply({ statusCode: 401, body: {} });
             });
             cy.intercept('GET', `${origin}/api/auth/mypage`, { statusCode: 401, body: {} });

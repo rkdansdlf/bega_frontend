@@ -21,7 +21,7 @@ describe('Home clean-guest manual/error/empty presentation', () => {
                     && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
             });
             cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
-            cy.intercept('**/auth/**', { statusCode: 401, body: {} });
+            cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, { statusCode: 401, body: {} });
             cy.intercept('GET', '**/api/auth/mypage*', (req) => { authReads++; req.reply({ statusCode: 401, body: {} }); });
             cy.intercept('GET', '**/api/home/bootstrap*', (req) => {
                 const current = phase, requestedDate = new URL(req.url).searchParams.get('date'); req.alias = `home-${current}`;

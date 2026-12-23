@@ -33,7 +33,7 @@ describe('Legacy public profile alias synthetic guest states', () => {
             cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => {
                 unexpectedReads.push(new URL(req.url).pathname); req.reply({ statusCode: 503, body: {} });
             });
-            cy.intercept('**/auth/**', (req) => {
+            cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, (req) => {
                 unexpectedReads.push(new URL(req.url).pathname); req.reply({ statusCode: 401, body: {} });
             });
             cy.intercept('GET', `${origin}/api/auth/mypage`, { statusCode: 401, body: {} });

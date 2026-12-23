@@ -31,7 +31,7 @@ describe('OAuth email confirmation retry keyboard presentation', () => {
         }
       });
       cy.intercept({ pathname: /^\/api(?:\/|$)/ }, (req) => { unknown.push(new URL(req.url).pathname); req.reply({ statusCode: 503, body: {} }); });
-      cy.intercept('**/auth/**', (req) => { unknown.push(new URL(req.url).pathname); req.reply({ statusCode: 401, body: {} }); });
+      cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, (req) => { unknown.push(new URL(req.url).pathname); req.reply({ statusCode: 401, body: {} }); });
       cy.intercept('GET', `${origin}/api/auth/mypage`, { statusCode: 401, body: {} });
       cy.intercept('POST', `${origin}${endpoint}`, (req) => {
         calls++; expect(req.body).to.deep.equal({ token }); req.alias = `confirm-${calls}`;

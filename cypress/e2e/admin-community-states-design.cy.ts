@@ -55,7 +55,7 @@ describe('Admin community list design states', () => {
                             }
                         });
                         cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
-                        cy.intercept('**/auth/**', { statusCode: 503, body: {} });
+                        cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, { statusCode: 503, body: {} });
                         cy.intercept('GET', '**/auth/mypage*', { statusCode: 200, body: { success: true, data: admin } });
                         cy.intercept('GET', '**/api/admin/stats*', { statusCode: 200, body: { success: true, data: { totalUsers: 1, totalPosts: 2, totalMates: 2 } } });
                         cy.intercept('GET', '**/api/admin/users*', { statusCode: 200, body: { success: true, data: [] } }).as('users');

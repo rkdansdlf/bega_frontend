@@ -32,7 +32,7 @@ describe('Profile roles and read-only follower dialogs', () => {
                         && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
                 });
                 cy.intercept({ pathname: /^\/api(?:\/|$)/ }, { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
-                cy.intercept('**/auth/**', { statusCode: 401, body: {} });
+                cy.intercept({ pathname: /^\/(?:api\/)?auth(?:\/|$)/ }, { statusCode: 401, body: {} });
                 cy.intercept('GET', '**/api/auth/mypage*', role === 'guest' ? { statusCode: 401, body: {} }
                     : { statusCode: 200, body: { success: true, data: toAuthApiUser(viewer) } });
                 cy.intercept('GET', '**/api/dm/rooms/my*', { statusCode: 200, body: { success: true, data: [] } });
