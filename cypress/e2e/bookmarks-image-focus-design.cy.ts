@@ -84,42 +84,53 @@ describe('Bookmarks image and closed-swipe keyboard evidence', () => {
                 capture('decoded-and-failed-thumbnail', `${card} img[alt="게시 이미지 1"]`);
             });
             // Programmatic focus is only a bounded starting point on the real preceding
-            // focusable control; the transition into the closed swipe row is native Tab.
-            cy.get('button[aria-label="북마크 해제"]').first().then(($hidden) => {
+            // focusable control; the transition past the closed swipe action is native Tab.
+            const action = 'button[aria-label="북마크 해제"]';
+            let expectedNext: HTMLElement | undefined;
+            cy.get(action).first().then(($hidden) => {
                 const hidden = $hidden[0], doc = hidden.ownerDocument;
                 const elements = Array.from(doc.querySelectorAll<HTMLElement>('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])'))
-                    .filter((el) => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') && Cypress.dom.isVisible(el))
-                    .sort((a, b) => {
-                        if (a.tabIndex > 0 && b.tabIndex > 0) return a.tabIndex - b.tabIndex;
-                        if (a.tabIndex > 0) return -1;
-                        if (b.tabIndex > 0) return 1;
-                        return 0;
-                    });
-                const index = elements.indexOf(hidden);
-                // A covered button may not be classed visible; use DOM position to
-                // find a visible predecessor without focusing the hidden button itself.
-                const predecessor = index > 0 ? elements[index - 1] : elements.filter((el) => Boolean(el.compareDocumentPosition(hidden) & Node.DOCUMENT_POSITION_FOLLOWING)).at(-1);
+                    .filter((el) => el.tabIndex >= 0 && !el.matches(':disabled') && !el.closest('[inert]') && Cypress.dom.isVisible(el));
+                expect(elements.every((el) => el.tabIndex === 0), 'sequential order equals DOM order').to.equal(true);
+                expect(elements, 'closed swipe action is not sequentially focusable').not.to.include(hidden);
+                const predecessor = elements.filter((el) => Boolean(el.compareDocumentPosition(hidden) & Node.DOCUMENT_POSITION_FOLLOWING)).at(-1);
                 expect(predecessor, 'visible predecessor exists').to.exist;
+                expectedNext = elements[elements.indexOf(predecessor!) + 1];
+                expect(hidden.parentElement!.nextElementSibling!.contains(expectedNext!), 'next control is inside the covering card').to.equal(true);
                 predecessor!.focus();
                 expect(doc.activeElement, 'starting control actually focused').to.equal(predecessor);
                 observations.push({ state: 'keyboard-start', predecessor: predecessor!.getAttribute('aria-label') || predecessor!.textContent?.trim() });
             });
             cy.press(Cypress.Keyboard.Keys.TAB);
-            cy.get('button[aria-label="북마크 해제"]').first().then(($hidden) => {
-                const hidden = $hidden[0], doc = hidden.ownerDocument, win = doc.defaultView!, rect = hidden.getBoundingClientRect();
-                expect(doc.activeElement, 'native transition reaches current sequential swipe action').to.equal(hidden);
+            const measureAction = (state: string) => cy.get(action).first().then(($el) => {
+                const el = $el[0], doc = el.ownerDocument, win = doc.defaultView!, rect = el.getBoundingClientRect();
                 const headerBottom = doc.querySelector('[data-testid="navbar-capsule"]')?.getBoundingClientRect().bottom ?? 0;
-                const docks = Array.from(doc.querySelectorAll<HTMLElement>('[data-testid="cheer-mobile-bottom-nav"],[data-testid="auth-mobile-bottom-nav"],[data-testid="public-mobile-bottom-nav"]')).filter((el) => Cypress.dom.isVisible(el));
-                const dockTop = Math.min(win.innerHeight, ...docks.map((el) => el.getBoundingClientRect().top));
+                const docks = Array.from(doc.querySelectorAll<HTMLElement>('[data-testid="cheer-mobile-bottom-nav"],[data-testid="auth-mobile-bottom-nav"],[data-testid="public-mobile-bottom-nav"]')).filter((dock) => Cypress.dom.isVisible(dock));
+                const dockTop = Math.min(win.innerHeight, ...docks.map((dock) => dock.getBoundingClientRect().top));
                 const top = Math.max(rect.top, headerBottom + 8), bottom = Math.min(rect.bottom, dockTop - 8);
                 const x = Math.min(Math.max(rect.left + rect.width / 2, 1), win.innerWidth - 1), y = (top + bottom) / 2;
                 const hit = top < bottom ? doc.elementFromPoint(x, y) : null;
-                const focused = doc.activeElement === hidden, receivesHit = Boolean(hit && (hit === hidden || hidden.contains(hit)));
-                observations.push({ state: 'closed-swipe-native-tab', focused, sampleInsideVisibleVerticalRange: top < bottom, receivesHit,
+                const focused = doc.activeElement === el, receivesHit = Boolean(hit && (hit === el || el.contains(hit)));
+                observations.push({ state, focused, sampleInsideVisibleVerticalRange: top < bottom, receivesHit,
                     hitTestId: hit?.closest('[data-testid]')?.getAttribute('data-testid'), width: rect.width, height: rect.height,
-                    foregroundTransform: win.getComputedStyle(hidden.parentElement!.nextElementSibling!).transform });
+                    foregroundTransform: win.getComputedStyle(el.parentElement!.nextElementSibling!).transform });
                 if (focused && top < bottom && !receivesHit) findings.push('native Tab focuses covered closed-swipe action');
-            }); capture('closed-swipe-focus');
+                return cy.wrap({ focused, receivesHit }, { log: false });
+            });
+            measureAction('closed-swipe-native-tab').then(({ focused }) => expect(focused, 'native Tab skips covered closed-swipe action').to.equal(false));
+            cy.document().then((doc) => expect(doc.activeElement, 'native Tab reaches the first card control').to.equal(expectedNext));
+            capture('closed-swipe-focus');
+            // Once the row is swiped open the same action must be uncovered and focusable.
+            cy.get(action).first().parent().next().as('foreground').then(($el) => {
+                const rect = $el[0].getBoundingClientRect(), x = rect.left + rect.width / 2, y = rect.top + 40;
+                const pointer = { eventConstructor: 'PointerEvent', pointerId: 1, pointerType: 'mouse', button: 0, force: true, scrollBehavior: false } as const;
+                cy.get('@foreground').trigger('pointerdown', { ...pointer, clientX: x, clientY: y });
+                cy.get('@foreground').trigger('pointermove', { ...pointer, clientX: x - 88, clientY: y });
+                cy.get('@foreground').trigger('pointerup', { ...pointer, clientX: x - 88, clientY: y });
+            });
+            cy.get('@foreground').should(($el) => expect($el[0].ownerDocument.defaultView!.getComputedStyle($el[0]).transform).to.equal('matrix(1, 0, 0, 1, -88, 0)'));
+            cy.get(action).first().then(($el) => $el[0].focus({ preventScroll: true }));
+            measureAction('open-swipe-focus').then((result) => expect(result, 'opened swipe action').to.deep.equal({ focused: true, receivesHit: true }));
             cy.then(() => { expect(mutationsBlocked).to.equal(0); observations.push({ finished: true }); }); cy.then(persist);
             cy.then(() => expect(findings, 'bounded bookmark image/focus findings').to.deep.equal([]));
         });

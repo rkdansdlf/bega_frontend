@@ -16,12 +16,16 @@ interface SwipeToRevealRowProps {
 /**
  * 저장 목록처럼 되돌릴 수 있는 삭제에만 씁니다 — 스와이프는 항상
  * 이미 있는 버튼(카드 내부 북마크 토글)의 지름길이라 접근성은
- * 그 버튼이 계속 보장합니다.
+ * 그 버튼이 계속 보장합니다. 닫혀 있는 동안 뒤에 가려진 버튼은 inert 로
+ * 포커스·스크린리더에서 뺍니다.
  */
 export default function SwipeToRevealRow({ children, onDelete, deleteLabel = '삭제', className }: SwipeToRevealRowProps) {
   const [translateX, setTranslateX] = useState(0);
   const [dragging, setDragging] = useState(false);
   const dragState = useRef<{ startX: number; startY: number; baseX: number; locked: 'x' | 'y' | null } | null>(null);
+
+  // React 18 은 `inert` 를 알지 못해 빈 문자열을 넘겨 HTML 속성으로 직접 렌더링한다.
+  const closedActionProps = translateX === 0 ? { inert: '' } : {};
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
@@ -62,6 +66,7 @@ export default function SwipeToRevealRow({ children, onDelete, deleteLabel = '�
   return (
     <div className={`relative overflow-hidden rounded-2xl ${className ?? ''}`}>
       <div
+        {...closedActionProps}
         className="absolute inset-y-0 right-0 flex items-center justify-center bg-red-600"
         style={{ width: ACTION_WIDTH }}
       >
