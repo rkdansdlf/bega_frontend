@@ -446,6 +446,8 @@
     max-width: 100%;
     flex-shrink: 1;
     overflow-wrap: anywhere;
+    /* Korean labels wrap between words; a word wider than the button still breaks. */
+    word-break: keep-all;
     text-align: center;
     white-space: normal;
     transition-duration: 150ms;
