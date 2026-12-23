@@ -166,14 +166,15 @@ window.addEventListener('unhandledrejection', function(event) {
 };
 
 // Hang guards, not performance budgets: a loaded CI host (Docker + Vite dev server + Electron) needs
-// more than 10 s for a cy.wait('@alias') request or a first render. The scale is
-// read from process.env (Docker runs receive it via scripts/cypress-run.mjs passthrough).
+// more than 10 s for a cy.wait('@alias') request or a first render. allowCypressEnv is false, so the
+// scale is read here from process.env (Docker runs receive it via scripts/cypress-run.mjs passthrough).
 // Unset (local default) keeps the original limits.
 const parsedTimeoutScale = Number(process.env.KBO_CYPRESS_TIMEOUT_SCALE);
 const timeoutScale = Number.isFinite(parsedTimeoutScale) && parsedTimeoutScale > 0 ? parsedTimeoutScale : 1;
 const scaledTimeout = (milliseconds: number) => Math.round(milliseconds * timeoutScale);
 
 export default defineConfig({
+    allowCypressEnv: false,
     e2e: {
         baseUrl: 'http://127.0.0.1:5176',
         viewportWidth: 1280,

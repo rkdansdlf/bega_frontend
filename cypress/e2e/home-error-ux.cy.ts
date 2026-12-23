@@ -657,9 +657,9 @@ describe('Home error UX', () => {
         frames.push(Boolean(rect && rect.width > 0 && rect.height > 0 && style
           && style.display !== 'none' && style.visibility !== 'hidden' && Number(style.opacity) > 0));
         if (frames.length >= 20) resolve(frames);
-        else win.requestAnimationFrame(sample);
+        else win.setTimeout(sample, 16);
       };
-      win.requestAnimationFrame(sample);
+      win.setTimeout(sample, 16);
     })).then((frames) => {
       releaseRetry();
       expect(frames.every(Boolean), 'panel visible during retry').to.equal(true);

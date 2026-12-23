@@ -17,7 +17,7 @@ set -euo pipefail
 port="$1"
 specs="$2"
 root="$(cd "$(dirname "$0")/.." && pwd)"
-image="cypress/included:${CYPRESS_INCLUDED_VERSION:-16.5.1}"
+image="cypress/included:${CYPRESS_INCLUDED_VERSION:-15.18.0}"
 pretendard_version="1.3.9"
 font_dir="${root}/.cache/ci-fonts"
 
