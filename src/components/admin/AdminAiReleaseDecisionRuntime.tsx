@@ -672,10 +672,10 @@ export default function AdminAiReleaseDecisionRuntime({
                 {!releaseSelectedCaseId && (
                   <option value="">
                     {releaseEvalCasesLoading
-                      ? '평가 케이스 로딩 중...'
+                      ? '로딩 중'
                       : releaseScenarioEvalCases.length === 0
-                        ? '시나리오용 케이스 없음'
-                        : '평가 케이스 선택'}
+                        ? '없음'
+                        : '선택'}
                   </option>
                 )}
                 {releaseScenarioEvalCases.map((item) => (
