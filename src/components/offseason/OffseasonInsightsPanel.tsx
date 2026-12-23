@@ -64,13 +64,13 @@ export function OffseasonInsightsPanel({
                             {teamSummary.map(([teamName, count], index) => (
                                 <div
                                     key={teamName}
-                                    className="flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50/80 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950/70"
+                                    className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50/80 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950/70"
                                 >
-                                    <div className="flex min-w-0 items-center gap-3">
+                                    <div className="flex min-w-0 flex-auto flex-wrap items-center gap-3">
                                         <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-900 text-caption font-black text-white dark:bg-white dark:text-zinc-900">
                                             {index + 1}
                                         </span>
-                                        <div className="min-w-0">
+                                        <div className="min-w-0 flex-1 basis-24">
                                             <p className="break-words text-15 font-black tracking-tight text-zinc-900 [overflow-wrap:anywhere] dark:text-white">{teamName}</p>
                                             <p className="text-caption font-semibold text-zinc-400 dark:text-white">현재 조건 기준 이동 건수</p>
                                         </div>
