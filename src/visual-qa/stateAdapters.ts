@@ -5682,7 +5682,6 @@ const resolveAccountSettingsSecurityRuntimeAdapter = (
     deviceSessions,
     isSessionLoading: system === 'loading',
     isSessionError: system === 'error-503',
-    sessionErrorMessage: system === 'error-503' ? 'visual QA session service unavailable' : undefined,
     trustedDevices,
     isTrustedDevicesLoading: system === 'loading',
     isDeleteSessionPending: false,
