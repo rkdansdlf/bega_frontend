@@ -71,7 +71,7 @@ const renderScheduleTeamLogo = (
       <div className="relative shrink-0">
         <div
           data-testid="prediction-schedule-winning-logo"
-          className="rounded-full bg-emerald-50 p-1 ring-2 ring-emerald-400 ring-offset-2 ring-offset-white transition-all dark:bg-emerald-950/30 dark:ring-emerald-300 dark:ring-offset-card"
+          className="rounded-full p-1 ring-2 ring-primary ring-offset-2 ring-offset-white transition-all dark:ring-primary-light dark:ring-offset-card"
           aria-label="승리 팀 로고"
         >
           <ScheduleTeamLogo team={team} />
@@ -287,7 +287,7 @@ export default function PredictionMatchPreviewTab({
               좌우 스와이프로 날짜 이동
             </p>
           </div>
-          <span className={`${PREDICTION_SOFT_CHIP_CLASS} rounded-full px-3 py-1 text-12 font-extrabold`}>
+          <span className={`${PREDICTION_SOFT_CHIP_CLASS} rounded-md px-2 py-0.5 text-12 font-semibold tabular-nums`}>
             {currentDateGames.length}경기
           </span>
         </div>
@@ -366,14 +366,14 @@ export default function PredictionMatchPreviewTab({
                           <div className={`text-center text-12 font-black sm:text-sm lg:text-lg ${getStatusToneClass(viewModel.status.tone)}`}>
                             {viewModel.status.hasScore ? (
                               <span
-                                className="inline-flex min-w-10 items-center justify-center rounded-lg bg-muted px-0.5 py-1 text-foreground tabular-nums sm:min-w-[3.25rem] sm:px-2 lg:min-w-[5.5rem] lg:rounded-full lg:px-3 lg:py-1.5"
+                                className="inline-flex min-w-10 items-center justify-center rounded-lg bg-muted px-0.5 py-1 text-foreground tabular-nums sm:min-w-[3.25rem] sm:px-2 lg:min-w-[5.5rem] lg:rounded-md lg:px-3 lg:py-1.5"
                                 aria-label={`${viewModel.status.label} ${viewModel.status.scoreLabel}`}
                               >
                                 <span className="lg:hidden">{compactScoreLabel}</span>
                                 <span className="hidden lg:inline">{viewModel.status.scoreLabel}</span>
                               </span>
                             ) : (
-                              <span className="inline-flex min-w-10 items-center justify-center break-keep rounded-lg bg-muted px-0.5 py-1 leading-tight lg:rounded-full lg:px-4 lg:py-1.5 lg:text-base">
+                              <span className="inline-flex min-w-10 items-center justify-center break-keep rounded-lg bg-muted px-0.5 py-1 leading-tight lg:rounded-md lg:px-4 lg:py-1.5 lg:text-base">
                                 {viewModel.status.label}
                               </span>
                             )}
@@ -388,7 +388,7 @@ export default function PredictionMatchPreviewTab({
                                 <span className="relative inline-flex min-w-0 max-w-full items-center sm:gap-1.5">
                                   <span className="truncate">{viewModel.homeTeam.shortName}</span>
                                   {/* 모바일에서는 팀명이 로고 바로 아래 중앙에 오도록 배지를 흐름에서 뺀다. */}
-                                  <span className="absolute left-full ml-0.5 shrink-0 rounded bg-primary/10 px-1 text-12 font-bold leading-4 text-primary dark:bg-primary/25 dark:text-primary-light sm:static sm:ml-0 lg:px-1.5 lg:leading-5">
+                                  <span className="absolute left-full ml-0.5 shrink-0 rounded border border-border bg-card px-1 text-12 font-semibold leading-4 text-muted-foreground sm:static sm:ml-0 lg:px-1.5 lg:leading-5">
                                     홈
                                   </span>
                                 </span>
@@ -406,7 +406,7 @@ export default function PredictionMatchPreviewTab({
                               variant="outline"
                               size="sm"
                               data-testid="prediction-match-enter-detail-btn"
-                              className="h-11 min-h-11 min-w-11 scroll-mb-[136px] rounded-lg border-slate-200 bg-white px-2 text-12 font-black text-primary sm:px-3 sm:text-caption lg:h-10 lg:min-h-10 lg:min-w-[4.5rem] lg:px-4 lg:text-body dark:border-border dark:bg-card dark:text-primary-light dark:hover:bg-input/50 hover:bg-emerald-50"
+                              className="h-11 min-h-11 min-w-11 scroll-mb-[136px] rounded-lg border-slate-200 bg-white px-2 text-12 font-black text-primary sm:px-3 sm:text-caption lg:h-10 lg:min-h-10 lg:min-w-[4.5rem] lg:px-4 lg:text-body dark:border-border dark:bg-card dark:text-primary-light dark:hover:bg-input/50 hover:bg-muted"
                               onFocus={(event) => {
                                 const action = event.currentTarget;
                                 const keepActionVisible = () => {
@@ -468,10 +468,8 @@ export default function PredictionMatchPreviewTab({
               <path d="M200 210 L80 120 L200 30 L320 120 Z" fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="1.5" />
               <path d="M30 230 A200 200 0 0 1 370 230" fill="none" stroke="rgba(255,255,255,.06)" strokeWidth="1.5" />
             </svg>
-            <div className="relative mb-3 rounded-full border border-white/20 bg-white/10 p-3 sm:mb-4 sm:p-4">
-              <PredictionTrendingUpIcon className="h-6 w-6 text-emerald-200 sm:h-8 sm:w-8" />
-            </div>
-            <p className="relative mb-2 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-12 font-extrabold text-emerald-100">
+            <PredictionTrendingUpIcon className="relative mb-3 h-7 w-7 text-white/80 sm:mb-4 sm:h-8 sm:w-8" />
+            <p className="relative mb-2 text-13 font-semibold tabular-nums text-white/80">
               {formatDate(currentDate)}
             </p>
             <h3 className="relative mb-2 break-keep text-20 font-black tracking-normal text-white">
@@ -487,7 +485,7 @@ export default function PredictionMatchPreviewTab({
                 type="button"
                 variant="outline"
                 data-testid="prediction-empty-nearest-date-btn"
-                className="relative mt-5 min-h-11 w-full max-w-xs border-0 bg-white text-primary-dark shadow-[0_8px_20px_-8px_rgba(0,0,0,0.4)] hover:bg-emerald-50"
+                className="relative mt-5 min-h-11 w-full max-w-xs border-0 bg-white text-primary-dark shadow-sm hover:bg-white/90"
                 onClick={onNearestNavigation}
               >
                 {nearestNavigationDate.isPast ? '이전 경기 결과 보기' : '다음 경기 예측하러 가기'}

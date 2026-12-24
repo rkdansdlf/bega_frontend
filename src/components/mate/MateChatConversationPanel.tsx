@@ -58,7 +58,7 @@ function ChatEmptyState({
 }) {
   return (
     <div className={`${mateSubtlePanelClass} flex min-h-60 flex-col items-center justify-center px-6 py-10 text-center`}>
-      <div className="rounded-full bg-gray-100 p-4 dark:bg-secondary/80">
+      <div className="rounded-md border border-border bg-muted/40 p-3">
         <MateUsersIcon className="h-8 w-8 text-gray-400 dark:text-white" />
       </div>
       <p className="mt-4 text-base font-semibold text-gray-900 dark:text-white">{title}</p>
@@ -167,20 +167,17 @@ export default function MateChatConversationPanel({
           </div>
           <span
             className={cn(
-              'inline-flex max-w-full shrink-0 items-center rounded-full border px-[8px] py-[4px] text-body font-semibold [overflow-wrap:anywhere] sm:px-2.5 sm:py-1',
-              isConnected
-                ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/35 dark:text-emerald-300'
-                : 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900/60 dark:bg-amber-950/35 dark:text-amber-300',
+              'inline-flex max-w-full shrink-0 items-center rounded-md border border-border bg-card px-[8px] py-[4px] text-body font-semibold text-foreground [overflow-wrap:anywhere] sm:px-2.5 sm:py-1',
             )}
           >
             {isConnected ? (
               <>
-                <MateWifiIcon className="mr-1.5 h-3.5 w-3.5" />
+                <MateWifiIcon className="mr-1.5 h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                 실시간 연결
               </>
             ) : (
               <>
-                <MateWifiOffIcon className="mr-1.5 h-3.5 w-3.5" />
+                <MateWifiOffIcon className="mr-1.5 h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                 재연결 중
               </>
             )}
@@ -217,7 +214,7 @@ export default function MateChatConversationPanel({
                 <div key={group.date}>
                   <div className="mb-4 flex items-center gap-4">
                     <SectionDivider className="flex-1" />
-                    <span className="rounded-full bg-gray-100 px-3 py-1 text-body text-gray-600 dark:bg-secondary/80 dark:text-white">
+                    <span className="rounded-md border border-border bg-card px-2.5 py-0.5 text-body tabular-nums text-muted-foreground">
                       {group.date}
                     </span>
                     <SectionDivider className="flex-1" />

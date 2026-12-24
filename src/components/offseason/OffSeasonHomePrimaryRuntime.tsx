@@ -141,7 +141,7 @@ export default function OffSeasonHomePrimaryRuntime({
         <div className="pointer-events-none absolute inset-0 bg-[url('/grid-pattern.svg')] bg-center opacity-20" />
         <div className="relative z-10 grid gap-5 px-[16px] py-[16px] sm:px-6 sm:py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] md:items-center md:gap-8 md:px-8 md:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
           <div className="min-w-0">
-            <OffseasonPill className="mb-3 border border-white/20 bg-white/10 px-3 py-0.5 text-13 font-semibold text-amber-100">{stoveLeagueLabel}</OffseasonPill>
+            <OffseasonPill className="mb-3 border border-white/20 bg-white/10 px-2 py-0.5 text-13 font-semibold text-white">{stoveLeagueLabel}</OffseasonPill>
             <h1 className="mb-2 break-keep text-2xl font-extrabold leading-tight text-white [overflow-wrap:anywhere] md:text-3xl lg:text-4xl">스토브리그 하이라이트</h1>
             <p className="break-keep text-body text-white/90 [overflow-wrap:anywhere]">FA 계약과 트레이드 등 비시즌 주요 소식</p>
             {movementsCount > 0 && movementCategoryCounts.length > 0 ? (
@@ -153,7 +153,7 @@ export default function OffSeasonHomePrimaryRuntime({
                 {movementCategoryCounts.map(({ label, count }) => (
                   <li
                     key={label}
-                    className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-13 font-medium text-white/90"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-13 font-medium text-white/90"
                   >
                     {label}
                     <span className="font-extrabold tabular-nums text-white">{count}</span>

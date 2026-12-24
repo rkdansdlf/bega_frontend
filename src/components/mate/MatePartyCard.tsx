@@ -231,7 +231,7 @@ function MatePartyCard({
             </div>
             <div className="mate-party-card__host-metrics inline-flex w-full min-w-0 flex-wrap items-center justify-end gap-2 sm:w-auto sm:shrink-0">
               {hostBadgeIcon ? <span className="mate-party-card__host-badge shrink-0">{hostBadgeIcon}</span> : null}
-              <span className="mate-party-card__participant-count inline-flex shrink-0 items-center gap-1 rounded-md bg-primary/10 px-2 py-1 text-12 font-extrabold text-primary [font-variant-numeric:tabular-nums] dark:bg-primary/15 dark:text-primary-light">
+              <span className="mate-party-card__participant-count inline-flex shrink-0 items-center gap-1 text-12 font-bold text-foreground [font-variant-numeric:tabular-nums]">
                 <MateUsersIcon className="h-3.5 w-3.5" />
                 {party.currentParticipants}/{party.maxParticipants}명
               </span>
@@ -246,7 +246,7 @@ function MatePartyCard({
         {description ? (
           <div className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity,margin-top] duration-300 ease-out group-hover:mt-1 group-hover:grid-rows-[1fr] group-hover:opacity-100 [@media(hover:none)]:hidden">
             <div className="overflow-hidden">
-              <div className="flex items-start gap-2 rounded-10 bg-primary/[0.06] px-3 py-2.5 text-12 font-semibold leading-relaxed text-gray-600 dark:bg-primary/10 dark:text-white">
+              <div className="flex items-start gap-2 rounded-10 bg-muted/50 px-3 py-2.5 text-12 font-semibold leading-relaxed text-gray-600 dark:text-white">
                 <MateStarIcon className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
                 <span className="line-clamp-2">
                   <strong className="font-extrabold text-gray-800 dark:text-white">파티 소개</strong> {description}

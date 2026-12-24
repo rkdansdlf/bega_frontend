@@ -53,7 +53,7 @@ export function OffseasonInsightsPanel({
                 <Card className="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
                     <div className="space-y-4 p-5">
                         <div className="flex items-center gap-3">
-                            <div className="rounded-2xl bg-zinc-100 p-2 text-zinc-700 dark:bg-zinc-800 dark:text-white">
+                            <div className="rounded-md border border-border bg-muted/40 p-2 text-foreground">
                                 <Building2Icon className="h-5 w-5" />
                             </div>
                             <div>
@@ -67,7 +67,7 @@ export function OffseasonInsightsPanel({
                                     className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50/80 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950/70"
                                 >
                                     <div className="flex min-w-0 flex-auto flex-wrap items-center gap-3">
-                                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-900 text-caption font-black text-white dark:bg-white dark:text-zinc-900">
+                                        <span className="w-6 shrink-0 text-center text-lg font-black tabular-nums text-foreground">
                                             {index + 1}
                                         </span>
                                         <div className="min-w-0 flex-1 basis-24">
@@ -75,7 +75,7 @@ export function OffseasonInsightsPanel({
                                             <p className="text-caption font-semibold text-zinc-400 dark:text-white">현재 조건 기준 이동 건수</p>
                                         </div>
                                     </div>
-                                    <OffseasonPill className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-caption font-bold text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
+                                    <OffseasonPill className="text-caption font-bold tabular-nums text-foreground">
                                         {count}건
                                     </OffseasonPill>
                                 </div>
@@ -111,7 +111,7 @@ export function OffseasonInsightsPanel({
                 <Card className="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
                     <div className="space-y-4 p-5">
                         <div className="flex items-center gap-3">
-                            <div className="rounded-2xl bg-zinc-100 p-2 text-zinc-700 dark:bg-zinc-800 dark:text-white">
+                            <div className="rounded-md border border-border bg-muted/40 p-2 text-foreground">
                                 <NewspaperIcon className="h-5 w-5" />
                             </div>
                             <div>
@@ -124,7 +124,7 @@ export function OffseasonInsightsPanel({
                                     key={movement.id}
                                     type="button"
                                     onClick={() => onSelect(movement)}
-                                    className="min-h-11 w-full min-w-0 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-4 text-left transition-colors hover:border-emerald-300 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99] dark:border-zinc-800 dark:bg-zinc-950/70 dark:hover:border-emerald-900/60 dark:hover:bg-emerald-950/20"
+                                    className="min-h-11 w-full min-w-0 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-4 text-left transition-colors hover:border-zinc-400 hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99] dark:border-zinc-800 dark:bg-zinc-950/70 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
                                     data-testid={`offseason-insight-headline-${movement.id}`}
                                 >
                                     <div className="flex flex-wrap items-center justify-between gap-3">
@@ -136,7 +136,7 @@ export function OffseasonInsightsPanel({
                                                 {movement.player} · {getTeamKoreanName(movement.team)}
                                             </p>
                                         </div>
-                                        <OffseasonPill className="rounded-full border border-yellow-200 bg-yellow-100 px-2 py-0.5 text-caption font-black text-yellow-800 dark:border-yellow-900/60 dark:bg-yellow-950/40 dark:text-yellow-200">
+                                        <OffseasonPill className="shrink-0 border border-foreground/25 px-1.5 py-0.5 text-caption font-bold text-foreground">
                                             주요
                                         </OffseasonPill>
                                     </div>

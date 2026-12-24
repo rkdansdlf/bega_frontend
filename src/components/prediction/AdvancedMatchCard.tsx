@@ -288,7 +288,7 @@ const AdvancedMatchCard = React.memo(function AdvancedMatchCard({
 
   return (
     <Card
-      className="overflow-hidden border border-slate-200/70 shadow-lg bg-white/90 dark:border-border dark:bg-card dark:shadow-xl transition-colors duration-300 mb-6 rounded-2xl"
+      className="overflow-hidden border border-slate-200/70 shadow-sm bg-white dark:border-border dark:bg-card transition-colors duration-300 mb-6 rounded-2xl"
       data-vote-resolution={userVoteResolutionState}
     >
       <div className="px-[16px] py-4 md:p-6">
@@ -330,13 +330,12 @@ const AdvancedMatchCard = React.memo(function AdvancedMatchCard({
                   data-testid="prediction-status-badge"
                   {...getGameStatusBadgeMeta(statusCode, scheduledStateLabel)}
                   size="md"
-                  className={`backdrop-blur ${isScheduledLayout ? 'text-sky-700 dark:text-sky-300' : ''}`}
                   style={surfaceTransitionStyle}
                 />
               )}
               <div
                 data-testid="prediction-match-meta"
-                className="max-w-full rounded-2xl bg-black/30 px-2.5 py-1 text-body font-bold leading-tight backdrop-blur sm:rounded-full sm:px-3"
+                className="max-w-full rounded-md bg-black/45 px-2.5 py-1 text-body font-bold leading-tight sm:px-3"
                 style={surfaceTransitionStyle}
               >
                 <span className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5">
@@ -360,12 +359,12 @@ const AdvancedMatchCard = React.memo(function AdvancedMatchCard({
                 <div className="mt-2 break-keep text-body leading-tight" style={awayTeamLabelTextStyle}>
                   {awayTeamName}
                 </div>
-                <div className="text-body text-white/80">AWAY</div>
+                <div className="text-body text-white/80">원정</div>
               </div>
               <div
                 ref={scoreBoxRef}
                 data-testid="prediction-match-score-summary"
-                className="relative min-w-0 rounded-xl border border-white/50 bg-white/80 px-2 py-2.5 text-center text-gray-900 shadow-2xl backdrop-blur-md dark:border-white/20 dark:bg-black/30 dark:text-white sm:px-3 sm:py-3"
+                className="relative min-w-0 rounded-xl border border-white/50 bg-white px-2 py-2.5 text-center text-gray-900 shadow-md dark:border-border dark:bg-card dark:text-white sm:px-3 sm:py-3"
                 style={{
                   ...surfaceTransitionStyle,
                   opacity: isVisible ? 1 : 0,
@@ -376,9 +375,8 @@ const AdvancedMatchCard = React.memo(function AdvancedMatchCard({
               >
                 {isScheduledLayout ? (
                   <div className="flex flex-col items-center justify-center gap-1.5">
-                    <span className="h-px w-8 bg-gray-300 dark:bg-gray-600" />
-                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-body font-bold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
-                      <PredictionClockIcon className="h-3 w-3" />
+                    <span className="inline-flex items-center gap-1.5 break-keep text-body font-bold text-foreground">
+                      <PredictionClockIcon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                       경기 시작 예정
                     </span>
                   </div>
@@ -415,7 +413,7 @@ const AdvancedMatchCard = React.memo(function AdvancedMatchCard({
                 <div className="mt-2 break-keep text-body leading-tight" style={homeTeamLabelTextStyle}>
                   {homeTeamName}
                 </div>
-                <div className="text-body text-white/80">HOME</div>
+                <div className="text-body text-white/80">홈</div>
               </div>
             </div>
           </div>

@@ -176,7 +176,6 @@ const getHomeStatusTone = (status: NormalizedGameStatus, isResultPending = false
   if (isResultPending) {
     return {
       label: '결과 확인 중',
-      badge: 'border-slate-200 bg-slate-50 text-slate-600 dark:border-white/10 dark:bg-white/[0.06] dark:text-white',
       dot: 'bg-slate-400',
     };
   }
@@ -185,55 +184,46 @@ const getHomeStatusTone = (status: NormalizedGameStatus, isResultPending = false
     case 'SCHEDULED':
       return {
         label: '경기 예정',
-        badge: 'border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-700/40 dark:bg-sky-950/20 dark:text-sky-200',
         dot: 'bg-sky-500',
       };
     case 'LIVE':
       return {
         label: 'LIVE',
-        badge: 'border-red-200 bg-white text-red-700 dark:border-red-700/40 dark:bg-white/[0.06] dark:text-red-200',
-        dot: 'bg-red-500 animate-pulse',
+        dot: 'bg-rose-600 animate-pulse',
       };
     case 'COMPLETED':
       return {
         label: '경기 종료',
-        badge: 'border-gray-200 bg-gray-50 text-gray-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-white',
         dot: 'bg-gray-500',
       };
     case 'POSTPONED':
       return {
         label: '경기 연기',
-        badge: 'border-amber-200 bg-white text-amber-700 dark:border-amber-700/40 dark:bg-white/[0.06] dark:text-amber-200',
         dot: 'bg-amber-500',
       };
     case 'CANCELLED':
       return {
         label: '경기 취소',
-        badge: 'border-gray-200 bg-white text-gray-500 dark:border-white/10 dark:bg-white/[0.06] dark:text-white',
         dot: 'bg-gray-400',
       };
     case 'SUSPENDED':
       return {
         label: '경기 중단',
-        badge: 'border-amber-200 bg-white text-amber-700 dark:border-amber-700/40 dark:bg-white/[0.06] dark:text-amber-200',
         dot: 'bg-amber-500',
       };
     case 'DELAYED':
       return {
         label: '경기 지연',
-        badge: 'border-amber-200 bg-white text-amber-700 dark:border-amber-700/40 dark:bg-white/[0.06] dark:text-amber-200',
         dot: 'bg-amber-500',
       };
     case 'DRAW':
       return {
         label: '무승부',
-        badge: 'border-gray-200 bg-gray-50 text-gray-700 dark:border-white/10 dark:bg-white/[0.06] dark:text-white',
         dot: 'bg-gray-500',
       };
     default:
       return {
         label: '상태 미정',
-        badge: 'border-gray-200 bg-white text-gray-500 dark:border-white/10 dark:bg-white/[0.06] dark:text-white',
         dot: 'bg-gray-400',
       };
   }
@@ -441,7 +431,7 @@ function FinalScoreRow({
 
   return (
     <div data-testid="home-final-score-row" className={`flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border px-2.5 py-2 sm:gap-x-3 sm:px-3 ${isWinner
-      ? 'border-emerald-200 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/50'
+      ? 'border-gray-300 bg-white dark:border-white/20 dark:bg-white/[0.08]'
       : 'border-transparent bg-gray-50 dark:bg-white/[0.04]'}`}>
       {/* At large text sizes the identity takes the whole row and the result wraps below it. */}
       <div className="flex min-w-[min(100%,8.5rem)] flex-1 flex-wrap items-center gap-x-2 gap-y-1">
@@ -635,14 +625,14 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
         : outcomeSummary || 'VS';
   const matchupMarkerClass = showTeamScores
     ? statusCode === 'LIVE'
-      ? 'border-red-200 bg-red-50 text-11 text-red-700 dark:border-red-700/40 dark:bg-red-950/15 dark:text-red-200'
-      : 'border-gray-200 bg-gray-50 text-11 text-gray-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-white'
+      ? 'border-border bg-card text-11 text-red-700 dark:text-red-200'
+      : 'border-border bg-card text-11 text-muted-foreground'
     : isResultPending
-      ? 'border-slate-200 bg-slate-50 text-11 text-slate-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-white'
+      ? 'border-border bg-card text-11 text-muted-foreground'
       : outcomeSummary
-        ? 'border-red-200 bg-red-50/60 text-12 text-red-700 dark:border-red-700/40 dark:bg-red-950/15 dark:text-red-200'
+        ? 'border-border bg-card text-12 text-red-700 dark:text-red-200'
         : isScheduleDisrupted
-          ? 'border-amber-200 bg-amber-50 text-11 text-amber-700 dark:border-amber-700/40 dark:bg-amber-950/15 dark:text-amber-200'
+          ? 'border-border bg-card text-11 text-amber-700 dark:text-amber-200'
           : 'border-transparent text-body text-gray-500 dark:text-white';
   const actionLabel = isResultPending
     ? '경기 보기'
@@ -678,7 +668,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
             <span className={HOME_GAME_CLOCK_ICON_CLASS} aria-hidden="true" />
             <span className="break-keep">{displayTime}</span>
           </span>
-          <span className={`inline-flex max-w-[58%] items-center gap-1 rounded-full border px-2 py-0.5 text-11 font-black ${homeStatusTone.badge}`}>
+          <span className="inline-flex max-w-[58%] items-center gap-1.5 rounded-md border border-border bg-card px-2 py-0.5 text-11 font-bold text-foreground">
             <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${homeStatusTone.dot}`} />
             <span className="truncate">{homeStatusText}</span>
           </span>
@@ -696,7 +686,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
             shouldMountTeamLogo={shouldMountTeamLogo}
           />
           <div className="flex items-center justify-center">
-            <div className={`inline-flex items-center justify-center rounded-full border px-2.5 py-1 font-black ${matchupMarkerClass}`}>
+            <div className={`inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-black ${matchupMarkerClass}`}>
               {matchupMarker}
             </div>
           </div>
@@ -718,7 +708,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
             <span className="min-w-0 whitespace-normal break-words">{mobileMetaLabel}</span>
           </span>
           {isCardSelectable ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-1 text-12 font-black text-gray-700 transition-colors group-hover:border-primary/30 group-hover:text-primary dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:group-hover:text-emerald-200">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-gray-200 bg-white px-2.5 py-1 text-12 font-bold text-gray-700 transition-colors group-hover:border-primary/30 group-hover:text-primary dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:group-hover:text-emerald-200">
               {actionLabel}
               <span className={HOME_GAME_ARROW_ICON_CLASS} aria-hidden="true" />
             </span>
@@ -733,7 +723,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
             <span className="break-keep">{displayTime}</span>
           </span>
           {leagueLabel ? (
-            <span className="inline-flex rounded-full border border-gray-200 bg-gray-50 px-2 py-0.5 text-11 font-black text-gray-500 dark:border-white/10 dark:bg-white/[0.04] dark:text-white">
+            <span className="inline-flex rounded-md border border-gray-200 bg-white px-1.5 py-0.5 text-11 font-semibold text-gray-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-white">
               {leagueLabel}
             </span>
           ) : null}
@@ -768,7 +758,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
         </div>
 
         <div className="text-center">
-          <div className={`inline-flex items-center justify-center rounded-full border px-2 py-1 font-black ${matchupMarkerClass}`}>
+          <div className={`inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-black ${matchupMarkerClass}`}>
             {matchupMarker}
           </div>
         </div>
@@ -812,12 +802,12 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
         </div>
 
         <div className="flex min-w-0 flex-col items-end gap-2">
-          <span className={`inline-flex max-w-full items-center gap-1 rounded-full border px-2.5 py-1 text-12 font-black ${homeStatusTone.badge}`}>
+          <span className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-border bg-card px-2 py-1 text-12 font-bold text-foreground">
             <span className={`h-1.5 w-1.5 rounded-full ${homeStatusTone.dot}`} />
             <span className="truncate">{homeStatusText}</span>
           </span>
           {isCardSelectable ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-1 text-12 font-black text-gray-700 transition-colors group-hover:border-primary/30 group-hover:text-primary dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:group-hover:text-emerald-200">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-gray-200 bg-white px-2.5 py-1 text-12 font-bold text-gray-700 transition-colors group-hover:border-primary/30 group-hover:text-primary dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:group-hover:text-emerald-200">
               {actionLabel}
               <span className={HOME_GAME_ARROW_ICON_CLASS} aria-hidden="true" />
             </span>

@@ -40,7 +40,8 @@ export default function MateGuestSampleList() {
             className="min-w-0 rounded-2xl border border-border/80 bg-card p-4 shadow-sm sm:p-5"
           >
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="inline-flex rounded-full bg-primary/10 px-2.5 py-1 text-12 font-bold text-primary dark:bg-primary/25 dark:text-primary-light">
+              <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2 py-0.5 text-12 font-semibold text-foreground">
+                <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${sample.tag === '모집 중' ? 'bg-emerald-600' : 'bg-slate-400'}`} />
                 {sample.tag}
               </span>
               <span className="inline-flex items-center gap-1 text-13 font-bold tabular-nums text-foreground">

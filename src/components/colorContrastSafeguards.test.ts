@@ -123,7 +123,7 @@ test('production sample and status labels use the reviewed accessible colors', a
     assert.match(source, /text-red-700[^\n]*dark:text-red-200/);
   }
 
-  assert.match(cheerDetailArticle, /bg-orange-50[^\n]*text-orange-700[^\n]*dark:[^\n]*text-orange-300/);
+  assert.match(cheerDetailArticle, /bg-card[^\n]*text-orange-700[^\n]*dark:text-orange-300/);
   assert.match(predictionStats, /text-orange-700 dark:text-orange-400/);
   assert.doesNotMatch(predictionStats, /text-orange-500\/70/);
   assert.match(mateDetailActions, /border-orange-600 text-orange-700[^']*dark:border-orange-400\/70 dark:text-orange-300/);

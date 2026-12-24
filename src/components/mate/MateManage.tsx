@@ -99,7 +99,7 @@ function EmptyState({
 }) {
   return (
     <div className={`${mateSubtlePanelClass} flex min-h-[240px] flex-col items-center justify-center px-6 py-10 text-center`}>
-      <div className="rounded-full bg-gray-100 p-4 dark:bg-secondary/80">
+      <div className="rounded-md border border-border bg-muted/40 p-3">
         <Icon className="h-8 w-8 text-gray-400 dark:text-white" />
       </div>
       <p className="mt-4 text-base font-semibold text-gray-900 dark:text-white">{title}</p>
@@ -563,7 +563,7 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
       label: '체크인 현황',
       onClick: handleOpenCheckIn,
       variant: 'outline' as const,
-      className: 'border-violet-300 text-violet-700 hover:bg-violet-50 dark:border-violet-900 dark:text-violet-300 dark:hover:bg-violet-950/30',
+      className: 'border-border text-foreground hover:bg-muted',
     }
       : null;
   const contentProps: MateManageContentRuntimeProps = {

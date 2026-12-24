@@ -183,15 +183,10 @@ export default function PredictionRuntime({
         <div className="mb-4 overflow-hidden rounded-2xl border border-border/80 bg-card px-4 pb-4 pt-5 shadow-sm sm:px-5">
           <div className="flex flex-wrap items-center justify-between gap-3 animate-in fade-in slide-in-from-bottom-2 duration-500">
             <div className="flex min-w-0 flex-wrap items-center gap-3">
-              <div className="shrink-0 rounded-xl bg-primary/10 p-2.5 text-primary dark:bg-primary/25 dark:text-primary-light">
-                <PredictionLineChartIcon className="h-5 w-5" />
-              </div>
+              <PredictionLineChartIcon className="h-6 w-6 shrink-0 text-foreground" />
               <div className="min-w-0">
                 {/* 페이지 최상위 제목. 화면에 보이는 "전력분석실"은 h2 로 두어 아래 탭 제목 단계를 그대로 유지한다. */}
                 <h1 className="sr-only">KBO 승부 예측 · 전력분석실</h1>
-                <span className="block text-12 font-semibold text-muted-foreground">
-                  ANALYSIS LAB
-                </span>
                 <h2 className="break-keep text-xl font-extrabold leading-tight tracking-normal text-foreground sm:text-2xl">전력분석실</h2>
               </div>
             </div>
@@ -199,14 +194,14 @@ export default function PredictionRuntime({
               <Link
                 to="/leaderboard"
                 aria-label="랭킹 보기"
-                className="group flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-border/80 bg-muted/70 px-3 text-foreground transition-colors hover:bg-muted dark:hover:bg-input/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="group flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-border/80 bg-muted/70 px-3 text-foreground transition-colors hover:bg-muted dark:hover:bg-input/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <PredictionGamepadIcon className="h-4 w-4" />
                 <span className="whitespace-nowrap text-13 font-extrabold">랭킹</span>
               </Link>
               {isLoggedIn ? (
-                <div className="flex h-10 items-center gap-1.5 rounded-full bg-primary/10 px-3 text-primary dark:bg-primary/25 dark:text-primary-light">
-                  <PredictionCoinsIcon className="h-4 w-4" />
+                <div className="flex h-10 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-foreground">
+                  <PredictionCoinsIcon className="h-4 w-4 text-muted-foreground" />
                   <span className="text-13 font-extrabold tabular-nums">
                     {userCheerPoints.toLocaleString()} P
                   </span>

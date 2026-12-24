@@ -37,7 +37,7 @@ function MateLoggedOutEntry() {
         data-testid="mate-logged-out-entry"
         className="mx-auto max-w-2xl px-4 pb-28 pt-8 text-center sm:pt-14 lg:pb-16"
       >
-        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-primary ring-1 ring-primary/15 dark:bg-primary/25 dark:text-primary-light dark:ring-primary-light/20">
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-md border border-border bg-muted/40 text-foreground">
           <MateUsersIcon className="h-8 w-8" aria-hidden="true" />
         </div>
         <h1

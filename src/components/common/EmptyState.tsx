@@ -15,10 +15,10 @@ interface EmptyStateProps {
   contentClassName?: string;
 }
 
-const toneClasses: Record<EmptyStateTone, string> = {
-  neutral: 'border-border/70 bg-card/80 text-card-foreground',
-  warning: 'border-amber-200/80 bg-amber-50/80 text-amber-950 dark:border-amber-900/50 dark:bg-amber-950/20 dark:text-amber-100',
-  danger: 'border-rose-200/70 bg-rose-50/80 text-rose-950 dark:border-rose-900/50 dark:bg-rose-950/20 dark:text-rose-100',
+const iconToneClasses: Record<EmptyStateTone, string> = {
+  neutral: 'text-muted-foreground',
+  warning: 'text-amber-600 dark:text-amber-400',
+  danger: 'text-rose-600 dark:text-rose-400',
 };
 
 export default function EmptyState({
@@ -35,14 +35,13 @@ export default function EmptyState({
     <div
       data-testid={testId}
       className={cn(
-        'flex min-h-[180px] flex-col items-center justify-center rounded-2xl border px-5 py-8 text-center shadow-sm',
-        toneClasses[tone],
+        'flex min-h-[180px] flex-col items-center justify-center rounded-2xl border border-border bg-card px-5 py-8 text-center text-card-foreground shadow-sm',
         className,
       )}
     >
       <div className={cn('flex w-full max-w-md min-w-0 flex-col items-center', contentClassName)}>
         {icon ? (
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-background/80 text-current shadow-inner">
+          <div className={cn('mb-4 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-muted/40', iconToneClasses[tone])}>
             {icon}
           </div>
         ) : null}

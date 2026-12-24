@@ -65,17 +65,11 @@ function HomeScheduleBoardHeader({
   copy,
   countLabel,
   detailLabel,
-  tone = 'default',
 }: {
   copy: HomeBoardCopy;
   countLabel: string;
   detailLabel?: string;
-  tone?: 'default' | 'warning';
 }) {
-  const countClass = tone === 'warning'
-    ? 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-700/40 dark:bg-amber-950/25 dark:text-amber-200'
-    : 'border-gray-200 bg-gray-100 text-gray-700 dark:border-white/10 dark:bg-white/10 dark:text-white';
-
   return (
     <div className="mb-4 flex flex-col gap-3 border-b border-gray-100 pb-4 dark:border-white/8 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
@@ -88,11 +82,11 @@ function HomeScheduleBoardHeader({
       </div>
 
       <div className="flex shrink-0 flex-wrap items-center gap-2">
-        <span className={`inline-flex min-h-9 items-center rounded-full border px-3 py-1 text-caption font-black ${countClass}`}>
+        <span className="text-body font-bold tabular-nums text-foreground">
           {countLabel}
         </span>
         {detailLabel ? (
-          <span data-testid="home-match-detail-label" className="inline-flex min-h-9 items-center rounded-full border border-gray-200 bg-white px-[8px] py-1 text-caption font-bold text-gray-500 [overflow-wrap:anywhere] break-keep dark:border-white/10 dark:bg-white/[0.04] dark:text-white sm:px-3">
+          <span data-testid="home-match-detail-label" className="inline-flex items-center rounded-md border border-border bg-card px-[8px] py-1 text-caption font-semibold tabular-nums text-muted-foreground [overflow-wrap:anywhere] break-keep sm:px-3">
             {detailLabel}
           </span>
         ) : null}

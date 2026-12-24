@@ -12,7 +12,7 @@ export default function NotFound() {
             404
           </span>
           <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-20 h-20 bg-primary/10 dark:bg-primary/20 rounded-full flex items-center justify-center">
+            <div className="w-14 h-14 rounded-md border border-border bg-card flex items-center justify-center">
               <span className="text-4xl font-black leading-none text-primary dark:text-primary-light" aria-hidden="true">?</span>
             </div>
           </div>

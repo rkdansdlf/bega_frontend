@@ -37,10 +37,7 @@ export default function PredictionRankingTab({
     <>
       <Card className={`${PREDICTION_SURFACE_CARD_CLASS} mb-4 overflow-hidden rounded-2xl text-center`}>
         <div className={`${PREDICTION_BRAND_GRADIENT_CLASS} px-5 py-5 text-white`}>
-          <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-13 font-semibold text-emerald-100">
-            Season Ranking
-          </span>
-          <h3 className="mt-3 text-xl font-extrabold tracking-normal sm:text-2xl">
+          <h3 className="text-xl font-extrabold tracking-normal sm:text-2xl">
             {seasonYear} 시즌 최종 순위 예측
           </h3>
           <p className="mx-auto mt-2 max-w-md text-13 font-semibold leading-relaxed text-white/75 sm:text-body">

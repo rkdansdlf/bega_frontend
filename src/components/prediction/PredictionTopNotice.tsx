@@ -238,7 +238,7 @@ export default function PredictionTopNotice({
           className={`${noticeCardBaseClass} border border-amber-200 bg-amber-50 text-amber-900 dark:border-amber-700/40 dark:bg-amber-900/30 dark:text-amber-100`}
         >
           <div className="mb-2 flex min-w-0 flex-wrap items-center gap-2">
-            <span className="inline-flex shrink-0 items-center rounded-full bg-amber-200/80 px-2 py-0.5 text-body font-bold text-amber-900 dark:bg-amber-800/70 dark:text-amber-100">
+            <span className="inline-flex shrink-0 items-center rounded-md bg-amber-200/80 px-2 py-0.5 text-body font-bold text-amber-900 dark:bg-amber-800/70 dark:text-amber-100">
               부분 결과
             </span>
             <p className={`${noticeMessageClass} text-body font-bold`}>투표 집계가 일부만 도착했습니다.</p>

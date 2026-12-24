@@ -279,7 +279,6 @@ export default function MateCheckIn({ visualQaStateOverride: visualQaStateOverri
       data-testid="mate-check-in"
       className={`${matePageShellClass} min-h-dvh min-w-0 overflow-x-clip pb-10`}
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[28rem] bg-primary/5 dark:bg-primary/10" />
       <img
         src={grassDecor}
         alt=""

@@ -76,7 +76,7 @@ function SummaryItem({ icon: Icon, label, value, detail }: SummaryItemProps) {
 
 function InlineBadge({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <span className={cn('inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-body font-semibold', className)}>
+    <span className={cn('inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-body font-semibold', className)}>
       {children}
     </span>
   );
@@ -151,7 +151,7 @@ export default function MateManageOverviewRuntime({
         <div className="grid min-w-0 grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
           <div className="mate-manage-column min-w-0 space-y-6">
             <Card className={`status-badge-hover-scope p-0 ${mateHeroCardClass}`}>
-              <div className="border-b border-gray-200/70 bg-primary/5 px-[clamp(12px,4vw,24px)] py-6 dark:border-border/70 dark:bg-primary/10 sm:px-8">
+              <div className="border-b border-gray-200/70 bg-muted/40 px-[clamp(12px,4vw,24px)] py-6 dark:border-border/70 sm:px-8">
                 <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                   <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:gap-4">
                     <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/70 bg-white/90 shadow-sm dark:border-white/10 dark:bg-white/10 sm:h-16 sm:w-16">
@@ -166,13 +166,13 @@ export default function MateManageOverviewRuntime({
                       </p>
                       <div className="mt-4 flex flex-wrap gap-2">
                         <StatusBadge {...statusMeta} size="md" />
-                        <InlineBadge className="border-primary/20 bg-primary/10 text-primary dark:border-primary/30 dark:bg-primary/15 dark:text-emerald-300">
+                        <InlineBadge className="border-border bg-card text-foreground">
                           {flowLabel}
                         </InlineBadge>
                         {party.ticketVerified && (
-                          <InlineBadge className="border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/35 dark:text-emerald-300">
+                          <InlineBadge className="border-border bg-card text-foreground">
                             <span className="flex items-center gap-1">
-                              <MateTicketIcon className="h-3.5 w-3.5" />
+                              <MateTicketIcon className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                               티켓 인증
                             </span>
                           </InlineBadge>

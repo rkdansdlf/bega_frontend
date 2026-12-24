@@ -29,17 +29,17 @@ export default function HomeRecoveryBanner({
       <div
         data-testid="home-global-recovery"
         role="status"
-        className="flex flex-col gap-4 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-4 shadow-sm dark:border-amber-700/50 dark:bg-amber-950/40 sm:flex-row sm:items-center"
+        className="flex flex-col gap-4 rounded-2xl border border-border bg-card px-4 py-4 shadow-sm sm:flex-row sm:items-center"
       >
         <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row">
-          <div data-testid="home-recovery-icon-frame" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber-100 dark:bg-amber-900/50">
+          <div data-testid="home-recovery-icon-frame" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border bg-muted/40">
             <span className={HOME_RECOVERY_WARNING_ICON_CLASS} aria-hidden="true">!</span>
           </div>
           <div className="min-w-0">
-            <p className="break-keep text-body text-amber-900 dark:text-amber-200 font-black">
+            <p className="break-keep text-body text-foreground font-black">
               {isManualDataError ? '운영자 데이터가 필요합니다' : '서비스 연결을 확인하지 못했습니다'}
             </p>
-            <p className="mt-1 break-keep text-body text-amber-800 dark:text-amber-300 font-bold leading-relaxed">
+            <p className="mt-1 break-keep text-body text-muted-foreground font-semibold leading-relaxed">
               {isManualDataError
                 ? MANUAL_BASEBALL_DATA_REQUIRED_MESSAGE
                 : '경기, 예정 경기, 홈 위젯을 한 번에 다시 불러올 수 있습니다.'}
@@ -47,7 +47,7 @@ export default function HomeRecoveryBanner({
             {isManualDataError ? (
               <div className="mt-3 space-y-2">
                 {manualDataRequest?.operatorMessage ? (
-                  <p className="rounded-xl border border-amber-300 bg-white/70 px-3 py-2 text-13 font-bold leading-relaxed text-amber-950 dark:border-amber-700/70 dark:bg-amber-950/50 dark:text-amber-100">
+                  <p className="rounded-xl border border-border bg-muted/40 px-3 py-2 text-13 font-semibold leading-relaxed text-foreground">
                     {manualDataRequest.operatorMessage}
                   </p>
                 ) : null}
@@ -56,14 +56,14 @@ export default function HomeRecoveryBanner({
                     {manualDataRequest.missingItems.slice(0, 4).map((item) => (
                       <span
                         key={`${item.key}:${item.label}`}
-                        className="rounded-full border border-amber-300 bg-white/70 px-2 py-1 text-xs font-black text-amber-900 dark:border-amber-700/70 dark:bg-amber-950/50 dark:text-amber-200"
+                        className="rounded-md border border-border bg-card px-2 py-1 text-xs font-semibold text-foreground"
                       >
                         {item.label}
                       </span>
                     ))}
                   </div>
                 ) : null}
-                <p className="inline-flex rounded-md border border-amber-300 bg-white/70 px-2 py-1 font-mono text-xs font-black text-amber-900 dark:border-amber-700/70 dark:bg-amber-950/50 dark:text-amber-200">
+                <p className="inline-flex rounded-md border border-border bg-card px-2 py-1 font-mono text-xs font-semibold text-muted-foreground">
                   {MANUAL_BASEBALL_DATA_REQUIRED_CODE}
                 </p>
               </div>
@@ -75,7 +75,7 @@ export default function HomeRecoveryBanner({
           onClick={onRetry}
           disabled={isRetrying}
           aria-busy={isRetrying}
-          className={`${HOME_RECOVERY_BUTTON_CLASS} w-full border-amber-300 bg-white text-amber-800 hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-amber-700/70 dark:bg-amber-950/30 dark:text-amber-200 dark:hover:bg-amber-900/40 sm:ml-auto sm:w-auto`}
+          className={`${HOME_RECOVERY_BUTTON_CLASS} w-full border-border bg-card text-foreground hover:bg-muted disabled:cursor-not-allowed disabled:opacity-60 sm:ml-auto sm:w-auto`}
         >
           <span className={`${HOME_RECOVERY_REFRESH_ICON_CLASS}${isRetrying ? ' animate-spin' : ''}`} aria-hidden="true" />
           {isRetrying ? '다시 시도 중...' : '전체 다시 시도'}

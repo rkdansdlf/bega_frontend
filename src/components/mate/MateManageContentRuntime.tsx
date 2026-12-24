@@ -223,7 +223,7 @@ export default function MateManageContentRuntime({
                   data-testid="mate-manage-content-checkin"
                   onClick={onOpenCheckIn}
                   variant="outline"
-                  className="w-full border-violet-300 text-violet-700 hover:bg-violet-50 dark:border-violet-900 dark:text-violet-300 dark:hover:bg-violet-950/30"
+                  className="w-full border-border text-foreground hover:bg-muted"
                 >
                   <MateArrowRightCircleIcon className="mr-2 h-4 w-4" />
                   체크인 현황

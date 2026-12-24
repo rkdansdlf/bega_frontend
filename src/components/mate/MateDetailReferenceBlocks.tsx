@@ -36,12 +36,12 @@ const joinClassNames = (...classes: Array<string | false | null | undefined>) =>
 const referenceCardClass = 'min-w-0 rounded-xl border border-gray-200/90 bg-white p-4 text-foreground [overflow-wrap:anywhere] shadow-[0_2px_8px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card dark:shadow-[0_12px_32px_rgba(0,0,0,0.28)] sm:p-5';
 
 const badgeToneClasses = {
-  neutral: 'border-gray-200 bg-gray-100 text-gray-600 dark:border-white/10 dark:bg-white/10 dark:text-white',
-  emerald: 'border-emerald-100 bg-emerald-50 text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-950/35 dark:text-emerald-200',
-  red: 'border-red-100 bg-red-50 text-red-700 dark:border-red-400/20 dark:bg-red-950/35 dark:text-red-200',
-  amber: 'border-amber-100 bg-amber-50 text-amber-700 dark:border-amber-400/20 dark:bg-amber-950/35 dark:text-amber-200',
-  blue: 'border-blue-100 bg-blue-50 text-blue-700 dark:border-blue-400/20 dark:bg-blue-950/35 dark:text-blue-200',
-  indigo: 'border-indigo-100 bg-indigo-50 text-indigo-700 dark:border-indigo-400/20 dark:bg-indigo-950/35 dark:text-indigo-200',
+  neutral: 'border-border bg-card text-muted-foreground',
+  emerald: 'border-border bg-card text-foreground',
+  red: 'border-border bg-card text-red-700 dark:text-red-200',
+  amber: 'border-border bg-card text-amber-700 dark:text-amber-200',
+  blue: 'border-border bg-card text-foreground',
+  indigo: 'border-border bg-card text-muted-foreground',
 };
 
 const statusToneBadgeClass: Record<string, string> = {
@@ -194,7 +194,7 @@ function ReferenceBadge({ className, children }: { className?: string; children:
       title={typeof children === 'string' ? children : undefined}
       style={{ maxWidth: 'min(14rem, 45vw)' }}
       className={joinClassNames(
-        'inline-flex items-center rounded-full border px-2.5 py-1 text-12 font-bold',
+        'inline-flex items-center rounded-md border px-2.5 py-1 text-12 font-bold',
         className,
       )}
     >
@@ -236,12 +236,12 @@ export function MateDetailHeroBlock({ party, compact = false, favorited = false,
           aria-label={favorited ? '찜 해제' : '찜하기'}
           aria-pressed={favorited}
           onClick={onToggleFavorite}
-          className="absolute right-3.5 top-3.5 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/20 text-white backdrop-blur-md transition-colors"
+          className="absolute right-3.5 top-3.5 flex h-11 w-11 items-center justify-center rounded-full border border-white/30 bg-black/35 text-white transition-colors"
         >
           <MateHeartIcon className={joinClassNames('h-[17px] w-[17px]', favorited && 'fill-current text-rose-400')} />
         </button>
         <div data-testid="mate-detail-hero-meta" className="mb-4 flex min-w-0 flex-wrap items-center gap-2 pr-12 sm:gap-2.5">
-          <ReferenceBadge className="border-white/25 bg-black/30 text-white backdrop-blur-md">
+          <ReferenceBadge className="border-white/25 bg-black/30 text-white">
             <MateClockIcon className="h-3 w-3" /> {view.gameDdayLabel || '경기 예정'}
           </ReferenceBadge>
           <span className="min-w-0 font-mono text-12 font-bold tracking-[0.03em] text-white/90 [overflow-wrap:anywhere] sm:text-13">
@@ -307,7 +307,7 @@ export function MateDetailSeatViewBlock({
           좌석 · 시야
         </SectionTitle>
         <div className="flex min-w-0 flex-col gap-3.5 sm:flex-row sm:items-stretch">
-          <div className="relative flex min-h-[104px] w-full shrink-0 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-blue-100 bg-blue-50 text-blue-700 dark:border-blue-900/50 dark:bg-blue-950/40 dark:text-blue-200 sm:w-[104px]">
+          <div className="relative flex min-h-[104px] w-full shrink-0 flex-col items-center justify-center gap-1.5 overflow-hidden rounded-xl border border-border bg-muted/40 text-muted-foreground sm:w-[104px]">
             <MateMapIcon className="h-12 w-12" aria-hidden="true" />
             <span className="text-11 font-bold">구장 배치도</span>
           </div>
@@ -375,19 +375,19 @@ export function MateDetailHostBlock({ party, onOpenHostProfile, onOpenChat }: { 
             <span data-testid="mate-detail-host-metrics" className="min-w-0 text-13 font-semibold text-gray-500 [overflow-wrap:anywhere] dark:text-white/55">· 후기 {view.hostReviewCount} · 성사 {view.hostCompletedCount}회</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
-            <ReferenceBadge className={badgeToneClasses.emerald}><MateShieldIcon className="h-3 w-3" /> {party.ticketVerified ? '티켓 인증' : '인증 확인 전'}</ReferenceBadge>
+            <ReferenceBadge className={badgeToneClasses.emerald}><MateShieldIcon className={joinClassNames('h-3 w-3', party.ticketVerified ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted-foreground')} /> {party.ticketVerified ? '티켓 인증' : '인증 확인 전'}</ReferenceBadge>
             <ReferenceBadge className={badgeToneClasses.neutral}>{view.hostMannerLabel}</ReferenceBadge>
             <ReferenceBadge className={badgeToneClasses.neutral}>{view.hostPartiesLabel}</ReferenceBadge>
           </div>
         </div>
       </div>
       <div className="order-3 grid grid-cols-1 gap-2 sm:grid-cols-3 md:order-2">
-        <div className="flex min-w-0 flex-col items-start gap-1 rounded-11 border border-amber-100 bg-amber-50 p-2.5 text-amber-700 dark:border-amber-400/20 dark:bg-amber-950/35 dark:text-amber-200"><MateZapIcon className="h-3.5 w-3.5" /><p data-testid="mate-detail-host-stat" className="min-w-0 text-[11.5px] font-bold leading-[1.3] [overflow-wrap:anywhere]">{view.hostResponseLabel}</p></div>
-        <div className="flex min-w-0 flex-col items-start gap-1 rounded-11 border border-emerald-100 bg-emerald-50 p-2.5 text-emerald-700 dark:border-emerald-400/20 dark:bg-emerald-950/35 dark:text-emerald-200"><MatePulseIcon className="h-3.5 w-3.5" /><p data-testid="mate-detail-host-stat" className="min-w-0 text-[11.5px] font-bold leading-[1.3] [overflow-wrap:anywhere]">{view.hostActivityLabel}</p></div>
-        <div className="flex min-w-0 flex-col items-start gap-1 rounded-11 border border-blue-100 bg-blue-50 p-2.5 text-blue-700 dark:border-blue-400/20 dark:bg-blue-950/35 dark:text-blue-200"><MateShieldIcon className="h-3.5 w-3.5" /><p data-testid="mate-detail-host-stat" className="min-w-0 text-[11.5px] font-bold leading-[1.3] [overflow-wrap:anywhere]">{view.hostNoShowLabel}</p></div>
+        <div className="flex min-w-0 flex-col items-start gap-1 rounded-11 border border-border bg-card p-2.5 text-foreground"><MateZapIcon className="h-3.5 w-3.5 text-muted-foreground" /><p data-testid="mate-detail-host-stat" className="min-w-0 text-[11.5px] font-bold leading-[1.3] [overflow-wrap:anywhere]">{view.hostResponseLabel}</p></div>
+        <div className="flex min-w-0 flex-col items-start gap-1 rounded-11 border border-border bg-card p-2.5 text-foreground"><MatePulseIcon className="h-3.5 w-3.5 text-muted-foreground" /><p data-testid="mate-detail-host-stat" className="min-w-0 text-[11.5px] font-bold leading-[1.3] [overflow-wrap:anywhere]">{view.hostActivityLabel}</p></div>
+        <div className="flex min-w-0 flex-col items-start gap-1 rounded-11 border border-border bg-card p-2.5 text-foreground"><MateShieldIcon className="h-3.5 w-3.5 text-muted-foreground" /><p data-testid="mate-detail-host-stat" className="min-w-0 text-[11.5px] font-bold leading-[1.3] [overflow-wrap:anywhere]">{view.hostNoShowLabel}</p></div>
       </div>
       <div className="order-2 flex flex-col gap-2 md:order-3 sm:flex-row">
-        <Button data-testid="mate-open-host-chat" type="button" size="touch" className="h-auto min-h-11 w-full flex-1 whitespace-normal rounded-9 border border-[#cce8dd] bg-[#f0f9f6] px-3 py-2.5 text-13 font-bold text-primary [overflow-wrap:anywhere] hover:bg-[#e7f5ef] dark:border-emerald-400/20 dark:bg-emerald-950/35 dark:text-emerald-200 dark:hover:bg-emerald-900/40 sm:w-auto" onClick={onOpenChat}>
+        <Button data-testid="mate-open-host-chat" type="button" size="touch" className="h-auto min-h-11 w-full flex-1 whitespace-normal rounded-9 border border-border bg-card px-3 py-2.5 text-13 font-bold text-foreground [overflow-wrap:anywhere] hover:bg-muted sm:w-auto" onClick={onOpenChat}>
           <MateMessageSquareIcon className="h-3.5 w-3.5" /> 호스트에게 문의
         </Button>
         <Button data-testid="mate-open-host-profile" type="button" variant="outline" size="touch" className="h-auto min-h-11 w-full whitespace-normal rounded-9 border-gray-200 px-4 py-2.5 text-13 font-bold text-gray-700 [overflow-wrap:anywhere] dark:border-white/15 dark:bg-white/5 dark:text-white dark:hover:bg-white/10 sm:w-auto" onClick={onOpenHostProfile}>
@@ -403,9 +403,9 @@ export function MateDetailIntroBlock({ party, summaryPolicyText }: { party: Part
   const view = buildMateDetailViewModel(party, summaryPolicyText);
   const introText = stripHashtags(party.description).trim();
   const groups = [
-    { title: '이런 분이면 좋아요', items: view.goodFor, icon: <MateThumbsUpIcon className="h-3.5 w-3.5" />, tone: 'text-primary dark:text-emerald-200', iconTone: 'text-primary dark:text-emerald-300', bg: 'bg-[#f0f9f6] dark:bg-emerald-950/35' },
-    { title: '준비된 것', items: view.prepared, icon: <MateBoxIcon className="h-3.5 w-3.5" />, tone: 'text-blue-700 dark:text-blue-200', iconTone: 'text-blue-700 dark:text-blue-300', bg: 'bg-blue-50 dark:bg-blue-950/35' },
-    { title: '알고 오면 좋아요', items: view.knowBefore, icon: <MateBulbIcon className="h-3.5 w-3.5" />, tone: 'text-amber-700 dark:text-amber-200', iconTone: 'text-amber-700 dark:text-amber-300', bg: 'bg-amber-50 dark:bg-amber-950/35' },
+    { title: '이런 분이면 좋아요', items: view.goodFor, icon: <MateThumbsUpIcon className="h-3.5 w-3.5" />, tone: 'text-foreground', iconTone: 'text-primary dark:text-emerald-300', bg: 'border border-border bg-muted/40' },
+    { title: '준비된 것', items: view.prepared, icon: <MateBoxIcon className="h-3.5 w-3.5" />, tone: 'text-foreground', iconTone: 'text-blue-700 dark:text-blue-300', bg: 'border border-border bg-muted/40' },
+    { title: '알고 오면 좋아요', items: view.knowBefore, icon: <MateBulbIcon className="h-3.5 w-3.5" />, tone: 'text-foreground', iconTone: 'text-amber-700 dark:text-amber-300', bg: 'border border-border bg-muted/40' },
   ];
 
   return (
@@ -463,7 +463,7 @@ export function MateDetailReviewBlock({ party, onOpenHostReviews }: { party: Par
       </SectionTitle>
       <div data-testid="mate-detail-review-summary" style={{ maxHeight: '8rem' }} className="mb-3.5 flex min-w-0 flex-wrap gap-2 overflow-y-auto overscroll-contain">
         {view.reviewSummary.length > 0 ? view.reviewSummary.map((summary) => (
-          <span key={summary.label} style={{ maxWidth: 'min(10rem, 45vw)' }} className="inline-flex min-w-0 items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5 text-13 font-semibold text-gray-700 dark:border-white/10 dark:bg-white/5 dark:text-white">
+          <span key={summary.label} style={{ maxWidth: 'min(10rem, 45vw)' }} className="inline-flex min-w-0 items-center gap-1.5 rounded-md border border-gray-200 bg-white px-3 py-1.5 text-13 font-semibold text-gray-700 dark:border-white/10 dark:bg-white/5 dark:text-white">
             <span data-testid="mate-detail-review-summary-label" title={summary.label} className="min-w-0 truncate">{summary.label}</span>
             <b title={String(summary.count)} className="shrink-0 font-black text-primary">{formatCompactCount(summary.count)}</b>
           </span>
@@ -526,7 +526,7 @@ export function MateDetailParticipationBlock({ party }: { party: Party }) {
         <div data-testid="mate-detail-participation-grid" style={{ maxHeight: 'min(50dvh, 30rem)' }} className="mb-3 grid min-w-0 grid-cols-2 gap-2 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
           {members.map((member, index) => (
           <div data-testid="mate-detail-participation-member" key={index} className={joinClassNames('flex min-w-0 flex-col items-center gap-1.5 rounded-xl px-1 py-3', member.filled ? 'border border-gray-200/90 bg-white dark:border-white/10 dark:bg-white/5' : 'border border-dashed border-gray-300 bg-gray-50 dark:border-white/15 dark:bg-white/[0.03]')}>
-            <div className={joinClassNames('flex h-[38px] w-[38px] items-center justify-center overflow-hidden rounded-full text-15 font-black', member.filled ? 'bg-[#e8f5f0] text-primary shadow-sm dark:bg-emerald-950/45 dark:text-emerald-200' : 'bg-gray-100 text-gray-600 dark:bg-white/10 dark:text-white')}>
+            <div className={joinClassNames('flex h-[38px] w-[38px] items-center justify-center overflow-hidden rounded-full text-15 font-black', member.filled ? 'border border-border bg-card text-foreground' : 'bg-gray-100 text-gray-600 dark:bg-white/10 dark:text-white')}>
               {member.filled
                 ? (member.profileImageUrl
                     ? <ProfileAvatar src={member.profileImageUrl} alt={member.role} fallbackName={member.initial} width={40} height={40} />
@@ -568,12 +568,12 @@ export function MateDetailPriceBox({ party }: { party: Party }) {
     <div data-testid="mate-detail-price-box" className="min-w-0 overflow-hidden rounded-13 border border-gray-200 dark:border-white/10">
       {view.reservationDepositAmount > 0 ? (
         <div
-          className="flex min-w-0 flex-col items-stretch gap-2.5 bg-[#f0f9f6] px-3.5 py-3 dark:bg-emerald-950/35 sm:flex-row sm:items-center sm:justify-between"
+          className="flex min-w-0 flex-col items-stretch gap-2.5 bg-muted/40 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between"
           data-testid="mate-detail-deposit-row"
         >
           <div className="min-w-0 flex-1">
             <p className="m-0 whitespace-normal text-[11.5px] font-bold tracking-[0.02em] text-primary [overflow-wrap:anywhere] dark:text-emerald-200">지금 필요한 금액 · 예약금</p>
-            <p className="m-0 mt-0.5 whitespace-normal text-11 text-[#4a6b61] [overflow-wrap:anywhere] dark:text-emerald-300/80">승인 후 결제 · 노쇼 방지용</p>
+            <p className="m-0 mt-0.5 whitespace-normal text-11 text-muted-foreground [overflow-wrap:anywhere]">승인 후 결제 · 노쇼 방지용</p>
           </div>
           <span data-testid="mate-detail-deposit-amount" className="max-w-full self-end whitespace-normal text-right text-18 font-black text-primary [overflow-wrap:anywhere] dark:text-emerald-200 sm:shrink-0">{formatAmount(view.reservationDepositAmount)}</span>
         </div>
@@ -600,14 +600,14 @@ export function MateDetailQrHint({ canAccessCheckIn, onOpenQrPanel }: { canAcces
       disabled={!canAccessCheckIn}
       aria-disabled={!canAccessCheckIn}
       data-testid="mate-open-qr-panel"
-      className="flex min-h-11 min-w-0 w-full items-center gap-3 rounded-14 border border-dashed border-purple-200 bg-purple-50 px-3.5 py-3 text-left [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-default motion-reduce:transform-none dark:border-purple-900/50 dark:bg-purple-950/20 dark:focus-visible:ring-offset-[#000000]"
+      className="flex min-h-11 min-w-0 w-full items-center gap-3 rounded-14 border border-dashed border-border bg-card px-3.5 py-3 text-left [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-default motion-reduce:transform-none dark:focus-visible:ring-offset-[#000000]"
     >
-      <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-10 bg-white text-purple-700 shadow-sm dark:bg-card dark:text-purple-200">
+      <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-md border border-border bg-muted/40 text-foreground">
         <MateQrCodeIcon className="h-5 w-5" />
       </span>
       <span className="min-w-0 [overflow-wrap:anywhere]">
-        <span className="block text-[12.5px] font-black text-purple-800 dark:text-purple-200">체크인 QR</span>
-        <span className="block text-[11.5px] leading-[1.4] text-purple-700 dark:text-purple-300">
+        <span className="block text-[12.5px] font-black text-foreground">체크인 QR</span>
+        <span className="block text-[11.5px] leading-[1.4] text-muted-foreground">
           {canAccessCheckIn ? '참여 확정 후 바로 열 수 있어요' : '참여 확정 후 채팅·예약 상세에서 열려요'}
         </span>
       </span>

@@ -93,7 +93,7 @@ function MateResultsRuntime({
         data-testid="mate-empty-state"
         className="rounded-3xl border border-gray-200/80 bg-white px-5 py-16 text-center shadow-sm dark:border-white/15 dark:bg-[hsl(var(--surface-raised))]"
       >
-        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-primary/20 bg-primary/10 text-primary shadow-sm">
+        <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-md border border-border bg-muted/40 text-foreground">
           <MateUsersIcon className="h-7 w-7" />
         </div>
         <p className="mb-2 text-xl font-black tracking-tight text-gray-950 dark:text-white">
@@ -108,7 +108,7 @@ function MateResultsRuntime({
               variant="outline"
               size="touch"
               data-testid="mate-results-reset"
-              className="rounded-xl border-primary/25 bg-primary/10 px-5 font-black text-primary hover:bg-primary/15"
+              className="rounded-xl border-border bg-card px-5 font-black text-foreground hover:bg-muted"
               onClick={onResetFilters}
             >
               필터 초기화
@@ -125,7 +125,7 @@ function MateResultsRuntime({
                   variant="outline"
                   size="touch"
                   data-testid="mate-results-show-all"
-                  className="rounded-xl border-primary/25 bg-primary/10 px-5 font-black text-primary hover:bg-primary/15"
+                  className="rounded-xl border-border bg-card px-5 font-black text-foreground hover:bg-muted"
                   onClick={onResetFilters}
                 >
                   전체 파티 보기
@@ -229,7 +229,7 @@ function MateResultsRuntime({
         <MateChevronLeftIcon className="mr-1 h-4 w-4" />
         이전
       </Button>
-      <span className="rounded-full bg-gray-100 px-3 py-2 text-body font-bold text-gray-600 dark:bg-white/5 dark:text-white">
+      <span className="px-3 py-2 text-body font-bold tabular-nums text-gray-600 dark:text-white">
         {`${queryPage + 1} / ${totalPages}`}
       </span>
       <Button
@@ -264,22 +264,22 @@ function MateResultsRuntime({
       <div
         data-testid="mate-results-runtime"
         role="alert"
-        className="rounded-3xl border border-red-300 bg-red-50 px-5 py-14 text-center shadow-sm dark:border-red-900/70 dark:bg-red-950/30"
+        className="rounded-3xl border border-border bg-card px-5 py-14 text-center shadow-sm"
       >
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-red-300 bg-white text-red-600 shadow-sm dark:border-red-900/70 dark:bg-red-950/40 dark:text-red-200">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-md border border-border bg-muted/40 text-red-600 dark:text-red-300">
           <MateAlertCircleIcon className="h-7 w-7" />
         </div>
-        <p className="text-xl font-black tracking-tight text-red-950 dark:text-red-50">
+        <p className="text-xl font-black tracking-tight text-foreground">
           파티 목록을 불러오지 못했습니다
         </p>
-        <p className="mx-auto mt-2 max-w-md text-body font-bold leading-6 text-red-700 dark:text-red-100">
+        <p className="mx-auto mt-2 max-w-md text-body font-bold leading-6 text-muted-foreground">
           일시적인 연결 문제일 수 있습니다. 잠시 후 다시 시도하거나 네트워크 상태를 확인해주세요.
         </p>
         <Button
           variant="outline"
           size="touch"
           data-testid="mate-results-retry"
-          className="mt-6 rounded-xl border-red-300 bg-white px-5 font-black text-red-700 hover:bg-red-100 dark:border-red-900/70 dark:bg-red-950/20 dark:text-red-100 dark:hover:bg-red-900/30"
+          className="mt-6 rounded-xl border-border bg-card px-5 font-black text-foreground hover:bg-muted"
           onClick={onRetry}
         >
           <MateRefreshIcon className="mr-2 h-4 w-4" />

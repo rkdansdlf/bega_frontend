@@ -106,8 +106,8 @@ export default function MateApplyTicketVerificationPanel({
         <MateTicketIcon className="w-5 h-5 text-primary" aria-hidden="true" />
         <h3 id="mate-apply-ticket-title" className="font-bold text-primary">티켓 인증 (선택)</h3>
         {ticketVerified && (
-          <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-green-50 px-2.5 py-1 text-body font-semibold text-green-600 dark:bg-green-950/30 dark:text-green-300">
-            <MateCheckCircleIcon className="w-3.5 h-3.5" aria-hidden="true" />
+          <span className="ml-auto inline-flex items-center gap-1 rounded-md border border-border bg-card px-2.5 py-1 text-body font-semibold text-foreground">
+            <MateCheckCircleIcon className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
             인증 완료
           </span>
         )}
@@ -118,13 +118,13 @@ export default function MateApplyTicketVerificationPanel({
 
       {ticketVerified ? (
         <div className="space-y-3">
-          <div className="rounded-2xl border border-green-200 bg-green-50 p-4 dark:border-green-800 dark:bg-green-900/20">
+          <div className="rounded-2xl border border-border bg-muted/40 p-4">
             <div className="mb-2 flex items-center gap-2">
               <MateShieldIcon className="w-4 h-4 text-green-600" aria-hidden="true" />
-              <span className="font-semibold text-green-700 dark:text-green-400">티켓 인증 완료</span>
+              <span className="font-semibold text-foreground">티켓 인증 완료</span>
             </div>
             {ticketInfo && (
-              <div className="min-w-0 space-y-1.5 text-body text-green-600 [overflow-wrap:anywhere] dark:text-green-300">
+              <div className="min-w-0 space-y-1.5 text-body text-muted-foreground [overflow-wrap:anywhere]">
                 {ticketInfo.date && (
                   <p className="flex items-center gap-1.5"><MateCalendarIcon className="h-4 w-4 shrink-0" aria-hidden="true" /><span className="sr-only">경기일 </span>{ticketInfo.date}</p>
                 )}

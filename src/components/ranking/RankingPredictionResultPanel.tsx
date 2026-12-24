@@ -25,7 +25,7 @@ export default function RankingPredictionResultPanel({ result }: RankingPredicti
           {result.seasonYear} 시즌 결과
         </h2>
         <span
-          className={`${PREDICTION_SOFT_CHIP_CLASS} rounded-full px-3 py-1 text-body font-bold`}
+          className={`${PREDICTION_SOFT_CHIP_CLASS} rounded-md px-2 py-0.5 text-body font-semibold tabular-nums`}
           data-testid="ranking-result-score"
         >
           {teamDetails.length}개 중 {exactMatchCount}개 적중
@@ -43,7 +43,7 @@ export default function RankingPredictionResultPanel({ result }: RankingPredicti
               data-testid={`ranking-result-row-${detail.teamId}`}
               className={`min-w-0 overflow-hidden flex items-center gap-2.5 rounded-xl border p-2.5 ${
                 isExactMatch
-                  ? 'border-emerald-200 bg-emerald-50 dark:border-emerald-900/60 dark:bg-primary/10'
+                  ? 'border-primary/50 bg-white dark:border-primary-light/50 dark:bg-card'
                   : 'border-slate-200 bg-white dark:border-border dark:bg-card'
               }`}
             >

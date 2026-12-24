@@ -197,7 +197,7 @@ export default function CheerSidebarPanels({
                                 {featuredGame.gameStatus === 'PLAYING' ? (
                                     <StatusBadge tone="danger" live liveMode="always" label="LIVE" size="sm" />
                                 ) : (
-                                    <span className="rounded-full bg-slate-100 px-3 py-1 text-body font-bold text-slate-600 dark:bg-secondary dark:text-white">
+                                    <span className="rounded-md border border-border bg-card px-2.5 py-0.5 text-body font-semibold text-foreground">
                                         {featuredGame.gameStatusKr || '예정'}
                                     </span>
                                 )}

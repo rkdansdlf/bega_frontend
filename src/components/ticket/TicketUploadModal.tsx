@@ -274,7 +274,7 @@ export function TicketUploadModal({
                                     분석 완료
                                 </div>
                                 {ticketData.gameId && (
-                                        <span className="max-w-full break-words rounded-full bg-primary/10 px-2 py-0.5 text-center text-body font-bold text-primary">
+                                        <span className="max-w-full break-words rounded-md border border-border bg-card px-2 py-0.5 text-center text-body font-semibold text-foreground">
                                         경기 일정 매칭됨
                                     </span>
                                 )}

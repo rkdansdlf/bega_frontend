@@ -3,7 +3,7 @@ import { Card } from '../ui/card';
 import EmptyState from '../common/EmptyState';
 import { isManualBaseballDataRequiredCode } from '../../utils/errorUtils';
 import { PredictionTrendingUpIcon } from './PredictionShellIcons';
-import { PREDICTION_SOFT_CHIP_CLASS, PREDICTION_SURFACE_CARD_CLASS } from './predictionUiTokens';
+import { PREDICTION_SURFACE_CARD_CLASS } from './predictionUiTokens';
 
 interface PredictionMatchesErrorViewProps {
   matchesLoadErrorMessage: string | null;
@@ -43,14 +43,7 @@ export default function PredictionMatchesErrorView({
         tone={isManualDataRequired ? 'warning' : 'danger'}
         className="min-h-0 border-0 bg-transparent p-0 text-foreground shadow-none dark:bg-transparent dark:text-foreground [&_h3]:break-keep [&_h3]:[overflow-wrap:anywhere] [&_p]:break-keep [&_p]:[overflow-wrap:anywhere]"
         icon={(
-          <div className={`flex h-12 w-12 items-center justify-center rounded-full ${
-            isManualDataRequired
-              ? 'bg-amber-100 text-amber-700 dark:bg-amber-950 dark:text-amber-300'
-              : PREDICTION_SOFT_CHIP_CLASS
-          }`}
-          >
-            <PredictionTrendingUpIcon className="h-6 w-6" />
-          </div>
+          <PredictionTrendingUpIcon className="h-6 w-6" />
         )}
         action={(
           <>

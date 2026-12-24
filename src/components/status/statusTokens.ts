@@ -29,9 +29,9 @@ export const EMPTY_BODY_CLASS = 'max-w-80 text-13 font-medium leading-relaxed te
 /** 심볼 — 마스코트는 first-run 에만. */
 export const EMPTY_SYMBOL_CLASS: Record<EmptyKind, string> = {
   'first-run': '', // 마스코트 이미지 56px
-  'filtered':  'flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-500 dark:bg-white/8',
-  'gated':     'flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary dark:bg-primary/20',
-  'error':     'flex h-11 w-11 items-center justify-center rounded-full bg-red-50 text-red-600 dark:bg-red-500/18 dark:text-red-300',
+  'filtered':  'flex h-11 w-11 items-center justify-center rounded-md border border-border bg-muted/40 text-muted-foreground',
+  'gated':     'flex h-11 w-11 items-center justify-center rounded-md border border-border bg-muted/40 text-foreground',
+  'error':     'flex h-11 w-11 items-center justify-center rounded-md border border-border bg-muted/40 text-red-600 dark:text-red-300',
 };
 
 export const EMPTY_MASCOT_SIZE = 56;   // first-run 전용

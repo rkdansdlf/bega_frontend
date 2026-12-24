@@ -42,9 +42,7 @@ export default function OffSeasonHomeNewsRuntime({
       <section>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 md:mb-6">
           <div className="flex min-w-0 items-center gap-3">
-            <div className="shrink-0 rounded-lg bg-primary/10 p-2 text-primary dark:bg-primary/25 dark:text-primary-light">
-              <TrendingUpIcon className="h-5 w-5" />
-            </div>
+            <TrendingUpIcon className="h-5 w-5 shrink-0 text-foreground" />
             <h2 className="min-w-0 break-keep text-xl font-extrabold text-foreground [overflow-wrap:anywhere] md:text-2xl">{stoveLeagueLabel} 주요 이적 소식</h2>
           </div>
           {!isLoading && bigEvents.length > 0 ? (
@@ -135,7 +133,7 @@ export default function OffSeasonHomeNewsRuntime({
           // The important modifier is required: plain `whitespace-normal` is the
           // same specificity as the base's `whitespace-nowrap`, so the winner is
           // decided by Tailwind's output order, not by class-attribute order.
-          className="h-auto min-h-11 max-w-full break-words !whitespace-normal rounded-full border border-primary/20 bg-white px-6 py-4 text-base font-bold text-primary shadow-sm [overflow-wrap:anywhere] transition-colors hover:bg-primary/5 focus-visible:ring-2 focus-visible:ring-primary sm:px-8 dark:bg-card dark:text-primary-light"
+          className="h-auto min-h-11 max-w-full break-words !whitespace-normal rounded-lg border border-border bg-white px-6 py-4 text-base font-bold text-primary shadow-sm [overflow-wrap:anywhere] transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary sm:px-8 dark:bg-card dark:text-primary-light"
           data-testid="offseason-home-list-link"
         >
           전체 이적 현황 보러가기 ({movementsCount}건)

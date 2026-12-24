@@ -17,19 +17,16 @@ const ENTRY_ACTIONS = [
     title: '오늘 경기',
     description: '일정, 순위, 다음 행동을 한 화면에서 봅니다.',
     icon: 'home',
-    tone: 'bg-sky-50 text-sky-700 dark:bg-sky-950/30 dark:text-sky-200',
   },
   {
     title: '전력분석실',
     description: '경기별 승부 예측으로 바로 이어집니다.',
     icon: 'prediction',
-    tone: 'bg-violet-50 text-violet-700 dark:bg-violet-950/30 dark:text-violet-200',
   },
   {
     title: '응원과 같이가요',
     description: '팬 글과 직관 모임은 필요할 때 이어갑니다.',
     icon: 'community',
-    tone: 'bg-rose-50 text-rose-700 dark:bg-rose-950/30 dark:text-rose-200',
   },
 ] as const;
 
@@ -105,7 +102,7 @@ export default function WelcomeGuide({ logoSrc = baseballLogo }: WelcomeGuidePro
     >
       <div className="flex items-start gap-3 border-b border-border/70 px-3 py-3 sm:px-4">
         {imageError ? (
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-sm font-black text-primary">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-muted/40 text-sm font-black text-foreground">
             B
           </div>
         ) : (
@@ -142,7 +139,7 @@ export default function WelcomeGuide({ logoSrc = baseballLogo }: WelcomeGuidePro
             key={action.title}
             className="flex min-h-[52px] items-center gap-3 rounded-md border border-slate-100 bg-slate-50/80 px-3 py-2 dark:border-white/10 dark:bg-white/[0.04]"
           >
-            <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md ${action.tone}`}>
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-muted/40 text-foreground">
               {renderActionIcon(action.icon)}
             </div>
             <div className="min-w-0">
