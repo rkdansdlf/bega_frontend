@@ -281,7 +281,7 @@ export default function AccountDeletionRecovery({
             aria-busy={isLoading || isRecovering}
           >
             <div className="flex items-center justify-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <div className="flex h-14 w-14 items-center justify-center rounded-md border border-border bg-muted/40 text-foreground">
                 <ShieldAlertIcon className="h-7 w-7" />
               </div>
             </div>

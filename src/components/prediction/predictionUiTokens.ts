@@ -9,4 +9,4 @@ export const PREDICTION_SURFACE_CARD_CLASS =
   'border border-slate-200/70 bg-white shadow-sm dark:border-border dark:bg-card dark:shadow-md';
 
 export const PREDICTION_SOFT_CHIP_CLASS =
-  'border border-emerald-100 bg-emerald-50 text-primary dark:border-emerald-900/60 dark:bg-primary/20 dark:text-primary-light';
+  'border border-border bg-muted/50 text-foreground';

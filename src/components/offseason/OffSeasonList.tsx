@@ -282,7 +282,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                     <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-[0.08]" />
                     <div className="relative grid gap-6 px-[16px] py-6 sm:px-6 md:px-8 md:py-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
                         <div className="space-y-4">
-                            <div className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-full border border-white/10 bg-white/[0.08] px-3 py-1.5">
+                            <div className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-md border border-white/15 bg-white/[0.08] px-2.5 py-1">
                                 <span className="min-w-0 break-words text-caption font-black text-yellow-200 [overflow-wrap:anywhere]">FA·트레이드 기록</span>
                             </div>
                             <div className="space-y-3">
@@ -295,12 +295,12 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                                 </p>
                             </div>
                             <div className="flex flex-wrap items-center gap-2 text-caption font-semibold text-emerald-100/75">
-                                <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.08] px-3 py-1.5">
+                                <span className="inline-flex min-w-0 max-w-full items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.08] px-2.5 py-1">
                                     <CalendarDaysIcon className="h-3.5 w-3.5" />
                                     <span className="min-w-0 break-words [overflow-wrap:anywhere]">최근 업데이트 {latestUpdate}</span>
                                 </span>
                                 {isFetching && !isLoading && (
-                                    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.08] px-3 py-1.5">
+                                    <span className="inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-white/[0.08] px-2.5 py-1">
                                         <RefreshIcon className="h-3.5 w-3.5 animate-spin" />
                                         새 데이터 확인 중
                                     </span>
@@ -327,7 +327,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                     </div>
                 </section>
 
-                <Card className="z-30 overflow-hidden rounded-3xl border border-zinc-200/80 bg-white/95 shadow-lg backdrop-blur dark:border-zinc-800 dark:bg-zinc-900/95 lg:sticky lg:top-4">
+                <Card className="z-30 overflow-hidden rounded-3xl border border-zinc-200/80 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900 lg:sticky lg:top-4">
                     <div className="space-y-4 p-4 md:p-5">
                         <div className="flex items-center gap-2 text-caption font-bold text-zinc-500 dark:text-zinc-400">
                             <FilterIcon className="h-4 w-4" />
@@ -405,7 +405,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                                     type="button"
                                     onClick={() => setBigOnly((prev) => !prev)}
                                     className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-15 font-bold transition-colors ${bigOnly
-                                        ? 'bg-yellow-400 text-[#1a3c34]'
+                                        ? 'bg-zinc-900 text-white dark:bg-primary/80'
                                         : 'border border-zinc-200 bg-white text-zinc-500 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:hover:text-zinc-100'
                                         }`}
                                     aria-pressed={bigOnly}
@@ -430,13 +430,13 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                         </div>
 
                         <div className="flex flex-wrap items-center gap-2">
-                            <span className="rounded-full bg-zinc-100 px-3 py-1 text-caption font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-white">
+                            <span className="text-caption font-semibold tabular-nums text-muted-foreground">
                                 전체 {movements.length}건 중 {filteredList.length}건 표시
                             </span>
                             {activeFilters.map((label) => (
                                 <OffseasonPill
                                     key={label}
-                                    className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-caption font-semibold text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white"
+                                    className="border border-border bg-card px-2 py-0.5 text-caption font-semibold text-muted-foreground"
                                 >
                                     {label}
                                 </OffseasonPill>

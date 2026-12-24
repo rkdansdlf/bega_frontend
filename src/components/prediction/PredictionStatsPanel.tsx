@@ -63,7 +63,7 @@ export default function PredictionStatsPanel({
   return (
     <div className="pb-4 pt-4">
       <Card className={`${PREDICTION_SURFACE_CARD_CLASS} overflow-hidden rounded-2xl`}>
-        <div className="flex items-center justify-between border-b border-slate-100 bg-emerald-50/70 px-4 py-2.5 dark:border-border dark:bg-primary/15">
+        <div className="flex items-center justify-between border-b border-border bg-muted/40 px-4 py-2.5">
           <div className="flex items-center gap-1.5">
             <PredictionTargetIcon className={`${PREDICTION_BRAND_TEXT_CLASS} h-4 w-4`} />
             <h3 className="text-body font-extrabold text-slate-900 dark:text-white">나의 예측 퍼포먼스</h3>

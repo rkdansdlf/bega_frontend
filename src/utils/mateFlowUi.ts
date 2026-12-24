@@ -46,20 +46,20 @@ export const getBadgeMeta = (badge?: BadgeType): { label: string; className: str
       return {
         label: '인증 호스트',
         className:
-          'border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-900/60 dark:bg-sky-950/35 dark:text-sky-300',
+          'border-border bg-card text-foreground',
       };
     case 'TRUSTED':
       return {
         label: '신뢰 배지',
         className:
-          'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900/60 dark:bg-amber-950/35 dark:text-amber-300',
+          'border-border bg-card text-foreground',
       };
     case 'NEW':
     default:
       return {
         label: '신규 호스트',
         className:
-          'border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-800 dark:bg-slate-900/40 dark:text-white',
+          'border-border bg-card text-muted-foreground',
       };
   }
 };

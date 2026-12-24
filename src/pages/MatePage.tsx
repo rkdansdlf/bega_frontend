@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { useAuthBootstrapUiState } from '../hooks/useAuthBootstrapUiState';
 import { buildLoginPath } from '../utils/loginRedirect';
+import { MateUsersIcon } from '../components/icons/MateFlowIcons';
 import { Button } from '../components/ui/button';
 
 const MateRuntime = lazy(() => import('../components/mate/Mate'));
@@ -31,47 +32,44 @@ function MateLoggedOutEntry() {
       <Suspense fallback={null}>
         <MateGuestMobileActions />
       </Suspense>
-      <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-4xl items-center px-2 py-10 sm:px-6 lg:px-8">
-        <section
-          data-testid="mate-logged-out-entry"
-          className="w-full rounded-xl border border-border bg-card px-2 py-8 text-center shadow-surface sm:px-8 sm:py-10"
+      {/* 하단 메뉴는 lg 미만에서 떠 있으므로 그 구간까지 아래 여백을 넉넉히 둔다. */}
+      <section
+        data-testid="mate-logged-out-entry"
+        className="mx-auto max-w-2xl px-4 pb-28 pt-8 text-center sm:pt-14 lg:pb-16"
+      >
+        <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-md border border-border bg-muted/40 text-foreground">
+          <MateUsersIcon className="h-8 w-8" aria-hidden="true" />
+        </div>
+        <h1
+          className="break-keep text-2xl font-black tracking-tight text-foreground sm:text-3xl"
+          style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}
         >
-          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
-            <span className="text-lg font-black" aria-hidden="true">M</span>
-          </div>
-          <h1
-            className="text-2xl font-black tracking-tight text-foreground max-sm:break-keep sm:text-3xl"
-            style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}
+          로그인하고 직관 메이트를 찾아보세요
+        </h1>
+        <p className="mt-3 break-keep text-body leading-relaxed text-muted-foreground">
+          경기 날짜, 좌석, 응원 팀이 맞는 파티를 찾아 함께 가요.
+        </p>
+        <div className="mt-6 flex flex-col items-center gap-1">
+          <Button
+            data-testid="mate-login-cta"
+            size="touchLg"
+            onClick={() => navigate(buildLoginPath('/mate'))}
+            className="w-full py-3 font-semibold max-sm:break-keep sm:w-auto sm:min-w-72"
           >
-            로그인하고 직관 메이트를 찾아보세요
-          </h1>
-          <p className="mx-auto mt-3 max-w-xl text-body font-bold leading-relaxed text-muted-foreground max-sm:break-keep">
-            경기 날짜, 좌석, 팀 기준으로 파티를 찾고 신청하려면 계정 확인이 필요합니다.
-          </p>
-          <Suspense fallback={null}>
-            <MateGuestSampleList />
-          </Suspense>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
-            <Button
-              data-testid="mate-login-cta"
-              size="touchLg"
-              onClick={() => navigate(buildLoginPath('/mate'))}
-              variant="brand"
-              className="w-full font-black max-sm:break-keep max-sm:px-2 sm:w-auto"
-            >
-              로그인하고 같이가요 시작
-            </Button>
-            <Button
-              size="touchLg"
-              onClick={() => navigate('/home')}
-              variant="brandOutline"
-              className="w-full font-bold max-sm:break-keep max-sm:px-2 sm:w-auto"
-            >
-              홈에서 경기 보기
-            </Button>
-          </div>
-        </section>
-      </div>
+            로그인하고 같이가요 시작
+          </Button>
+          <button
+            type="button"
+            onClick={() => navigate('/home')}
+            className="min-h-11 rounded-lg px-3 text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            홈에서 경기 보기
+          </button>
+        </div>
+        <Suspense fallback={null}>
+          <MateGuestSampleList />
+        </Suspense>
+      </section>
     </div>
   );
 }

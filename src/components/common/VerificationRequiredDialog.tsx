@@ -119,7 +119,7 @@ export default function VerificationRequiredDialog({
                         }`}
                 >
                     <div className="text-center">
-                        <div className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full ${isSecurityMode ? 'bg-amber-400/20' : 'bg-red-100'}`}>
+                        <div className={`mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-md ${isSecurityMode ? 'bg-amber-400/20' : 'border border-border bg-muted/40'}`}>
                             {isSecurityMode ? (
                                 <div className="relative">
                                     <ShieldCheck className="h-7 w-7 text-amber-200" aria-hidden="true" />

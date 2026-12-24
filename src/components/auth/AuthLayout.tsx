@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import begaCharacter from '../../assets/27f7b8ac0aacea2470847e809062c7bbf0e4163f.webp';
@@ -13,6 +13,7 @@ import {
   AuthShell,
   AuthStage,
 } from '../ui/auth-primitives';
+import { AuthHeaderActionContext } from '../ui/authHeaderAction';
 
 interface AuthLayoutProps {
   children: ReactNode;
@@ -21,16 +22,29 @@ interface AuthLayoutProps {
 
 export default function AuthLayout({ children, showHomeButton = false }: AuthLayoutProps) {
   const navigate = useNavigate();
+  const [hasHeader, setHasHeader] = useState(false);
+  const homeButton = useMemo(() => (showHomeButton ? (
+    <Button
+      type="button"
+      variant="brandOutline"
+      size="touch"
+      onClick={() => navigate('/home')}
+      className="auth-home-button px-3"
+      data-testid="auth-home-button"
+      aria-label="홈으로 이동"
+    >
+      <HomeIcon className="h-5 w-5" />
+      <span className="sr-only">홈으로 이동</span>
+    </Button>
+  ) : null), [navigate, showHomeButton]);
+  // 홈 버튼은 AuthHeader의 제목 줄에 들어가고, 헤더가 없는 화면에서는 폼 위에 따로 놓인다.
+  const headerAction = useMemo(() => ({
+    action: hasHeader ? homeButton : null,
+    onHeaderPresenceChange: setHasHeader,
+  }), [hasHeader, homeButton]);
 
   return (
     <AuthShell data-testid="auth-shell">
-      <div className="auth-backdrop" aria-hidden="true">
-        <div className="auth-backdrop-orb auth-backdrop-orb-one" />
-        <div className="auth-backdrop-orb auth-backdrop-orb-two" />
-        <div className="auth-backdrop-orb auth-backdrop-orb-three" />
-        <div className="auth-backdrop-orb auth-backdrop-orb-four" />
-      </div>
-
       <img
         src={grassDecor}
         alt=""
@@ -45,49 +59,35 @@ export default function AuthLayout({ children, showHomeButton = false }: AuthLay
       <AuthStage data-testid="auth-stage">
         <div className="auth-stage-grid">
           <AuthHeroPanel data-testid="auth-hero-panel">
-            <div className="relative z-10 text-center">
+            <div className="flex w-full items-center gap-4 lg:block lg:text-center">
               <img
                 src={begaCharacter}
                 alt="BEGA Character"
-                className="mx-auto mb-8 h-auto w-56 drop-shadow-2xl sm:w-64 lg:w-72"
+                className="h-auto w-1/5 shrink-0 sm:w-20 lg:mx-auto lg:mb-8 lg:w-72"
                 width={4776}
                 height={5000}
                 loading="eager"
                 decoding="sync"
                 fetchpriority="high"
-                sizes="(max-width: 640px) 224px, (max-width: 1024px) 256px, 288px"
+                sizes="(max-width: 640px) 20vw, (max-width: 1024px) 80px, 288px"
               />
-              <div className="space-y-3">
-                <div className="space-y-2">
-                  <h2 className="text-5xl font-bold tracking-[-0.08em] text-white sm:text-6xl">
-                    BEGA
-                  </h2>
-                  <p className="mx-auto max-w-sm text-body leading-6 text-white/82 sm:text-base">
-                    KBO 경기 일정과 승부 예측, 응원, 직관 기록을 한곳에서
-                  </p>
-                </div>
+              <div className="min-w-0 space-y-1 lg:space-y-2">
+                <h2 className="text-2xl font-bold tracking-tight text-white lg:text-6xl lg:tracking-[-0.08em]">
+                  BEGA
+                </h2>
+                <p className="break-keep text-13 leading-normal text-white/90 sm:text-body lg:mx-auto lg:max-w-sm lg:text-base">
+                  KBO 경기 일정과 승부 예측, 응원, 직관 기록을 한곳에서
+                </p>
               </div>
             </div>
           </AuthHeroPanel>
 
           <AuthFormPanel data-testid="auth-form-panel">
-            {showHomeButton ? (
-              <Button
-                type="button"
-                variant="brandOutline"
-                size="touch"
-                onClick={() => navigate('/home')}
-                className="auth-home-button px-3"
-                data-testid="auth-home-button"
-                aria-label="홈으로 이동"
-              >
-                <HomeIcon className="h-5 w-5" />
-                <span className="sr-only">홈으로 이동</span>
-              </Button>
-            ) : null}
-
             <div className="auth-form-flow">
-              {children}
+              <AuthHeaderActionContext.Provider value={headerAction}>
+                {homeButton && !hasHeader ? <div className="flex justify-end">{homeButton}</div> : null}
+                {children}
+              </AuthHeaderActionContext.Provider>
             </div>
           </AuthFormPanel>
         </div>

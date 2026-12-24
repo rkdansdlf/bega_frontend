@@ -54,6 +54,8 @@ export const UI_SUITE_PATTERNS = {
     'bega_frontend/src/index.css',
     'bega_frontend/src/types/auth.ts',
     'bega_frontend/src/utils/loginRedirect.ts',
+    'bega_frontend/src/utils/loginValidation.ts',
+    'bega_frontend/src/utils/signUpValidation.ts',
     'bega_frontend/src/utils/validation.ts',
     'bega_frontend/cypress/e2e/auth*.cy.ts',
     'bega_frontend/cypress/support/**',

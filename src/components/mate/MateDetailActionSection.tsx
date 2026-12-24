@@ -55,7 +55,7 @@ interface MateDetailActionSectionProps {
 }
 
 const getMobileActionClass = (actionKey: string) => {
-  if (actionKey === 'checkin') return 'border-[#5b21b6] text-violet-800 hover:bg-[#5b21b6]/10 dark:border-violet-400/70 dark:text-violet-300 dark:hover:bg-violet-950/30';
+  if (actionKey === 'checkin') return 'border-foreground/30 text-foreground hover:bg-muted';
   if (actionKey === 'sale') return 'border-orange-600 text-orange-700 hover:bg-orange-50 dark:border-orange-400/70 dark:text-orange-300 dark:hover:bg-orange-950/30';
   if (actionKey === 'cancel') return 'border-red-200 text-red-600 hover:text-red-700 hover:bg-red-50 dark:border-red-400/50 dark:text-red-300 dark:hover:text-red-300 dark:hover:bg-red-950/30';
   if (actionKey === 'back') return 'border-primary text-primary hover:bg-primary/10 dark:border-emerald-400/60 dark:text-emerald-300 dark:hover:bg-emerald-950/30';
@@ -178,10 +178,10 @@ export default function MateDetailActionSection({
     <div className="min-w-0 space-y-2">
       {isAwaitingApproval && (
         <div
-          className="flex min-w-0 items-start gap-3 rounded-13 border border-amber-100 bg-amber-50 p-4 text-13 text-amber-800 [overflow-wrap:anywhere] dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-200"
+          className="flex min-w-0 items-start gap-3 rounded-13 border border-border bg-card p-4 text-13 text-foreground [overflow-wrap:anywhere]"
           data-testid={surface === 'desktop' ? 'mate-pending-status' : 'mate-detail-sheet-pending-status'}
         >
-          <MateClockIcon className="mt-0.5 h-4 w-4 shrink-0" />
+          <MateClockIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
           <div className="min-w-0">
             <p className="font-black">신청이 접수되었습니다.</p>
             <p className="mt-1 leading-[1.45]">호스트 승인 전까지는 자유롭게 취소할 수 있고, 승인되면 채팅방 입장 버튼이 열립니다.</p>

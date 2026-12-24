@@ -61,13 +61,13 @@ export interface CoachBriefingContentRuntimeProps {
 
 const getCoachBriefingBadgeClassName = (dataQuality?: string): string => {
   if (dataQuality === 'grounded') {
-    return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/20 dark:text-emerald-200 dark:border-emerald-800/30';
+    return 'bg-card text-emerald-700 border-border dark:text-emerald-200';
   }
   if (dataQuality === 'partial') {
     return 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-white/[0.04] dark:text-white dark:border-white/10';
   }
   if (dataQuality === 'insufficient') {
-    return 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/20 dark:text-rose-200 dark:border-rose-800/30';
+    return 'bg-card text-rose-700 border-border dark:text-rose-200';
   }
   return 'bg-gray-100 text-gray-600 border-gray-200 dark:bg-secondary dark:text-white dark:border-border';
 };
@@ -88,9 +88,9 @@ const getCoachDataQualityLabel = (value?: string): string => {
 const getCoachBriefingStatusClassName = (tone: CoachBriefingContentRuntimeProps['briefingStatusTone']): string => {
   switch (tone) {
     case 'warning':
-      return 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800/30 dark:bg-amber-950/20 dark:text-amber-200';
+      return 'border-border bg-card text-amber-800 dark:text-amber-200';
     case 'info':
-      return 'border-emerald-200 bg-emerald-50 text-emerald-800 dark:border-emerald-800/30 dark:bg-emerald-950/20 dark:text-emerald-200';
+      return 'border-border bg-card text-foreground';
     default:
       return 'border-slate-200 bg-slate-50 text-slate-700 dark:border-border dark:bg-secondary/40 dark:text-white';
   }

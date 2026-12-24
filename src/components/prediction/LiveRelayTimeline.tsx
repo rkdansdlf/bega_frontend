@@ -71,12 +71,10 @@ export function LiveRelayTimeline({
   return (
     <section data-testid="prediction-live-relay-timeline">
       <div className="mb-3 flex items-center gap-2 text-base font-bold text-gray-900 dark:text-white">
-        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-300">
-          <PredictionZapIcon className="h-3.5 w-3.5" />
-        </span>
+        <PredictionZapIcon className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
         문자중계
         {displayEvents.length > 0 ? (
-          <span className="ml-auto rounded-full border border-rose-200 bg-rose-50 px-2 py-0.5 text-13 font-bold text-rose-700 dark:border-rose-800/60 dark:bg-rose-950/30 dark:text-rose-200">
+          <span className="ml-auto text-13 font-semibold tabular-nums text-muted-foreground">
             최신 {displayEvents.length}개
           </span>
         ) : null}
@@ -86,10 +84,10 @@ export function LiveRelayTimeline({
         <div
           data-testid="prediction-live-relay-warning"
           data-error-code={errorCode || undefined}
-          className="mb-3 rounded-lg border border-amber-200 bg-amber-50/90 px-3 py-3 text-15 text-amber-900 dark:border-amber-800/50 dark:bg-amber-950/20 dark:text-amber-100"
+          className="mb-3 rounded-lg border border-border bg-muted/40 px-3 py-3 text-15 text-foreground"
         >
           <div className="flex items-start gap-2">
-            <PredictionWarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+            <PredictionWarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
             <div className="min-w-0">
               <p className="font-bold leading-relaxed">
                 {isManualRelayError ? '문자중계 데이터 준비가 필요합니다.' : errorMessage}
@@ -97,7 +95,7 @@ export function LiveRelayTimeline({
               {isManualRelayError ? (
                 <>
                   <p className="mt-1 leading-relaxed">{PREDICTION_MANUAL_LIVE_RELAY_MESSAGE}</p>
-                  <p className="mt-2 inline-flex w-fit rounded border border-amber-300/70 bg-amber-100/70 px-2 py-0.5 font-mono text-13 text-amber-900 dark:border-amber-300/50 dark:bg-amber-900/30 dark:text-amber-100">
+                  <p className="mt-2 inline-flex w-fit rounded border border-border bg-card px-2 py-0.5 font-mono text-13 text-muted-foreground">
                     {MANUAL_BASEBALL_DATA_REQUIRED_CODE}
                   </p>
                 </>
@@ -109,7 +107,7 @@ export function LiveRelayTimeline({
 
       {displayEvents.length > 0 ? (
         <div className="relative">
-          <span className="absolute left-3 top-1 bottom-1 z-0 w-px bg-rose-100 dark:bg-rose-900/45" />
+          <span className="absolute left-3 top-1 bottom-1 z-0 w-px bg-border" />
           <div className="space-y-3">
             {displayEvents.map((event, index) => {
               const metaItems = buildMetaItems(event);
@@ -118,7 +116,7 @@ export function LiveRelayTimeline({
 
               return (
                 <div key={`${event.relayId ?? 'relay'}-${index}`} className="relative">
-                  <span className="absolute left-3 top-4 z-10 h-2.5 w-2.5 -translate-x-1/2 rounded-full border border-rose-500 bg-white shadow-[0_0_0_5px_rgba(244,63,94,0.12)] dark:bg-background" />
+                  <span className="absolute left-3 top-4 z-10 h-2.5 w-2.5 -translate-x-1/2 rounded-full border border-rose-500 bg-white dark:bg-background" />
                   <div className="ml-6 rounded-lg border border-gray-100 bg-white px-3 py-2.5 shadow-sm dark:border-border dark:bg-secondary/40">
                     <div className="flex flex-wrap items-center gap-2 text-caption font-bold text-gray-500 dark:text-white">
                       <span className="rounded bg-gray-100 px-2 py-0.5 text-gray-700 dark:bg-border/60 dark:text-white">

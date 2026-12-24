@@ -41,11 +41,12 @@ export default function MateTodayCountBadge({
 
   return (
     <span
-      className="inline-flex max-w-[9rem] shrink-0 items-center overflow-hidden text-ellipsis whitespace-nowrap rounded-lg bg-primary/10 px-2.5 py-1 text-13 font-extrabold tabular-nums text-primary dark:bg-primary/15 dark:text-primary-light"
+      className="inline-flex max-w-[9rem] shrink-0 items-center gap-1.5 overflow-hidden text-ellipsis whitespace-nowrap rounded-md border border-border bg-card px-2.5 py-1 text-13 font-semibold tabular-nums text-foreground"
       data-testid="mate-today-count-badge"
       role="status"
       aria-label={`오늘 ${count}건 모집 중`}
     >
+      <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
       오늘 {displayCount}건 모집 중
     </span>
   );

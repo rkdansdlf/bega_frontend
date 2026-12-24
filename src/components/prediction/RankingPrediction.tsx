@@ -144,9 +144,7 @@ export default function RankingPrediction({
         className={`${PREDICTION_SURFACE_CARD_CLASS} rounded-2xl p-8 text-center md:p-12`}
         data-testid="ranking-root"
       >
-        <div className="mx-auto mb-4 w-fit rounded-full bg-emerald-50 p-4 dark:bg-primary/20">
-          <RankingLogInIcon className={`${PREDICTION_BRAND_TEXT_CLASS} h-8 w-8`} />
-        </div>
+        <RankingLogInIcon className="mx-auto mb-4 h-8 w-8 text-muted-foreground" />
         <h3 className="mb-2 text-xl font-extrabold text-slate-950 dark:text-white">
           로그인이 필요합니다
         </h3>
@@ -228,7 +226,7 @@ export default function RankingPrediction({
               <Button
                 onClick={handleResetRankings}
                 data-testid="ranking-reset-btn"
-                className="flex items-center gap-2 border border-emerald-200 bg-white text-primary hover:bg-emerald-50 dark:border-emerald-900/60 dark:bg-card dark:text-primary-light dark:hover:bg-primary/20"
+                className="flex items-center gap-2 border border-border bg-card text-foreground hover:bg-muted"
                 variant="outline"
               >
                 <RankingRotateCcwIcon className="w-4 h-4" />
@@ -243,7 +241,7 @@ export default function RankingPrediction({
             data-testid="ranking-reorder-feedback"
           >
             {reorderFeedback ? (
-              <p className="rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-15 font-bold text-emerald-800 dark:border-emerald-800/60 dark:bg-emerald-950/30 dark:text-emerald-200">
+              <p className="rounded-lg border border-border bg-muted/50 px-3 py-2 text-15 font-semibold text-foreground">
                 {reorderFeedback}
               </p>
             ) : null}
@@ -270,7 +268,7 @@ export default function RankingPrediction({
         <div className={`${PREDICTION_SURFACE_CARD_CLASS} rounded-2xl p-4`}>
           {alreadySaved && (
             <div
-              className={`${PREDICTION_SOFT_CHIP_CLASS} mb-4 animate-fade-in-up rounded-xl px-6 py-6 shadow-sm motion-reduce:animate-none`}
+              className={`${PREDICTION_SOFT_CHIP_CLASS} mb-4 animate-fade-in-up rounded-xl px-6 py-4 motion-reduce:animate-none`}
               data-testid="ranking-saved-badge"
             >
               <p className="text-center text-base font-extrabold">
@@ -286,7 +284,7 @@ export default function RankingPrediction({
             </span>
           </h2>
 
-          <div className="overflow-hidden rounded-xl border border-emerald-100 bg-white dark:border-border dark:bg-card">
+          <div className="overflow-hidden rounded-xl border border-border bg-white dark:bg-card">
             {availableTeams.length > 0 ? (
               <div>
                 {availableTeams.map((team) => (
@@ -296,7 +294,7 @@ export default function RankingPrediction({
                     onClick={() => handleTeamClick(team)}
                     disabled={alreadySaved}
                     data-testid={`ranking-team-option-${team.id}`}
-                    className={`w-full border-b border-slate-100 p-2 text-left transition-[background-color,transform] duration-150 ease-out motion-reduce:transition-none dark:border-border/70 last:border-b-0 ${!alreadySaved && 'hover:translate-x-0.5 hover:bg-emerald-50/70 active:scale-[0.99] motion-reduce:hover:translate-x-0 dark:hover:bg-primary/10'
+                    className={`w-full border-b border-slate-100 p-2 text-left transition-[background-color,transform] duration-150 ease-out motion-reduce:transition-none dark:border-border/70 last:border-b-0 ${!alreadySaved && 'hover:bg-muted active:scale-[0.99] dark:hover:bg-primary/10'
                       } ${alreadySaved && 'opacity-50 cursor-not-allowed'}`}
                   >
                     <div className="flex items-center gap-2.5">

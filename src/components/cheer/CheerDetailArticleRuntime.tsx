@@ -338,27 +338,27 @@ export default function CheerDetailArticleRuntime({
                                 </span>
                                 {renderPostTypeBadge(effectivePostType, detailAccent)}
                                 {selectedPost.isHot && (
-                                    <span className="inline-flex items-center gap-1 rounded-full border border-orange-200 bg-orange-50 px-2 py-0.5 text-15 font-bold text-orange-700 sm:px-2 sm:py-0.5 sm:text-15 dark:border-orange-500/30 dark:bg-orange-500/15 dark:text-orange-300">
+                                    <span className="inline-flex items-center gap-1 rounded-md border border-border bg-card px-2 py-0.5 text-15 font-semibold text-orange-700 dark:text-orange-300">
                                         <FlameIcon className="h-3 w-3" />
                                         HOT
                                     </span>
                                 )}
                                 {isSimpleRepost && (
-                                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-15 font-bold text-emerald-600 sm:px-2 sm:py-0.5 sm:text-15 dark:border-emerald-500/30 dark:bg-emerald-500/15 dark:text-emerald-300">
+                                    <span className="inline-flex items-center gap-1 rounded-md border border-border bg-card px-2 py-0.5 text-15 font-semibold text-foreground">
                                         <RepeatIcon className="h-3 w-3" />
                                         <span className="max-sm:hidden">리포스트</span>
                                         <span className="sm:hidden">리포</span>
                                     </span>
                                 )}
                                 {isQuoteRepost && (
-                                    <span className="inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-15 font-bold text-violet-600 sm:px-2 sm:py-0.5 sm:text-15 dark:border-violet-500/30 dark:bg-violet-500/15 dark:text-violet-300">
+                                    <span className="inline-flex items-center gap-1 rounded-md border border-border bg-card px-2 py-0.5 text-15 font-semibold text-foreground">
                                         <QuoteIcon className="h-3 w-3" />
                                         <span className="max-sm:hidden">인용 응원</span>
                                         <span className="sm:hidden">인용</span>
                                     </span>
                                 )}
                                 {selectedPost.shareMode?.startsWith('EXTERNAL_') && (
-                                    <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-15 font-bold text-sky-700 sm:px-2 sm:py-0.5 sm:text-15 dark:border-sky-500/30 dark:bg-sky-500/15 dark:text-sky-300">
+                                    <span className="inline-flex items-center gap-1 rounded-md border border-border bg-card px-2 py-0.5 text-15 font-semibold text-foreground">
                                         <ExternalLinkIcon className="h-3 w-3" />
                                         <span className="max-sm:hidden">외부 출처</span>
                                         <span className="sm:hidden">외부</span>

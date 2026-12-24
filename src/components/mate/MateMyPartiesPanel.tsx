@@ -63,7 +63,7 @@ export default function MateMyPartiesPanel({
     >
       <div className="flex items-center justify-between">
         <h2 className="text-13 font-black text-gray-900 dark:text-white">내가 만든 파티</h2>
-        <span className="rounded bg-primary/10 px-1.5 py-0.5 text-11 font-bold text-primary dark:bg-primary/15 dark:text-primary-light">
+        <span className="text-12 font-semibold tabular-nums text-muted-foreground">
           {hostedParties.length}건
         </span>
       </div>

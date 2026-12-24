@@ -29,12 +29,12 @@ const RankingItem = React.memo(function RankingItem({
 
   const isPlayoffTeam = index < PLAYOFF_TEAMS;
   const badgeClassName = isPlayoffTeam
-    ? 'bg-primary ring-2 ring-emerald-100 dark:ring-primary/40'
+    ? 'bg-primary'
     : 'bg-slate-400 dark:bg-secondary';
   const movementStateClassName = isDragging
-    ? 'border-primary bg-emerald-50 shadow-md ring-2 ring-emerald-100 dark:ring-primary/40'
+    ? 'border-primary bg-muted shadow-md'
     : isRecentlyMoved
-      ? 'border-emerald-500 bg-emerald-50 shadow-md ring-2 ring-emerald-200 animate-fade-in-up motion-reduce:animate-none dark:border-emerald-500/80 dark:bg-emerald-950/30 dark:ring-emerald-500/30'
+      ? 'border-primary shadow-sm animate-fade-in-up motion-reduce:animate-none dark:border-primary-light'
       : '';
 
   const handleDragStart = (event: React.DragEvent<HTMLDivElement>) => {
@@ -108,7 +108,7 @@ const RankingItem = React.memo(function RankingItem({
       {index === PLAYOFF_TEAMS && (
         <div className="my-4 flex items-center gap-4 opacity-80">
           <div className="h-px flex-1 border-t border-dashed border-red-500 bg-red-400/50 dark:bg-red-500/50" />
-          <span className="rounded-full border border-red-200 bg-red-50 px-3 py-1 text-body font-bold text-red-600 dark:text-red-500 dark:border-red-800 dark:bg-red-900/20">
+          <span className="text-body font-bold text-red-600 dark:text-red-500">
             가을야구 진출 (PS)
           </span>
           <div className="h-px flex-1 border-t border-dashed border-red-500 bg-red-400/50 dark:bg-red-500/50" />
@@ -133,7 +133,7 @@ const RankingItem = React.memo(function RankingItem({
         }
         className={`rounded-xl border p-3 transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out motion-reduce:transition-none ${
           team
-            ? `${isPlayoffTeam ? 'border-emerald-200 dark:border-primary/50' : 'border-slate-200 dark:border-border'} bg-white dark:bg-card shadow-sm ${!alreadySaved && 'cursor-grab active:cursor-grabbing'}`
+            ? `${isPlayoffTeam ? 'border-slate-300 dark:border-primary/50' : 'border-slate-200 dark:border-border'} bg-white dark:bg-card shadow-sm ${!alreadySaved && 'cursor-grab active:cursor-grabbing'}`
             : 'border-dashed border-slate-200 bg-slate-50 dark:border-border dark:bg-secondary/40'
         } ${movementStateClassName} focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2`}
       >

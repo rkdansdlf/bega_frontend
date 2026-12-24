@@ -58,7 +58,7 @@ export function OffseasonMovementDetailPanel({
                         <div className="min-w-0 space-y-2">
                             <div className="flex flex-wrap items-center gap-2">
                                 <OffseasonSectionPill section={movement.section} />
-                                <OffseasonPill className="rounded-full border border-white/10 bg-white/[0.08] px-3 py-1 text-caption font-bold text-emerald-50">
+                                <OffseasonPill className="border border-white/15 bg-white/[0.08] px-2 py-0.5 text-caption font-semibold text-white">
                                     {statusLabel}
                                 </OffseasonPill>
                             </div>
@@ -101,7 +101,7 @@ export function OffseasonMovementDetailPanel({
                         <p className="text-15 font-bold text-zinc-900 dark:text-white">계약 세부 내용</p>
                     </div>
                     {hasStructuredFacts && (
-                        <OffseasonPill className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-caption font-bold text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
+                        <OffseasonPill className="text-caption font-semibold tabular-nums text-muted-foreground">
                             {detailFacts.length}개 항목
                         </OffseasonPill>
                     )}
@@ -140,7 +140,8 @@ export function OffseasonMovementDetailPanel({
                         <p className="text-15 font-bold text-zinc-900 dark:text-white">출처 정보</p>
                     </div>
                     {hasSourceFacts && (
-                        <OffseasonPill className="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-caption font-semibold text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
+                        <OffseasonPill className="gap-1.5 border border-border bg-card px-2 py-0.5 text-caption font-semibold text-foreground">
+                            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
                             확인 가능
                         </OffseasonPill>
                     )}
@@ -158,7 +159,7 @@ export function OffseasonMovementDetailPanel({
                                 href={sourceUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex min-h-11 max-w-full break-words rounded-full border border-zinc-200 bg-white px-4 py-2 text-15 font-bold text-zinc-700 [overflow-wrap:anywhere] transition-colors hover:border-emerald-300 hover:text-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:hover:border-emerald-900/60 dark:hover:text-emerald-200"
+                                className="inline-flex min-h-11 max-w-full break-words rounded-full border border-zinc-200 bg-white px-4 py-2 text-15 font-bold text-zinc-700 [overflow-wrap:anywhere] transition-colors hover:border-zinc-400 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:hover:border-zinc-500 dark:hover:text-white"
                             >
                                 원문 출처 열기
                             </a>

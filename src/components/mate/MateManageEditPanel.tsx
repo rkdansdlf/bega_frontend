@@ -55,7 +55,8 @@ export default function MateManageEditPanel({
             승인 완료 전까지 좌석, 모집 인원, 가격, 소개를 정리할 수 있습니다.
           </p>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-body font-semibold text-amber-700 dark:border-amber-900/60 dark:bg-amber-950/35 dark:text-amber-300">
+        <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-body font-semibold text-foreground">
+          <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
           승인 완료 전 수정 가능
         </span>
       </div>

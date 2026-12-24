@@ -1,5 +1,6 @@
 import { useState } from 'react';
 
+import { LandingPauseIcon, LandingPlayIcon } from '../icons/LandingIcons';
 import { TEAM_ASSETS } from './landingAssets';
 import { TICKER_ITEMS } from './landingShowcaseData';
 
@@ -45,13 +46,15 @@ export default function LandingTicker() {
       <span className="landing-ticker-demo-badge" data-testid="landing-ticker-demo-badge">
         예시 화면 · 실제 경기 아님
       </span>
-      <div
-        className="landing-ticker-track"
-        data-motion-loop
-        data-paused={isPaused || undefined}
-      >
-        <TickerGroup />
-        <TickerGroup ariaHidden />
+      <div className="landing-ticker-viewport">
+        <div
+          className="landing-ticker-track"
+          data-motion-loop
+          data-paused={isPaused || undefined}
+        >
+          <TickerGroup />
+          <TickerGroup ariaHidden />
+        </div>
       </div>
       <button
         type="button"
@@ -60,7 +63,8 @@ export default function LandingTicker() {
         data-vqa-min-touch="44"
         onClick={() => setIsPaused((paused) => !paused)}
       >
-        {isPaused ? '티커 재생' : '티커 일시정지'}
+        {isPaused ? <LandingPlayIcon size={16} /> : <LandingPauseIcon size={16} />}
+        <span className="sr-only sm:not-sr-only">{isPaused ? '티커 재생' : '티커 일시정지'}</span>
       </button>
     </aside>
   );

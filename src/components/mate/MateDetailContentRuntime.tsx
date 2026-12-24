@@ -387,7 +387,7 @@ export default function MateDetailContentRuntime({
         label: '체크인 페이지',
         onClick: onOpenCheckInPage,
         variant: 'outline',
-        className: 'w-full h-12 border-[#5b21b6] text-violet-800 hover:bg-[#5b21b6]/10',
+        className: 'w-full h-12 border-foreground/30 text-foreground hover:bg-muted',
       });
     }
     if (canConvertToSale) {
@@ -405,7 +405,7 @@ export default function MateDetailContentRuntime({
       key: 'chat',
       label: '채팅방 입장',
       onClick: onOpenChat,
-      className: 'w-full h-14 text-lg font-bold text-white shadow-lg bg-primary',
+      className: 'w-full h-14 text-lg font-bold text-white bg-primary',
     });
     if (canAccessCheckIn) {
       actionButtons.push({
@@ -413,7 +413,7 @@ export default function MateDetailContentRuntime({
         label: '체크인 페이지',
         onClick: onOpenCheckInPage,
         variant: 'outline',
-        className: 'w-full h-12 border-[#5b21b6] text-violet-800 hover:bg-[#5b21b6]/10',
+        className: 'w-full h-12 border-foreground/30 text-foreground hover:bg-muted',
       });
     }
     if (canCancelApplication) {

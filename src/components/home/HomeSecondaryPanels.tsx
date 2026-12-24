@@ -676,11 +676,8 @@ export default function HomeSecondaryPanels({
 
   return (
     <>
-      {shouldMountWelcomeGuide ? (
-        <Suspense fallback={null}>
-          <LazyWelcomeGuide />
-        </Suspense>
-      ) : null}
+      {/* No boundary of its own: the guide and the panels appear together, so the guide never pushes them down. */}
+      {shouldMountWelcomeGuide ? <LazyWelcomeGuide /> : null}
 
       <div
         aria-label="홈 보조 패널"

@@ -225,16 +225,16 @@ export default function PredictionMobileScheduleActions({ isMatchTab, onMatchTab
                   aria-label={`${item.date} 경기 일정 보기${item.isToday ? ', 오늘' : ''}${item.isSelected ? ', 선택됨' : ''}`}
                   className={`flex min-h-14 flex-col items-center justify-center rounded-xl border px-1 transition-colors ${
                     item.isSelected
-                      ? 'border-primary bg-emerald-50 text-primary-dark'
+                      ? 'border-primary bg-primary text-primary-foreground'
                       : item.isToday
-                        ? 'border-emerald-100 bg-white text-emerald-700'
+                        ? 'border-border bg-white text-emerald-700'
                         : 'border-slate-100 bg-slate-50 text-slate-600'
                   } focus:outline-none focus:ring-2 focus:ring-emerald-300`}
                   onClick={() => handleMobileDateSelect(item.date)}
                 >
                   <span className="text-11 font-bold">{item.weekday}</span>
                   <span className="mt-1 text-17 font-black leading-none">{item.day}</span>
-                  <span className={`mt-1 text-9 font-black ${item.isSelected ? 'text-emerald-700' : 'text-slate-400'}`}>
+                  <span className={`mt-1 text-9 font-black ${item.isSelected ? 'text-primary-foreground' : 'text-slate-400'}`}>
                     {item.isToday ? '오늘' : item.isSelected ? '선택' : ''}
                   </span>
                 </button>

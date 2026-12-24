@@ -10,9 +10,6 @@ export const VALIDATION_RULES = {
 };
 
 export const ERROR_MESSAGES = {
-  NAME: {
-    REQUIRED: '닉네임을 입력해주세요',
-  },
   EMAIL: {
     REQUIRED: '이메일을 입력해주세요',
     INVALID: '올바른 이메일 형식이 아닙니다',
@@ -28,8 +25,5 @@ export const ERROR_MESSAGES = {
   CONFIRM_PASSWORD: {
     REQUIRED: '비밀번호 확인을 입력해주세요',
     NOT_MATCH: '비밀번호가 일치하지 않습니다',
-  },
-  TEAM: {
-    REQUIRED: '응원팀을 선택해주세요',
   },
 };

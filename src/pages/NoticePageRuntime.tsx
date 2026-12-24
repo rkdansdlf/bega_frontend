@@ -168,8 +168,8 @@ export default function NoticePageRuntime(props: NoticePageRuntimeProps = {}) {
                 data-testid={`notice-post-${post.id}`}
               >
                 <div className="flex flex-col items-start gap-3 sm:flex-row sm:gap-4">
-                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-blue-100 sm:h-12 sm:w-12">
-                    <MegaphoneIcon className="h-6 w-6 text-blue-600" />
+                  <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-md border border-border bg-muted/40 sm:h-12 sm:w-12">
+                    <MegaphoneIcon className="h-6 w-6 text-foreground" />
                   </div>
                   <div className="w-full min-w-0 flex-1 sm:w-auto">
                     <h2 className="mb-1 break-words text-base text-zinc-900 [overflow-wrap:anywhere] dark:text-white">

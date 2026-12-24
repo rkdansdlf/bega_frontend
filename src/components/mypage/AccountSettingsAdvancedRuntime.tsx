@@ -141,7 +141,8 @@ export default function AccountSettingsAdvancedRuntime({
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
                           <p className="text-body font-semibold text-foreground">{device.deviceLabel}</p>
-                          <span className="rounded-full bg-primary/10 px-2 py-0.5 text-body font-semibold text-primary">
+                          <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2 py-0.5 text-body font-semibold text-foreground">
+                            <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
                             신뢰 중
                           </span>
                         </div>

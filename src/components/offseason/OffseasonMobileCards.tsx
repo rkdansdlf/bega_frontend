@@ -22,7 +22,7 @@ export function OffseasonMobileCards({
                 return (
                     <article
                         key={item.id}
-                        className={`min-w-0 cursor-pointer space-y-4 p-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99] sm:p-5 ${item.isBigEvent ? 'bg-emerald-50/50 dark:bg-emerald-950/10' : 'bg-white dark:bg-zinc-900'}`}
+                        className="min-w-0 cursor-pointer space-y-4 bg-white p-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99] dark:bg-zinc-900 sm:p-5"
                         role="button"
                         tabIndex={0}
                         aria-label={`${item.player} ${teamName} 이적 상세 보기`}
@@ -44,7 +44,7 @@ export function OffseasonMobileCards({
                                     <div className="flex min-w-0 flex-wrap items-center gap-2">
                                     <p className="min-w-0 break-words text-caption font-bold text-zinc-400 [overflow-wrap:anywhere] dark:text-white">{teamName}</p>
                                         {item.isBigEvent && (
-                                            <OffseasonPill className="rounded-full border border-yellow-200 bg-yellow-100 px-2 py-0.5 text-caption font-black text-yellow-800 dark:border-yellow-900/60 dark:bg-yellow-950/40 dark:text-yellow-200">
+                                            <OffseasonPill className="shrink-0 border border-foreground/25 px-1.5 py-0.5 text-caption font-bold text-foreground">
                                                 주요
                                             </OffseasonPill>
                                         )}
@@ -55,13 +55,13 @@ export function OffseasonMobileCards({
                             <OffseasonSectionPill section={item.section} />
                         </div>
 
-                        <div className="flex flex-wrap items-center gap-2">
-                            <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-zinc-100 px-2 py-1 text-caption font-semibold text-zinc-600 dark:bg-zinc-800 dark:text-white">
+                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                            <span className="inline-flex max-w-full items-center gap-1 text-caption font-semibold tabular-nums text-muted-foreground">
                                 <CalendarDaysIcon className="h-3.5 w-3.5 flex-shrink-0" />
                                 {formatDateLabel(item.date)}
                             </span>
                             {amountLabel && (
-                            <span className="inline-flex max-w-full items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-caption font-semibold text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-200">
+                            <span className="inline-flex max-w-full items-center gap-1 text-caption font-bold tabular-nums text-foreground">
                                 <TrendingUpIcon className="h-3.5 w-3.5 flex-shrink-0" />
                                 {amountLabel}
                             </span>

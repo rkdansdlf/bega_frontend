@@ -62,7 +62,7 @@ function EmptyState({
 }) {
   return (
     <div className={`${mateSubtlePanelClass} flex min-h-[240px] flex-col items-center justify-center px-6 py-10 text-center`}>
-      <div className="rounded-full bg-gray-100 p-4 dark:bg-secondary/80">
+      <div className="rounded-md border border-border bg-muted/40 p-3">
         <Icon className="h-8 w-8 text-gray-400 dark:text-white" />
       </div>
       <p className="mt-4 text-base font-semibold text-gray-900 dark:text-white">{title}</p>
@@ -73,7 +73,7 @@ function EmptyState({
 
 function InlineBadge({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <span className={cn('inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-body font-semibold', className)}>
+    <span className={cn('inline-flex items-center gap-1 rounded-md border px-2.5 py-1 text-body font-semibold', className)}>
       {children}
     </span>
   );
@@ -140,11 +140,11 @@ export default function MateManageApplicationsRuntime({
     const badgeMeta = getBadgeMeta(app.applicantBadge);
     const responseDeadline = getDeadlineText(app.responseDeadline);
     const createdAt = new Date(app.createdAt).toLocaleString('ko-KR');
-    const tabTone = tabKey === 'pending'
-      ? 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900/60 dark:bg-amber-950/35 dark:text-amber-300'
+    const tabDotClass = tabKey === 'pending'
+      ? 'bg-amber-500'
       : tabKey === 'approved'
-        ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/35 dark:text-emerald-300'
-        : 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/35 dark:text-rose-300';
+        ? 'bg-emerald-600'
+        : 'bg-rose-600';
     const tabLabel = tabKey === 'pending' ? '응답 대기' : tabKey === 'approved' ? '승인 완료' : '거절됨';
 
     return (
@@ -166,11 +166,14 @@ export default function MateManageApplicationsRuntime({
                     </span>
                   </InlineBadge>
                 )}
-                <InlineBadge className={cn(tabTone)}>{tabLabel}</InlineBadge>
+                <InlineBadge className="border-border bg-card text-foreground">
+                  <span aria-hidden="true" className={cn('mr-0.5 h-1.5 w-1.5 shrink-0 rounded-full', tabDotClass)} />
+                  {tabLabel}
+                </InlineBadge>
                 {app.ticketVerified && (
-                  <InlineBadge className="border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/35 dark:text-emerald-300">
+                  <InlineBadge className="border-border bg-card text-foreground">
                     <span className="flex items-center gap-1">
-                      <MateTicketIcon className="h-3.5 w-3.5" />
+                      <MateTicketIcon className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                       티켓 인증
                     </span>
                   </InlineBadge>
@@ -186,8 +189,8 @@ export default function MateManageApplicationsRuntime({
                   신청 {createdAt}
                 </span>
                 {responseDeadline && tabKey === 'pending' && (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-body font-semibold text-amber-700 dark:border-amber-900/60 dark:bg-amber-950/35 dark:text-amber-300">
-                    <MateAlertCircleIcon className="h-3.5 w-3.5" />
+                  <span className="inline-flex items-center gap-1 font-semibold tabular-nums text-foreground">
+                    <MateAlertCircleIcon className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
                     응답 기한 {responseDeadline}
                   </span>
                 )}
@@ -276,7 +279,7 @@ export default function MateManageApplicationsRuntime({
                   onClick={onOpenCheckIn}
                   variant="outline"
                   style={{ minHeight: 44 }}
-                  className="flex-1 border-violet-300 text-violet-700 hover:bg-violet-50 dark:border-violet-900 dark:text-violet-300 dark:hover:bg-violet-950/30"
+                  className="flex-1 border-border text-foreground hover:bg-muted"
                 >
                   <MateArrowRightCircleIcon className="mr-2 h-4 w-4" />
                   체크인 연결

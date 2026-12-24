@@ -45,7 +45,7 @@ const MateApplyTicketVerificationPanel = lazy(() => import('./MateApplyTicketVer
 
 function MatePill({ className = '', children }: { className?: string; children: ReactNode }) {
   return (
-    <span className={`inline-flex max-w-full items-center whitespace-normal rounded-full border px-2.5 py-1 text-body font-semibold [overflow-wrap:anywhere] ${className}`}>
+    <span className={`inline-flex max-w-full items-center whitespace-normal rounded-md border px-2.5 py-1 text-body font-semibold [overflow-wrap:anywhere] ${className}`}>
       {children}
     </span>
   );
@@ -412,7 +412,6 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
       data-testid="mate-apply"
       className="relative min-h-dvh min-w-0 overflow-x-clip bg-gray-50 transition-colors duration-200 dark:bg-background"
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] bg-primary/5 dark:bg-primary/10" />
       <img
         src={grassDecor}
         alt=""
@@ -442,7 +441,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
           </Button>
 
           <div className="mb-6 sm:mb-8">
-            <MatePill className="border-primary/20 bg-primary/5 text-primary dark:border-primary/30 dark:bg-primary/10 dark:text-primary-light">
+            <MatePill className="border-border bg-card text-foreground">
               {flowBadgeLabel}
             </MatePill>
             <h1 className="mt-3 text-2xl font-black tracking-tight text-primary sm:text-3xl">
@@ -505,7 +504,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
                   </p>
                 </div>
               </div>
-              <div className="w-full rounded-xl border border-primary/15 bg-primary/5 px-4 py-3 text-left dark:border-primary/20 dark:bg-primary/10 sm:w-auto sm:min-w-[170px] sm:text-right">
+              <div className="w-full rounded-xl border border-border bg-muted/40 px-4 py-3 text-left sm:w-auto sm:min-w-[170px] sm:text-right">
                 <div className="flex items-center justify-between gap-4 sm:block">
                   <p className={mateMetaLabelClass}>
                     {summaryAmountLabel}

@@ -41,12 +41,12 @@ export default function OffSeasonHomeHighlightsRuntime({
         data-testid="offseason-manual-data-required"
         role="status"
         aria-live="polite"
-        className="border-amber-200 bg-amber-50/80 p-5 dark:border-amber-900/50 dark:bg-card sm:p-7"
+        className="border-border bg-card p-5 sm:p-7"
       >
-        <h3 className="text-lg font-bold text-amber-900 dark:text-amber-200">
+        <h3 className="text-lg font-bold text-foreground">
           요청한 시즌 결과는 아직 준비되지 않았습니다.
         </h3>
-        <p className="mt-2 text-sm text-amber-900/80 dark:text-white">
+        <p className="mt-2 text-sm text-muted-foreground">
           운영자가 검증된 내부 자료를 제공하면 다시 표시됩니다.
         </p>
       </Card>
@@ -144,7 +144,7 @@ export default function OffSeasonHomeHighlightsRuntime({
                     <TeamLogo team="NC" size={20} />
                     <span className="font-bold text-gray-900 dark:text-white text-15">NC</span>
                   </div>
-                  <div className="flex items-center gap-3 px-3 py-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg border-2 border-primary">
+                  <div className="flex items-center gap-3 px-3 py-2 bg-card rounded-lg border-2 border-primary">
                     <span className="text-caption font-bold text-primary w-6">4위</span>
                     <TeamLogo team="삼성" size={20} />
                     <span className="font-bold text-gray-900 dark:text-white text-15">삼성</span>
@@ -162,7 +162,7 @@ export default function OffSeasonHomeHighlightsRuntime({
                     <TeamLogo team="SSG" size={20} />
                     <span className="font-bold text-gray-900 dark:text-white text-15">SSG</span>
                   </div>
-                  <div className="flex items-center gap-3 px-3 py-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg border-2 border-primary">
+                  <div className="flex items-center gap-3 px-3 py-2 bg-card rounded-lg border-2 border-primary">
                     <span className="text-caption font-bold text-primary w-6">WC</span>
                     <TeamLogo team="삼성" size={20} />
                     <span className="font-bold text-gray-900 dark:text-white text-15">삼성</span>
@@ -175,7 +175,7 @@ export default function OffSeasonHomeHighlightsRuntime({
                 <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-primary"></div>
                 <span className="text-15 font-bold text-gray-500 dark:text-white mb-2 block">플레이오프</span>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-3 px-3 py-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg border-2 border-primary">
+                  <div className="flex items-center gap-3 px-3 py-2 bg-card rounded-lg border-2 border-primary">
                     <span className="text-caption font-bold text-primary w-6">2위</span>
                     <TeamLogo team="한화" size={20} />
                     <span className="font-bold text-gray-900 dark:text-white text-15">한화</span>
@@ -223,7 +223,7 @@ export default function OffSeasonHomeHighlightsRuntime({
                       <TeamLogo team="NC" size={24} />
                       <span className="font-bold text-gray-900 dark:text-white">NC</span>
                     </div>
-                    <div className="flex items-center gap-3 px-4 py-2 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg border-2 border-primary w-44 relative z-10">
+                    <div className="flex items-center gap-3 px-4 py-2 bg-card rounded-lg border-2 border-primary w-44 relative z-10">
                     <span className="text-15 font-bold text-primary w-8">4위</span>
                       <TeamLogo team="삼성" size={24} />
                       <span className="font-bold text-gray-900 dark:text-white">삼성</span>
@@ -246,7 +246,7 @@ export default function OffSeasonHomeHighlightsRuntime({
                     <span className="font-bold text-gray-900 dark:text-white">SSG</span>
                   </div>
 
-                  <div className="flex items-center gap-3 px-4 py-3 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg border-2 border-primary w-48">
+                  <div className="flex items-center gap-3 px-4 py-3 bg-card rounded-lg border-2 border-primary w-48">
                     <span className="text-15 font-bold text-primary w-8">WC</span>
                     <TeamLogo team="삼성" size={24} />
                     <span className="font-bold text-gray-900 dark:text-white">삼성</span>
@@ -262,7 +262,7 @@ export default function OffSeasonHomeHighlightsRuntime({
                   <div className="absolute right-[-48px] top-1/2 -translate-y-[1px] w-[48px] h-[2px] bg-gray-300 dark:bg-border"></div>
                   <div className="absolute right-[-48px] top-[-46px] bottom-[50%] w-[2px] bg-gray-300 dark:bg-border"></div>
 
-                  <div className="flex items-center gap-3 px-4 py-3 bg-emerald-50 dark:bg-emerald-900/20 rounded-lg border-2 border-primary w-52">
+                  <div className="flex items-center gap-3 px-4 py-3 bg-card rounded-lg border-2 border-primary w-52">
                     <span className="text-15 font-bold text-primary w-8">2위</span>
                     <TeamLogo team="한화" size={24} />
                     <span className="font-bold text-gray-900 dark:text-white">한화</span>
@@ -326,7 +326,7 @@ export default function OffSeasonHomeHighlightsRuntime({
                 {rankings.map((team: Ranking) => (
                   <tr
                     key={team.rank}
-                    className={`group border-b border-gray-100 dark:border-border/70 last:border-b-0 transition-colors odd:bg-white even:bg-gray-50/70 dark:odd:bg-card dark:even:bg-secondary/40 hover:bg-emerald-50/50 dark:hover:bg-input/50 dark:text-white ${team.rank <= 3 ? 'bg-emerald-50/30 dark:bg-emerald-900/10' : ''}`}
+                    className={`group border-b border-gray-100 dark:border-border/70 last:border-b-0 transition-colors odd:bg-white even:bg-gray-50/70 dark:odd:bg-card dark:even:bg-secondary/40 hover:bg-gray-100 dark:hover:bg-input/50 dark:text-white ${team.rank <= 3 ? 'bg-emerald-50/30 dark:bg-emerald-900/10' : ''}`}
                   >
                     <td className="py-4 px-4 md:px-6">
                       <div className={`w-7 h-7 md:w-9 md:h-9 rounded-lg flex items-center justify-center text-white shadow-md font-black text-15 md:text-15 ${team.rank <= 3 ? 'bg-primary scale-105' : 'bg-gray-400 dark:bg-secondary'}`}>
