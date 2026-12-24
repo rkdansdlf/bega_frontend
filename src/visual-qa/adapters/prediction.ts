@@ -1732,4 +1732,162 @@ export const predictionStateAdapters: Record<string, ComponentStateAdapter> = {
       theme: resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', { dark: 'dark', light: 'light' }),
     };
   },
+  'ranking.prediction': (context) => resolvePredictionRuntimeBoundary(
+    context,
+    'src/components/prediction/RankingPrediction.tsx#RankingPrediction',
+    'ranking.prediction',
+    'ranking-prediction-fallback',
+    'ranking-prediction-probe',
+    '순위 예측을 불러오는 중입니다.',
+    'RankingPrediction 위임 경계가 준비되었습니다.',
+  ),
+  'ranking.share': (context) => resolvePredictionRuntimeBoundary(
+    context,
+    'src/components/prediction/RankingPredictionShare.tsx#RankingPredictionShare',
+    'ranking.share',
+    'ranking-prediction-share-fallback',
+    'ranking-prediction-share-probe',
+    '공유된 순위 예측을 불러오는 중입니다.',
+    'RankingPredictionShare 위임 경계가 준비되었습니다.',
+  ),
+  'ranking.save-dialog': (context) => {
+    const failClosed = (): never => {
+      throw new Error(
+        `지원하지 않는 RankingPredictionSaveDialog state: ${JSON.stringify({ componentId: context.componentId, states: context.states, variants: context.variants, target: context.interactionTargetId })}`,
+      );
+    };
+    if (
+      context.componentId !== 'src/components/prediction/RankingPredictionSaveDialog.tsx#RankingPredictionSaveDialog'
+      || Object.keys(context.states).sort().join(',') !== 'data,interactions'
+      || Object.keys(context.variants).sort().join(',') !== 'phase,theme'
+      || context.states.data !== 'single'
+    ) {
+      return failClosed();
+    }
+    const interaction = {
+      default: 'default',
+      hover: 'hover',
+      'focus-visible': 'focus-visible',
+      pressed: 'pressed',
+      selected: 'selected',
+      'keyboard-navigation': 'keyboard-navigation',
+    }[context.states.interactions ?? ''];
+    const phase = {
+      closed: 'closed',
+      idle: 'idle',
+      saving: 'saving',
+    }[context.variants.phase ?? ''];
+    const theme = context.variants.theme === 'light' || context.variants.theme === 'dark'
+      ? context.variants.theme
+      : undefined;
+    if (!interaction || !phase || !theme) return failClosed();
+    const target = context.interactionTargetId;
+    const pointerTargets: Record<string, ReadonlySet<string>> = {
+      hover: new Set(['close', 'cancel', 'confirm']),
+      'focus-visible': new Set(['close', 'cancel', 'confirm']),
+      pressed: new Set(['close', 'cancel', 'confirm']),
+      selected: new Set(['close', 'cancel', 'confirm', 'backdrop']),
+      'keyboard-navigation': new Set([
+        'escape',
+        'tab-close-to-cancel',
+        'tab-cancel-to-confirm',
+        'shift-tab-close-to-confirm',
+        'enter-confirm',
+        'space-cancel',
+      ]),
+    };
+    const validInteraction = interaction === 'default'
+      ? target === undefined
+      : phase === 'idle'
+        && theme === 'light'
+        && pointerTargets[interaction]?.has(target ?? '') === true;
+    if (!validInteraction) return failClosed();
+    return {
+      props: {
+        initialOpen: phase !== 'closed',
+        initialSaving: phase === 'saving',
+        scenarioKey: `single:${interaction}:${target ?? 'none'}:${phase}:${theme}`,
+      },
+      captureSelector: 'body',
+      surfaceClassName: 'block min-h-[844px] w-[320px] max-w-none overflow-visible rounded-none border-0 bg-background p-0 shadow-none',
+      theme,
+    };
+  },
+  'ranking.completion-panel': (context) => {
+    const failClosed = (): never => {
+      throw new Error(
+        `지원하지 않는 RankingPredictionCompletionPanel state: ${JSON.stringify({ componentId: context.componentId, states: context.states, variants: context.variants, target: context.interactionTargetId })}`,
+      );
+    };
+    if (
+      context.componentId !== 'src/components/prediction/RankingPredictionCompletionPanel.tsx#RankingPredictionCompletionPanel'
+      || Object.keys(context.states).sort().join(',') !== 'data,interactions'
+      || Object.keys(context.variants).sort().join(',') !== 'phase,theme'
+    ) {
+      return failClosed();
+    }
+    const data = {
+      'null-optional': 'null-optional',
+      single: 'single',
+      'long-korean': 'long-korean',
+      'unbroken-token': 'unbroken-token',
+    }[context.states.data ?? ''];
+    const interaction = {
+      default: 'default',
+      hover: 'hover',
+      'focus-visible': 'focus-visible',
+      pressed: 'pressed',
+      selected: 'selected',
+      'keyboard-navigation': 'keyboard-navigation',
+    }[context.states.interactions ?? ''];
+    const phase = {
+      complete: 'complete',
+      'ready-to-save': 'ready-to-save',
+      saved: 'saved',
+    }[context.variants.phase ?? ''];
+    const theme = context.variants.theme === 'light' || context.variants.theme === 'dark'
+      ? context.variants.theme
+      : undefined;
+    if (!data || !interaction || !phase || !theme) return failClosed();
+    const target = context.interactionTargetId;
+    const targetPhases: Record<string, string> = {
+      'complete-hover': 'complete',
+      'save-hover': 'ready-to-save',
+      'share-hover': 'saved',
+      'complete-focus': 'complete',
+      'save-focus': 'ready-to-save',
+      'share-focus': 'saved',
+      'complete-pressed': 'complete',
+      'save-pressed': 'ready-to-save',
+      'share-pressed': 'saved',
+      'complete-click': 'complete',
+      'save-click': 'ready-to-save',
+      'share-click': 'saved',
+      'complete-enter': 'complete',
+      'complete-space': 'complete',
+      'save-enter': 'ready-to-save',
+      'save-space': 'ready-to-save',
+      'share-enter': 'saved',
+      'share-space': 'saved',
+      'tab-save-share': 'ready-to-save',
+      'shift-tab-share-save': 'ready-to-save',
+    };
+    const validInteraction = interaction === 'default'
+      ? target === undefined
+      : data === 'single'
+        && theme === 'light'
+        && targetPhases[target ?? ''] === phase;
+    if (!validInteraction) return failClosed();
+    return {
+      props: {
+        data,
+        initialPhase: phase,
+        scenarioKey: `${data}:${interaction}:${target ?? 'none'}:${phase}:${theme}`,
+      },
+      captureSelector: '[data-testid="ranking-completion-panel"]',
+      surfaceClassName: 'block min-h-[844px] w-[320px] max-w-none overflow-visible rounded-none border-0 bg-background p-4 shadow-none',
+      theme,
+    };
+  },
+  'loading.no-props': () => ({ props: {} }),
 };
