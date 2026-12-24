@@ -16,10 +16,23 @@
   position: sticky;
   top: 0;
   z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
   overflow: hidden;
-  padding-block: 12px;
+  padding-inline: var(--space-16);
   border-bottom: 1px solid rgb(255 255 255 / 10%);
   background: #173b34;
+}
+
+/* 점수는 배지와 버튼 사이의 이 영역 안에서만 흐르고 양 끝에서 옅어진다. */
+.landing-ticker-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding-block: 12px;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 16px, #000 calc(100% - 16px), transparent);
 }
 
 .landing-ticker-track,
@@ -99,16 +112,6 @@
   white-space: nowrap;
 }
 
-/* 티커 줄 위에 고정되어 스크롤되는 내용을 가린다. */
-.landing-ticker-toggle,
-.landing-ticker-demo-badge {
-  position: absolute;
-  top: 50%;
-  z-index: 1;
-  transform: translateY(-50%);
-  background: #173b34;
-}
-
 /* 눌러서 쓰는 두 버튼은 44px 터치 영역과 포커스 표시를 공유한다. */
 .landing-ticker-toggle,
 .landing-app-preview-autoplay-toggle {
@@ -118,8 +121,17 @@
 }
 
 .landing-ticker-toggle {
-  right: 12px;
-  box-shadow: -16px 0 18px #173b34;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  border-color: transparent;
+  background: transparent;
+}
+
+.landing-ticker-toggle:hover {
+  background: rgb(255 255 255 / 10%);
 }
 
 .landing-ticker-toggle:focus-visible,
@@ -128,11 +140,38 @@
   outline-offset: 2px;
 }
 
+/* 줄 높이를 꽉 채우는 버튼이라 바깥 외곽선은 티커 경계에서 잘린다. */
+.landing-ticker-toggle:focus-visible {
+  outline-offset: -3px;
+}
+
 /* 티커의 점수는 시연용 예시다. 좌측에 고정해 항상 보이게 한다. */
 .landing-ticker-demo-badge {
-  left: 0;
-  padding: 4px 10px;
-  transform: translate(12px, -50%);
+  flex: none;
+  padding: 2px 10px;
+}
+
+/* 휴대폰에서는 배지를 두 줄로, 버튼을 아이콘만으로 줄여 점수 영역을 넓힌다. */
+@media (max-width: 639px) {
+  [data-testid="landing-score-ticker"] {
+    gap: var(--space-8);
+    padding-inline: var(--space-12) var(--space-4);
+  }
+
+  .landing-ticker-demo-badge {
+    max-width: 6.1em;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    line-height: 16px;
+    white-space: normal;
+    word-break: keep-all;
+  }
+
+  .landing-ticker-toggle {
+    width: var(--touch-target-min);
+    padding: 0;
+  }
 }
 
 .landing-app-preview-autoplay-toggle {

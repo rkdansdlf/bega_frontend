@@ -121,59 +121,48 @@ export default function OffSeasonHomePrimaryRuntime({
 
   return (
     <div
-      className="min-h-screen space-y-[16px] bg-gray-50 px-[16px] py-[16px] transition-colors sm:space-y-6 sm:px-6 sm:py-6 md:space-y-12 md:px-6 md:py-8 dark:bg-background"
+      className="min-h-screen space-y-[16px] bg-gray-50 px-[16px] py-[16px] transition-colors sm:space-y-6 sm:px-6 sm:py-6 md:space-y-8 md:px-6 md:py-8 dark:bg-background"
       data-testid="offseason-home-primary-runtime"
     >
       <button
         type="button"
         onClick={onNavigateHome}
-        className="group mb-0 flex min-h-11 max-w-full items-center gap-2 rounded-full border-2 border-primary px-4 py-1.5 text-15 text-primary transition-all dark:text-primary-light hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:hover:bg-gray-800 sm:mb-2"
+        className="-ml-1 flex min-h-11 max-w-full items-center gap-1 rounded-lg px-1 text-left text-body font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         data-testid="offseason-home-back"
       >
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10">
-          <ChevronLeftIcon className="h-4 w-4" />
-        </span>
-        <span className="font-bold group-hover:underline">메인페이지로 돌아가기</span>
+        <ChevronLeftIcon className="h-4 w-4 shrink-0" />
+        <span className="min-w-0 break-keep">메인페이지로 돌아가기</span>
       </button>
 
-      <section className="relative overflow-hidden rounded-2xl border-none bg-primary shadow-sm md:rounded-3xl">
-        <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-center opacity-20 pointer-events-none" />
-        <div className="relative z-10 px-[16px] py-[16px] sm:px-6 sm:py-8 md:px-8 md:py-12">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-            <div className="min-w-0">
-              <OffseasonPill className="mb-3 border-none bg-yellow-400 px-3 py-1 text-15 font-bold text-gray-900 md:mb-4">{stoveLeagueLabel}</OffseasonPill>
-              <h1 className="mb-2 text-xl text-white sm:text-2xl md:text-4xl" style={{ fontWeight: 900 }}>스토브리그 하이라이트</h1>
-              <p className="text-base text-white md:text-lg">FA 계약과 트레이드 등 비시즌 주요 소식</p>
-            </div>
-            <div className="w-full min-w-0 max-w-full rounded-xl border border-white/10 bg-black/20 p-3 text-white md:w-fit md:rounded-2xl md:p-4 md:text-right">
-              <div className="mb-1 text-13 font-semibold text-white/85 md:text-15">오프시즌 상태</div>
-              <div className="min-w-0 break-words text-lg font-black [overflow-wrap:anywhere] md:text-2xl">
-                {statusDateLabel} 기준
-              </div>
-            </div>
+      <section className="relative overflow-hidden rounded-2xl bg-primary shadow-sm">
+        <div className="pointer-events-none absolute inset-0 bg-[url('/grid-pattern.svg')] bg-center opacity-20" />
+        <div className="relative z-10 flex flex-col gap-3 px-[16px] py-[16px] sm:px-6 sm:py-6 md:flex-row md:items-end md:justify-between md:gap-6 md:px-8">
+          <div className="min-w-0">
+            <OffseasonPill className="mb-3 border border-white/20 bg-white/10 px-3 py-0.5 text-13 font-semibold text-amber-100">{stoveLeagueLabel}</OffseasonPill>
+            <h1 className="mb-1 break-keep text-xl font-extrabold text-white [overflow-wrap:anywhere] sm:text-2xl md:text-3xl">스토브리그 하이라이트</h1>
+            <p className="break-keep text-body text-white/90 [overflow-wrap:anywhere] md:text-base">FA 계약과 트레이드 등 비시즌 주요 소식</p>
           </div>
+          <p className="min-w-0 break-words text-13 font-medium text-white/85 [overflow-wrap:anywhere] md:shrink-0">
+            {statusDateLabel} 기준
+          </p>
         </div>
       </section>
 
-      <Card className="overflow-hidden rounded-2xl border-none bg-white shadow-sm md:rounded-3xl dark:bg-background">
-        <div className="relative overflow-hidden bg-primary-deep px-4 py-8 text-center sm:px-6 sm:py-10 md:px-6 md:py-12">
-          <div className="relative z-10">
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-white/10 md:h-20 md:w-20">
-              <ClockIcon className="h-8 w-8 text-yellow-400 md:h-10 md:w-10" aria-hidden="true" />
-            </div>
-            <h2 className="mb-6 text-xl font-black tracking-tight text-white md:mb-8 md:text-3xl">
+      <Card className="flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border border-border bg-card px-4 py-3 shadow-sm sm:px-6 sm:py-4 md:px-8">
+        <div className="flex min-w-0 flex-1 basis-[180px] items-center gap-3">
+          <ClockIcon className="h-5 w-5 shrink-0 text-primary dark:text-primary-light" aria-hidden="true" />
+          <div className="min-w-0">
+            <h2 className="break-keep text-body font-bold text-foreground [overflow-wrap:anywhere] md:text-base">
               {openingTitle}
             </h2>
-            <div className="mb-6 inline-block max-w-full rounded-30 border border-white/20 px-6 py-3 sm:px-8 sm:py-4 md:mb-8 md:rounded-40 md:px-12 md:py-8" style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }}>
-              <div className="break-words text-4xl font-black tracking-tighter text-white [overflow-wrap:anywhere] sm:text-5xl md:text-8xl">
-                {openingValue}
-              </div>
-            </div>
-            <p className="break-words text-base font-semibold text-emerald-100/90 [overflow-wrap:anywhere] md:text-xl">
+            <p className="break-keep text-13 text-muted-foreground [overflow-wrap:anywhere] md:text-body">
               {openingCaption}
             </p>
           </div>
         </div>
+        <p className="min-w-0 break-keep text-lg font-extrabold tabular-nums text-primary [overflow-wrap:anywhere] dark:text-primary-light md:text-2xl">
+          {openingValue}
+        </p>
       </Card>
 
       <Suspense fallback={newsFallback}>

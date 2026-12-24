@@ -182,28 +182,28 @@ export default function PredictionRuntime({
       </Suspense>
       <div className="mx-auto max-w-7xl px-0 pb-5 sm:px-6 sm:pt-5 lg:px-8">
         <div className={`${PREDICTION_BRAND_GRADIENT_CLASS} mb-4 overflow-hidden px-4 pb-4 pt-5 shadow-[0_18px_45px_-30px_rgba(15,23,42,0.9)] sm:rounded-3xl sm:px-5 sm:pt-5 dark:shadow-none`}>
-          <div className="flex flex-col gap-3 animate-in fade-in slide-in-from-bottom-2 duration-500 sm:flex-row sm:items-center">
-            <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center">
-              <div className="h-8 w-8 shrink-0 rounded-xl border border-white/20 bg-white/10 p-1.5 shadow-sm sm:h-auto sm:w-auto sm:p-2.5">
-                <PredictionLineChartIcon className="h-4 w-4 text-emerald-200 sm:h-5 sm:w-5" />
+          <div className="flex flex-wrap items-center justify-between gap-3 animate-in fade-in slide-in-from-bottom-2 duration-500">
+            <div className="flex min-w-0 flex-wrap items-center gap-3">
+              <div className="shrink-0 rounded-xl border border-white/20 bg-white/10 p-2.5 shadow-sm">
+                <PredictionLineChartIcon className="h-5 w-5 text-emerald-200" />
               </div>
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0">
                 {/* 페이지 최상위 제목. 화면에 보이는 "전력분석실"은 h2 로 두어 아래 탭 제목 단계를 그대로 유지한다. */}
                 <h1 className="sr-only">KBO 승부 예측 · 전력분석실</h1>
                 <span className="block text-13 font-semibold text-emerald-100/75">
                   ANALYSIS LAB
                 </span>
-                <h2 className="break-words text-xl font-extrabold leading-tight tracking-normal text-white sm:text-2xl">전력분석실</h2>
+                <h2 className="break-keep text-xl font-extrabold leading-tight tracking-normal text-white sm:text-2xl">전력분석실</h2>
               </div>
             </div>
-            <div className="flex shrink-0 items-center gap-2 self-end sm:ml-auto sm:self-auto">
+            <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2">
               <Link
                 to="/leaderboard"
                 aria-label="랭킹 보기"
-                className="group flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 text-emerald-100 transition-colors hover:bg-white/20 sm:px-3"
+                className="group flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 text-emerald-100 transition-colors hover:bg-white/20"
               >
                 <PredictionGamepadIcon className="h-4 w-4" />
-                <span className="hidden text-13 font-extrabold sm:inline">랭킹</span>
+                <span className="whitespace-nowrap text-13 font-extrabold">랭킹</span>
               </Link>
               {isLoggedIn ? (
                 <div className="flex h-10 items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 text-emerald-100">
@@ -227,7 +227,7 @@ export default function PredictionRuntime({
             </div>
           ) : null}
 
-          <div className="mt-4 flex flex-wrap items-center gap-2 sm:flex-nowrap sm:overflow-visible">
+          <div className="mt-4 flex flex-wrap items-center gap-2 justify-between sm:flex-nowrap sm:overflow-visible">
             <div
               className="relative flex shrink-0 overflow-hidden rounded-xl border border-white/20 bg-slate-950/25 p-1"
               data-vqa-overlap="allowed"

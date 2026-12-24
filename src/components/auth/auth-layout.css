@@ -10,63 +10,7 @@
     max(var(--space-16), env(safe-area-inset-right))
     max(var(--space-16), env(safe-area-inset-bottom))
     max(var(--space-16), env(safe-area-inset-left));
-  background:
-    radial-gradient(circle at top left, hsl(var(--primary) / 0.16), transparent 34%),
-    radial-gradient(circle at bottom right, hsl(var(--primary) / 0.1), transparent 30%),
-    linear-gradient(180deg, hsl(var(--background)) 0%, #eef5f0 100%);
-}
-
-.dark .auth-shell {
-  background:
-    radial-gradient(circle at top left, hsl(var(--primary) / 0.18), transparent 30%),
-    radial-gradient(circle at bottom right, hsl(var(--primary) / 0.12), transparent 28%),
-    linear-gradient(180deg, hsl(var(--background)) 0%, #08110d 100%);
-}
-
-.auth-backdrop {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.auth-backdrop-orb {
-  position: absolute;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--action-primary-bg-hover)) 100%);
-  opacity: 0.16;
-}
-
-.auth-backdrop-orb-one {
-  top: -7rem;
-  right: -6rem;
-  width: 28rem;
-  height: 20rem;
-  transform: rotate(-20deg);
-}
-
-.auth-backdrop-orb-two {
-  top: -10rem;
-  left: -11rem;
-  width: 24rem;
-  height: 24rem;
-  transform: rotate(18deg);
-}
-
-.auth-backdrop-orb-three {
-  right: -7rem;
-  bottom: -10rem;
-  width: 26rem;
-  height: 24rem;
-  transform: rotate(24deg);
-}
-
-.auth-backdrop-orb-four {
-  bottom: -9rem;
-  left: -10rem;
-  width: 28rem;
-  height: 20rem;
-  transform: rotate(-18deg);
+  background: linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--surface-subtle)) 100%);
 }
 
 .auth-ground {
@@ -101,24 +45,11 @@
   position: relative;
   overflow: hidden;
   display: flex;
-  min-height: 18rem;
   align-items: center;
   justify-content: center;
-  padding: var(--space-48) var(--space-24);
-  background: linear-gradient(135deg, hsl(var(--primary)) 0%, #3d7e6d 100%);
+  padding: 16px clamp(12px, 5vw, var(--space-48));
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--action-primary-bg-hover)) 100%);
   color: hsl(var(--text-inverse));
-}
-
-.auth-hero-panel::after {
-  content: '';
-  position: absolute;
-  right: -6rem;
-  bottom: -7rem;
-  width: 16rem;
-  height: 16rem;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.12);
-  filter: blur(24px);
 }
 
 .auth-form-panel {
@@ -167,10 +98,7 @@
 }
 
 .auth-home-button {
-  position: absolute;
-  top: var(--space-24);
-  right: var(--space-24);
-  z-index: 2;
+  flex: none;
   min-width: var(--control-height-md);
   background: hsl(var(--surface-raised));
 }
@@ -434,7 +362,6 @@
     height: 6.75rem;
   }
 
-  .auth-hero-panel,
   .auth-form-panel {
     padding: var(--space-48);
   }
@@ -448,12 +375,17 @@
     padding-left: max(16px, env(safe-area-inset-left));
   }
 
-  .oauth-email-confirm-header {
-    padding-top: calc(var(--space-24) + 2.75rem);
-  }
-
   .auth-form-panel {
     padding: clamp(12px, 5vw, 16px);
+  }
+
+  /* 200% 글자에서도 제목이 들어갈 폭을 남기도록 버튼은 44px로 고정한다. */
+  .auth-home-button {
+    width: var(--touch-target-min);
+    min-width: var(--touch-target-min);
+    height: var(--touch-target-min);
+    min-height: var(--touch-target-min);
+    padding: 0;
   }
 
   .auth-action-group > button,
@@ -470,7 +402,7 @@
 
   .auth-hero-panel {
     min-height: 100%;
-    padding-inline: var(--space-48);
+    padding: var(--space-48);
   }
 
   .auth-form-panel {

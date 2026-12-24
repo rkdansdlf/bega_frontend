@@ -12049,6 +12049,28 @@
       "exportName": "LandingMessageSquareIcon"
     },
     {
+      "id": "src/components/icons/LandingIcons.tsx#LandingPauseIcon",
+      "classification": "grouped-gallery",
+      "galleryId": "src/components/icons/LandingIcons.tsx#icon-gallery",
+      "basis": "icon-symbol-or-module",
+      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
+      "owner": "frontend-platform",
+      "testEvidence": "visual-qa icon gallery exact symbol coverage",
+      "renderAccess": "module-export",
+      "exportName": "LandingPauseIcon"
+    },
+    {
+      "id": "src/components/icons/LandingIcons.tsx#LandingPlayIcon",
+      "classification": "grouped-gallery",
+      "galleryId": "src/components/icons/LandingIcons.tsx#icon-gallery",
+      "basis": "icon-symbol-or-module",
+      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
+      "owner": "frontend-platform",
+      "testEvidence": "visual-qa icon gallery exact symbol coverage",
+      "renderAccess": "module-export",
+      "exportName": "LandingPlayIcon"
+    },
+    {
       "id": "src/components/icons/LandingIcons.tsx#LandingPlusIcon",
       "classification": "grouped-gallery",
       "galleryId": "src/components/icons/LandingIcons.tsx#icon-gallery",

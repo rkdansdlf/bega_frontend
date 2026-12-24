@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 
 import { useAuthBootstrapUiState } from '../hooks/useAuthBootstrapUiState';
 import { buildLoginPath } from '../utils/loginRedirect';
+import { MateUsersIcon } from '../components/icons/MateFlowIcons';
 import { Button } from '../components/ui/button';
 
 const MateRuntime = lazy(() => import('../components/mate/Mate'));
@@ -31,13 +32,13 @@ function MateLoggedOutEntry() {
       <Suspense fallback={null}>
         <MateGuestMobileActions />
       </Suspense>
-      <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-4xl items-center px-2 py-10 sm:px-6 lg:px-8">
+      <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-4xl items-start px-2 pb-[calc(var(--mobile-chrome-height)+var(--mobile-chrome-bottom-offset)+env(safe-area-inset-bottom))] pt-4 sm:items-center sm:px-6 lg:px-8 lg:py-10">
         <section
           data-testid="mate-logged-out-entry"
-          className="w-full rounded-xl border border-border bg-card px-2 py-8 text-center shadow-surface sm:px-8 sm:py-10"
+          className="w-full rounded-xl border border-border bg-card px-2 py-6 text-center shadow-surface sm:px-8 sm:py-10"
         >
-          <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-primary/10 text-primary">
-            <span className="text-lg font-black" aria-hidden="true">M</span>
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-xl border border-primary/15 bg-primary/10 text-primary dark:border-primary-light/20 dark:text-primary-light">
+            <MateUsersIcon className="h-7 w-7" aria-hidden="true" />
           </div>
           <h1
             className="text-2xl font-black tracking-tight text-foreground max-sm:break-keep sm:text-3xl"
@@ -51,7 +52,7 @@ function MateLoggedOutEntry() {
           <Suspense fallback={null}>
             <MateGuestSampleList />
           </Suspense>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
             <Button
               data-testid="mate-login-cta"
               size="touchLg"

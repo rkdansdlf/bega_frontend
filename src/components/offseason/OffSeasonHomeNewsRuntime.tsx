@@ -43,7 +43,7 @@ export default function OffSeasonHomeNewsRuntime({
           <div className="rounded-lg bg-primary p-1.5 md:rounded-xl md:p-2">
             <TrendingUpIcon className="h-5 w-5 text-white md:h-6 md:w-6" />
           </div>
-          <h2 className="min-w-0 text-xl font-black text-primary md:text-2xl">{stoveLeagueLabel} 주요 이적 소식</h2>
+          <h2 className="min-w-0 break-keep text-xl font-black text-primary [overflow-wrap:anywhere] md:text-2xl">{stoveLeagueLabel} 주요 이적 소식</h2>
         </div>
 
         {isLoading ? (
