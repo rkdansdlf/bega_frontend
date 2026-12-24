@@ -2,7 +2,7 @@ import { lazy, Suspense, type ReactNode } from 'react';
 
 import { Card } from '../ui/card';
 import type { Ranking } from '../../types/home';
-import { ChevronLeftIcon, ClockIcon } from '../icons/OffseasonIcons';
+import { ChevronDownIcon, ChevronLeftIcon, ClockIcon } from '../icons/OffseasonIcons';
 import { OffseasonPill } from './offseasonUi';
 
 type AwardData = {
@@ -33,6 +33,8 @@ type OffSeasonHomePrimaryRuntimeProps = {
   stoveLeagueLabel?: string;
   statusDateLabel: string;
   movementsCount: number;
+  /** Non-empty categories of the current stove league, led by the overall count. */
+  movementCategoryCounts?: Array<{ label: string; count: number }>;
   bigEvents: OffseasonMovement[];
   awards: AwardData[];
   rankings: Ranking[];
@@ -56,6 +58,7 @@ export default function OffSeasonHomePrimaryRuntime({
   stoveLeagueLabel = '스토브리그',
   statusDateLabel,
   movementsCount,
+  movementCategoryCounts = [],
   bigEvents,
   awards,
   rankings,
@@ -136,34 +139,61 @@ export default function OffSeasonHomePrimaryRuntime({
 
       <section className="relative overflow-hidden rounded-2xl bg-primary shadow-sm">
         <div className="pointer-events-none absolute inset-0 bg-[url('/grid-pattern.svg')] bg-center opacity-20" />
-        <div className="relative z-10 flex flex-col gap-3 px-[16px] py-[16px] sm:px-6 sm:py-6 md:flex-row md:items-end md:justify-between md:gap-6 md:px-8">
+        <div className="relative z-10 grid gap-5 px-[16px] py-[16px] sm:px-6 sm:py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] md:items-center md:gap-8 md:px-8 md:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
           <div className="min-w-0">
             <OffseasonPill className="mb-3 border border-white/20 bg-white/10 px-3 py-0.5 text-13 font-semibold text-amber-100">{stoveLeagueLabel}</OffseasonPill>
-            <h1 className="mb-1 break-keep text-xl font-extrabold text-white [overflow-wrap:anywhere] sm:text-2xl md:text-3xl">스토브리그 하이라이트</h1>
-            <p className="break-keep text-body text-white/90 [overflow-wrap:anywhere] md:text-base">FA 계약과 트레이드 등 비시즌 주요 소식</p>
+            <h1 className="mb-2 break-keep text-2xl font-extrabold leading-tight text-white [overflow-wrap:anywhere] md:text-3xl lg:text-4xl">스토브리그 하이라이트</h1>
+            <p className="break-keep text-body text-white/90 [overflow-wrap:anywhere]">FA 계약과 트레이드 등 비시즌 주요 소식</p>
+            {movementsCount > 0 && movementCategoryCounts.length > 0 ? (
+              <ul
+                aria-label="이번 스토브리그 이적 분류별 건수"
+                className="mt-4 flex flex-wrap gap-2 md:mt-5"
+                data-testid="offseason-home-category-counts"
+              >
+                {movementCategoryCounts.map(({ label, count }) => (
+                  <li
+                    key={label}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3 py-1 text-13 font-medium text-white/90"
+                  >
+                    {label}
+                    <span className="font-extrabold tabular-nums text-white">{count}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
-          <p className="min-w-0 break-words text-13 font-medium text-white/85 [overflow-wrap:anywhere] md:shrink-0">
-            {statusDateLabel} 기준
-          </p>
-        </div>
-      </section>
 
-      <Card className="flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border border-border bg-card px-4 py-3 shadow-sm sm:px-6 sm:py-4 md:px-8">
-        <div className="flex min-w-0 flex-1 basis-[180px] items-center gap-3">
-          <ClockIcon className="h-5 w-5 shrink-0 text-primary dark:text-primary-light" aria-hidden="true" />
-          <div className="min-w-0">
-            <h2 className="break-keep text-body font-bold text-foreground [overflow-wrap:anywhere] md:text-base">
-              {openingTitle}
-            </h2>
-            <p className="break-keep text-13 text-muted-foreground [overflow-wrap:anywhere] md:text-body">
+          <div
+            className="min-w-0 rounded-xl border border-white/20 bg-white/10 px-4 pt-4 sm:px-5"
+            data-testid="offseason-home-opening-status"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+              <h2 className="flex min-w-0 items-center gap-1.5 break-keep text-caption font-semibold text-white [overflow-wrap:anywhere]">
+                <ClockIcon className="h-4 w-4 shrink-0 text-amber-100" aria-hidden="true" />
+                {openingTitle}
+              </h2>
+              <p className="min-w-0 break-words text-12 font-medium text-white/85 [overflow-wrap:anywhere]">
+                {statusDateLabel} 기준
+              </p>
+            </div>
+            <p className="mt-2 break-keep text-3xl font-extrabold leading-tight tabular-nums text-white [overflow-wrap:anywhere]">
+              {openingValue}
+            </p>
+            <p className="mt-1 break-keep text-13 text-white/85 [overflow-wrap:anywhere]">
               {openingCaption}
             </p>
+            <button
+              type="button"
+              onClick={onNavigateList}
+              className="mt-3 flex min-h-12 w-full items-center justify-between gap-2 border-t border-white/20 text-left text-caption font-bold text-white underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              data-testid="offseason-home-hero-list-link"
+            >
+              <span className="min-w-0 break-keep">전체 이적 현황 보기</span>
+              <ChevronDownIcon className="h-4 w-4 shrink-0 -rotate-90" />
+            </button>
           </div>
         </div>
-        <p className="min-w-0 break-keep text-lg font-extrabold tabular-nums text-primary [overflow-wrap:anywhere] dark:text-primary-light md:text-2xl">
-          {openingValue}
-        </p>
-      </Card>
+      </section>
 
       <Suspense fallback={newsFallback}>
         <OffSeasonHomeNewsRuntime

@@ -16,11 +16,13 @@ test('mate public entry uses semantic surfaces and the shared control radius', a
   assert.match(page, /bg-card/);
   assert.match(page, /border-border/);
   assert.match(page, /text-muted-foreground/);
-  assert.match(page, /variant="brand"/);
-  assert.match(page, /variant="brandOutline"/);
+  // One primary CTA; the home shortcut stays a text link so the two never compete.
+  assert.equal((page.match(/<Button\b/g) ?? []).length, 1);
+  assert.match(page, /data-testid="mate-login-cta"/);
+  assert.match(page, /underline-offset-4[^"]*"\s*>\s*홈에서 경기 보기/);
   assert.doesNotMatch(page, /rounded-full/);
-  assert.match(samples, /rounded-xl/);
-  assert.match(samples, /bg-muted\/50/);
+  assert.match(samples, /rounded-2xl border border-border\/80 bg-card/);
+  assert.match(samples, /미리보기 예시/);
   assert.match(samples, /text-foreground/);
   assert.match(samples, /text-muted-foreground/);
 });

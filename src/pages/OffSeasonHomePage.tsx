@@ -23,8 +23,8 @@ const offseasonHomeFallback = (
         <div className="h-5 w-36 rounded-full bg-white/20" />
         <div className="mt-3 h-8 max-w-md rounded-2xl bg-white/15" />
         <div className="mt-3 h-6 max-w-sm rounded-xl bg-white/10" />
+        <div className="mt-5 h-36 rounded-xl bg-white/10" />
       </div>
-      <div className="h-20 rounded-2xl border border-border bg-card" />
       <div className="grid gap-4 md:grid-cols-2">
         {[0, 1].map((index) => (
           <div

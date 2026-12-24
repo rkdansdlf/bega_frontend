@@ -8,6 +8,8 @@ import { fetchRankingSnapshot } from '../../api/rankings';
 import { useCurrentTime } from '../../hooks/useCurrentTime';
 import { isManualBaseballDataRequiredCode } from '../../utils/errorUtils';
 import { formatOpeningDateLabel, resolveOffseasonSeasonContext } from '../../utils/offseasonSeason';
+import { SECTION_FILTER_OPTIONS } from './offseasonListTypes';
+import { matchesSectionFilter } from './offseasonListUtils';
 import type { Ranking } from '../../types/home';
 
 export interface AwardData {
@@ -103,7 +105,7 @@ const formatRemarks = (text: string) => {
     <span>
       {parts.map((part, i) => {
         if (part.match(/(\d+(?:,\d+)*)\s*(?:억|만\s*원|만\s*달러|달러)/)) {
-          return <span key={i} className="font-bold text-primary">{part}</span>;
+          return <span key={i} className="font-bold text-primary dark:text-primary-light">{part}</span>;
         }
         return part;
       })}
@@ -138,13 +140,32 @@ export default function OffSeasonHome(props: OffSeasonHomeProps = {}) {
   const isLargeScreen = visualQaStateOverride?.isLargeScreen ?? queriedIsLargeScreen;
   const { movements, awards, rankings, manualDataRequired } = data ?? defaultOffseasonHomeData;
 
-  const statusDateLabel = useMemo(() => currentTime.toLocaleDateString(), [currentTime]);
+  const statusDateLabel = useMemo(
+    () => currentTime.toLocaleDateString('ko-KR', {
+      timeZone: 'Asia/Seoul',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    }),
+    [currentTime],
+  );
 
   // The movements API returns every offseason; keep only the current stove league here.
   const { stoveLeagueStartDate } = seasonContext;
   const recentMovements = useMemo(
     () => movements.filter((m) => m.date >= stoveLeagueStartDate),
     [movements, stoveLeagueStartDate],
+  );
+
+  // Hero summary chips: same categories as the list filters, empty categories left out.
+  const movementCategoryCounts = useMemo(
+    () => SECTION_FILTER_OPTIONS
+      .map(({ value, label }) => ({
+        label,
+        count: recentMovements.filter((m) => matchesSectionFilter(m.section, value)).length,
+      }))
+      .filter(({ count }) => count > 0),
+    [recentMovements],
   );
 
   // Filter Big Events (Top 4)
@@ -158,8 +179,7 @@ export default function OffSeasonHome(props: OffSeasonHomeProps = {}) {
   const primaryFallback = (
     <div className="min-h-screen space-y-6 bg-gray-50 px-4 py-6 transition-colors sm:px-6 md:px-6 md:py-8 dark:bg-background">
       <div className="h-11 w-48 animate-pulse rounded-lg bg-white ring-1 ring-black/5 dark:bg-card dark:ring-white/10" />
-      <div className="h-40 animate-pulse rounded-2xl bg-primary/20" />
-      <div className="h-20 animate-pulse rounded-2xl bg-white ring-1 ring-black/5 dark:bg-card dark:ring-white/10" />
+      <div className="h-80 animate-pulse rounded-2xl bg-primary/20 md:h-60" />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {[0, 1].map((index) => (
           <div
@@ -183,6 +203,7 @@ export default function OffSeasonHome(props: OffSeasonHomeProps = {}) {
           stoveLeagueLabel={seasonContext.stoveLeagueLabel}
           statusDateLabel={statusDateLabel}
           movementsCount={movements.length}
+          movementCategoryCounts={movementCategoryCounts}
           bigEvents={bigEvents}
           awards={awards}
           rankings={rankings}

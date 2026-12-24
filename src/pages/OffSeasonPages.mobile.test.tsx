@@ -403,3 +403,36 @@ test('offseason pills wrap long labels instead of covering adjacent mobile conte
     assert.match(html, /\[overflow-wrap:anywhere\]/);
   }
 });
+
+test('offseason hero summarises non-empty categories and hides them without movements', () => {
+  const heroProps = {
+    isLoading: false,
+    daysUntilOpening: 94,
+    upcomingSeasonYear: 2027,
+    statusDateLabel: '2026년 12월 24일',
+    bigEvents: [],
+    awards: [],
+    rankings: [visualQaRanking],
+    isLargeScreen: false,
+    getTeamName: (team: string) => team,
+    formatRemarks: (remarks: string) => remarks,
+    onNavigateHome: () => {},
+    onNavigateList: () => {},
+  };
+  const movementCategoryCounts = [
+    { label: '전체', count: 3 },
+    { label: 'FA', count: 2 },
+  ];
+  const Hero = OffSeasonHomePrimaryRuntime as ComponentType<Record<string, unknown>>;
+  const populatedHtml = renderAt(Hero, { ...heroProps, movementsCount: 3, movementCategoryCounts });
+  const emptyHtml = renderAt(Hero, { ...heroProps, movementsCount: 0, movementCategoryCounts });
+
+  assert.match(populatedHtml, /data-testid="offseason-home-category-counts"/);
+  assert.match(populatedHtml, /전체<span[^>]*>3<\/span>/);
+  assert.match(populatedHtml, /FA<span[^>]*>2<\/span>/);
+  assert.match(populatedHtml, /D-94/);
+  assert.match(populatedHtml, /2026년 12월 24일 기준/);
+  assert.match(populatedHtml, /data-testid="offseason-home-hero-list-link"/);
+  assert.equal((populatedHtml.match(/<h1\b/g) ?? []).length, 1);
+  assert.doesNotMatch(emptyHtml, /offseason-home-category-counts/);
+});
