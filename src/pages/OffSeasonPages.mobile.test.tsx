@@ -287,7 +287,7 @@ test('offseason home keeps navigation, badges, awards, and long copy inside 320p
     },
   );
   assert.match(newsHtml, /data-testid="offseason-home-news-runtime"/);
-  assert.match(newsHtml, /data-testid="offseason-home-list-link"/);
+  assert.match(newsHtml, /data-testid="offseason-home-news-footer-list-link"/);
   assert.match(newsHtml, /min-h-11/);
   assert.match(newsHtml, /\[overflow-wrap:anywhere\]/);
 
@@ -432,7 +432,7 @@ test('offseason hero summarises non-empty categories and hides them without move
   assert.match(populatedHtml, /FA<span[^>]*>2<\/span>/);
   assert.match(populatedHtml, /D-94/);
   assert.match(populatedHtml, /2026년 12월 24일 기준/);
-  assert.match(populatedHtml, /data-testid="offseason-home-hero-list-link"/);
+  assert.match(populatedHtml, /data-testid="offseason-home-list-link"/);
   assert.equal((populatedHtml.match(/<h1\b/g) ?? []).length, 1);
   assert.doesNotMatch(emptyHtml, /offseason-home-category-counts/);
 });

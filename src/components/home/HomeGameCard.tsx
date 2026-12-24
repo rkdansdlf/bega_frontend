@@ -435,12 +435,12 @@ function ScoreboardRow({
     ? 'border-l-primary bg-primary/[0.06] dark:border-l-emerald-300 dark:bg-emerald-300/10'
     : 'border-l-transparent bg-slate-50 dark:bg-white/[0.03]';
   const nameClass = isLoser
-    ? 'font-semibold text-slate-500 dark:text-slate-400'
+    ? 'font-semibold text-slate-600 dark:text-slate-400'
     : 'font-black text-gray-950 dark:text-white';
   const scoreClass = isWinner
     ? 'font-black text-primary dark:text-emerald-300'
     : isLoser
-      ? 'font-semibold text-slate-500 dark:text-slate-400'
+      ? 'font-semibold text-slate-600 dark:text-slate-400'
       : 'font-black text-gray-950 dark:text-white';
 
   return (
@@ -450,7 +450,7 @@ function ScoreboardRow({
         <HomeDeferredTeamLogo team={team} label={name} size={36} className={`h-9 w-9 shrink-0 ${isLoser ? 'opacity-60 grayscale' : ''}`} shouldMount={shouldMountTeamLogo} />
         <div className="min-w-[min(100%,4rem)] flex-1">
           <p className={`break-words text-15 leading-tight ${nameClass}`}>{name}</p>
-          <p className={`mt-0.5 text-12 font-medium ${isLoser ? 'text-slate-500 dark:text-slate-400' : 'text-gray-600 dark:text-gray-300'}`}>{side}</p>
+          <p className={`mt-0.5 text-12 font-medium ${isLoser ? 'text-slate-600 dark:text-slate-400' : 'text-gray-600 dark:text-gray-300'}`}>{side}</p>
         </div>
       </div>
       {score !== undefined ? (

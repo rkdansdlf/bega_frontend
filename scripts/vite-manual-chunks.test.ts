@@ -650,7 +650,7 @@ test('defers home secondary panels with a real post-card delay before idle work'
   assert.equal(homeRuntimeSource.includes('onNavigate'), false);
   assert.equal(homeSource.includes('onNavigate'), false);
   assert.equal(homeTypesSource.includes('HomeProps'), false);
-  assert.ok(homeDeferredSurfacesSource.includes('const [shouldMountWelcomeGuide, setShouldMountWelcomeGuide] = useState(false);'));
+  assert.ok(homeDeferredSurfacesSource.includes('const [shouldMountWelcomeGuide] = useState(shouldShowWelcomeGuide);'));
   assert.ok(homeDeferredSurfacesSource.includes("localStorage.getItem('bega_dont_show_guide')"));
   assert.ok(homeDeferredSurfacesSource.includes('document.body.style.overflow'));
   assert.ok(homeDeferredSurfacesSource.includes("event.key === 'Escape'"));

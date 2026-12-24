@@ -230,11 +230,15 @@ describe('Home secondary panels responsive layout', () => {
             const dateChangeRect = dateChange!.getBoundingClientRect();
             const panelRect = matchPanel!.getBoundingClientRect();
             const firstViewportBottom = doc.documentElement.clientHeight;
-            // Desktop places both controls on one row, so the date may sit left of the tabs instead of above.
-            expect(
-              dateRect.bottom <= tabsRect.top || dateRect.right <= tabsRect.left,
-              'date navigation precedes season tabs visually',
-            ).to.eq(true);
+            if (width >= 1280) {
+              // Desktop places both controls on one row, so the date may sit left of the tabs instead of above.
+              expect(
+                dateRect.top < tabsRect.top || dateRect.right <= tabsRect.left,
+                'date navigation sits above or left of the season tabs',
+              ).to.eq(true);
+            } else {
+              expect(dateRect.top, 'date navigation precedes season tabs visually').to.be.lessThan(tabsRect.top);
+            }
             expect(
               dateControl!.compareDocumentPosition(tablist!) & doc.defaultView!.Node.DOCUMENT_POSITION_FOLLOWING,
               'date navigation precedes season tabs in keyboard order',

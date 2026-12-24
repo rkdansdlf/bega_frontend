@@ -77,11 +77,11 @@ export default function OffSeasonHomeNewsRuntime({
             ))}
           </div>
         ) : bigEvents.length === 0 ? (
-          <Card className="flex-row items-center gap-4 rounded-2xl border-border/80 p-4 shadow-sm sm:p-5">
+          <Card className="flex-col items-start gap-3 rounded-2xl border-border/80 p-4 shadow-sm sm:flex-row sm:items-center sm:gap-4 sm:p-5">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground">
               <TrendingUpIcon className="h-5 w-5" />
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 w-full break-words [overflow-wrap:anywhere]">
               <p className="break-keep font-semibold text-foreground">아직 등록된 주요 이적 소식이 없습니다.</p>
               <p className="mt-0.5 break-keep text-caption text-muted-foreground">새로운 소식이 등록되면 여기에 표시됩니다.</p>
             </div>
@@ -134,7 +134,7 @@ export default function OffSeasonHomeNewsRuntime({
           // same specificity as the base's `whitespace-nowrap`, so the winner is
           // decided by Tailwind's output order, not by class-attribute order.
           className="h-auto min-h-11 max-w-full break-words !whitespace-normal rounded-lg border border-border bg-white px-6 py-4 text-base font-bold text-primary shadow-sm [overflow-wrap:anywhere] transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary sm:px-8 dark:bg-card dark:text-primary-light"
-          data-testid="offseason-home-list-link"
+          data-testid="offseason-home-news-footer-list-link"
         >
           전체 이적 현황 보러가기 ({movementsCount}건)
           <ChevronDownIcon className="ml-2 h-5 w-5 -rotate-90" />

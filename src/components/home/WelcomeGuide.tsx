@@ -47,6 +47,12 @@ const renderActionIcon = (icon: typeof ENTRY_ACTIONS[number]['icon']) => {
   );
 };
 
+const isFirstVisit = () => (
+  typeof window !== 'undefined'
+  && !localStorage.getItem('bega_dont_show_guide')
+  && !localStorage.getItem('bega_has_visited')
+);
+
 interface WelcomeGuideProps {
   logoSrc?: string;
 }
@@ -58,21 +64,16 @@ export default function WelcomeGuide({ logoSrc = baseballLogo }: WelcomeGuidePro
       setShowWelcome: state.setShowWelcome,
     })),
   );
-  const [isReady, setIsReady] = useState(false);
+  // Decided on the first render: a later mount would push the panels below it down.
+  const [isReady, setIsReady] = useState(isFirstVisit);
   const [imageError, setImageError] = useState(false);
   const titleId = useId();
   const descriptionId = useId();
 
   useEffect(() => {
-    const dontShowAgain = localStorage.getItem('bega_dont_show_guide');
-    const hasVisited = localStorage.getItem('bega_has_visited');
-
-    if (dontShowAgain || hasVisited) {
+    if (!isFirstVisit()) {
       setShowWelcome(false);
-      return;
     }
-
-    setIsReady(true);
   }, [setShowWelcome]);
 
   const handleClose = useCallback(() => {

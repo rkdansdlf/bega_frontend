@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react';
 
 import type { OAuthEmailChallengeStatusDto } from '../../api/authPublic';
 import type { OAuthEmailChallengeReason } from '../../utils/oauthEmailChallenge';
-import { sanitizeLoginText, validateLoginField } from '../../utils/validation';
+import { validateLoginField } from '../../utils/loginValidation';
+import { sanitizeLoginText } from '../../utils/validation';
 import { MailIcon } from '../icons/AuthFlowIcons';
 import {
   AuthActionGroup,

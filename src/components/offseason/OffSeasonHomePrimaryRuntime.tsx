@@ -137,13 +137,13 @@ export default function OffSeasonHomePrimaryRuntime({
         <span className="min-w-0 break-keep">메인페이지로 돌아가기</span>
       </button>
 
-      <section className="relative overflow-hidden rounded-2xl bg-primary shadow-sm">
+      <section className="relative overflow-hidden rounded-2xl bg-primary shadow-sm dark:bg-[#133329]">
         <div className="pointer-events-none absolute inset-0 bg-[url('/grid-pattern.svg')] bg-center opacity-20" />
         <div className="relative z-10 grid gap-5 px-[16px] py-[16px] sm:px-6 sm:py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] md:items-center md:gap-8 md:px-8 md:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
           <div className="min-w-0">
-            <OffseasonPill className="mb-3 border border-white/20 bg-white/10 px-2 py-0.5 text-13 font-semibold text-white">{stoveLeagueLabel}</OffseasonPill>
+            <OffseasonPill className="mb-3 border border-white/20 bg-black/10 px-2 py-0.5 text-13 font-semibold text-white dark:bg-black/25">{stoveLeagueLabel}</OffseasonPill>
             <h1 className="mb-2 break-keep text-2xl font-extrabold leading-tight text-white [overflow-wrap:anywhere] md:text-3xl lg:text-4xl">스토브리그 하이라이트</h1>
-            <p className="break-keep text-body text-white/90 [overflow-wrap:anywhere]">FA 계약과 트레이드 등 비시즌 주요 소식</p>
+            <p className="break-keep text-body text-white/95 [overflow-wrap:anywhere]">FA 계약과 트레이드 등 비시즌 주요 소식</p>
             {movementsCount > 0 && movementCategoryCounts.length > 0 ? (
               <ul
                 aria-label="이번 스토브리그 이적 분류별 건수"
@@ -153,7 +153,7 @@ export default function OffSeasonHomePrimaryRuntime({
                 {movementCategoryCounts.map(({ label, count }) => (
                   <li
                     key={label}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-white/10 px-2.5 py-1 text-13 font-medium text-white/90"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-black/10 px-2.5 py-1 text-13 font-medium text-white dark:bg-black/25"
                   >
                     {label}
                     <span className="font-extrabold tabular-nums text-white">{count}</span>
@@ -164,7 +164,7 @@ export default function OffSeasonHomePrimaryRuntime({
           </div>
 
           <div
-            className="min-w-0 rounded-xl border border-white/20 bg-white/10 px-4 pt-4 sm:px-5"
+            className="min-w-0 rounded-xl border border-white/20 bg-black/10 px-4 pt-4 sm:px-5 dark:bg-black/25"
             data-testid="offseason-home-opening-status"
           >
             <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
@@ -172,21 +172,21 @@ export default function OffSeasonHomePrimaryRuntime({
                 <ClockIcon className="h-4 w-4 shrink-0 text-amber-100" aria-hidden="true" />
                 {openingTitle}
               </h2>
-              <p className="min-w-0 break-words text-12 font-medium text-white/85 [overflow-wrap:anywhere]">
+              <p className="min-w-0 break-words text-12 font-medium text-white/95 [overflow-wrap:anywhere]">
                 {statusDateLabel} 기준
               </p>
             </div>
             <p className="mt-2 break-keep text-3xl font-extrabold leading-tight tabular-nums text-white [overflow-wrap:anywhere]">
               {openingValue}
             </p>
-            <p className="mt-1 break-keep text-13 text-white/85 [overflow-wrap:anywhere]">
+            <p className="mt-1 break-keep text-13 text-white/95 [overflow-wrap:anywhere]">
               {openingCaption}
             </p>
             <button
               type="button"
               onClick={onNavigateList}
               className="mt-3 flex min-h-12 w-full items-center justify-between gap-2 border-t border-white/20 text-left text-caption font-bold text-white underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              data-testid="offseason-home-hero-list-link"
+              data-testid="offseason-home-list-link"
             >
               <span className="min-w-0 break-keep">전체 이적 현황 보기</span>
               <ChevronDownIcon className="h-4 w-4 shrink-0 -rotate-90" />
