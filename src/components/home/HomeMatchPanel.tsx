@@ -53,8 +53,10 @@ const HOME_MATCH_PANEL_COPY: Record<LeagueTab, HomeBoardCopy> = {
   },
 };
 
-const BOARD_SHELL_CLASS = 'rounded-3xl border border-primary/20 bg-white p-4 shadow-home-board ring-1 ring-primary/10 dark:border-primary/25 dark:bg-card md:p-5';
-const BOARD_GRID_CLASS = 'grid grid-cols-1 items-stretch gap-2.5';
+const BOARD_SHELL_CLASS = 'rounded-3xl border border-primary/20 bg-white p-3 shadow-home-board ring-1 ring-primary/10 dark:border-primary/25 dark:bg-card sm:p-4';
+const BOARD_GRID_CLASS = 'grid grid-cols-1 items-stretch gap-2.5 lg:grid-cols-2';
+// An unpaired last card spans the row, so odd counts and single games leave no empty cell.
+const isUnpairedLastCard = (index: number, count: number) => count % 2 === 1 && index === count - 1;
 const MATCH_PRIORITY_REGION_PROPS = {
   'aria-label': '오늘 경기 중심 영역',
   'data-priority': 'primary',
@@ -71,12 +73,12 @@ function HomeScheduleBoardHeader({
   detailLabel?: string;
 }) {
   return (
-    <div className="mb-4 flex flex-col gap-3 border-b border-gray-100 pb-4 dark:border-white/8 sm:flex-row sm:items-end sm:justify-between">
-      <div className="min-w-0">
+    <div className="mb-3 flex flex-col gap-2 border-b border-gray-100 pb-3 dark:border-white/8 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0 sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-3">
         <h3 className="truncate text-20 font-black tracking-tight text-gray-950 dark:text-white sm:text-2xl">
           {copy.title}
         </h3>
-        <p className="mt-1 text-caption font-bold leading-relaxed text-gray-500 dark:text-white sm:text-15">
+        <p className="mt-0.5 text-caption font-bold leading-relaxed text-gray-500 dark:text-white sm:text-15">
           {copy.description}
         </p>
       </div>
@@ -177,13 +179,14 @@ function HomeScheduleGameList({
       {games.map((game, index) => (
         <div
           key={`${game.gameId}-${keySuffix}${index}`}
-          className="h-full"
+          className={`h-full ${isUnpairedLastCard(index, games.length) ? 'lg:col-span-2' : ''}`}
           data-testid="home-game-card"
           data-game-id={game.gameId}
         >
           <HomeGameCard
             game={game}
             shouldMountTeamLogo={shouldMountTeamLogos}
+            isFullRow={isUnpairedLastCard(index, games.length)}
             onSelectPrediction={() => onSelectPrediction(game)}
           />
         </div>

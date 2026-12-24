@@ -118,10 +118,10 @@ function HomeMatchPanelSuspenseFallback({
 }: HomeMatchPanelSuspenseFallbackProps) {
     return (
         <div
-            className="rounded-2xl border border-gray-100 dark:border-white/15 bg-white/70 dark:bg-card/45 p-4 md:p-5 shadow-sm"
+            className="rounded-2xl border border-gray-100 dark:border-white/15 bg-white/70 dark:bg-card/45 p-3 sm:p-4 shadow-sm"
             style={matchSectionMinHeightStyle}
         >
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 min-h-0 items-stretch">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 min-h-0 items-stretch">
                 {Array.from({ length: loadingMatchCardCount }, (_, i) => (
                     <HomeMatchPanelFallbackCard key={`fallback-card-${i}`} />
                 ))}
@@ -161,8 +161,8 @@ const scheduleHomeLoadTelemetry = (payload: {
     setWindowTimeout(loadTelemetry, 0);
 };
 
-const GAME_CARD_MIN_HEIGHT = 'min-h-[240px]';
-const GAME_CARD_MIN_HEIGHT_PX = 240;
+const GAME_CARD_MIN_HEIGHT = 'min-h-44';
+const GAME_CARD_MIN_HEIGHT_PX = 176;
 const MIN_LOADING_CARD_COUNT = 5;
 const LOADING_CARD_COUNT_MAX = MIN_LOADING_CARD_COUNT;
 const HOME_BOOTSTRAP_SOFT_FALLBACK_DELAY_MS = 6000;
@@ -1269,7 +1269,9 @@ export default function HomeRuntime() {
     const mobileHeight = (mobileRows * activeCardHeight) + ((mobileRows - 1) * 12);
     const desktopHeight = (desktopRows * activeCardHeight) + ((desktopRows - 1) * 12);
     const calculatedMatchSectionMinHeight = Math.max(Math.max(mobileHeight, desktopHeight) + 24, 100);
-    const matchSectionMinHeightStyle = { minHeight: `${calculatedMatchSectionMinHeight}px` };
+    // Reserve space only while loading; afterwards it would leave a blank band under short lists.
+    const isMatchSectionLoading = isLoading || (activeTabIsScheduled && isScheduledLoading);
+    const matchSectionMinHeightStyle = { minHeight: isMatchSectionLoading ? `${calculatedMatchSectionMinHeight}px` : '0px' };
 
     useEffect(() => {
         const shouldSwitch = shouldAutoSwitchToScheduled({
@@ -1298,9 +1300,9 @@ export default function HomeRuntime() {
 
     return (
         <div className="min-h-screen overflow-x-clip bg-gray-50 dark:bg-background transition-colors duration-300 pb-[var(--mobile-content-safe-bottom)] lg:pb-20">
-            <div className="max-w-7xl mx-auto px-[16px] py-[12px] sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+            <div className="max-w-7xl mx-auto px-[16px] py-[12px] sm:px-6 sm:py-4 lg:px-8">
               <HomePullToRefresh
-                contentClassName="space-y-3 sm:space-y-5"
+                contentClassName="space-y-3"
                 lastRefreshedLabel={lastRefreshedAt ? lastRefreshedAt.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }) : null}
                 onRefresh={() => refreshHomeSilently(selectedDate)}
               >
@@ -1312,7 +1314,7 @@ export default function HomeRuntime() {
                         onRetry={() => void loadHomeBootstrap(selectedDate, true)}
                     />
                 )}
-                <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-[16px] sm:gap-4 border-b border-border/70 pb-3 sm:pb-6 animate-in fade-in slide-in-from-bottom-2 duration-700">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-2 sm:gap-4 border-b border-border/70 pb-3 animate-in fade-in slide-in-from-bottom-2 duration-700">
                     <div>
                         <div className="flex items-center gap-3">
                             <span className="h-9 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
@@ -1322,7 +1324,7 @@ export default function HomeRuntime() {
                                 </h1>
                             </div>
                         </div>
-                        <p className="mt-2 pl-[18px] font-medium text-muted-foreground break-keep [overflow-wrap:anywhere]">
+                        <p className="mt-1 pl-[18px] font-medium text-muted-foreground break-keep [overflow-wrap:anywhere]">
                             {selectedDate.getFullYear()} 시즌 경기 일정 및 순위
                         </p>
                     </div>
@@ -1351,12 +1353,12 @@ export default function HomeRuntime() {
                     </div>
                 </div>
 
-                <div className="flex flex-col gap-6 sm:gap-8">
+                <div className="flex flex-col gap-2.5 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between">
                     {/* The date control comes before the league tabs: at 320px with 200% text the tabs
                         stack one per row and pushed "날짜 변경" under the fixed mobile dock on the first
-                        screen. The tabs now sit directly above the panel they control. */}
-                    <div className="flex flex-col items-stretch gap-3 rounded-2xl border border-border bg-card px-[min(1rem,16px)] py-[min(1rem,16px)] shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-700 delay-100 sm:flex-row sm:items-center sm:justify-center sm:px-6 md:mx-auto md:w-fit">
-                        <div className="flex items-center justify-center gap-[min(1rem,12px)] sm:gap-6">
+                        screen. On desktop both share one row and wrap when large text needs the room. */}
+                    <div className="flex flex-col items-stretch rounded-xl border border-border bg-card px-[min(1rem,16px)] py-1 shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-700 delay-100 sm:flex-row sm:items-center sm:justify-center sm:px-1">
+                        <div className="flex items-center justify-center gap-[min(1rem,12px)] sm:gap-2">
                             <button
                                 type="button"
                                 data-testid="home-date-prev"
@@ -1368,8 +1370,8 @@ export default function HomeRuntime() {
                                 <span className={HOME_CSS_CHEVRON_LEFT_CLASS} aria-hidden="true" />
                             </button>
 
-                            <div className="flex min-w-0 max-w-full flex-col items-center">
-                                <h2 className="mb-1 max-w-full text-center break-words break-keep text-[length:min(1.25rem,30px)] font-extrabold leading-none tracking-tight text-foreground">
+                            <div className="flex min-w-0 max-w-full flex-col items-center pt-1.5 sm:flex-row sm:flex-wrap sm:justify-center sm:pt-0">
+                                <h2 className="max-w-full text-center break-words break-keep text-[length:min(1.25rem,30px)] font-extrabold leading-none tracking-tight text-foreground">
                                     {formatHomeDate(displayedHomeDate).split(' ').map((part, index) => (
                                         <Fragment key={index}>
                                             {index > 0 ? ' ' : null}
@@ -1401,7 +1403,7 @@ export default function HomeRuntime() {
                             </button>
                         </div>
                     </div>
-                    <div className="flex justify-center">
+                    <div className="flex justify-center lg:w-full lg:max-w-xl">
                         <div
                             role="tablist"
                             aria-label="경기 구분 선택"
@@ -1433,7 +1435,7 @@ export default function HomeRuntime() {
                     </div>
                 </div>
 
-                <div className="mt-3">
+                <div className="pb-4">
                     <div
                         id={`home-tabpanel-${activeLeagueTab}`}
                         role="tabpanel"

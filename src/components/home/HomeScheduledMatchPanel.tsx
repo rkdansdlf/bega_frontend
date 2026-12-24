@@ -29,8 +29,10 @@ const HOME_SCHEDULED_PANEL_COPY = {
   title: '다가오는 경기',
   description: '예정 경기와 일정 변동을 날짜별로 확인하세요.',
 };
-const BOARD_SHELL_CLASS = 'rounded-3xl border border-primary/20 bg-white p-4 shadow-home-board ring-1 ring-primary/10 dark:border-primary/25 dark:bg-card md:p-5';
-const BOARD_GRID_CLASS = 'grid grid-cols-1 items-stretch gap-2.5';
+const BOARD_SHELL_CLASS = 'rounded-3xl border border-primary/20 bg-white p-3 shadow-home-board ring-1 ring-primary/10 dark:border-primary/25 dark:bg-card sm:p-4';
+const BOARD_GRID_CLASS = 'grid grid-cols-1 items-stretch gap-2.5 lg:grid-cols-2';
+// An unpaired last card spans the row, so odd counts and single games leave no empty cell.
+const isUnpairedLastCard = (index: number, count: number) => count % 2 === 1 && index === count - 1;
 const HOME_SCHEDULED_RETRY_BUTTON_CLASS = 'inline-flex h-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-xl border bg-background px-4 text-15 font-semibold text-foreground transition-all outline-none hover:bg-accent hover:text-accent-foreground focus-visible:border-ring focus-visible:ring focus-visible:ring-ring/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 dark:border-input dark:bg-input/30 dark:hover:bg-input/50 mt-3 border-primary/30 font-bold text-primary hover:bg-primary/5';
 const HOME_SCHEDULED_ERROR_PANEL_CLASS = 'flex flex-col items-center justify-center py-16 text-center bg-white dark:bg-card rounded-2xl border border-border shadow-sm';
 const HOME_SCHEDULED_ERROR_ICON_FRAME_CLASS = 'mb-4';
@@ -53,12 +55,12 @@ function HomeScheduledBoardHeader({
   detailLabel?: string;
 }) {
   return (
-    <div className="mb-4 flex flex-col gap-3 border-b border-gray-100 pb-4 dark:border-white/8 sm:flex-row sm:items-end sm:justify-between">
-      <div className="min-w-0">
+    <div className="mb-3 flex flex-col gap-2 border-b border-gray-100 pb-3 dark:border-white/8 sm:flex-row sm:items-center sm:justify-between">
+      <div className="min-w-0 sm:flex sm:flex-wrap sm:items-baseline sm:gap-x-3">
         <h3 className="truncate text-20 font-black tracking-tight text-gray-950 dark:text-white sm:text-2xl">
           {HOME_SCHEDULED_PANEL_COPY.title}
         </h3>
-        <p className="mt-1 text-caption font-bold leading-relaxed text-gray-500 dark:text-white sm:text-15">
+        <p className="mt-0.5 text-caption font-bold leading-relaxed text-gray-500 dark:text-white sm:text-15">
           {HOME_SCHEDULED_PANEL_COPY.description}
         </p>
       </div>
@@ -140,19 +142,6 @@ function HomeScheduledErrorState({
   );
 }
 
-function HomeScheduledListHeader() {
-  return (
-    <div className="hidden px-3 pb-1 text-11 font-black text-gray-500 dark:text-white lg:grid lg:grid-cols-home-game-card lg:gap-4">
-      <span>시간</span>
-      <span>원정</span>
-      <span className="text-center">경기</span>
-      <span className="text-right">홈</span>
-      <span>구장</span>
-      <span className="text-right">상태</span>
-    </div>
-  );
-}
-
 function HomeScheduledGameList({
   games,
   sourceDate,
@@ -169,13 +158,14 @@ function HomeScheduledGameList({
       {games.map((game, index) => (
         <div
           key={`${game.gameId}-${sourceDate}-${index}`}
-          className="h-full"
+          className={`h-full ${isUnpairedLastCard(index, games.length) ? 'lg:col-span-2' : ''}`}
           data-testid="home-game-card"
           data-game-id={game.gameId}
         >
           <HomeGameCard
             game={game}
             shouldMountTeamLogo={shouldMountTeamLogos}
+            isFullRow={isUnpairedLastCard(index, games.length)}
             onSelectPrediction={() => onSelectPrediction(game)}
           />
         </div>
@@ -217,7 +207,6 @@ export default function HomeScheduledMatchPanel({
           countLabel="예정 경기 확인 중"
           detailLabel="7일 일정"
         />
-        <HomeScheduledListHeader />
         <div className={BOARD_GRID_CLASS}>
           {Array.from({ length: loadingMatchCardCount }, (_, index) => (
             <GameCardSkeleton key={`scheduled-skeleton-${index}`} />
@@ -250,7 +239,7 @@ export default function HomeScheduledMatchPanel({
   }
 
   return (
-    <div className={`${BOARD_SHELL_CLASS} space-y-6`} style={matchSectionMinHeightStyle} {...MATCH_PRIORITY_REGION_PROPS}>
+    <div className={`${BOARD_SHELL_CLASS} space-y-4`} style={matchSectionMinHeightStyle} {...MATCH_PRIORITY_REGION_PROPS}>
       <HomeScheduledBoardHeader
         countLabel={`${scheduledTotalGames}경기`}
         detailLabel={`예정 ${scheduledPrimaryGames.length}건 · 변동 ${scheduledSecondaryGames.length}건`}
@@ -281,7 +270,6 @@ export default function HomeScheduledMatchPanel({
                   {groupedGames.length}경기
                 </span>
               </div>
-              <HomeScheduledListHeader />
               <HomeScheduledGameList
                 games={groupedGames}
                 sourceDate={sourceDate}
@@ -329,7 +317,6 @@ export default function HomeScheduledMatchPanel({
                     {groupedGames.length}경기
                   </span>
                 </div>
-                <HomeScheduledListHeader />
                 <HomeScheduledGameList
                   games={groupedGames}
                   sourceDate={sourceDate}

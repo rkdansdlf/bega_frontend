@@ -98,6 +98,8 @@ interface HomeGameCardProps {
   };
   onSelectPrediction?: () => void;
   shouldMountTeamLogo?: boolean;
+  /** False when the card shares its desktop row with another card. */
+  isFullRow?: boolean;
 }
 
 type PitcherLike = string | { name?: string | null } | null | undefined;
@@ -412,7 +414,7 @@ function MobileTeamRow({
   );
 }
 
-function FinalScoreRow({
+function ScoreboardRow({
   team,
   name,
   side,
@@ -423,39 +425,49 @@ function FinalScoreRow({
   team: string;
   name: string;
   side: '원정' | '홈';
-  score: number;
+  score?: number;
   outcome: string;
   shouldMountTeamLogo: boolean;
 }) {
   const isWinner = outcome === '승';
+  const isLoser = outcome === '패';
+  const rowClass = isWinner
+    ? 'border-l-primary bg-primary/[0.06] dark:border-l-emerald-300 dark:bg-emerald-300/10'
+    : 'border-l-transparent bg-slate-50 dark:bg-white/[0.03]';
+  const nameClass = isLoser
+    ? 'font-semibold text-slate-500 dark:text-slate-400'
+    : 'font-black text-gray-950 dark:text-white';
+  const scoreClass = isWinner
+    ? 'font-black text-primary dark:text-emerald-300'
+    : isLoser
+      ? 'font-semibold text-slate-500 dark:text-slate-400'
+      : 'font-black text-gray-950 dark:text-white';
 
   return (
-    <div data-testid="home-final-score-row" className={`flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border px-2.5 py-2 sm:gap-x-3 sm:px-3 ${isWinner
-      ? 'border-gray-300 bg-white dark:border-white/20 dark:bg-white/[0.08]'
-      : 'border-transparent bg-gray-50 dark:bg-white/[0.04]'}`}>
+    <div data-testid={outcome ? 'home-final-score-row' : undefined} className={`flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-md border-l-[3px] px-2.5 py-2 sm:gap-x-3 sm:px-3 ${rowClass}`}>
       {/* At large text sizes the identity takes the whole row and the result wraps below it. */}
       <div className="flex min-w-[min(100%,8.5rem)] flex-1 flex-wrap items-center gap-x-2 gap-y-1">
-        <HomeDeferredTeamLogo team={team} label={name} size={36} className="h-9 w-9 shrink-0" shouldMount={shouldMountTeamLogo} />
+        <HomeDeferredTeamLogo team={team} label={name} size={36} className={`h-9 w-9 shrink-0 ${isLoser ? 'opacity-60 grayscale' : ''}`} shouldMount={shouldMountTeamLogo} />
         <div className="min-w-[min(100%,4rem)] flex-1">
-          <p className="break-words text-15 font-black leading-tight text-gray-950 dark:text-white">{name}</p>
-          <p className="mt-0.5 text-12 font-medium text-gray-600 dark:text-gray-300">{side}</p>
+          <p className={`break-words text-15 leading-tight ${nameClass}`}>{name}</p>
+          <p className={`mt-0.5 text-12 font-medium ${isLoser ? 'text-slate-500 dark:text-slate-400' : 'text-gray-600 dark:text-gray-300'}`}>{side}</p>
         </div>
       </div>
-      <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2">
-        {isWinner ? (
-          <span className="whitespace-nowrap rounded-md bg-emerald-700 px-1.5 py-0.5 text-12 font-bold text-white dark:bg-emerald-300 dark:text-emerald-950">
-            승리
+      {score !== undefined ? (
+        <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2">
+          {isWinner ? (
+            <span className="whitespace-nowrap rounded-md bg-emerald-700 px-1.5 py-0.5 text-12 font-bold text-white dark:bg-emerald-300 dark:text-emerald-950">
+              승리
+            </span>
+          ) : null}
+          <span
+            className={`min-w-11 text-right text-3xl leading-none tracking-tight tabular-nums lg:text-4xl ${scoreClass}`}
+            aria-label={outcome ? `${score}점, ${outcome}` : `${score}점`}
+          >
+            {score}
           </span>
-        ) : null}
-        <span
-          className={`min-w-11 text-right text-3xl font-black leading-none tracking-tight tabular-nums lg:text-4xl ${isWinner
-            ? 'text-emerald-800 dark:text-emerald-200'
-            : 'text-gray-800 dark:text-gray-200'}`}
-          aria-label={`${score}점, ${outcome}`}
-        >
-          {score}
-        </span>
-      </div>
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -503,7 +515,7 @@ const resolveLeagueLabel = (leagueType?: string, leagueBadge?: string): string |
   }
 };
 
-export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeamLogo = true }: HomeGameCardProps) {
+export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeamLogo = true, isFullRow = true }: HomeGameCardProps) {
   const statusCode = resolveGameStatus(game.gameStatus || game.status);
   const isCompleted = statusCode === 'COMPLETED' || statusCode === 'DRAW';
   const isCardSelectable = typeof onSelectPrediction === 'function';
@@ -716,114 +728,153 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
         </div>
       </div>
 
-      <div className="hidden h-full grid-cols-home-game-card items-center gap-4 p-4 lg:grid">
-        <div className="flex flex-col items-start gap-1">
-          <span className="inline-flex items-center gap-1 text-15 font-black leading-none text-gray-950 dark:text-white sm:text-17">
-            <span className={`hidden lg:block ${HOME_GAME_CLOCK_ICON_CLASS}`} aria-hidden="true" />
-            <span className="break-keep">{displayTime}</span>
-          </span>
-          {leagueLabel ? (
-            <span className="inline-flex rounded-md border border-gray-200 bg-white px-1.5 py-0.5 text-11 font-semibold text-gray-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-white">
-              {leagueLabel}
+      {isFullRow ? (
+        <div className="hidden h-full grid-cols-home-game-card items-center gap-4 p-4 lg:grid">
+          <div className="flex flex-col items-start gap-1">
+            <span className="inline-flex items-center gap-1 text-15 font-black leading-none text-gray-950 dark:text-white sm:text-17">
+              <span className={`hidden lg:block ${HOME_GAME_CLOCK_ICON_CLASS}`} aria-hidden="true" />
+              <span className="break-keep">{displayTime}</span>
             </span>
-          ) : null}
-        </div>
+            {leagueLabel ? (
+              <span className="inline-flex rounded-md border border-gray-200 bg-white px-1.5 py-0.5 text-11 font-semibold text-gray-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-white">
+                {leagueLabel}
+              </span>
+            ) : null}
+          </div>
 
-        <div className="flex min-w-0 items-center justify-between gap-4">
-          <div className="flex min-w-0 flex-1 items-center gap-4">
-            <HomeDeferredTeamLogo team={game.awayTeam} label={awayDisplayName} size={38} className="h-10 w-10 shrink-0" shouldMount={shouldMountTeamLogo} />
-            <div className="min-w-0 space-y-0.5">
-              <div className="flex min-w-0 items-baseline gap-1.5">
-                <p className="truncate text-17 font-black leading-tight text-gray-950 dark:text-white">{awayDisplayName}</p>
-                <span className="shrink-0 text-11 text-gray-600 dark:text-gray-300">원정</span>
+          <div className="flex min-w-0 items-center justify-between gap-4">
+            <div className="flex min-w-0 flex-1 items-center gap-4">
+              <HomeDeferredTeamLogo team={game.awayTeam} label={awayDisplayName} size={38} className="h-10 w-10 shrink-0" shouldMount={shouldMountTeamLogo} />
+              <div className="min-w-0 space-y-0.5">
+                <div className="flex min-w-0 items-baseline gap-1.5">
+                  <p className="truncate text-17 font-black leading-tight text-gray-950 dark:text-white">{awayDisplayName}</p>
+                  <span className="shrink-0 text-11 text-gray-600 dark:text-gray-300">원정</span>
+                </div>
+                <p className="truncate text-12 font-bold leading-tight text-gray-500 dark:text-white">{awayTeamName}</p>
+                {awayPitcherName ? (
+                  <p className="truncate text-11 font-black leading-tight text-gray-500 dark:text-white">선발 {awayPitcherName}</p>
+                ) : null}
+                {showOutcomeLabels && !showTeamScores ? (
+                  <span className={`mt-1 block text-11 font-black ${getOutcomeTextClass(awayOutcomeLabel)}`}>
+                    {awayOutcomeLabel || '-'}
+                  </span>
+                ) : null}
               </div>
-              <p className="truncate text-12 font-bold leading-tight text-gray-500 dark:text-white">{awayTeamName}</p>
-              {awayPitcherName ? (
-                <p className="truncate text-11 font-black leading-tight text-gray-500 dark:text-white">선발 {awayPitcherName}</p>
-              ) : null}
-              {showOutcomeLabels && !showTeamScores ? (
-                <span className={`mt-1 block text-11 font-black ${getOutcomeTextClass(awayOutcomeLabel)}`}>
-                  {awayOutcomeLabel || '-'}
-                </span>
-              ) : null}
+            </div>
+            {showTeamScores ? (
+              <TeamResultBadge
+                score={resultScores.away}
+                outcomeLabel={awayOutcomeLabel}
+                align="end"
+              />
+            ) : null}
+          </div>
+
+          <div className="text-center">
+            <div className={`inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-black ${matchupMarkerClass}`}>
+              {matchupMarker}
             </div>
           </div>
-          {showTeamScores ? (
-            <TeamResultBadge
-              score={resultScores.away}
-              outcomeLabel={awayOutcomeLabel}
-              align="end"
-            />
-          ) : null}
-        </div>
 
-        <div className="text-center">
-          <div className={`inline-flex items-center justify-center rounded-md border px-2 py-0.5 font-black ${matchupMarkerClass}`}>
-            {matchupMarker}
-          </div>
-        </div>
-
-        <div className="flex min-w-0 items-center justify-end gap-4 text-right">
-          {showTeamScores ? (
-            <TeamResultBadge
-              score={resultScores.home}
-              outcomeLabel={homeOutcomeLabel}
-              align="start"
-            />
-          ) : null}
-          <div className="flex min-w-0 flex-1 items-center justify-end gap-4">
-            <div className="min-w-0 space-y-0.5">
-              <div className="flex min-w-0 items-baseline justify-end gap-1.5">
-                <span className="shrink-0 text-11 text-gray-600 dark:text-gray-300">홈</span>
-                <p className="truncate text-17 font-black leading-tight text-gray-950 dark:text-white">{homeDisplayName}</p>
+          <div className="flex min-w-0 items-center justify-end gap-4 text-right">
+            {showTeamScores ? (
+              <TeamResultBadge
+                score={resultScores.home}
+                outcomeLabel={homeOutcomeLabel}
+                align="start"
+              />
+            ) : null}
+            <div className="flex min-w-0 flex-1 items-center justify-end gap-4">
+              <div className="min-w-0 space-y-0.5">
+                <div className="flex min-w-0 items-baseline justify-end gap-1.5">
+                  <span className="shrink-0 text-11 text-gray-600 dark:text-gray-300">홈</span>
+                  <p className="truncate text-17 font-black leading-tight text-gray-950 dark:text-white">{homeDisplayName}</p>
+                </div>
+                <p className="truncate text-12 font-bold leading-tight text-gray-500 dark:text-white">{homeTeamName}</p>
+                {homePitcherName ? (
+                  <p className="truncate text-11 font-black leading-tight text-gray-500 dark:text-white">선발 {homePitcherName}</p>
+                ) : null}
+                {showOutcomeLabels && !showTeamScores ? (
+                  <span className={`mt-1 block text-11 font-black ${getOutcomeTextClass(homeOutcomeLabel)}`}>
+                    {homeOutcomeLabel || '-'}
+                  </span>
+                ) : null}
               </div>
-              <p className="truncate text-12 font-bold leading-tight text-gray-500 dark:text-white">{homeTeamName}</p>
-              {homePitcherName ? (
-                <p className="truncate text-11 font-black leading-tight text-gray-500 dark:text-white">선발 {homePitcherName}</p>
-              ) : null}
-              {showOutcomeLabels && !showTeamScores ? (
-                <span className={`mt-1 block text-11 font-black ${getOutcomeTextClass(homeOutcomeLabel)}`}>
-                  {homeOutcomeLabel || '-'}
-                </span>
-              ) : null}
+              <HomeDeferredTeamLogo team={game.homeTeam} label={homeDisplayName} size={38} className="h-10 w-10 shrink-0" shouldMount={shouldMountTeamLogo} />
             </div>
-            <HomeDeferredTeamLogo team={game.homeTeam} label={homeDisplayName} size={38} className="h-10 w-10 shrink-0" shouldMount={shouldMountTeamLogo} />
           </div>
-        </div>
 
-        <div className="flex min-w-0 flex-col items-start gap-1">
-          <span className="inline-flex min-w-0 items-start gap-1.5 text-caption font-bold text-gray-500 dark:text-white">
-            <span className={HOME_GAME_LOCATION_ICON_CLASS} aria-hidden="true" />
-            <span className="min-w-0 whitespace-normal break-words">{displayStadium}</span>
-          </span>
-          <span className="max-w-full truncate text-12 font-bold text-gray-500 dark:text-white">
-            {desktopDetailLabel}
-          </span>
-        </div>
-
-        <div className="flex min-w-0 flex-col items-end gap-2">
-          <span className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-border bg-card px-2 py-1 text-12 font-bold text-foreground">
-            <span className={`h-1.5 w-1.5 rounded-full ${homeStatusTone.dot}`} />
-            <span className="truncate">{homeStatusText}</span>
-          </span>
-          {isCardSelectable ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-gray-200 bg-white px-2.5 py-1 text-12 font-bold text-gray-700 transition-colors group-hover:border-primary/30 group-hover:text-primary dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:group-hover:text-emerald-200">
-              {actionLabel}
-              <span className={HOME_GAME_ARROW_ICON_CLASS} aria-hidden="true" />
+          <div className="flex min-w-0 flex-col items-start gap-1">
+            <span className="inline-flex min-w-0 items-start gap-1.5 text-caption font-bold text-gray-500 dark:text-white">
+              <span className={HOME_GAME_LOCATION_ICON_CLASS} aria-hidden="true" />
+              <span className="min-w-0 whitespace-normal break-words">{displayStadium}</span>
             </span>
-          ) : (
-            <span className="min-w-0 truncate text-13 font-bold text-gray-500 dark:text-white">
+            <span className="max-w-full truncate text-12 font-bold text-gray-500 dark:text-white">
               {desktopDetailLabel}
             </span>
-          )}
+          </div>
+
+          <div className="flex min-w-0 flex-col items-end gap-2">
+            <span className="inline-flex max-w-full items-center gap-1.5 rounded-md border border-border bg-card px-2 py-1 text-12 font-bold text-foreground">
+              <span className={`h-1.5 w-1.5 rounded-full ${homeStatusTone.dot}`} />
+              <span className="truncate">{homeStatusText}</span>
+            </span>
+            {isCardSelectable ? (
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-gray-200 bg-white px-2.5 py-1 text-12 font-bold text-gray-700 transition-colors group-hover:border-primary/30 group-hover:text-primary dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:group-hover:text-emerald-200">
+                {actionLabel}
+                <span className={HOME_GAME_ARROW_ICON_CLASS} aria-hidden="true" />
+              </span>
+            ) : (
+              <span className="min-w-0 truncate text-13 font-bold text-gray-500 dark:text-white">
+                {desktopDetailLabel}
+              </span>
+            )}
+          </div>
         </div>
-      </div>
+      ) : null}
     </>
+  );
+
+  // Finished games use this two-row layout everywhere; other games use it on desktop when the
+  // card is half a row wide, where the single-line strip does not fit.
+  const scoreboardContent = (
+    <div className={`h-full flex-col gap-2 p-3 ${finalScores ? 'flex' : 'hidden lg:flex'}`}>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+        <span className="inline-flex items-center gap-1.5 text-caption font-bold text-gray-700 dark:text-gray-200">
+          {finalScores ? null : <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${homeStatusTone.dot}`} aria-hidden="true" />}
+          {finalScores && isTie ? '무승부' : [homeStatusText, outcomeSummary].filter(Boolean).join(' · ')}
+        </span>
+        <span className={finalScores
+          ? 'text-12 font-medium text-gray-600 dark:text-gray-300'
+          : 'text-caption font-bold tabular-nums text-gray-950 dark:text-white'}
+        >
+          {[displayTime, leagueLabel].filter(Boolean).join(' · ')}
+        </span>
+      </div>
+      <div className={`grid gap-1.5 ${isFullRow ? 'lg:grid-cols-2' : ''}`}>
+        <ScoreboardRow team={game.awayTeam} name={awayTeamName} side="원정" score={showTeamScores ? resultScores?.away : undefined} outcome={finalScores ? awayOutcomeLabel : ''} shouldMountTeamLogo={shouldMountTeamLogo} />
+        <ScoreboardRow team={game.homeTeam} name={homeTeamName} side="홈" score={showTeamScores ? resultScores?.home : undefined} outcome={finalScores ? homeOutcomeLabel : ''} shouldMountTeamLogo={shouldMountTeamLogo} />
+      </div>
+      <div className="mt-auto flex items-start justify-between gap-2 border-t border-gray-100 pt-2 dark:border-white/10">
+        <div className="min-w-0 break-words text-12 font-medium text-gray-600 dark:text-gray-300">
+          <span className="block">{displayStadium}</span>
+          {pitcherMatchupLabel || meaningfulGameInfo ? (
+            <p className="hidden lg:block">{pitcherMatchupLabel || meaningfulGameInfo}</p>
+          ) : null}
+        </div>
+        {isCardSelectable ? (
+          <span className="inline-flex shrink-0 items-center gap-1 text-12 font-bold text-emerald-800 dark:text-emerald-200">
+            {actionLabel}
+            <span className={HOME_GAME_ARROW_ICON_CLASS} aria-hidden="true" />
+          </span>
+        ) : null}
+      </div>
+    </div>
   );
 
   return (
     <div
-      className={`group flex h-full min-h-[168px] flex-col overflow-hidden rounded-xl border border-gray-200 bg-white text-card-foreground shadow-sm transition-all duration-200 dark:border-white/10 dark:bg-card lg:min-h-[104px]
+      className={`group flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white text-card-foreground shadow-sm transition-all duration-200 dark:border-white/10 dark:bg-card lg:min-h-[104px]
         ${isCardSelectable ? 'cursor-pointer hover:border-gray-300 hover:bg-gray-50/60 hover:shadow-md dark:hover:border-white/20 dark:hover:bg-white/[0.04]' : ''}`}
       role={isCardSelectable ? 'button' : undefined}
       tabIndex={isCardSelectable ? 0 : undefined}
@@ -831,34 +882,8 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
       onKeyDown={isCardSelectable ? handleCardKeyDown : undefined}
       aria-label={isCardSelectable ? accessibleCardLabel : undefined}
     >
-      {finalScores ? (
-        <div className="flex h-full flex-col gap-2.5 p-3 sm:p-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-            <span className="text-caption font-bold text-gray-700 dark:text-gray-200">{isTie ? '무승부' : homeStatusText}</span>
-            <span className="text-12 font-medium text-gray-600 dark:text-gray-300">
-              {[displayTime, leagueLabel].filter(Boolean).join(' · ')}
-            </span>
-          </div>
-          <div className="grid gap-1.5">
-            <FinalScoreRow team={game.awayTeam} name={awayTeamName} side="원정" score={finalScores.away} outcome={awayOutcomeLabel} shouldMountTeamLogo={shouldMountTeamLogo} />
-            <FinalScoreRow team={game.homeTeam} name={homeTeamName} side="홈" score={finalScores.home} outcome={homeOutcomeLabel} shouldMountTeamLogo={shouldMountTeamLogo} />
-          </div>
-          <div className="mt-auto flex items-start justify-between gap-2 border-t border-gray-100 pt-2 dark:border-white/10">
-            <div className="min-w-0 break-words text-12 font-medium text-gray-600 dark:text-gray-300">
-              <p>{displayStadium}</p>
-              {pitcherMatchupLabel || meaningfulGameInfo ? (
-                <p className="hidden lg:block">{pitcherMatchupLabel || meaningfulGameInfo}</p>
-              ) : null}
-            </div>
-            {isCardSelectable ? (
-              <span className="inline-flex shrink-0 items-center gap-1 text-12 font-bold text-emerald-800 dark:text-emerald-200">
-                {actionLabel}
-                <span className={HOME_GAME_ARROW_ICON_CLASS} aria-hidden="true" />
-              </span>
-            ) : null}
-          </div>
-        </div>
-      ) : matchupContent}
+      {finalScores ? null : matchupContent}
+      {finalScores || !isFullRow ? scoreboardContent : null}
     </div>
   );
 }
