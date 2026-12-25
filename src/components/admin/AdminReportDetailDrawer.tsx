@@ -5,6 +5,8 @@ import { getTimeAgo } from '../../utils/formatters';
 import { useConfirmDialog } from '../contexts/ConfirmDialogContext';
 import { Button } from '../ui/button';
 import PlainDialog from '../ui/plain-dialog';
+import AdminReportAiTriageCard from './AdminReportAiTriageCard';
+import { appendAdminMemoLine } from '../../utils/aiModerationGuidance';
 import './AdminReportDetailDrawer.css';
 
 type AdminReportAction = 'TAKE_DOWN' | 'REQUIRE_MODIFICATION' | 'WARNING' | 'DISMISS' | 'RESTORE';
@@ -280,6 +282,17 @@ export default function AdminReportDetailDrawer({
                 {selectedReportDetail.postPreview || '-'}
               </p>
             </section>
+
+            {!visualQaStateOverride ? (
+              <AdminReportAiTriageCard
+                reportId={selectedReportDetail.id}
+                postPreview={selectedReportDetail.postPreview}
+                reportReason={selectedReportDetail.reason}
+                onApplyMemo={(summary) => updateAdminMemo(
+                  appendAdminMemoLine(effectiveAdminMemo, summary),
+                )}
+              />
+            ) : null}
 
             <section className="min-w-0 rounded-lg border border-slate-800 p-3 text-caption">
               <h3 className="mb-3 text-slate-400">이의 제기 및 증빙</h3>
