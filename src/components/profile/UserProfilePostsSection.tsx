@@ -48,7 +48,7 @@ export default function UserProfilePostsSection({
         );
     }
 
-    if (isPostsError) {
+    if (isPostsError && uniquePosts.length === 0) {
         return (
             <div className="rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] py-8 text-center sm:py-10">
                 <UserProfileXCircleIcon className="mx-auto mb-3 h-10 w-10 text-red-600 dark:text-red-500" />
@@ -109,6 +109,15 @@ export default function UserProfilePostsSection({
                         className="h-6 w-6 animate-spin"
                         style={{ color: primaryColor }}
                     />
+                </div>
+            ) : null}
+            {/* A failed next page keeps the posts already loaded; only the rest is offered again. */}
+            {isPostsError && !isFetchingNextPage ? (
+                <div role="alert" data-testid="user-profile-posts-next-error" className="flex flex-col items-center gap-3 py-4 text-center text-gray-600 dark:text-white">
+                    <p>다음 게시글을 불러오지 못했습니다.</p>
+                    <Button variant="outline" className="sm:min-h-11" onClick={onRetryPosts}>
+                        다시 시도
+                    </Button>
                 </div>
             ) : null}
             {!hasNextPage ? <EndOfFeed /> : null}
