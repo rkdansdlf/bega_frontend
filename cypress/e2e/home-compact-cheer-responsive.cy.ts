@@ -148,6 +148,22 @@ describe('Home compact cheer row readability',()=>{
       expect(t.right<=countRect.left+1 || countRect.right<=t.left+1 || t.bottom<=countRect.top+1 || countRect.bottom<=t.top+1,'title and counts do not overlap').eq(true);
     });
    }
+   // Large text used to cut the ranking rows at a fixed height, hiding the team names, and shorten the panel titles.
+   cy.get('html').should(($html) => expect($html[0].scrollWidth, 'document width').to.be.at.most(width));
+   cy.get('[data-testid="home-secondary-panels"]').should(($panels) => {
+    const shown=(el:Element)=>el.getBoundingClientRect().width>0;
+    const titles=Array.from($panels[0].querySelectorAll('h3')).filter(shown);
+    expect(titles.map((title)=>title.textContent?.trim())).to.include.members(['실시간 인기 응원글','직관 메이트 찾기','팀 순위']);
+    titles.forEach((title)=>title.querySelectorAll('span').forEach((text)=>expect(text.scrollWidth,`${text.textContent} fits`).to.be.at.most(text.clientWidth+1)));
+    const bars=Array.from($panels[0].querySelectorAll('[role="img"][aria-label*="시즌 전적 막대"]')).filter(shown);
+    expect(bars,'ranking rows').to.have.length(4);
+    bars.forEach((bar)=>{
+     const row=bar.closest('.group')!, box=row.getBoundingClientRect(), name=row.querySelector('p')!;
+     expect(name.getBoundingClientRect().width,`${name.textContent} width`).to.be.at.least(48);
+     expect(name.scrollWidth,`${name.textContent} is not shortened`).to.be.at.most(name.clientWidth+1);
+     row.querySelectorAll('p').forEach((text)=>{const r=text.getBoundingClientRect();expect(r.top>=box.top-1&&r.bottom<=box.bottom+1&&r.right<=box.right+1,`${text.textContent} inside its row`).to.equal(true);});
+    });
+   });
    cy.screenshot(`home-compact-row-${id}`,{capture:'viewport'});cy.then(()=>expect(writes).eq(0));
   });
  }

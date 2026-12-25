@@ -64,3 +64,26 @@ export const buttonShapeContrast = (button: Element, surface: Element): number =
     const edge = parseFloat(own.borderTopWidth) > 0 ? contrast(luminanceOf(own.borderTopColor), under) : 1;
     return Math.max(edge, contrast(luminanceOf(own.backgroundColor), under));
 };
+
+/** Contrast between an element's text and its own background colour. */
+export const textContrast = (element: Element): number => {
+    const style = element.ownerDocument.defaultView!.getComputedStyle(element);
+    return contrast(luminanceOf(style.color), luminanceOf(style.backgroundColor));
+};
+
+/** Words broken inside themselves by a line wrap ("메시" / "지"); wrapping between words is fine. */
+export const splitWords = (element: Element): string[] => {
+    const doc = element.ownerDocument;
+    const walker = doc.createTreeWalker(element, doc.defaultView!.NodeFilter.SHOW_TEXT);
+    const split: string[] = [];
+    for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
+        for (const { 0: word, index } of node.data.matchAll(/\S+/g)) {
+            const range = doc.createRange();
+            range.setStart(node, index);
+            range.setEnd(node, index + word.length);
+            const lines = new Set([...range.getClientRects()].filter(({ width }) => width > 0).map(({ top }) => Math.round(top)));
+            if (lines.size > 1) split.push(word);
+        }
+    }
+    return split;
+};

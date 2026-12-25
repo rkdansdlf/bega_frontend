@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { textContrast } from '../support/clippedControls';
 
 const user = { id: 9221, email: 'diary-visual@example.invalid', name: 'Synthetic Diary',
     handle: 'synthetic-diary', favoriteTeam: 'HH', role: 'ROLE_USER', hasPassword: true, profileImageUrl: null };
@@ -86,6 +87,16 @@ describe('Diary editor synthetic responsive states', () => {
                                     clientWidth: el.clientWidth, scrollWidth: el.scrollWidth,
                                     clientHeight: el.clientHeight, scrollHeight: el.scrollHeight, overflowY: style.overflowY };
                             });
+                            card.querySelectorAll<HTMLInputElement>('[data-testid="diary-editor-seat-panel"] input').forEach((input) => {
+                                const panel = input.closest('[data-testid="diary-editor-seat-panel"]')!.getBoundingClientRect();
+                                const rect = input.getBoundingClientRect();
+                                if (rect.right > panel.right + 1 || rect.width < 44) issues.push(`${state}: seat field "${input.placeholder}" leaves its panel`);
+                            });
+                            // Disabled buttons are exempt: they are dimmed as a whole.
+                            card.querySelectorAll<HTMLElement>('[data-testid="save-diary-btn"]:enabled, [data-testid="edit-diary-btn"]:enabled').forEach((button) => {
+                                const ratio = textContrast(button);
+                                if (ratio < 4.5) issues.push(`${state}: "${button.textContent?.trim()}" text contrast ${ratio.toFixed(2)}:1`);
+                            });
                             checkpoints.push({ state, documentWidth: doc.documentElement.scrollWidth, copy });
                             card.scrollIntoView({ block: 'start', behavior: 'instant' });
                         });
@@ -158,7 +169,7 @@ describe('Diary editor synthetic responsive states', () => {
                     cy.get(save).should('be.disabled');
                     snapshot('upload-error');
                     cy.then(() => releaseRefresh());
-                    toast('다이어리가 작성되었습니다!');
+                    toast('다이어리가 작성되었습니다.');
                     cy.get('[data-testid="diary-edit-runtime-ready"]').should('not.exist');
                     snapshot('saved-read-mode');
                     cy.get('@save.all').should('have.length', 2);

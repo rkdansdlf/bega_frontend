@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { splitWords } from '../support/clippedControls';
+
 type Theme = 'light' | 'dark';
 type ConversationState = 'empty' | 'populated' | 'access-denied';
 
@@ -200,6 +202,11 @@ describe('DM conversation large-text visual acceptance', () => {
             cy.contains('메시지 대화방에 접근할 수 없습니다.').should('be.visible');
             assertTargetAboveDock(() => cy.get('main p'), 'access-denied explanation');
             assertTargetAboveDock(() => cy.get('main button'), 'profile return action');
+            ['main h1', 'main p', 'main button'].forEach((selector) => {
+              cy.get(selector).first().should(($text) => {
+                expect(splitWords($text[0]), `${selector} words split across lines`).to.deep.equal([]);
+              });
+            });
           } else {
             cy.contains(bootstrapResponse.targetUser.name).should('be.visible');
             if (state === 'empty') {
@@ -222,6 +229,7 @@ describe('DM conversation large-text visual acceptance', () => {
                 button.scrollWidth,
                 `send-button content width ${button.scrollWidth}px should fit its ${button.clientWidth}px box`,
               ).to.be.at.most(button.clientWidth);
+              expect(splitWords(button), 'send-button words split across lines').to.deep.equal([]);
             });
             assertTargetAboveDock(() => cy.contains('button', '메시지 보내기'), 'message send action');
           }
