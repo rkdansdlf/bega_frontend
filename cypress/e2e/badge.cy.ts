@@ -73,7 +73,7 @@ describe('Badge Showcase in Diary Statistics', () => {
     const openStats = () => {
         cy.get('[data-testid="mypage-toggle-stats"]', { timeout: 20000 })
             .should('be.visible')
-            .click({ force: true });
+            .click();
         cy.contains(/업적 배지|현재 저장된 직관 기록/, { timeout: 20000 }).scrollIntoView().should('be.visible');
     };
 
@@ -153,6 +153,13 @@ describe('Badge Showcase in Diary Statistics', () => {
                 .then(($description) => {
                     expect(getComputedStyle($description[0]).webkitLineClamp).to.eq('2');
                 });
+            // The page clips sideways overflow, so the document width alone would not show a badge cut off.
+            cy.getBySel('mypage-badge-orb').should('have.length', 5).each(($orb) => {
+                const badge = $orb.closest('.mypage-season-badge')[0].getBoundingClientRect();
+                const panel = $orb.closest('[data-testid="mypage-badge-showcase"]')[0].getBoundingClientRect();
+                expect(badge.left, `${width}px badge left edge`).to.be.at.least(panel.left);
+                expect(badge.right, `${width}px badge right edge`).to.be.at.most(panel.right);
+            });
             cy.document().then((doc) => {
                 expect(doc.documentElement.scrollWidth, `${width}px document width`)
                     .to.be.at.most(doc.documentElement.clientWidth);

@@ -1,0 +1,53 @@
+/**
+ * The auth pages sit inside `overflow: hidden` boxes, so a form that is too wide or too tall is cut off
+ * without ever widening the document. This lists every control cut off by such an ancestor or by the
+ * sides of the viewport; an empty list means all of them can be reached.
+ */
+export const findClippedControls = (doc: Document): string[] => {
+    const win = doc.defaultView!;
+    const clips = (value: string) => value === 'hidden' || value === 'clip';
+    const controls = Array.from(
+        doc.querySelectorAll<HTMLElement>('input, button, select, textarea, a[href], [role="button"]'),
+    );
+
+    return controls.flatMap((control) => {
+        const rect = control.getBoundingClientRect();
+        const style = win.getComputedStyle(control);
+        if (style.display === 'none' || style.visibility === 'hidden' || rect.width === 0) return [];
+
+        const name = control.dataset.testid ?? control.textContent?.trim().slice(0, 30) ?? control.tagName;
+        if (rect.left < -1 || rect.right > win.innerWidth + 1) return [`${name}: outside the viewport`];
+
+        for (let box = control.parentElement; box && box !== doc.body; box = box.parentElement) {
+            const boxStyle = win.getComputedStyle(box);
+            const bounds = box.getBoundingClientRect();
+            if (clips(boxStyle.overflowX) && (rect.left < bounds.left - 1 || rect.right > bounds.right + 1)) {
+                return [`${name}: cut off sideways by .${box.classList[0]}`];
+            }
+            if (clips(boxStyle.overflowY) && (rect.top < bounds.top - 1 || rect.bottom > bounds.bottom + 1)) {
+                return [`${name}: cut off vertically by .${box.classList[0]}`];
+            }
+        }
+        return [];
+    });
+};
+
+/** Relative luminance (0 black – 1 white) of an element's own background colour. */
+export const backgroundLuminance = (element: Element): number => {
+    const color = element.ownerDocument.defaultView!.getComputedStyle(element).backgroundColor;
+    const [r, g, b] = (color.match(/[\d.]+/g) ?? []).map((channel) => {
+        const value = Number(channel) / 255;
+        return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+/** The app itself has to apply the stored theme, class and surface colour both. */
+export const assertAuthTheme = (theme: 'light' | 'dark') => {
+    cy.get('html').should(theme === 'dark' ? 'have.class' : 'not.have.class', 'dark');
+    cy.get('.auth-form-panel').should(($panel) => {
+        const luminance = backgroundLuminance($panel[0]);
+        if (theme === 'dark') expect(luminance, 'dark form surface').to.be.below(0.1);
+        else expect(luminance, 'light form surface').to.be.above(0.8);
+    });
+};

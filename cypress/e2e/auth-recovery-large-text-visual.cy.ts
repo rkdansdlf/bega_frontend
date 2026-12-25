@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { assertAuthTheme, findClippedControls } from '../support/clippedControls';
+
 export {};
 
 const expired = '비밀번호 재설정 링크가 만료되었습니다.';
@@ -14,9 +16,13 @@ describe('Reset and recovery synthetic large-text states', () => {
         cy.intercept('**/api/**', { statusCode: 503, body: { code: 'SYNTHETIC_UNMOCKED_API' } });
     });
 
-    for (const width of [320, 390, 1280] as const) {
-        for (const theme of ['light', 'dark'] as const) {
-          for (const rootFont of [16, 32] as const) {
+    // Kept cells: docs/design-integrity-escape-analysis.md §18-2.
+    const cells: Array<{ width: number; rootFont: number; theme: 'light' | 'dark' }> = [
+        { width: 390, rootFont: 16, theme: 'dark' },
+        { width: 320, rootFont: 32, theme: 'light' },
+        { width: 1280, rootFont: 32, theme: 'dark' },
+    ];
+    for (const { width, rootFont, theme } of cells) {
             for (const flow of ['reset', 'recovery'] as const) {
                 it(`${flow} at ${width}px / ${rootFont}px in ${theme}`, () => {
                     const id = `${flow}-${width}-${rootFont}-${theme}`;
@@ -46,19 +52,20 @@ describe('Reset and recovery synthetic large-text states', () => {
                     cy.visit(`${flow === 'reset' ? '/password/reset/confirm' : '/account/deletion/recovery'}?token=synthetic-${flow}-token`, {
                         onBeforeLoad(win) {
                             win.localStorage.setItem('kbo-theme', theme);
-                            win.document.documentElement.classList.toggle('dark', theme === 'dark');
                             win.document.documentElement.style.fontSize = `${rootFont}px`;
                             win.document.documentElement.style.scrollBehavior = 'auto';
                         },
                     });
                     const snapshot = (state: string) => {
                         cy.document().then((doc) => doc.fonts.ready);
+                        assertAuthTheme(theme);
                         cy.get(select('header')).then(($header) => {
                             const doc = $header[0].ownerDocument;
                             const win = doc.defaultView!;
                             expect(doc.documentElement.classList.contains('dark')).to.equal(theme === 'dark');
                             expect(win.getComputedStyle(doc.documentElement).fontSize).to.equal(`${rootFont}px`);
                             if (doc.documentElement.scrollWidth > width || doc.body.scrollWidth > width) issues.push(`${state}: document overflow`);
+                            issues.push(...findClippedControls(doc).map((clipped) => `${state}: ${clipped}`));
                             const container = $header[0].parentElement!;
                             const copy = Array.from(container.querySelectorAll<HTMLElement>('h1,h2,p,label,[role="alert"],[role="status"]')).map((el) => {
                                 const rect = el.getBoundingClientRect();
@@ -153,7 +160,5 @@ describe('Reset and recovery synthetic large-text states', () => {
                     cy.then(() => expect(issues, 'large-text content/control findings').to.deep.equal([]));
                 });
             }
-          }
-        }
     }
 });

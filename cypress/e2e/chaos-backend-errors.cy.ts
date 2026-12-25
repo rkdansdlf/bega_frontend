@@ -56,6 +56,8 @@ describe('Chaos: Backend Error Propagation to Frontend', () => {
             cy.visit('/stadium');
             cy.wait('@stadiums503');
 
+            // 오류 화면이 뜬 뒤에 봐야 한다. 뜨기 전에는 무엇도 노출되지 않는다.
+            cy.contains('구장 정보를 불러오지 못했습니다.').should('be.visible');
             // 내부 오류 메시지가 절대 사용자에게 노출되면 안 된다
             cy.get('body').should('not.contain.text', 'Database connection pool exhausted');
             // 원시 HTTP 상태 코드도 노출되면 안 된다
@@ -114,7 +116,8 @@ describe('Chaos: Backend Error Propagation to Frontend', () => {
             cy.wait('@stadiumsRecovered');
 
             // 복구 후 콘텐츠 표시 확인
-            cy.contains('서울 · 잠실야구장').should('be.visible');
+            cy.get('select[aria-label="구장 선택"]').should('be.enabled').and('be.visible')
+                .find('option:selected').should('have.text', '서울 · 잠실야구장');
         });
     });
 

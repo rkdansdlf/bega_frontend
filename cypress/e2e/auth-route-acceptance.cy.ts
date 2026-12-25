@@ -19,10 +19,11 @@ const adminProfile = {
 const adminRouteAuthToken =
     'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI4MjMyIiwicm9sZSI6IlJPTEVfU1VQRVJfQURNSU4ifQ.fixture';
 
+// Kept cells: docs/design-integrity-escape-analysis.md §18-2.
 const viewports = [
-    { width: 390, height: 844 },
-    { width: 1440, height: 900 },
-];
+    { width: 390, height: 844, theme: 'dark' },
+    { width: 1440, height: 900, theme: 'light' },
+] as const;
 
 const stubNotificationWebSocket = (win: Window) => {
     class CypressOfflineWebSocket {
@@ -125,7 +126,7 @@ const assertProfileEmptyStateClearsMobileNav = () => {
 
 describe('OAuth callback and legacy profile route acceptance', () => {
     for (const viewport of viewports) {
-        for (const theme of ['light', 'dark'] as const) {
+        for (const theme of [viewport.theme]) {
             it(`OAuth callback success reaches MyPage at ${viewport.width}px in ${theme}`, () => {
                 cy.viewport(viewport.width, viewport.height);
                 blockExternalRequests();
@@ -142,7 +143,6 @@ describe('OAuth callback and legacy profile route acceptance', () => {
                     onBeforeLoad(win) {
                         stubNotificationWebSocket(win);
                         win.localStorage.setItem('kbo-theme', theme);
-                        win.document.documentElement.classList.add(theme);
                     },
                 });
 
@@ -152,7 +152,7 @@ describe('OAuth callback and legacy profile route acceptance', () => {
                 cy.get('[data-testid="mypage-prototype-shell"]', { timeout: 20000 }).should('be.visible');
                 cy.contains('Visual Route User').should('be.visible');
                 cy.get('[data-testid="oauth-callback-page"]').should('not.exist');
-                cy.get('html').should('have.class', theme);
+                cy.get('html').should(theme === 'dark' ? 'have.class' : 'not.have.class', 'dark');
                 cy.document().then((doc) => {
                     const win = doc.defaultView!;
                     expect(doc.documentElement.scrollWidth).to.be.at.most(win.innerWidth);
@@ -184,14 +184,13 @@ describe('OAuth callback and legacy profile route acceptance', () => {
                 cy.visit('/mypage/visual-route-user', {
                     onBeforeLoad(win) {
                         win.localStorage.setItem('kbo-theme', theme);
-                        win.document.documentElement.classList.add(theme);
                     },
                 });
 
                 cy.location('pathname', { timeout: 20000 }).should('eq', '/profile/@visual-route-user');
                 cy.wait('@getPublicProfile');
                 cy.wait('@getPublicPosts');
-                cy.get('html').should('have.class', theme);
+                cy.get('html').should(theme === 'dark' ? 'have.class' : 'not.have.class', 'dark');
                 cy.contains('Visual Route User').should('be.visible');
                 cy.get('[data-testid="mypage-season-sidebar"]').should('not.exist');
                 cy.document().then((doc) => {

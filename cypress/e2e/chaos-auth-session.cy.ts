@@ -52,6 +52,28 @@ describe('Chaos: Auth Session Resilience', () => {
         correctPredictions: 1242,
     };
 
+    const loginRequiredDialog = '[data-testid="prediction-login-required-dialog"]';
+
+    /** 두 파워업 요청이 모두 도착한 뒤에 함께 401로 답한다. 재시도에는 200(또는 401)으로 답한다. */
+    const interceptPowerupsWithSimultaneous401 = (retry: 'ok' | 'fail') => {
+        const calls = { inventory: 0, active: 0 };
+        let release!: () => void;
+        const bothRequested = new Cypress.Promise<void>((resolve) => { release = resolve; });
+        const reply = (name: keyof typeof calls, body: unknown) => (req: { reply: (response: object) => void }) => {
+            calls[name]++;
+            if (calls.inventory > 0 && calls.active > 0) release();
+            if (calls[name] > 1) {
+                req.reply(retry === 'ok' ? { statusCode: 200, body } : { statusCode: 401, body: {} });
+                return undefined;
+            }
+            return bothRequested.then(() => req.reply({ statusCode: 401, body: {} }));
+        };
+        cy.intercept('GET', '**/api/leaderboard/powerups', reply('inventory', { MAGIC_BAT: 3, GOLDEN_GLOVE: 1, SCOUTER: 2 }))
+            .as('inventory401');
+        cy.intercept('GET', '**/api/leaderboard/powerups/active', reply('active', [])).as('activePowerups401');
+        return calls;
+    };
+
     const installLeaderboardSuccessMocks = () => {
         cy.intercept({ method: 'GET', pathname: '/api/leaderboard' }, {
             statusCode: 200,
@@ -96,37 +118,15 @@ describe('Chaos: Auth Session Resilience', () => {
                 });
             }).as('reissueCounted');
 
-            let inventoryCallCount = 0;
-            cy.intercept('GET', '**/api/leaderboard/powerups', (req) => {
-                inventoryCallCount++;
-                req.reply(
-                    inventoryCallCount === 1
-                        ? { statusCode: 401, body: {} }
-                        : {
-                            statusCode: 200,
-                            body: {
-                                MAGIC_BAT: 3,
-                                GOLDEN_GLOVE: 1,
-                                SCOUTER: 2,
-                            },
-                        }
-                );
-            }).as('inventory401');
-
-            let activePowerupsCallCount = 0;
-            cy.intercept('GET', '**/api/leaderboard/powerups/active', (req) => {
-                activePowerupsCallCount++;
-                req.reply(
-                    activePowerupsCallCount === 1
-                        ? { statusCode: 401, body: {} }
-                        : { statusCode: 200, body: [] }
-                );
-            }).as('activePowerups401');
+            const calls = interceptPowerupsWithSimultaneous401('ok');
 
             cy.visit('/leaderboard');
 
             // 재발급 완료까지 대기
             cy.wait('@reissueCounted', { timeout: 10000 });
+
+            // 두 요청이 모두 재시도된 뒤에 센다. 첫 재발급 직후에는 중복이 아직 나가지 않았을 수 있다.
+            cy.wrap(calls).should((seen) => expect(seen).to.deep.equal({ inventory: 2, active: 2 }));
 
             // 핵심 검증: 재발급은 단 1회만 호출되어야 한다
             cy.then(() => {
@@ -134,7 +134,7 @@ describe('Chaos: Auth Session Resilience', () => {
             });
 
             // 세션 만료 다이얼로그가 표시되면 안 된다 (재발급 성공)
-            cy.get('[role="alertdialog"]').should('not.exist');
+            cy.get(loginRequiredDialog).should('not.exist');
         });
 
         it('retries original request after successful reissue (no session expiry)', () => {
@@ -167,7 +167,7 @@ describe('Chaos: Auth Session Resilience', () => {
             cy.wait('@powerupsActive401', { timeout: 5000 });  // 재시도 200 호출
 
             // 재발급 성공 → 세션 만료 다이얼로그가 표시되면 안 된다
-            cy.get('[role="alertdialog"]').should('not.exist');
+            cy.get(loginRequiredDialog).should('not.exist');
         });
     });
 
@@ -189,8 +189,7 @@ describe('Chaos: Auth Session Resilience', () => {
             }).as('reissueFail');
 
             // 두 요청 모두 401 반환 (항상)
-            cy.intercept('GET', '**/api/leaderboard/powerups', { statusCode: 401, body: {} });
-            cy.intercept('GET', '**/api/leaderboard/powerups/active', { statusCode: 401, body: {} });
+            interceptPowerupsWithSimultaneous401('fail');
 
             // auth-session-expired 이벤트 카운터를 window에 붙인다
             cy.visit('/leaderboard', {
@@ -205,10 +204,13 @@ describe('Chaos: Auth Session Resilience', () => {
 
             cy.wait('@reissueFail', { timeout: 10000 });
 
-            // 이벤트가 정확히 1회만 발생해야 한다 (hasSessionExpired 가드)
-            cy.window()
-                .its('__sessionExpiredCount' as never)
-                .should('eq', 1);
+            // 이벤트가 정확히 1회만 발생해야 한다. 두 번째가 늦게 와도 보이도록, 두 401을 받고 안내 창이 뜬 뒤에 센다.
+            cy.wait(['@inventory401', '@activePowerups401']);
+            cy.get(loginRequiredDialog).should('be.visible');
+            cy.window().its('__sessionExpiredCount' as never).should('eq', 1);
+            // eslint-disable-next-line cypress/no-unnecessary-waiting
+            cy.wait(300);
+            cy.window().its('__sessionExpiredCount' as never).should('eq', 1);
         });
     });
 
