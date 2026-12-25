@@ -451,34 +451,34 @@ export default function DiaryEditModeRuntime({
               티켓 인증 + 승인 시야뷰 = 리워드 대상
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3">
             <input
               type="text"
               placeholder="구역 (예: 1루 레드석)"
               value={diaryForm.section || ''}
               onChange={(event) => updateForm({ section: event.target.value })}
-              className="rounded-lg border border-border bg-card p-2 text-body text-foreground"
+              className="w-full min-w-0 rounded-lg border border-border bg-card p-2 text-body text-foreground"
             />
             <input
               type="text"
               placeholder="블록 (예: 101블록)"
               value={diaryForm.block || ''}
               onChange={(event) => updateForm({ block: event.target.value })}
-              className="rounded-lg border border-border bg-card p-2 text-body text-foreground"
+              className="w-full min-w-0 rounded-lg border border-border bg-card p-2 text-body text-foreground"
             />
             <input
               type="text"
               placeholder="열 (예: 5열)"
               value={diaryForm.seatRow || ''}
               onChange={(event) => updateForm({ seatRow: event.target.value })}
-              className="rounded-lg border border-border bg-card p-2 text-body text-foreground"
+              className="w-full min-w-0 rounded-lg border border-border bg-card p-2 text-body text-foreground"
             />
             <input
               type="text"
               placeholder="번 (예: 13번)"
               value={diaryForm.seatNumber || ''}
               onChange={(event) => updateForm({ seatNumber: event.target.value })}
-              className="rounded-lg border border-border bg-card p-2 text-body text-foreground"
+              className="w-full min-w-0 rounded-lg border border-border bg-card p-2 text-body text-foreground"
             />
           </div>
         </div>

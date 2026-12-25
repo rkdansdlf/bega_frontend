@@ -340,12 +340,12 @@ export default function DirectMessageRuntime() {
 
     return (
       <div className="mx-auto flex min-h-[70vh] max-w-3xl items-center justify-center px-4 py-10">
-        <div className="w-full rounded-3xl border border-gray-100 bg-white p-8 text-center shadow-sm dark:border-border dark:bg-card">
+        <div className="w-full rounded-3xl border border-gray-100 bg-white px-4 py-8 text-center sm:px-8 shadow-sm dark:border-border dark:bg-card">
           <XCircleIcon className="mx-auto mb-4 h-12 w-12 text-red-600 dark:text-red-500" />
-          <h1 className="mb-2 text-2xl font-bold text-gray-900 dark:text-white">
+          <h1 className="mb-2 break-keep text-2xl font-bold text-gray-900 dark:text-white">
             {isAccessIssue ? '메시지 대화방에 접근할 수 없습니다.' : '메시지 화면을 불러오지 못했습니다.'}
           </h1>
-          <p className="mx-auto max-w-md text-body leading-7 text-gray-500 dark:text-white">
+          <p className="mx-auto max-w-md break-keep text-body leading-7 text-gray-500 dark:text-white">
             {resolvedInlineError.message}
           </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
@@ -354,7 +354,7 @@ export default function DirectMessageRuntime() {
                 다시 시도
               </Button>
             )}
-            <Button onClick={() => navigate(profilePath)}>
+            <Button className="px-3 sm:px-4" onClick={() => navigate(profilePath)}>
               프로필로 돌아가기
             </Button>
           </div>
@@ -499,13 +499,13 @@ export default function DirectMessageRuntime() {
                 className="min-h-[72px] w-full resize-none border-0 bg-transparent text-sm leading-6 text-gray-900 outline-none placeholder:text-gray-400 dark:text-white dark:placeholder:text-gray-400"
               />
               <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-                <p className="text-xs leading-5 text-gray-500 dark:text-white">
+                <p className="break-keep text-xs leading-5 text-gray-500 dark:text-white">
                   Enter로 전송, Shift+Enter로 줄바꿈
                 </p>
                 <Button
                   onClick={() => void handleSendMessage()}
                   disabled={submitDisabled}
-                  className="w-full shrink-0 justify-center whitespace-normal text-center sm:w-auto sm:whitespace-nowrap"
+                  className="w-full shrink-0 justify-center gap-1 whitespace-normal text-center has-[>svg]:px-2 sm:w-auto sm:gap-2 sm:has-[>svg]:px-3 sm:whitespace-nowrap"
                 >
                   {isSending ? <SpinnerIcon className="h-4 w-4 animate-spin" /> : <MessageCircleIcon className="h-4 w-4" />}
                   메시지 보내기
