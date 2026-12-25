@@ -6,7 +6,6 @@ import { buildLoginPath, getStoredLoginRedirect } from '../../utils/loginRedirec
 import AuthLayout from './AuthLayout';
 import {
   ArrowLeftIcon,
-  CheckIcon,
   EyeIcon,
   EyeOffIcon,
   LockIcon,
@@ -19,7 +18,6 @@ import {
 } from '../ui/auth-primitives';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
-import './PasswordResetConfirm.css';
 
 export type PasswordResetConfirmVisualQaStateOverride = Pick<
   ReturnType<typeof usePasswordResetConfirm>,
@@ -208,24 +206,18 @@ export default function PasswordResetConfirm(props: PasswordResetConfirmProps) {
             data-testid="password-reset-confirm-header"
           />
 
-          <div className="space-y-6 text-center">
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-primary text-white">
-              <CheckIcon className="h-10 w-10" />
-            </div>
-
-            <AuthActionGroup>
-              <Button
-                type="button"
-                variant="brand"
-                size="touchLg"
-                className="w-full"
-                onClick={() => navigate(loginPath)}
-                data-testid="password-reset-confirm-login"
-              >
-                로그인하기
-              </Button>
-            </AuthActionGroup>
-          </div>
+          <AuthActionGroup>
+            <Button
+              type="button"
+              variant="brand"
+              size="touchLg"
+              className="w-full"
+              onClick={() => navigate(loginPath)}
+              data-testid="password-reset-confirm-login"
+            >
+              로그인하기
+            </Button>
+          </AuthActionGroup>
         </>
       )}
     </AuthLayout>

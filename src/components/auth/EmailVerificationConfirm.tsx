@@ -158,7 +158,7 @@ export function EmailVerificationConfirmView({
         {showResend ? (
           <form
             onSubmit={onResendSubmit}
-            className="space-y-4"
+            className="space-y-6"
             data-testid="email-verification-resend-form"
           >
             {resend.status === 'sent' ? (
@@ -181,7 +181,7 @@ export function EmailVerificationConfirmView({
               <div className="space-y-2">
                 <label htmlFor="email-verification-email" className="flex items-center gap-2 text-foreground">
                   <MailIcon className="h-4 w-4 text-primary" />
-                  E-mail
+                  이메일
                 </label>
                 <Input
                   id="email-verification-email"

@@ -1,7 +1,4 @@
-import {
-  createElement,
-  type ComponentProps,
-} from 'react';
+import { createElement, type ComponentProps } from 'react';
 import type { UseMutationResult } from '@tanstack/react-query';
 import type { CheerPost } from '../../api/cheerApi';
 import type { AccountSettingsAdvancedRuntimeProps } from '../../components/mypage/AccountSettingsAdvancedRuntime';
@@ -12,10 +9,7 @@ import type {
 } from '../../components/mypage/AccountSettingsSection';
 import type { BlockedUsersSectionVisualQaStateOverride } from '../../components/mypage/BlockedUsersSection';
 import type { DiaryEditModeRuntimeProps } from '../../components/mypage/DiaryEditModeRuntime';
-import type {
-  DiaryReadModeProps,
-  DiaryViewSectionProps,
-} from '../../components/mypage/DiaryformRuntime';
+import type { DiaryReadModeProps, DiaryViewSectionProps } from '../../components/mypage/DiaryformRuntime';
 import type {
   AccountSettingsSecurityRuntimeProps,
   AccountSettingsSecurityRuntimeVisualQaStateOverride,
@@ -47,8 +41,8 @@ import type {
   SecurityEventItem,
   TrustedDeviceItem,
   UserProviderDto,
+  ViewMode,
 } from '../../types/profile';
-import type { ViewMode } from '../../types/profile';
 import {
   emitVisualQaInteraction,
   VisualQaInteractionMarker,
@@ -779,6 +773,40 @@ const resolveMyPageSidebarAdapter = (
     theme,
   };
 };
+
+const achievementBase = {
+  code: 'FIRST_ATTENDANCE',
+  description: '처음으로 직관 기록을 남겼습니다!',
+  earned: true,
+  earnedAt: '2026-08-23T00:00:00',
+  iconUrl: null,
+  id: 1,
+  name: '첫 직관',
+  pointsRequired: 0,
+  rarity: 'COMMON',
+  rarityColor: '#8a8a8a',
+  rarityKo: '일반',
+};
+
+const achievementPresets = {
+  'long-korean': {
+    ...achievementBase,
+    description: '모바일 화면에서도 새로 획득한 업적의 의미와 다음 행동을 충분히 이해할 수 있도록 상세한 설명이 여러 줄로 자연스럽게 이어집니다.',
+    name: '야구장 방문과 응원 기록을 꾸준히 남긴 팬에게 주어지는 특별 업적',
+  },
+  'maximum-supported': {
+    ...achievementBase,
+    description: '설명'.repeat(250),
+    name: '업적'.repeat(50),
+  },
+  'null-optional': { ...achievementBase, description: null },
+  single: achievementBase,
+  'unbroken-token': {
+    ...achievementBase,
+    description: `DESCRIPTION-${'Y'.repeat(500)}`,
+    name: `ACHIEVEMENT-${'X'.repeat(100)}`,
+  },
+} as const;
 
 export const mypageStateAdapters: Record<string, ComponentStateAdapter> = {
   'mypage.cheer-posts-section': (context) => {
@@ -2968,6 +2996,101 @@ export const mypageStateAdapters: Record<string, ComponentStateAdapter> = {
       },
       initialPathname: '/mypage?view=changePassword',
       surfaceClassName: 'block min-h-[844px] w-[320px] max-w-none overflow-visible bg-transparent p-0 shadow-none',
+      theme,
+    };
+  },
+  'achievement.celebration-overlay': (context) => {
+    const achievement = requireStateValueFromMap(context, 'data', achievementPresets);
+    const interaction = requireStateValueFromMap(context, 'interactions', {
+      default: 'default',
+      'focus-visible': 'focus-visible',
+      hover: 'hover',
+      pressed: 'pressed',
+    });
+    if (
+      interaction !== 'default'
+      && context.interactionTargetId !== undefined
+      && context.interactionTargetId !== 'confirm'
+    ) {
+      throw new Error(`지원하지 않는 Visual QA interaction target: ${context.interactionTargetId ?? '<missing>'}`);
+    }
+    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+      dark: 'dark',
+      light: 'light',
+    });
+    return {
+      props: { achievement, onClose: () => {} },
+      captureSelector: '[data-testid="achievement-celebration-overlay"]',
+      surfaceClassName: 'block min-h-11 w-full max-w-[320px] overflow-visible bg-background p-0 shadow-none',
+      theme,
+    };
+  },
+  'notification.panel': (context) => {
+    const notificationsOverride = requireStateValueFromMap(
+      context,
+      'data',
+      visualQaNotificationData,
+    );
+    requireStateValue(context, 'permissions', 'user');
+    const interaction = requireStateValueFromMap(context, 'interactions', {
+      default: 'default',
+      'focus-visible': 'focus-visible',
+      hover: 'hover',
+      pressed: 'pressed',
+    });
+    const supportedTargets = new Set([
+      'active-tab-all',
+      'active-tab-mate',
+      'active-tab-cheer',
+      'browser-permission',
+      'first-delete',
+      'first-item',
+      'mark-all-read',
+    ]);
+    if (
+      interaction !== 'default'
+      && !supportedTargets.has(context.interactionTargetId ?? '')
+    ) {
+      throw new Error(`지원하지 않는 Visual QA notification panel target: ${context.interactionTargetId ?? '<missing>'}`);
+    }
+    const browserPermissionOverride = resolveDeclaredVariant<BrowserNotificationPermission>(context, 'browser-permission', {
+      default: 'default',
+      denied: 'denied',
+      granted: 'granted',
+      unsupported: 'unsupported',
+    });
+    const initialActiveTabOverride = resolveDeclaredVariant<'ALL' | 'CHEER' | 'MATE'>(
+      context,
+      'tab',
+      {
+        all: 'ALL',
+        cheer: 'CHEER',
+        mate: 'MATE',
+      },
+    );
+    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+      dark: 'dark',
+      light: 'light',
+    });
+    return {
+      props: {
+        browserPermissionOverride,
+        initialActiveTabOverride,
+        isLoggedInOverride: true,
+        notificationsOverride,
+        nowOverride: visualQaNotificationNow,
+        runtimeOverride: {
+          deleteNotification: async () => {},
+          markAllAsRead: async () => ({
+            notificationIds: notificationsOverride.filter((notification) => !notification.isRead).map((notification) => notification.id),
+          }),
+          markAsRead: async () => {},
+          navigate: () => {},
+          requestBrowserNotificationPermission: async () => 'granted',
+        },
+      },
+      captureSelector: '[data-testid="notification-panel"]',
+      surfaceClassName: 'block min-h-[720px] w-[320px] max-w-none overflow-hidden bg-background p-0 shadow-none',
       theme,
     };
   },

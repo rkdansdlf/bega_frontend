@@ -29,14 +29,6 @@ export function ArrowLeftIcon(props: AuthIconProps) {
   );
 }
 
-export function CheckIcon(props: AuthIconProps) {
-  return (
-    <AuthSvgIcon {...props}>
-      <path d="m20 6-11 11-5-5" />
-    </AuthSvgIcon>
-  );
-}
-
 export function CheckCircleIcon(props: AuthIconProps) {
   return (
     <AuthSvgIcon {...props}>
@@ -100,16 +92,6 @@ export function MailIcon(props: AuthIconProps) {
     <AuthSvgIcon {...props}>
       <rect x="3" y="5" width="18" height="14" rx="2" />
       <path d="m3 7 9 7 9-7" />
-    </AuthSvgIcon>
-  );
-}
-
-export function ShieldAlertIcon(props: AuthIconProps) {
-  return (
-    <AuthSvgIcon {...props}>
-      <path d="M12 3 20 6v6c0 5-3.4 8.1-8 9-4.6-.9-8-4-8-9V6l8-3Z" />
-      <path d="M12 8v5" />
-      <path d="M12 17h.01" />
     </AuthSvgIcon>
   );
 }
