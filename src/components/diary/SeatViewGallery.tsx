@@ -22,6 +22,11 @@ interface SeatViewGalleryProps {
   };
 }
 
+// 한 줄에 최대 세 장(좁은 자리는 두 장). 글자를 키우면 사진이 손톱만 해지지 않게 장수를 줄인다.
+const galleryGridClass = (compact: boolean) => (compact
+  ? 'grid-cols-[repeat(auto-fill,minmax(min(100%,max(3.5rem,40%)),1fr))]'
+  : 'grid-cols-[repeat(auto-fill,minmax(min(100%,max(3.5rem,30%)),1fr))]');
+
 function SeatViewImage({ src, alt, lightbox = false, onFailure }: { src: string; alt: string; lightbox?: boolean; onFailure?: () => void }) {
   const [failed, setFailed] = useState(false);
 
@@ -102,7 +107,7 @@ export default function SeatViewGallery({
   if (isLoading) {
     return (
       <div
-        className={`grid gap-2 ${compact ? 'grid-cols-2' : 'grid-cols-3'}`}
+        className={`grid gap-2 ${galleryGridClass(compact)}`}
         data-testid="seat-view-gallery"
       >
         {Array.from({ length: compact ? 2 : 3 }).map((_, i) => (
@@ -118,7 +123,7 @@ export default function SeatViewGallery({
   if (photos.length === 0 && !isError) {
     return (
         <div
-          className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-gray-300 dark:border-border bg-gray-50 dark:bg-secondary/50 py-6 px-4 text-center"
+          className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-gray-300 dark:border-border bg-gray-50 dark:bg-secondary/50 break-keep py-6 px-[min(1rem,4vw)] text-center"
           data-testid="seat-view-gallery"
         >
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gray-200 dark:bg-border">
@@ -133,7 +138,7 @@ export default function SeatViewGallery({
             <span className="font-bold text-primary">+50 포인트</span>를 받아요!
           </p>
         </div>
-        <Button asChild size="sm" variant="outline" className="rounded-full text-body min-h-11 sm:min-h-9">
+        <Button asChild size="sm" variant="outline" className="h-auto max-w-full whitespace-normal rounded-[1.25rem] !px-[min(0.75rem,2vw)] text-[length:min(var(--font-body-size),7vw)] min-h-11 sm:min-h-9">
           <Link to="/mypage" data-testid="seat-view-share-link">다이어리에서 공유하기</Link>
         </Button>
       </div>
@@ -143,7 +148,7 @@ export default function SeatViewGallery({
   return (
     <>
       <div
-        className={`grid gap-2 ${compact ? 'grid-cols-2' : 'grid-cols-3'}`}
+        className={`grid gap-2 ${galleryGridClass(compact)}`}
         data-testid="seat-view-gallery"
       >
         {isError && (
@@ -255,9 +260,9 @@ export default function SeatViewGallery({
             onFailure={() => setLightboxFailed(true)}
           />
           {(lightboxPhoto.section || lightboxPhoto.diaryDate) && (
-            <div data-testid="seat-view-lightbox-caption" className={`${lightboxFailed ? 'shrink-0' : 'absolute bottom-6 left-1/2 -translate-x-1/2'} rounded-full bg-black/60 px-4 py-1.5 text-body text-white backdrop-blur-sm`}>
+            <div data-testid="seat-view-lightbox-caption" className={`${lightboxFailed ? 'shrink-0' : 'absolute bottom-6 left-1/2 -translate-x-1/2'} w-max max-w-[calc(100%-2rem)] break-keep rounded-[1.25rem] bg-black/60 px-4 py-1.5 text-center text-body text-white backdrop-blur-sm`}>
               {lightboxPhoto.section && <span>{lightboxPhoto.section} </span>}
-              {lightboxPhoto.diaryDate && <span>· {lightboxPhoto.diaryDate}</span>}
+              {lightboxPhoto.diaryDate && <span className="whitespace-nowrap">· {lightboxPhoto.diaryDate}</span>}
             </div>
           )}
         </div>,

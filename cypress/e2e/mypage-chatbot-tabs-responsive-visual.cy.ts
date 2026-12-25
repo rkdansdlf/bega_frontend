@@ -1,5 +1,6 @@
 /// <reference types="cypress" />
 
+import { outsideBox, splitWords } from '../support/clippedControls';
 import { visitHomePage } from '../support/homePage';
 
 const viewports = [
@@ -210,6 +211,12 @@ describe('My Page chatbot tab responsive layout', () => {
           ]) {
             cy.getBySel(tabId).should('be.visible').click({ force: true })
               .should('have.attr', 'aria-selected', 'true');
+            const body = { 'chatbot-tab-conversation': null, 'chatbot-tab-history': '아직 저장된 대화가 없습니다.', 'chatbot-tab-favorites': '즐겨찾기한 답변이 없습니다.' }[tabId];
+            if (body) cy.contains('[data-testid="chatbot-panel"]', body).should('exist');
+            cy.get('[data-testid="chatbot-panel"]').should(($panel) => {
+              expect(splitWords($panel[0]), `${tabId}: words split across lines`).to.deep.equal([]);
+              expect(outsideBox($panel[0], 'p, span, button, h3'), `${tabId}: outside the panel`).to.deep.equal([]);
+            });
           }
           if (rootFontSize === 32) {
             cy.screenshot(`mypage-chatbot-tabs/${viewport.width}px-${theme}-32px`, { capture: 'viewport' });

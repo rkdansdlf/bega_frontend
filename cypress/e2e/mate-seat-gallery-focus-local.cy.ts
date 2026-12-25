@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { outsideBox, splitWords, truncatedLabels } from '../support/clippedControls';
 
 // Non-production fiction only; no real game, ticket, photo, account or venue.
 const user = { id: 99270, email: 'gallery@example.invalid', name: '합성 갤러리 참여자',
@@ -72,6 +73,12 @@ describe('Mate seat gallery synthetic responsive states', () => {
                     } });
                     const capture = (state: string, selector = gallery) => {
                         cy.get(selector).then(($el) => $el[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
+                        cy.get(panel).closest('[role="dialog"]').then(($dialog) => {
+                            splitWords($dialog[0]).forEach((word) => findings.push(`${state}: word split across lines ${word}`));
+                            truncatedLabels($dialog[0]).forEach((label) => findings.push(`${state}: label cut with an ellipsis ${label}`));
+                            outsideBox($dialog[0], 'h2, h3, p, span, a, button').forEach((name) => findings.push(`${state}: outside the dialog ${name}`));
+                        });
+                        if (state.includes('lightbox')) cy.get(box).then(($box) => splitWords($box[0]).forEach((word) => findings.push(`${state}: word split across lines ${word}`)));
                         cy.screenshot(`mate-seat-gallery-${id}-${state}`, { capture: 'viewport' });
                         cy.then(persist);
                     };
@@ -83,7 +90,9 @@ describe('Mate seat gallery synthetic responsive states', () => {
                             const receivesPointer = hit === el || Boolean(hit && el.contains(hit));
                             observations.push({ state, control: selector, width: r.width, height: r.height, left: r.left, right: r.right,
                                 top: r.top, bottom: r.bottom, receivesPointer, hit: hit?.closest('[data-testid]')?.getAttribute('data-testid') });
-                            if (r.width < 44 || r.height < 44 || r.left < -1 || r.right > width + 1 || !receivesPointer
+                            // 마우스를 쓰는 넓은 화면의 공용 버튼은 36px이다.
+                            const smallest = width === 1280 ? 36 : 44;
+                            if (r.width < smallest || r.height < smallest || r.left < -1 || r.right > width + 1 || !receivesPointer
                                 || el.scrollWidth > el.clientWidth + 1) findings.push(`${state}: control size/bounds/center`);
                         });
                         cy.then(persist);
@@ -186,7 +195,7 @@ describe('Mate seat gallery synthetic responsive states', () => {
                         observations.push({ finished: true, documentWidth: Math.max(doc.documentElement.scrollWidth, doc.body.scrollWidth) });
                     });
                     cy.then(persist);
-                    cy.then(() => expect(findings.filter((item) => item.includes('lightbox')), 'Mate lightbox focus findings').to.deep.equal([]));
+                    cy.then(() => expect(findings, 'Mate seat gallery findings').to.deep.equal([]));
                 });
             }
         }

@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { outsideBox, splitWords, truncatedLabels } from '../support/clippedControls';
 
 type Theme = 'light' | 'dark';
 
@@ -142,6 +143,10 @@ describe('Mate party card mobile layout', () => {
             expect(getComputedStyle(hostName).whiteSpace, 'host name can wrap').to.eq('normal');
             expect(getComputedStyle(hostName).textOverflow, 'host name is not ellipsized').not.to.eq('ellipsis');
             expect(hostName.textContent).to.include('아주긴호스트이름');
+            // 띄어쓰기 없는 긴 호스트 이름은 어디서든 나뉘어야 상자를 벗어나지 않는다.
+            expect(splitWords(card).filter((word) => word !== party.hostName), 'words split across lines').to.deep.equal([]);
+            expect(truncatedLabels(card), 'labels cut with an ellipsis').to.deep.equal([]);
+            expect(outsideBox(card, 'p, span, img, button'), 'outside the card').to.deep.equal([]);
             expect(cardRect.left, 'card stays within viewport').to.be.at.least(-1);
             expect(cardRect.right, 'card stays within viewport').to.be.at.most(width + 1);
           });

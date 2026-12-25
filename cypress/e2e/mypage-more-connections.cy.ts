@@ -1,5 +1,6 @@
 /// <reference types="cypress" />
 
+import { outsideBox, splitWords, truncatedLabels } from '../support/clippedControls';
 import {
     DEFAULT_CYPRESS_AUTH_TOKEN,
     seedCypressAuthState,
@@ -182,6 +183,20 @@ const setupAuthenticatedMocks = () => {
     }).as('getSecurityEvents');
 };
 
+/** 가장 좁은 화면에서 글자를 200%로 키워도 끊기거나 줄거나 밀린 글자가 없어야 한다. */
+const assertReadableAtLargeText = (selector: string) => {
+    cy.viewport(320, 844);
+    cy.document().then((doc) => { doc.documentElement.style.fontSize = '32px'; });
+    cy.get(selector).should(($section) => {
+        // 이메일 주소는 띄어쓰기가 없는 긴 글자라 나뉘어도 된다.
+        expect(splitWords($section[0]).filter((word) => !word.includes('@')), 'words split across lines').to.deep.equal([]);
+        expect(truncatedLabels($section[0]), 'labels cut with an ellipsis').to.deep.equal([]);
+        expect(outsideBox($section[0], 'h1, h2, h3, p, span, strong, button, input'), 'outside the section').to.deep.equal([]);
+    });
+    cy.get(selector).scrollIntoView();
+    cy.screenshot(`mypage-more-${selector.replace(/[^a-z-]/g, '')}-320-32`, { capture: 'viewport' });
+};
+
 describe('MyPage more menu backend connections', () => {
     beforeEach(() => {
         setupAuthenticatedMocks();
@@ -199,6 +214,7 @@ describe('MyPage more menu backend connections', () => {
         cy.wait('@getNotifications');
         cy.get('[data-testid="mypage-alerts-section"]').should('be.visible');
         cy.contains('파티 신청 접수').should('be.visible');
+        assertReadableAtLargeText('[data-testid="mypage-alerts-section"]');
     });
 
     it('loads the badge catalog view from the diary statistics API', () => {
@@ -211,6 +227,7 @@ describe('MyPage more menu backend connections', () => {
         cy.get('[data-testid="mypage-badge-showcase"]')
             .find('[data-testid="mypage-badge-orb"]')
             .should('have.length', 5);
+        assertReadableAtLargeText('[data-testid="mypage-badge-catalog"]');
     });
 
     it('loads connected accounts and account security from the MyPage backend flow', () => {
@@ -229,6 +246,7 @@ describe('MyPage more menu backend connections', () => {
         cy.wait('@getSecurityEvents');
         cy.contains('Mac Chrome').should('be.visible');
         cy.contains('새 기기 로그인').should('be.visible');
+        assertReadableAtLargeText('[data-testid="account-settings-section"]');
     });
 
     it('redirects /mypage/:handle to the public /profile/:handle backend flow', () => {

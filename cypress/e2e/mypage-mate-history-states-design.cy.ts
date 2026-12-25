@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { outsideBox, splitWords, truncatedLabels } from '../support/clippedControls';
 import type { MateParty } from '../../src/types/mate';
 
 // These are fictional UI records, not real baseball games, venues or applications.
@@ -22,7 +23,7 @@ describe('My Page mate history supported read states', () => {
         expect(Array.from($cards, (card) => card.querySelector('h3')?.textContent?.trim()))
           .to.deep.equal(Array.from({ length: count }, (_, index) => makeParty(index).stadium));
       });
-      const findings: string[] = [], pendingStateFindings: string[] = [];
+      const findings: string[] = [];
       const unexpected: string[] = [], mutations: string[] = [], reads: string[] = [];
       const observations: Array<Record<string, unknown>> = [], keys: Array<{ trusted: boolean }> = [];
       let allReads = 0, moreReads = 0, foreignBlocked = 0, finished = false;
@@ -32,7 +33,7 @@ describe('My Page mate history supported read states', () => {
       const moreGate = new Cypress.Promise<void>((resolve) => { releaseMore = resolve; });
       const persist = () => cy.then(() => cy.writeFile(`${Cypress.config('screenshotsFolder')}/mate-history-${id}.json`, {
         width, font, theme, allReads, moreReads, foreignBlocked, reads, unexpected, mutations, keys,
-        findings, pendingStateFindings, observations, finished,
+        findings, observations, finished,
       }));
       cy.intercept({ url: '**', middleware: true }, (req) => {
         const url = new URL(req.url);
@@ -97,6 +98,12 @@ describe('My Page mate history supported read states', () => {
           });
           observations.push({ state, kind: 'card-boundaries', escaped });
           if (escaped.length) findings.push(`${state}: card content exceeds card boundary`);
+          // TESTH는 로고가 없을 때 보이는 합성 팀 코드다. 실제 팀 코드는 세 글자를 넘지 않는다.
+          splitWords(el).filter((word) => word !== 'TESTH').forEach((word) => findings.push(`${state}: word split across lines ${word}`));
+          truncatedLabels(el).forEach((label) => findings.push(`${state}: label cut with an ellipsis ${label}`));
+          outsideBox(el, 'h1, h3, p, span, strong, button').forEach((name) => findings.push(`${state}: outside the section ${name}`));
+          const tabs = el.querySelector('[data-testid="mypage-mate-history-tabs"]')!;
+          if (tabs.scrollHeight > tabs.clientHeight) findings.push(`${state}: tabs scroll vertically`);
           if (state === 'all-held') {
             const targets = Array.from(el.querySelectorAll<HTMLElement>('[data-testid="mypage-mate-history-tabs"] button')).map((target) => {
               const r = target.getBoundingClientRect(); return { target: target.getAttribute('data-testid'), width: r.width, height: r.height };
@@ -119,14 +126,18 @@ describe('My Page mate history supported read states', () => {
       cy.then(() => releaseAll()); cy.wait('@history-all-0').its('response.statusCode').should('equal', 503);
       cy.wait('@history-all-0').its('response.statusCode').should('equal', 503);
       cy.contains(section, '메이트 내역을 불러오는 중...').should('not.exist'); sample('all503');
-      cy.get(section).then(($el) => {
-        const falseEmpty = $el.text().includes('참여한 메이트 내역이 없습니다');
-        const localErrorIndicator = /불러오.*(실패|못)|오류|다시 시도/.test($el.text());
-        observations.push({ state: 'initial-error-distinction', falseEmpty, localErrorIndicator,
-          toastPresent: $el[0].ownerDocument.body.textContent?.includes('메이트 내역을 불러오는데 실패했습니다.') });
-        if (falseEmpty) pendingStateFindings.push('all503: failed initial query presented as healthy empty');
-        if (!localErrorIndicator) pendingStateFindings.push('all503: no local error indicator');
+      // 조회에 실패한 것을 '없음'이라고 하지 않는다.
+      cy.get('[data-testid="mypage-mate-history-error"]').should('have.attr', 'role', 'alert').and('contain.text', '메이트 내역을 불러오지 못했습니다');
+      cy.get(section).should('not.contain.text', '참여한 메이트 내역이 없습니다');
+      cy.get('[data-testid="mypage-mate-history-retry"]').then(($retry) => {
+        const r = $retry[0].getBoundingClientRect();
+        if (r.width < 43.99 || r.height < 43.99) findings.push('all503: retry below44px');
       });
+      cy.then(() => { allowAllRecovery = true; });
+      align('[data-testid="mypage-mate-history-retry"]');
+      cy.get('[data-testid="mypage-mate-history-retry"]').click({ scrollBehavior: false });
+      cy.wait('@history-all-0').its('response.statusCode').should('equal', 200);
+      cy.contains(section, '참여한 메이트 내역이 없습니다').should('exist'); cy.get(cards).should('not.exist'); sample('all-recovered-empty');
       tab('completed'); cy.wait('@history-completed-0'); cy.contains(section, '완료된 메이트 내역이 없습니다').should('exist'); sample('completed-empty');
       tab('ongoing'); cy.wait('@history-ongoing-0'); assertCards(20); sample('ongoing-page0');
       const measureNative = (expected: string, label: string) => {
@@ -151,11 +162,9 @@ describe('My Page mate history supported read states', () => {
       cy.then(() => { allowMoreRecovery = true; });
       cy.get(more).click(); cy.wait('@history-ongoing-1').its('response.statusCode').should('equal', 200);
       assertCards(21); cy.get(more).should('not.exist'); sample('more-recovered');
-      cy.then(() => { allowAllRecovery = true; }); tab('all'); cy.wait('@history-all-0').its('response.statusCode').should('equal', 200);
-      cy.contains(section, '참여한 메이트 내역이 없습니다').should('exist'); cy.get(cards).should('not.exist'); sample('all-recovered-empty');
       tab('completed'); cy.contains(section, '완료된 메이트 내역이 없습니다').should('exist');
       cy.then(() => {
-        expect(reads).to.deep.equal(['all:0', 'all:0', 'completed:0', 'ongoing:0', 'ongoing:1', 'ongoing:1', 'ongoing:1', 'all:0']);
+        expect(reads).to.deep.equal(['all:0', 'all:0', 'all:0', 'completed:0', 'ongoing:0', 'ongoing:1', 'ongoing:1', 'ongoing:1']);
         expect(keys).to.have.length(2); expect(keys.every((key) => key.trusted)).to.equal(true);
         expect(mutations).to.deep.equal([]); expect(unexpected).to.deep.equal([]); finished = true;
       }); persist(); cy.then(() => expect(findings, 'mate-history design findings').to.deep.equal([]));

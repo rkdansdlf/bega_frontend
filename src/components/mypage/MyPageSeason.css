@@ -984,6 +984,7 @@ button.mypage-season-cell:focus-visible {
   margin: 4px 0 0;
   color: var(--mp-fg-muted);
   font-size: 13px;
+  word-break: keep-all;
 }
 
 .mypage-season-cta {
@@ -1641,6 +1642,7 @@ button.mypage-season-cell:focus-visible {
   padding: 28px;
   color: var(--mp-fg-soft);
   text-align: center;
+  word-break: keep-all;
   animation: mypage-season-fade 0.24s ease-out both;
 }
 
@@ -1856,6 +1858,7 @@ button.mypage-season-cell:focus-visible {
   padding: 10px 0;
   color: var(--mp-fg-soft);
   font-size: 13px;
+  word-break: keep-all;
 }
 
 .mypage-season-list-row:first-child {
@@ -1863,6 +1866,7 @@ button.mypage-season-cell:focus-visible {
 }
 
 .mypage-season-list-row b {
+  flex-shrink: 0;
   margin-left: auto;
   color: var(--mp-fg);
 }
@@ -2069,6 +2073,8 @@ button.mypage-season-cell:focus-visible {
   align-items: center;
   gap: 6px;
   overflow-x: auto;
+  /* 버튼의 -1px 아래 여백만큼 비워 두지 않으면 세로 스크롤바가 생긴다. */
+  padding-bottom: 1px;
 }
 
 .mypage-season-tabs button {
@@ -2565,6 +2571,7 @@ button.mypage-season-cell:focus-visible {
 
   .mypage-season-mate-top {
     flex-direction: column;
+    align-items: flex-start;
     gap: 8px;
   }
 

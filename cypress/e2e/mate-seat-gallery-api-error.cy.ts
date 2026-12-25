@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { outsideBox, splitWords, truncatedLabels } from '../support/clippedControls';
 
 // Fictional local records only; no real account, game, venue, ticket or photo.
 const user = { id: 99270, email: 'gallery@example.invalid', name: '합성 갤러리 참여자',
@@ -74,6 +75,11 @@ describe('Mate gallery query error versus normal empty', () => {
                     };
                     const capture = (state: string) => {
                         cy.get(gallery).then(($el) => $el[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
+                        cy.get(panel).closest('[role="dialog"]').then(($dialog) => {
+                            splitWords($dialog[0]).forEach((word) => findings.push(`${state}: word split across lines ${word}`));
+                            truncatedLabels($dialog[0]).forEach((label) => findings.push(`${state}: label cut with an ellipsis ${label}`));
+                            outsideBox($dialog[0], 'h2, h3, p, span, a, button').forEach((name) => findings.push(`${state}: outside the dialog ${name}`));
+                        });
                         cy.screenshot(`mate-gallery-query-${id}-${state}`, { capture: 'viewport' });
                         cy.then(persist);
                     };
