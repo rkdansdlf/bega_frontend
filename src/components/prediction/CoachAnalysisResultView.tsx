@@ -41,6 +41,8 @@ import RiskTimeline from './RiskTimeline';
 import RiskVersus from './RiskVersus';
 import { shortTeamName, useIsDark } from './coachRiskHelpers';
 import { getCoachTokens, IMPACT } from './coachStyleTokens';
+import { requestChatbotOpenWithPrompt } from '../../utils/chatbotLauncher';
+import { buildCoachFollowUpPrompts } from '../../utils/coachFollowUpPrompt';
 
 export interface CoachAnalysisResultViewProps {
     analysisData: CoachAnalysisData | null;
@@ -1045,6 +1047,46 @@ export default function CoachAnalysisResultView({
                             </details>
                         </section>
                     )}
+
+                    {(() => {
+                        const followUpPrompts = buildCoachFollowUpPrompts({
+                            analysisData,
+                            awayTeamName: awayTeamId ? shortTeamName(awayTeamId) : null,
+                            homeTeamName: homeTeamId ? shortTeamName(homeTeamId) : null,
+                            isReviewMode,
+                        });
+                        return (
+                            <section
+                                data-testid="coach-chatbot-followup"
+                                aria-label="AI 챗봇 이어서 질문하기"
+                                className="mt-8 rounded-xl border border-emerald-200/80 bg-emerald-50/60 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30"
+                            >
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <p className="m-0 text-15 font-extrabold text-slate-950 dark:text-white">
+                                            이 분석 내용으로 AI 챗봇에게 더 물어보기
+                                        </p>
+                                        <p className="m-0 mt-0.5 text-13 text-slate-600 dark:text-slate-300">
+                                            아래 추천 질문을 선택하면 챗봇 입력창에 경기 맥락이 바로 채워집니다.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className="mt-3 flex flex-wrap gap-2">
+                                    {followUpPrompts.map((item) => (
+                                        <button
+                                            key={item.id}
+                                            type="button"
+                                            data-testid={`coach-followup-${item.id}`}
+                                            onClick={() => requestChatbotOpenWithPrompt(item.prompt)}
+                                            className="inline-flex min-h-9 items-center rounded-full border border-emerald-300 bg-white px-3 py-1.5 text-13 font-semibold text-emerald-900 shadow-xs transition-colors hover:bg-emerald-100/80 dark:border-emerald-700/70 dark:bg-slate-900 dark:text-emerald-200 dark:hover:bg-emerald-900/50"
+                                        >
+                                            {item.label}
+                                        </button>
+                                    ))}
+                                </div>
+                            </section>
+                        );
+                    })()}
                 </div>
             </div>
         </div>
