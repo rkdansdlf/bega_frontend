@@ -17,7 +17,7 @@ export const mateMetaLabelClass =
   'text-13 font-semibold leading-snug text-gray-500 dark:text-white/70';
 
 export const mateSummaryGridClass =
-  'grid gap-3 sm:grid-cols-2';
+  'grid grid-cols-1 gap-3 sm:grid-cols-2';
 
 export const mateSubtlePanelClass =
   'rounded-xl border border-dashed border-gray-200 bg-white/80 dark:border-border/70 dark:bg-card/70';

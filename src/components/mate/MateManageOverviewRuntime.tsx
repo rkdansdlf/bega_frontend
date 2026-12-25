@@ -57,12 +57,12 @@ type SummaryItemProps = {
 
 function SummaryItem({ icon: Icon, label, value, detail }: SummaryItemProps) {
   return (
-    <div className={`${mateInsetPanelClass} p-4`}>
-      <div className="flex items-start gap-3">
+    <div className={`${mateInsetPanelClass} p-[min(1rem,5vw)]`}>
+      <div className="flex flex-wrap items-start gap-3">
         <div className="rounded-2xl border border-gray-200/80 bg-white p-2.5 shadow-sm dark:border-border/70 dark:bg-card/80">
           <Icon className="h-4 w-4 text-primary" />
         </div>
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1 basis-32">
           <p className={mateMetaLabelClass}>
             {label}
           </p>
@@ -186,7 +186,7 @@ export default function MateManageOverviewRuntime({
                     </div>
                   </div>
 
-                  <div className={`${mateInsetPanelClass} min-w-full p-4 sm:min-w-[280px] lg:max-w-[320px]`}>
+                  <div className={`${mateInsetPanelClass} min-w-full p-[min(1rem,5vw)] sm:min-w-[280px] lg:max-w-[320px]`}>
                     <div className="grid gap-3 text-body text-gray-600 dark:text-white">
                       <div className="flex items-start gap-3">
                         <MateCalendarIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
