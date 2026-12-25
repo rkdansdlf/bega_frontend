@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { installPredictionBootstrapIntercept } from '../support/predictionPage';
+import { outsideBox } from '../support/clippedControls';
 import { visitHomePage } from '../support/homePage';
 
 describe('Home to Prediction deep link', () => {
@@ -407,6 +408,23 @@ describe('Home to Prediction deep link', () => {
         cy.contains('경기 목록에서 다시 선택해주세요.').should('be.visible');
         cy.get('@getScheduleDay.all').should('have.length', 0);
         cy.get('@getGameDetail.all').should('have.length', 0);
+
+        // The same header at 320px with 200% text.
+        cy.viewport(320, 844);
+        cy.document().then((doc) => { doc.documentElement.style.fontSize = '32px'; });
+        cy.get('[data-testid="prediction-tab-match"]').should(($tab) => {
+            const doc = $tab[0].ownerDocument;
+            const header = doc.querySelector('a[href="/leaderboard"]')!.closest('.bg-card')!;
+            expect(outsideBox(header, 'a, button, h2'), 'outside the header card').to.deep.equal([]);
+            const share = header.querySelector<HTMLElement>('a[href="/mypage"]')!;
+            expect(share.scrollWidth, 'share hint is not shortened').to.be.at.most(share.clientWidth + 1);
+            const tabs = Array.from(header.querySelectorAll<HTMLElement>('[data-testid^="prediction-tab-"]'));
+            tabs.forEach((tab) => expect(tab.scrollWidth, `${tab.textContent} fits`).to.be.at.most(tab.clientWidth + 1));
+            const labels = Array.from(doc.querySelectorAll<HTMLElement>('.mobile-chrome-label')).filter((label) => label.getClientRects().length > 0);
+            expect(labels, 'bottom menu labels').to.have.length(4);
+            labels.forEach((label) => expect(label.scrollWidth, `${label.textContent} is not shortened`).to.be.at.most(label.clientWidth + 1));
+        });
+        cy.screenshot('prediction-header-320-200', { capture: 'viewport' });
     });
 
     it('keeps seeded game data visible while background detail refresh is running', () => {

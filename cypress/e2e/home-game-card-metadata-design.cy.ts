@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-export {};
+import { outsideBox, splitWords } from '../support/clippedControls';
 
 const viewports = [
   { width: 320, height: 844 },
@@ -240,6 +240,25 @@ describe('Home game-card location metadata layout', () => {
         ]) {
           if (!accessibleName.includes(part)) findings.push(`completed card accessible name omits ${part}`);
         }
+      });
+
+      cy.get('[data-testid="home-game-card"]').should(($cards) => {
+        $cards.each((_, card) => {
+          const win = card.ownerDocument.defaultView!;
+          for (const name of ['합성 원정 팀', '합성 홈 팀']) {
+            const shown = Array.from(card.querySelectorAll<HTMLElement>('p'))
+              .filter((text) => text.textContent?.trim() === name && text.getClientRects().length > 0);
+            expect(shown, `${name} is shown once`).to.have.length(1);
+            expect(shown[0].scrollWidth, `${name} is not shortened`).to.be.at.most(shown[0].clientWidth + 1);
+            expect(splitWords(shown[0]), `${name} words split across lines`).to.deep.equal([]);
+          }
+          expect(outsideBox(card, 'p, span, img'), 'outside the card').to.deep.equal([]);
+          card.querySelectorAll<HTMLElement>('[class*="h-9"][class*="w-9"], [class*="h-10"][class*="w-10"]').forEach((logo) => {
+            const box = logo.getBoundingClientRect();
+            if (!box.width || win.getComputedStyle(logo).visibility === 'hidden') return;
+            expect(Math.abs(box.width - box.height), 'team logo stays round').to.be.at.most(1);
+          });
+        });
       });
 
       cy.screenshot(`home-game-card-metadata-${id}`, { capture: 'viewport' });

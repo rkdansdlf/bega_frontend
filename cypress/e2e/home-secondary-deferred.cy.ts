@@ -45,7 +45,7 @@ describe('Home secondary panels deferred loading', () => {
 
     cy.intercept('GET', '**/api/home/widgets*', {
       statusCode: 200,
-      delayMs: 1200,
+      delay: 1200,
       body: {
         hotCheerPosts: [],
         featuredMates: [],
@@ -78,9 +78,12 @@ describe('Home secondary panels deferred loading', () => {
       expect(chunkCounts.calendar).to.eq(0);
     });
 
+    // The widgets answer after 1.2s: until then the panels hold their place without claiming to be empty.
+    cy.contains('모집 중인 팟이 없습니다').should('not.exist');
     cy.wait('@getHomeWidgetsDeferred');
     cy.contains('직관 메이트 찾기', { timeout: 5000 }).should('be.visible');
     cy.contains('팀 순위').should('be.visible');
+    cy.contains(/모집 중인 팟이\s*없습니다/).should('be.visible');
 
     cy.window().then((win) => {
       const chunkCounts = getHomeChunkResourceCounts(win);

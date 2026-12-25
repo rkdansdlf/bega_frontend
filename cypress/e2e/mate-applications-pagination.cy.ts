@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { outsideBox, splitWords } from '../support/clippedControls';
 
 describe('Mate host application pagination', () => {
   it('shows exact status totals and requests the selected page from the paginated APIs', () => {
@@ -128,5 +129,25 @@ describe('Mate host application pagination', () => {
     cy.get('[data-testid="mate-manage-application-page-count"]').should('have.text', '2 / 3');
     cy.contains('pending 신청자 30').should('be.visible');
     cy.contains('pending 신청자 0').should('not.exist');
+
+    for (const font of [16, 32]) {
+      cy.viewport(320, 844);
+      cy.document().then((doc) => { doc.documentElement.style.fontSize = `${font}px`; });
+      cy.get('[data-testid="mate-manage-applications-runtime"]').should(($runtime) => {
+        const runtime = $runtime[0];
+        expect(outsideBox(runtime, 'button, p, h2, nav'), `outside the list at ${font}px`).to.deep.equal([]);
+        const card = runtime.querySelector('[data-testid="manage-application-pending"]')!;
+        expect(outsideBox(card, 'p, button, div'), `outside the application at ${font}px`).to.deep.equal([]);
+        const controls = Array.from(runtime.querySelectorAll('[data-testid^="mate-manage-applications-tab-"], nav button, nav span'));
+        expect(controls.flatMap(splitWords), `words split across lines at ${font}px`).to.deep.equal([]);
+        expect(splitWords(card.querySelector('p')!), `applicant name at ${font}px`).to.deep.equal([]);
+      });
+      cy.get('[data-testid="mate-manage-applications-tab-pending"]').scrollIntoView();
+      cy.screenshot(`mate-applications-320-${font}`, { capture: 'viewport' });
+    }
+    cy.get('[aria-label="다음 신청 페이지"]').click();
+    cy.wait('@pendingApplicationsPage2');
+    cy.get('[data-testid="mate-manage-application-page-count"]').should('have.text', '3 / 3');
+    cy.get('[aria-label="다음 신청 페이지"]').should('be.disabled');
   });
 });
