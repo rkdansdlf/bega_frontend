@@ -92,7 +92,7 @@ export default function MateCheckInContentRuntime({
       aria-label="체크인 개요 준비 중"
       className="min-w-0 space-y-3"
     >
-      <Card className={`p-5 sm:p-6 ${mateSectionCardClass}`}>
+      <Card className={`px-[min(1.25rem,6.25vw)] py-5 sm:p-6 ${mateSectionCardClass}`}>
         <div className="space-y-4">
           <div>
             <p className="text-body font-semibold text-gray-800 dark:text-white">체크인 정보를 준비하고 있습니다.</p>
@@ -119,7 +119,7 @@ export default function MateCheckInContentRuntime({
       aria-label="체크인 상태 준비 중"
       className="min-w-0 space-y-6"
     >
-      <Card className={`p-5 sm:p-6 ${mateSectionCardClass}`}>
+      <Card className={`px-[min(1.25rem,6.25vw)] py-5 sm:p-6 ${mateSectionCardClass}`}>
         <div className="space-y-4">
           <p className="text-body font-semibold text-gray-800 dark:text-white">내 체크인 상태 확인 중</p>
           <div className="space-y-4 animate-pulse">
@@ -128,7 +128,7 @@ export default function MateCheckInContentRuntime({
           </div>
         </div>
       </Card>
-      <Card className={`p-5 sm:p-6 ${mateSectionCardClass}`}>
+      <Card className={`px-[min(1.25rem,6.25vw)] py-5 sm:p-6 ${mateSectionCardClass}`}>
         <div className="space-y-4">
           <p className="text-body font-semibold text-gray-800 dark:text-white">진행률을 불러오고 있습니다.</p>
           <div className="space-y-4 animate-pulse">

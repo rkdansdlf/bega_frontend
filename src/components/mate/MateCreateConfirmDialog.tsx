@@ -44,7 +44,7 @@ export default function MateCreateConfirmDialog({
   return (
     <div className="fixed inset-0 z-[80]">
       <div className="absolute inset-0 bg-black/50" aria-hidden="true" onClick={onCancel} />
-      <div className="absolute inset-0 overflow-y-auto p-4" onClick={onCancel}>
+      <div className="absolute inset-0 overflow-y-auto p-[min(1rem,5vw)]" onClick={onCancel}>
         <div className="flex min-h-full items-start justify-center sm:items-center">
           <div
             ref={dialogRef}
@@ -56,28 +56,28 @@ export default function MateCreateConfirmDialog({
             data-testid="mate-create-confirm-dialog"
             tabIndex={-1}
             onClick={(event) => event.stopPropagation()}
-            className="min-w-0 w-full max-w-[calc(100vw-2rem)] overflow-x-clip rounded-xl border bg-background p-6 shadow-dialog ring-1 ring-black/5 focus:outline-none sm:max-w-md"
+            className="min-w-0 w-full overflow-x-clip rounded-xl border bg-background px-[min(1.5rem,6vw)] py-6 shadow-dialog ring-1 ring-black/5 focus:outline-none sm:max-w-md"
           >
             <div className="min-w-0 space-y-2">
               <h2 id="mate-create-confirm-title" className="text-lg font-semibold text-primary">
                 파티 생성 확인
               </h2>
-              <p id="mate-create-confirm-description" className="text-body text-muted-foreground">
+              <p id="mate-create-confirm-description" className="text-[length:min(var(--font-body-size),9vw)] text-muted-foreground">
                 아래 내용을 확인하고 파티를 생성하시겠습니까?
               </p>
             </div>
 
             <div className="min-w-0 space-y-4 py-4">
-              <div className="flex min-w-0 flex-col gap-3 rounded-lg bg-gray-50 p-4 dark:bg-card sm:flex-row sm:items-center sm:justify-center">
-              <div className="flex items-center justify-center gap-2">
+              <div className="flex min-w-0 flex-col gap-3 rounded-lg bg-gray-50 px-[min(1rem,5vw)] py-4 dark:bg-card sm:flex-row sm:items-center sm:justify-center">
+              <div className="flex min-w-0 items-center justify-center gap-2">
                 <TeamLogo teamId={formData.awayTeam} size="sm" />
-                <span className="font-bold text-body text-foreground">
+                <span className="min-w-0 text-body font-bold text-foreground">
                   {TEAMS.find((team) => team.id === formData.awayTeam)?.name}
                 </span>
               </div>
               <span className="text-center text-gray-500 dark:text-gray-400 text-body font-bold">VS</span>
-              <div className="flex items-center justify-center gap-2">
-                <span className="font-bold text-body text-foreground">
+              <div className="flex min-w-0 items-center justify-center gap-2">
+                <span className="min-w-0 text-body font-bold text-foreground">
                   {TEAMS.find((team) => team.id === formData.homeTeam)?.name}
                 </span>
                 <TeamLogo teamId={formData.homeTeam} size="sm" />
