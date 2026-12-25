@@ -180,7 +180,7 @@ export default function PredictionRuntime({
         />
       </Suspense>
       <div className="mx-auto max-w-7xl px-[16px] pb-5 pt-4 sm:px-6 sm:pt-5 lg:px-8">
-        <div className="mb-4 overflow-hidden rounded-2xl border border-border/80 bg-card px-4 pb-4 pt-5 shadow-sm sm:px-5">
+        <div className="mb-4 overflow-hidden rounded-2xl border border-border/80 bg-card px-[min(1rem,5vw)] pb-4 pt-5 shadow-sm sm:px-5">
           <div className="flex flex-wrap items-center justify-between gap-3 animate-in fade-in slide-in-from-bottom-2 duration-500">
             <div className="flex min-w-0 flex-wrap items-center gap-3">
               <PredictionLineChartIcon className="h-6 w-6 shrink-0 text-foreground" />
@@ -214,7 +214,7 @@ export default function PredictionRuntime({
             <div className="mt-3 flex items-center gap-2">
               <Link
                 to="/mypage"
-                className="inline-flex min-h-11 min-w-0 flex-1 items-center truncate rounded-lg text-12 font-bold leading-relaxed text-primary underline-offset-4 hover:underline dark:text-primary-light sm:text-13"
+                className="inline-flex min-h-11 min-w-0 flex-1 items-center break-keep rounded-lg text-12 font-bold leading-relaxed text-primary underline-offset-4 hover:underline dark:text-primary-light sm:text-13"
               >
                 📸 다이어리 시야 사진 공유 → 리더보드 +50P
               </Link>
@@ -237,7 +237,7 @@ export default function PredictionRuntime({
                   onClick={() => handleTabChange(id)}
                   data-testid={`prediction-tab-${id}`}
                   aria-pressed={activeTab === id}
-                  className={`relative z-10 min-h-11 flex-1 rounded-lg px-4 py-1.5 text-13 font-extrabold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-body ${
+                  className={`relative z-10 min-h-11 flex-1 whitespace-nowrap rounded-lg px-[clamp(2px,calc(32px-1rem),16px)] py-1.5 text-13 font-extrabold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-4 sm:text-body ${
                     activeTab === id ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >

@@ -558,11 +558,11 @@ export default function HomeSecondaryPanels({
             size="iconTouch"
             data-testid="home-secondary-ranking-previous"
             onClick={onLoadPreviousRankingSeason}
-            className="rounded-md text-zinc-600 hover:bg-zinc-200 hover:text-zinc-900 dark:text-white dark:hover:bg-zinc-800/60 dark:hover:text-white"
+            className="!w-[clamp(44px,2.75rem,14vw)] rounded-md text-zinc-600 hover:bg-zinc-200 hover:text-zinc-900 dark:text-white dark:hover:bg-zinc-800/60 dark:hover:text-white"
           >
             <ChevronLeftIcon className="h-4 w-4" />
           </Button>
-          <span className="w-12 text-center text-15 font-bold text-zinc-900 dark:text-white">
+          <span className="w-[min(3rem,22vw)] text-center text-15 font-bold text-zinc-900 dark:text-white">
             {rankingSeasonYear}
           </span>
           <Button
@@ -572,7 +572,7 @@ export default function HomeSecondaryPanels({
             data-testid="home-secondary-ranking-next"
             onClick={onLoadNextRankingSeason}
             disabled={rankingSeasonYear >= currentYear}
-            className="rounded-md text-zinc-600 hover:bg-zinc-200 hover:text-zinc-900 disabled:opacity-30 disabled:hover:bg-transparent dark:text-white dark:hover:bg-zinc-800/60 dark:hover:text-white"
+            className="!w-[clamp(44px,2.75rem,14vw)] rounded-md text-zinc-600 hover:bg-zinc-200 hover:text-zinc-900 disabled:opacity-30 disabled:hover:bg-transparent dark:text-white dark:hover:bg-zinc-800/60 dark:hover:text-white"
           >
             <ChevronRightIcon className="h-4 w-4" />
           </Button>
