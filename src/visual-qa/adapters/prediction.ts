@@ -350,6 +350,8 @@ const createAdvancedMatchCardFixture = (data: string) => {
   };
 };
 
+const PREDICTION_DEADLINE_INTERACTION_EVENT = 'visual-qa:prediction-deadline-interaction';
+
 export const predictionStateAdapters: Record<string, ComponentStateAdapter> = {
   'prediction.page': (context) => {
     if (context.componentId !== PREDICTION_PAGE_COMPONENT_ID
@@ -1638,6 +1640,40 @@ export const predictionStateAdapters: Record<string, ComponentStateAdapter> = {
         maxEvents: data === 'maximum-supported' ? 8 : 20,
       },
       surfaceClassName: 'block min-h-0 w-full max-w-[720px] overflow-visible bg-transparent p-0 shadow-none',
+      theme,
+    };
+  },
+  'prediction.deadline-live-banner': (context) => {
+    requireStateValueFromMap<'single'>(context, 'data', { single: 'single' });
+    const phase = resolveDeclaredVariant<'closing-soon-unvoted' | 'closing-soon-unknown' | 'closing-soon-voted' | 'live'>(context, 'phase', {
+      'closing-soon-unvoted': 'closing-soon-unvoted',
+      'closing-soon-unknown': 'closing-soon-unknown',
+      'closing-soon-voted': 'closing-soon-voted',
+      live: 'live',
+    });
+    const interaction = requireStateValueFromMap<'click' | 'default'>(context, 'interactions', {
+      click: 'click',
+      default: 'default',
+    });
+    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+      dark: 'dark',
+      light: 'light',
+    });
+    if (interaction === 'click'
+      && (phase !== 'live' || !['relay-scroll', 'relay-reload'].includes(context.interactionTargetId ?? ''))) {
+      throw new Error(`prediction.deadline-live-banner received unsupported target ${context.interactionTargetId ?? '<missing>'}`);
+    }
+    return {
+      props: {
+        state: phase === 'live' ? { kind: 'live-relay' } : { kind: 'closing-soon', minutesLeft: 42 },
+        hasVoted: phase === 'closing-soon-voted' ? true : phase === 'closing-soon-unvoted' ? false : null,
+        onReloadRelay: () => emitVisualQaInteraction(PREDICTION_DEADLINE_INTERACTION_EVENT, { value: 'relay-reload' }),
+      },
+      companion: createElement(VisualQaInteractionMarker, {
+        eventName: PREDICTION_DEADLINE_INTERACTION_EVENT,
+        testId: 'visual-qa-prediction-deadline-interaction',
+      }),
+      surfaceClassName: 'block min-h-0 w-full max-w-2xl overflow-visible bg-transparent p-0 shadow-none',
       theme,
     };
   },

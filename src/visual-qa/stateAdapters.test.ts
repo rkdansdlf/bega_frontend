@@ -2232,6 +2232,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'prediction.coach-briefing-runtime',
     'prediction.coach-verdict-memo',
     'prediction.combo-animation-runtime',
+    'prediction.deadline-live-banner',
     'prediction.error-overlay',
     'prediction.game-powerup-inventory',
     'prediction.game-summary-timeline',
@@ -15959,4 +15960,18 @@ test('PredictionGamePowerupInventory seeds both hook queries per inventory varia
     }),
     /only supports PredictionGamePowerupInventory/,
   );
+});
+
+test('prediction-deadline-live-banner', () => {
+  const resolve = (phase: string, interactions: string, interactionTargetId?: string) =>
+    resolveComponentStateAdapter('prediction.deadline-live-banner', {
+      componentId: 'src/components/prediction/PredictionDeadlineLiveBanner.tsx#PredictionDeadlineLiveBanner',
+      states: { data: 'single', interactions },
+      variants: { phase, theme: 'light' },
+      interactionTargetId,
+    });
+
+  assert.equal(resolve('closing-soon-unvoted', 'default').props.hasVoted, false);
+  assert.deepEqual(resolve('live', 'click', 'relay-reload').props.state, { kind: 'live-relay' });
+  assert.throws(() => resolve('closing-soon-voted', 'click', 'relay-reload'));
 });

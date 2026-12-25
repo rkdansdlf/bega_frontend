@@ -109586,6 +109586,127 @@
       ]
     },
     {
+      "id": "src/components/prediction/PredictionDeadlineLiveBanner.tsx#PredictionDeadlineLiveBanner",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "prediction.deadline-live-banner"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single"
+          ],
+          "reason": "The banner receives one resolved game state; its branches are the phase variant.",
+          "owner": "frontend-prediction",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "Vote knowledge is supplied as a prop and covered by the data axis.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default",
+            "click"
+          ],
+          "reason": "The live branch owns relay scroll and reload buttons.",
+          "owner": "frontend-prediction",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The banner receives no transport or lifecycle state.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "phase",
+            "values": [
+              "closing-soon-unvoted",
+              "closing-soon-unknown",
+              "closing-soon-voted",
+              "live"
+            ],
+            "reason": "Three closing-soon vote branches and the live relay branch.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
+          },
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The banner uses light and dark tokens.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
+          }
+        ]
+      },
+      "interactionPlans": {
+        "click": {
+          "action": "click",
+          "targets": [
+            {
+              "id": "relay-scroll",
+              "selector": "[data-testid=\"prediction-live-scroll\"]",
+              "reason": "Scrolls to the relay timeline or reports that it is missing.",
+              "owner": "frontend-prediction",
+              "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
+            },
+            {
+              "id": "relay-reload",
+              "selector": "[data-testid=\"prediction-live-reload\"]",
+              "reason": "Invokes the reload callback boundary.",
+              "owner": "frontend-prediction",
+              "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
+            }
+          ],
+          "reason": "The live banner exposes two executable controls.",
+          "owner": "frontend-prediction",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
+        }
+      },
+      "constraints": [
+        {
+          "excludeWhen": {
+            "variant.phase": "closing-soon-unvoted",
+            "interactions": "click"
+          },
+          "reason": "Closing-soon branches render no controls.",
+          "owner": "frontend-prediction",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
+        },
+        {
+          "excludeWhen": {
+            "variant.phase": "closing-soon-unknown",
+            "interactions": "click"
+          },
+          "reason": "Closing-soon branches render no controls.",
+          "owner": "frontend-prediction",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
+        },
+        {
+          "excludeWhen": {
+            "variant.phase": "closing-soon-voted",
+            "interactions": "click"
+          },
+          "reason": "Closing-soon branches render no controls.",
+          "owner": "frontend-prediction",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
+        }
+      ]
+    },
+    {
       "id": "src/components/prediction/PredictionGamePowerupInventory.tsx#PredictionGamePowerupInventory",
       "status": "registered",
       "renderAccess": "module-export",

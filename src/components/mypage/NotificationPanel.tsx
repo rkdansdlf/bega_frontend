@@ -183,6 +183,8 @@ export default function NotificationPanel({
       navigate('/mypage?view=accountSettings');
     } else if (notification.type === 'RANKING_PREDICTION_SETTLED') {
       navigate('/prediction?tab=ranking');
+    } else if (notification.type === 'PREDICTION_DEADLINE_REMINDER') {
+      navigate('/prediction');
     }
   };
 
@@ -278,6 +280,7 @@ export default function NotificationPanel({
       case 'FOLLOWING_NEW_POST': return <NotificationFileTextIcon className="h-5 w-5 text-blue-500" />;
       case 'NEW_DEVICE_LOGIN': return <NotificationShieldAlertIcon className="h-5 w-5 text-red-600 dark:text-red-500" />;
       case 'RANKING_PREDICTION_SETTLED': return <NotificationCheckCheckIcon className="h-5 w-5 text-emerald-500" />;
+      case 'PREDICTION_DEADLINE_REMINDER': return <NotificationClockIcon className="h-5 w-5 text-amber-600 dark:text-amber-400" />;
       default: return <NotificationBellIcon className="h-5 w-5 text-gray-500" />;
     }
   };
