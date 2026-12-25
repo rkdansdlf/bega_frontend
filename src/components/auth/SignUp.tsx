@@ -15,14 +15,13 @@ import {
 } from '../ui/auth-primitives';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
-import './SignUp.css';
 
 const LazyTeamRecommendationTest = lazy(() => import('../common/TeamRecommendationTest'));
 const LazySignUpStatusPanel = lazy(() => import('./SignUpStatusPanel'));
 
 const getAvailabilityMessageClassName = (state: 'idle' | 'checking' | 'available' | 'taken' | 'error') => {
   if (state === 'available') {
-    return 'auth-helper-text text-emerald-600';
+    return 'auth-helper-text auth-success-text';
   }
 
   if (state === 'taken' || state === 'error') {
@@ -141,7 +140,7 @@ export default function SignUp(props: SignUpProps) {
   const isFormLocked = isLoading || isSuccess;
 
   return (
-    <AuthLayout>
+    <AuthLayout showHomeButton={true}>
       <AuthHeader
         title="회원가입"
         description="프로필과 응원팀을 설정하고 가입하세요."
@@ -251,7 +250,7 @@ export default function SignUp(props: SignUpProps) {
                 value={formData.password}
                 onChange={(event) => handleFieldChange('password', event.target.value)}
                 onBlur={() => handleFieldBlur('password')}
-                className={`auth-input auth-autofill-input pr-12 ${fieldErrors.password ? 'auth-input-error' : ''}`}
+                className={`auth-input auth-autofill-input pr-14 ${fieldErrors.password ? 'auth-input-error' : ''}`}
                 placeholder={`${VALIDATION_RULES.PASSWORD.MIN_LENGTH}자 이상 입력`}
                 disabled={isFormLocked}
                 data-testid="signup-password"
@@ -290,7 +289,7 @@ export default function SignUp(props: SignUpProps) {
                 value={formData.confirmPassword}
                 onChange={(event) => handleFieldChange('confirmPassword', event.target.value)}
                 onBlur={() => handleFieldBlur('confirmPassword')}
-                className={`auth-input auth-autofill-input pr-12 ${fieldErrors.confirmPassword ? 'auth-input-error' : ''}`}
+                className={`auth-input auth-autofill-input pr-14 ${fieldErrors.confirmPassword ? 'auth-input-error' : ''}`}
                 placeholder="비밀번호 재입력"
                 disabled={isFormLocked}
                 data-testid="signup-confirm-password"
@@ -343,16 +342,15 @@ export default function SignUp(props: SignUpProps) {
 
             <div className="auth-support-row">
               <p className="auth-note">응원구단은 응원석에서 사용됩니다</p>
-              <Button
+              <button
                 type="button"
-                variant="ghost"
                 onClick={() => setShowTeamTest(true)}
-                className="min-h-11 sm:min-h-[max(44px,2.25rem)] px-2 py-1 text-body text-primary hover:bg-primary/10 dark:hover:bg-primary/20"
+                className="auth-link min-h-11 text-body"
                 disabled={isFormLocked}
                 data-testid="signup-team-test"
               >
                 구단 테스트 해보기
-              </Button>
+              </button>
             </div>
 
             {showTeamTest ? (

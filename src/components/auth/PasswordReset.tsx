@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { usePasswordReset } from '../../hooks/usePasswordReset';
 import { buildLoginPath, getStoredLoginRedirect } from '../../utils/loginRedirect';
 import AuthLayout from './AuthLayout';
-import { ArrowLeftIcon, CheckIcon, MailIcon } from '../icons/AuthFlowIcons';
+import { ArrowLeftIcon, MailIcon } from '../icons/AuthFlowIcons';
 import {
   AuthActionGroup,
   AuthFieldGroup,
@@ -79,7 +79,7 @@ export default function PasswordReset(props: PasswordResetProps) {
               <div className="space-y-2">
                 <label htmlFor="email" className="flex items-center gap-2 text-foreground">
                   <MailIcon className="h-4 w-4 text-primary" />
-                  E-mail
+                  이메일
                 </label>
                 <Input
                   id="email"
@@ -123,24 +123,18 @@ export default function PasswordReset(props: PasswordResetProps) {
             data-testid="password-reset-header"
           />
 
-          <div className="space-y-6 text-center">
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-primary text-white">
-              <CheckIcon className="h-10 w-10" />
-            </div>
-
-            <AuthActionGroup>
-              <Button
-                type="button"
-                variant="brandOutline"
-                size="touchLg"
-                className="w-full"
-                onClick={() => navigate(loginPath)}
-                data-testid="password-reset-return-login"
-              >
-                로그인으로 돌아가기
-              </Button>
-            </AuthActionGroup>
-          </div>
+          <AuthActionGroup>
+            <Button
+              type="button"
+              variant="brand"
+              size="touchLg"
+              className="w-full"
+              onClick={() => navigate(loginPath)}
+              data-testid="password-reset-return-login"
+            >
+              로그인으로 돌아가기
+            </Button>
+          </AuthActionGroup>
         </>
       )}
     </AuthLayout>

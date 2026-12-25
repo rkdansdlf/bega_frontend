@@ -10641,17 +10641,6 @@
       "exportName": "CheckCircleIcon"
     },
     {
-      "id": "src/components/icons/AuthFlowIcons.tsx#CheckIcon",
-      "classification": "grouped-gallery",
-      "galleryId": "src/components/icons/AuthFlowIcons.tsx#icon-gallery",
-      "basis": "icon-symbol-or-module",
-      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
-      "owner": "frontend-platform",
-      "testEvidence": "visual-qa icon gallery exact symbol coverage",
-      "renderAccess": "module-export",
-      "exportName": "CheckIcon"
-    },
-    {
       "id": "src/components/icons/AuthFlowIcons.tsx#EyeIcon",
       "classification": "grouped-gallery",
       "galleryId": "src/components/icons/AuthFlowIcons.tsx#icon-gallery",
@@ -10705,17 +10694,6 @@
       "testEvidence": "visual-qa icon gallery exact symbol coverage",
       "renderAccess": "module-export",
       "exportName": "MailIcon"
-    },
-    {
-      "id": "src/components/icons/AuthFlowIcons.tsx#ShieldAlertIcon",
-      "classification": "grouped-gallery",
-      "galleryId": "src/components/icons/AuthFlowIcons.tsx#icon-gallery",
-      "basis": "icon-symbol-or-module",
-      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
-      "owner": "frontend-platform",
-      "testEvidence": "visual-qa icon gallery exact symbol coverage",
-      "renderAccess": "module-export",
-      "exportName": "ShieldAlertIcon"
     },
     {
       "id": "src/components/icons/AuthFlowIcons.tsx#UserIcon",

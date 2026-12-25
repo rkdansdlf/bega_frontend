@@ -55,7 +55,8 @@ describe('Signup password input and visibility reachability', () => {
                         usableWidth, contentLeft, contentRight, obstruction, unobscuredWidth, receivesCenter, hit: hit?.closest('[data-testid]')?.getAttribute('data-testid'), documentClientWidth: doc.documentElement.clientWidth, innerWidth: win.innerWidth,
                         scrollbarGutter: win.getComputedStyle(doc.documentElement).scrollbarGutter, rootWidth: doc.documentElement.getBoundingClientRect().width });
                     if (!receivesCenter) findings.push(`${name}: input center does not receive pointer hit`);
-                    if (verticalOverlap) findings.push(`${name}: mobile input and visibility control overlap vertically`);
+                    if (Math.abs((b.top + b.height / 2) - (rect.top + rect.height / 2)) > 1 || b.right > rect.right + 1) findings.push(`${name}: visibility control is not centered inside the input`);
+                    if (obstruction > 0) findings.push(`${name}: visibility control covers the input text area`);
                     if (unobscuredWidth < 44 || b.width < 44 || b.height < 44 || rect.left < -1 || rect.right > win.innerWidth + 1) findings.push(`${name}: insufficient unobscured input/control space`);
                 });
                 capture(`${name}-initial`);

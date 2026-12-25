@@ -15,7 +15,6 @@ import {
 } from '../ui/auth-primitives';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
-import './Login.css';
 
 const OAuthEmailChallengePanel = lazy(() => import('./OAuthEmailChallengePanel'));
 

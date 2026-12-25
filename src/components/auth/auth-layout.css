@@ -152,34 +152,32 @@
   gap: var(--space-16);
 }
 
+/* 상태는 테두리와 글자색으로만 구분하고 바탕은 입력칸과 같은 중립색을 쓴다. */
 .auth-status-panel {
   display: flex;
   gap: var(--space-16);
-  border-radius: calc(var(--radius-base) + 0.25rem);
+  border-radius: var(--radius-base);
   border: 1px solid transparent;
+  background: hsl(var(--surface-subtle));
   padding: 1rem clamp(12px, 4vw, 18px);
 }
 
 .auth-status-panel-default {
-  background: hsl(var(--surface-subtle));
   border-color: hsl(var(--border));
   color: hsl(var(--foreground));
 }
 
 .auth-status-panel-success {
-  background: hsl(var(--status-success-bg));
   border-color: hsl(var(--status-success-border));
   color: hsl(var(--status-success-text));
 }
 
 .auth-status-panel-error {
-  background: hsl(var(--status-error-bg));
   border-color: hsl(var(--status-error-border));
   color: hsl(var(--status-error-text));
 }
 
 .auth-status-panel-warning {
-  background: hsl(var(--status-warning-bg));
   border-color: hsl(var(--status-warning-border));
   color: hsl(var(--status-warning-text));
 }
@@ -217,6 +215,9 @@
   display: inline-flex;
   min-height: var(--control-height-md);
   width: fit-content;
+  /* 44px 터치 영역의 빈 공간이 제목 간격에 더해지지 않게 한다. 큰 글자에서 두 줄이 되면 빈 공간이 없으므로 조금만 당긴다. */
+  margin-block: calc(-1 * var(--space-4));
+  text-align: left;
   align-items: center;
   gap: 0.5rem;
   border: 0;
@@ -349,6 +350,10 @@
   color: hsl(var(--destructive));
 }
 
+.auth-success-text {
+  color: hsl(var(--status-success-text));
+}
+
 @media (min-width: 768px) {
   .auth-shell {
     padding:
@@ -386,6 +391,20 @@
     height: var(--touch-target-min);
     min-height: var(--touch-target-min);
     padding: 0;
+  }
+
+  /* 200% 글자에서도 버튼이 입력칸 폭을 잠식하지 않도록 휴대폰에서는 44px로 고정한다. */
+  .login-password-field input,
+  .signup-password-field input,
+  .password-reset-field input {
+    padding-right: calc(var(--touch-target-min) + var(--space-8));
+  }
+
+  .login-password-field button,
+  .signup-password-field button,
+  .password-reset-field button {
+    width: var(--touch-target-min);
+    height: var(--touch-target-min);
   }
 
   .auth-action-group > button,
