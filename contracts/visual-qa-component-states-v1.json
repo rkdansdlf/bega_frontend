@@ -18257,6 +18257,64 @@
       ]
     },
     {
+      "id": "src/components/layout/Layout.tsx#LayoutToaster",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/layout/AuthenticatedLayoutToaster.tsx#AuthenticatedLayoutToaster:data=single|variant.theme=dark",
+          "state:src/components/layout/AuthenticatedLayoutToaster.tsx#AuthenticatedLayoutToaster:data=single|variant.theme=light"
+        ]
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single"
+          ],
+          "reason": "The lazy binding delegates one seeded global notification to the layout toaster wrapper.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The layout mounts the toaster by route for guests and members alike; the binding does not inspect identity.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/layout/Layout.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Toast actions are covered by the underlying ui Toaster contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/ui/sonner.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The binding renders process-local notifications without transport state.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/layout/AuthenticatedLayoutToaster.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "dark",
+              "light"
+            ],
+            "reason": "The delegated toaster resolves both supported document themes.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/ui/sonner.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/layout/Layout.tsx#Navbar",
       "status": "registered",
       "renderAccess": "hosted",

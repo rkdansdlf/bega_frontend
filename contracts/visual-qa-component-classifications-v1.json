@@ -2466,6 +2466,15 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/layout/Layout.tsx#LayoutToaster",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/layout/Layout.tsx#Navbar",
       "classification": "visual",
       "basis": "reviewed-react-wrapper",
