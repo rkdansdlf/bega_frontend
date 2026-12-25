@@ -79,7 +79,7 @@ export function SeatMapBottomSheet<TSection>({
       <div
         data-testid={testId}
         data-snap="peek"
-        className="fixed bottom-0 left-0 right-0 z-[80] flex items-center gap-2.5 border-t border-slate-200 bg-white px-5 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]"
+        className="fixed bottom-0 left-0 right-0 z-50 flex items-center gap-2.5 border-t border-slate-200 bg-white px-5 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]"
         style={{
           bottom: mobileSheetBottomOffset,
           height: 80,
@@ -130,7 +130,7 @@ export function SeatMapBottomSheet<TSection>({
     <div
       data-testid={testId}
       data-snap={snap}
-      className="fixed bottom-0 left-0 right-0 z-[80] flex flex-col overflow-hidden bg-white"
+      className="fixed bottom-0 left-0 right-0 z-50 flex flex-col overflow-hidden bg-white"
       style={{
         bottom: mobileSheetBottomOffset,
         height: heights[snap],

@@ -6,7 +6,8 @@ import {
   readEmailVerificationToken,
   stripEmailVerificationTokenFromUrl,
 } from '../../utils/emailVerificationToken';
-import { sanitizeLoginText, validateLoginField } from '../../utils/validation';
+import { validateLoginField } from '../../utils/loginValidation';
+import { sanitizeLoginText } from '../../utils/validation';
 import AuthLayout from './AuthLayout';
 import { MailIcon } from '../icons/AuthFlowIcons';
 import {

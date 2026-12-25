@@ -42,7 +42,7 @@ export interface MateListControlsRuntimeProps {
 }
 
 const GUIDE_BUTTON_CLASS = 'rounded-full px-4 font-bold text-gray-700 hover:bg-primary/10 hover:text-primary dark:text-white dark:hover:bg-primary/20 dark:hover:text-primary-light';
-const CREATE_BUTTON_CLASS = 'rounded-full bg-primary px-5 font-bold text-primary-foreground shadow-lg hover:bg-primary-hover';
+const CREATE_BUTTON_CLASS = 'rounded-full bg-primary px-5 font-bold text-primary-foreground shadow-sm hover:bg-primary-hover';
 const SIDEBAR_CARD_CLASS = 'rounded-2xl border border-gray-200/80 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-card';
 
 export default function MateListControlsRuntime({
@@ -272,7 +272,7 @@ export default function MateListControlsRuntime({
         <section className="min-w-0">
           {renderDateFilter('scroller')}
 
-          <div className="mate-list-controls-toolbar z-30 -mx-4 mb-4 border-y border-gray-200/80 bg-gray-50/95 px-4 py-3 backdrop-blur md:sticky md:top-16 md:mx-0 md:rounded-14 md:border lg:static lg:mb-[14px] lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none dark:border-white/10 dark:bg-card/95 lg:dark:bg-transparent">
+          <div className="mate-list-controls-toolbar z-30 -mx-4 mb-4 border-y border-gray-200/80 bg-gray-50 px-4 py-3 md:sticky md:top-16 md:mx-0 md:rounded-14 md:border lg:static lg:mb-[14px] lg:border-0 lg:bg-transparent lg:p-0 dark:border-white/10 dark:bg-card lg:dark:bg-transparent">
             <div className="flex flex-col gap-3">
               <div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-[10px]">
                 <div className="flex min-w-0 flex-1 gap-2">
@@ -344,7 +344,7 @@ export default function MateListControlsRuntime({
                   size="touch"
                   data-testid="mate-controls-create-mobile"
                   onClick={handleCreatePartyClick}
-                  className="h-12 w-full rounded-full bg-primary font-bold text-primary-foreground shadow-[0_10px_24px_rgba(15,23,42,0.16)] hover:bg-primary-hover sm:hidden"
+                  className="h-12 w-full rounded-full bg-primary font-bold text-primary-foreground shadow-sm hover:bg-primary-hover sm:hidden"
                 >
                   <MatePlusIcon className="mr-1 h-5 w-5" />
                   파티 만들기

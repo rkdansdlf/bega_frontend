@@ -2,7 +2,7 @@ import { lazy, Suspense, type ReactNode } from 'react';
 
 import { Card } from '../ui/card';
 import type { Ranking } from '../../types/home';
-import { ChevronLeftIcon, ClockIcon } from '../icons/OffseasonIcons';
+import { ChevronDownIcon, ChevronLeftIcon, ClockIcon } from '../icons/OffseasonIcons';
 import { OffseasonPill } from './offseasonUi';
 
 type AwardData = {
@@ -33,6 +33,8 @@ type OffSeasonHomePrimaryRuntimeProps = {
   stoveLeagueLabel?: string;
   statusDateLabel: string;
   movementsCount: number;
+  /** Non-empty categories of the current stove league, led by the overall count. */
+  movementCategoryCounts?: Array<{ label: string; count: number }>;
   bigEvents: OffseasonMovement[];
   awards: AwardData[];
   rankings: Ranking[];
@@ -56,6 +58,7 @@ export default function OffSeasonHomePrimaryRuntime({
   stoveLeagueLabel = '스토브리그',
   statusDateLabel,
   movementsCount,
+  movementCategoryCounts = [],
   bigEvents,
   awards,
   rankings,
@@ -121,60 +124,76 @@ export default function OffSeasonHomePrimaryRuntime({
 
   return (
     <div
-      className="min-h-screen space-y-[16px] bg-gray-50 px-[16px] py-[16px] transition-colors sm:space-y-6 sm:px-6 sm:py-6 md:space-y-12 md:px-6 md:py-8 dark:bg-background"
+      className="min-h-screen space-y-[16px] bg-gray-50 px-[16px] py-[16px] transition-colors sm:space-y-6 sm:px-6 sm:py-6 md:space-y-8 md:px-6 md:py-8 dark:bg-background"
       data-testid="offseason-home-primary-runtime"
     >
       <button
         type="button"
         onClick={onNavigateHome}
-        className="group mb-0 flex min-h-11 max-w-full items-center gap-2 rounded-full border-2 border-primary px-4 py-1.5 text-15 text-primary transition-all dark:text-primary-light hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:hover:bg-gray-800 sm:mb-2"
+        className="-ml-1 flex min-h-11 max-w-full items-center gap-1 rounded-lg px-1 text-left text-body font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
         data-testid="offseason-home-back"
       >
-        <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/10">
-          <ChevronLeftIcon className="h-4 w-4" />
-        </span>
-        <span className="font-bold group-hover:underline">메인페이지로 돌아가기</span>
+        <ChevronLeftIcon className="h-4 w-4 shrink-0" />
+        <span className="min-w-0 break-keep">메인페이지로 돌아가기</span>
       </button>
 
-      <section className="relative overflow-hidden rounded-2xl border-none bg-primary shadow-sm md:rounded-3xl">
-        <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] bg-center opacity-20 pointer-events-none" />
-        <div className="relative z-10 px-[16px] py-[16px] sm:px-6 sm:py-8 md:px-8 md:py-12">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-            <div className="min-w-0">
-              <OffseasonPill className="mb-3 border-none bg-yellow-400 px-3 py-1 text-15 font-bold text-gray-900 md:mb-4">{stoveLeagueLabel}</OffseasonPill>
-              <h1 className="mb-2 text-xl text-white sm:text-2xl md:text-4xl" style={{ fontWeight: 900 }}>스토브리그 하이라이트</h1>
-              <p className="text-base text-white md:text-lg">FA 계약과 트레이드 등 비시즌 주요 소식</p>
-            </div>
-            <div className="w-full min-w-0 max-w-full rounded-xl border border-white/10 bg-black/20 p-3 text-white md:w-fit md:rounded-2xl md:p-4 md:text-right">
-              <div className="mb-1 text-13 font-semibold text-white/85 md:text-15">오프시즌 상태</div>
-              <div className="min-w-0 break-words text-lg font-black [overflow-wrap:anywhere] md:text-2xl">
+      <section className="relative overflow-hidden rounded-2xl bg-primary shadow-sm dark:bg-[#133329]">
+        <div className="pointer-events-none absolute inset-0 bg-[url('/grid-pattern.svg')] bg-center opacity-20" />
+        <div className="relative z-10 grid gap-5 px-[16px] py-[16px] sm:px-6 sm:py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] md:items-center md:gap-8 md:px-8 md:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
+          <div className="min-w-0">
+            <OffseasonPill className="mb-3 border border-white/20 bg-black/10 px-2 py-0.5 text-13 font-semibold text-white dark:bg-black/25">{stoveLeagueLabel}</OffseasonPill>
+            <h1 className="mb-2 break-keep text-2xl font-extrabold leading-tight text-white [overflow-wrap:anywhere] md:text-3xl lg:text-4xl">스토브리그 하이라이트</h1>
+            <p className="break-keep text-body text-white/95 [overflow-wrap:anywhere]">FA 계약과 트레이드 등 비시즌 주요 소식</p>
+            {movementsCount > 0 && movementCategoryCounts.length > 0 ? (
+              <ul
+                aria-label="이번 스토브리그 이적 분류별 건수"
+                className="mt-4 flex flex-wrap gap-2 md:mt-5"
+                data-testid="offseason-home-category-counts"
+              >
+                {movementCategoryCounts.map(({ label, count }) => (
+                  <li
+                    key={label}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-white/20 bg-black/10 px-2.5 py-1 text-13 font-medium text-white dark:bg-black/25"
+                  >
+                    {label}
+                    <span className="font-extrabold tabular-nums text-white">{count}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+
+          <div
+            className="min-w-0 rounded-xl border border-white/20 bg-black/10 px-4 pt-4 sm:px-5 dark:bg-black/25"
+            data-testid="offseason-home-opening-status"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+              <h2 className="flex min-w-0 items-center gap-1.5 break-keep text-caption font-semibold text-white [overflow-wrap:anywhere]">
+                <ClockIcon className="h-4 w-4 shrink-0 text-amber-100" aria-hidden="true" />
+                {openingTitle}
+              </h2>
+              <p className="min-w-0 break-words text-12 font-medium text-white/95 [overflow-wrap:anywhere]">
                 {statusDateLabel} 기준
-              </div>
+              </p>
             </div>
+            <p className="mt-2 break-keep text-3xl font-extrabold leading-tight tabular-nums text-white [overflow-wrap:anywhere]">
+              {openingValue}
+            </p>
+            <p className="mt-1 break-keep text-13 text-white/95 [overflow-wrap:anywhere]">
+              {openingCaption}
+            </p>
+            <button
+              type="button"
+              onClick={onNavigateList}
+              className="mt-3 flex min-h-12 w-full items-center justify-between gap-2 border-t border-white/20 text-left text-caption font-bold text-white underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              data-testid="offseason-home-list-link"
+            >
+              <span className="min-w-0 break-keep">전체 이적 현황 보기</span>
+              <ChevronDownIcon className="h-4 w-4 shrink-0 -rotate-90" />
+            </button>
           </div>
         </div>
       </section>
-
-      <Card className="overflow-hidden rounded-2xl border-none bg-white shadow-sm md:rounded-3xl dark:bg-background">
-        <div className="relative overflow-hidden bg-primary-deep px-4 py-8 text-center sm:px-6 sm:py-10 md:px-6 md:py-12">
-          <div className="relative z-10">
-            <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full bg-white/10 md:h-20 md:w-20">
-              <ClockIcon className="h-8 w-8 text-yellow-400 md:h-10 md:w-10" aria-hidden="true" />
-            </div>
-            <h2 className="mb-6 text-xl font-black tracking-tight text-white md:mb-8 md:text-3xl">
-              {openingTitle}
-            </h2>
-            <div className="mb-6 inline-block max-w-full rounded-30 border border-white/20 px-6 py-3 sm:px-8 sm:py-4 md:mb-8 md:rounded-40 md:px-12 md:py-8" style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }}>
-              <div className="break-words text-4xl font-black tracking-tighter text-white [overflow-wrap:anywhere] sm:text-5xl md:text-8xl">
-                {openingValue}
-              </div>
-            </div>
-            <p className="break-words text-base font-semibold text-emerald-100/90 [overflow-wrap:anywhere] md:text-xl">
-              {openingCaption}
-            </p>
-          </div>
-        </div>
-      </Card>
 
       <Suspense fallback={newsFallback}>
         <OffSeasonHomeNewsRuntime

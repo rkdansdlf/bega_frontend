@@ -107,7 +107,7 @@ function SummaryItem({ icon: Icon, label, value, detail }: SummaryItemProps) {
 
 function MatePill({ className = '', children }: { className?: string; children: ReactNode }) {
   return (
-    <span className={`inline-flex max-w-full items-center rounded-full border px-[8px] py-[4px] text-body font-semibold [overflow-wrap:anywhere] sm:px-2.5 sm:py-1 ${className}`}>
+    <span className={`inline-flex max-w-full items-center rounded-md border px-[8px] py-[4px] text-body font-semibold [overflow-wrap:anywhere] sm:px-2.5 sm:py-1 ${className}`}>
       {children}
     </span>
   );
@@ -222,7 +222,7 @@ export default function MateChatViewRuntime({
           </Button>
 
           <Card className={`status-badge-hover-scope min-w-0 p-0 ${mateHeroCardClass}`}>
-            <div className="min-w-0 border-b border-gray-200/70 bg-primary/5 px-[12px] py-5 dark:border-border/70 dark:bg-primary/10 sm:px-6 sm:py-6">
+            <div className="min-w-0 border-b border-gray-200/70 bg-muted/40 px-[12px] py-5 dark:border-border/70 sm:px-6 sm:py-6">
               <div className="flex min-w-0 flex-col gap-[12px] lg:flex-row lg:items-start lg:justify-between lg:gap-5">
                 <div className="flex min-w-0 flex-wrap gap-[12px] sm:gap-4">
                   <div className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-2xl border border-white/70 bg-white/90 shadow-sm dark:border-white/10 dark:bg-white/10 sm:h-16 sm:w-16">
@@ -240,16 +240,16 @@ export default function MateChatViewRuntime({
                     </p>
                     <div className="mt-4 flex min-w-0 flex-wrap gap-[8px] sm:gap-2">
                       <StatusBadge {...statusMeta} size="md" />
-                      <MatePill className="border border-primary/20 bg-primary/10 text-primary dark:border-primary/30 dark:bg-primary/15 dark:text-emerald-300">
+                      <MatePill className="border-border bg-card text-foreground">
                         {flowLabel}
                       </MatePill>
-                      <MatePill className="border border-gray-200 bg-white/90 text-gray-700 dark:border-border dark:bg-card/70 dark:text-white">
+                      <MatePill className="border-border bg-card text-foreground">
                         {roleLabel}
                       </MatePill>
                       {party.ticketVerified && (
-                        <MatePill className="border border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/35 dark:text-emerald-300">
+                        <MatePill className="border-border bg-card text-foreground">
                           <span className="flex items-center gap-1">
-                            <MateTicketIcon className="h-3.5 w-3.5" />
+                            <MateTicketIcon className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                             티켓 인증
                           </span>
                         </MatePill>
@@ -321,7 +321,7 @@ export default function MateChatViewRuntime({
                         data-testid="mate-chat-view-check-in"
                         variant="outline"
                         size="touch"
-                        className="w-full justify-center border-violet-300 text-violet-700 hover:bg-violet-50 dark:border-violet-900 dark:text-violet-300 dark:hover:bg-violet-950/30 sm:w-auto"
+                        className="w-full justify-center border-border text-foreground hover:bg-muted sm:w-auto"
                         onClick={onNavigateCheckIn}
                       >
                         <MateArrowRightCircleIcon className="mr-2 h-4 w-4" />

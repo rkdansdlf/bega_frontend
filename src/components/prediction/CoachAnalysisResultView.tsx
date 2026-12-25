@@ -67,15 +67,15 @@ export interface CoachAnalysisResultViewProps {
 /** data_quality 별 톤(칩/사이드바 행). 신규 하드코딩 hex 없이 Tailwind arbitrary class 재사용. */
 const DATA_QUALITY_TONE: Record<CoachDataQuality, { chip: string; row: string }> = {
     grounded: {
-        chip: 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-200',
+        chip: 'border-border bg-card text-emerald-700 dark:text-emerald-300',
         row: 'text-emerald-700 dark:text-emerald-300',
     },
     partial: {
-        chip: 'border-slate-200 bg-slate-50 text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-white',
+        chip: 'border-border bg-card text-foreground',
         row: 'text-slate-700 dark:text-white',
     },
     insufficient: {
-        chip: 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-200',
+        chip: 'border-border bg-card text-rose-700 dark:text-rose-300',
         row: 'text-rose-700 dark:text-rose-300',
     },
 };
@@ -553,14 +553,14 @@ function C1SummaryRail({
                             aria-current={active ? 'location' : undefined}
                             className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-13 font-extrabold transition-colors ${
                                 active
-                                    ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-100'
+                                    ? 'bg-muted text-foreground'
                                     : 'text-slate-600 hover:bg-slate-100 dark:text-white dark:hover:bg-white/5'
                             }`}
                         >
                             <Icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
                             <span className="min-w-0 flex-1 truncate">{item.label}</span>
                             {item.count !== null && (
-                                <span className="rounded-full bg-slate-200 px-1.5 py-0.5 text-10 font-black text-slate-600 dark:bg-slate-700 dark:text-white">
+                                <span className="text-11 font-semibold tabular-nums text-muted-foreground">
                                     {item.count}
                                 </span>
                             )}
@@ -658,7 +658,7 @@ function C1VersusHero({
                         {rows.slice(0, 2).map((row, idx) => (
                             <span
                                 key={`${name}-tag-${row.label}-${idx}`}
-                                className="rounded-full px-2 py-1 text-[11.5px] font-extrabold"
+                                className="rounded-md px-2 py-1 text-[11.5px] font-extrabold"
                                 style={shouldHighlight
                                     ? { background: t.c1TagWinBg, color: t.c1TagWinFg }
                                     : { background: t.c1TagLoseBg, color: t.c1TagLoseFg }}

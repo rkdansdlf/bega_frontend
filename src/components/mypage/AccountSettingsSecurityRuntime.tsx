@@ -34,7 +34,6 @@ export interface AccountSettingsSecurityRuntimeVisualQaStateOverride {
   deviceSessions?: DeviceSessionItem[];
   isSessionLoading?: boolean;
   isSessionError?: boolean;
-  sessionErrorMessage?: string;
   trustedDevices?: TrustedDeviceItem[];
   isTrustedDevicesLoading?: boolean;
   isDeleteSessionPending?: boolean;

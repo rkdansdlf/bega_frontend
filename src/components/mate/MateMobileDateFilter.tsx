@@ -42,7 +42,7 @@ export default function MateMobileDateFilter({
         </h2>
         <span
           data-testid="mate-mobile-date-filter-selected-label"
-          className="shrink-0 rounded bg-primary/10 px-2 py-0.5 text-11 font-bold text-primary dark:bg-primary/15 dark:text-primary-light"
+          className="shrink-0 text-12 font-semibold tabular-nums text-muted-foreground"
         >
           {selectedDateLabel}
         </span>

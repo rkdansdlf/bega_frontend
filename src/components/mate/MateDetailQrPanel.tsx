@@ -64,7 +64,7 @@ export default function MateDetailQrPanel({
           </p>
         ) : null}
         {manualCode ? (
-          <div className="w-full rounded-2xl border border-dashed border-primary/30 bg-primary/5 px-4 py-3 text-center">
+          <div className="w-full rounded-2xl border border-dashed border-border bg-muted/40 px-4 py-3 text-center">
             <p className="text-body font-semibold text-gray-900 dark:text-white">수동 체크인 코드</p>
             <p className="mt-2 text-2xl font-black tracking-[0.4em] text-primary">{manualCode}</p>
             <p className="mt-2 text-body text-gray-500 dark:text-white/60">

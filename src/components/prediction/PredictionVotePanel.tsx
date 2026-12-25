@@ -55,21 +55,21 @@ export default function PredictionVotePanel({
     team: VoteTeam;
     teamCode: string;
     teamName: string;
-    sideLabel: 'AWAY' | 'HOME';
+    sideLabel: '원정' | '홈';
     color: string;
   }> = [
     {
       team: 'away',
       teamCode: game.awayTeam,
       teamName: awayTeamName,
-      sideLabel: 'AWAY',
+      sideLabel: '원정',
       color: awayColor,
     },
     {
       team: 'home',
       teamCode: game.homeTeam,
       teamName: homeTeamName,
-      sideLabel: 'HOME',
+      sideLabel: '홈',
       color: homeColor,
     },
   ];
@@ -99,7 +99,7 @@ export default function PredictionVotePanel({
         <span
           id={votePanelParticipantsId}
           data-testid="prediction-vote-participants"
-          className={`${PREDICTION_SOFT_CHIP_CLASS} w-fit rounded-full px-2.5 py-1 text-12 font-extrabold`}
+          className={`${PREDICTION_SOFT_CHIP_CLASS} w-fit shrink-0 rounded-md px-2 py-0.5 text-12 font-semibold tabular-nums`}
         >
           참여 {totalVotes.toLocaleString()}명
         </span>
@@ -123,14 +123,14 @@ export default function PredictionVotePanel({
               : isDarkMode
                 ? 'rgba(15, 23, 42, 0.82)'
                 : 'rgba(255, 255, 255, 0.96)',
-            boxShadow: isSelected ? `0 0 0 1px ${color}33, 0 14px 32px -18px ${color}` : undefined,
+            boxShadow: isSelected ? `0 0 0 1px ${color}33` : undefined,
           } satisfies CSSProperties;
 
           return (
             <div key={team} className="contents">
               {index === 1 ? (
                 <div className="hidden h-full items-center justify-center sm:flex">
-                  <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-12 font-black text-slate-500 shadow-sm dark:border-slate-700 dark:bg-slate-950 dark:text-white/70">
+                  <span className="text-13 font-black text-slate-500 dark:text-white/70">
                     VS
                   </span>
                 </div>
@@ -146,13 +146,13 @@ export default function PredictionVotePanel({
                   <span className="flex min-w-0 flex-1 items-center gap-3">
                     <TeamLogo team={teamCode} size={36} className="h-9 w-9 shrink-0" />
                     <span className="min-w-0">
-                      <span className="mb-1 inline-flex rounded-full border border-slate-200 bg-white px-2 py-0.5 text-11 font-black tracking-[0.08em] text-slate-500 dark:border-slate-700 dark:bg-slate-950/60 dark:text-white/55">
+                      <span className="mb-1 inline-flex rounded-md border border-slate-200 bg-white px-1.5 py-0.5 text-11 font-bold text-slate-500 dark:border-slate-700 dark:bg-slate-950/60 dark:text-white/55">
                         {sideLabel}
                       </span>
                       <span className="block truncate text-body font-black text-slate-700 dark:text-white">{teamName}</span>
                     </span>
                   </span>
-                  <span className="shrink-0 rounded-full border border-slate-200 bg-white/70 px-3 py-1.5 text-12 font-bold dark:border-slate-700 dark:bg-slate-950/60 dark:text-white">
+                  <span className="shrink-0 rounded-md border border-slate-200 bg-white/70 px-2.5 py-1.5 text-12 font-bold dark:border-slate-700 dark:bg-slate-950/60 dark:text-white">
                     투표할 수 없습니다
                   </span>
                 </Button>
@@ -169,16 +169,16 @@ export default function PredictionVotePanel({
                   className={[
                     'h-auto min-h-[104px] w-full items-center justify-between gap-3 whitespace-normal rounded-2xl border bg-white/95 px-4 py-3.5 text-left shadow-sm transition-[background-color,border-color,box-shadow,transform]',
                     'duration-200 ease-out motion-reduce:transition-none',
-                    isSelected ? 'scale-[1.01] text-white shadow-md motion-reduce:scale-100' : 'hover:-translate-y-0.5 hover:bg-slate-50',
+                    isSelected ? 'scale-[1.01] text-white shadow-md motion-reduce:scale-100' : 'hover:bg-slate-50',
                     'active:scale-[0.99] dark:bg-slate-950/70 dark:hover:bg-slate-900/80',
-                    'disabled:cursor-not-allowed disabled:active:scale-100 disabled:opacity-80 disabled:hover:translate-y-0',
+                    'disabled:cursor-not-allowed disabled:active:scale-100 disabled:opacity-80',
                   ].join(' ')}
                   style={buttonStyle}
                 >
                   <span className="flex min-w-0 flex-1 items-center gap-3">
                     <TeamLogo team={teamCode} size={38} className="h-9 w-9 shrink-0 sm:h-10 sm:w-10" />
                     <span className="min-w-0">
-                      <span className={`mb-1 inline-flex rounded-full border px-2 py-0.5 text-11 font-black tracking-[0.08em] ${
+                      <span className={`mb-1 inline-flex rounded-md border px-1.5 py-0.5 text-11 font-bold ${
                         isSelected
                           ? 'border-white/50 bg-white/20 text-white'
                           : 'border-slate-200 bg-white/80 text-slate-500 dark:border-slate-700 dark:bg-slate-950/60 dark:text-white/55'
@@ -192,7 +192,7 @@ export default function PredictionVotePanel({
                       </span>
                     </span>
                   </span>
-                  <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-12 font-black ${
+                  <span className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-12 font-bold ${
                     isSelected
                       ? 'border-white/50 bg-white/20 text-white'
                       : 'border-slate-200 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-950/60 dark:text-white'
@@ -212,7 +212,7 @@ export default function PredictionVotePanel({
               <div className="sm:hidden">
                 {index === 0 ? (
                   <div className="flex justify-center py-0.5">
-                    <span className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-12 font-black text-slate-500 shadow-sm dark:border-slate-700 dark:bg-slate-950 dark:text-white/70">
+                    <span className="text-13 font-black text-slate-500 dark:text-white/70">
                       VS
                     </span>
                   </div>
@@ -229,7 +229,7 @@ export default function PredictionVotePanel({
             type="button"
             data-testid="prediction-vote-cancel-btn"
             aria-label={`${selectedVoteOption?.teamName ?? '선택한 팀'} 승리 예측 취소`}
-            className="min-h-11 rounded-full px-2.5 text-12 font-bold text-slate-500 underline-offset-4 hover:bg-slate-100 hover:text-slate-900 hover:underline disabled:cursor-not-allowed disabled:opacity-50 dark:text-white/60 dark:hover:bg-slate-900/80 dark:hover:text-white"
+            className="min-h-11 rounded-md px-2.5 text-12 font-bold text-slate-500 underline-offset-4 hover:bg-slate-100 hover:text-slate-900 hover:underline disabled:cursor-not-allowed disabled:opacity-50 dark:text-white/60 dark:hover:bg-slate-900/80 dark:hover:text-white"
             onClick={() => onVote(userVote)}
             disabled={isVoteActionLocked}
           >

@@ -100,13 +100,13 @@ export default function AdvancedMatchCardSupplementaryRuntime({
             <span className="h-2 w-2 rounded-full bg-gray-900 dark:bg-foreground" />
             경기 주요 기록
           </div>
-          <div className="rounded-xl border border-amber-200 bg-amber-50/90 px-4 py-4 text-body text-amber-900 dark:border-amber-800/50 dark:bg-amber-950/20 dark:text-amber-100">
+          <div className="rounded-xl border border-border bg-muted/40 px-4 py-4 text-body text-foreground">
             <div className="flex items-start gap-2">
-              <PredictionWarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+              <PredictionWarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
               <div className="min-w-0">
                 <p className="font-bold">경기 주요 기록 입력이 필요합니다.</p>
                 <p className="mt-1 leading-relaxed">{PREDICTION_MANUAL_TIMELINE_MESSAGE}</p>
-                <p className="mt-2 inline-flex w-fit rounded border border-amber-300/70 bg-amber-100/70 px-2 py-0.5 font-mono text-13 text-amber-900 dark:border-amber-300/50 dark:bg-amber-900/30 dark:text-amber-100">
+                <p className="mt-2 inline-flex w-fit rounded border border-border bg-card px-2 py-0.5 font-mono text-13 text-muted-foreground">
                   {MANUAL_BASEBALL_DATA_REQUIRED_CODE}
                 </p>
               </div>

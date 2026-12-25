@@ -786,15 +786,15 @@ export default function Navbar(props: NavbarProps) {
                       <button
                         type="button"
                         onClick={() => handleMobileNav('/admin')}
-                        className="flex items-center gap-3 w-full py-4 px-4 rounded-xl transition-all duration-200 hover:bg-amber-50 dark:hover:bg-amber-900/20"
+                        className="flex items-center gap-3 w-full py-4 px-4 rounded-xl transition-all duration-200 hover:bg-muted"
                         aria-label="관리자 페이지로 이동"
                         data-testid={import.meta.env.DEV ? 'navbar-menu-admin' : undefined}
                       >
-                        <div className="w-10 h-10 rounded-lg bg-amber-100 dark:bg-amber-900/50 flex items-center justify-center">
-                          <ShieldAlertIcon className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                        <div className="w-10 h-10 rounded-md border border-border bg-muted/40 flex items-center justify-center">
+                          <ShieldAlertIcon className="w-5 h-5 text-foreground" />
                         </div>
-                        <span className="font-semibold text-amber-700 dark:text-amber-400">관리자</span>
-                    <span className="hidden lg:inline-flex ml-auto px-2 py-0.5 text-body font-bold rounded bg-amber-100 dark:bg-amber-900/50 text-amber-600 dark:text-amber-400">
+                        <span className="font-semibold text-foreground">관리자</span>
+                    <span className="hidden lg:inline-flex ml-auto px-2 py-0.5 text-body font-bold rounded border border-border bg-card text-muted-foreground">
                           ADMIN
                         </span>
                       </button>

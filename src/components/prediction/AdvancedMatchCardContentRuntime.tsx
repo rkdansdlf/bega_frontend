@@ -283,7 +283,7 @@ export default function AdvancedMatchCardContentRuntime({
     return (
       <div className="space-y-6 px-[16px] py-6" data-testid="prediction-match-card-content-runtime">
         <div data-testid="prediction-detail-refresh-indicator" className="flex justify-end">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50/90 px-3 py-1.5 text-13 font-bold text-sky-900 dark:border-sky-700/40 dark:bg-sky-900/20 dark:text-sky-100">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/50 px-2.5 py-1 text-13 font-semibold text-foreground">
             <PredictionLoaderIcon className="h-3.5 w-3.5 animate-spin" />
             경기 상세 정보를 불러오는 중입니다.
           </span>
@@ -301,10 +301,10 @@ export default function AdvancedMatchCardContentRuntime({
         <div
           data-testid="prediction-detail-error-banner"
           data-error-code={gameDetailErrorCode || undefined}
-          className="flex flex-col gap-3 rounded-xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-body text-amber-900 dark:border-amber-700/50 dark:bg-amber-900/20 dark:text-amber-100"
+          className="flex flex-col gap-3 rounded-xl border border-border bg-muted/40 px-4 py-3 text-body text-foreground"
         >
           <div className="flex items-start gap-2">
-            <PredictionWarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+            <PredictionWarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
             <div className="min-w-0 flex-1">
               <p className="font-bold">
                 {isManualBaseballDataRequired
@@ -313,7 +313,7 @@ export default function AdvancedMatchCardContentRuntime({
               </p>
               <p className="mt-1 text-body opacity-90">{gameDetailError}</p>
               {isManualBaseballDataRequired ? (
-                <p className="mt-2 inline-flex w-fit rounded border border-amber-300/70 bg-amber-100/70 px-2 py-0.5 font-mono text-13 text-amber-900 dark:border-amber-300/50 dark:bg-amber-900/30 dark:text-amber-100">
+                <p className="mt-2 inline-flex w-fit rounded border border-border bg-card px-2 py-0.5 font-mono text-13 text-muted-foreground">
                   {MANUAL_BASEBALL_DATA_REQUIRED_CODE}
                 </p>
               ) : null}
@@ -329,7 +329,7 @@ export default function AdvancedMatchCardContentRuntime({
 
       {shouldShowDetailRefreshIndicator ? (
         <div data-testid="prediction-detail-refresh-indicator" className="flex justify-end">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-sky-50/90 px-3 py-1.5 text-13 font-bold text-sky-900 dark:border-sky-700/40 dark:bg-sky-900/20 dark:text-sky-100">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/50 px-2.5 py-1 text-13 font-semibold text-foreground">
             <PredictionLoaderIcon className="h-3.5 w-3.5 animate-spin" />
             {gameDetailRefreshing ? '최신 정보 갱신 중' : '상세 정보 확인 중'}
           </span>
@@ -378,13 +378,13 @@ export default function AdvancedMatchCardContentRuntime({
             <span className="h-2 w-2 rounded-full bg-gray-900 dark:bg-foreground" />
             경기 요약
           </div>
-          <div className="rounded-xl border border-amber-200 bg-amber-50/90 px-4 py-4 text-body text-amber-900 dark:border-amber-800/50 dark:bg-amber-950/20 dark:text-amber-100">
+          <div className="rounded-xl border border-border bg-muted/40 px-4 py-4 text-body text-foreground">
             <div className="flex items-start gap-2">
-              <PredictionWarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+              <PredictionWarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
               <div className="min-w-0">
                 <p className="font-bold">{PREDICTION_MANUAL_GAME_SUMMARY_TITLE}</p>
                 <p className="mt-1 leading-relaxed">{PREDICTION_MANUAL_GAME_SUMMARY_MESSAGE}</p>
-                <p className="mt-2 inline-flex w-fit rounded border border-amber-300/70 bg-amber-100/70 px-2 py-0.5 font-mono text-13 text-amber-900 dark:border-amber-300/50 dark:bg-amber-900/30 dark:text-amber-100">
+                <p className="mt-2 inline-flex w-fit rounded border border-border bg-card px-2 py-0.5 font-mono text-13 text-muted-foreground">
                   {MANUAL_BASEBALL_DATA_REQUIRED_CODE}
                 </p>
               </div>
@@ -407,7 +407,7 @@ export default function AdvancedMatchCardContentRuntime({
               </div>
             ) : (
               <div className="flex items-start gap-2">
-                <PredictionClockIcon className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-300" />
+                <PredictionClockIcon className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                 <p>스코어보드와 경기 주요 기록은 경기 시작 후 제공됩니다.</p>
               </div>
             )}
@@ -437,11 +437,11 @@ export default function AdvancedMatchCardContentRuntime({
       {votePanel}
 
       <section>
-        <div className="mb-2.5 flex items-center gap-2 text-body font-bold tracking-[0.08em] text-gray-500 dark:text-white/60" style={headingTextStyle}>
+        <div className="mb-2.5 flex items-center gap-2 text-body font-bold text-gray-500 dark:text-white/60" style={headingTextStyle}>
           <span className="h-[2px] w-6 rounded-full bg-gray-500 dark:bg-white/60" />
           선발 투수
         </div>
-        <div className="flex items-center rounded-xl border border-gray-100/90 bg-gradient-to-br from-white/90 via-white to-gray-50/70 dark:border-border dark:from-secondary/45 dark:to-secondary/25 px-4 py-4 shadow-sm">
+        <div className="flex items-center rounded-xl border border-border bg-card px-4 py-4">
           <div className="flex-1 text-center">
             <TeamLogo team={game.awayTeam} size={20} className="mx-auto mb-1.5" />
             <p className="break-keep text-18 sm:text-19 leading-[1.28] font-black" style={awayTeamNameStyle}>
@@ -466,10 +466,10 @@ export default function AdvancedMatchCardContentRuntime({
 
       {shouldShowManualCoachState ? (
         <section data-testid="prediction-coach-manual-required">
-          <div className="rounded-xl border border-amber-200 bg-amber-50/90 px-4 py-4 text-body text-amber-900 dark:border-amber-800/50 dark:bg-amber-950/20 dark:text-amber-100">
+          <div className="rounded-xl border border-border bg-muted/40 px-4 py-4 text-body text-foreground">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div className="flex min-w-0 items-start gap-2">
-                <PredictionWarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+                <PredictionWarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
                 <div>
                   <p className="font-bold">AI 코치 상세 분석은 경기 데이터 입력 후 제공됩니다.</p>
                   <p className="mt-1 leading-relaxed">{PREDICTION_MANUAL_COACH_MESSAGE}</p>

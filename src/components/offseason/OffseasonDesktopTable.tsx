@@ -30,10 +30,10 @@ export function OffseasonDesktopTable({
                     </p>
                 </div>
                 <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
-                    <OffseasonPill className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-caption font-bold text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
+                    <OffseasonPill className="text-caption font-semibold tabular-nums text-muted-foreground">
                         정렬: {activeSortLabel}
                     </OffseasonPill>
-                    <OffseasonPill className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-caption font-semibold text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
+                    <OffseasonPill className="text-caption font-semibold tabular-nums text-muted-foreground">
                         총 {movements.length}행
                     </OffseasonPill>
                 </div>
@@ -47,7 +47,7 @@ export function OffseasonDesktopTable({
                                 type="button"
                                 onClick={() => onSortChange('latest')}
                                 className={`flex h-11 w-full items-center justify-between rounded-2xl border px-4 text-left transition-colors ${sortOrder === 'latest'
-                                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200'
+                                    ? 'border-zinc-900 bg-white text-zinc-900 dark:border-zinc-300 dark:bg-zinc-900 dark:text-white'
                                     : 'border-zinc-200 bg-white text-zinc-500 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:hover:text-zinc-100'
                                     }`}
                                 aria-pressed={sortOrder === 'latest'}
@@ -82,7 +82,7 @@ export function OffseasonDesktopTable({
                                 type="button"
                                 onClick={() => onSortChange('amount')}
                                 className={`ml-auto flex h-11 w-full items-center justify-between rounded-2xl border px-4 text-right transition-colors ${sortOrder === 'amount'
-                                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200'
+                                    ? 'border-zinc-900 bg-white text-zinc-900 dark:border-zinc-300 dark:bg-zinc-900 dark:text-white'
                                     : 'border-zinc-200 bg-white text-zinc-500 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:hover:text-zinc-100'
                                     }`}
                                 aria-pressed={sortOrder === 'amount'}
@@ -117,11 +117,11 @@ export function OffseasonDesktopTable({
                                 }}
                             >
                                 <TableCell className={`rounded-l-26 border-y border-l px-5 py-4 align-top ${item.isBigEvent
-                                    ? 'border-emerald-200 bg-emerald-50/75 dark:border-emerald-900/50 dark:bg-emerald-950/20'
+                                    ? 'border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900'
                                     : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/90'
                                     }`}>
                                     <div className="relative pl-4">
-                                        <span className={`absolute left-0 top-0 h-full w-1 rounded-full ${item.isBigEvent ? 'bg-yellow-400' : 'bg-zinc-200 dark:bg-zinc-700'}`} />
+                                        <span className={`absolute left-0 top-0 h-full w-1 rounded-full ${item.isBigEvent ? 'bg-primary' : 'bg-zinc-200 dark:bg-zinc-700'}`} />
                                         <div className="space-y-2">
                                             <p className="text-15 font-black tabular-nums tracking-tight text-zinc-900 dark:text-white">
                                                 {formatDateLabel(item.date)}
@@ -130,7 +130,7 @@ export function OffseasonDesktopTable({
                                     </div>
                                 </TableCell>
                                 <TableCell className={`border-y px-3 py-4 align-top ${item.isBigEvent
-                                    ? 'border-emerald-200 bg-emerald-50/75 dark:border-emerald-900/50 dark:bg-emerald-950/20'
+                                    ? 'border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900'
                                     : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/90'
                                     }`}>
                                     {/* The table scrolls sideways, so keep the label whole: [overflow-wrap:anywhere] made its
@@ -138,7 +138,7 @@ export function OffseasonDesktopTable({
                                     <OffseasonSectionPill section={item.section} className="![overflow-wrap:normal]" />
                                 </TableCell>
                                 <TableCell className={`border-y px-3 py-4 align-top ${item.isBigEvent
-                                    ? 'border-emerald-200 bg-emerald-50/75 dark:border-emerald-900/50 dark:bg-emerald-950/20'
+                                    ? 'border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900'
                                     : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/90'
                                     }`}>
                                     <div className="flex items-center gap-3">
@@ -152,7 +152,7 @@ export function OffseasonDesktopTable({
                                     </div>
                                 </TableCell>
                                 <TableCell className={`border-y px-3 py-4 align-top ${item.isBigEvent
-                                    ? 'border-emerald-200 bg-emerald-50/75 dark:border-emerald-900/50 dark:bg-emerald-950/20'
+                                    ? 'border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900'
                                     : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/90'
                                     }`}>
                                     <div className="space-y-2">
@@ -160,14 +160,14 @@ export function OffseasonDesktopTable({
                                             <span className="break-words text-base font-black tracking-tight text-zinc-900 [overflow-wrap:anywhere] dark:text-white">{item.player}</span>
                                         </div>
                                         {item.isBigEvent && (
-                                                <OffseasonPill className="rounded-full border border-yellow-200 bg-yellow-100 px-2 py-0.5 text-caption font-black text-yellow-800 dark:border-yellow-900/60 dark:bg-yellow-950/40 dark:text-yellow-200">
+                                                <OffseasonPill className="shrink-0 border border-foreground/25 px-1.5 py-0.5 text-caption font-bold text-foreground">
                                                     주요 이적
                                                 </OffseasonPill>
                                             )}
                                     </div>
                                 </TableCell>
                                 <TableCell className={`border-y px-3 py-4 align-top text-15 font-semibold leading-relaxed ${item.isBigEvent
-                                    ? 'border-emerald-200 bg-emerald-50/75 text-zinc-700 dark:border-emerald-900/50 dark:bg-emerald-950/20 dark:text-white'
+                                    ? 'border-zinc-300 bg-white text-zinc-700 dark:border-zinc-600 dark:bg-zinc-900 dark:text-white'
                                     : 'border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950/90 dark:text-white'
                                     }`}>
                                     <div className="space-y-2">
@@ -175,13 +175,13 @@ export function OffseasonDesktopTable({
                                     </div>
                                 </TableCell>
                                 <TableCell className={`rounded-r-26 border-y border-r px-5 py-4 align-top text-right ${item.isBigEvent
-                                    ? 'border-emerald-200 bg-emerald-50/75 dark:border-emerald-900/50 dark:bg-emerald-950/20'
+                                    ? 'border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900'
                                     : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/90'
                                     }`}>
                                     <div className="space-y-2">
-                                        <div className={`inline-flex rounded-2xl px-3 py-2 text-15 font-black tracking-tight ${amountLabel
-                                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200'
-                                            : 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-white'
+                                        <div className={`text-15 font-black tabular-nums tracking-tight ${amountLabel
+                                            ? 'text-foreground'
+                                            : 'text-muted-foreground'
                                             }`}>
                                             {amountLabel || '비공개'}
                                         </div>

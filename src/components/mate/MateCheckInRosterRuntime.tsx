@@ -33,7 +33,7 @@ function EmptyState({
       data-testid="mate-check-in-roster-empty"
       className={`${mateSubtlePanelClass} flex min-h-[220px] min-w-0 flex-col items-center justify-center overflow-hidden px-4 py-10 text-center sm:px-6`}
     >
-      <div className="rounded-full bg-gray-100 p-4 dark:bg-secondary/80">
+      <div className="rounded-md border border-border bg-muted/40 p-3">
         <Icon className="h-8 w-8 text-gray-400 dark:text-white" />
       </div>
       <p className="mt-4 max-w-full text-base font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{title}</p>
@@ -94,7 +94,7 @@ export default function MateCheckInRosterRuntime({
           className={cn(
             'flex flex-col items-start gap-3 rounded-2xl border px-4 py-4 sm:flex-row sm:items-center sm:justify-between',
             hostCheckedIn
-              ? 'border-emerald-200 bg-emerald-50 dark:border-emerald-900/60 dark:bg-emerald-950/25'
+              ? 'border-border bg-card'
               : 'border-gray-200 bg-white/80 dark:border-border/70 dark:bg-card/70',
           )}
         >
@@ -125,7 +125,7 @@ export default function MateCheckInRosterRuntime({
             className={cn(
               'flex flex-col items-start gap-3 rounded-2xl border px-4 py-4 sm:flex-row sm:items-center sm:justify-between',
               isCheckedIn
-                ? 'border-emerald-200 bg-emerald-50 dark:border-emerald-900/60 dark:bg-emerald-950/25'
+                ? 'border-border bg-card'
                 : 'border-gray-200 bg-white/80 dark:border-border/70 dark:bg-card/70',
             )}
           >
@@ -155,7 +155,7 @@ export default function MateCheckInRosterRuntime({
         {otherCheckIns.map((checkIn) => (
           <div
             key={checkIn.id}
-            className="flex flex-col items-start gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-4 dark:border-emerald-900/60 dark:bg-emerald-950/25 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col items-start gap-3 rounded-2xl border border-border bg-card px-4 py-4 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="flex min-w-0 items-center gap-3">
               <MateCheckCircleIcon className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />

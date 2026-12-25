@@ -181,7 +181,7 @@ export default function CheerLivePanel({
         {isLive ? (
           <StatusBadge tone="danger" live liveMode="always" label="LIVE" size="md" />
         ) : (
-          <span className="inline-flex min-h-8 items-center rounded-full bg-slate-100 px-3 text-caption font-black text-slate-600 dark:bg-secondary dark:text-white">
+          <span className="inline-flex items-center rounded-md border border-border bg-card px-2.5 py-1 text-caption font-semibold text-foreground">
             {featuredGame.gameStatusKr || '경기 예정'}
           </span>
         )}

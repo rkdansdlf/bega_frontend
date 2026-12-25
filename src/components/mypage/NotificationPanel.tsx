@@ -341,15 +341,15 @@ export default function NotificationPanel({
   return (
     <div data-testid="notification-panel" className="min-w-0">
       {browserPermission === 'default' && (
-        <div className="flex flex-col gap-3 border-b border-blue-100 bg-blue-50 px-[12px] py-[8px] text-body sm:flex-row sm:items-center sm:justify-between dark:border-blue-900/50 dark:bg-blue-950/30">
-          <p className="min-w-0 break-words text-blue-900 dark:text-blue-100">
+        <div className="flex flex-col gap-3 border-b border-border bg-muted/40 px-[12px] py-[8px] text-body sm:flex-row sm:items-center sm:justify-between">
+          <p className="min-w-0 break-words text-foreground">
             브라우저 알림을 켜면 새 소식을 바로 받을 수 있습니다.
           </p>
           <button
             type="button"
             data-testid="notification-enable-browser"
             onClick={handleEnableBrowserNotifications}
-            className="min-h-11 shrink-0 rounded-lg border border-blue-300 bg-white px-[8px] font-bold text-blue-700 hover:bg-blue-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-blue-700 dark:bg-blue-950 dark:text-blue-100"
+            className="min-h-11 shrink-0 rounded-lg border border-border bg-card px-[8px] font-bold text-foreground hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
             알림 켜기
           </button>

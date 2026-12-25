@@ -272,7 +272,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
         >
           <div className="relative z-10 flex min-w-0 flex-col gap-2">
             <div className="flex min-w-0 flex-wrap items-center gap-3">
-              <div className="rounded-lg bg-primary/10 p-2 dark:bg-[rgba(126,211,179,0.08)]">
+              <div className="shrink-0">
                 <MapPinIcon className="h-5 w-5 text-primary" style={{ color: isDark ? STADIUM_DARK_COLORS.accent : undefined }} />
               </div>
               <h1
@@ -447,12 +447,11 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                     borderColor: isDark ? undefined : THEME_COLORS.primary,
                   }}
                 >
-                  <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/80 shadow-sm ring-1 ring-primary/15 dark:bg-[rgba(126,211,179,0.08)] dark:ring-[rgba(126,211,179,0.18)]">
+                  <div className="flex h-16 w-16 items-center justify-center rounded-md border border-border bg-card">
                     <MapPinIcon className="h-8 w-8 opacity-70" style={{ color: stadiumAccentColor }} />
                   </div>
                   <span
-                    className="mt-5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary"
-                    style={{ color: stadiumAccentColor, backgroundColor: isDark ? 'rgba(126, 211, 179, 0.1)' : undefined }}
+                    className="mt-5 rounded-md border border-border bg-card px-2.5 py-1 text-xs font-semibold text-foreground"
                   >
                     {!selectedStadium
                       ? '구장 선택 필요'

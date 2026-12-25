@@ -116,6 +116,22 @@ export function LandingEditIcon(props: LandingIconProps) {
   );
 }
 
+export function LandingPauseIcon(props: LandingIconProps) {
+  return (
+    <LandingSvgIcon {...props}>
+      <path d="M8 5v14M16 5v14" />
+    </LandingSvgIcon>
+  );
+}
+
+export function LandingPlayIcon(props: LandingIconProps) {
+  return (
+    <LandingSvgIcon {...props}>
+      <path d="m7 4 12 8-12 8Z" />
+    </LandingSvgIcon>
+  );
+}
+
 export function LandingPlusIcon(props: LandingIconProps) {
   return (
     <LandingSvgIcon {...props}>

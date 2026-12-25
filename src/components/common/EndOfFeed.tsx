@@ -3,7 +3,7 @@ import { EndOfFeedCheckIcon } from '../icons/EndOfFeedIcons';
 export default function EndOfFeed() {
   return (
     <div data-testid="end-of-feed" className="flex flex-col items-center justify-center px-4 py-12 text-center">
-      <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-50 text-slate-400 dark:bg-slate-800 dark:text-slate-300">
+      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-md border border-border bg-card text-slate-500 dark:bg-slate-800 dark:text-slate-300">
         <EndOfFeedCheckIcon className="h-6 w-6" />
       </div>
       <h3 className="text-body font-bold text-slate-900 dark:text-slate-100">모든 응원을 확인했습니다</h3>

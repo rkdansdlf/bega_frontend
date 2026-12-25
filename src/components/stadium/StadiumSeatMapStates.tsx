@@ -51,14 +51,15 @@ export function StadiumSeatMapManualRequired({ stadiumName }: StadiumSeatMapStat
     <div
       data-testid="stadium-seatmap-manual-required"
       data-error-code="MANUAL_BASEBALL_DATA_REQUIRED"
-      className="stadium-seatmap-state-card flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-dashed border-amber-300 bg-amber-50/70 px-5 py-10 text-center shadow-sm dark:border-amber-500/40 dark:bg-amber-950/20"
+      className="stadium-seatmap-state-card flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card px-5 py-10 text-center shadow-sm"
       role="status"
       aria-live="polite"
     >
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300">
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-muted/40 text-amber-600 dark:text-amber-400">
         <WarningTriangleIcon className="h-6 w-6" />
       </div>
-      <p className="rounded-full bg-amber-100 px-3 py-1 text-11 font-black text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">
+      <p className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-12 font-semibold text-foreground">
+        <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" />
         좌석도 준비 중
       </p>
       <h3 className="mt-3 text-lg font-black text-slate-900 dark:text-white">
@@ -78,10 +79,10 @@ export function StadiumSeatMapErrorFallback({
   return (
     <div
       data-testid="stadium-seatmap-error"
-      className="stadium-seatmap-state-card flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-red-200 bg-red-50/70 px-5 py-10 text-center shadow-sm dark:border-red-400/40 dark:bg-red-950/20"
+      className="stadium-seatmap-state-card flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-border bg-card px-5 py-10 text-center shadow-sm"
       role="alert"
     >
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300">
+      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-muted/40 text-red-600 dark:text-red-400">
         <WarningTriangleIcon className="h-6 w-6" />
       </div>
       <h3 className="max-w-full break-words text-lg font-black text-slate-900 [overflow-wrap:anywhere] dark:text-white">

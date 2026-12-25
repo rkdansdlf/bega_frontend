@@ -127,7 +127,7 @@ export function OffseasonListContentRuntime({
                         </p>
                     </div>
                     {!isMobile && (
-                            <span className="max-w-full break-words rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-caption font-semibold text-zinc-500 [overflow-wrap:anywhere] dark:border-zinc-800 dark:bg-zinc-900 dark:text-white">
+                            <span className="max-w-full break-words text-caption font-semibold text-muted-foreground [overflow-wrap:anywhere]">
                             {sortOrder === 'headline'
                                 ? '주요 소식 우선 정렬'
                                 : SORT_OPTIONS.find((option) => option.value === sortOrder)?.label}
@@ -157,7 +157,7 @@ export function OffseasonListContentRuntime({
                                 </p>
                             </div>
                             {bigOnly && (
-                                <OffseasonPill className="rounded-full border border-yellow-200 bg-yellow-100 px-3 py-1 text-caption font-bold text-yellow-800 dark:border-yellow-900/60 dark:bg-yellow-950/40 dark:text-yellow-200">
+                                <OffseasonPill className="shrink-0 border border-foreground/25 px-1.5 py-0.5 text-caption font-bold text-foreground">
                                     주요 소식 필터 적용
                                 </OffseasonPill>
                             )}

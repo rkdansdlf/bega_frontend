@@ -231,6 +231,24 @@ describe('Prediction live inning score updates', () => {
         cy.get('[data-testid="prediction-schedule-preview"]', { timeout: 20000 }).should('be.visible');
     });
 
+    [320, 390, 1440].forEach((width) => {
+        it(`keeps match metadata above the score summary at ${width}px`, () => {
+            cy.viewport(width, 900);
+            visitPredictionPage({
+                path: `/prediction/matches/${gameId}?date=${today}`,
+                token: 'prediction-layout-token',
+                authenticated: true,
+                resetStorage: true,
+            });
+            cy.get('[data-testid="prediction-match-score-summary"]', { timeout: 20000 }).should(($score) => {
+                const score = $score[0].getBoundingClientRect();
+                const meta = $score[0].ownerDocument.querySelector('[data-testid="prediction-match-meta"]')?.getBoundingClientRect();
+                expect(meta).to.exist;
+                expect(meta!.bottom).to.be.at.most(score.top);
+            });
+        });
+    });
+
     it('updates the detail scoreboard from live inning scores without a refresh', () => {
         visitPredictionPage({
             path: `/prediction?gameId=${gameId}&date=${today}`,

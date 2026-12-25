@@ -132,7 +132,7 @@ export default function MateDetailRuntime({
         className={isPanel ? 'flex min-w-0 items-center justify-center overflow-x-clip bg-gray-50 py-20 dark:bg-background' : 'flex min-h-screen min-w-0 items-center justify-center overflow-x-clip bg-gray-50 dark:bg-background'}
       >
         <div className="w-full max-w-md px-4 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-50 dark:bg-red-900/20">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-md border border-border bg-muted/40">
             <MateAlertTriangleIcon className="h-8 w-8 text-red-600 dark:text-red-500" />
           </div>
           <h2 className="mb-2 text-lg font-bold text-gray-900 dark:text-white">파티를 불러오지 못했습니다</h2>

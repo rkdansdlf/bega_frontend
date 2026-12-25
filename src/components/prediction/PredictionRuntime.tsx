@@ -16,7 +16,6 @@ import { buildPredictionListPath } from '../../utils/predictionDeepLink';
 import { scheduleAfterNextPaint } from '../../utils/afterNextPaint';
 import { schedulePredictionPostPaintIdleWork } from '../../utils/predictionDeferredWork';
 import PredictionLoadingView from './PredictionLoadingView';
-import { PREDICTION_BRAND_GRADIENT_CLASS } from './predictionUiTokens';
 
 const AppQueryProvider = lazy(() => import('../layout/AppQueryProvider'));
 const PredictionMatchRuntime = lazy(() => import('./PredictionMatchRuntime'));
@@ -180,34 +179,29 @@ export default function PredictionRuntime({
           onMatchTab={() => handleTabChange('match')}
         />
       </Suspense>
-      <div className="mx-auto max-w-7xl px-0 pb-5 sm:px-6 sm:pt-5 lg:px-8">
-        <div className={`${PREDICTION_BRAND_GRADIENT_CLASS} mb-4 overflow-hidden px-4 pb-4 pt-5 shadow-[0_18px_45px_-30px_rgba(15,23,42,0.9)] sm:rounded-3xl sm:px-5 sm:pt-5 dark:shadow-none`}>
-          <div className="flex flex-col gap-3 animate-in fade-in slide-in-from-bottom-2 duration-500 sm:flex-row sm:items-center">
-            <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:items-center">
-              <div className="h-8 w-8 shrink-0 rounded-xl border border-white/20 bg-white/10 p-1.5 shadow-sm sm:h-auto sm:w-auto sm:p-2.5">
-                <PredictionLineChartIcon className="h-4 w-4 text-emerald-200 sm:h-5 sm:w-5" />
-              </div>
-              <div className="min-w-0 flex-1">
+      <div className="mx-auto max-w-7xl px-[16px] pb-5 pt-4 sm:px-6 sm:pt-5 lg:px-8">
+        <div className="mb-4 overflow-hidden rounded-2xl border border-border/80 bg-card px-4 pb-4 pt-5 shadow-sm sm:px-5">
+          <div className="flex flex-wrap items-center justify-between gap-3 animate-in fade-in slide-in-from-bottom-2 duration-500">
+            <div className="flex min-w-0 flex-wrap items-center gap-3">
+              <PredictionLineChartIcon className="h-6 w-6 shrink-0 text-foreground" />
+              <div className="min-w-0">
                 {/* 페이지 최상위 제목. 화면에 보이는 "전력분석실"은 h2 로 두어 아래 탭 제목 단계를 그대로 유지한다. */}
                 <h1 className="sr-only">KBO 승부 예측 · 전력분석실</h1>
-                <span className="block text-13 font-semibold text-emerald-100/75">
-                  ANALYSIS LAB
-                </span>
-                <h2 className="break-words text-xl font-extrabold leading-tight tracking-normal text-white sm:text-2xl">전력분석실</h2>
+                <h2 className="break-keep text-xl font-extrabold leading-tight tracking-normal text-foreground sm:text-2xl">전력분석실</h2>
               </div>
             </div>
-            <div className="flex shrink-0 items-center gap-2 self-end sm:ml-auto sm:self-auto">
+            <div className="ml-auto flex max-w-full flex-wrap items-center justify-end gap-2">
               <Link
                 to="/leaderboard"
                 aria-label="랭킹 보기"
-                className="group flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-2.5 text-emerald-100 transition-colors hover:bg-white/20 sm:px-3"
+                className="group flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg border border-border/80 bg-muted/70 px-3 text-foreground transition-colors hover:bg-muted dark:hover:bg-input/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <PredictionGamepadIcon className="h-4 w-4" />
-                <span className="hidden text-13 font-extrabold sm:inline">랭킹</span>
+                <span className="whitespace-nowrap text-13 font-extrabold">랭킹</span>
               </Link>
               {isLoggedIn ? (
-                <div className="flex h-10 items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 text-emerald-100">
-                  <PredictionCoinsIcon className="h-4 w-4 text-emerald-200" />
+                <div className="flex h-10 items-center gap-1.5 rounded-lg border border-border bg-card px-3 text-foreground">
+                  <PredictionCoinsIcon className="h-4 w-4 text-muted-foreground" />
                   <span className="text-13 font-extrabold tabular-nums">
                     {userCheerPoints.toLocaleString()} P
                   </span>
@@ -220,20 +214,20 @@ export default function PredictionRuntime({
             <div className="mt-3 flex items-center gap-2">
               <Link
                 to="/mypage"
-                className="inline-flex min-h-11 min-w-0 flex-1 items-center truncate rounded-lg text-12 font-bold leading-relaxed text-emerald-200 hover:text-white sm:text-13"
+                className="inline-flex min-h-11 min-w-0 flex-1 items-center truncate rounded-lg text-12 font-bold leading-relaxed text-primary underline-offset-4 hover:underline dark:text-primary-light sm:text-13"
               >
                 📸 다이어리 시야 사진 공유 → 리더보드 +50P
               </Link>
             </div>
           ) : null}
 
-          <div className="mt-4 flex flex-wrap items-center gap-2 sm:flex-nowrap sm:overflow-visible">
+          <div className="mt-4 flex flex-wrap items-center gap-2 justify-between sm:flex-nowrap sm:overflow-visible">
             <div
-              className="relative flex shrink-0 overflow-hidden rounded-xl border border-white/20 bg-slate-950/25 p-1"
+              className="relative flex shrink-0 overflow-hidden rounded-xl border border-border/80 bg-muted/70 p-1"
               data-vqa-overlap="allowed"
             >
               <span
-                className="pointer-events-none absolute bottom-1 left-1 top-1 z-0 w-[calc(50%-0.25rem)] rounded-lg bg-white shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
+                className="pointer-events-none absolute bottom-1 left-1 top-1 z-0 w-[calc(50%-0.25rem)] rounded-lg bg-primary shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none"
                 style={{ transform: activeTab === 'match' ? 'translateX(0)' : 'translateX(100%)' }}
               />
               {predictionTabs.map(({ id, label }) => (
@@ -242,8 +236,9 @@ export default function PredictionRuntime({
                   type="button"
                   onClick={() => handleTabChange(id)}
                   data-testid={`prediction-tab-${id}`}
-                  className={`relative z-10 min-h-11 flex-1 rounded-lg px-4 py-1.5 text-13 font-extrabold transition-colors focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 sm:text-body ${
-                    activeTab === id ? 'text-primary-dark' : 'text-white/70 hover:text-white'
+                  aria-pressed={activeTab === id}
+                  className={`relative z-10 min-h-11 flex-1 rounded-lg px-4 py-1.5 text-13 font-extrabold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-body ${
+                    activeTab === id ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
                   }`}
                 >
                   <span className="relative z-10">{label}</span>
@@ -255,7 +250,7 @@ export default function PredictionRuntime({
               to={otherGamesPath}
               data-testid="prediction-other-games-link"
               aria-label={`${otherGamesDate || '선택 날짜'} 다른 경기 조회`}
-              className="inline-flex min-h-11 shrink-0 items-center gap-0.5 rounded-xl border border-white/20 bg-white px-3 py-1.5 text-13 font-extrabold text-primary-dark shadow-[0_8px_20px_-12px_rgba(0,0,0,0.5)] transition-colors hover:bg-emerald-50 focus:outline-none focus-visible:outline-none focus:ring-0 focus-visible:ring-0 focus:ring-offset-0"
+              className="inline-flex min-h-11 shrink-0 items-center gap-0.5 rounded-xl border border-border bg-background px-3 py-1.5 text-13 font-semibold text-foreground transition-colors hover:bg-muted dark:hover:bg-input/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               <PredictionChevronLeftIcon className="h-3.5 w-3.5" />
               <span>다른 경기 조회</span>
@@ -263,24 +258,22 @@ export default function PredictionRuntime({
           </div>
         </div>
 
-        <div className="px-[16px] sm:px-0">
-          <Suspense fallback={<PredictionLoadingView topNotice={null} />}>
-            <AppQueryProvider>
-              {shouldRenderAnimatedSections ? (
-                <Suspense fallback={contentTab === 'match' ? matchChildren : rankingChildren}>
-                  <PredictionAnimatedSections
-                    activeTab={contentTab}
-                    topNotice={null}
-                    matchChildren={matchChildren}
-                    rankingChildren={rankingChildren}
-                  />
-                </Suspense>
-              ) : (
-                contentTab === 'match' ? matchChildren : rankingChildren
-              )}
-            </AppQueryProvider>
-          </Suspense>
-        </div>
+        <Suspense fallback={<PredictionLoadingView topNotice={null} />}>
+          <AppQueryProvider>
+            {shouldRenderAnimatedSections ? (
+              <Suspense fallback={contentTab === 'match' ? matchChildren : rankingChildren}>
+                <PredictionAnimatedSections
+                  activeTab={contentTab}
+                  topNotice={null}
+                  matchChildren={matchChildren}
+                  rankingChildren={rankingChildren}
+                />
+              </Suspense>
+            ) : (
+              contentTab === 'match' ? matchChildren : rankingChildren
+            )}
+          </AppQueryProvider>
+        </Suspense>
       </div>
     </div>
   );

@@ -105,8 +105,8 @@ export default function MateCheckInStatusRuntime({
             </div>
 
             <div className={`${mateInsetPanelClass} w-full min-w-0 p-5 text-center sm:min-w-[280px] lg:max-w-[320px]`}>
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-50 dark:bg-emerald-950/25">
-                <MateMapPinIcon className="h-10 w-10 text-primary" />
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-md border border-border bg-muted/40">
+                <MateMapPinIcon className="h-7 w-7 text-foreground" />
               </div>
               <p className="mt-4 text-lg font-bold text-gray-900 dark:text-white">체크인 준비 완료</p>
               <p className="mt-2 text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white">
@@ -148,10 +148,10 @@ export default function MateCheckInStatusRuntime({
             </div>
 
             <div className={`${mateInsetPanelClass} w-full min-w-0 p-5 text-center sm:min-w-[280px] lg:max-w-[320px]`}>
-              <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-green-100 dark:bg-green-950/25">
-                <MateCheckCircleIcon className="h-10 w-10 text-green-600 dark:text-green-400" />
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-md border border-border bg-muted/40">
+                <MateCheckCircleIcon className="h-7 w-7 text-green-600 dark:text-green-400" />
               </div>
-              <p className="mt-4 text-lg font-bold text-green-700 dark:text-green-300">도착 인증 완료</p>
+              <p className="mt-4 text-lg font-bold text-foreground">도착 인증 완료</p>
               <p className="mt-2 text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white">
                 {allCheckedIn
                   ? '모든 참여자가 체크인을 완료했습니다.'

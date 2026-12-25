@@ -75,7 +75,7 @@ function MatePill({ className = '', children }: { className?: string; children: 
   return (
     <span
       data-testid="mate-check-in-pill"
-      className={`inline-flex max-w-full min-w-0 items-center rounded-full border px-2.5 py-1 text-body font-semibold whitespace-normal [overflow-wrap:anywhere] ${className}`}
+      className={`inline-flex max-w-full min-w-0 items-center rounded-md border px-2.5 py-1 text-body font-semibold whitespace-normal [overflow-wrap:anywhere] ${className}`}
     >
       {children}
     </span>
@@ -157,7 +157,7 @@ export default function MateCheckInOverviewRuntime({
         data-testid="mate-check-in-overview-hero"
         className={`status-badge-hover-scope min-w-0 p-0 ${mateHeroCardClass}`}
       >
-        <div className="border-b border-gray-200/70 bg-primary/5 px-5 py-5 dark:border-border/70 dark:bg-primary/10 sm:px-8 sm:py-6">
+        <div className="border-b border-gray-200/70 bg-muted/40 px-5 py-5 dark:border-border/70 sm:px-8 sm:py-6">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
             <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:gap-4">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/70 bg-white/90 shadow-sm dark:border-white/10 dark:bg-white/10 sm:h-16 sm:w-16">
@@ -172,14 +172,14 @@ export default function MateCheckInOverviewRuntime({
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   <StatusBadge {...statusMeta} size="md" />
-                  <MatePill className="border border-primary/20 bg-primary/10 text-primary dark:border-primary/30 dark:bg-primary/15 dark:text-emerald-300">
+                  <MatePill className="border-border bg-card text-foreground">
                     {roleLabel}
                   </MatePill>
-                  <MatePill className="border border-gray-200 bg-white/90 text-gray-700 dark:border-border dark:bg-card/70 dark:text-white">
+                  <MatePill className="border-border bg-card text-foreground">
                     {flowLabel}
                   </MatePill>
                   {qrSessionId && (
-                    <MatePill className="border border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-900/60 dark:bg-sky-950/35 dark:text-sky-300">
+                    <MatePill className="border-border bg-card text-foreground">
                       <span className="flex min-w-0 items-center gap-1 [overflow-wrap:anywhere]">
                         <MateQrCodeIcon className="h-3.5 w-3.5 shrink-0" />
                         QR 코드
