@@ -29,12 +29,9 @@ type VisualScenario = {
   rootFontSize?: number;
 };
 
+// Cells kept by injected-defect measurement (docs/design-integrity-escape-analysis.md §19-2).
 const scenarios: VisualScenario[] = [
-  { id: 'mobile-390-light', viewport: [390, 844] as [number, number], theme: 'light' as ThemeMode },
-  { id: 'mobile-390-dark', viewport: [390, 844] as [number, number], theme: 'dark' as ThemeMode },
   { id: 'desktop-1400-light', viewport: [1400, 900] as [number, number], theme: 'light' as ThemeMode },
-  { id: 'desktop-1400-dark', viewport: [1400, 900] as [number, number], theme: 'dark' as ThemeMode },
-  { id: 'mobile-320-light-200-text', viewport: [320, 844], theme: 'light', rootFontSize: 32 },
   { id: 'mobile-320-dark-200-text', viewport: [320, 844], theme: 'dark', rootFontSize: 32 },
 ];
 

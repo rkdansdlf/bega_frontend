@@ -18,14 +18,13 @@ const authToken =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkNoZWVyVXNlciIsImlhdCI6MTUxNjIzOTAyMn0.fake-signature';
 const PRETENDARD_STYLESHEET_URL = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
 
+// Cells kept by injected-defect measurement (docs/design-integrity-escape-analysis.md §19-2).
 const scenarios: CheerVisualScenario[] = [
   { id: 'mobile-390-light-kia-feed', viewport: [390, 844], theme: 'light', teamId: 'KIA', teamColor: '#EA0029', state: 'feed' },
   { id: 'mobile-390-dark-hh-search', viewport: [390, 844], theme: 'dark', teamId: 'HH', teamColor: '#F37321', state: 'search' },
   { id: 'tablet-834-light-nc-empty', viewport: [834, 1112], theme: 'light', teamId: 'NC', teamColor: '#315288', state: 'empty' },
   { id: 'tablet-834-dark-kia-live', viewport: [834, 1112], theme: 'dark', teamId: 'KIA', teamColor: '#EA0029', state: 'live' },
-  { id: 'tablet-landscape-1112-light-hh-search', viewport: [1112, 834], theme: 'light', teamId: 'HH', teamColor: '#F37321', state: 'search' },
   { id: 'tablet-landscape-1112-dark-nc-feed', viewport: [1112, 834], theme: 'dark', teamId: 'NC', teamColor: '#315288', state: 'feed' },
-  { id: 'desktop-1440-light-nc-live', viewport: [1440, 1100], theme: 'light', teamId: 'NC', teamColor: '#315288', state: 'live' },
   { id: 'desktop-1440-dark-hh-empty', viewport: [1440, 1100], theme: 'dark', teamId: 'HH', teamColor: '#F37321', state: 'empty' },
 ];
 

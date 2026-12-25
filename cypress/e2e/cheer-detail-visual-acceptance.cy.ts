@@ -11,11 +11,10 @@ interface Scenario {
 }
 
 const postId = 7101;
+// Cells kept by injected-defect measurement (docs/design-integrity-escape-analysis.md §19-2).
 const scenarios: Scenario[] = [
-  { id: 'mobile-390-light', viewport: [390, 844], theme: 'light' },
   { id: 'mobile-390-dark', viewport: [390, 844], theme: 'dark' },
   { id: 'desktop-1440-light', viewport: [1440, 900], theme: 'light' },
-  { id: 'desktop-1440-dark', viewport: [1440, 900], theme: 'dark' },
 ];
 
 const post = {
