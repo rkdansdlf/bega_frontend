@@ -1421,6 +1421,8 @@ z-index 50을 쓰는 오래된 창(응원 글쓰기, 마이페이지 일부, 구
 - `landing-keyboard-calibration`: 기록만 하고 단언이 없었다. 스페이스 키로 티커가 멈추고 다시 움직이는지 본다. Enter는 Cypress가 버튼 클릭으로 바꿔 주지 않아 단언하지 않는다. 실제 브라우저 키 입력으로는 Enter도 동작하는 것을 따로 확인했다.
 - `home-game-card-metadata-design`, `home-onboarding-compact`, `home-information-priority`, `home-to-prediction`, `mate-applications-pagination`: 320px·글자 200%에서 글자가 줄거나 끊기거나 상자를 벗어나지 않는지 본다.
 
+CI가 잡아 준 것도 있다. 하단 메뉴 이름이 두 줄이 되면서 그 아이콘만 줄에서 벗어났고(`design-integrity`), 로고 수정이 기본 크기의 배치를 2px 밀었다(`design-snapshots`). 둘 다 기준을 바꾸지 않고 코드를 고쳤다. `mate-detail-states`는 상세 요청이 "1번 이하"인지만 봐서 요청이 없어도 통과했으므로, 완료된 요청이 정확히 1번인지 보게 했다.
+
 ### 21-2. 매트릭스 측정 (26 → 17칸)
 
 §18-2와 같은 방식이다.

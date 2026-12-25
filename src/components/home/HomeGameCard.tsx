@@ -743,7 +743,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
 
           <div className="flex min-w-0 items-center justify-between gap-4">
             <div className="flex min-w-0 flex-1 items-center gap-4">
-              <HomeDeferredTeamLogo team={game.awayTeam} label={awayDisplayName} className="h-10 w-10 shrink-0" shouldMount={shouldMountTeamLogo} />
+              <HomeDeferredTeamLogo team={game.awayTeam} label={awayDisplayName} className="-mx-px h-10 w-10 p-px shrink-0" shouldMount={shouldMountTeamLogo} />
               <div className="min-w-0 space-y-0.5">
                 <div className="flex min-w-0 items-baseline gap-1.5">
                   <p className="truncate text-17 font-black leading-tight text-gray-950 dark:text-white">{awayDisplayName}</p>
@@ -799,7 +799,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
                   </span>
                 ) : null}
               </div>
-              <HomeDeferredTeamLogo team={game.homeTeam} label={homeDisplayName} className="h-10 w-10 shrink-0" shouldMount={shouldMountTeamLogo} />
+              <HomeDeferredTeamLogo team={game.homeTeam} label={homeDisplayName} className="-mx-px h-10 w-10 p-px shrink-0" shouldMount={shouldMountTeamLogo} />
             </div>
           </div>
 
