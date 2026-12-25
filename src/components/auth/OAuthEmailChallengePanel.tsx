@@ -190,7 +190,7 @@ export default function OAuthEmailChallengePanel({
       </div>
 
       {!isLoading && challenge?.status === 'EMAIL_REQUIRED' ? (
-        <form onSubmit={handleSubmitEmail} className="space-y-5" data-testid="oauth-email-submit-form">
+        <form onSubmit={handleSubmitEmail} className="space-y-6" data-testid="oauth-email-submit-form">
           <AuthFieldGroup>
             <div className="space-y-2">
               <label htmlFor="oauth-challenge-email" className="flex items-center gap-2 text-foreground">
@@ -239,7 +239,7 @@ export default function OAuthEmailChallengePanel({
       ) : null}
 
       {!isLoading && challenge?.status === 'EMAIL_SENT' ? (
-        <div className="space-y-5" data-testid="oauth-email-sent-state">
+        <div className="space-y-6" data-testid="oauth-email-sent-state">
           <AuthStatusPanel tone="success" role="status">
             <div className="min-w-0 space-y-2">
               <p className="break-all text-body font-semibold">

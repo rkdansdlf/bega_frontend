@@ -7,11 +7,7 @@ import {
 } from '../../utils/accountDeletionRecoveryError';
 import { buildLoginPath, getStoredLoginRedirect } from '../../utils/loginRedirect';
 import AuthLayout from './AuthLayout';
-import {
-  ArrowLeftIcon,
-  CheckCircleIcon,
-  ShieldAlertIcon,
-} from '../icons/AuthFlowIcons';
+import { ArrowLeftIcon } from '../icons/AuthFlowIcons';
 import {
   AuthActionGroup,
   AuthHeader,
@@ -234,7 +230,7 @@ export default function AccountDeletionRecovery({
         data-testid="account-recovery-back-link"
       >
         <ArrowLeftIcon className="h-5 w-5" />
-        <span>로그인 화면으로</span>
+        <span>로그인으로 돌아가기</span>
       </button>
 
       {isRecovered ? (
@@ -246,13 +242,9 @@ export default function AccountDeletionRecovery({
           />
 
           <div
-            className="min-w-0 space-y-6 text-center"
+            className="min-w-0"
             data-testid="account-recovery-complete-panel"
           >
-            <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-primary text-white">
-              <CheckCircleIcon className="h-10 w-10" />
-            </div>
-
             <AuthActionGroup>
               <Button
                 type="button"
@@ -280,12 +272,6 @@ export default function AccountDeletionRecovery({
             data-testid="account-recovery-panel"
             aria-busy={isLoading || isRecovering}
           >
-            <div className="flex items-center justify-center">
-              <div className="flex h-14 w-14 items-center justify-center rounded-md border border-border bg-muted/40 text-foreground">
-                <ShieldAlertIcon className="h-7 w-7" />
-              </div>
-            </div>
-
             {isLoading ? (
               <AuthStatusPanel tone="default" data-testid="account-recovery-status-panel" role="status">
                 <p className="min-w-0 break-words text-body font-semibold [overflow-wrap:anywhere]">
