@@ -2,6 +2,10 @@ import chatBotIcon from '../../assets/d8ca714d95aedcc16fe63c80cbc299c6e3858c70.p
 import { lazy, Suspense, useEffect, useState, type KeyboardEvent } from 'react';
 
 import { useChatBot } from '../../hooks/useChatBot';
+import {
+  CHATBOT_PROMPT_REQUEST_EVENT,
+  consumePendingChatbotDraftPrompt,
+} from '../../utils/chatbotLauncher';
 import type { ChatFavoriteItem } from '../../types/chatbot';
 import {
   ChatBotSessionCloseIcon as ChatBotCloseIcon,
@@ -83,6 +87,30 @@ export default function ChatBotSessionStateRuntime({
       setHasOpenedFavoritesTab(true);
     }
   }, [activeTab]);
+
+  useEffect(() => {
+    if (visualQaStateOverride) {
+      return;
+    }
+
+    const applyPendingPrompt = () => {
+      const pendingPrompt = consumePendingChatbotDraftPrompt(window);
+      if (!pendingPrompt) {
+        return;
+      }
+      setActiveTab('conversation');
+      setInputMessage(pendingPrompt);
+    };
+
+    if (isOpen) {
+      applyPendingPrompt();
+    }
+
+    window.addEventListener(CHATBOT_PROMPT_REQUEST_EVENT, applyPendingPrompt);
+    return () => {
+      window.removeEventListener(CHATBOT_PROMPT_REQUEST_EVENT, applyPendingPrompt);
+    };
+  }, [isOpen, setInputMessage, visualQaStateOverride]);
 
   const handleClose = () => {
     if (isProcessing) {
