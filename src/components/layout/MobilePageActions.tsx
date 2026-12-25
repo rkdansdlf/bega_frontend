@@ -7,7 +7,7 @@ import { NavbarMenuIcon } from '../icons/NavbarIcons';
 import { MOBILE_MENU_OPEN_EVENT } from './mobilePageActionRoutes';
 
 export const mobilePageActionClass = 'relative flex min-h-11 min-w-0 flex-col items-center justify-center gap-0.5 rounded-18 px-0.5 text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary disabled:opacity-50 dark:text-white';
-export const mobilePageActionLabelClass = 'mobile-chrome-label max-w-full truncate text-11 font-bold leading-none';
+export const mobilePageActionLabelClass = 'mobile-chrome-label max-w-full break-keep text-center text-11 font-bold leading-none';
 
 type MobilePageActionsProps = {
   label: string;

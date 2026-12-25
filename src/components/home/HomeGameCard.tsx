@@ -340,13 +340,11 @@ function HomeTeamLogoFallback({
 function HomeDeferredTeamLogo({
   team,
   label,
-  size,
   className,
   shouldMount,
 }: {
   team: string;
   label: string;
-  size: number;
   className: string;
   shouldMount: boolean;
 }) {
@@ -356,7 +354,8 @@ function HomeDeferredTeamLogo({
 
   return (
     <Suspense fallback={<HomeTeamLogoFallback team={team} label={label} className={className} />}>
-      <LazyTeamLogo team={team} size={size} className={className} />
+      {/* The class sets the box in rem, so a pixel width here would squash the logo at large text sizes. */}
+      <LazyTeamLogo team={team} size="full" className={className} />
     </Suspense>
   );
 }
@@ -392,22 +391,22 @@ function MobileTeamRow({
   );
 
   const identityNode = (
-    <div className={`flex min-w-0 flex-1 items-center gap-2.5 ${isHome ? 'justify-end text-right' : ''}`}>
+    <div className={`flex min-w-[min(100%,8.5rem)] flex-1 flex-wrap items-center gap-x-2.5 gap-y-1 ${isHome ? 'justify-end text-right' : ''}`}>
       {!isHome ? (
-        <HomeDeferredTeamLogo team={team} label={displayName} size={36} className="h-9 w-9 shrink-0" shouldMount={shouldMountTeamLogo} />
+        <HomeDeferredTeamLogo team={team} label={displayName} className="h-9 w-9 shrink-0" shouldMount={shouldMountTeamLogo} />
       ) : null}
-      <div className="min-w-0 space-y-0.5">
-        <p className="truncate text-17 font-black leading-tight text-gray-950 dark:text-white">{displayName}</p>
-        <p className="truncate text-12 font-bold leading-tight text-gray-500 dark:text-white">{fullName}</p>
+      <div className="min-w-[min(100%,4rem)] flex-1 space-y-0.5">
+        <p className="break-keep break-words text-17 font-black leading-tight text-gray-950 dark:text-white">{displayName}</p>
+        <p className="break-keep break-words text-12 font-bold leading-tight text-gray-500 dark:text-white">{fullName}</p>
       </div>
       {isHome ? (
-        <HomeDeferredTeamLogo team={team} label={displayName} size={36} className="h-9 w-9 shrink-0" shouldMount={shouldMountTeamLogo} />
+        <HomeDeferredTeamLogo team={team} label={displayName} className="h-9 w-9 shrink-0" shouldMount={shouldMountTeamLogo} />
       ) : null}
     </div>
   );
 
   return (
-    <div className="flex min-w-0 items-center justify-between gap-3 rounded-lg border border-gray-100 bg-gray-50/60 px-2.5 py-2 dark:border-white/8 dark:bg-white/[0.025]">
+    <div data-testid="home-mobile-team-row" className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-lg border border-gray-100 bg-gray-50/60 px-2.5 py-2 dark:border-white/8 dark:bg-white/[0.025]">
       {isHome ? scoreNode : identityNode}
       {isHome ? identityNode : scoreNode}
     </div>
@@ -447,7 +446,7 @@ function ScoreboardRow({
     <div data-testid={outcome ? 'home-final-score-row' : undefined} className={`flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-md border-l-[3px] px-2.5 py-2 sm:gap-x-3 sm:px-3 ${rowClass}`}>
       {/* At large text sizes the identity takes the whole row and the result wraps below it. */}
       <div className="flex min-w-[min(100%,8.5rem)] flex-1 flex-wrap items-center gap-x-2 gap-y-1">
-        <HomeDeferredTeamLogo team={team} label={name} size={36} className={`h-9 w-9 shrink-0 ${isLoser ? 'opacity-60 grayscale' : ''}`} shouldMount={shouldMountTeamLogo} />
+        <HomeDeferredTeamLogo team={team} label={name} className={`h-9 w-9 shrink-0 ${isLoser ? 'opacity-60 grayscale' : ''}`} shouldMount={shouldMountTeamLogo} />
         <div className="min-w-[min(100%,4rem)] flex-1">
           <p className={`break-words text-15 leading-tight ${nameClass}`}>{name}</p>
           <p className={`mt-0.5 text-12 font-medium ${isLoser ? 'text-slate-600 dark:text-slate-400' : 'text-gray-600 dark:text-gray-300'}`}>{side}</p>
@@ -744,7 +743,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
 
           <div className="flex min-w-0 items-center justify-between gap-4">
             <div className="flex min-w-0 flex-1 items-center gap-4">
-              <HomeDeferredTeamLogo team={game.awayTeam} label={awayDisplayName} size={38} className="h-10 w-10 shrink-0" shouldMount={shouldMountTeamLogo} />
+              <HomeDeferredTeamLogo team={game.awayTeam} label={awayDisplayName} className="h-10 w-10 shrink-0" shouldMount={shouldMountTeamLogo} />
               <div className="min-w-0 space-y-0.5">
                 <div className="flex min-w-0 items-baseline gap-1.5">
                   <p className="truncate text-17 font-black leading-tight text-gray-950 dark:text-white">{awayDisplayName}</p>
@@ -800,7 +799,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
                   </span>
                 ) : null}
               </div>
-              <HomeDeferredTeamLogo team={game.homeTeam} label={homeDisplayName} size={38} className="h-10 w-10 shrink-0" shouldMount={shouldMountTeamLogo} />
+              <HomeDeferredTeamLogo team={game.homeTeam} label={homeDisplayName} className="h-10 w-10 shrink-0" shouldMount={shouldMountTeamLogo} />
             </div>
           </div>
 
