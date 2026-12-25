@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-export {};
+import { backgroundLuminance, findClippedControls } from '../support/clippedControls';
 
 type ThemeMode = 'light' | 'dark';
 type CheerVisualState = 'feed' | 'search' | 'live' | 'empty';
@@ -320,8 +320,15 @@ describe('Cheer visual audit matrix', () => {
 
       cy.document().then((document) => {
         expect(document.documentElement.scrollWidth, 'horizontal overflow').to.be.lte(scenario.viewport[0]);
+        expect(findClippedControls(document), 'controls cut off').to.deep.equal([]);
       });
       cy.get('input[aria-label="응원글 검색"]').should('be.visible');
+      cy.get(scenario.state === 'live' ? '[data-testid="cheer-live-panel"]' : scenario.state === 'empty'
+        ? '[data-testid="cheer-feed-empty-state"]' : '[data-testid="cheer-post-card"]').first().should(($surface) => {
+        const luminance = backgroundLuminance($surface[0]);
+        if (scenario.theme === 'dark') expect(luminance, 'dark surface').to.be.below(0.1);
+        else expect(luminance, 'light surface').to.be.above(0.8);
+      });
       cy.contains('button', '전체').should('be.visible');
       if (scenario.viewport[0] >= 1024) {
         cy.wait('@getVisualWeeklyLeaderboard');

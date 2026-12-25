@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-export {};
+import { findClippedControls } from '../support/clippedControls';
 
 type ThemeMode = 'light' | 'dark';
 
@@ -99,20 +99,24 @@ describe('Cheer edit responsive visual acceptance', () => {
       cy.document().then((document) => document.fonts.ready);
       cy.screenshot(`cheer-edit-visual-acceptance/${scenario.id}`, { capture: 'viewport' });
 
+      cy.document().should((document) => {
+        expect(findClippedControls(document), 'controls cut off').to.deep.equal([]);
+      });
+
       if (scenario.rootFontSize) {
         cy.document().should((document) => {
           expect(document.documentElement.style.fontSize).to.eq(`${scenario.rootFontSize}px`);
         });
-        cy.get('textarea').should('be.visible').then(($target) => {
-          scrollToCenterAndExpectHit($target[0] as HTMLTextAreaElement);
-        });
-        cy.contains('button', '취소').should('be.visible').then(($target) => {
-          scrollToCenterAndExpectHit($target[0] as HTMLButtonElement);
-        });
-        cy.contains('button', '수정 완료').should('be.visible').then(($target) => {
-          scrollToCenterAndExpectHit($target[0] as HTMLButtonElement);
-        });
       }
+      cy.get('textarea').should('be.visible').then(($target) => {
+        scrollToCenterAndExpectHit($target[0] as HTMLTextAreaElement);
+      });
+      cy.contains('button', '취소').should('be.visible').then(($target) => {
+        scrollToCenterAndExpectHit($target[0] as HTMLButtonElement);
+      });
+      cy.contains('button', '수정 완료').should('be.visible').then(($target) => {
+        scrollToCenterAndExpectHit($target[0] as HTMLButtonElement);
+      });
     });
   }
 });

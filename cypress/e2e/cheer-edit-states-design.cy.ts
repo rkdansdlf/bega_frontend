@@ -157,6 +157,11 @@ describe('Cheer edit synthetic state design baseline', () => {
             capture('healthy-no-images', `${root} label[role="button"]`);
             visit(95003); cy.wait('@post-95003'); cy.contains(root, '수정 권한이 없습니다').should('exist');
             cy.get(`${root} textarea`).should('not.exist'); measure('denied');
+            cy.contains(`${root} h2`, '수정 권한이 없습니다').then(($title) => {
+                const title = $title[0], letters = title.clientWidth / parseFloat(getComputedStyle(title).fontSize);
+                observations.push({ state: 'denied-title', letters });
+                if (letters < 4) findings.push(`denied: the title fits only ${letters.toFixed(1)} letters a line`);
+            });
             // Header alignment alone does not expose the actual denial copy on mobile.
             capture('denied', `${root} h2.mt-6`);
             visit(95004); cy.wait('@post-95004').its('response.statusCode').should('equal', 503);
