@@ -2013,8 +2013,38 @@ const resolveMateGuidePanelAdapter = (
   };
 };
 
+const resolveMateHostDirectMessageCardAdapter = (
+  context: ComponentStateAdapterContext,
+): ComponentStateAdapterResult => {
+  const data = requireStateValueFromMap(context, 'data', {
+    single: 'single',
+    'long-korean': 'long-korean',
+    'unbroken-token': 'unbroken-token',
+  });
+  const theme = resolveDeclaredVariant<'light' | 'dark'>(context, 'theme', {
+    light: 'light',
+    dark: 'dark',
+  });
+
+  return {
+    props: {
+      hostHandle: 'visual-host',
+      hostName: data === 'long-korean'
+        ? '모바일 화면에서도 자연스럽게 줄바꿈되어야 하는 매우 긴 메이트 호스트 이름'
+        : data === 'unbroken-token'
+          ? `HOST_${'UNBROKEN'.repeat(18)}`
+          : '시각 정합성 호스트',
+      section: '1루 네이비',
+    },
+    captureSelector: '[data-testid="mate-host-dm-card"]',
+    surfaceClassName: 'block min-h-0 w-full max-w-sm overflow-visible bg-background p-2 shadow-none',
+    theme,
+  };
+};
+
 export const mateStateAdapters: Record<string, ComponentStateAdapter> = {
   'mate.guide-panel': (context) => resolveMateGuidePanelAdapter(context),
+  'mate.host-direct-message-card': (context) => resolveMateHostDirectMessageCardAdapter(context),
   'mate.manage-applications': (context) => resolveMateManageApplicationsAdapter(context),
   'mate.manage': (context) => resolveMateManageAdapter(context),
   'mate.manage-content': (context) => resolveMateManageContentAdapter(context),
