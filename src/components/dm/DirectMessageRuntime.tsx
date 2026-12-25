@@ -371,7 +371,7 @@ export default function DirectMessageRuntime() {
         <button
           type="button"
           onClick={() => navigate(profilePath)}
-          className="-ml-3 inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-gray-500 transition-colors hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:text-white dark:hover:text-gray-100 md:min-h-0"
+          className="-ml-3 break-keep text-left inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold text-gray-500 transition-colors hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:text-white dark:hover:text-gray-100 md:min-h-0"
         >
           <ArrowLeftIcon className="h-4 w-4" />
           프로필로 돌아가기
@@ -380,7 +380,7 @@ export default function DirectMessageRuntime() {
         <div className="overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm dark:border-border dark:bg-card">
           <div className="border-b border-gray-100 px-5 py-4 dark:border-border">
             <div className="flex min-w-0 flex-col gap-3 md:flex-row md:items-start md:justify-between">
-              <div className="flex min-w-0 items-center gap-3 md:flex-1">
+              <div className="flex min-w-0 flex-wrap items-center gap-3 md:flex-1">
                 <ProfileAvatar
                   src={targetUser?.profileImageUrl}
                   alt={targetUser?.name || '대화 상대'}
@@ -390,8 +390,8 @@ export default function DirectMessageRuntime() {
                   showRing
                   ringClassName="p-0.5 bg-black/5 dark:bg-white/10"
                 />
-                <div className="min-w-0 flex-1">
-                  <div className="break-words text-base font-bold text-gray-900 dark:text-white sm:text-lg">
+                <div className="min-w-0 flex-[1_1_7rem]">
+                  <div className="break-keep break-words text-base font-bold text-gray-900 dark:text-white sm:text-lg">
                     {targetUser?.name}
                   </div>
                   <div className="break-words text-sm text-gray-500 dark:text-white">
@@ -406,7 +406,7 @@ export default function DirectMessageRuntime() {
             </div>
           </div>
 
-          <div ref={messageViewportRef} data-testid="dm-message-viewport" style={{ minHeight: '14rem' }} className="h-[52vh] overflow-y-auto bg-gray-50/80 px-4 py-5 dark:bg-background">
+          <div ref={messageViewportRef} data-testid="dm-message-viewport" style={{ minHeight: '14rem' }} className="h-[52vh] overflow-y-auto bg-gray-50/80 px-[min(1rem,5vw)] py-5 dark:bg-background">
             {messages.length === 0 ? (
               <div className="flex h-full flex-col items-center justify-center rounded-2xl border border-dashed border-gray-200 bg-white/70 px-6 text-center dark:border-border dark:bg-secondary/20">
                 <MessageCircleIcon className="mb-3 h-10 w-10 text-gray-400 dark:text-white" />
@@ -426,10 +426,10 @@ export default function DirectMessageRuntime() {
                       key={`${message.id}-${message.clientMessageId || 'no-client'}`}
                       className={`group flex ${isMine ? 'justify-end' : 'justify-start'}`}
                     >
-                      <div className={`flex min-w-0 items-start gap-1 ${isMine ? 'w-full justify-end' : 'max-w-[80%]'}`}>
-                        <div className={`min-w-0 w-fit ${isMine ? 'max-w-[calc(100%_-_3rem)]' : 'max-w-full'}`}>
+                      <div className={`flex min-w-0 items-start gap-1 ${isMine ? 'w-full flex-wrap justify-end' : 'max-w-[80%]'}`}>
+                        <div className={`min-w-0 w-fit ${isMine ? 'max-w-[max(calc(100%_-_3rem),min(100%,9rem))]' : 'max-w-full'}`}>
                           <div
-                            className={`max-w-full rounded-2xl px-4 py-3 shadow-sm ${
+                            className={`max-w-full rounded-2xl px-[min(1rem,5vw)] py-3 shadow-sm ${
                             isMine
                               ? 'bg-primary text-primary-foreground'
                               : 'border border-gray-100 bg-white text-gray-900 dark:border-border dark:bg-secondary/40 dark:text-white'
