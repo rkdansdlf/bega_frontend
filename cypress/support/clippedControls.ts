@@ -87,3 +87,15 @@ export const splitWords = (element: Element): string[] => {
     }
     return split;
 };
+
+/**
+ * Elements inside a box that stick out of its sides. An ancestor that hides its overflow keeps the
+ * document width unchanged, so a scrollWidth check on the page never sees them.
+ */
+export const outsideBox = (box: Element, selector: string): string[] => {
+    const bounds = box.getBoundingClientRect();
+    return Array.from(box.querySelectorAll<HTMLElement>(selector)).filter((element) => {
+        const rect = element.getBoundingClientRect();
+        return rect.width > 0 && (rect.left < bounds.left - 1 || rect.right > bounds.right + 1);
+    }).map((element) => element.dataset.testid || element.getAttribute('aria-label') || element.textContent?.trim().slice(0, 30) || element.tagName);
+};
