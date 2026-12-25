@@ -242,12 +242,12 @@ export function MateDetailHeroBlock({ party, compact = false, favorited = false,
         </button>
         <div data-testid="mate-detail-hero-meta" className="mb-4 flex min-w-0 flex-wrap items-center gap-2 pr-12 sm:gap-2.5">
           <ReferenceBadge className="border-white/25 bg-black/30 text-white">
-            <MateClockIcon className="h-3 w-3" /> {view.gameDdayLabel || '경기 예정'}
+            <MateClockIcon className="mr-0.5 inline-block h-3 w-3 align-[-0.125em]" /> {view.gameDdayLabel || '경기 예정'}
           </ReferenceBadge>
           <span className="min-w-0 font-mono text-12 font-bold tracking-[0.03em] text-white/90 [overflow-wrap:anywhere] sm:text-13">
             {view.gameDateLabel} · {view.gameTimeLabel}
           </span>
-          <span className="h-[3px] w-[3px] shrink-0 rounded-full bg-white/50" />
+          <span className="hidden h-[3px] w-[3px] shrink-0 rounded-full bg-white/50 sm:block" />
           <span data-testid="mate-detail-hero-stadium" className="flex min-w-0 max-w-full items-start gap-1 text-12 font-bold text-white/90 [overflow-wrap:anywhere] sm:text-13">
             <MateMapPinIcon className="mt-0.5 h-3 w-3 shrink-0" />
             <span className="min-w-0 [overflow-wrap:anywhere]">{view.stadiumLabel}</span>
@@ -375,7 +375,7 @@ export function MateDetailHostBlock({ party, onOpenHostProfile, onOpenChat }: { 
             <span data-testid="mate-detail-host-metrics" className="min-w-0 text-13 font-semibold text-gray-500 [overflow-wrap:anywhere] dark:text-white/55">· 후기 {view.hostReviewCount} · 성사 {view.hostCompletedCount}회</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
-            <ReferenceBadge className={badgeToneClasses.emerald}><MateShieldIcon className={joinClassNames('h-3 w-3', party.ticketVerified ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted-foreground')} /> {party.ticketVerified ? '티켓 인증' : '인증 확인 전'}</ReferenceBadge>
+            <ReferenceBadge className={badgeToneClasses.emerald}><MateShieldIcon className={joinClassNames('mr-0.5 inline-block h-3 w-3 align-[-0.125em]', party.ticketVerified ? 'text-emerald-600 dark:text-emerald-400' : 'text-muted-foreground')} /> {party.ticketVerified ? '티켓 인증' : '인증 확인 전'}</ReferenceBadge>
             <ReferenceBadge className={badgeToneClasses.neutral}>{view.hostMannerLabel}</ReferenceBadge>
             <ReferenceBadge className={badgeToneClasses.neutral}>{view.hostPartiesLabel}</ReferenceBadge>
           </div>
@@ -520,7 +520,7 @@ export function MateDetailParticipationBlock({ party }: { party: Party }) {
     <div data-testid="mate-detail-participation-block" className="min-w-0">
       <div className="mb-2.5 flex min-w-0 flex-wrap items-center justify-between gap-2">
         <span className="inline-flex min-w-0 items-center gap-1.5 text-caption font-black text-gray-900 dark:text-white"><MateUsersIcon className="h-4 w-4 shrink-0 text-primary" /> 참여 현황</span>
-        <ReferenceBadge className={statusBadgeClass}>{statusMeta.tone === 'success' ? <MateCheckCircleIcon className="h-3 w-3" /> : null}{statusMeta.tone === 'success' ? ' ' : ''}{statusMeta.label}</ReferenceBadge>
+        <ReferenceBadge className={statusBadgeClass}>{statusMeta.tone === 'success' ? <MateCheckCircleIcon className="mr-0.5 inline-block h-3 w-3 align-[-0.125em]" /> : null}{statusMeta.tone === 'success' ? ' ' : ''}{statusMeta.label}</ReferenceBadge>
       </div>
       {members.length > 0 ? (
         <div data-testid="mate-detail-participation-grid" style={{ maxHeight: 'min(50dvh, 30rem)' }} className="mb-3 grid min-w-0 grid-cols-2 gap-2 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">

@@ -49,7 +49,7 @@ export default function MateCreateDescriptionStep({
                 key={tag}
                 data-testid={`mate-create-description-tag-${index}`}
                 aria-pressed={isSelected}
-                className={`inline-flex min-h-11 max-w-full items-center justify-center whitespace-normal rounded-md px-3 py-2 text-body transition-colors [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+                className={`inline-flex min-h-11 max-w-full items-center justify-center whitespace-normal rounded-md px-[min(0.75rem,2.5vw)] py-2 text-body transition-colors [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
                   isSelected
                     ? 'bg-primary/10 font-semibold text-primary dark:bg-primary/15'
                     : 'bg-gray-100 text-gray-600 hover:bg-primary/10 hover:text-primary dark:bg-card dark:text-white dark:hover:bg-primary/30'
@@ -78,10 +78,10 @@ export default function MateCreateDescriptionStep({
             id="description-count"
             className={
               formData.description.length > 190
-                ? 'min-w-0 font-semibold text-red-600 dark:text-red-500 [overflow-wrap:anywhere]'
+                ? 'shrink-0 font-semibold text-red-600 dark:text-red-500 [overflow-wrap:anywhere]'
                 : formData.description.length > 160
-                  ? 'min-w-0 text-amber-500 [overflow-wrap:anywhere]'
-                  : 'min-w-0 text-gray-500 [overflow-wrap:anywhere]'
+                  ? 'shrink-0 text-amber-500 [overflow-wrap:anywhere]'
+                  : 'shrink-0 text-gray-500 [overflow-wrap:anywhere]'
             }
             aria-live="polite"
             aria-atomic="true"
@@ -91,10 +91,10 @@ export default function MateCreateDescriptionStep({
         </div>
       </div>
 
-      <Alert className="min-w-0">
+      <Alert className="!flex min-w-0 flex-wrap gap-3 px-[min(1rem,5vw)]">
         <MateAlertCircleIcon className="w-4 h-4" />
-        <AlertDescription className="min-w-0">
-          <ul className="list-inside list-disc space-y-1 text-body [overflow-wrap:anywhere]">
+        <AlertDescription className="min-w-0 flex-1 basis-40">
+          <ul className="list-outside list-disc space-y-1 pl-[min(1.25rem,6.25vw)] text-body [overflow-wrap:anywhere]">
             <li>금칙어나 비방 표현은 사용할 수 없습니다</li>
             <li>전화번호, 이메일 등 연락처는 입력할 수 없습니다</li>
             <li>매칭 후 채팅을 통해 소통할 수 있습니다</li>

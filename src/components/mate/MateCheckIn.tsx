@@ -135,12 +135,12 @@ export default function MateCheckIn({ visualQaStateOverride: visualQaStateOverri
           alt=""
           className="fixed bottom-0 left-0 h-24 w-full object-cover object-top opacity-30 pointer-events-none"
         />
-        <div className="relative z-10 mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
-          <Card className={`p-6 ${mateSectionCardClass}`}>
+        <div className="relative z-10 mx-auto max-w-4xl px-[min(1rem,5vw)] py-10 sm:px-6 lg:px-8">
+          <Card className={`px-[min(1.25rem,6.25vw)] py-6 sm:px-6 ${mateSectionCardClass}`}>
             <Alert className="border-red-200 bg-red-50 dark:border-red-900 dark:bg-red-950/25">
               <MateAlertCircleIcon className="h-4 w-4 text-red-600 dark:text-red-400" />
               <AlertDescription className="min-w-0 text-red-700 dark:text-red-300">
-                <span className="block min-w-0 [overflow-wrap:anywhere]">{resolvedError}</span>
+                <span className="block min-w-0 break-keep [overflow-wrap:anywhere]">{resolvedError}</span>
               </AlertDescription>
             </Alert>
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
@@ -167,7 +167,7 @@ export default function MateCheckIn({ visualQaStateOverride: visualQaStateOverri
         data-testid="mate-check-in-auth-required"
         className={`${matePageShellClass} flex min-h-dvh min-w-0 items-center overflow-x-clip px-4 py-10`}
       >
-        <Card className={`mx-auto w-full max-w-lg p-6 ${mateSectionCardClass}`}>
+        <Card className={`mx-auto w-full max-w-lg px-[min(1.25rem,6.25vw)] py-6 sm:px-6 ${mateSectionCardClass}`}>
           <p className={mateMetaLabelClass}>체크인 인증</p>
           <h1 className="mt-2 text-xl font-black text-gray-900 dark:text-white">로그인이 필요합니다</h1>
           <p className="mt-3 text-body leading-6 text-gray-600 dark:text-white">
@@ -285,7 +285,7 @@ export default function MateCheckIn({ visualQaStateOverride: visualQaStateOverri
         className="fixed bottom-0 left-0 h-24 w-full object-cover object-top opacity-30 pointer-events-none"
       />
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-6xl px-[min(1rem,5vw)] py-6 sm:px-6 lg:px-8">
         <Button
           data-testid="mate-check-in-back"
           variant="ghost"
@@ -299,7 +299,7 @@ export default function MateCheckIn({ visualQaStateOverride: visualQaStateOverri
 
         {contentPhase === 'fallback' ? contentFallback : (
         <Suspense fallback={contentFallback}>
-          <Card className={`mb-6 p-5 sm:p-6 ${mateSectionCardClass}`}>
+          <Card className={`mb-6 px-[min(1.25rem,6.25vw)] py-5 sm:p-6 ${mateSectionCardClass}`}>
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
                 <p className={mateMetaLabelClass}>

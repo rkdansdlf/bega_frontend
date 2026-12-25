@@ -111,14 +111,14 @@ export default function MateCreateSeatSelectionFields({
           role="group"
           aria-labelledby="mate-create-cheering-side-label"
           aria-required="true"
-          className="grid min-h-[7rem] grid-cols-3 gap-2 sm:h-28 sm:gap-3"
+          className="grid min-h-[7rem] grid-cols-[repeat(auto-fit,minmax(min(100%,4.25rem),1fr))] gap-2 sm:h-28 sm:gap-3"
         >
           <button
             type="button"
             data-testid="mate-create-cheering-home"
             aria-pressed={effectiveFormData.cheeringSide === 'HOME'}
             onClick={() => effectiveUpdateFormData({ cheeringSide: 'HOME' })}
-            className={`relative flex min-w-0 flex-col items-center justify-center rounded-xl border-2 px-2 py-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] sm:px-3 ${effectiveFormData.cheeringSide === 'HOME'
+            className={`relative flex min-w-0 flex-col items-center justify-center rounded-xl border-2 px-[min(0.25rem,2vw)] py-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] sm:px-3 ${effectiveFormData.cheeringSide === 'HOME'
               ? 'border-transparent text-white ring-2 ring-inset ring-white/70 shadow-md'
               : 'border-gray-300 text-gray-700 opacity-80 hover:bg-gray-50 hover:opacity-100 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800'
               }`}
@@ -138,7 +138,7 @@ export default function MateCreateSeatSelectionFields({
             data-testid="mate-create-cheering-neutral"
             aria-pressed={effectiveFormData.cheeringSide === 'NEUTRAL'}
             onClick={() => effectiveUpdateFormData({ cheeringSide: 'NEUTRAL' })}
-            className={`flex min-w-0 flex-col items-center justify-center rounded-xl border-2 px-2 py-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] sm:px-3 ${effectiveFormData.cheeringSide === 'NEUTRAL'
+            className={`flex min-w-0 flex-col items-center justify-center rounded-xl border-2 px-[min(0.25rem,2vw)] py-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] sm:px-3 ${effectiveFormData.cheeringSide === 'NEUTRAL'
               ? 'border-transparent bg-gray-600 text-white ring-2 ring-inset ring-white/70 shadow-md'
               : 'border-gray-300 text-gray-600 hover:bg-gray-100 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800'
               }`}
@@ -153,7 +153,7 @@ export default function MateCreateSeatSelectionFields({
             data-testid="mate-create-cheering-away"
             aria-pressed={effectiveFormData.cheeringSide === 'AWAY'}
             onClick={() => effectiveUpdateFormData({ cheeringSide: 'AWAY' })}
-            className={`relative flex min-w-0 flex-col items-center justify-center rounded-xl border-2 px-2 py-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] sm:px-3 ${effectiveFormData.cheeringSide === 'AWAY'
+            className={`relative flex min-w-0 flex-col items-center justify-center rounded-xl border-2 px-[min(0.25rem,2vw)] py-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] sm:px-3 ${effectiveFormData.cheeringSide === 'AWAY'
               ? 'border-transparent text-white ring-2 ring-inset ring-white/70 shadow-md'
               : 'border-gray-300 text-gray-700 opacity-80 hover:bg-gray-50 hover:opacity-100 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800'
               }`}
@@ -185,7 +185,7 @@ export default function MateCreateSeatSelectionFields({
                   data-testid={`mate-create-seat-category-${key}`}
                   aria-pressed={isSelected}
                   onClick={() => effectiveUpdateFormData({ seatCategory: isSelected ? '' : value.label })}
-                  className={`flex min-h-11 w-full min-w-0 items-start gap-3 rounded-xl border-2 p-3 text-left transition-all duration-200 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] sm:p-4 ${isSelected
+                  className={`flex min-h-11 w-full min-w-0 flex-wrap items-start gap-3 rounded-xl border-2 p-3 text-left transition-all duration-200 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] sm:p-4 ${isSelected
                     ? 'border-primary bg-primary/5 ring-1 ring-primary'
                     : 'border-gray-100 bg-white hover:border-primary/50 dark:border-border dark:bg-card'
                     }`}
@@ -193,7 +193,7 @@ export default function MateCreateSeatSelectionFields({
                   <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full p-2 text-xl sm:h-12 sm:w-12 sm:text-2xl ${isSelected ? 'bg-white' : 'bg-gray-50 dark:bg-secondary'}`}>
                     {SEAT_ICONS[key as SeatCategory]}
                   </div>
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 basis-32">
                     <div className={`font-bold ${isSelected ? 'text-primary' : 'text-gray-900 dark:text-white'}`}>
                       {value.label}
                     </div>

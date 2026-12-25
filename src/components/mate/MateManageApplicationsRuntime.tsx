@@ -196,7 +196,7 @@ export default function MateManageApplicationsRuntime({
                 )}
               </div>
             </div>
-            <div className={`${mateInsetPanelClass} min-w-0 p-4 lg:min-w-[240px]`}>
+            <div className={`${mateInsetPanelClass} min-w-0 p-[min(1rem,5vw)] lg:min-w-[240px]`}>
               <p className={mateMetaLabelClass}>
                 신청 메시지
               </p>
@@ -207,8 +207,8 @@ export default function MateManageApplicationsRuntime({
           </div>
         </div>
 
-        <div className="grid gap-4 px-[min(1.25rem,6.25vw)] py-5 xl:grid-cols-[minmax(0,1fr)_320px]">
-          <div className={`${mateInsetPanelClass} p-4`}>
+        <div className="grid grid-cols-1 gap-4 px-[min(1.25rem,6.25vw)] py-5 xl:grid-cols-[minmax(0,1fr)_320px]">
+          <div className={`${mateInsetPanelClass} p-[min(1rem,5vw)]`}>
             <p className={mateMetaLabelClass}>
               진행 안내
             </p>
@@ -217,7 +217,7 @@ export default function MateManageApplicationsRuntime({
             </div>
           </div>
 
-          <div className={`${mateInsetPanelClass} p-4`}>
+          <div className={`${mateInsetPanelClass} p-[min(1rem,5vw)]`}>
             <p className={mateMetaLabelClass}>
               다음 단계
             </p>
