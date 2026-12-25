@@ -2135,6 +2135,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'mate.detail-runtime',
     'mate.detail-seat-panel',
     'mate.detail-seat-view',
+    'mate.detail-settlement-timeline',
     'mate.filter-bottom-sheet',
     'mate.guest-sample-list',
     'mate.guide-panel',
@@ -15234,6 +15235,28 @@ test('mate detail hero adapter maps date and matchup pressure, layouts, favorite
       interactionTargetId: 'favorite',
     }),
     /지원하지 않는 MateDetailHeroBlock state/,
+  );
+});
+
+test('mate detail settlement timeline adapter maps payment and settlement states', () => {
+  const componentId = 'src/components/mate/MatePaymentSettlementTimeline.tsx#MatePaymentSettlementTimeline';
+  const failed = resolveComponentStateAdapter('mate.detail-settlement-timeline', {
+    componentId,
+    states: { data: 'error' },
+    variants: { theme: 'dark' },
+  });
+  assert.equal((failed.props.application as { settlementStatus: string }).settlementStatus, 'FAILED');
+  assert.equal(failed.props.partyStatus, 'CHECKED_IN');
+  assert.equal(failed.captureSelector, '[data-testid="mate-detail-settlement-timeline"]');
+  assert.equal(failed.theme, 'dark');
+
+  assert.throws(
+    () => resolveComponentStateAdapter('mate.detail-settlement-timeline', {
+      componentId,
+      states: { data: 'unknown' },
+      variants: { theme: 'light' },
+    }),
+    /지원하지 않는 Visual QA state: data=unknown/,
   );
 });
 

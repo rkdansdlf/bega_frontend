@@ -338,6 +338,65 @@
       ]
     },
     {
+      "id": "src/components/mate/MatePaymentSettlementTimeline.tsx#MatePaymentSettlementTimeline",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.detail-settlement-timeline"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "pending",
+            "fail",
+            "error",
+            "completed"
+          ],
+          "reason": "The timeline covers an approval wait, a failed refund, a failed settlement, and a finished settlement.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MatePaymentSettlementTimeline.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The parent mounts the timeline only for the viewer's own paid application.",
+            "owner": "frontend-auth",
+            "testEvidence": "src/components/mate/MatePaymentSettlementTimeline.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The timeline is a read-only list without controls.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MatePaymentSettlementTimeline.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The timeline renders resolved application data and performs no request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MatePaymentSettlementTimeline.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "Done, current, upcoming, and issue steps must stay legible in both themes.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MatePaymentSettlementTimeline.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {},
+      "constraints": []
+    },
+    {
       "id": "src/components/mypage/AchievementCelebrationOverlay.tsx#AchievementCelebrationOverlay",
       "status": "registered",
       "renderAccess": "module-export",
