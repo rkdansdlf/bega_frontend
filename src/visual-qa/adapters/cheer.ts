@@ -31,10 +31,7 @@ import type {
   CheerWriteModalVisualQaStateOverride,
   CheerWritePayload,
 } from '../../components/cheer/CheerWriteModal';
-import type {
-  CommentModalProps,
-  CommentModalVisualQaStateOverride,
-} from '../../components/cheer/CommentModal';
+import type { CommentModalProps, CommentModalVisualQaStateOverride } from '../../components/cheer/CommentModal';
 import type { QuoteRepostEditorVisualQaStateOverride } from '../../components/cheer/QuoteRepostEditor';
 import type { ReportModalVisualQaStateOverride } from '../../components/common/ReportModal';
 import type { LeaderboardEntry } from '../../api/leaderboard';
@@ -78,6 +75,19 @@ const CHEER_CARD_INTERACTIONS_INTERACTION_EVENT = 'visual-qa:cheer-card-interact
 const CHEER_DETAIL_ARTICLE_INTERACTION_EVENT = 'visual-qa:cheer-detail-article-interaction';
 const CHEER_DETAIL_COMMENTS_INTERACTION_EVENT = 'visual-qa:cheer-detail-comments-interaction';
 const CHEER_DETAIL_CONTENT_INTERACTION_EVENT = 'visual-qa:cheer-detail-content-interaction';
+
+const rollingNumberValues = {
+  negative: -1,
+  zero: 0,
+  single: 7,
+  'boundary-minimum': 99,
+  'boundary-maximum': 100,
+  'maximum-supported': Number.MAX_SAFE_INTEGER,
+};
+
+const EMBEDDED_POST_INTERACTION_EVENT = 'visual-qa:embedded-post-interaction';
+
+const QUOTE_REPOST_EDITOR_INTERACTION_EVENT = 'visual-qa:quote-repost-editor-interaction';
 
 export const cheerStateAdapters: Record<string, ComponentStateAdapter> = {
   'cheer.composer-login-prompt': (context) => {
@@ -3335,6 +3345,235 @@ export const cheerStateAdapters: Record<string, ComponentStateAdapter> = {
         teamColor: resolveDeclaredVariant(context, 'teamId', franchiseTeamColors),
         onRequireLogin: () => {},
       },
+    };
+  },
+  'quote-repost.editor': (context) => {
+    if (context.componentId !== 'src/components/cheer/QuoteRepostEditor.tsx#QuoteRepostEditor') {
+      throw new Error('quote-repost.editor only supports QuoteRepostEditor');
+    }
+    if (Object.keys(context.states).some((key) => !['data', 'interactions', 'permissions', 'system'].includes(key))) {
+      throw new Error('quote-repost.editor only supports data, permissions, interactions, and system state axes');
+    }
+    if (Object.keys(context.variants).some((key) => !['theme', 'transport'].includes(key))) {
+      throw new Error('quote-repost.editor only supports theme and transport variants');
+    }
+
+    const data = requireStateValueFromMap(context, 'data', {
+      empty: '',
+      'long-korean': '모바일 인용 리포스트 입력 영역에서 긴 한국어 의견이 자연스럽게 줄바꿈되고 원문 카드와 겹치지 않는지 확인합니다.'.repeat(3),
+      'maximum-supported': 'Q'.repeat(500),
+      single: '인용 리포스트 의견을 확인합니다.',
+      'unbroken-token': `QUOTE-${'X'.repeat(520)}`,
+    });
+    const interaction = requireStateValueFromMap(context, 'interactions', {
+      click: 'click',
+      default: 'default',
+      'focus-visible': 'focus-visible',
+      input: 'input',
+    });
+    requireStateValue(context, 'permissions', 'user');
+    requireStateValue(context, 'system', 'online');
+    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+      dark: 'dark',
+      light: 'light',
+    });
+    const transport = resolveDeclaredVariant<'pending' | 'ready'>(context, 'transport', {
+      pending: 'pending',
+      ready: 'ready',
+    });
+
+    if (transport === 'pending' && interaction !== 'default') {
+      throw new Error(`quote-repost.editor pending state only supports default interaction, received ${interaction}`);
+    }
+    if (interaction === 'default' && context.interactionTargetId !== undefined) {
+      throw new Error('quote-repost.editor default state does not accept interaction targets');
+    }
+    if (interaction === 'input' && data !== '') {
+      throw new Error('quote-repost.editor input state requires empty data');
+    }
+    const targetIds = interaction === 'input'
+      ? ['content']
+      : interaction === 'focus-visible'
+        ? data === '' ? ['cancel', 'content'] : ['cancel', 'content', 'submit']
+        : data === '' ? ['cancel'] : ['cancel', 'submit'];
+    if (interaction !== 'default' && !targetIds.includes(context.interactionTargetId ?? '')) {
+      throw new Error(`quote-repost.editor expected one of ${targetIds.join(', ')}, received ${context.interactionTargetId ?? '<missing>'}`);
+    }
+
+    const post: CheerPost = {
+      id: 905,
+      teamId: 'lg',
+      team: 'LG 트윈스',
+      postType: 'NORMAL',
+      author: '응원석 사용자',
+      authorId: 902,
+      authorHandle: '@visual-qa-original',
+      authorTeamId: 'lg',
+      content: '인용 리포스트 원문 카드의 모바일 줄바꿈과 여백을 확인하는 로컬 fixture입니다.',
+      timeAgo: '방금 전',
+      teamColor: '#2b8a6e',
+      likeCount: 12,
+      commentCount: 3,
+      bookmarkCount: 2,
+      repostCount: 1,
+      views: 42,
+      isHot: false,
+      createdAt: '2026-09-19T03:00:00.000Z',
+      updatedAt: '2026-09-19T03:00:00.000Z',
+      liked: false,
+      bookmarked: false,
+      isOwner: false,
+      repostedByMe: false,
+      imageUrls: [],
+    };
+
+    return {
+      props: {
+        isOpen: true,
+        onClose: () => emitVisualQaInteraction(QUOTE_REPOST_EDITOR_INTERACTION_EVENT, { value: 'close' }),
+        post,
+        visualQaStateOverride: {
+          content: data,
+          isSubmitting: transport === 'pending',
+          onConfirmClose: interaction === 'click' && context.interactionTargetId === 'cancel'
+            ? () => true
+            : undefined,
+          onSubmit: interaction === 'click' && context.interactionTargetId === 'submit'
+            ? () => emitVisualQaInteraction(QUOTE_REPOST_EDITOR_INTERACTION_EVENT, { value: 'submit' })
+            : undefined,
+        },
+      },
+      companion: createElement(VisualQaInteractionMarker, {
+        eventName: QUOTE_REPOST_EDITOR_INTERACTION_EVENT,
+        testId: 'visual-qa-quote-repost-editor-interaction',
+      }),
+      captureSelector: '[data-testid="quote-repost-editor"]',
+      harnessAuthState: {
+        user: {
+          email: 'visual-qa-quote@example.com',
+          handle: '@visual-qa-user',
+          id: 900020,
+          name: '비주얼 QA 사용자',
+          role: 'ROLE_USER',
+        },
+      },
+      surfaceClassName: 'block min-h-0 w-full max-w-[360px] overflow-visible bg-transparent p-0 shadow-none',
+      theme,
+    };
+  },
+  'embedded-post': (context) => {
+    if (context.componentId !== 'src/components/cheer/EmbeddedPost.tsx#EmbeddedPost') {
+      throw new Error('embedded-post only supports EmbeddedPost');
+    }
+    if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
+      throw new Error('embedded-post only supports data and interactions state axes');
+    }
+    if (Object.keys(context.variants).some((key) => !['post', 'variant', 'theme'].includes(key))) {
+      throw new Error('embedded-post only supports post, variant, and theme variants');
+    }
+    const data = requireStateValueFromMap(context, 'data', {
+      empty: 'empty',
+      'long-korean': 'long-korean',
+      'maximum-supported': 'maximum-supported',
+      single: 'single',
+      'unbroken-token': 'unbroken-token',
+    });
+    const interaction = requireStateValueFromMap(context, 'interactions', {
+      default: 'default',
+      click: 'click',
+    });
+    const postState = resolveDeclaredVariant<'active' | 'deleted'>(context, 'post', {
+      active: 'active',
+      deleted: 'deleted',
+    });
+    const linkedContentVariant = resolveDeclaredVariant<'compact' | 'detail'>(context, 'variant', {
+      compact: 'compact',
+      detail: 'detail',
+    });
+    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+      dark: 'dark',
+      light: 'light',
+    });
+    if (interaction === 'default' && context.interactionTargetId !== undefined) {
+      throw new Error('embedded-post default state does not accept interaction targets');
+    }
+    if (interaction === 'click' && context.interactionTargetId !== 'embedded-post') {
+      throw new Error(`embedded-post expected embedded-post target, received ${context.interactionTargetId ?? '<missing>'}`);
+    }
+    if (interaction === 'click' && postState === 'deleted') {
+      throw new Error('embedded-post click target requires an active post');
+    }
+    const content = data === 'empty'
+      ? ''
+      : data === 'long-korean'
+        ? '모바일 상세 화면에서도 인용된 원문의 긴 한국어 문장이 카드와 작성자 영역을 벗어나지 않고 자연스럽게 줄바꿈되어야 합니다. 실제 API를 호출하지 않는 로컬 Visual QA fixture입니다.'
+        : data === 'maximum-supported'
+          ? '최대 지원 길이의 임베디드 게시글 미리보기 '.repeat(24)
+          : data === 'unbroken-token'
+            ? `EMBEDDED-POST-${'UNBROKEN'.repeat(24)}`
+            : '인용된 원문을 상세 화면에서 확인합니다.';
+    const postType: EmbeddedPost['postType'] = data === 'long-korean'
+      ? 'CHECKIN'
+      : data === 'unbroken-token'
+        ? 'RECRUITMENT'
+        : data === 'maximum-supported'
+          ? 'NOTICE'
+          : 'NORMAL';
+    const post: EmbeddedPost = {
+      id: 902,
+      teamId: 'LG',
+      teamColor: '#2d5f4f',
+      postType,
+      content,
+      author: data === 'long-korean' ? '모바일 정합성 검증 응원단' : '응원석 사용자',
+      authorHandle: '@visual-qa-fan',
+      createdAt: '2026-09-19T03:00:00.000Z',
+      imageUrls: [],
+      deleted: postState === 'deleted',
+      likeCount: 12,
+      commentCount: 3,
+      repostCount: 2,
+    };
+    const interactive = interaction === 'click' && postState === 'active';
+    return {
+      props: {
+        linkedContentVariant,
+        onClick: interactive
+          ? () => emitVisualQaInteraction(EMBEDDED_POST_INTERACTION_EVENT, { value: 'embedded-post-clicked' })
+          : undefined,
+        post,
+      },
+      companion: createElement(VisualQaInteractionMarker, {
+        eventName: EMBEDDED_POST_INTERACTION_EVENT,
+        testId: 'visual-qa-embedded-post-interaction',
+      }),
+      captureSelector: postState === 'active' ? '[data-testid="cheer-embedded-post"]' : undefined,
+      surfaceClassName: 'block min-h-0 w-full max-w-[720px] overflow-visible bg-background p-3 shadow-none',
+      theme,
+    };
+  },
+  'rolling.number': (context) => {
+    const value = requireStateValueFromMap(context, 'data', rollingNumberValues);
+    const phase = resolveDeclaredVariant(context, 'phase', {
+      stable: 'stable',
+      increase: 'increase',
+      decrease: 'decrease',
+    });
+    if (value === Number.MAX_SAFE_INTEGER && phase === 'decrease') {
+      throw new Error('지원하지 않는 Visual QA state/variant 조합: maximum-supported/decrease');
+    }
+    return {
+      props: {
+        value,
+        transitionPreview: phase === 'stable'
+          ? undefined
+          : {
+            from: phase === 'increase' ? value - 1 : value + 1,
+            progress: 0.5,
+          },
+      },
+      captureSelector: '[data-testid="rolling-number"]',
+      surfaceClassName: 'flex min-h-24 w-full max-w-[320px] items-center justify-center overflow-hidden p-4',
     };
   },
 };

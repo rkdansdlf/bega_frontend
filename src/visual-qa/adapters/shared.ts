@@ -2,6 +2,7 @@ import { createElement, useEffect, useState, type ReactNode } from 'react';
 import type { VisualQaSemanticHost } from '../semanticHost';
 import type { Game } from '../../types/home';
 import type { NotificationData, NotificationType } from '../../types/notification';
+import { toast, type ToastOptions } from 'sonner';
 
 export const emitVisualQaInteraction = (eventName: string, detail: Record<string, unknown>) => {
   if (typeof window === 'undefined') return;
@@ -340,3 +341,93 @@ export const retroFooterInventories = {
     },
   },
 };
+
+export const mobileViewportDirectSurface = 'block min-h-[844px] w-[320px] max-w-none overflow-visible bg-transparent p-0 shadow-none';
+
+export const makeVisualQaNoticePost = (
+  id: number,
+  overrides: Partial<{
+    author: string;
+    content: string;
+    timeAgo: string;
+  }> = {},
+) => ({
+  id,
+  teamId: 'LG',
+  team: 'LG',
+  postType: 'NOTICE' as const,
+  author: overrides.author ?? 'BEGA 운영팀',
+  authorHandle: '@bega_notice',
+  content: overrides.content ?? `서비스 공지사항 ${id}`,
+  timeAgo: overrides.timeAgo ?? `${id}분 전`,
+  teamColor: '#c30452',
+  likeCount: id,
+  commentCount: id,
+  bookmarkCount: 0,
+  repostCount: 0,
+  views: id * 10,
+  isHot: false,
+  createdAt: '2026-08-27T00:00:00Z',
+  updatedAt: '2026-08-27T00:00:00Z',
+  liked: false,
+  bookmarked: false,
+  isOwner: false,
+  repostedByMe: false,
+  imageUrls: [],
+});
+
+export function VisualQaThrowingState({ message }: { message: string }): never {
+  throw new Error(message);
+}
+
+export type VisualQaToastTone = 'default' | 'error' | 'info' | 'loading' | 'success' | 'warning';
+
+export type VisualQaToastSeedProps = {
+  count: number;
+  description?: string;
+  duration: number;
+  title: string;
+  tone: VisualQaToastTone;
+};
+
+export const pushVisualQaToast = (
+  tone: VisualQaToastTone,
+  title: string,
+  options: ToastOptions,
+) => {
+  if (tone === 'default') return toast(title, options);
+  return toast[tone](title, options);
+};
+
+export function VisualQaToastSeed({
+  count,
+  description,
+  duration,
+  title,
+  tone,
+}: VisualQaToastSeedProps) {
+  useEffect(() => {
+    toast.dismiss();
+    const ids = Array.from({ length: count }, (_, index) => pushVisualQaToast(
+      tone,
+      count === 1 ? title : `${title} ${index + 1}`,
+      {
+        description: count === 1 || description == null
+          ? description
+          : `${description} ${index + 1}`,
+        duration,
+        id: `visual-qa-toast-${index}`,
+      },
+    ));
+
+    return () => {
+      ids.forEach((id) => toast.dismiss(id));
+    };
+  }, [count, description, duration, title, tone]);
+
+  return null;
+}
+
+export const retroAvatarDataUrl = 'data:image/svg+xml;charset=utf-8,%3Csvg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"%3E%3Crect width="32" height="32" fill="%2300ffff"/%3E%3Ccircle cx="16" cy="13" r="6" fill="%231a1a2e"/%3E%3Cpath d="M6 30c1-8 6-11 10-11s9 3 10 11" fill="%231a1a2e"/%3E%3C/svg%3E';
+
+export const brokenVisualQaImage = 'data:image/png;base64,bm90LXZhbGlk';

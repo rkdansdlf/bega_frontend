@@ -3,12 +3,13 @@ import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import { readAdapterSources } from './visual-qa-adapter-sources.mjs';
+
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const frontendRoot = resolve(scriptDir, '..');
 const manifestPath = resolve(frontendRoot, 'contracts/visual-qa-component-states-v1.json');
 const classificationPath = resolve(frontendRoot, 'contracts/visual-qa-component-classifications-v1.json');
 const routesPath = resolve(frontendRoot, 'src/pages/AppRoutes.tsx');
-const adaptersPath = resolve(frontendRoot, 'src/visual-qa/stateAdapters.ts');
 const harnessCatalogPath = resolve(frontendRoot, 'src/visual-qa/harnessCatalog.ts');
 const reportPath = resolve(frontendRoot, 'reports/visual-qa-pending-classification.json');
 
@@ -160,7 +161,7 @@ const buildReport = async () => {
     readJson(manifestPath),
     readJson(classificationPath),
     readFile(routesPath, 'utf8'),
-    readFile(adaptersPath, 'utf8'),
+    readAdapterSources(frontendRoot),
     readFile(harnessCatalogPath, 'utf8'),
   ]);
   const pending = manifest.components.filter((entry) => entry.status === 'pending');
