@@ -87,6 +87,10 @@ describe('DM Inbox', () => {
 
         cy.get('[data-testid="dm-inbox-room-row"]').first().click();
         cy.url().should('include', '/messages/@otheruser');
+        cy.wait('@bootstrapRoom').its('request.body').should('deep.include', { targetHandle: '@otheruser' });
+        cy.wait('@getMessages');
+        cy.get('[data-testid="dm-message-viewport"]').should('be.visible');
+        cy.get('textarea[placeholder="메시지를 입력하세요"]').should('be.visible');
     });
 
     it('shows unread badge dot on rooms with unread messages', () => {
@@ -100,7 +104,7 @@ describe('DM Inbox', () => {
 
         cy.get('[data-testid="dm-inbox-room-row"]').first().within(() => {
             // unread dot is visible (red circle on avatar)
-            cy.get('.bg-red-500').should('exist');
+            cy.get('.bg-red-500').should('be.visible');
         });
     });
 
@@ -124,7 +128,8 @@ describe('DM Inbox', () => {
         cy.get('[data-testid="navbar-dm-icon"]', { timeout: 10000 }).should('be.visible');
         cy.get('[data-testid="navbar-dm-icon"]').click();
 
-        cy.url().should('include', '/messages');
+        cy.location('pathname').should('equal', '/messages');
+        cy.get('[data-testid="dm-inbox-room-row"]').should('have.length', 1).and('be.visible');
     });
 
     it('shows DM unread badge on Navbar icon when there are unread rooms', () => {
@@ -142,7 +147,7 @@ describe('DM Inbox', () => {
         cy.wait('@getDmInboxUnread');
 
         cy.get('[data-testid="navbar-dm-icon"]', { timeout: 10000 }).within(() => {
-            cy.contains('1').should('exist');
+            cy.contains(/^1$/).should('be.visible');
         });
     });
 });

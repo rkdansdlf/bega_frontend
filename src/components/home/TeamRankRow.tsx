@@ -68,17 +68,18 @@ export default function TeamRankRow({
   }
 
   return (
-    <div className={`group grid min-w-0 grid-cols-[minmax(0,1fr)_120px] items-center gap-3 overflow-hidden border-b border-zinc-200/80 px-4 py-2 transition-colors last:border-b-0 hover:bg-slate-100 dark:border-zinc-800/80 dark:hover:bg-zinc-800/40 xl:grid-cols-[minmax(0,1fr)_148px] ${rowClassName} ${isTopThree ? 'border-l border-l-[#2d5f4f]/40 dark:border-l-emerald-700/60' : ''}`}>
-      <div className="min-w-0">
-        <div className="mb-1 flex min-w-0 items-center gap-2">
+    <div className={`group flex min-w-0 flex-wrap items-center gap-x-3 overflow-hidden border-b border-zinc-200/80 px-4 py-2 transition-colors last:border-b-0 hover:bg-slate-100 dark:border-zinc-800/80 dark:hover:bg-zinc-800/40 ${rowClassName} ${isTopThree ? 'border-l border-l-[#2d5f4f]/40 dark:border-l-emerald-700/60' : ''}`}>
+      {/* The record moves under the team name when large text leaves no room beside it. */}
+      <div className="min-w-0 flex-[1_1_8.5rem]">
+        <div className="mb-1 flex min-w-0 flex-wrap items-center gap-x-2">
           <span className={`w-6 shrink-0 text-center text-17 font-black ${isTopThree ? 'text-[#2d5f4f] dark:text-emerald-200' : 'text-zinc-500 dark:text-white'}`}>
             {team.rank}
           </span>
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-100 p-1 shadow-sm dark:bg-white">
             <TeamLogo team={team.displayName} teamId={team.teamId} size={32} className="object-contain" />
           </div>
-          <div className="min-w-0">
-            <p className="truncate text-body font-black leading-5 text-gray-900 dark:text-white">
+          <div className="min-w-0 flex-[1_1_4.5rem]">
+            <p className="break-keep text-body font-black leading-5 text-gray-900 dark:text-white">
               {team.displayName}
             </p>
             <p className="truncate whitespace-nowrap text-12 font-bold leading-4 text-zinc-500 dark:text-white">
@@ -100,7 +101,7 @@ export default function TeamRankRow({
           ) : null}
         </div>
       </div>
-      <div className="shrink-0 text-right">
+      <div className="ml-auto shrink-0 text-right">
         <p className="text-17 font-black leading-6 tabular-nums text-gray-900 dark:text-white">{team.winRate}</p>
         <p className="mt-0.5 whitespace-nowrap text-12 font-bold leading-4 tabular-nums text-zinc-600 dark:text-white">
           {team.wins}승 · {team.draws}무 · {team.losses}패

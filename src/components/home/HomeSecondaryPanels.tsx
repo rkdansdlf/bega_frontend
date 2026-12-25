@@ -101,10 +101,10 @@ function PanelHeader({
   children,
 }: PanelHeaderProps) {
   return (
-    <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 sm:flex-nowrap sm:gap-3">
+    <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 sm:gap-x-3">
       <h3 className="flex min-w-0 items-center gap-2 text-lg font-bold text-gray-900 dark:text-white">
         {icon}
-        <span className="truncate">{title}</span>
+        <span className="min-w-0 break-keep">{title}</span>
       </h3>
       {children ?? (
         onMore ? (
@@ -249,12 +249,12 @@ export default function HomeSecondaryPanels({
   const compactRankingRows = [
     ...displayedRankings.map((team) => ({
       key: team.teamId,
-      node: <TeamRankRow team={team} variant="compact" rowClassName="lg:h-[65px] lg:min-h-[65px] lg:px-4 lg:py-0 xl:h-auto xl:min-h-0" />,
+      node: <TeamRankRow team={team} variant="compact" rowClassName="lg:min-h-[65px] lg:px-4 lg:py-0 xl:h-auto xl:min-h-0" />,
     })),
     ...Array.from({ length: rankingPlaceholderRows }).map((_, index) => ({
       key: `team-rank-placeholder-${index}`,
       node: (
-        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b border-zinc-200/80 px-3 py-3 opacity-45 last:border-b-0 dark:border-zinc-800/80 lg:h-[65px] lg:min-h-[65px] lg:px-4 lg:py-0 xl:h-auto xl:min-h-0">
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 border-b border-zinc-200/80 px-3 py-3 opacity-45 last:border-b-0 dark:border-zinc-800/80 lg:min-h-[65px] lg:px-4 lg:py-0 xl:h-auto xl:min-h-0">
           <div className="flex min-w-0 items-center gap-2">
             <span className="w-5 shrink-0 text-center text-15 font-black text-zinc-400 dark:text-white">
               {displayedRankings.length + index + 1}
