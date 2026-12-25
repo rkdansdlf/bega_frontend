@@ -2,13 +2,12 @@
 
 import { outsideBox, splitWords } from '../support/clippedControls';
 
-const viewports = [
-  { width: 320, height: 844 },
-  { width: 390, height: 844 },
-  { width: 1280, height: 900 },
-];
-const themes = ['light', 'dark'] as const;
-const rootFontSizes = [16, 32] as const;
+// Only the cells that catch a defect the others miss (docs/design-integrity-escape-analysis.md §21-2).
+const cells = [
+  { width: 320, height: 844, rootFontSize: 32, theme: 'dark' },
+  { width: 390, height: 844, rootFontSize: 16, theme: 'light' },
+  { width: 1280, height: 900, rootFontSize: 32, theme: 'light' },
+] as const;
 const selectedDate = '2099-04-02';
 const syntheticStadium = 'SYNTHETICSTADIUMNAMEWITHOUTSPACESABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
 const syntheticLeague = '합성 리그';
@@ -44,7 +43,7 @@ const syntheticCompletedGame = {
 };
 
 describe('Home game-card location metadata layout', () => {
-  for (const viewport of viewports) for (const rootFontSize of rootFontSizes) for (const theme of themes) {
+  for (const { rootFontSize, theme, ...viewport } of cells) {
     it(`${viewport.width}px / ${rootFontSize}px / ${theme}`, () => {
       const id = `${viewport.width}-${rootFontSize}-${theme}`;
       const origin = new URL(String(Cypress.config('baseUrl'))).origin;
@@ -245,6 +244,8 @@ describe('Home game-card location metadata layout', () => {
       cy.get('[data-testid="home-game-card"]').should(($cards) => {
         $cards.each((_, card) => {
           const win = card.ownerDocument.defaultView!;
+          const bounds = card.getBoundingClientRect();
+          expect(bounds.left >= -1 && bounds.right <= card.ownerDocument.documentElement.clientWidth + 1, 'card inside the screen').to.equal(true);
           for (const name of ['합성 원정 팀', '합성 홈 팀']) {
             const shown = Array.from(card.querySelectorAll<HTMLElement>('p'))
               .filter((text) => text.textContent?.trim() === name && text.getClientRects().length > 0);

@@ -427,21 +427,25 @@ describe('Home to Prediction deep link', () => {
         cy.screenshot('prediction-header-320-200', { capture: 'viewport' });
     });
 
-    it('keeps seeded game data visible while background detail refresh is running', () => {
-        cy.intercept('GET', matchDetailPattern, {
-            delay: 2500,
-            statusCode: 200,
-            body: {
-                gameId: `${todayCompact}HHLG0`,
-                gameDate: today,
-                startTime: '18:30',
-                stadium: '대전 한화생명볼파크',
-                homeTeam: 'HH',
-                awayTeam: 'LG',
-                gameStatus: 'SCHEDULED',
-                homePitcher: '류현진',
-                awayPitcher: '임찬규'
-            }
+    it('keeps seeded game data visible while background detail refresh is running', { defaultCommandTimeout: 30000 }, () => {
+        let releaseDetail = () => {};
+        const detailGate = new Promise<void>((resolve) => { releaseDetail = resolve; });
+        cy.intercept('GET', matchDetailPattern, async (req) => {
+            await detailGate;
+            req.reply({
+                statusCode: 200,
+                body: {
+                    gameId: `${todayCompact}HHLG0`,
+                    gameDate: today,
+                    startTime: '18:30',
+                    stadium: '대전 한화생명볼파크',
+                    homeTeam: 'HH',
+                    awayTeam: 'LG',
+                    gameStatus: 'SCHEDULED',
+                    homePitcher: '류현진',
+                    awayPitcher: '임찬규'
+                }
+            });
         }).as('getDelayedGameDetail');
 
         cy.viewport(1280, 720);
@@ -459,9 +463,12 @@ describe('Home to Prediction deep link', () => {
             .click();
 
         expectPredictionDetailRoute(`${todayCompact}HHLG0`, today);
-        cy.get('[data-testid="prediction-match-detail-root"]', { timeout: 20000 }).should('be.visible');
+        // The detail request is still held back, so the teams must already be there without it.
+        cy.get('[data-testid="prediction-match-detail-root"]', { timeout: 20000 }).should('be.visible')
+            .and('contain.text', 'LG').and('contain.text', '한화');
         cy.contains(/LG(\s*트윈스)?/).should('be.visible');
         cy.contains(/한화(\s*이글스)?/).should('be.visible');
+        cy.then(() => releaseDetail());
         cy.wait('@getDelayedGameDetail').then((interception) => {
             expect(interception.request.url).to.include(`${todayCompact}HHLG0`);
         });

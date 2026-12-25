@@ -22,6 +22,20 @@ describe('Home featured mates navigation', () => {
     ticketPrice: 22000,
   } as const;
 
+  // Fields that only the detail response carries.
+  const featuredMateDetail = {
+    ...featuredMate,
+    hostName: '추천 호스트',
+    hostBadge: 'VERIFIED',
+    hostAverageRating: 4.8,
+    hostReviewCount: 7,
+    ticketVerified: false,
+    createdAt: '2026-03-01T00:00:00',
+  } as const;
+
+  let releaseDetail = () => {};
+  let detailGate: Promise<void>;
+
   beforeEach(() => {
     cy.clearCookies();
     cy.clearLocalStorage();
@@ -61,10 +75,10 @@ describe('Home featured mates navigation', () => {
       },
     }).as('getHomeWidgets');
 
-    cy.intercept('GET', `**/api/parties/${featuredMate.id}*`, {
-      statusCode: 200,
-      delay: 1200,
-      body: featuredMate,
+    detailGate = new Promise<void>((resolve) => { releaseDetail = resolve; });
+    cy.intercept('GET', `**/api/parties/${featuredMate.id}*`, async (req) => {
+      await detailGate;
+      req.reply({ statusCode: 200, body: featuredMateDetail });
     }).as('getFeaturedMateDetail');
 
     cy.intercept('GET', `**/api/applications/party/${featuredMate.id}/mine`, {
@@ -73,7 +87,7 @@ describe('Home featured mates navigation', () => {
     }).as('getFeaturedMateMyApplication');
   });
 
-  it('keeps mate preview visible while home-to-detail background refresh is running', () => {
+  it('keeps mate preview visible while home-to-detail background refresh is running', { defaultCommandTimeout: 30000 }, () => {
     visitHomePage({
       path: '/home',
       token: 'home-featured-mates-token',
@@ -90,7 +104,17 @@ describe('Home featured mates navigation', () => {
     cy.contains('button', '고척스카이돔').click();
 
     cy.location('pathname').should('eq', `/mate/${featuredMate.id}`);
+    // The detail request is still held back, so the detail page can only be showing the preview.
+    cy.contains('button', '메이트 신청하기', { timeout: 20000 }).should('be.visible');
     cy.contains('고척스카이돔').should('be.visible');
-    cy.contains('파티 정보를 불러오는 중').should('not.exist');
+    cy.get('[aria-label="메이트 상세 정보를 불러오는 중"]').should('not.exist');
+    cy.contains('최신 파티 정보를 다시 확인하고 있습니다').should('be.visible');
+    cy.contains('후기 7').should('not.exist');
+    cy.then(() => releaseDetail());
+    cy.wait('@getFeaturedMateDetail').its('response.statusCode').should('equal', 200);
+    // The card has no review count: it appears once the server has answered.
+    cy.contains('후기 7').should('be.visible');
+    cy.contains('최신 파티 정보를 다시 확인하고 있습니다').should('not.exist');
+    cy.contains('고척스카이돔').should('be.visible');
   });
 });

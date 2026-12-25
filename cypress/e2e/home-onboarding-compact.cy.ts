@@ -117,6 +117,7 @@ describe('Home inline onboarding', () => {
       const texts = Array.from(guide.querySelectorAll<HTMLElement>('h2, p, button'));
       expect(texts.flatMap(splitWords), 'words split across lines').to.deep.equal([]);
       expect(outsideBox(guide, 'h2, p, button, img'), 'outside the guide').to.deep.equal([]);
+      texts.forEach((text) => expect(text.scrollWidth, `"${text.textContent?.trim().slice(0, 12)}" fits`).to.be.at.most(text.clientWidth + 1));
       const title = guide.querySelector('h2')!.getBoundingClientRect();
       const close = guide.querySelector('[data-testid="home-onboarding-close"]')!.getBoundingClientRect();
       expect(close.bottom <= title.top + 1 || close.left >= title.right - 1, 'close button clear of the title').to.equal(true);
