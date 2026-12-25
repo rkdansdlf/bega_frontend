@@ -1238,6 +1238,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/applications/{applicationId}/cancel-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["previewCancellation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/applications/{applicationId}/reject": {
         parameters: {
             query?: never;
@@ -6484,6 +6500,22 @@ export interface components {
             /** Format: int32 */
             totalPages: number;
         };
+        MateApplicationCancelPreviewResponse: {
+            /** Format: int64 */
+            applicationId?: number;
+            /** Format: int32 */
+            feeCharged?: number;
+            /** Format: int32 */
+            grossAmount?: number;
+            paid?: boolean;
+            /** @enum {string} */
+            paymentStatus?: "PAID" | "REFUND_REQUESTED" | "CANCELED" | "REFUND_FAILED";
+            /** Format: int32 */
+            refundAmount?: number;
+            refundPolicyApplied?: string;
+            /** @enum {string} */
+            settlementStatus?: "PENDING" | "REQUESTED" | "COMPLETED" | "FAILED" | "SKIPPED" | "REFUNDED_AFTER_SETTLEMENT";
+        };
         MateApplicationCancelRequest: {
             cancelMemo?: string;
             /** @enum {string} */
@@ -10383,6 +10415,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["MateApplicationCancelResponse"];
+                };
+            };
+        };
+    };
+    previewCancellation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                applicationId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MateApplicationCancelPreviewResponse"];
                 };
             };
         };
