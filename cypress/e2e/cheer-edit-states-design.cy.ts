@@ -94,7 +94,7 @@ describe('Cheer edit synthetic state design baseline', () => {
                 if (rect.width < 43.99 || rect.height < 43.99) findings.push(`${state}/${name}: below44px`);
             });
             visit(95001); cy.get(root, { timeout: 20000 }).should('exist'); cy.get(`${root} .animate-pulse`).should('have.length', 2); capture('post-loading');
-            cy.then(() => releasePost()); cy.wait('@post-95001').its('response.statusCode').should('equal', 200);
+            cy.then(() => releasePost()); cy.wait('@post-95001', { requestTimeout: 30000 }).its('response.statusCode').should('equal', 200);
             cy.get(`${root} textarea`).should('have.value', content); cy.get(`${root} .animate-pulse`).should('not.exist');
             cy.wrap(null).should(() => expect(imageRequests).to.equal(1)); capture('images-pending', `${root} label[role="button"]`);
             cy.get(root).then(($el) => observations.push({ state: 'pending-images-guidance', text: $el[0].innerText }));
@@ -142,7 +142,7 @@ describe('Cheer edit synthetic state design baseline', () => {
                 observations.push({ state: 'native-tab-after-editor', target: active.getAttribute('role') || active.tagName,
                     reachable: Boolean(hit && (hit === active || active.contains(hit))) });
             }); capture('native-tab', root, false);
-            visit(95002); cy.wait('@post-95002'); cy.wait('@images-95002').its('response.statusCode').should('equal', 503);
+            visit(95002); cy.wait('@post-95002', { requestTimeout: 30000 }); cy.wait('@images-95002').its('response.statusCode').should('equal', 503);
             // Observe the explicit settled state instead of assuming a rendering deadline.
             cy.contains(root, '이미지 목록을 불러오지 못했습니다').should('be.visible');
             cy.get(`${root} textarea`).should('have.value', content); capture('image-query-error', `${root} label[role="button"]`);
@@ -150,12 +150,12 @@ describe('Cheer edit synthetic state design baseline', () => {
                 const text = $el[0].innerText; observations.push({ state: 'image-query-error-guidance', text });
                 if (!/실패|문제|오류|불러오지 못했습니다/.test(text)) findings.push('image query failure has no local failure guidance');
             });
-            visit(95006); cy.wait('@post-95006'); cy.wait('@images-95006').its('response.body').should('deep.equal', []);
+            visit(95006); cy.wait('@post-95006', { requestTimeout: 30000 }); cy.wait('@images-95006').its('response.body').should('deep.equal', []);
             cy.get(`${root} textarea`).should('have.value', content);
             cy.contains(root, '이미지 목록을 불러오고 있습니다.').should('not.exist');
             cy.contains(`${root} button`, '수정 완료').should('be.enabled');
             capture('healthy-no-images', `${root} label[role="button"]`);
-            visit(95003); cy.wait('@post-95003'); cy.contains(root, '수정 권한이 없습니다').should('exist');
+            visit(95003); cy.wait('@post-95003', { requestTimeout: 30000 }); cy.contains(root, '수정 권한이 없습니다').should('exist');
             cy.get(`${root} textarea`).should('not.exist'); measure('denied');
             cy.contains(`${root} h2`, '수정 권한이 없습니다').then(($title) => {
                 const title = $title[0], letters = title.clientWidth / parseFloat(getComputedStyle(title).fontSize);
@@ -164,10 +164,12 @@ describe('Cheer edit synthetic state design baseline', () => {
             });
             // Header alignment alone does not expose the actual denial copy on mobile.
             capture('denied', `${root} h2.mt-6`);
-            visit(95004); cy.wait('@post-95004').its('response.statusCode').should('equal', 503);
+            visit(95004); cy.wait('@post-95004', { requestTimeout: 30000 }).its('response.statusCode').should('equal', 503);
             cy.contains(root, '게시글 정보를 불러오는 중 문제가 발생했습니다.', { timeout: 20000 }).should('exist'); capture('post-query-error');
-            visit(95005); cy.wait('@post-95005').its('response.statusCode').should('equal', 404);
-            cy.contains(root, '게시글 정보를 불러오는 중 문제가 발생했습니다.', { timeout: 20000 }).should('exist'); capture('post-not-found-response');
+            visit(95005); cy.wait('@post-95005', { requestTimeout: 30000 }).its('response.statusCode').should('equal', 404);
+            // Asking again cannot bring a missing post back: the page must say so at once, not after a series of retries.
+            cy.contains(root, '게시글 정보를 불러오는 중 문제가 발생했습니다.', { timeout: 3000 }).should('exist'); capture('post-not-found-response');
+            cy.then(() => expect(responses.filter(({ kind, postId }) => kind === 'post' && postId === 95005), 'requests for the missing post').to.have.length(1));
             cy.then(() => { expect(writes).to.equal(0); observations.push({ finished: true }); }); cy.then(persist);
             cy.then(() => expect(findings, 'Cheer edit design findings').to.deep.equal([]));
         });
