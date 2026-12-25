@@ -1646,7 +1646,7 @@ export const predictionStateAdapters: Record<string, ComponentStateAdapter> = {
         eventName: PREDICTION_DEADLINE_BANNER_INTERACTION_EVENT,
         testId: 'visual-qa-prediction-deadline-banner-interaction',
       }),
-      surfaceClassName: 'block min-h-0 w-full max-w-[720px] overflow-visible bg-transparent p-0 shadow-none',
+      surfaceClassName: 'block min-h-0 w-full max-w-3xl overflow-visible bg-background p-0 shadow-none',
       theme: resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', { dark: 'dark', light: 'light' }),
     };
   },
