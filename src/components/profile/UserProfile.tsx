@@ -138,7 +138,8 @@ export default function UserProfile({
                 window.innerHeight + document.documentElement.scrollTop >=
                 document.documentElement.offsetHeight - 500 &&
                 hasNextPage &&
-                !isFetchingNextPage
+                !isFetchingNextPage &&
+                !isPostsError
             ) {
                 fetchNextPage();
             }
@@ -146,7 +147,7 @@ export default function UserProfile({
 
         window.addEventListener('scroll', handleScroll);
         return () => window.removeEventListener('scroll', handleScroll);
-    }, [hasNextPage, isFetchingNextPage, fetchNextPage]);
+    }, [hasNextPage, isFetchingNextPage, isPostsError, fetchNextPage]);
 
     // 숫자 포맷 (1000 -> 1k)
     const formatCount = (count: number): string => {
@@ -511,7 +512,7 @@ export default function UserProfile({
                         hasNextPage={Boolean(hasNextPage)}
                         isFetchingNextPage={isFetchingNextPage}
                         onRetryPosts={() => {
-                            void refetchPosts();
+                            void (uniquePosts.length > 0 ? fetchNextPage() : refetchPosts());
                         }}
                     />
                 </Suspense>
