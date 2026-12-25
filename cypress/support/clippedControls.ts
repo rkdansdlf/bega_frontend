@@ -64,3 +64,38 @@ export const buttonShapeContrast = (button: Element, surface: Element): number =
     const edge = parseFloat(own.borderTopWidth) > 0 ? contrast(luminanceOf(own.borderTopColor), under) : 1;
     return Math.max(edge, contrast(luminanceOf(own.backgroundColor), under));
 };
+
+/** Contrast between an element's text and its own background colour. */
+export const textContrast = (element: Element): number => {
+    const style = element.ownerDocument.defaultView!.getComputedStyle(element);
+    return contrast(luminanceOf(style.color), luminanceOf(style.backgroundColor));
+};
+
+/** Words broken inside themselves by a line wrap ("메시" / "지"); wrapping between words is fine. */
+export const splitWords = (element: Element): string[] => {
+    const doc = element.ownerDocument;
+    const walker = doc.createTreeWalker(element, doc.defaultView!.NodeFilter.SHOW_TEXT);
+    const split: string[] = [];
+    for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
+        for (const { 0: word, index } of node.data.matchAll(/\S+/g)) {
+            const range = doc.createRange();
+            range.setStart(node, index);
+            range.setEnd(node, index + word.length);
+            const lines = new Set([...range.getClientRects()].filter(({ width }) => width > 0).map(({ top }) => Math.round(top)));
+            if (lines.size > 1) split.push(word);
+        }
+    }
+    return split;
+};
+
+/**
+ * Elements inside a box that stick out of its sides. An ancestor that hides its overflow keeps the
+ * document width unchanged, so a scrollWidth check on the page never sees them.
+ */
+export const outsideBox = (box: Element, selector: string): string[] => {
+    const bounds = box.getBoundingClientRect();
+    return Array.from(box.querySelectorAll<HTMLElement>(selector)).filter((element) => {
+        const rect = element.getBoundingClientRect();
+        return rect.width > 0 && (rect.left < bounds.left - 1 || rect.right > bounds.right + 1);
+    }).map((element) => element.dataset.testid || element.getAttribute('aria-label') || element.textContent?.trim().slice(0, 30) || element.tagName);
+};

@@ -464,6 +464,7 @@ describe('Home error UX', () => {
       const score = $row.find('[aria-label*="점"]')[0].getBoundingClientRect();
       const name = $row.find('p')[0];
       expect(score.right, 'score inside row').to.be.at.most(row.right + 0.5);
+      expect(score.right, 'score inside screen').to.be.at.most(320);
       expect(score.left, 'score inside row').to.be.at.least(row.left - 0.5);
       expect(name.clientWidth, 'team name width').to.be.at.least(64);
       expect(name.scrollWidth, 'team name overflow').to.be.at.most(name.clientWidth + 1);
@@ -714,7 +715,8 @@ describe('Home error UX', () => {
       resetStorage: true,
       persistedAuthHint: true,
       authBootstrapMeta: {
-        lastSuccessAt: null,
+        // A fresh success alone would trigger one attempt; only the cooldown holds it back.
+        lastSuccessAt: fixedNow - 40_000,
         lastFailureAt: fixedNow - 30_000,
       },
     });
@@ -869,8 +871,12 @@ describe('Home error UX', () => {
       resetStorage: true,
     });
 
-    cy.wait('@getHomeWidgets');
+    // While the answer is still on its way, no error may show up either. The widgets are only requested after it.
+    cy.wait(3000);
+    cy.get('@getHomeWidgets.all').should('have.length', 0);
+    cy.get('[data-testid="home-global-recovery"]', { timeout: 0 }).should('not.exist');
     cy.wait('@getHomeBootstrapDelayed');
+    cy.wait('@getHomeWidgets');
     cy.get('[data-testid="home-global-recovery"]').should('not.exist');
     cy.contains('경기가 없는 날입니다.').should('be.visible');
     cy.get('@getLegacyLeagueDates.all').should('have.length', 0);

@@ -2,8 +2,12 @@
 
 import { seedCypressAuthState } from '../support/auth';
 
+// Kept cells: together they catch every injected defect the full matrix caught
+// (docs/design-integrity-escape-analysis.md §20-2).
+const cells = [{ width: 320, theme: 'dark' }, { width: 390, theme: 'light' }] as const;
+
 describe('Diary emoji rail keyboard reachability, synthetic', () => {
-  for (const width of [320, 390]) for (const theme of ['light', 'dark'] as const) {
+  for (const { width, theme } of cells) {
     it(`${width}px / 32px / ${theme}`, () => {
       const origin = new URL(String(Cypress.config('baseUrl'))).origin;
       expect(new URL(origin).hostname).to.equal('127.0.0.1');

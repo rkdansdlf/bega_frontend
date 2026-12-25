@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-import { backgroundLuminance, findClippedControls } from '../support/clippedControls';
+import { backgroundLuminance, findClippedControls, splitWords } from '../support/clippedControls';
 
 type ThemeMode = 'light' | 'dark';
 
@@ -122,15 +122,8 @@ describe('Cheer post detail visual acceptance', () => {
       });
       // The date may wrap between words, never inside one ("9" on one line, "일" on the next).
       cy.contains('span', '원문 작성').next().should(($date) => {
-        const text = $date[0].firstChild as Text;
-        const words = [...text.data.matchAll(/\S+/g)];
-        expect(words.length, 'date words').to.be.greaterThan(1);
-        const split = words.filter(({ 0: word, index }) => {
-          const range = text.ownerDocument.createRange();
-          range.setStart(text, index); range.setEnd(text, index + word.length);
-          return new Set([...range.getClientRects()].map(({ top }) => Math.round(top))).size > 1;
-        }).map(([word]) => word);
-        expect(split, 'date words split across lines').to.deep.equal([]);
+        expect($date.text().trim().split(/\s+/).length, 'date words').to.be.greaterThan(1);
+        expect(splitWords($date[0]), 'date words split across lines').to.deep.equal([]);
       });
       cy.screenshot(`cheer-detail-${scenario.id}-top`, { capture: 'viewport' });
 
