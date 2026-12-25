@@ -280,8 +280,12 @@ export const seedMatePartyQueryData = (
     return;
   }
 
-  queryClient.setQueryData<Party | undefined>(
-    MATE_KEYS.party(placeholderParty.id, scope),
-    (current) => current ?? placeholderParty,
-  );
+  const queryKey = MATE_KEYS.party(placeholderParty.id, scope);
+  if (queryClient.getQueryData<Party>(queryKey) !== undefined) {
+    return;
+  }
+
+  // A card carries only part of the party. Marked as stale, it shows at once and the detail
+  // page still asks the server for the rest.
+  queryClient.setQueryData<Party>(queryKey, placeholderParty, { updatedAt: 0 });
 };
