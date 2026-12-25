@@ -1,7 +1,9 @@
 /// <reference types="cypress" />
+import { buttonShapeContrast } from '../support/clippedControls';
 
 describe('Clean guest Cheer feed state evidence', () => {
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // Cells kept by injected-defect measurement (docs/design-integrity-escape-analysis.md §19-2).
+    for (const [width, font, theme] of [[320, 32, 'dark'], [390, 16, 'light'], [1280, 32, 'dark']] as const) {
         it(`${width}px / ${font}px / ${theme}`, () => {
             const origin = new URL(String(Cypress.config('baseUrl'))).origin, id = `${width}-${font}-${theme}`;
             expect(new URL(origin).hostname).to.equal('127.0.0.1');
@@ -82,6 +84,11 @@ describe('Clean guest Cheer feed state evidence', () => {
             visit(); cy.get('[data-testid="cheer-feed-skeleton"]', { timeout: 20000 }).should('exist'); capture('held-loading', '[data-testid="cheer-feed-skeleton"]');
             cy.then(() => release()); cy.get(error, { timeout: 20000 }).should('exist'); cy.get(empty).should('not.exist');
             capture('query-error', error); measure('query-error', `${error} button`);
+            cy.get(`${error} button`).then(($button) => {
+                const shape = buttonShapeContrast($button[0], $button[0].closest(error)!);
+                observations.push({ state: 'query-error-retry', shape });
+                if (shape < 1.15) findings.push(`query-error: retry button does not stand out (${shape.toFixed(2)}:1)`);
+            });
             cy.then(() => { phase = 'empty'; }); cy.get(`${error} button`).then(($el) => align($el[0])); cy.get(`${error} button`).click({ scrollBehavior: false });
             cy.wait('@feed-empty'); cy.get(empty).should('contain.text', '아직 작성된 응원글이 없습니다.'); cy.get(error).should('not.exist');
             capture('healthy-empty-retry', empty); measure('empty-write', `${empty} button`);

@@ -36,7 +36,7 @@ export const useCheerEdit = (
         data: queriedPost,
         isLoading: queryLoading,
         error: queryError,
-    } = useCheerPost(postId, { enabled: visualQaStateOverride === undefined });
+    } = useCheerPost(postId, { enabled: visualQaStateOverride === undefined, retry: false });
     const post = visualQaStateOverride ? visualQaStateOverride.post : queriedPost;
     const loading = visualQaStateOverride?.isLoading ?? queryLoading;
 

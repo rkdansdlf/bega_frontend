@@ -32,15 +32,17 @@ export const findClippedControls = (doc: Document): string[] => {
     });
 };
 
-/** Relative luminance (0 black – 1 white) of an element's own background colour. */
-export const backgroundLuminance = (element: Element): number => {
-    const color = element.ownerDocument.defaultView!.getComputedStyle(element).backgroundColor;
+const luminanceOf = (color: string): number => {
     const [r, g, b] = (color.match(/[\d.]+/g) ?? []).map((channel) => {
         const value = Number(channel) / 255;
         return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
     });
     return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
+
+/** Relative luminance (0 black – 1 white) of an element's own background colour. */
+export const backgroundLuminance = (element: Element): number =>
+    luminanceOf(element.ownerDocument.defaultView!.getComputedStyle(element).backgroundColor);
 
 /** The app itself has to apply the stored theme, class and surface colour both. */
 export const assertAuthTheme = (theme: 'light' | 'dark') => {
@@ -50,4 +52,15 @@ export const assertAuthTheme = (theme: 'light' | 'dark') => {
         if (theme === 'dark') expect(luminance, 'dark form surface').to.be.below(0.1);
         else expect(luminance, 'light form surface').to.be.above(0.8);
     });
+};
+
+const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+
+/** How far a button's edge or fill stands out from the surface it sits on (1 = invisible). */
+export const buttonShapeContrast = (button: Element, surface: Element): number => {
+    const win = button.ownerDocument.defaultView!;
+    const own = win.getComputedStyle(button);
+    const under = luminanceOf(win.getComputedStyle(surface).backgroundColor);
+    const edge = parseFloat(own.borderTopWidth) > 0 ? contrast(luminanceOf(own.borderTopColor), under) : 1;
+    return Math.max(edge, contrast(luminanceOf(own.backgroundColor), under));
 };

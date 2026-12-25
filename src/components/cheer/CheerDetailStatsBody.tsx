@@ -24,7 +24,7 @@ export default function CheerDetailStatsBody({
       <div className="rounded-xl bg-[var(--cheer-chip-bg)] px-2 py-2">
         <div className="flex flex-wrap items-center justify-between gap-x-2">
           <span className="break-keep text-body text-slate-600 dark:text-white">원문 작성</span>
-          <span className="max-w-[108px] text-right text-body font-bold text-slate-800 dark:text-white">{createdAtLabel}</span>
+          <span className="max-w-[108px] break-keep text-right text-body font-bold text-slate-800 dark:text-white">{createdAtLabel}</span>
         </div>
       </div>
       <div className="rounded-xl bg-[var(--cheer-chip-bg)] px-2 py-2">
@@ -43,7 +43,7 @@ export default function CheerDetailStatsBody({
         <div className="rounded-xl bg-[var(--cheer-chip-bg)] px-2 py-2">
           <div className="flex flex-wrap items-center justify-between gap-x-2">
             <span className="break-keep text-body text-slate-600 dark:text-white">공유 시각</span>
-            <span className="max-w-[108px] text-right text-body font-bold text-slate-800 dark:text-white">{repostedAtLabel}</span>
+            <span className="max-w-[108px] break-keep text-right text-body font-bold text-slate-800 dark:text-white">{repostedAtLabel}</span>
           </div>
         </div>
       ) : null}
