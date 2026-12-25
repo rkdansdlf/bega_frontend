@@ -82,7 +82,7 @@ export default function MateCreateTicketStep({
           <input
             type="file"
             id="ticketFile"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/webp"
             onChange={onFileUpload}
             className="hidden"
             disabled={isScanning}
@@ -141,7 +141,7 @@ export default function MateCreateTicketStep({
               <div className="flex min-w-0 flex-col items-center gap-3">
                 <MateTicketIcon className="h-10 w-10 text-primary sm:h-14 sm:w-14" />
                 <p className="text-base font-bold text-primary sm:text-lg">티켓 사진으로 자동 입력</p>
-                <p className="text-body text-gray-500 dark:text-gray-400">JPG, PNG (최대 10MB)</p>
+                <p className="text-body text-gray-500 dark:text-gray-400">JPG, PNG, WEBP (최대 5MB)</p>
               </div>
             )}
           </label>

@@ -14,6 +14,11 @@ export interface TicketInfo {
     reservationNumber: string | null;
     gameId: number | null;
     verificationToken: string | null;
+    cheeringSide?: 'HOME' | 'AWAY' | 'NEUTRAL' | null;
+    seatCategory?: string | null;
+    confidence?: number | null;
+    autoFilledFields?: string[] | null;
+    missingRequiredFields?: string[] | null;
 }
 
 export const analyzeTicket = async (file: File): Promise<TicketInfo> => {

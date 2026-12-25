@@ -12,6 +12,7 @@ import {
   type UseMateCreateControllerReturn,
 } from '../../hooks/useMateCreateController';
 import type { PartyFormData } from '../../utils/mateCreateDraft';
+import MateTicketAutoFillSummary from './MateTicketAutoFillSummary';
 
 const MateCreateTicketStep = lazy(() => import('./MateCreateTicketStep'));
 const MateCreateMatchStep = lazy(() => import('./MateCreateMatchStep'));
@@ -103,6 +104,8 @@ export default function MateCreate({
     selectMatch,
     setShowVerificationDialog,
     showVerificationDialog,
+    ticketAutoFillSummary,
+    dismissTicketAutoFillSummary,
   } = controller;
   const phase = visualQaStateOverride?.phase;
   const safeProgressValue = Number.isFinite(progressValue)
@@ -206,6 +209,15 @@ export default function MateCreate({
             </Button>
           </div>
         )}
+
+        {phase === undefined
+          && (createStep === 2 || createStep === 3)
+          && ticketAutoFillSummary && (
+            <MateTicketAutoFillSummary
+              summary={ticketAutoFillSummary}
+              onDismiss={dismissTicketAutoFillSummary}
+            />
+          )}
 
         <Card className="min-w-0 p-5 sm:p-8">
           {createStep === 1 && (
