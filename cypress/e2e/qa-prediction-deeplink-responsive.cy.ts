@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { assertReadableAtLargeText } from '../support/clippedControls';
+
 describe('Prediction game deep-link responsive fallback', () => {
   type ThemeMode = 'light' | 'dark';
 
@@ -75,6 +77,7 @@ describe('Prediction game deep-link responsive fallback', () => {
         expect(document.documentElement.scrollWidth).to.be.at.most(document.documentElement.clientWidth);
       });
       cy.screenshot(`prediction-deeplink-manual-data-${label}`, { capture: 'viewport' });
+      if (width < 768) assertReadableAtLargeText('main', `deeplink-${label}`);
     });
   });
 });
@@ -155,6 +158,7 @@ describe('Prediction index manual-data-required responsive acceptance', () => {
         expect(document.documentElement.scrollWidth).to.be.at.most(document.documentElement.clientWidth);
       });
       cy.screenshot(`prediction-index-manual-data-${label}`, { capture: 'viewport' });
+      if (width < 768) assertReadableAtLargeText('main', `index-${label}`);
     });
   });
 });

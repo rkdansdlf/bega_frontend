@@ -1,5 +1,6 @@
 /// <reference types="cypress" />
 
+import { assertReadableAtLargeText } from '../support/clippedControls';
 import {
     installPredictionAuthenticatedSessionIntercept,
     installPredictionBootstrapIntercept,
@@ -213,5 +214,6 @@ describe('Prediction Date Boundary', () => {
             expect(body.game_id).to.eq(gameId);
         });
         cy.get('@coachAnalyze.all').should('have.length', 1);
+        assertReadableAtLargeText('[data-testid="coach-briefing-card"]', 'auto-briefing');
     });
 });

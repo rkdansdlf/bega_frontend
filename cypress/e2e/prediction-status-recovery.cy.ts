@@ -1,5 +1,6 @@
 /// <reference types="cypress" />
 
+import { assertReadableAtLargeText } from '../support/clippedControls';
 import type { CyHttpMessages } from 'cypress/types/net-stubbing';
 import {
   installPredictionAuthenticatedSessionIntercept,
@@ -214,5 +215,8 @@ describe('Prediction status recovery', () => {
     cy.contains(/KIA(\s*타이거즈)?/).should('be.visible');
     cy.contains(/SSG(\s*랜더스)?/).should('be.visible');
     cy.get('@getUserVote.all').should('have.length', 0);
+    assertReadableAtLargeText('main', 'finished-game', [
+        '[data-testid="prediction-match-score-summary"]', '[data-testid="prediction-match-meta"]',
+    ]);
   });
 });

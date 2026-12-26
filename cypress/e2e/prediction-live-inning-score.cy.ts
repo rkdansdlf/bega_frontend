@@ -1,5 +1,6 @@
 /// <reference types="cypress" />
 
+import { assertReadableAtLargeText } from '../support/clippedControls';
 import {
     installPredictionAuthenticatedSessionIntercept,
     installPredictionBootstrapIntercept,
@@ -229,6 +230,7 @@ describe('Prediction live inning score updates', () => {
         cy.wait('@getScheduleDayFromOtherGames');
         cy.wait('@getLiveSummariesFromOtherGames');
         cy.get('[data-testid="prediction-schedule-preview"]', { timeout: 20000 }).should('be.visible');
+        assertReadableAtLargeText('main', 'live-list');
     });
 
     [320, 390, 1440].forEach((width) => {
@@ -282,5 +284,8 @@ describe('Prediction live inning score updates', () => {
         cy.get('@getLiveInningSnapshot.all').should('have.length', 2);
         cy.get('@getLiveRelayManualRequired.all').should('have.length', 1);
         cy.get('@getGameDetailLiveInning.all').should('have.length', 0);
+        assertReadableAtLargeText('main', 'live-detail', [
+        '[data-testid="prediction-match-score-summary"]', '[data-testid="prediction-match-meta"]',
+    ]);
     });
 });
