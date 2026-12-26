@@ -4003,6 +4003,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/quiz/apply-favorite-team": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["applyFavoriteTeam"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/quiz/result": {
         parameters: {
             query?: never;
@@ -5506,6 +5522,15 @@ export interface components {
         ApiResponseStoredChatMessage: {
             code?: string;
             data?: components["schemas"]["StoredChatMessage"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponseTeamRecommendationFavoriteResponseDto: {
+            code?: string;
+            data?: components["schemas"]["TeamRecommendationFavoriteResponseDto"];
             errors?: {
                 [key: string]: string;
             };
@@ -8286,6 +8311,22 @@ export interface components {
             lastSeasonRank: number | null;
             teamId: string;
             teamName: string;
+        };
+        TeamRecommendationFavoriteRequestDto: {
+            /** Format: int32 */
+            matchScore?: number;
+            teamCode: string;
+        };
+        TeamRecommendationFavoriteResponseDto: {
+            changed?: boolean;
+            color?: string;
+            previousTeamId?: string;
+            shareHeadline?: string;
+            shareSummary?: string;
+            stadiumName?: string;
+            teamId?: string;
+            teamName?: string;
+            teamShortName?: string;
         };
         TeamResultDto: {
             color?: string;
@@ -15105,6 +15146,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponseProfileImageDto"];
+                };
+            };
+        };
+    };
+    applyFavoriteTeam: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TeamRecommendationFavoriteRequestDto"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseTeamRecommendationFavoriteResponseDto"];
                 };
             };
         };
