@@ -71,6 +71,10 @@ export const textContrast = (element: Element): number => {
     return contrast(luminanceOf(style.color), luminanceOf(style.backgroundColor));
 };
 
+/** Contrast between text and the opaque card it is printed on, for text without a background of its own. */
+export const textContrastOn = (element: Element, card: Element): number =>
+    contrast(luminanceOf(element.ownerDocument.defaultView!.getComputedStyle(element).color), backgroundLuminance(card));
+
 /**
  * Words broken inside themselves by a line wrap ("메시" / "지"). Wrapping between words is fine, and so
  * is wrapping after a slash or hyphen ("일반/" / "시야") or before an emoji, where a line may end anyway.
@@ -80,7 +84,7 @@ export const splitWords = (element: Element): string[] => {
     const walker = doc.createTreeWalker(element, doc.defaultView!.NodeFilter.SHOW_TEXT);
     const split: string[] = [];
     for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
-        for (const { 0: word, index } of node.data.matchAll(/[^\s/\-\p{Extended_Pictographic}]+/gu)) {
+        for (const { 0: word, index } of node.data.matchAll(/[^\s/\-(\p{Extended_Pictographic}]+/gu)) {
             const range = doc.createRange();
             range.setStart(node, index);
             range.setEnd(node, index + word.length);
@@ -95,9 +99,10 @@ export const splitWords = (element: Element): string[] => {
  * Elements inside a box that stick out of its sides. An ancestor that hides its overflow keeps the
  * document width unchanged, so a scrollWidth check on the page never sees them.
  */
-export const outsideBox = (box: Element, selector: string): string[] => {
+export const outsideBox = (box: Element, selector: string, scroller?: string): string[] => {
     const bounds = box.getBoundingClientRect();
     return Array.from(box.querySelectorAll<HTMLElement>(selector)).filter((element) => {
+        if (scroller && element.closest(scroller)) return false;
         const rect = element.getBoundingClientRect();
         return rect.width > 0 && (rect.left < bounds.left - 1 || rect.right > bounds.right + 1);
     }).map((element) => element.dataset.testid || element.getAttribute('aria-label') || element.textContent?.trim().slice(0, 30) || element.tagName);
@@ -112,12 +117,30 @@ export const truncatedLabels = (root: Element): string[] => {
         .map((element) => element.textContent?.trim().slice(0, 30) ?? element.tagName);
 };
 
-/** 끊긴 단어, "…"로 줄어든 글자, 상자 밖으로 나간 글자를 한 번에 모은다. */
+/** 끊긴 단어, "…"로 줄어든 글자, 상자 밖으로 나간 글자를 한 번에 모은다. `scroller` 안은 옆으로 밀어 볼 수 있으니 상자 검사에서 뺀다. */
 export const readabilityFindings = (
     root: HTMLElement,
     boxSelector = 'h1, h2, h3, p, span, a, label, button, input',
+    scroller?: string,
 ): string[] => [
     ...splitWords(root).map((word) => `word split across lines: ${word}`),
     ...truncatedLabels(root).map((label) => `label cut with an ellipsis: ${label}`),
-    ...outsideBox(root, boxSelector).map((name) => `outside the box: ${name}`),
+    ...outsideBox(root, boxSelector, scroller).map((name) => `outside the box: ${name}`),
 ];
+
+/** 가장 좁은 화면(320px)에서 글자를 200%로 키워도 낱말이 끊기거나 잘리거나 상자를 벗어나지 않아야 한다. */
+export const assertReadableAtLargeText = (selector: string, screenshot: string, tightBoxes: string[] = []) => {
+    cy.viewport(320, 844);
+    cy.document().then((doc) => { doc.documentElement.style.fontSize = '32px'; });
+    cy.get(selector).first().should(($box) => {
+        expect(readabilityFindings($box[0]), `${screenshot} at 320px / 200%`).to.deep.equal([]);
+        tightBoxes.forEach((name) => {
+            const box = $box[0].querySelector(name);
+            expect(box, name).to.not.equal(null);
+            expect(outsideBox(box!, '*'), `${screenshot}: sticks out of ${name}`).to.deep.equal([]);
+        });
+        expect($box[0].ownerDocument.documentElement.scrollWidth, `${screenshot} document width`).to.be.at.most(320);
+    });
+    cy.get(selector).first().then(($box) => $box[0].scrollIntoView({ block: 'start', behavior: 'instant' }));
+    cy.screenshot(`large-text-${screenshot}`, { capture: 'viewport' });
+};

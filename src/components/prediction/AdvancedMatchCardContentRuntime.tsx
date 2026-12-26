@@ -301,11 +301,11 @@ export default function AdvancedMatchCardContentRuntime({
         <div
           data-testid="prediction-detail-error-banner"
           data-error-code={gameDetailErrorCode || undefined}
-          className="flex flex-col gap-3 rounded-xl border border-border bg-muted/40 px-4 py-3 text-body text-foreground"
+          className="flex flex-col gap-3 rounded-xl border border-border bg-muted/40 px-[min(1rem,3vw)] py-3 text-body text-foreground"
         >
-          <div className="flex items-start gap-2">
+          <div className="flex flex-wrap items-start gap-2">
             <PredictionWarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0 text-amber-600 dark:text-amber-400" />
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 basis-40">
               <p className="font-bold">
                 {isManualBaseballDataRequired
                   ? '야구 데이터 준비가 필요합니다.'

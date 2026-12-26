@@ -132,6 +132,46 @@ export const cheerStateAdapters: Record<string, ComponentStateAdapter> = {
       theme,
     };
   },
+  'cheer.safety-check-banner': (context) => {
+    if (context.componentId !== 'src/components/cheer/CheerSafetyCheckBanner.tsx#CheerSafetyCheckBanner') {
+      throw new Error('cheer.safety-check-banner only supports CheerSafetyCheckBanner');
+    }
+    requireStateValue(context, 'permissions', 'user');
+    requireStateValue(context, 'interactions', 'default');
+    const props = requireStateValueFromMap(context, 'data', {
+      empty: { content: '' },
+      populated: {
+        content: 'MOCK 9회말 결과를 알려 드려요',
+        initialResult: {
+          category: 'SPOILER',
+          reason: 'MOCK 경기 결과 스포일러 표현이 감지되었습니다.',
+          action: 'ALLOW' as const,
+          decisionSource: 'RULE' as const,
+          riskLevel: 'MEDIUM' as const,
+        },
+      },
+      'long-korean': {
+        content: 'MOCK 부적절 표현 점검 문장',
+        initialResult: {
+          category: 'INAPPROPRIATE',
+          reason: 'MOCK 공격적인 표현이 감지되었습니다. '.repeat(8),
+          action: 'BLOCK' as const,
+          decisionSource: 'MODEL' as const,
+          riskLevel: 'HIGH' as const,
+        },
+      },
+    });
+    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+      dark: 'dark',
+      light: 'light',
+    });
+    return {
+      props,
+      captureSelector: '[data-testid="cheer-safety-check-banner"]',
+      surfaceClassName: 'block min-h-0 w-80 max-w-none overflow-visible bg-background p-4 shadow-none',
+      theme,
+    };
+  },
   'cheer.composer-runtime': (context) => {
     if (context.componentId !== 'src/components/cheer/CheerComposerRuntime.tsx#CheerComposerRuntime') {
       throw new Error('cheer.composer-runtime only supports CheerComposerRuntime');

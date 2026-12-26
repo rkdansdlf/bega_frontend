@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { assertReadableAtLargeText } from '../support/clippedControls';
+
 describe('Prediction game deep-link responsive fallback', () => {
   type ThemeMode = 'light' | 'dark';
 
@@ -30,11 +32,10 @@ describe('Prediction game deep-link responsive fallback', () => {
     });
   };
 
+  // Only the cells that catch a defect the others miss (docs/design-integrity-escape-analysis.md §25-2).
   const cases: Array<{ label: string; width: number; height: number; theme: ThemeMode }> = [
-    { label: 'mobile-light', width: 390, height: 844, theme: 'light' },
     { label: 'mobile-dark', width: 390, height: 844, theme: 'dark' },
     { label: 'desktop-light', width: 1440, height: 900, theme: 'light' },
-    { label: 'desktop-dark', width: 1440, height: 900, theme: 'dark' },
   ];
 
   cases.forEach(({ label, width, height, theme }) => {
@@ -75,6 +76,7 @@ describe('Prediction game deep-link responsive fallback', () => {
         expect(document.documentElement.scrollWidth).to.be.at.most(document.documentElement.clientWidth);
       });
       cy.screenshot(`prediction-deeplink-manual-data-${label}`, { capture: 'viewport' });
+      if (width < 768) assertReadableAtLargeText('main', `deeplink-${label}`);
     });
   });
 });
@@ -108,10 +110,9 @@ describe('Prediction index manual-data-required responsive acceptance', () => {
     });
   };
 
+  // Only the cells that catch a defect the others miss (docs/design-integrity-escape-analysis.md §25-2).
   const cases: Array<{ label: string; width: number; height: number; theme: ThemeMode }> = [
     { label: 'mobile-light', width: 390, height: 844, theme: 'light' },
-    { label: 'mobile-dark', width: 390, height: 844, theme: 'dark' },
-    { label: 'desktop-light', width: 1400, height: 900, theme: 'light' },
     { label: 'desktop-dark', width: 1400, height: 900, theme: 'dark' },
   ];
 
@@ -155,6 +156,7 @@ describe('Prediction index manual-data-required responsive acceptance', () => {
         expect(document.documentElement.scrollWidth).to.be.at.most(document.documentElement.clientWidth);
       });
       cy.screenshot(`prediction-index-manual-data-${label}`, { capture: 'viewport' });
+      if (width < 768) assertReadableAtLargeText('main', `index-${label}`);
     });
   });
 });

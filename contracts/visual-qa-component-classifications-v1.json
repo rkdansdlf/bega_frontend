@@ -73,6 +73,25 @@
       "exportName": "default"
     },
     {
+      "id": "src/components/prediction/PredictionStreakDefenseBanner.tsx#POWERUP_CTA_LABEL",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable object-literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=object-literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/prediction/PredictionStreakDefenseBanner.tsx#PredictionStreakDefenseBanner",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
       "id": "src/pages/AdminPage.tsx#AdminPage",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -1131,6 +1150,15 @@
     },
     {
       "id": "src/components/cheer/CheerComposerRuntime.tsx#LazyCheerWriteModal",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/cheer/CheerComposerRuntime.tsx#LazyCheerSafetyCheckBanner",
       "classification": "visual",
       "basis": "reviewed-react-wrapper",
       "reason": "The declaration is created with the React lazy component wrapper.",
@@ -7970,6 +7998,25 @@
       "exportName": "UsersAdminPanel"
     },
     {
+      "id": "src/components/admin/AdminReportAiTriageCard.tsx#AdminReportAiTriageCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/admin/AdminReportAiTriageCard.tsx#BADGE_CLASS_MAP",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable object-literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=object-literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/ads/AdSlot.tsx#AdSlot",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -8777,6 +8824,25 @@
       "testEvidence": "visual-qa icon gallery exact symbol coverage",
       "renderAccess": "module-export",
       "exportName": "CommentTrashIcon"
+    },
+    {
+      "id": "src/components/cheer/CheerSafetyCheckBanner.tsx#CheerSafetyCheckBanner",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/cheer/CheerSafetyCheckBanner.tsx#TONE_CLASS_MAP",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable object-literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=object-literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
     },
     {
       "id": "src/components/common/CoachMarkdown.tsx#CoachMarkdown",
