@@ -984,6 +984,7 @@ button.mypage-season-cell:focus-visible {
   margin: 4px 0 0;
   color: var(--mp-fg-muted);
   font-size: 13px;
+  word-break: keep-all;
 }
 
 .mypage-season-cta {
@@ -1641,6 +1642,7 @@ button.mypage-season-cell:focus-visible {
   padding: 28px;
   color: var(--mp-fg-soft);
   text-align: center;
+  word-break: keep-all;
   animation: mypage-season-fade 0.24s ease-out both;
 }
 
@@ -1856,6 +1858,7 @@ button.mypage-season-cell:focus-visible {
   padding: 10px 0;
   color: var(--mp-fg-soft);
   font-size: 13px;
+  word-break: keep-all;
 }
 
 .mypage-season-list-row:first-child {
@@ -1863,6 +1866,7 @@ button.mypage-season-cell:focus-visible {
 }
 
 .mypage-season-list-row b {
+  flex-shrink: 0;
   margin-left: auto;
   color: var(--mp-fg);
 }
@@ -2078,7 +2082,6 @@ button.mypage-season-cell:focus-visible {
   min-width: var(--touch-target-min);
   gap: 6px;
   min-height: var(--touch-target-min);
-  margin-bottom: -1px;
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
@@ -2565,6 +2568,7 @@ button.mypage-season-cell:focus-visible {
 
   .mypage-season-mate-top {
     flex-direction: column;
+    align-items: flex-start;
     gap: 8px;
   }
 

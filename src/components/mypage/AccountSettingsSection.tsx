@@ -291,7 +291,7 @@ export default function AccountSettingsSection({
                 {isProvidersUnknown ? (isProvidersLoading ? '확인 중' : '확인하지 못함') : isConnected ? '연동됨' : '연동되지 않음'}
               </p>
               {isConnected && connectedEmail && (
-                <p className="text-body text-muted-foreground truncate mt-1">{connectedEmail}</p>
+                <p className="text-body text-muted-foreground mt-1">{connectedEmail}</p>
               )}
               {isProvidersUnknown && <p className="text-body text-muted-foreground mt-1">연동 정보를 확인해 주세요.</p>}
               {!isConnected && !isProvidersUnknown && (

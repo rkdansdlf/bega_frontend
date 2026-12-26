@@ -115,7 +115,7 @@ describe('Offseason list synthetic guest state matrix', () => {
                                         // One glyph per line is never an intended wrap, however narrow the line: it is a
                                         // box squeezed below one word (the desktop "TRADE" badge at 200% text).
                                         if (lineTops.length > 1 && lineTops.length === word.length) issues.push(`${state}: word stacked one glyph per line ${text} (${Math.round(line)}px line)`);
-                                        else if (lineTops.length > 1 && wordWidth <= line + 0.5) issues.push(`${state}: word split across lines ${text} (${Math.round(wordWidth)}px word, ${Math.round(line)}px line)`);
+                                        else if (lineTops.length > 1 && wordWidth <= line + 0.5) issues.push(`${state}: word split across lines ${text} (${Math.round(wordWidth)}px word, ${Math.round(line)}px line, ${parent.clientWidth}px box in ${parent.parentElement?.clientWidth}px)`);
                                     }
                                     word = [];
                                 }

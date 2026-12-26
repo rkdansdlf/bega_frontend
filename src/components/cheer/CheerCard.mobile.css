@@ -2,7 +2,7 @@
   .cheer-card-mobile {
     min-width: 0;
     max-width: 100%;
-    padding-inline: theme(spacing[3]);
+    padding-inline: min(theme(spacing[3]), 4vw);
   }
 
   .cheer-card-mobile-layout {
@@ -63,6 +63,14 @@
   .mypage-season-cheer-list {
     grid-template-columns: minmax(0, 1fr);
     min-width: 0;
+  }
+
+  /* 글마다 상자가 있으니 좁은 화면에서는 바깥 상자를 겹치지 않는다. */
+  .mypage-season-panel:has(> .mypage-season-cheer-list) {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
   }
 }
 

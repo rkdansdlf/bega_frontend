@@ -339,7 +339,7 @@ export default function NotificationPanel({
   const groupedNotifications = groupNotifications(filteredNotifications);
 
   return (
-    <div data-testid="notification-panel" className="min-w-0">
+    <div data-testid="notification-panel" className="min-w-0 break-keep [overflow-wrap:break-word]">
       {browserPermission === 'default' && (
         <div className="flex flex-col gap-3 border-b border-border bg-muted/40 px-[12px] py-[8px] text-body sm:flex-row sm:items-center sm:justify-between">
           <p className="min-w-0 break-words text-foreground">
@@ -454,7 +454,7 @@ export default function NotificationPanel({
                         onClick={() => handleNotificationClick(notification)}
                         className="block min-h-[96px] w-full min-w-0 px-[12px] py-[12px] pr-[52px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
                       >
-                        <span className="flex min-w-0 gap-3">
+                        <span className="flex min-w-0 flex-wrap gap-3">
                           <span className="mt-0.5 flex-shrink-0">
                             <span className={`flex h-10 w-10 items-center justify-center rounded-full shadow-sm ${notification.isRead
                               ? 'bg-gray-100 dark:bg-secondary'
@@ -465,16 +465,16 @@ export default function NotificationPanel({
                             </span>
                           </span>
 
-                          <span className="min-w-0 flex-1">
+                          <span className="min-w-0 flex-1 basis-[7rem]">
                             <span className="mb-1 flex min-w-0 flex-col gap-0.5">
-                              <span className="min-w-0 break-words [overflow-wrap:anywhere] text-body font-bold text-gray-900 dark:text-white">
+                              <span className="min-w-0 text-[length:min(var(--font-body-size),7vw)] font-bold text-gray-900 dark:text-white">
                                 {notification.title}
                               </span>
-                              <span className="min-w-0 break-words text-body text-gray-500 dark:text-gray-300">
+                              <span className="min-w-0 text-[length:min(var(--font-body-size),7vw)] text-gray-500 dark:text-gray-300">
                                 {formatTime(notification.createdAt)}
                               </span>
                             </span>
-                            <span className="line-clamp-3 break-words [overflow-wrap:anywhere] text-body leading-relaxed text-gray-600 dark:text-gray-200">
+                            <span className="line-clamp-3 text-[length:min(var(--font-body-size),7vw)] leading-relaxed text-gray-600 dark:text-gray-200">
                               {renderMessageWithBold(notification.message)}
                             </span>
                           </span>

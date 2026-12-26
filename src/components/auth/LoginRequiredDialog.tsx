@@ -69,7 +69,7 @@ export const LoginRequiredDialog = ({
         </>
       }
     >
-      <p className="text-base text-muted-foreground">
+      <p className="break-keep text-base text-muted-foreground [overflow-wrap:anywhere]">
         로그인이 필요한 서비스입니다.
         <br />
         로그인 페이지로 이동하시겠습니까?
