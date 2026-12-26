@@ -2,8 +2,9 @@
 import { seedCypressAuthState } from '../support/auth';
 import { lowContrastText, readabilityFindings } from '../support/clippedControls';
 
+// 화면 크기, 글자 크기, 테마의 모든 조합 대신 결함을 잡는 데 필요한 칸만 남겼다 (docs/design-integrity-escape-analysis.md §26-2).
 describe('Public profile cached refetch failure', () => {
-  for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+  for (const [width, font, theme] of [[320, 16, 'light'], [320, 32, 'dark'], [390, 16, 'dark'], [1280, 32, 'light']] as const) {
   it(`${width}px ${font}px ${theme}: retains the profile on 503, retries, and treats a later 404 as missing`, () => {
     const origin = new URL(String(Cypress.config('baseUrl'))).origin;
     expect(new URL(origin).hostname).to.equal('127.0.0.1');

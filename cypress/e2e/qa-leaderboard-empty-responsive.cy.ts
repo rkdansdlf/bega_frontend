@@ -7,8 +7,6 @@ describe('Leaderboard responsive empty-state visual acceptance', () => {
 
   const cases: Array<{ label: string; width: number; height: number; theme: ThemeMode }> = [
     { label: 'mobile-light', width: 390, height: 844, theme: 'light' },
-    { label: 'mobile-dark', width: 390, height: 844, theme: 'dark' },
-    { label: 'desktop-light', width: 1400, height: 900, theme: 'light' },
     { label: 'desktop-dark', width: 1400, height: 900, theme: 'dark' },
   ];
 

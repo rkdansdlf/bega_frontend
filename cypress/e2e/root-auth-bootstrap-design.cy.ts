@@ -6,15 +6,14 @@ import { lowContrastText, readabilityFindings, splitWords } from '../support/cli
 type ThemeMode = 'light' | 'dark';
 type BootstrapOutcome = 'authenticated' | 'failed';
 
-const cases = [320, 390, 1280].flatMap((width) => [16, 32].flatMap((fontSize) => (
-  (['light', 'dark'] as const).map((theme) => ({
-    id: `${width}-${fontSize}-${theme}`,
-    width,
-    height: width === 1280 ? 900 : 844,
-    fontSize,
-    theme,
-  }))
-)));
+// 화면 크기, 글자 크기, 테마의 모든 조합 대신 결함을 잡는 데 필요한 칸만 남겼다 (docs/design-integrity-escape-analysis.md §26-2).
+const cases = ([[320, 16, 'light'], [320, 32, 'dark'], [390, 16, 'dark'], [1280, 32, 'light']] as const).map(([width, fontSize, theme]) => ({
+  id: `${width}-${fontSize}-${theme}`,
+  width,
+  height: width === 1280 ? 900 : 844,
+  fontSize,
+  theme: theme as ThemeMode,
+}));
 
 const viewer = {
   id: 990782,

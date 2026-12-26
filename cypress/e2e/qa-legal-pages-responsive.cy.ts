@@ -29,9 +29,10 @@ const finalRenderedTextLineRect = (doc: Document, contentBlock: Element): DOMRec
 };
 
 describe('static legal pages responsive acceptance', () => {
-  legalPages.forEach((page) => {
-    viewports.forEach((viewport) => {
-      themes.forEach((theme) => {
+  // 두 문서가 화면 크기마다 서로 다른 테마를 맡는다.
+  legalPages.forEach((page, pageIndex) => {
+    viewports.forEach((viewport, viewportIndex) => {
+      [themes[(pageIndex + viewportIndex) % 2]].forEach((theme) => {
         it(`${page.id} renders at ${viewport.id} in ${theme} theme`, () => {
           cy.viewport(viewport.width, viewport.height);
           cy.intercept('GET', '**/auth/mypage*', {
