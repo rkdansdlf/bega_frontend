@@ -85,6 +85,8 @@
 .auth-back-link,
 .auth-error-text,
 .auth-description,
+.auth-note,
+.auth-helper-text,
 .auth-status-panel {
   word-break: keep-all;
 }
@@ -158,11 +160,18 @@
 /* 상태는 테두리와 글자색으로만 구분하고 바탕은 입력칸과 같은 중립색을 쓴다. */
 .auth-status-panel {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-16);
   border-radius: var(--radius-base);
   border: 1px solid transparent;
   background: hsl(var(--surface-subtle));
   padding: 1rem clamp(12px, 4vw, 18px);
+}
+
+/* 글자를 키워 아이콘 옆 자리가 한 낱말보다 좁아지면 글을 아이콘 아래로 내린다. */
+.auth-status-panel > :not(svg) {
+  min-width: 0;
+  flex: 1 1 8rem;
 }
 
 .auth-status-panel-default {
