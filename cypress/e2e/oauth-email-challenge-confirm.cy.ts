@@ -119,6 +119,8 @@ describe('OAuth email challenge confirmation', () => {
       cy.location('search').should('eq', '?continue=%2Flogin');
       cy.get('[data-testid="oauth-email-confirm-return-login"]').click();
       cy.location('pathname').should('eq', '/login');
+      // 떠난 뒤에 늦게 나가는 요청도 세려면 로그인 화면이 다 그려질 때까지 기다린다.
+      cy.get('input[type=\"password\"]').should('be.visible');
       cy.then(() => expect(requests).to.eq(1));
     });
   }
@@ -138,6 +140,8 @@ describe('OAuth email challenge confirmation', () => {
     cy.get('[data-testid="oauth-email-confirm-retry"]').should('be.visible');
     cy.get('[data-testid="oauth-email-confirm-return-login"]').click();
     cy.location('pathname').should('eq', '/login');
+    // 떠난 뒤에 늦게 나가는 요청도 세려면 로그인 화면이 다 그려질 때까지 기다린다.
+    cy.get('input[type=\"password\"]').should('be.visible');
     cy.then(() => expect(requests).to.eq(1));
   });
 });
