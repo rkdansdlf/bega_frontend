@@ -5,6 +5,8 @@ import {
   PREDICTION_SURFACE_CARD_CLASS,
 } from '../prediction/predictionUiTokens';
 import type { SavedPredictionResponse } from '../../types/ranking';
+import { formatRankDiffBadge } from '../../utils/rankingAccuracy';
+import RankingPredictionAccuracyCard from './RankingPredictionAccuracyCard';
 import { RankingCheckIcon } from './RankingPredictionIcons';
 
 interface RankingPredictionResultPanelProps {
@@ -32,10 +34,14 @@ export default function RankingPredictionResultPanel({ result }: RankingPredicti
         </span>
       </div>
 
+      <RankingPredictionAccuracyCard result={result} />
+
       <div className="grid gap-2 sm:grid-cols-2">
         {teamDetails.map((detail, index) => {
           const predictedRank = index + 1;
           const isExactMatch = detail.currentRank === predictedRank;
+          const rankDiff = detail.currentRank != null ? predictedRank - detail.currentRank : null;
+          const rankDiffBadge = formatRankDiffBadge(rankDiff);
 
           return (
             <div
@@ -62,9 +68,23 @@ export default function RankingPredictionResultPanel({ result }: RankingPredicti
                   aria-label="정확히 적중"
                 />
               ) : (
-                <span className="flex-shrink-0 text-body font-semibold text-slate-400 dark:text-white/60">
-                  실제 {detail.currentRank ?? '-'}위
-                </span>
+                <div className="flex flex-shrink-0 items-center gap-1.5">
+                  {rankDiffBadge && (
+                    <span
+                      data-testid={`ranking-result-diff-${detail.teamId}`}
+                      className={`rounded-full px-1.5 py-0.5 text-11 font-bold tabular-nums ${
+                        (rankDiff ?? 0) > 0
+                          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+                          : 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'
+                      }`}
+                    >
+                      {rankDiffBadge}
+                    </span>
+                  )}
+                  <span className="text-body font-semibold text-slate-400 dark:text-white/60">
+                    실제 {detail.currentRank ?? '-'}위
+                  </span>
+                </div>
               )}
             </div>
           );
