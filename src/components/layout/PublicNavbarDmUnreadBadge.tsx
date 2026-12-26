@@ -14,17 +14,17 @@ function PublicNavbarDmUnreadBadgeContent({
   unreadCountOverride,
 }: PublicNavbarDmUnreadBadgeProps) {
   const viewerScope = useViewerQueryScope();
-  const { data: dmRoomsData } = useQuery({
-    queryKey: PRIVATE_QUERY_KEYS.dmInbox(viewerScope),
+  const { data: dmUnreadSummary } = useQuery({
+    queryKey: [...PRIVATE_QUERY_KEYS.dmInbox(viewerScope), 'unread-summary'],
     queryFn: async () => {
-      const { fetchMyDmRooms } = await import('../../api/dm');
-      return fetchMyDmRooms();
+      const { fetchDmUnreadSummary } = await import('../../api/dmUnreadSummary');
+      return fetchDmUnreadSummary();
     },
     enabled: unreadCountOverride === undefined && stateOverride === undefined,
     staleTime: 30_000,
   });
   const unreadCountCandidate = unreadCountOverride
-    ?? dmRoomsData?.filter((room) => room.hasUnread).length
+    ?? dmUnreadSummary?.unreadRoomCount
     ?? 0;
   const dmUnreadCount = Number.isFinite(unreadCountCandidate)
     ? Math.max(0, Math.trunc(unreadCountCandidate))
