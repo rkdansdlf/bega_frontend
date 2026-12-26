@@ -977,7 +977,7 @@ export const cheerStateAdapters: Record<string, ComponentStateAdapter> = {
         testId: 'visual-qa-cheer-battle-recap-interaction',
       }),
       captureSelector: '[data-testid="cheer-battle-recap-card"]',
-      surfaceClassName: 'block min-h-0 w-full max-w-[720px] overflow-visible bg-background p-0 shadow-none',
+      surfaceClassName: 'block min-h-0 w-full max-w-2xl overflow-visible bg-background p-0 shadow-none',
       theme,
     };
   },

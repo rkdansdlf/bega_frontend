@@ -41,7 +41,7 @@ export default function CheerBattleRecapCard({
     };
   }, [initialRecap]);
 
-  if (!recap || recap.games.length === 0) {
+  if (!recap || !Array.isArray(recap.games) || recap.games.length === 0) {
     return null;
   }
 
@@ -103,7 +103,7 @@ export default function CheerBattleRecapCard({
                     ? ` (${game.awayScore}:${game.homeScore})`
                     : ''}
                 </span>
-                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">
+                <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-11 font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">
                   {winnerLabel}
                 </span>
               </div>
@@ -115,7 +115,7 @@ export default function CheerBattleRecapCard({
                 />
               </div>
 
-              <div className="mt-1.5 flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-300">
+              <div className="mt-1.5 flex items-center justify-between text-11 font-semibold text-slate-500 dark:text-slate-300">
                 <span>{game.awayTeam} {game.awayVoteRate}% ({game.awayVotes.toLocaleString()})</span>
                 <span>{game.homeTeam} {game.homeVoteRate}% ({game.homeVotes.toLocaleString()})</span>
               </div>
@@ -125,7 +125,7 @@ export default function CheerBattleRecapCard({
                   type="button"
                   data-testid="cheer-battle-recap-share"
                   onClick={() => handleCopyShare(game)}
-                  className="min-h-8 rounded-lg bg-slate-900 px-2.5 py-1 text-[11px] font-bold text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
+                  className="min-h-8 rounded-lg bg-slate-900 px-2.5 py-1 text-11 font-bold text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
                 >
                   리캡 문구 복사
                 </button>
