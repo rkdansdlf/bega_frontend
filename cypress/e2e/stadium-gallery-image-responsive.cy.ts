@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-export {};
+import { lowContrastText, readabilityFindings } from '../support/clippedControls';
 
 // Local fictional photo fixtures; JAMSIL/block-101 only selects existing internal UI geometry.
 describe('Stadium gallery synthetic image states', () => {
@@ -148,6 +148,16 @@ describe('Stadium gallery synthetic image states', () => {
                         cy.screenshot(`stadium-gallery-${id}-${state}`, { capture: 'viewport' });
                         cy.then(persist);
                     };
+                    // 사진이 놓인 구역 상세(휴대폰 하단 시트, 데스크톱 옆 패널)도 읽을 수 있어야 한다. 영문 자료 상태 코드는 한 낱말이라 끊겨도 된다.
+                    cy.get(gallery).closest('.seatmap-block-detail').should(($detail) => {
+                        const detail = $detail[0];
+                        expect([...readabilityFindings(detail), ...lowContrastText(detail)].filter((item) => !item.includes('MANUAL_BASEBALL_DATA_REQUIRED')), 'block detail').to.deep.equal([]);
+                        expect(detail.scrollWidth, 'block detail width').to.be.at.most(detail.clientWidth + 1);
+                        const button = Array.from(detail.querySelectorAll('[aria-label="닫기"]')).find((item) => item.getBoundingClientRect().width > 0)!;
+                        const { left, right } = button.getBoundingClientRect();
+                        expect(left, 'close button').to.be.at.least(0);
+                        expect(right, 'close button').to.be.at.most(width);
+                    });
                     measure(photo(0), 'loaded-thumbnail');
                     measure(photo(1), 'failed-thumbnail', true);
                     cy.get(photo(0)).focus(); cy.press(Cypress.Keyboard.Keys.SPACE);
@@ -187,6 +197,7 @@ describe('Stadium gallery synthetic image states', () => {
                         observations.push({ state: 'failed-lightbox', fallback });
                         if (!fallback) findings.push('failed-lightbox: no explicit failure/fallback presentation');
                     });
+                    cy.get(box).should(($box) => expect([...readabilityFindings($box[0]), ...lowContrastText($box[0])], 'lightbox').to.deep.equal([]));
                     measure(close, 'failed-lightbox-close');
                     closeAfterMeasurement('failed-lightbox-close');
                     cy.document().then((doc) => {

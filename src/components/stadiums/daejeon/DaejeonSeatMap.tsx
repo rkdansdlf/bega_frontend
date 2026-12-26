@@ -130,11 +130,11 @@ function ZoomControls({
   onFullscreen?: () => void;
   mode: 'light' | 'dark';
 }) {
-  const buttonClass = 'flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:text-white dark:hover:bg-slate-800 sm:h-8 sm:w-8';
+  const buttonClass = 'flex h-11 w-11 max-h-[14vw] max-w-[14vw] cursor-pointer items-center justify-center rounded-lg border text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:text-white dark:hover:bg-slate-800 sm:h-8 sm:w-8';
   const borderColor = mode === 'dark' ? '#334155' : '#e2e8f0';
 
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex flex-wrap items-center justify-end gap-1.5">
       <button
         type="button"
         data-testid="daejeon-seatmap-zoom-in"
@@ -152,7 +152,7 @@ function ZoomControls({
         aria-label="초기화"
         onClick={onReset}
         disabled={!canReset}
-        className="h-11 min-w-14 cursor-pointer rounded-lg border px-2 text-11 font-black text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:text-white dark:hover:bg-slate-800 sm:h-8"
+        className="h-11 max-h-[14vw] min-w-[min(3.5rem,17.5vw)] cursor-pointer rounded-lg border px-2 text-11 font-black text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:text-white dark:hover:bg-slate-800 sm:h-8"
         style={{ borderColor }}
       >
         {zoom.toFixed(2)}x
@@ -491,8 +491,8 @@ function DaejeonExtraMeta({ section, accent }: { section: DaejeonBlock; accent: 
   const parentGroup = findDaejeonParentBlockGroup(section.parentId);
 
   return (
-    <div data-testid="daejeon-seatmap-extra-meta" className="border-t border-slate-100 px-5 py-4 dark:border-slate-800">
-      <div className="grid grid-cols-2 gap-2.5">
+    <div data-testid="daejeon-seatmap-extra-meta" className="border-t border-slate-100 seatmap-detail-section py-4 dark:border-slate-800">
+      <div className="seatmap-info-grid grid grid-cols-2 gap-2.5">
         <InfoTile label="공식 섹션" value={section.officialSectionName} />
         <InfoTile label="정확 블록" value={section.blockCode} />
         <InfoTile label="부모 구역" value={parentGroup?.block ?? section.parentBlock} />

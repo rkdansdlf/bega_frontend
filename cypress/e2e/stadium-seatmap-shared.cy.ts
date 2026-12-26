@@ -40,7 +40,7 @@ describe('Stadium SeatMap — Zoom Controls', () => {
       .then((zoom) => expect(parseFloat(zoom!)).to.be.greaterThan(1.0));
   });
 
-  it('대구 zoom-in 3회 연속 클릭해도 MAX_ZOOM(3.00)을 초과하지 않는다', () => {
+  it('대구 zoom-in을 계속 누르면 MAX_ZOOM(3.00)에서 멈춘다', () => {
     interceptGuestSession();
     interceptBaseApis();
     cy.visit('/stadium');
@@ -48,15 +48,13 @@ describe('Stadium SeatMap — Zoom Controls', () => {
     cy.wait('@getJamsilPlaces');
     cy.get('#stadium-guide-select').select('DAEGU');
     cy.wait('@getDaeguPlaces');
-    const zoomIn = () =>
-      cy.get('[data-testid="daegu-seatmap-zoom-in"]', { timeout: 10000 }).filter(':visible').first();
-    zoomIn().click();
-    zoomIn().click();
-    zoomIn().click();
-    cy.get('[data-testid="daegu-seatmap-transform-layer"]')
-      .filter(':visible').first()
-      .invoke('attr', 'data-zoom')
-      .then((zoom) => expect(parseFloat(zoom!)).to.be.at.most(3.0));
+    // 한 번에 0.25씩 커지므로 여덟 번 눌러야 끝에 닿는다.
+    for (let click = 1; click <= 8; click += 1) {
+      cy.get('[data-testid="daegu-seatmap-zoom-in"]', { timeout: 10000 }).filter(':visible').first().click();
+      cy.get('[data-testid="daegu-seatmap-transform-layer"]').filter(':visible').first()
+        .should('have.attr', 'data-zoom', (1 + click * 0.25).toFixed(2));
+    }
+    cy.get('[data-testid="daegu-seatmap-zoom-in"]').filter(':visible').first().should('be.disabled');
   });
 
   it('대구 zoom-in 후 zoom-reset 클릭하면 data-zoom이 1.00으로 돌아간다', () => {

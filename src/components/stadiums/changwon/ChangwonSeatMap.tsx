@@ -114,11 +114,11 @@ function ZoomControls({
   onFullscreen: () => void;
   mode: 'light' | 'dark';
 }) {
-  const buttonClass = 'flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:text-white dark:hover:bg-slate-800 sm:h-8 sm:w-8';
+  const buttonClass = 'flex h-11 w-11 max-h-[14vw] max-w-[14vw] cursor-pointer items-center justify-center rounded-lg border text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:text-white dark:hover:bg-slate-800 sm:h-8 sm:w-8';
   const borderColor = mode === 'dark' ? '#334155' : '#e2e8f0';
 
   return (
-    <div className="flex items-center gap-1.5">
+    <div className="flex flex-wrap items-center justify-end gap-1.5">
       <button
         type="button"
         data-testid="changwon-seatmap-zoom-in"
@@ -136,7 +136,7 @@ function ZoomControls({
         aria-label="초기화"
         onClick={onReset}
         disabled={zoom === 1}
-        className="h-11 min-w-14 cursor-pointer rounded-lg border px-2 text-11 font-black text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:text-white dark:hover:bg-slate-800 sm:h-8"
+        className="h-11 max-h-[14vw] min-w-[min(3.5rem,17.5vw)] cursor-pointer rounded-lg border px-2 text-11 font-black text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:text-white dark:hover:bg-slate-800 sm:h-8"
         style={{ borderColor }}
       >
         {zoom.toFixed(2)}x
@@ -510,7 +510,7 @@ export default function ChangwonSeatMap({ stateOverride }: ChangwonSeatMapProps 
     showToast('시야 사진이 검수 대기열에 등록되었습니다.');
   }, [showToast]);
 
-  const mapSvg = (
+  const renderMapSvg = (showZoomControls: boolean) => (
     <ChangwonSeatMapSvg
       mode={mode}
       selected={selected}
@@ -528,6 +528,7 @@ export default function ChangwonSeatMap({ stateOverride }: ChangwonSeatMapProps 
       minZoom={MIN_ZOOM}
       maxZoom={MAX_ZOOM}
       zoomStep={ZOOM_STEP}
+      showZoomControls={showZoomControls}
     />
   );
 
@@ -578,7 +579,8 @@ export default function ChangwonSeatMap({ stateOverride }: ChangwonSeatMapProps 
 
   const mapContent = (
     <div className="relative">
-      {mapSvg}
+      {/* 지도 위에는 초기화까지 있는 ZoomControls 를 따로 얹는다. */}
+      {renderMapSvg(!hasOfficialBlocks)}
       {hasOfficialBlocks && (
         <div className="absolute right-3 top-3 z-20 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-sm dark:border-slate-700 dark:bg-slate-900/95">
           <ZoomControls
@@ -683,7 +685,7 @@ export default function ChangwonSeatMap({ stateOverride }: ChangwonSeatMapProps 
         fullscreenMapContent={(
           <div className="w-full">
             <div className="relative">
-              {mapSvg}
+              {renderMapSvg(true)}
             </div>
           </div>
         )}

@@ -104,17 +104,17 @@ export function SeatMapTemplateShell({
       }}
     >
       <div
-        className="flex min-w-0 justify-between items-center gap-2 mb-2.5 px-1 text-sm font-black text-slate-800 dark:text-white"
+        className="flex min-w-0 justify-between flex-wrap items-center gap-x-2 gap-y-1 mb-2.5 px-1 text-[length:min(0.875rem,6.5vw)] font-black text-slate-800 dark:text-white"
         style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.text : undefined }}
       >
         <span
-          className="min-w-0 flex-1 line-clamp-3 break-words [overflow-wrap:anywhere]"
+          className="min-w-0 flex-auto line-clamp-3 break-words [overflow-wrap:anywhere]"
           title={title}
         >
           {title}
         </span>
         <span
-          className="min-w-0 max-w-[50%] line-clamp-3 break-words text-right [overflow-wrap:anywhere] text-11 font-semibold"
+          className="min-w-0 max-w-full line-clamp-3 break-words text-right [overflow-wrap:anywhere] text-11 font-semibold"
           style={{ color: subtitleColor }}
           title={subtitle}
         >

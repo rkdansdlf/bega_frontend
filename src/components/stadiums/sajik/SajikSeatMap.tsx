@@ -99,7 +99,7 @@ export function SajikFirstVisitGuide({
       data-testid="sajik-first-visit-guide"
       className="mb-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-4"
     >
-      <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-3 flex flex-col gap-2">
         <div>
           <h3 className="text-sm font-black text-slate-900 dark:text-white">처음 사직 가이드</h3>
           <div className="mt-1 text-11 font-bold text-slate-500 dark:text-white">
@@ -113,7 +113,7 @@ export function SajikFirstVisitGuide({
             value={query}
             onChange={(event) => onQueryChange(event.target.value)}
             placeholder="블록/좌석 검색"
-            className="h-11 min-w-0 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400 focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:border-slate-500 sm:h-9 sm:w-56"
+            className="h-11 min-w-0 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400 focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:border-slate-500 sm:h-9"
           />
         </div>
       </div>

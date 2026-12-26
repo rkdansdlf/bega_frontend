@@ -135,7 +135,7 @@ export default function SeatViewGallery({
           </p>
           <p className="mt-0.5 text-body text-gray-500 dark:text-white">
             직관 후 다이어리에 사진을 올리면{' '}
-            <span className="font-bold text-primary">+50 포인트</span>를 받아요!
+            <span className="font-bold text-primary dark:text-white">+50 포인트</span>를 받아요!
           </p>
         </div>
         <Button asChild size="sm" variant="outline" className="h-auto max-w-full whitespace-normal rounded-2xl !px-[min(0.75rem,2vw)] text-[length:min(var(--font-body-size),7vw)] min-h-11 sm:min-h-9">

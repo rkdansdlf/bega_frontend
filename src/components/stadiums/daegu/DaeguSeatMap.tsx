@@ -319,8 +319,8 @@ function DaeguExtraMeta({ section, accent }: { section: DaeguCanonicalBlock; acc
   const officialBlocks = section.officialBlocks.length > 0 ? section.officialBlocks.join(', ') : '-';
 
   return (
-    <div data-testid="daegu-seatmap-extra-meta" className="border-t border-slate-100 px-5 py-4 dark:border-slate-800">
-      <div className="grid grid-cols-2 gap-2.5">
+    <div data-testid="daegu-seatmap-extra-meta" className="border-t border-slate-100 seatmap-detail-section py-4 dark:border-slate-800">
+      <div className="seatmap-info-grid grid grid-cols-2 gap-2.5">
         <InfoTile label="canonical block key" value={section.canonicalBlockKey} />
         <InfoTile label="정확 블록" value={section.block} />
         <InfoTile label="공식 블록" value={officialBlocks} />

@@ -110,7 +110,7 @@ function IncheonCompareAction({
   const disabled = !isCompared && !canAdd;
 
   return (
-    <div className="border-t border-slate-100 px-5 py-4 dark:border-slate-800">
+    <div className="border-t border-slate-100 seatmap-detail-section py-4 dark:border-slate-800">
       <button
         type="button"
         data-testid={isCompared ? 'incheon-compare-remove' : 'incheon-compare-add'}
@@ -174,7 +174,7 @@ export function IncheonOperatorVisitGuidePanel({
   return (
     <section
       data-testid="incheon-operator-visit-guide"
-      className="border-t border-slate-100 px-5 py-4 dark:border-slate-800"
+      className="border-t border-slate-100 seatmap-detail-section py-4 dark:border-slate-800"
     >
       <div className="mb-3 flex flex-col gap-2">
         <div>
@@ -185,7 +185,7 @@ export function IncheonOperatorVisitGuidePanel({
         </div>
         <span
           data-testid="incheon-operator-data-status"
-          className="inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-10 font-black break-all"
+          className="inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-1 text-10 font-black"
           style={{
             borderColor: isOperatorProvided ? `${accent}66` : '#cbd5e1',
             background: isOperatorProvided ? `${accent}14` : '#f8fafc',
@@ -197,7 +197,7 @@ export function IncheonOperatorVisitGuidePanel({
         </span>
       </div>
 
-      <div className="grid gap-2">
+      <div className="grid grid-cols-1 gap-2">
         <IncheonOperatorGuideRow
           testId="incheon-operator-row-entrance"
           label="권장 출입구"
@@ -256,7 +256,7 @@ function IncheonCompareTray({
       className="mb-3 rounded-2xl border bg-white p-3 shadow-sm dark:bg-slate-900"
       style={{ borderColor }}
     >
-      <div className="mb-3 flex items-center justify-between gap-3">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-black text-slate-900 dark:text-white">후보 비교</h3>
           <p className="mt-0.5 text-11 font-bold text-slate-500 dark:text-white">
@@ -268,7 +268,7 @@ function IncheonCompareTray({
           data-testid="incheon-compare-clear"
           onClick={onClear}
           disabled={comparisonBlocks.length === 0}
-          className="flex min-h-11 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-11 font-black text-slate-500 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:text-white dark:hover:bg-slate-800 sm:min-h-0"
+          className="flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 text-11 font-black text-slate-500 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40 dark:text-white dark:hover:bg-slate-800 sm:min-h-0"
           style={{ borderColor }}
         >
           <Trash2 className="h-3.5 w-3.5" />
@@ -379,7 +379,7 @@ function IncheonCompareTray({
                   className="min-w-[150px] rounded-xl border px-2.5 py-2"
                   style={{ borderColor, background: mode === 'dark' ? '#000000' : '#f8fafc' }}
                 >
-                  <div className="truncate text-xs font-black text-slate-900 dark:text-white">{block.block} {block.name}</div>
+                  <div className="text-xs font-black text-slate-900 dark:text-white">{block.block} {block.name}</div>
                   <div className="mt-2 grid grid-cols-2 gap-1">
                     <button
                       type="button"
@@ -436,7 +436,7 @@ function IncheonFirstVisitGuide({
       data-testid="incheon-first-visit-guide"
       className="mb-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-4"
     >
-      <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mb-3 flex flex-col gap-2">
         <div>
           <h3 className="text-sm font-black text-slate-900 dark:text-white">처음 인천 가이드</h3>
           <div className="mt-1 text-11 font-bold text-slate-500 dark:text-white">
@@ -450,7 +450,7 @@ function IncheonFirstVisitGuide({
             value={query}
             onChange={(event) => onQueryChange(event.target.value)}
             placeholder="블록/좌석 검색"
-            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400 focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:border-slate-500 sm:h-9 sm:w-56"
+            className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-semibold text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400 focus:bg-white dark:border-slate-700 dark:bg-slate-950 dark:text-white dark:focus:border-slate-500 sm:h-9"
           />
         </div>
       </div>
@@ -533,11 +533,11 @@ function ZoomControls({
   onFullscreen?: () => void;
   mode: 'light' | 'dark';
 }) {
-  const buttonClass = 'flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:text-white dark:hover:bg-slate-800 sm:h-8 sm:w-8';
+  const buttonClass = 'flex h-11 w-11 max-h-[14vw] max-w-[14vw] cursor-pointer items-center justify-center rounded-lg border text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:text-white dark:hover:bg-slate-800 sm:h-8 sm:w-8';
   const borderColor = mode === 'dark' ? '#334155' : '#e2e8f0';
 
   return (
-    <div className="flex shrink-0 items-center gap-1.5">
+    <div className="flex flex-wrap items-center justify-end gap-1.5">
       <button
         type="button"
         data-testid="incheon-seatmap-zoom-in"
@@ -555,7 +555,7 @@ function ZoomControls({
         aria-label="인천 좌석도 초기화"
         onClick={onReset}
         disabled={zoom === MIN_ZOOM}
-        className="h-11 min-w-14 cursor-pointer rounded-lg border px-2 text-11 font-black text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:text-white dark:hover:bg-slate-800 sm:h-8"
+        className="h-11 max-h-[14vw] min-w-[min(3.5rem,17.5vw)] cursor-pointer rounded-lg border px-2 text-11 font-black text-slate-600 transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40 dark:text-white dark:hover:bg-slate-800 sm:h-8"
         style={{ borderColor }}
       >
         {zoom.toFixed(2)}x
