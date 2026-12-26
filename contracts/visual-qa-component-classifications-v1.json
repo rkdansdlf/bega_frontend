@@ -5444,24 +5444,6 @@
       "exportName": "NotificationUserPlusIcon"
     },
     {
-      "id": "src/components/mypage/NotificationPanel.tsx#CHEER_NOTIFICATION_TYPES",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable array-literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=array-literal",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
-      "id": "src/components/mypage/NotificationPanel.tsx#MATE_NOTIFICATION_TYPES",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable array-literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=array-literal",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
       "id": "src/components/mypage/NotificationPanel.tsx#NotificationPanel",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
