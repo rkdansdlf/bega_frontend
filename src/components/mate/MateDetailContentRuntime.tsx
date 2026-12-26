@@ -20,6 +20,8 @@ import {
 import type { Application, CancelReasonType, Party } from '../../types/mate';
 import { useCurrentTime } from '../../hooks/useCurrentTime';
 import { getRefundPolicyMessage } from '../../utils/paymentStatus';
+import { hasApplicationPayment } from '../../utils/mateSettlementTimeline';
+import MatePaymentSettlementTimeline from './MatePaymentSettlementTimeline';
 import { getDayDifference } from '../../utils/currentDate';
 import { isMateGameSoon } from '../../utils/mateDateLabels';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
@@ -284,21 +286,23 @@ export default function MateDetailContentRuntime({
     }
   };
 
+  const paidApplication = hasApplicationPayment(myApplication) ? myApplication : null;
+
   const cancelReasonOptions = [
     {
       value: 'BUYER_CHANGED_MIND' as const,
       label: '단순변심(구매자)',
-      description: '직거래 신청 취소(플랫폼 결제/환불 없음)',
+      description: paidApplication ? '결제한 신청 취소' : '직거래 신청 취소(플랫폼 결제/환불 없음)',
     },
     {
       value: 'SELLER_CHANGED_MIND' as const,
       label: '단순변심(판매자)',
-      description: '직거래 신청 취소(플랫폼 결제/환불 없음)',
+      description: paidApplication ? '결제한 신청 취소' : '직거래 신청 취소(플랫폼 결제/환불 없음)',
     },
     {
       value: 'OTHER' as const,
       label: '기타 사유',
-      description: '사유 확인 후 신청 취소(플랫폼 결제/환불 없음)',
+      description: paidApplication ? '사유 확인 후 신청 취소' : '사유 확인 후 신청 취소(플랫폼 결제/환불 없음)',
     },
   ];
 
@@ -472,6 +476,9 @@ export default function MateDetailContentRuntime({
             favorited={Boolean(party.favorited)}
             onToggleFavorite={handleToggleFavorite}
           />
+          {paidApplication ? (
+            <MatePaymentSettlementTimeline application={paidApplication} partyStatus={party.status} />
+          ) : null}
           <Suspense fallback={null}>
             <LazyMateDetailInfoSections
               party={party}
@@ -559,6 +566,7 @@ export default function MateDetailContentRuntime({
               setSalePriceError('');
             }}
             visualQaStateOverride={visualQaStateOverride?.actionDialogs}
+            applicationId={paidApplication?.id ?? null}
           />
         </Suspense>
       ) : null}
