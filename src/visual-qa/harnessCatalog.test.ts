@@ -1098,7 +1098,7 @@ test('automatic component probes include every module-export visual candidate wi
 });
 
 test('registered component states expand to executable adapter-backed scenarios', () => {
-  assert.equal(AUTOMATIC_COMPONENT_STATE_SCENARIOS.length, 93402);
+  assert.equal(AUTOMATIC_COMPONENT_STATE_SCENARIOS.length, 93414);
   assert.ok(AUTOMATIC_COMPONENT_STATE_SCENARIOS.every(({ kind }) => kind === 'component-state'));
   const registeredDataStates = new Set(AUTOMATIC_COMPONENT_STATE_SCENARIOS
     .map(({ states }) => states.data)
@@ -1111,7 +1111,7 @@ test('registered component states expand to executable adapter-backed scenarios'
   )));
   assert.equal(
     new Set(AUTOMATIC_COMPONENT_STATE_SCENARIOS.map(({ componentId }) => componentId)).size,
-    520,
+    521,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
@@ -1725,6 +1725,10 @@ test('registered component states expand to executable adapter-backed scenarios'
   assert.ok(rankingResults
     .filter(({ states }) => ['empty', 'null-optional'].includes(states.data ?? ''))
     .every(({ variants }) => variants.accuracy === 'exact'));
+  const rankingAccuracyCards = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
+    componentId === 'src/components/ranking/RankingPredictionAccuracyCard.tsx#RankingPredictionAccuracyCard'
+  ));
+  assert.equal(rankingAccuracyCards.length, 12);
   const rankingItems = AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
     componentId === 'src/components/ranking/RankingItem.tsx#RankingItem'
   ));

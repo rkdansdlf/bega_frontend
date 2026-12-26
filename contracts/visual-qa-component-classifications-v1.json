@@ -19891,6 +19891,16 @@
       "exportName": "RankingRotateCcwIcon"
     },
     {
+      "id": "src/components/ranking/RankingPredictionAccuracyCard.tsx#RankingPredictionAccuracyCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
       "id": "src/components/ranking/RankingPredictionResultPanel.tsx#RankingPredictionResultPanel",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
