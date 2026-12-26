@@ -63,20 +63,24 @@ export const resolveModerationGuidance = (
   };
 };
 
+/** 백엔드 트리아지 상한(게시글 5,000 + 신고 사유 머리말 100 code point). */
+const ADMIN_TRIAGE_INPUT_MAX_LENGTH = 5100;
+
 export const buildAdminTriageInput = (
-  postPreview?: string | null,
+  postContent?: string | null,
   reportReason?: string | null,
 ): string => {
   const sections: string[] = [];
   const trimmedReason = reportReason?.trim();
-  const trimmedPreview = postPreview?.trim();
+  const trimmedContent = postContent?.trim();
   if (trimmedReason) {
     sections.push(`[신고 사유] ${trimmedReason}`);
   }
-  if (trimmedPreview) {
-    sections.push(`[게시물 내용] ${trimmedPreview}`);
+  if (trimmedContent) {
+    sections.push(`[게시물 내용] ${trimmedContent}`);
   }
-  return sections.join('\n').slice(0, 4000);
+  // 서버와 같은 code point 단위로 잘라 이모지가 반으로 쪼개지지 않게 한다.
+  return Array.from(sections.join('\n')).slice(0, ADMIN_TRIAGE_INPUT_MAX_LENGTH).join('');
 };
 
 export const formatAdminTriageMemoLine = (result: AiModerationResult): string => {

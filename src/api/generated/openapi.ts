@@ -4803,6 +4803,7 @@ export interface components {
             handledBy?: number;
             /** Format: int64 */
             id?: number;
+            postContent?: string;
             /** Format: int64 */
             postId?: number;
             postPreview?: string;
