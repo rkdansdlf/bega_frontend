@@ -418,6 +418,71 @@
       "constraints": []
     },
     {
+      "id": "src/components/prediction/PredictionStreakDefenseBanner.tsx#PredictionStreakDefenseBanner",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "prediction.streak-defense-banner"
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The streak summary payload is the only data; it is modeled by the status variant, which seeds the summary query.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-streak-defense-banner-adapter"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The component makes no authorization decision; its parent mounts it only for a logged-in viewer while voting is open.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/prediction/PredictionStreakDefenseBanner.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The single quick-apply button delegates to the parent mutation; hiding it for an active power-up is covered by the component test.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/prediction/PredictionStreakDefenseBanner.test.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Before the summary loads, and when the fetch fails, the component renders nothing.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/prediction/PredictionStreakDefenseBanner.test.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "status",
+            "values": [
+              "at-risk",
+              "protected",
+              "strategy"
+            ],
+            "reason": "At-risk, protected and strategy summaries produce the three distinct tones and call-to-action states.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-streak-defense-banner-adapter"
+          },
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The banner renders inside both application themes.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-streak-defense-banner-adapter"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
       "id": "src/pages/AdminPage.tsx#AdminPage",
       "status": "registered",
       "renderAccess": "module-export",

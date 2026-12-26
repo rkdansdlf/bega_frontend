@@ -74,7 +74,7 @@ export default function PredictionStreakDefenseBanner({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2 font-bold">
-          <span className="rounded-full bg-black/10 px-2 py-0.5 text-[11px] dark:bg-white/10">
+          <span className="rounded-full bg-black/10 px-2 py-0.5 text-xs dark:bg-white/10">
             {statusBadge}
           </span>
           <span>
@@ -91,7 +91,7 @@ export default function PredictionStreakDefenseBanner({
             data-testid="prediction-streak-quick-apply"
             disabled={disabled || isFetching}
             onClick={() => handleQuickUse(quickUseType)}
-            className="min-h-8 rounded-lg bg-slate-900 px-3 py-1 text-[11px] font-bold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
+            className="min-h-8 rounded-lg bg-slate-900 px-3 py-1 text-xs font-bold text-white transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-amber-400 dark:text-slate-950 dark:hover:bg-amber-300"
           >
             {POWERUP_CTA_LABEL[quickUseType]}
           </button>
