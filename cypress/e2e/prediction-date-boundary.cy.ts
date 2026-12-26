@@ -214,6 +214,8 @@ describe('Prediction Date Boundary', () => {
             expect(body.game_id).to.eq(gameId);
         });
         cy.get('@coachAnalyze.all').should('have.length', 1);
+        // 문구가 한 글자씩 써지므로 다 나온 뒤에 잰다.
+        cy.get('[data-testid="coach-briefing-card"]').should('contain.text', '잠시 후 다시 시도해 주세요.');
         assertReadableAtLargeText('[data-testid="coach-briefing-card"]', 'auto-briefing');
     });
 

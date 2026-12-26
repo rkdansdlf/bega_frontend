@@ -154,7 +154,7 @@ describe('Prediction live inning score updates', () => {
         }).as('getScheduleDayLiveList');
 
         cy.intercept('GET', '**/api/matches/live?*', {
-            delay: 1000,
+            delay: 2500,
             statusCode: 200,
             body: [{
                 gameId: listGameId,
@@ -174,9 +174,11 @@ describe('Prediction live inning score updates', () => {
         });
 
         cy.wait('@getScheduleDayLiveList');
-        cy.wait(150);
-        cy.get('[data-testid="prediction-schedule-match-row"]').should('not.exist');
-        cy.get('body').should('not.contain.text', '경기 예정');
+        // 실시간 점수가 오기 전이다. 이 사이에 "예정"으로 먼저 그리면 안 된다.
+        cy.wait(1500);
+        cy.get('body').then(($body) => {
+            expect($body.find('[data-testid="prediction-schedule-match-row"]').length, 'rows before the live score').to.equal(0);
+        });
 
         cy.wait('@getLiveSummariesList');
         cy.get('[data-testid="prediction-schedule-match-row"][data-game-id="20260203HHSK0"]', { timeout: 20000 })
@@ -184,8 +186,8 @@ describe('Prediction live inning score updates', () => {
             .and(($row) => {
                 const text = $row.text().replace(/\s+/g, '');
                 expect(text).to.include('8:1');
+                expect(text).to.not.include('예정');
             });
-        cy.get('body').should('not.contain.text', '경기 예정');
     });
 
     it('moves from a match detail to the same-date schedule list through 다른 경기 조회', () => {
@@ -199,7 +201,7 @@ describe('Prediction live inning score updates', () => {
                 hasPrev: false,
                 hasNext: false,
             },
-        }).as('getScheduleDayFromOtherGames');
+        });
 
         cy.intercept('GET', '**/api/matches/live?*', {
             statusCode: 200,
@@ -227,9 +229,11 @@ describe('Prediction live inning score updates', () => {
 
         cy.location('pathname').should('eq', '/prediction');
         cy.location('search').should('eq', `?date=${today}`);
-        cy.wait('@getScheduleDayFromOtherGames');
         cy.wait('@getLiveSummariesFromOtherGames');
         cy.get('[data-testid="prediction-schedule-preview"]', { timeout: 20000 }).should('be.visible');
+        // 첫 조회가 끝나기 전에 누르면 이미 받은 같은 날짜 일정으로 그리므로, 요청이 아니라 목록에 보이는 것을 확인한다.
+        cy.get('[data-testid="prediction-schedule-date-button"][aria-pressed="true"]').should('have.attr', 'data-date', today);
+        cy.get(`[data-testid="prediction-schedule-match-row"][data-game-id="${gameId}"]`).should('be.visible');
         assertReadableAtLargeText('main', 'live-list');
     });
 
