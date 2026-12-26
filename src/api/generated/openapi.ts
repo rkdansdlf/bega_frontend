@@ -2970,6 +2970,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/kbo/offseason/team-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getTeamSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/kbo/rankings/snapshot": {
         parameters: {
             query?: never;
@@ -7226,6 +7242,17 @@ export interface components {
             /** Format: int32 */
             sampleLimit?: number;
         };
+        MovementHighlight: {
+            contractValue?: string;
+            counterpartyTeam?: string;
+            /** Format: int64 */
+            id?: number;
+            /** Format: date */
+            movementDate?: string;
+            playerName?: string;
+            section?: string;
+            summary?: string;
+        };
         NonCanonicalGameDto: {
             /** Format: int32 */
             awayScore?: number;
@@ -7327,6 +7354,22 @@ export interface components {
             sourceUrl?: string;
             summary?: string;
             team?: string;
+        };
+        OffseasonTeamSummaryDto: {
+            /** Format: int32 */
+            faCount?: number;
+            /** Format: int32 */
+            foreignCount?: number;
+            /** Format: date */
+            latestMovementDate?: string;
+            /** Format: int32 */
+            otherCount?: number;
+            recentHighlights?: components["schemas"]["MovementHighlight"][];
+            teamCode?: string;
+            /** Format: int32 */
+            totalMovements?: number;
+            /** Format: int32 */
+            tradeCount?: number;
         };
         OpponentStats: {
             /** Format: int32 */
@@ -13311,6 +13354,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["OffseasonMovementDto"][];
+                };
+            };
+        };
+    };
+    getTeamSummary: {
+        parameters: {
+            query: {
+                team: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OffseasonTeamSummaryDto"];
                 };
             };
         };
