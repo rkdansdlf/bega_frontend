@@ -62,11 +62,11 @@ export default function OffseasonFavoriteTeamHighlightCard({
       className="rounded-3xl border border-emerald-200/80 bg-white/95 p-5 shadow-sm dark:border-emerald-800/60 dark:bg-zinc-900/90"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <span className="inline-flex items-center rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200">
             내 응원팀 오프시즌 요약
           </span>
-          <h2 className="mt-1.5 text-lg font-black text-zinc-900 dark:text-white">
+          <h2 className="mt-1.5 break-words text-lg font-black text-zinc-900 dark:text-white">
             {teamLabel} 이적시장 하이라이트 ({summary.totalMovements}건)
           </h2>
         </div>
@@ -76,7 +76,7 @@ export default function OffseasonFavoriteTeamHighlightCard({
           data-testid="offseason-favorite-team-filter-toggle"
           onClick={onToggleTeamFilter}
           aria-pressed={isTeamFilterActive}
-          className={`min-h-11 rounded-full px-4 py-2 text-sm font-bold transition-colors ${
+          className={`min-h-11 rounded-full px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-zinc-900 ${
             isTeamFilterActive
               ? 'bg-zinc-900 text-white dark:bg-emerald-500 dark:text-zinc-950'
               : 'border border-emerald-300 bg-emerald-50 text-emerald-900 hover:bg-emerald-100 dark:border-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-100 dark:hover:bg-emerald-900/60'
@@ -104,7 +104,7 @@ export default function OffseasonFavoriteTeamHighlightCard({
       </div>
 
       {summary.recentHighlights.length === 0 ? (
-        <p className="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
+        <p className="mt-3 break-words text-sm text-zinc-500 dark:text-zinc-400">
           아직 등록된 {teamLabel} 오프시즌 이동 소식이 없습니다.
         </p>
       ) : (
@@ -112,21 +112,21 @@ export default function OffseasonFavoriteTeamHighlightCard({
           {summary.recentHighlights.map((item) => (
             <li
               key={item.id}
-              className="rounded-2xl border border-zinc-200/80 bg-zinc-50/80 px-3.5 py-2.5 text-xs dark:border-zinc-800 dark:bg-zinc-950/60"
+              className="min-w-0 rounded-2xl border border-zinc-200/80 bg-zinc-50/80 px-3.5 py-2.5 text-xs dark:border-zinc-800 dark:bg-zinc-950/60"
             >
-              <div className="flex items-center justify-between gap-2 font-bold text-zinc-900 dark:text-white">
-                <span>
+              <div className="flex items-start justify-between gap-2 font-bold text-zinc-900 dark:text-white">
+                <span className="min-w-0 break-words">
                   [{item.section}] {item.playerName}
                 </span>
-                <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                <span className="shrink-0 text-11 font-medium text-zinc-500 dark:text-zinc-400">
                   {item.movementDate}
                 </span>
               </div>
               {item.summary ? (
-                <p className="mt-1 line-clamp-2 text-zinc-600 dark:text-zinc-300">{item.summary}</p>
+                <p className="mt-1 line-clamp-2 break-words text-zinc-600 dark:text-zinc-300">{item.summary}</p>
               ) : null}
               {item.contractValue ? (
-                <p className="mt-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+                <p className="mt-1 break-words text-11 font-semibold text-emerald-700 dark:text-emerald-300">
                   규모: {item.contractValue}
                 </p>
               ) : null}
