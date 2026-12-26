@@ -267,6 +267,8 @@ test('seedMatePartyQueryData는 비어 있는 party detail cache에 preview를 �
     hostTrustMetrics: null,
     createdAt: '',
   });
+  // 카드에는 일부 항목만 있으므로, 상세 화면이 바로 서버에 다시 묻도록 오래된 값으로 둔다.
+  assert.equal(queryClient.getQueryState(getMatePartyQueryOptions(3).queryKey)?.dataUpdatedAt, 0);
 });
 
 test('seedMatePartyQueryData는 이미 있는 상세 cache를 placeholder로 덮어쓰지 않는다', () => {

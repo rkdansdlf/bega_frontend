@@ -9,7 +9,7 @@ import {
   hasGameDetailProgressData,
   type GameStatusResult,
 } from '../../utils/predictionStatus';
-import { getPredictionDeadlineBannerState } from '../../utils/predictionDeadline';
+import { resolvePredictionDeadlineBanner } from '../../utils/predictionDeadline';
 import PredictionDeadlineLiveBanner from './PredictionDeadlineLiveBanner';
 import { PredictionLoaderIcon } from './PredictionShellIcons';
 
@@ -90,21 +90,21 @@ export default function PredictionMatchTabDetailSection({
     hasProgressData: hasCurrentGameProgressData || hasCurrentGameScores,
   });
   const { isPastGame, isFutureGame, statusCode } = gameStatus;
-  const deadlineBannerState = getPredictionDeadlineBannerState({
-    statusCode,
+  const deadlineLiveBanner = resolvePredictionDeadlineBanner({
     gameDate: currentGameDetail?.gameDate || currentGame.gameDate || currentDate,
     startTime: currentGameDetail?.startTime || currentGame.startTime || null,
-    currentTime,
+    statusCode,
+    isVoteOpen: gameStatus.isVoteOpen,
+    hasVoted: Boolean(userVote[currentGameId]),
+    now: currentTime,
   });
-  const isVoteKnown = isLoggedIn && !isAuthLoading && currentUserVoteResolutionState === 'resolved';
 
   return (
     <Suspense fallback={<PredictionMatchDetailFallback />}>
       <PredictionDeadlineLiveBanner
-        key={currentGameId}
-        state={deadlineBannerState}
-        hasVoted={isVoteKnown ? Boolean(userVote[currentGameId]) : null}
-        onReloadRelay={() => reloadCurrentGameDetail({ emitRetryEvent: false })}
+        banner={deadlineLiveBanner}
+        isRefreshing={currentGameDetailRefreshing}
+        onRefreshLive={() => reloadCurrentGameDetail()}
       />
       <PredictionMatchDetailPanel
         game={currentGame}

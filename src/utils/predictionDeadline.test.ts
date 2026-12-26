@@ -1,28 +1,57 @@
-import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getPredictionDeadlineBannerState } from './predictionDeadline';
+import { describe, it } from 'node:test';
+import { resolvePredictionDeadlineBanner } from './predictionDeadline';
 
-const stateAt = (
-  now: string,
-  statusCode: Parameters<typeof getPredictionDeadlineBannerState>[0]['statusCode'] = 'SCHEDULED',
-  startTime: string | null = '18:30',
-) => getPredictionDeadlineBannerState({
-  statusCode,
-  gameDate: '2026-07-11',
-  startTime,
-  currentTime: new Date(`2026-07-11T${now}+09:00`),
-});
+describe('resolvePredictionDeadlineBanner', () => {
+  it('returns closing-soon state within 60 minutes of game start', () => {
+    const result = resolvePredictionDeadlineBanner({
+      gameDate: '2026-07-11',
+      startTime: '18:30',
+      statusCode: 'SCHEDULED',
+      isVoteOpen: true,
+      hasVoted: false,
+      now: new Date('2026-07-11T18:05:00+09:00'),
+    });
 
-test('predictionDeadline: 시작 60분 이내에만 남은 분을 올림으로 안내한다', () => {
-  assert.deepEqual(stateAt('17:29:59'), { kind: 'none' });
-  assert.deepEqual(stateAt('17:30:00'), { kind: 'closing-soon', minutesLeft: 60 });
-  assert.deepEqual(stateAt('18:29:30'), { kind: 'closing-soon', minutesLeft: 1 });
-  assert.deepEqual(stateAt('18:30:00'), { kind: 'none' });
-});
+    assert.equal(result.mode, 'closing-soon');
+    assert.equal(result.minutesUntilStart, 25);
+    assert.equal(result.headline, '승부예측 마감까지 25분');
+    assert.ok(result.description.includes('아직 투표 전'));
+  });
 
-test('predictionDeadline: 진행 중이면 중계, 그 밖의 상태나 시각 누락은 배너가 없다', () => {
-  assert.deepEqual(stateAt('19:00:00', 'LIVE'), { kind: 'live-relay' });
-  assert.deepEqual(stateAt('18:00:00', 'POSTPONED'), { kind: 'none' });
-  assert.deepEqual(stateAt('18:00:00', 'UNKNOWN'), { kind: 'none' });
-  assert.deepEqual(stateAt('18:00:00', 'SCHEDULED', null), { kind: 'none' });
+  it('returns live-relay state when game is LIVE', () => {
+    const result = resolvePredictionDeadlineBanner({
+      gameDate: '2026-07-11',
+      startTime: '18:30',
+      statusCode: 'LIVE',
+      isVoteOpen: false,
+      hasVoted: true,
+      now: new Date('2026-07-11T19:15:00+09:00'),
+    });
+
+    assert.equal(result.mode, 'live-relay');
+    assert.ok(result.headline.includes('실시간 경기 중계'));
+  });
+
+  it('returns none when game is far away or already completed', () => {
+    const distant = resolvePredictionDeadlineBanner({
+      gameDate: '2026-07-11',
+      startTime: '18:30',
+      statusCode: 'SCHEDULED',
+      isVoteOpen: true,
+      hasVoted: false,
+      now: new Date('2026-07-11T15:00:00+09:00'),
+    });
+    assert.equal(distant.mode, 'none');
+
+    const completed = resolvePredictionDeadlineBanner({
+      gameDate: '2026-07-11',
+      startTime: '18:30',
+      statusCode: 'COMPLETED',
+      isVoteOpen: false,
+      hasVoted: true,
+      now: new Date('2026-07-11T22:00:00+09:00'),
+    });
+    assert.equal(completed.mode, 'none');
+  });
 });

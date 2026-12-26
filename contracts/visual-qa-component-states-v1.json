@@ -338,6 +338,65 @@
       ]
     },
     {
+      "id": "src/components/mate/MatePaymentSettlementTimeline.tsx#MatePaymentSettlementTimeline",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.detail-settlement-timeline"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "pending",
+            "fail",
+            "error",
+            "completed"
+          ],
+          "reason": "The timeline covers an approval wait, a failed refund, a failed settlement, and a finished settlement.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MatePaymentSettlementTimeline.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The parent mounts the timeline only for the viewer's own paid application.",
+            "owner": "frontend-auth",
+            "testEvidence": "src/components/mate/MatePaymentSettlementTimeline.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The timeline is a read-only list without controls.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MatePaymentSettlementTimeline.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The timeline renders resolved application data and performs no request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MatePaymentSettlementTimeline.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "Done, current, upcoming, and issue steps must stay legible in both themes.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MatePaymentSettlementTimeline.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {},
+      "constraints": []
+    },
+    {
       "id": "src/components/mypage/AchievementCelebrationOverlay.tsx#AchievementCelebrationOverlay",
       "status": "registered",
       "renderAccess": "module-export",
@@ -414,6 +473,189 @@
           "owner": "frontend-platform",
           "testEvidence": "scripts/visual-qa-harness-interactions.test.ts#pressed-interaction"
         }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/prediction/PredictionDeadlineLiveBanner.tsx#PredictionDeadlineLiveBanner",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "prediction.deadline-live-banner"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "populated"
+          ],
+          "reason": "The banner renders the copy it receives from the deadline resolver.",
+          "owner": "frontend-prediction",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The banner does not branch on identity or authorization.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/prediction/PredictionDeadlineLiveBanner.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default",
+            "focus-visible",
+            "click"
+          ]
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Refresh progress is a supplied prop and is covered by the refresh variant; transport belongs to the parent.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/prediction/PredictionDeadlineLiveBanner.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "mode",
+            "values": [
+              "closing-soon",
+              "live-relay"
+            ],
+            "reason": "Countdown and live relay are separate layouts.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/prediction/PredictionDeadlineLiveBanner.tsx"
+          },
+          {
+            "name": "refresh",
+            "values": [
+              "idle",
+              "refreshing"
+            ],
+            "reason": "The refresh button shows progress and is disabled while refreshing.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/prediction/PredictionDeadlineLiveBanner.tsx"
+          },
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The banner styles both document themes.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/prediction/PredictionDeadlineLiveBanner.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {
+        "focus-visible": {
+          "action": "focus-visible",
+          "targets": [
+            {
+              "id": "relay-link",
+              "selector": "[data-testid=\"prediction-live-relay-banner\"] button:first-of-type",
+              "when": {
+                "variant.mode": "live-relay"
+              }
+            }
+          ],
+          "reason": "The relay shortcut is the first keyboard target of the live banner.",
+          "owner": "frontend-prediction",
+          "testEvidence": "src/components/prediction/PredictionDeadlineLiveBanner.tsx"
+        },
+        "click": {
+          "action": "click",
+          "targets": [
+            {
+              "id": "refresh",
+              "selector": "[data-testid=\"prediction-live-relay-banner\"] button:last-of-type",
+              "when": {
+                "variant.mode": "live-relay",
+                "variant.refresh": "idle"
+              }
+            }
+          ],
+          "reason": "Refresh reports through the parent callback.",
+          "owner": "frontend-prediction",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
+        }
+      },
+      "constraints": [
+        {
+          "excludeWhen": {
+            "variant.mode": "closing-soon",
+            "variant.refresh": "refreshing"
+          },
+          "reason": "The countdown banner has no refresh control.",
+          "owner": "frontend-prediction",
+          "testEvidence": "src/components/prediction/PredictionDeadlineLiveBanner.tsx"
+        }
+      ]
+    },
+    {
+      "id": "src/components/prediction/PredictionStreakDefenseBanner.tsx#PredictionStreakDefenseBanner",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "prediction.streak-defense-banner"
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The streak summary payload is the only data; it is modeled by the status variant, which seeds the summary query.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-streak-defense-banner-adapter"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The component makes no authorization decision; its parent mounts it only for a logged-in viewer while voting is open.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/prediction/PredictionStreakDefenseBanner.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The single quick-apply button delegates to the parent mutation; hiding it for an active power-up is covered by the component test.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/prediction/PredictionStreakDefenseBanner.test.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Before the summary loads, and when the fetch fails, the component renders nothing.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/prediction/PredictionStreakDefenseBanner.test.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "status",
+            "values": [
+              "at-risk",
+              "protected",
+              "strategy"
+            ],
+            "reason": "At-risk, protected and strategy summaries produce the three distinct tones and call-to-action states.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-streak-defense-banner-adapter"
+          },
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The banner renders inside both application themes.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-streak-defense-banner-adapter"
+          }
+        ]
       },
       "constraints": []
     },
@@ -109582,127 +109824,6 @@
           "reason": "The closed overlay has no portal controls to interact with.",
           "owner": "frontend-prediction",
           "testEvidence": "src/components/prediction/PredictionErrorOverlay.tsx"
-        }
-      ]
-    },
-    {
-      "id": "src/components/prediction/PredictionDeadlineLiveBanner.tsx#PredictionDeadlineLiveBanner",
-      "status": "registered",
-      "renderAccess": "module-export",
-      "render": {
-        "mode": "direct",
-        "adapterId": "prediction.deadline-live-banner"
-      },
-      "axes": {
-        "data": {
-          "values": [
-            "single"
-          ],
-          "reason": "The banner receives one resolved game state; its branches are the phase variant.",
-          "owner": "frontend-prediction",
-          "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
-        },
-        "permissions": {
-          "notApplicable": {
-            "reason": "Vote knowledge is supplied as a prop and covered by the data axis.",
-            "owner": "frontend-prediction",
-            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
-          }
-        },
-        "interactions": {
-          "values": [
-            "default",
-            "click"
-          ],
-          "reason": "The live branch owns relay scroll and reload buttons.",
-          "owner": "frontend-prediction",
-          "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
-        },
-        "system": {
-          "notApplicable": {
-            "reason": "The banner receives no transport or lifecycle state.",
-            "owner": "frontend-prediction",
-            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
-          }
-        }
-      },
-      "variants": {
-        "dimensions": [
-          {
-            "name": "phase",
-            "values": [
-              "closing-soon-unvoted",
-              "closing-soon-unknown",
-              "closing-soon-voted",
-              "live"
-            ],
-            "reason": "Three closing-soon vote branches and the live relay branch.",
-            "owner": "frontend-prediction",
-            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
-          },
-          {
-            "name": "theme",
-            "values": [
-              "light",
-              "dark"
-            ],
-            "reason": "The banner uses light and dark tokens.",
-            "owner": "frontend-prediction",
-            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
-          }
-        ]
-      },
-      "interactionPlans": {
-        "click": {
-          "action": "click",
-          "targets": [
-            {
-              "id": "relay-scroll",
-              "selector": "[data-testid=\"prediction-live-scroll\"]",
-              "reason": "Scrolls to the relay timeline or reports that it is missing.",
-              "owner": "frontend-prediction",
-              "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
-            },
-            {
-              "id": "relay-reload",
-              "selector": "[data-testid=\"prediction-live-reload\"]",
-              "reason": "Invokes the reload callback boundary.",
-              "owner": "frontend-prediction",
-              "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
-            }
-          ],
-          "reason": "The live banner exposes two executable controls.",
-          "owner": "frontend-prediction",
-          "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
-        }
-      },
-      "constraints": [
-        {
-          "excludeWhen": {
-            "variant.phase": "closing-soon-unvoted",
-            "interactions": "click"
-          },
-          "reason": "Closing-soon branches render no controls.",
-          "owner": "frontend-prediction",
-          "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
-        },
-        {
-          "excludeWhen": {
-            "variant.phase": "closing-soon-unknown",
-            "interactions": "click"
-          },
-          "reason": "Closing-soon branches render no controls.",
-          "owner": "frontend-prediction",
-          "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
-        },
-        {
-          "excludeWhen": {
-            "variant.phase": "closing-soon-voted",
-            "interactions": "click"
-          },
-          "reason": "Closing-soon branches render no controls.",
-          "owner": "frontend-prediction",
-          "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-deadline-live-banner"
         }
       ]
     },

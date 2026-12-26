@@ -28,6 +28,8 @@ import {
   requireStateValueFromMap,
 } from './shared';
 
+const MATE_NARROW_SURFACE_CLASS_NAME = 'block min-h-[844px] w-[320px] max-w-none overflow-visible rounded-none border-0 bg-background p-2 shadow-none';
+
 const matePartyFixture = (
   data: 'long-korean' | 'single' | 'unbroken-token',
   favorite: boolean,
@@ -5116,11 +5118,42 @@ export const mateStateAdapters: Record<string, ComponentStateAdapter> = {
         onToggleFavorite: () => undefined,
       },
       captureSelector: '[data-testid="mate-detail-hero-block"]',
-      surfaceClassName: 'block min-h-[844px] w-[320px] max-w-none overflow-visible rounded-none border-0 bg-background p-2 shadow-none',
+      surfaceClassName: MATE_NARROW_SURFACE_CLASS_NAME,
       theme,
     };
   },
   'mate.detail-info-sections': (context) => resolveMateDetailInfoSectionsAdapter(context),
+  'mate.detail-settlement-timeline': (context) => {
+    const data = requireStateValueFromMap(context, 'data', {
+      pending: 'pending',
+      fail: 'refund-failed',
+      error: 'settlement-failed',
+      completed: 'completed',
+    });
+    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+      dark: 'dark',
+      light: 'light',
+    });
+
+    return {
+      props: {
+        application: {
+          isApproved: data === 'settlement-failed' || data === 'completed',
+          isRejected: false,
+          paymentStatus: data === 'refund-failed' ? 'REFUND_FAILED' : 'PAID',
+          settlementStatus: data === 'completed'
+            ? 'COMPLETED'
+            : data === 'settlement-failed' ? 'FAILED' : 'PENDING',
+        },
+        partyStatus: data === 'completed'
+          ? 'COMPLETED'
+          : data === 'settlement-failed' ? 'CHECKED_IN' : 'PENDING',
+      },
+      captureSelector: '[data-testid="mate-detail-settlement-timeline"]',
+      surfaceClassName: MATE_NARROW_SURFACE_CLASS_NAME,
+      theme,
+    };
+  },
   'mate.detail-host-block': (context) => {
     const data = requireStateValueFromMap(context, 'data', {
       empty: 'empty',

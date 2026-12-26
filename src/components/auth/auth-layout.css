@@ -82,6 +82,8 @@
 }
 
 /* Korean copy breaks between words; anywhere above still splits a word wider than the line. */
+.auth-back-link,
+.auth-error-text,
 .auth-description,
 .auth-status-panel {
   word-break: keep-all;
@@ -121,7 +123,8 @@
 
 .auth-title {
   margin: 0;
-  font-size: clamp(2rem, 5vw, 2.75rem);
+  /* 320px에서 글자를 키워도 '확인해주세요' 한 낱말이 한 줄에 들어간다. */
+  font-size: min(clamp(2rem, 5vw, 2.75rem), 11vw);
   line-height: 1.08;
   font-weight: 700;
   letter-spacing: -0.04em;

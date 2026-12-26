@@ -5,6 +5,7 @@ import {
   CYPRESS_SKIP_PUBLIC_AUTH_BOOTSTRAP_KEY,
   seedCypressAuthState,
 } from '../support/auth';
+import { splitWords, truncatedLabels } from '../support/clippedControls';
 
 describe('Mate mobile smoke', () => {
   const fakeToken = 'mate-mobile-smoke-token';
@@ -148,6 +149,10 @@ describe('Mate mobile smoke', () => {
     cy.contains('h1', '직관 메이트 찾기').should('be.visible');
     cy.get('button[aria-label^="전체 날짜 필터"]').should('be.visible');
     cy.contains('비주얼 호스트').should('be.visible');
+    cy.get('[data-testid="mate-page"]').should(($root) => {
+      expect(splitWords($root[0]), 'words split across lines').to.deep.equal([]);
+      expect(truncatedLabels($root[0]), 'labels cut with an ellipsis').to.deep.equal([]);
+    });
 
     cy.contains('button', '필터').click();
     cy.get('[role="dialog"]').within(() => {
@@ -263,6 +268,19 @@ describe('Mate mobile smoke', () => {
 
     cy.contains('블루존').should('be.visible');
     cy.get('button:visible').contains('메이트 신청하기').should('be.visible');
+    cy.contains('모바일 스모크 검증용 파티').should('exist');
+    // 배지 아이콘은 글자 위가 아니라 같은 줄에 놓인다.
+    cy.get('[data-testid="mate-detail-reference-badge"]:has(svg)').should(($badges) => {
+      expect($badges.length, 'badges with an icon').to.be.at.least(2);
+      $badges.each((_, badge) => {
+        const icon = badge.querySelector('svg')!.getBoundingClientRect(), box = badge.getBoundingClientRect();
+        expect(Math.abs(icon.top + icon.height / 2 - (box.top + box.height / 2)), `icon off the centre of ${badge.textContent}`).to.be.lessThan(4);
+      });
+    });
+    cy.get('main').should(($root) => {
+      expect(splitWords($root[0]), 'words split across lines').to.deep.equal([]);
+      expect(truncatedLabels($root[0]), 'labels cut with an ellipsis').to.deep.equal([]);
+    });
   });
 
   it('checks the mobile create shell', () => {
@@ -275,5 +293,9 @@ describe('Mate mobile smoke', () => {
     cy.contains('직관메이트 파티 만들기').should('be.visible');
     cy.contains('티켓 인증').should('be.visible');
     cy.contains('티켓 사진으로 자동 입력').should('be.visible');
+    cy.get('[data-testid="mate-create"]').should(($root) => {
+      expect(splitWords($root[0]), 'words split across lines').to.deep.equal([]);
+      expect(truncatedLabels($root[0]), 'labels cut with an ellipsis').to.deep.equal([]);
+    });
   });
 });

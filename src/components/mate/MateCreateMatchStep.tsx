@@ -95,7 +95,7 @@ export default function MateCreateMatchStep({
                     data-testid={`mate-create-match-option-${index}`}
                     aria-pressed={isSelected}
                     onClick={() => selectMatch(match)}
-                    className={`relative min-h-11 w-full min-w-0 cursor-pointer overflow-hidden rounded-xl border p-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${isSelected
+                    className={`relative min-h-11 w-full min-w-0 cursor-pointer overflow-hidden rounded-xl border px-[min(1rem,5vw)] py-4 text-left transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${isSelected
                       ? 'border-primary bg-green-50 dark:bg-green-900/20 ring-2 ring-primary ring-offset-1 dark:ring-offset-gray-900'
                       : 'border-gray-200 dark:border-border hover:border-primary hover:bg-gray-50 dark:hover:bg-gray-800'}`}
                   >
@@ -105,14 +105,14 @@ export default function MateCreateMatchStep({
                           {match.gameTime}
                         </div>
                         <div className="hidden h-8 w-px bg-gray-200 dark:bg-secondary sm:block" />
-                        <div className="flex items-center justify-between gap-3 sm:flex-1 sm:justify-center">
-                          <span className="flex min-w-0 items-center gap-2 text-body font-bold dark:text-white sm:text-base">
+                        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1 sm:flex-1 sm:justify-center sm:gap-x-3">
+                          <span className="flex flex-1 basis-16 items-center gap-2 text-body font-bold dark:text-white sm:text-base">
                             <TeamLogo teamId={match.awayTeam} size="sm" />
-                            <span className="truncate">{TEAMS.find((team) => team.id === match.awayTeam)?.name}</span>
+                            <span>{TEAMS.find((team) => team.id === match.awayTeam)?.name}</span>
                           </span>
                           <span className="text-gray-500 dark:text-gray-400 text-body">VS</span>
-                          <span className="flex min-w-0 items-center gap-2 text-body font-bold dark:text-white sm:text-base">
-                            <span className="truncate">{TEAMS.find((team) => team.id === match.homeTeam)?.name}</span>
+                          <span className="flex flex-1 basis-16 items-center justify-end gap-2 text-body font-bold dark:text-white sm:text-base">
+                            <span>{TEAMS.find((team) => team.id === match.homeTeam)?.name}</span>
                             <TeamLogo teamId={match.homeTeam} size="sm" />
                           </span>
                         </div>
@@ -129,7 +129,7 @@ export default function MateCreateMatchStep({
               })
             ) : (
               <div
-                className="min-w-0 space-y-4 rounded-lg border border-dashed border-amber-300 bg-amber-50/70 p-4 dark:border-amber-700/40 dark:bg-amber-900/20"
+                className="min-w-0 space-y-4 rounded-lg border border-dashed border-amber-300 bg-amber-50/70 px-[min(1rem,5vw)] py-4 dark:border-amber-700/40 dark:bg-amber-900/20"
                 data-testid="mate-create-match-manual"
               >
                 <div className="text-center py-2 text-gray-600 dark:text-white">

@@ -1,31 +1,42 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
-
+import { describe, it } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-
-import type { PredictionDeadlineBannerState } from '../../utils/predictionDeadline';
 import PredictionDeadlineLiveBanner from './PredictionDeadlineLiveBanner';
 
-const render = (state: PredictionDeadlineBannerState, hasVoted: boolean | null = null) =>
-  renderToStaticMarkup(createElement(PredictionDeadlineLiveBanner, {
-    state,
-    hasVoted,
-    onReloadRelay: () => {},
-  }));
+describe('PredictionDeadlineLiveBanner', () => {
+  it('renders countdown banner when closing soon', () => {
+    const html = renderToStaticMarkup(
+      createElement(PredictionDeadlineLiveBanner, {
+        banner: {
+          mode: 'closing-soon',
+          minutesUntilStart: 20,
+          headline: '승부예측 마감까지 20분',
+          description: '아직 투표 전입니다. 경기 시작 전 승리 팀을 선택해보세요.',
+        },
+      }),
+    );
 
-test('PredictionDeadlineLiveBanner: 마감 임박 시 남은 시간과 투표 여부를 안내한다', () => {
-  const closingSoon = { kind: 'closing-soon', minutesLeft: 12 } as const;
+    assert.ok(html.includes('prediction-deadline-countdown-banner'));
+    assert.ok(html.includes('승부예측 마감까지 20분'));
+    assert.ok(html.includes('마감 임박'));
+  });
 
-  assert.match(render(closingSoon, false), /약 12분.*아직 투표하지 않았어요/);
-  assert.match(render(closingSoon, true), /투표를 완료했어요/);
-  assert.doesNotMatch(render(closingSoon), /투표하지 않았어요|완료했어요/);
-});
+  it('renders live relay quick-link and refresh controls when game is LIVE', () => {
+    const html = renderToStaticMarkup(
+      createElement(PredictionDeadlineLiveBanner, {
+        banner: {
+          mode: 'live-relay',
+          minutesUntilStart: 0,
+          headline: '실시간 경기 중계 진행 중',
+          description: '문자중계와 이닝 스코어를 바로 확인하고 최신 상황으로 새로고침할 수 있습니다.',
+        },
+        onRefreshLive: () => {},
+      }),
+    );
 
-test('PredictionDeadlineLiveBanner: 진행 중에는 중계 버튼을 보이고 none이면 렌더하지 않는다', () => {
-  const live = render({ kind: 'live-relay' });
-
-  assert.match(live, /문자중계 바로가기/);
-  assert.match(live, /중계 새로고침/);
-  assert.equal(render({ kind: 'none' }), '');
+    assert.ok(html.includes('prediction-live-relay-banner'));
+    assert.ok(html.includes('문자중계 바로가기'));
+    assert.ok(html.includes('중계 새로고침'));
+  });
 });

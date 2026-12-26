@@ -136,11 +136,12 @@ describe('MateDetail QR refresh', () => {
       expect(qrSessionCallCount).to.be.at.most(baselineCallCount + 1);
     });
 
+    // 만료된 세션은 한 번만 새로 받는다. 받지 않아도, 되풀이해도 안 된다.
     cy.wait(500);
     cy.then(() => {
-      expect(qrSessionCallCount).to.be.at.least(baselineCallCount);
-      expect(qrSessionCallCount).to.be.at.most(baselineCallCount + 1);
+      expect(qrSessionCallCount).to.eq(baselineCallCount + 1);
     });
+    cy.get('[data-testid="mate-qr-panel"] svg').should('be.visible');
   });
 
   it('shows a clear loading message while refreshing the checkin QR', () => {

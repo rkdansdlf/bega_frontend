@@ -330,12 +330,13 @@ export default function CheerFeedRuntimeContent({
     }, [requestNextPage]);
 
     useEffect(() => {
-        if (!isSentinelIntersecting || isNextPageRequestActive || !effectiveHasNextPage) {
+        // After a failed page the reader decides when to retry; the sentinel is still in view and would request it forever.
+        if (!isSentinelIntersecting || isNextPageRequestActive || !effectiveHasNextPage || effectiveQueryError) {
             return;
         }
 
         requestNextPage();
-    }, [effectiveHasNextPage, isNextPageRequestActive, isSentinelIntersecting, requestNextPage]);
+    }, [effectiveHasNextPage, effectiveQueryError, isNextPageRequestActive, isSentinelIntersecting, requestNextPage]);
 
     const handleNewPostsClick = useCallback(() => {
         if (visualQaStateOverride?.onNewPostsClick) {
@@ -383,7 +384,7 @@ export default function CheerFeedRuntimeContent({
                         </div>
                     ) : effectiveIsLoading && currentPosts.length === 0 ? (
                         <CheerFeedLoadingSkeleton />
-                    ) : effectiveQueryError ? (
+                    ) : effectiveQueryError && currentPosts.length === 0 ? (
                         <CheerFeedErrorState onRetry={handleRetryClick} />
                     ) : !hasSearchQuery && activeFeedTab === 'following' && !isLoggedIn ? (
                         <CheerFeedLoginRequiredState teamColor={teamColor} onRequireLogin={onRequireLogin} />

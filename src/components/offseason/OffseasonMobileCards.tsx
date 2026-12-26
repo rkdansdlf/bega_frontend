@@ -52,7 +52,7 @@ export function OffseasonMobileCards({
                                     <h3 className="min-w-0 break-words text-xl font-black tracking-tight text-zinc-900 [overflow-wrap:anywhere] dark:text-white">{item.player}</h3>
                                 </div>
                             </div>
-                            <OffseasonSectionPill section={item.section} />
+                            <OffseasonSectionPill section={item.section} className="shrink-0" />
                         </div>
 
                         <div className="flex flex-wrap items-center gap-x-3 gap-y-1">

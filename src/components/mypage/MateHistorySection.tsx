@@ -49,6 +49,23 @@ function MateHistoryContent({ tab, visualQaStateOverride }: MateHistoryContentPr
     );
   }
 
+  if (!overrideState && liveState.isLoadError) {
+    return (
+      <div role="alert" data-testid="mypage-mate-history-error" className="mypage-season-empty is-danger">
+        <strong className="mypage-season-empty-title">메이트 내역을 불러오지 못했습니다.</strong>
+        <p className="mypage-season-empty-copy">잠시 후 다시 시도해주세요.</p>
+        <button
+          type="button"
+          data-testid="mypage-mate-history-retry"
+          className="mypage-season-empty-action mypage-season-mate-history-load-more"
+          onClick={() => void liveState.refetch()}
+        >
+          다시 시도
+        </button>
+      </div>
+    );
+  }
+
   if (resolvedIsEmpty) {
     return (
       <div className="mypage-season-empty">

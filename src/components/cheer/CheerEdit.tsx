@@ -145,12 +145,12 @@ export default function CheerEdit({
           <>
             {/* No Access */}
             {!hasAccess ? (
-              <Card className="rounded-xl bg-white dark:bg-card p-12 text-center shadow-sm">
+              <Card className="rounded-xl bg-white dark:bg-card px-4 py-12 text-center shadow-sm sm:px-12">
                 <div className="mx-auto w-fit rounded-md border border-border bg-muted/40 p-3">
                   <MessageSquareIcon className="h-8 w-8 text-red-600 dark:text-red-500" />
                 </div>
-                <h2 className="mt-6 mb-4 text-gray-900 dark:text-white">수정 권한이 없습니다</h2>
-                <p className="mb-6 text-gray-600 dark:text-white leading-relaxed">
+                <h2 className="mt-6 mb-4 break-keep text-gray-900 dark:text-white">수정 권한이 없습니다</h2>
+                <p className="mb-6 break-keep text-gray-600 dark:text-white leading-relaxed [overflow-wrap:anywhere]">
                   이 게시글은{' '}
                   {/* Raw team colors miss 4.5:1 on the card (Hanwha orange was 2.88:1), and the bare code read "HH". */}
                   <span className="font-bold" style={{ color: teamAccentText(post.teamColor) }}>

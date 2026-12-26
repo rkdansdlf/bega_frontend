@@ -43,8 +43,8 @@ test('PredictionRuntime mobile shell keeps chrome geometry stable under root ove
   const source = readRuntimeSource();
 
   assert.match(source, /pb-5/);
-  assert.match(source, /px-4 pb-4 pt-5/);
-  assert.match(source, /min-h-11.*px-4/);
+  assert.match(source, /px-\[min\(1rem,5vw\)\] pb-4 pt-5/);
+  assert.match(source, /min-h-11.*sm:px-4/);
   assert.match(source, /min-h-11.*px-3/);
   assert.match(source, /aria-label="랭킹 보기"[\s\S]*h-11 min-w-11/);
 });

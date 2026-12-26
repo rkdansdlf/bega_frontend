@@ -1,6 +1,7 @@
 import { createElement } from 'react';
 import { PRIVATE_QUERY_KEYS } from '../../utils/privateQueryKeys';
 import type { CoachRiskItem } from '../../api/coach';
+import type { StreakDefenseSummary } from '../../api/streakDefense';
 import PredictionMatchTabEmptyState from '../../components/prediction/PredictionMatchTabEmptyState';
 import { getViewerQueryScope } from '../../utils/viewerQueryScope';
 import type {
@@ -15,10 +16,13 @@ import {
   type ComponentStateAdapterContext,
   type ComponentStateAdapter,
   resolveDeclaredVariant,
+  requireStateValue,
   requireStateValueFromMap,
   resolvePredictionRuntimeBoundary,
   retroFooterInventories,
 } from './shared';
+
+const PREDICTION_DEADLINE_BANNER_INTERACTION_EVENT = 'visual-qa:prediction-deadline-banner';
 
 const resolvePredictionMatchesError = (context: ComponentStateAdapterContext) => {
   const state = context.states.data;
@@ -349,8 +353,6 @@ const createAdvancedMatchCardFixture = (data: string) => {
     homeScoreForDisplay: data === 'completed' ? 4 : '-',
   };
 };
-
-const PREDICTION_DEADLINE_INTERACTION_EVENT = 'visual-qa:prediction-deadline-interaction';
 
 export const predictionStateAdapters: Record<string, ComponentStateAdapter> = {
   'prediction.page': (context) => {
@@ -1610,6 +1612,45 @@ export const predictionStateAdapters: Record<string, ComponentStateAdapter> = {
       theme,
     };
   },
+  'prediction.deadline-live-banner': (context) => {
+    if (context.componentId !== 'src/components/prediction/PredictionDeadlineLiveBanner.tsx#PredictionDeadlineLiveBanner') {
+      throw new Error('prediction.deadline-live-banner only supports PredictionDeadlineLiveBanner');
+    }
+    if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
+      throw new Error('prediction.deadline-live-banner only supports data and interactions states');
+    }
+    if (Object.keys(context.variants).some((key) => !['mode', 'refresh', 'theme'].includes(key))) {
+      throw new Error('prediction.deadline-live-banner only supports mode, refresh, and theme variants');
+    }
+    requireStateValue(context, 'data', 'populated');
+    const banner = resolveDeclaredVariant(context, 'mode', {
+      'closing-soon': {
+        mode: 'closing-soon' as const,
+        minutesUntilStart: 20,
+        headline: '승부예측 마감까지 20분',
+        description: '아직 투표 전입니다. 경기 시작 전 승리 팀을 선택해보세요.',
+      },
+      'live-relay': {
+        mode: 'live-relay' as const,
+        minutesUntilStart: 0,
+        headline: '실시간 경기 중계 진행 중',
+        description: '문자중계와 이닝 스코어를 바로 확인하고 최신 상황으로 새로고침할 수 있습니다.',
+      },
+    });
+    return {
+      props: {
+        banner,
+        isRefreshing: resolveDeclaredVariant(context, 'refresh', { idle: false, refreshing: true }),
+        onRefreshLive: () => emitVisualQaInteraction(PREDICTION_DEADLINE_BANNER_INTERACTION_EVENT, { value: 'refresh' }),
+      },
+      companion: createElement(VisualQaInteractionMarker, {
+        eventName: PREDICTION_DEADLINE_BANNER_INTERACTION_EVENT,
+        testId: 'visual-qa-prediction-deadline-banner-interaction',
+      }),
+      surfaceClassName: 'block min-h-0 w-full max-w-3xl overflow-visible bg-background p-0 shadow-none',
+      theme: resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', { dark: 'dark', light: 'light' }),
+    };
+  },
   'prediction.live-relay-timeline': (context) => {
     if (context.componentId !== 'src/components/prediction/LiveRelayTimeline.tsx#LiveRelayTimeline') {
       throw new Error('prediction.live-relay-timeline only supports LiveRelayTimeline');
@@ -1640,40 +1681,6 @@ export const predictionStateAdapters: Record<string, ComponentStateAdapter> = {
         maxEvents: data === 'maximum-supported' ? 8 : 20,
       },
       surfaceClassName: 'block min-h-0 w-full max-w-[720px] overflow-visible bg-transparent p-0 shadow-none',
-      theme,
-    };
-  },
-  'prediction.deadline-live-banner': (context) => {
-    requireStateValueFromMap<'single'>(context, 'data', { single: 'single' });
-    const phase = resolveDeclaredVariant<'closing-soon-unvoted' | 'closing-soon-unknown' | 'closing-soon-voted' | 'live'>(context, 'phase', {
-      'closing-soon-unvoted': 'closing-soon-unvoted',
-      'closing-soon-unknown': 'closing-soon-unknown',
-      'closing-soon-voted': 'closing-soon-voted',
-      live: 'live',
-    });
-    const interaction = requireStateValueFromMap<'click' | 'default'>(context, 'interactions', {
-      click: 'click',
-      default: 'default',
-    });
-    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
-      dark: 'dark',
-      light: 'light',
-    });
-    if (interaction === 'click'
-      && (phase !== 'live' || !['relay-scroll', 'relay-reload'].includes(context.interactionTargetId ?? ''))) {
-      throw new Error(`prediction.deadline-live-banner received unsupported target ${context.interactionTargetId ?? '<missing>'}`);
-    }
-    return {
-      props: {
-        state: phase === 'live' ? { kind: 'live-relay' } : { kind: 'closing-soon', minutesLeft: 42 },
-        hasVoted: phase === 'closing-soon-voted' ? true : phase === 'closing-soon-unvoted' ? false : null,
-        onReloadRelay: () => emitVisualQaInteraction(PREDICTION_DEADLINE_INTERACTION_EVENT, { value: 'relay-reload' }),
-      },
-      companion: createElement(VisualQaInteractionMarker, {
-        eventName: PREDICTION_DEADLINE_INTERACTION_EVENT,
-        testId: 'visual-qa-prediction-deadline-interaction',
-      }),
-      surfaceClassName: 'block min-h-0 w-full max-w-2xl overflow-visible bg-transparent p-0 shadow-none',
       theme,
     };
   },
@@ -1762,9 +1769,59 @@ export const predictionStateAdapters: Record<string, ComponentStateAdapter> = {
           queryKey: PRIVATE_QUERY_KEYS.activePowerups(viewerScope),
           data: inventory.activePowerups.map((type) => ({ type, gameId })),
         },
+        // 연승 방어 배너는 자체 시나리오가 검증하므로 여기서는 비워 두고 전송만 막는다.
+        { queryKey: PRIVATE_QUERY_KEYS.streakDefense(gameId, viewerScope), data: null },
       ],
       captureSelector: '[data-testid="prediction-game-powerup-inventory"]',
       surfaceClassName: 'block w-full max-w-[320px] overflow-visible bg-[#1a1a2e] p-0',
+      theme: resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', { dark: 'dark', light: 'light' }),
+    };
+  },
+  'prediction.streak-defense-banner': (context) => {
+    if (context.componentId !== 'src/components/prediction/PredictionStreakDefenseBanner.tsx#PredictionStreakDefenseBanner') {
+      throw new Error('prediction.streak-defense-banner only supports PredictionStreakDefenseBanner');
+    }
+    const gameId = 'visual-qa-game';
+    const base: StreakDefenseSummary = {
+      currentStreak: 4,
+      maxStreak: 6,
+      nextStreakMilestone: 5,
+      winsToNextMilestone: 1,
+      atRisk: true,
+      goldenGloveCount: 2,
+      magicBatCount: 1,
+      scouterCount: 0,
+      goldenGloveActiveForGame: false,
+      magicBatActiveForGame: false,
+      recommendedPowerup: 'GOLDEN_GLOVE',
+      recommendationReason: '현재 4연승 중입니다. 골든 글러브로 1회 실패 시 연승 끊김을 방어하세요.',
+    };
+    const summary = resolveDeclaredVariant<StreakDefenseSummary>(context, 'status', {
+      'at-risk': base,
+      protected: {
+        ...base,
+        atRisk: false,
+        goldenGloveActiveForGame: true,
+        recommendedPowerup: null,
+        recommendationReason: '이번 경기에 골든 글러브 연승 보호가 적용되어 있습니다.',
+      },
+      strategy: {
+        ...base,
+        currentStreak: 1,
+        nextStreakMilestone: 3,
+        winsToNextMilestone: 2,
+        atRisk: false,
+        recommendedPowerup: 'MAGIC_BAT',
+        recommendationReason: '보유 중인 매직 배트를 적용해 이번 경기 예측 점수를 2배로 노려보세요.',
+      },
+    });
+    return {
+      props: { gameId, onQuickUsePowerup: async () => {} },
+      queryData: [
+        { queryKey: PRIVATE_QUERY_KEYS.streakDefense(gameId, getViewerQueryScope()), data: summary },
+      ],
+      captureSelector: '[data-testid="prediction-streak-defense-banner"]',
+      surfaceClassName: 'block w-full max-w-xs overflow-visible bg-transparent p-0',
       theme: resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', { dark: 'dark', light: 'light' }),
     };
   },

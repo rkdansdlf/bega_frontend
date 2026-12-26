@@ -1,72 +1,87 @@
-import { useState } from 'react';
 import type { PredictionDeadlineBannerState } from '../../utils/predictionDeadline';
-import { Button } from '../ui/button';
 
 interface PredictionDeadlineLiveBannerProps {
-  state: PredictionDeadlineBannerState;
-  /** null: 로그인·투표 여부를 아직 알 수 없음 */
-  hasVoted: boolean | null;
-  onReloadRelay: () => void;
+  banner: PredictionDeadlineBannerState;
+  isRefreshing?: boolean;
+  onRefreshLive?: () => void;
 }
 
-export default function PredictionDeadlineLiveBanner({
-  state,
-  hasVoted,
-  onReloadRelay,
-}: PredictionDeadlineLiveBannerProps) {
-  const [isRelayMissing, setIsRelayMissing] = useState(false);
+const scrollToLiveRelayTimeline = () => {
+  if (typeof document === 'undefined') {
+    return;
+  }
+  const target = document.querySelector('[data-testid="prediction-live-relay-timeline"]');
+  if (target && typeof target.scrollIntoView === 'function') {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+};
 
-  if (state.kind === 'none') {
+export default function PredictionDeadlineLiveBanner({
+  banner,
+  isRefreshing = false,
+  onRefreshLive,
+}: PredictionDeadlineLiveBannerProps) {
+  if (banner.mode === 'none') {
     return null;
   }
 
-  if (state.kind === 'closing-soon') {
+  if (banner.mode === 'live-relay') {
     return (
       <div
-        data-testid="prediction-deadline-banner"
-        className="mb-3 rounded-lg border border-amber-600 bg-muted/40 px-3 py-3 text-15 text-foreground dark:border-amber-400"
+        data-testid="prediction-live-relay-banner"
+        role="status"
+        aria-live="polite"
+        className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-rose-200 bg-rose-50/85 px-4 py-3 text-sm text-rose-950 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-100"
       >
-        <p className="font-bold">승부예측 마감까지 약 {state.minutesLeft}분</p>
-        <p className="mt-1">
-          {hasVoted === true
-            ? '투표를 완료했어요.'
-            : hasVoted === false
-              ? '아직 투표하지 않았어요. 경기 시작 전에 참여해 주세요.'
-              : '경기 시작 전까지 투표할 수 있어요.'}
-        </p>
+        <div className="min-w-0">
+          <div className="flex items-center gap-2 font-semibold">
+            <span className="inline-flex h-2 w-2 rounded-full bg-rose-500 animate-pulse motion-reduce:animate-none" />
+            <span>{banner.headline}</span>
+          </div>
+          <p className="mt-0.5 text-xs text-rose-800 dark:text-rose-200">
+            {banner.description}
+          </p>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={scrollToLiveRelayTimeline}
+            className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700"
+          >
+            문자중계 바로가기
+          </button>
+          {onRefreshLive && (
+            <button
+              type="button"
+              onClick={onRefreshLive}
+              disabled={isRefreshing}
+              className="rounded-lg border border-rose-300 bg-white/90 px-3 py-1.5 text-xs font-semibold text-rose-900 hover:bg-rose-100 disabled:opacity-60 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-100"
+            >
+              {isRefreshing ? '갱신 중...' : '중계 새로고침'}
+            </button>
+          )}
+        </div>
       </div>
     );
   }
 
-  const scrollToRelay = () => {
-    const relay = document.querySelector('[data-testid="prediction-live-relay-timeline"]');
-    setIsRelayMissing(!relay);
-    relay?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <div
-      data-testid="prediction-live-banner"
-      className="mb-3 rounded-lg border border-border bg-muted/40 px-3 py-3 text-15 text-foreground"
+      data-testid="prediction-deadline-countdown-banner"
+      role="status"
+      aria-live="polite"
+      className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50/90 px-4 py-3 text-sm text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-100"
     >
-      <p className="font-bold">경기가 진행 중이에요.</p>
-      <div className="mt-2 flex flex-wrap gap-2">
-        <Button type="button" className="min-h-11" data-testid="prediction-live-scroll" onClick={scrollToRelay}>
-          문자중계 바로가기
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          className="min-h-11"
-          data-testid="prediction-live-reload"
-          onClick={onReloadRelay}
-        >
-          중계 새로고침
-        </Button>
+      <div className="min-w-0">
+        <p className="font-semibold">{banner.headline}</p>
+        <p className="mt-0.5 text-xs text-amber-800 dark:text-amber-200">
+          {banner.description}
+        </p>
       </div>
-      {isRelayMissing ? (
-        <p role="status" className="mt-2">아직 표시할 문자중계가 없어요.</p>
-      ) : null}
+      <span className="shrink-0 rounded-full bg-amber-600/15 px-2.5 py-1 text-xs font-semibold text-amber-900 dark:bg-amber-500/20 dark:text-amber-200">
+        마감 임박
+      </span>
     </div>
   );
 }

@@ -180,6 +180,23 @@ describe('Cheer mobile bottom navigation', () => {
     cy.wait('@searchPosts');
     cy.location('search').should('include', 'q=%EC%A7%81%EA%B4%80%EC%9D%B8%EC%A6%9D');
     cy.contains(searchResult.content).should('be.visible');
+    // The browser draws its own clear button in a search field; next to ours the field showed two X marks.
+    cy.get('input[aria-label="응원글 검색"]').should(($input) => {
+      const part = '::-webkit-search-cancel-button';
+      const flatten = (rules: CSSRuleList): CSSRule[] => Array.from(rules).flatMap((rule) => (
+        'cssRules' in rule ? [rule, ...flatten((rule as CSSGroupingRule).cssRules)] : [rule]
+      ));
+      const hidden = Array.from($input[0].ownerDocument.styleSheets)
+        // Rules of a stylesheet from another origin (the web font) cannot be read.
+        .filter((sheet) => !sheet.href || new URL(sheet.href).origin === $input[0].ownerDocument.location.origin)
+        .flatMap((sheet) => flatten(sheet.cssRules))
+        .some((rule) => {
+          const { selectorText, style } = rule as CSSStyleRule;
+          return selectorText?.endsWith(part) && $input[0].matches(selectorText.slice(0, -part.length))
+            && (style.appearance === 'none' || style.display === 'none');
+        });
+      expect(hidden, 'native clear button switched off').to.equal(true);
+    });
     cy.get('button[aria-label="검색어 지우기"]').click();
     cy.contains(makePost().content).should('be.visible');
     cy.get('[data-testid="cheer-recent-searches"]').should('be.visible').and('contain.text', '직관인증');
