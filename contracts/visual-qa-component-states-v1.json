@@ -100740,6 +100740,64 @@
       "constraints": []
     },
     {
+      "id": "src/components/mate/MateHostDirectMessageCard.tsx#MateHostDirectMessageCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.host-direct-message-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single",
+            "long-korean",
+            "unbroken-token"
+          ],
+          "reason": "The host name is user-provided and must wrap without overflow.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateHostDirectMessageCard.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The parent decides visibility; the card does not branch on identity.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostDirectMessageCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The only control performs a live DM bootstrap request, so the harness renders its resting state.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateHostDirectMessageCard.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The request state is transient and starts only from the live control.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostDirectMessageCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card and button follow both application themes.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostDirectMessageCard.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/moduleFederation/ModuleFederationDesignSystemProbe.tsx#ModuleFederationDesignSystemProbe",
       "status": "registered",
       "renderAccess": "module-export",
