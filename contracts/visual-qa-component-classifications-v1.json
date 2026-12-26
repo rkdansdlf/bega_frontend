@@ -23,6 +23,16 @@
       "exportName": "default"
     },
     {
+      "id": "src/components/mate/MatePaymentSettlementTimeline.tsx#MatePaymentSettlementTimeline",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
       "id": "src/components/mypage/AchievementCelebrationOverlay.tsx#AchievementCelebrationOverlay",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -51,6 +61,16 @@
       "testEvidence": "visual-qa icon gallery exact symbol coverage",
       "renderAccess": "module-export",
       "exportName": "AdminShieldIcon"
+    },
+    {
+      "id": "src/components/prediction/PredictionDeadlineLiveBanner.tsx#PredictionDeadlineLiveBanner",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
     },
     {
       "id": "src/pages/AdminPage.tsx#AdminPage",

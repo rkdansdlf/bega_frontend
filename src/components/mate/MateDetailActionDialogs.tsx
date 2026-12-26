@@ -3,7 +3,9 @@ import { useEffect, useState } from 'react';
 import { Button } from '../ui/plain-button';
 import PlainDialog from '../ui/plain-dialog';
 import { Input } from '../ui/input';
+import { fetchApplicationCancelPreview, type ApplicationCancelPreview } from '../../api/mateCancelPreview';
 import type { CancelReasonType } from '../../types/mate';
+import { getRefundPolicyMessage } from '../../utils/paymentStatus';
 
 type CancelReasonOption = {
   value: CancelReasonType;
@@ -33,6 +35,8 @@ interface MateDetailActionDialogsProps {
   onConfirmSale: () => void;
   onChangeSalePrice: (value: string) => void;
   visualQaStateOverride?: MateDetailActionDialogsVisualQaStateOverride;
+  /** 결제가 있는 신청일 때만 전달한다. 직거래 신청은 null. */
+  applicationId?: number | null;
 }
 
 export default function MateDetailActionDialogs({
@@ -53,6 +57,7 @@ export default function MateDetailActionDialogs({
   onConfirmSale,
   onChangeSalePrice,
   visualQaStateOverride: requestedVisualQaStateOverride,
+  applicationId,
 }: MateDetailActionDialogsProps) {
   const visualQaStateOverride = import.meta.env?.PROD === true
     ? undefined
@@ -63,6 +68,27 @@ export default function MateDetailActionDialogs({
   const [visualSalePrice, setVisualSalePrice] = useState(salePrice);
   const [visualIsCancelling, setVisualIsCancelling] = useState(isCancelling);
   const [visualIsConvertingToSale, setVisualIsConvertingToSale] = useState(isConvertingToSale);
+
+  const [preview, setPreview] = useState<ApplicationCancelPreview | null>(null);
+  const [previewFailed, setPreviewFailed] = useState(false);
+
+  // 환불액은 취소 사유와 무관하므로 창을 열 때 한 번만 조회한다.
+  useEffect(() => {
+    setPreview(null);
+    setPreviewFailed(false);
+    if (!showCancelDialog || !applicationId) return undefined;
+    let active = true;
+    fetchApplicationCancelPreview(applicationId)
+      .then((result) => {
+        if (active) setPreview(result);
+      })
+      .catch(() => {
+        if (active) setPreviewFailed(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, [applicationId, showCancelDialog]);
 
   useEffect(() => {
     if (!visualQaInteractive) return;
@@ -146,9 +172,38 @@ export default function MateDetailActionDialogs({
         )}
       >
         <div className="py-2">
-          <p className="mb-3 text-body text-gray-600 dark:text-white/70">
-            직거래 파티는 취소 시 플랫폼 결제/환불이 적용되지 않습니다.
-          </p>
+          {applicationId ? (
+            <div
+              data-testid="mate-detail-cancel-preview"
+              aria-live="polite"
+              className="mb-3 rounded-lg border border-gray-200 px-3 py-2 text-body text-gray-700 dark:border-zinc-600 dark:text-white/80"
+            >
+              {previewFailed ? (
+                <p>예상 환불액을 불러오지 못했습니다. 취소 시 수수료가 차감될 수 있습니다.</p>
+              ) : !preview ? (
+                <p>예상 환불액을 확인하는 중입니다.</p>
+              ) : (
+                <>
+                  <dl className="grid grid-cols-[auto_1fr] gap-x-3">
+                    <dt>결제 금액</dt>
+                    <dd className="text-right">{preview.grossAmount.toLocaleString()}원</dd>
+                    <dt>수수료</dt>
+                    <dd className="text-right">{preview.feeCharged.toLocaleString()}원</dd>
+                    <dt className="font-semibold">예상 환불액</dt>
+                    <dd className="text-right font-semibold">{preview.refundAmount.toLocaleString()}원</dd>
+                  </dl>
+                  <p className="mt-1">
+                    {getRefundPolicyMessage(preview.refundPolicyApplied, preview.refundAmount, preview.feeCharged)}
+                  </p>
+                  <p className="mt-1 text-gray-500 dark:text-white/60">선택한 취소 사유와 관계없이 같은 금액이 적용됩니다.</p>
+                </>
+              )}
+            </div>
+          ) : (
+            <p className="mb-3 text-body text-gray-600 dark:text-white/70">
+              직거래 파티는 취소 시 플랫폼 결제/환불이 적용되지 않습니다.
+            </p>
+          )}
           <div className="space-y-2" role="group" aria-label="취소 사유">
             {cancelReasonOptions.map((option) => (
               <button

@@ -2135,6 +2135,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'mate.detail-runtime',
     'mate.detail-seat-panel',
     'mate.detail-seat-view',
+    'mate.detail-settlement-timeline',
     'mate.filter-bottom-sheet',
     'mate.guest-sample-list',
     'mate.guide-panel',
@@ -2232,6 +2233,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'prediction.coach-briefing-runtime',
     'prediction.coach-verdict-memo',
     'prediction.combo-animation-runtime',
+    'prediction.deadline-live-banner',
     'prediction.error-overlay',
     'prediction.game-powerup-inventory',
     'prediction.game-summary-timeline',
@@ -15237,6 +15239,28 @@ test('mate detail hero adapter maps date and matchup pressure, layouts, favorite
   );
 });
 
+test('mate detail settlement timeline adapter maps payment and settlement states', () => {
+  const componentId = 'src/components/mate/MatePaymentSettlementTimeline.tsx#MatePaymentSettlementTimeline';
+  const failed = resolveComponentStateAdapter('mate.detail-settlement-timeline', {
+    componentId,
+    states: { data: 'error' },
+    variants: { theme: 'dark' },
+  });
+  assert.equal((failed.props.application as { settlementStatus: string }).settlementStatus, 'FAILED');
+  assert.equal(failed.props.partyStatus, 'CHECKED_IN');
+  assert.equal(failed.captureSelector, '[data-testid="mate-detail-settlement-timeline"]');
+  assert.equal(failed.theme, 'dark');
+
+  assert.throws(
+    () => resolveComponentStateAdapter('mate.detail-settlement-timeline', {
+      componentId,
+      states: { data: 'unknown' },
+      variants: { theme: 'light' },
+    }),
+    /지원하지 않는 Visual QA state: data=unknown/,
+  );
+});
+
 test('mate detail participation adapter maps capacity, roster, status, and theme pressure fail closed', () => {
   const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailParticipationBlock';
   const maximum = resolveComponentStateAdapter('mate.detail-participation-block', {
@@ -15959,4 +15983,17 @@ test('PredictionGamePowerupInventory seeds both hook queries per inventory varia
     }),
     /only supports PredictionGamePowerupInventory/,
   );
+});
+
+test('prediction-deadline-live-banner: PredictionDeadlineLiveBanner adapter binds both modes to local copy', () => {
+  const resolve = (mode: string, refresh: string) => resolveComponentStateAdapter('prediction.deadline-live-banner', {
+    componentId: 'src/components/prediction/PredictionDeadlineLiveBanner.tsx#PredictionDeadlineLiveBanner',
+    states: { data: 'populated', interactions: 'default' },
+    variants: { mode, refresh, theme: 'light' },
+  });
+
+  assert.equal((resolve('closing-soon', 'idle').props.banner as { mode: string }).mode, 'closing-soon');
+  const live = resolve('live-relay', 'refreshing');
+  assert.equal((live.props.banner as { mode: string }).mode, 'live-relay');
+  assert.equal(live.props.isRefreshing, true);
 });
