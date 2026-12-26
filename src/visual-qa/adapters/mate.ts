@@ -4329,6 +4329,53 @@ export const mateStateAdapters: Record<string, ComponentStateAdapter> = {
       theme,
     };
   },
+  'mate.ticket-autofill-summary': (context) => {
+    const data = requireStateValueFromMap(context, 'data', {
+      partial: 'partial',
+      single: 'single',
+    });
+    const interaction = requireStateValueFromMap(context, 'interactions', {
+      default: 'default',
+      'focus-visible': 'focus-visible',
+      hover: 'hover',
+      pressed: 'pressed',
+    });
+    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+      dark: 'dark',
+      light: 'light',
+    });
+    const targetIsValid = interaction === 'default'
+      ? context.interactionTargetId === undefined
+      : context.interactionTargetId === 'dismiss';
+    if (
+      !targetIsValid
+      || context.states.permissions !== undefined
+      || context.states.system !== undefined
+    ) {
+      throw new Error(
+        `지원하지 않는 MateTicketAutoFillSummary state: ${data}:${interaction}:${context.interactionTargetId ?? '<none>'}`,
+      );
+    }
+
+    const isPartial = data === 'partial';
+
+    return {
+      props: {
+        summary: {
+          filledFields: isPartial ? ['gameDate', 'stadium'] : ['gameDate', 'stadium', 'cheeringSide', 'ticketPrice'],
+          filledLabels: isPartial ? ['경기일', '구장'] : ['경기일', '구장', '응원 방향', '티켓 가격'],
+          missingFields: isPartial ? ['cheeringSide', 'ticketPrice'] : [],
+          missingLabels: isPartial ? ['응원 방향', '티켓 가격'] : [],
+          confidence: isPartial ? null : 0.93,
+          gameMatched: !isPartial,
+        },
+        onDismiss: () => {},
+      },
+      captureSelector: '[data-testid="mate-ticket-autofill-summary"]',
+      surfaceClassName: 'block min-h-dvh w-80 max-w-none overflow-visible rounded-none border-0 bg-background p-4 shadow-none',
+      theme,
+    };
+  },
   'mate.create-match-step': (context) => {
     const data = requireStateValueFromMap(context, 'data', {
       'long-korean': 'long-korean',

@@ -2164,6 +2164,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'mate.sort-dropdown',
     'mate.status-tabs',
     'mate.team-filter-button',
+    'mate.ticket-autofill-summary',
     'mate.ticket-verification',
     'mate.today-count-badge',
     'mate.view-toggle',
