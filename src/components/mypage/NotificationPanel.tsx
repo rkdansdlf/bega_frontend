@@ -360,7 +360,7 @@ export default function NotificationPanel({
                 aria-selected={activeTab === tab}
                 data-testid={`notification-tab-${tab.toLowerCase()}`}
                 onClick={() => setActiveTab(tab)}
-                className={`inline-flex min-h-11 min-w-11 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-md border-b-2 px-[8px] text-body font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${activeTab === tab
+                className={`inline-flex min-h-11 min-w-11 flex-auto items-center justify-center gap-1 whitespace-nowrap rounded-md border-b-2 px-[8px] text-body font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${activeTab === tab
                   ? 'border-primary text-primary dark:text-primary-light'
                   : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300 dark:hover:text-white'
                   }`}
@@ -382,7 +382,7 @@ export default function NotificationPanel({
               onClick={() => setUnreadOnly((prev) => !prev)}
               className={`min-h-11 rounded-full border px-3 py-1 text-caption font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${unreadOnly
                 ? 'border-primary bg-primary/10 text-primary dark:text-primary-light'
-                : 'border-gray-200 text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-secondary'
+                : 'border-gray-200 text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-input/50'
                 }`}
             >
               안 읽음만 ({unreadCount})
