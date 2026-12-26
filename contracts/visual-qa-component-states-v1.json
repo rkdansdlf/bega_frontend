@@ -115858,6 +115858,85 @@
       ]
     },
     {
+      "id": "src/components/ranking/RankingPredictionAccuracyCard.tsx#RankingPredictionAccuracyCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "ranking.accuracy-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "populated"
+          ],
+          "reason": "The accuracy card renders the computed summary for the provided saved prediction result; empty teamDetails returns null.",
+          "owner": "frontend-prediction",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#ranking-accuracy-card"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "RankingPredictionAccuracyCard receives an already-authorized saved result and does not branch on identity or authorization.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/ranking/RankingPredictionAccuracyCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default",
+            "focus-visible"
+          ]
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Accuracy metrics are computed synchronously from the provided result without transport or loading states.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/ranking/RankingPredictionAccuracyCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "accuracy",
+            "values": [
+              "exact",
+              "mismatch",
+              "missing-rank"
+            ],
+            "reason": "Exact, mismatched, and missing current ranks exercise high-score, mid/low-score, and pending-standings layouts.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/ranking/RankingPredictionAccuracyCard.tsx"
+          },
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card styles both light and dark themes.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/ranking/RankingPredictionAccuracyCard.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {
+        "focus-visible": {
+          "action": "focus-visible",
+          "targets": [
+            {
+              "id": "copy-summary",
+              "selector": "[data-testid=\"ranking-accuracy-copy-button\"]"
+            }
+          ],
+          "reason": "The copy summary button is the keyboard-focusable control in the accuracy card.",
+          "owner": "frontend-prediction",
+          "testEvidence": "src/components/ranking/RankingPredictionAccuracyCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/ranking/RankingPredictionResultPanel.tsx#RankingPredictionResultPanel",
       "status": "registered",
       "renderAccess": "module-export",

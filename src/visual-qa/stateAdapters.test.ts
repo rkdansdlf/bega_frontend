@@ -2291,6 +2291,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'public-navbar.menu-panel',
     'public-navbar.shell',
     'quote-repost.editor',
+    'ranking.accuracy-card',
     'ranking.completion-panel',
     'ranking.item',
     'ranking.prediction',
@@ -16017,4 +16018,40 @@ test('PredictionStreakDefenseBanner seeds the summary query per status variant',
     assert.equal(resolve(status).queryData?.length, 1);
   }
   assert.throws(() => resolve('unknown'));
+});
+
+test('ranking-accuracy-card: RankingPredictionAccuracyCard adapter resolves accuracy variants and rejects unknown components', () => {
+  const componentId = 'src/components/ranking/RankingPredictionAccuracyCard.tsx#RankingPredictionAccuracyCard';
+  const resolve = (accuracy: string, theme = 'light') => resolveComponentStateAdapter(
+    'ranking.accuracy-card',
+    {
+      componentId,
+      states: { data: 'populated', interactions: 'default' },
+      variants: { accuracy, theme },
+    },
+  );
+
+  const exact = resolve('exact');
+  const exactResult = exact.props.result as { teamDetails: Array<{ currentRank: number | null }> };
+  assert.equal(exact.captureSelector, '[data-testid="ranking-accuracy-summary-card"]');
+  assert.equal(exactResult.teamDetails.length, 5);
+  assert.ok(exactResult.teamDetails.every((detail, index) => detail.currentRank === index + 1));
+
+  const mismatch = resolve('mismatch', 'dark');
+  const mismatchResult = mismatch.props.result as { teamDetails: Array<{ currentRank: number | null }> };
+  assert.equal(mismatch.theme, 'dark');
+  assert.ok(mismatchResult.teamDetails.every((detail, index) => detail.currentRank !== index + 1));
+
+  const missing = resolve('missing-rank');
+  const missingResult = missing.props.result as { teamDetails: Array<{ currentRank: number | null }> };
+  assert.ok(missingResult.teamDetails.every((detail) => detail.currentRank === null));
+
+  assert.throws(
+    () => resolveComponentStateAdapter('ranking.accuracy-card', {
+      componentId: 'src/components/ranking/RankingPredictionResultPanel.tsx#RankingPredictionResultPanel',
+      states: { data: 'populated', interactions: 'default' },
+      variants: { accuracy: 'exact', theme: 'light' },
+    }),
+    /only supports RankingPredictionAccuracyCard/,
+  );
 });
