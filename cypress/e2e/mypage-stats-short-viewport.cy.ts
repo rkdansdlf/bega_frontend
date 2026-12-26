@@ -1,5 +1,6 @@
 /// <reference types="cypress" />
 
+import { readabilityFindings } from '../support/clippedControls';
 import { seedCypressAuthState } from '../support/auth';
 
 const user = {
@@ -90,7 +91,7 @@ describe('MyPage statistics error on short mobile viewports', () => {
           const messageRect = message!.getBoundingClientRect();
           const navTop = nav!.getBoundingClientRect().top;
           const section = message!.closest<HTMLElement>('section[data-screen-label="나의 기록"]')!;
-          cy.writeFile(`../output/mypage-stats-short-viewport-20260927/${height}-${theme}.json`, {
+          cy.writeFile(`${Cypress.config('screenshotsFolder')}/mypage-stats-short-${height}-${theme}.json`, {
             viewport: { width: win.innerWidth, height: win.innerHeight },
             theme,
             sectionClass: section.className,
@@ -100,10 +101,16 @@ describe('MyPage statistics error on short mobile viewports', () => {
             navTop,
             scrollY: win.scrollY,
           }).then(() => {
+            expect(readabilityFindings(section), 'error guidance is readable').to.deep.equal([]);
             expect(messageRect.top, 'error guidance is in the viewport').to.be.at.least(0);
             expect(messageRect.bottom, 'error guidance clears navigation').to.be.at.most(navTop - 8);
             cy.screenshot(`mypage-stats-${height}-${theme}-initial`, { capture: 'viewport' });
           });
+        });
+        // 글자를 200%로 키우면 첫 화면을 넘칠 수 있지만, 낱말이 끊기거나 상자를 벗어나면 안 된다.
+        cy.document().then((doc) => { doc.documentElement.style.fontSize = '32px'; });
+        cy.get('section[data-screen-label="나의 기록"]').should(($section) => {
+          expect(readabilityFindings($section[0]), 'large error guidance is readable').to.deep.equal([]);
         });
       });
     }

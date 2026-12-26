@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { readabilityFindings } from '../support/clippedControls';
+
 export {};
 
 // No mail is sent: all API responses and the fictional address remain local.
@@ -54,6 +56,7 @@ describe('Password reset request synthetic responsive states', () => {
                             expect(win.getComputedStyle(doc.documentElement).fontSize).to.equal(`${font}px`);
                             expect(doc.documentElement.classList.contains('dark')).to.equal(theme === 'dark');
                             const documentWidth = Math.max(doc.documentElement.scrollWidth, doc.body.scrollWidth);
+                            findings.push(...readabilityFindings($header[0].parentElement!).map((item) => `${state}: ${item}`));
                             if (documentWidth > width + 1) findings.push(`${state}: document overflow`);
                             const copy = Array.from($header[0].parentElement!.querySelectorAll<HTMLElement>('h1,h2,p,label'))
                                 .filter((el) => el.getClientRects().length).map((el) => {

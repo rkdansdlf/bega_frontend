@@ -111,3 +111,13 @@ export const truncatedLabels = (root: Element): string[] => {
             && element.clientWidth > 0 && element.scrollWidth > element.clientWidth)
         .map((element) => element.textContent?.trim().slice(0, 30) ?? element.tagName);
 };
+
+/** 끊긴 단어, "…"로 줄어든 글자, 상자 밖으로 나간 글자를 한 번에 모은다. */
+export const readabilityFindings = (
+    root: HTMLElement,
+    boxSelector = 'h1, h2, h3, p, span, a, label, button, input',
+): string[] => [
+    ...splitWords(root).map((word) => `word split across lines: ${word}`),
+    ...truncatedLabels(root).map((label) => `label cut with an ellipsis: ${label}`),
+    ...outsideBox(root, boxSelector).map((name) => `outside the box: ${name}`),
+];

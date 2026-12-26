@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { readabilityFindings } from '../support/clippedControls';
+
 describe('Actual catch-all route, synthetic guest responsive checks', () => {
     for (const width of [320, 390, 1280]) {
         for (const font of [16, 32]) {
@@ -54,6 +56,7 @@ describe('Actual catch-all route, synthetic guest responsive checks', () => {
                         const root = $root[0], doc = root.ownerDocument, win = doc.defaultView!;
                         expect(win.getComputedStyle(doc.documentElement).fontSize).to.equal(`${font}px`);
                         expect(doc.documentElement.classList.contains('dark')).to.equal(theme === 'dark');
+                        findings.push(...readabilityFindings(root));
                         const documentWidth = Math.max(doc.body.scrollWidth, doc.documentElement.scrollWidth);
                         if (documentWidth > width + 1) findings.push('document overflow');
                         const copy = Array.from(root.querySelectorAll<HTMLElement>('h1,p')).map((el) => {

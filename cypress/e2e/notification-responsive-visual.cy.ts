@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { readabilityFindings } from '../support/clippedControls';
+
 export {};
 
 const viewports = [320, 390, 1280] as const;
@@ -128,6 +130,7 @@ describe('Notification popover synthetic responsive states', () => {
                             expect(rect.right, 'popover right gutter').to.be.at.most(viewportWidth - 16);
                             expect(rect.top, 'popover top').to.be.at.least(0);
                             expect(rect.bottom, 'popover bottom').to.be.at.most(panel.ownerDocument.defaultView!.innerHeight);
+                            expect(readabilityFindings(panel), 'popover copy is readable').to.deep.equal([]);
                             expect(panel.scrollWidth, 'popover internal width').to.be.at.most(panel.clientWidth + 1);
                             expectPopoverAboveDock(panel.ownerDocument);
                             const scrollArea = panel.lastElementChild!;
@@ -252,6 +255,11 @@ describe('Notification popover synthetic responsive states', () => {
                         });
                     });
                     cy.screenshot(`notification-${id}`, { capture: 'viewport' });
+                    cy.intercept('DELETE', '**/api/notifications/930001', { statusCode: 200, body: {} }).as('deleteNotification');
+                    cy.get('[data-testid="notification-delete-930001"]').click();
+                    cy.wait('@deleteNotification');
+                    cy.get('[data-testid="notification-item-930001"]').should('not.exist');
+                    cy.get('[data-testid="notification-item-930002"]').should('exist');
                 });
             }
         }
