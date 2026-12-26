@@ -3098,6 +3098,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/leaderboard/me/streak-defense": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMyStreakDefense"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/leaderboard/powerups": {
         parameters: {
             query?: never;
@@ -8053,6 +8069,27 @@ export interface components {
             /** Format: date-time */
             updatedAt?: string;
             verified?: boolean;
+        };
+        StreakDefenseSummaryDto: {
+            atRisk?: boolean;
+            /** Format: int32 */
+            currentStreak?: number;
+            goldenGloveActiveForGame?: boolean;
+            /** Format: int32 */
+            goldenGloveCount?: number;
+            magicBatActiveForGame?: boolean;
+            /** Format: int32 */
+            magicBatCount?: number;
+            /** Format: int32 */
+            maxStreak?: number;
+            /** Format: int32 */
+            nextStreakMilestone?: number;
+            recommendationReason?: string;
+            recommendedPowerup?: string;
+            /** Format: int32 */
+            scouterCount?: number;
+            /** Format: int32 */
+            winsToNextMilestone?: number;
         };
         StreamingResponseBody: unknown;
         TargetUser: {
@@ -13365,6 +13402,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PagedModelRecentScoreDto"];
+                };
+            };
+        };
+    };
+    getMyStreakDefense: {
+        parameters: {
+            query?: {
+                gameId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StreakDefenseSummaryDto"];
                 };
             };
         };
