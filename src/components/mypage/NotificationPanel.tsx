@@ -382,7 +382,7 @@ export default function NotificationPanel({
               onClick={() => setUnreadOnly((prev) => !prev)}
               className={`min-h-11 rounded-full border px-3 py-1 text-caption font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${unreadOnly
                 ? 'border-primary bg-primary/10 text-primary dark:text-primary-light'
-                : 'border-gray-200 text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-secondary'
+                : 'border-gray-200 text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-input/50'
                 }`}
             >
               안 읽음만 ({unreadCount})
