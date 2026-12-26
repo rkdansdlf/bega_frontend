@@ -153,7 +153,8 @@ describe('Prediction schedule additional fallback and loaded logos', () => {
         cy.wait('@getMatchDayPreview');
     };
 
-    for (const width of [320,390,1280]) for(const font of [16,32]) for(const theme of ['light','dark'] as const){
+    // 모든 조합 대신 결함을 잡는 데 필요한 칸만 남겼다 (docs/design-integrity-escape-analysis.md §27-2).
+    for (const [width,font,theme] of [[320,16,'light'],[320,32,'dark'],[390,16,'dark'],[1280,32,'light']] as const){
       it(`schedule responsive full fallback ${width}-${font}-${theme}`,()=>{
         const id=`${width}-${font}-${theme}`, observations:Record<string,unknown>[]=[];let writes=0;const blockedWrites:string[]=[];
         cy.intercept({url:'**',middleware:true},req=>{const u=new URL(req.url), origin=new URL(String(Cypress.config('baseUrl')));

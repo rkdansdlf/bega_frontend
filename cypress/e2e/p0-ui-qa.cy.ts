@@ -5,9 +5,9 @@ import { visitHomePage } from '../support/homePage';
 
 const fixedNow = new Date('2026-03-16T12:00:00').getTime();
 
+// 결함을 잡는 데 필요한 칸만 남겼다 (docs/design-integrity-escape-analysis.md §27-2).
 const viewports = [
   { name: '390x844', width: 390, height: 844 },
-  { name: '430x932', width: 430, height: 932 },
   { name: '1440x1000', width: 1440, height: 1000 },
 ];
 

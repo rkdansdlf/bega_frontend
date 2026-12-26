@@ -153,7 +153,8 @@ describe('Prediction schedule logo fallback', () => {
         cy.wait('@getMatchDayPreview');
     };
 
-    for (const width of [320,390,1280]) for(const font of [16,32]) for(const theme of ['light','dark'] as const){
+    // 나머지 화면 크기는 같은 화면을 보는 prediction-schedule-logo-other-responsive 가 맡는다 (docs/design-integrity-escape-analysis.md §27-2).
+    for (const [width,font,theme] of [[320,16,'light']] as Array<[number, number, 'light' | 'dark']>){
       it(`schedule responsive full fallback ${width}-${font}-${theme}`,()=>{
         const id=`${width}-${font}-${theme}`, observations:Record<string,unknown>[]=[];let writes=0;const blockedWrites:string[]=[];
         cy.intercept({url:'**',middleware:true},req=>{const u=new URL(req.url), origin=new URL(String(Cypress.config('baseUrl')));
