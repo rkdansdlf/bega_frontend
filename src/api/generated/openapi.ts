@@ -1914,6 +1914,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/cheer/battle/recap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getBattleRecap"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/cheer/battle/{gameId}/status": {
         parameters: {
             query?: never;
@@ -5558,6 +5574,13 @@ export interface components {
             stadium?: string;
             verified?: boolean;
         };
+        CheerBattleRecapDto: {
+            /** Format: date */
+            date?: string;
+            games?: components["schemas"]["GameBattleRecap"][];
+            /** Format: int32 */
+            totalVotesAcrossGames?: number;
+        };
         CheerBattleStatusRes: {
             myVote?: string;
             stats?: {
@@ -6070,6 +6093,29 @@ export interface components {
             /** Format: int64 */
             followingCount?: number;
             notifyNewPosts?: boolean;
+        };
+        GameBattleRecap: {
+            /** Format: int32 */
+            awayScore?: number;
+            awayTeam?: string;
+            /** Format: double */
+            awayVoteRate?: number;
+            /** Format: int32 */
+            awayVotes?: number;
+            battleWinnerTeam?: string;
+            gameId?: string;
+            gameStatus?: string;
+            /** Format: int32 */
+            homeScore?: number;
+            homeTeam?: string;
+            /** Format: double */
+            homeVoteRate?: number;
+            /** Format: int32 */
+            homeVotes?: number;
+            shareText?: string;
+            stadium?: string;
+            /** Format: int32 */
+            totalVotes?: number;
         };
         GameDetailDto: {
             /** Format: int32 */
@@ -11525,6 +11571,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponse"];
+                };
+            };
+        };
+    };
+    getBattleRecap: {
+        parameters: {
+            query?: {
+                date?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CheerBattleRecapDto"];
                 };
             };
         };
