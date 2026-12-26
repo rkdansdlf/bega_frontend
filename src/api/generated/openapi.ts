@@ -8142,11 +8142,16 @@ export interface components {
             };
         };
         TicketInfo: {
+            autoFilledFields?: string[];
             awayTeam?: string;
+            cheeringSide?: string;
+            /** Format: double */
+            confidence?: number;
             date?: string;
             /** Format: int64 */
             gameId?: number;
             homeTeam?: string;
+            missingRequiredFields?: string[];
             /** Format: int32 */
             peopleCount?: number;
             /** Format: int32 */
@@ -8154,6 +8159,7 @@ export interface components {
             reservationNumber?: string;
             row?: string;
             seat?: string;
+            seatCategory?: string;
             section?: string;
             stadium?: string;
             time?: string;
