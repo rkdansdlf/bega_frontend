@@ -1,0 +1,18 @@
+/*
+ * 원정 / 점수 / 홈 세 칸은 글자가 커지면 점수 칸이 한 글자 폭까지 줄어 점수가 잘렸다.
+ * 컨테이너 쿼리의 rem 은 화면에 적용된 글자 크기를 따르므로, 자리가 모자라면 점수를 윗줄 전체로 올린다.
+ */
+.prediction-match-score-host {
+  container-type: inline-size;
+}
+
+@container (max-width: 12rem) {
+  .prediction-match-score-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .prediction-match-score-grid > .prediction-match-score {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}
