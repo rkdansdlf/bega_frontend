@@ -1206,6 +1206,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/applications/{applicationId}/cancel-preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["previewCancellation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/applications/{applicationId}/reject": {
         parameters: {
             query?: never;
@@ -2314,6 +2330,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/diary/season-report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getSeasonReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/diary/seat-views": {
         parameters: {
             query?: never;
@@ -3042,6 +3074,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["getMyScoreHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/leaderboard/me/streak-defense": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMyStreakDefense"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5764,6 +5812,41 @@ export interface components {
             unlockedAchievements?: components["schemas"]["AchievementDto"][];
             winningName?: string;
         };
+        DiarySeasonReportDto: {
+            bestOpponent?: string;
+            /** Format: int32 */
+            currentWinStreak?: number;
+            earnedBadges?: string[];
+            happiestMonth?: string;
+            highlights?: string[];
+            /** Format: int32 */
+            longestWinStreak?: number;
+            luckyDay?: string;
+            /** Format: int32 */
+            mostVisitedCount?: number;
+            mostVisitedStadium?: string;
+            personaTagline?: string;
+            personaTitle?: string;
+            /** Format: int32 */
+            seasonYear?: number;
+            shareSummaryText?: string;
+            /** Format: int32 */
+            totalCount?: number;
+            /** Format: int32 */
+            totalDraws?: number;
+            /** Format: int32 */
+            totalLosses?: number;
+            /** Format: int32 */
+            totalWins?: number;
+            /** Format: double */
+            winRate?: number;
+            /** Format: int32 */
+            yearlyCount?: number;
+            /** Format: double */
+            yearlyWinRate?: number;
+            /** Format: int32 */
+            yearlyWins?: number;
+        };
         DiaryStatisticsDto: {
             /** Format: int32 */
             awayVisitCount?: number;
@@ -6449,6 +6532,22 @@ export interface components {
             /** Format: int32 */
             totalPages: number;
         };
+        MateApplicationCancelPreviewResponse: {
+            /** Format: int64 */
+            applicationId?: number;
+            /** Format: int32 */
+            feeCharged?: number;
+            /** Format: int32 */
+            grossAmount?: number;
+            paid?: boolean;
+            /** @enum {string} */
+            paymentStatus?: "PAID" | "REFUND_REQUESTED" | "CANCELED" | "REFUND_FAILED";
+            /** Format: int32 */
+            refundAmount?: number;
+            refundPolicyApplied?: string;
+            /** @enum {string} */
+            settlementStatus?: "PENDING" | "REQUESTED" | "COMPLETED" | "FAILED" | "SKIPPED" | "REFUNDED_AFTER_SETTLEMENT";
+        };
         MateApplicationCancelRequest: {
             cancelMemo?: string;
             /** @enum {string} */
@@ -7034,7 +7133,7 @@ export interface components {
             relatedId?: number;
             title?: string;
             /** @enum {string} */
-            type?: "APPLICATION_RECEIVED" | "APPLICATION_APPROVED" | "APPLICATION_REJECTED" | "PARTY_EXPIRED" | "PARTY_AUTO_COMPLETED" | "GAME_TOMORROW_REMINDER" | "GAME_DAY_REMINDER" | "HOST_RESPONSE_NUDGE" | "REVIEW_REQUEST" | "PARTY_CANCELLED_HOST_DELETED" | "PARTY_PARTICIPANT_LEFT" | "POST_COMMENT" | "COMMENT_REPLY" | "POST_LIKE" | "POST_REPOST" | "NEW_FOLLOWER" | "FOLLOWING_NEW_POST" | "NEW_DEVICE_LOGIN" | "RANKING_PREDICTION_SETTLED";
+            type?: "APPLICATION_RECEIVED" | "APPLICATION_APPROVED" | "APPLICATION_REJECTED" | "PARTY_EXPIRED" | "PARTY_AUTO_COMPLETED" | "GAME_TOMORROW_REMINDER" | "GAME_DAY_REMINDER" | "HOST_RESPONSE_NUDGE" | "REVIEW_REQUEST" | "PARTY_CANCELLED_HOST_DELETED" | "PARTY_PARTICIPANT_LEFT" | "POST_COMMENT" | "COMMENT_REPLY" | "POST_LIKE" | "POST_REPOST" | "NEW_FOLLOWER" | "FOLLOWING_NEW_POST" | "NEW_DEVICE_LOGIN" | "RANKING_PREDICTION_SETTLED" | "PREDICTION_DEADLINE_REMINDER";
         };
         OAuthEmailChallengeConfirmDto: {
             token: string;
@@ -7935,6 +8034,27 @@ export interface components {
             updatedAt?: string;
             verified?: boolean;
         };
+        StreakDefenseSummaryDto: {
+            atRisk?: boolean;
+            /** Format: int32 */
+            currentStreak?: number;
+            goldenGloveActiveForGame?: boolean;
+            /** Format: int32 */
+            goldenGloveCount?: number;
+            magicBatActiveForGame?: boolean;
+            /** Format: int32 */
+            magicBatCount?: number;
+            /** Format: int32 */
+            maxStreak?: number;
+            /** Format: int32 */
+            nextStreakMilestone?: number;
+            recommendationReason?: string;
+            recommendedPowerup?: string;
+            /** Format: int32 */
+            scouterCount?: number;
+            /** Format: int32 */
+            winsToNextMilestone?: number;
+        };
         StreamingResponseBody: unknown;
         TargetUser: {
             favoriteTeam?: string;
@@ -8022,11 +8142,16 @@ export interface components {
             };
         };
         TicketInfo: {
+            autoFilledFields?: string[];
             awayTeam?: string;
+            cheeringSide?: string;
+            /** Format: double */
+            confidence?: number;
             date?: string;
             /** Format: int64 */
             gameId?: number;
             homeTeam?: string;
+            missingRequiredFields?: string[];
             /** Format: int32 */
             peopleCount?: number;
             /** Format: int32 */
@@ -8034,6 +8159,7 @@ export interface components {
             reservationNumber?: string;
             row?: string;
             seat?: string;
+            seatCategory?: string;
             section?: string;
             stadium?: string;
             time?: string;
@@ -10304,6 +10430,28 @@ export interface operations {
             };
         };
     };
+    previewCancellation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                applicationId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["MateApplicationCancelPreviewResponse"];
+                };
+            };
+        };
+    };
     rejectApplication: {
         parameters: {
             query?: never;
@@ -12140,6 +12288,26 @@ export interface operations {
             };
         };
     };
+    getSeasonReport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["DiarySeasonReportDto"];
+                };
+            };
+        };
+    };
     getSeatViewPhotos: {
         parameters: {
             query: {
@@ -13178,6 +13346,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PagedModelRecentScoreDto"];
+                };
+            };
+        };
+    };
+    getMyStreakDefense: {
+        parameters: {
+            query?: {
+                gameId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["StreakDefenseSummaryDto"];
                 };
             };
         };

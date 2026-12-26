@@ -73,6 +73,25 @@
       "exportName": "default"
     },
     {
+      "id": "src/components/prediction/PredictionStreakDefenseBanner.tsx#POWERUP_CTA_LABEL",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable object-literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=object-literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/prediction/PredictionStreakDefenseBanner.tsx#PredictionStreakDefenseBanner",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
       "id": "src/pages/AdminPage.tsx#AdminPage",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
