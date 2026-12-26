@@ -286,6 +286,7 @@ export default function AdminReportDetailDrawer({
             {!visualQaStateOverride ? (
               <AdminReportAiTriageCard
                 reportId={selectedReportDetail.id}
+                postContent={selectedReportDetail.postContent}
                 postPreview={selectedReportDetail.postPreview}
                 reportReason={selectedReportDetail.reason}
                 onApplyMemo={(summary) => updateAdminMemo(

@@ -60,4 +60,13 @@ describe('aiModerationGuidance', () => {
     assert.equal(clamped.length, ADMIN_MEMO_MAX_LENGTH);
     assert.equal(clamped.startsWith('기존 메모\n'), true);
   });
+
+  it('keeps the whole post in the triage input without splitting emoji', () => {
+    const longest = `${'가'.repeat(4998)}🔥끝`;
+    assert.ok(buildAdminTriageInput(longest, 'SPAM').endsWith('🔥끝'));
+
+    const overflow = buildAdminTriageInput('🔥'.repeat(6000), null);
+    assert.equal(Array.from(overflow).length, 5100);
+    assert.ok(overflow.endsWith('🔥'));
+  });
 });
