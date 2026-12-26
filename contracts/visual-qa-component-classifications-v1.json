@@ -1148,6 +1148,15 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/cheer/CheerComposerRuntime.tsx#LazyCheerSafetyCheckBanner",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/cheer/CheerDetail.tsx#CheerDetail",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -4960,6 +4969,16 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/mate/MateTicketAutoFillSummary.tsx#MateTicketAutoFillSummary",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
       "id": "src/components/mate/MateTodayCountBadge.tsx#MateTodayCountBadge",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -5435,24 +5454,6 @@
       "exportName": "NotificationUserPlusIcon"
     },
     {
-      "id": "src/components/mypage/NotificationPanel.tsx#CHEER_NOTIFICATION_TYPES",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable array-literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=array-literal",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
-      "id": "src/components/mypage/NotificationPanel.tsx#MATE_NOTIFICATION_TYPES",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable array-literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=array-literal",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
       "id": "src/components/mypage/NotificationPanel.tsx#NotificationPanel",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -5588,6 +5589,16 @@
     },
     {
       "id": "src/components/offseason/OffSeasonHomePrimaryRuntime.tsx#OffSeasonHomePrimaryRuntime",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.tsx#OffseasonFavoriteTeamHighlightCard",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
       "reason": "The callable contains JSX and is included as a visual React render unit.",
@@ -7979,6 +7990,25 @@
       "exportName": "UsersAdminPanel"
     },
     {
+      "id": "src/components/admin/AdminReportAiTriageCard.tsx#AdminReportAiTriageCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/admin/AdminReportAiTriageCard.tsx#BADGE_CLASS_MAP",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable object-literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=object-literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/ads/AdSlot.tsx#AdSlot",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -8786,6 +8816,25 @@
       "testEvidence": "visual-qa icon gallery exact symbol coverage",
       "renderAccess": "module-export",
       "exportName": "CommentTrashIcon"
+    },
+    {
+      "id": "src/components/cheer/CheerSafetyCheckBanner.tsx#CheerSafetyCheckBanner",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/cheer/CheerSafetyCheckBanner.tsx#TONE_CLASS_MAP",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable object-literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=object-literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
     },
     {
       "id": "src/components/common/CoachMarkdown.tsx#CoachMarkdown",

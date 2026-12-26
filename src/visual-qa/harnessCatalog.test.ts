@@ -1098,7 +1098,7 @@ test('automatic component probes include every module-export visual candidate wi
 });
 
 test('registered component states expand to executable adapter-backed scenarios', () => {
-  assert.equal(AUTOMATIC_COMPONENT_STATE_SCENARIOS.length, 93297);
+  assert.equal(AUTOMATIC_COMPONENT_STATE_SCENARIOS.length, 93402);
   assert.ok(AUTOMATIC_COMPONENT_STATE_SCENARIOS.every(({ kind }) => kind === 'component-state'));
   const registeredDataStates = new Set(AUTOMATIC_COMPONENT_STATE_SCENARIOS
     .map(({ states }) => states.data)
@@ -1111,7 +1111,7 @@ test('registered component states expand to executable adapter-backed scenarios'
   )));
   assert.equal(
     new Set(AUTOMATIC_COMPONENT_STATE_SCENARIOS.map(({ componentId }) => componentId)).size,
-    516,
+    520,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
@@ -2026,7 +2026,7 @@ test('registered component states expand to executable adapter-backed scenarios'
       || componentId.startsWith('src/pages/OffSeason')
       || componentId.startsWith('src/components/offseason/')
   ));
-  assert.equal(new Set(offseasonPublicDirect.map(({ componentId }) => componentId)).size, 17);
+  assert.equal(new Set(offseasonPublicDirect.map(({ componentId }) => componentId)).size, 18);
   assert.ok(offseasonPublicDirect.some(({ componentId, variants }) => (
     componentId === 'src/components/offseason/OffSeasonHome.tsx#OffSeasonHome'
       && variants.openingState === 'started'
@@ -4052,7 +4052,7 @@ test('offseason public route tree has no pending direct or hosted visual symbol'
       || id === 'src/pages/AppRoutes.tsx#OffSeasonListPage'
   ));
 
-  assert.equal(offseasonEntries.length, 32);
+  assert.equal(offseasonEntries.length, 33);
   assert.deepEqual(
     offseasonEntries.filter(({ status }) => status !== 'registered'),
     [],
