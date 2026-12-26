@@ -3891,6 +3891,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/predictions/ranking/accuracy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMyAccuracyComparison"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/predictions/ranking/current-season": {
         parameters: {
             query?: never;
@@ -5477,6 +5493,15 @@ export interface components {
         ApiResponsePublicUserProfileDto: {
             code?: string;
             data?: components["schemas"]["PublicUserProfileDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponseRankingPredictionAccuracyDto: {
+            code?: string;
+            data?: components["schemas"]["RankingPredictionAccuracyDto"];
             errors?: {
                 [key: string]: string;
             };
@@ -7902,6 +7927,30 @@ export interface components {
         QuoteRepostReq: {
             content: string;
         };
+        RankingPredictionAccuracyDto: {
+            /** Format: int32 */
+            accuracyScore?: number;
+            /** Format: double */
+            averageRankError?: number;
+            comparisons?: components["schemas"]["TeamComparison"][];
+            /** Format: int32 */
+            exactMatchCount?: number;
+            gradeLabel?: string;
+            /** Format: int32 */
+            playoffMatchCount?: number;
+            /** Format: int32 */
+            rankedTeams?: number;
+            /** Format: int32 */
+            seasonYear?: number;
+            settled?: boolean;
+            shareSummary?: string;
+            /** Format: int32 */
+            totalAbsoluteError?: number;
+            /** Format: int32 */
+            totalTeams?: number;
+            /** Format: int32 */
+            withinOneRankCount?: number;
+        };
         RankingPredictionCurrentSeasonDto: {
             /** Format: int32 */
             seasonYear: number;
@@ -8249,6 +8298,18 @@ export interface components {
             id?: number;
             name?: string;
             profileImageUrl?: string;
+        };
+        TeamComparison: {
+            /** Format: int32 */
+            actualRank?: number;
+            exactMatch?: boolean;
+            /** Format: int32 */
+            predictedRank?: number;
+            /** Format: int32 */
+            rankDiff?: number;
+            teamId?: string;
+            teamName?: string;
+            withinOneRank?: boolean;
         };
         TeamEntity: {
             activeKboTeam?: boolean;
@@ -14988,6 +15049,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["RankingPredictionResponseDto"];
+                };
+            };
+        };
+    };
+    getMyAccuracyComparison: {
+        parameters: {
+            query?: {
+                seasonYear?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseRankingPredictionAccuracyDto"];
                 };
             };
         };

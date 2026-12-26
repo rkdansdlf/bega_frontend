@@ -108296,6 +108296,114 @@
       "constraints": []
     },
     {
+      "id": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.tsx#OffseasonFavoriteTeamHighlightCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "offseason.list.favorite-team-highlight"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single",
+            "maximum-supported",
+            "long-korean",
+            "unbroken-token"
+          ],
+          "reason": "The summary card owns empty, populated, dense, Korean copy-pressure, and unbroken-token states.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card renders when given a favoriteTeamCode prop and performs no permission check.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default",
+            "hover",
+            "focus-visible",
+            "pressed"
+          ]
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass initialSummary and perform no network request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The summary card exposes light and dark surfaces.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.tsx"
+          },
+          {
+            "name": "filter",
+            "values": [
+              "inactive",
+              "active"
+            ],
+            "reason": "The 1-click favorite team filter CTA switches label and style between inactive and active states.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.test.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {
+        "hover": {
+          "action": "hover",
+          "targets": [
+            {
+              "id": "filter-toggle",
+              "selector": "[data-testid=\"offseason-favorite-team-filter-toggle\"]"
+            }
+          ],
+          "reason": "The favorite team filter toggle button exposes hover feedback.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.tsx"
+        },
+        "focus-visible": {
+          "action": "focus-visible",
+          "targets": [
+            {
+              "id": "filter-toggle",
+              "selector": "[data-testid=\"offseason-favorite-team-filter-toggle\"]"
+            }
+          ],
+          "reason": "The favorite team filter toggle button is keyboard reachable with visible focus.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.tsx"
+        },
+        "pressed": {
+          "action": "pressed",
+          "targets": [
+            {
+              "id": "filter-toggle",
+              "selector": "[data-testid=\"offseason-favorite-team-filter-toggle\"]"
+            }
+          ],
+          "reason": "The favorite team filter toggle button remains measurable while pressed.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/offseason/OffseasonMobileCards.tsx#OffseasonMobileCards",
       "status": "registered",
       "renderAccess": "module-export",
