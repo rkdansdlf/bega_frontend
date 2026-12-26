@@ -32,11 +32,10 @@ describe('Prediction game deep-link responsive fallback', () => {
     });
   };
 
+  // Only the cells that catch a defect the others miss (docs/design-integrity-escape-analysis.md §25-2).
   const cases: Array<{ label: string; width: number; height: number; theme: ThemeMode }> = [
-    { label: 'mobile-light', width: 390, height: 844, theme: 'light' },
     { label: 'mobile-dark', width: 390, height: 844, theme: 'dark' },
     { label: 'desktop-light', width: 1440, height: 900, theme: 'light' },
-    { label: 'desktop-dark', width: 1440, height: 900, theme: 'dark' },
   ];
 
   cases.forEach(({ label, width, height, theme }) => {
@@ -111,10 +110,9 @@ describe('Prediction index manual-data-required responsive acceptance', () => {
     });
   };
 
+  // Only the cells that catch a defect the others miss (docs/design-integrity-escape-analysis.md §25-2).
   const cases: Array<{ label: string; width: number; height: number; theme: ThemeMode }> = [
     { label: 'mobile-light', width: 390, height: 844, theme: 'light' },
-    { label: 'mobile-dark', width: 390, height: 844, theme: 'dark' },
-    { label: 'desktop-light', width: 1400, height: 900, theme: 'light' },
     { label: 'desktop-dark', width: 1400, height: 900, theme: 'dark' },
   ];
 

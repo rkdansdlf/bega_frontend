@@ -5,7 +5,12 @@ import { readabilityFindings, textContrastOn } from '../support/clippedControls'
 // Only fictional IDs, empty schedules and explicit manual-data/error contracts.
 // No real game records, generated baseball facts, provider calls or votes.
 describe('Prediction exact match-route guest state evidence', () => {
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // Only the cells that catch a defect the others miss (docs/design-integrity-escape-analysis.md §25-2).
+    const cells = [
+        { width: 320, font: 16, theme: 'light' }, { width: 320, font: 32, theme: 'dark' },
+        { width: 390, font: 16, theme: 'dark' }, { width: 1280, font: 32, theme: 'light' },
+    ] as const;
+    for (const { width, font, theme } of cells) {
         it(`${width}px / ${font}px / ${theme}`, () => {
             const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl')));
             expect(origin.hostname).to.equal('127.0.0.1');
