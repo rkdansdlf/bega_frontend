@@ -1100,6 +1100,16 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/cheer/CheerBattleRecapCard.tsx#CheerBattleRecapCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
       "id": "src/components/cheer/CheerCommunityPulse.tsx#CheerCommunityPulse",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",

@@ -1975,6 +1975,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'cheer-feed.empty',
     'cheer-feed.error',
     'cheer-feed.login-required',
+    'cheer.battle-recap',
     'cheer.bookmarks',
     'cheer.bookmarks-page',
     'cheer.card',
@@ -4279,6 +4280,25 @@ test('cheer live panel adapter preserves loading, schedule, recovery, and live g
     variants: { team: 'green', theme: 'light' },
     interactionTargetId: 'schedule',
   }), /expected target/);
+});
+
+test('cheer battle recap adapter covers leading, tied, and voteless games', () => {
+  const componentId = 'src/components/cheer/CheerBattleRecapCard.tsx#CheerBattleRecapCard';
+  const resolve = (data: string) => resolveComponentStateAdapter('cheer.battle-recap', {
+    componentId,
+    states: { data, interactions: 'default', system: 'online' },
+    variants: { theme: 'light' },
+  }).props.initialRecap as { games: { totalVotes: number; battleWinnerTeam: string }[] };
+
+  assert.equal(resolve('populated').games[0].battleWinnerTeam, 'LG');
+  assert.equal(resolve('mixed').games[0].battleWinnerTeam, 'DRAW');
+  assert.equal(resolve('zero').games[0].totalVotes, 0);
+
+  assert.throws(() => resolveComponentStateAdapter('cheer.battle-recap', {
+    componentId,
+    states: { data: 'populated', interactions: 'click', system: 'online' },
+    variants: { theme: 'light' },
+  }), /expected write or share/);
 });
 
 test('cheer community pulse adapter preserves query branches, long copy, and tag navigation', () => {
