@@ -47,6 +47,8 @@ export interface AdminReport {
   id: number;
   postId: number | null;
   postPreview: string | null;
+  /** 게시물 전문. 신고 상세 응답에만 있다. */
+  postContent?: string | null;
   reporterId: number | null;
   reporterHandle: string | null;
   reason: string | null;
