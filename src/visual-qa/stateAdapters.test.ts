@@ -2272,6 +2272,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'prediction.scoreboard-section',
     'prediction.section-loading',
     'prediction.stats-panel',
+    'prediction.streak-defense-banner',
     'prediction.top-notice',
     'prediction.user-votes-provider',
     'prediction.vote-panel',
@@ -15961,7 +15962,8 @@ test('PredictionGamePowerupInventory seeds both hook queries per inventory varia
   assert.deepEqual(active.props, { gameId: 'visual-qa-game' });
   assert.equal(active.theme, 'dark');
   assert.equal(active.captureSelector, '[data-testid="prediction-game-powerup-inventory"]');
-  assert.equal(active.queryData?.length, 2);
+  assert.equal(active.queryData?.length, 3);
+  assert.equal(active.queryData?.[2].data, null);
   assert.deepEqual(active.queryData?.[0].data, { GOLDEN_GLOVE: 2, MAGIC_BAT: 1, SCOUTER: 3 });
   assert.deepEqual(active.queryData?.[1].data, [{ type: 'MAGIC_BAT', gameId: 'visual-qa-game' }]);
 
@@ -15998,4 +16000,19 @@ test('prediction-deadline-live-banner: PredictionDeadlineLiveBanner adapter bind
   const live = resolve('live-relay', 'refreshing');
   assert.equal((live.props.banner as { mode: string }).mode, 'live-relay');
   assert.equal(live.props.isRefreshing, true);
+});
+
+// prediction-streak-defense-banner-adapter
+test('PredictionStreakDefenseBanner seeds the summary query per status variant', () => {
+  const componentId = 'src/components/prediction/PredictionStreakDefenseBanner.tsx#PredictionStreakDefenseBanner';
+  const resolve = (status: string) => resolveComponentStateAdapter(
+    'prediction.streak-defense-banner',
+    { componentId, states: {}, variants: { status, theme: 'light' } },
+  );
+
+  assert.ok(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('prediction.streak-defense-banner'));
+  for (const status of ['at-risk', 'protected', 'strategy']) {
+    assert.equal(resolve(status).queryData?.length, 1);
+  }
+  assert.throws(() => resolve('unknown'));
 });
