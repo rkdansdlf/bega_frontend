@@ -1686,6 +1686,43 @@ export const homeStateAdapters: Record<string, ComponentStateAdapter> = {
       theme: resolveVisualQaOffseasonTheme(context),
     };
   },
+  'offseason.list.favorite-team-highlight': (context) => {
+    const movements = resolveVisualQaOffseasonMovements(context);
+    requireOffseasonInteraction(context, ['filter-toggle']);
+    const isTeamFilterActive = resolveDeclaredVariant<boolean>(context, 'filter', {
+      active: true,
+      inactive: false,
+    });
+    const recentHighlights = movements.slice(0, 4).map((movement) => ({
+      contractValue: movement.contractValue ?? null,
+      counterpartyTeam: movement.counterpartyTeam ?? null,
+      id: movement.id,
+      movementDate: movement.date,
+      playerName: movement.player,
+      section: movement.section,
+      summary: movement.summary ?? null,
+    }));
+    return {
+      props: {
+        favoriteTeamCode: 'LG',
+        initialSummary: {
+          faCount: movements.length > 0 ? 1 : 0,
+          foreignCount: movements.length > 2 ? 1 : 0,
+          latestMovementDate: movements[0]?.date ?? null,
+          otherCount: movements.length > 3 ? movements.length - 3 : 0,
+          recentHighlights,
+          teamCode: 'LG',
+          totalMovements: movements.length,
+          tradeCount: movements.length > 1 ? 1 : 0,
+        },
+        isTeamFilterActive,
+        onToggleTeamFilter: () => {},
+      },
+      captureSelector: '[data-testid="offseason-favorite-team-card"]',
+      surfaceClassName: offseasonMobileSurface,
+      theme: resolveVisualQaOffseasonTheme(context),
+    };
+  },
   'offseason.list.insights': (context) => {
     const movements = resolveVisualQaOffseasonMovements(context);
     requireOffseasonInteraction(context, movements.length > 0 ? ['headline-first'] : []);
