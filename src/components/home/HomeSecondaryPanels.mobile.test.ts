@@ -24,7 +24,8 @@ test('home calendar dialog spaces its header without narrowing the calendar grid
 test('home panel headers wrap actions before narrow text scaling can break their labels', async () => {
   const source = await readSource();
 
-  assert.match(source, /className="flex min-h-11 flex-wrap items-center justify-between gap-2 sm:flex-nowrap sm:gap-3"/);
+  assert.match(source, /className="flex min-h-11 flex-wrap items-center justify-between gap-2 sm:gap-x-3"/);
+  assert.match(source, /<span className="min-w-0 break-keep">\{title\}<\/span>/);
   assert.match(source, /className="shrink-0 rounded-full px-3 text-15 font-bold whitespace-nowrap/);
 });
 

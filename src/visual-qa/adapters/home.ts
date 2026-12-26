@@ -987,7 +987,7 @@ export const homeStateAdapters: Record<string, ComponentStateAdapter> = {
         rankingPlaceholderRows: Math.max(0, 10 - displayedRankings.length),
         homeDashboardCardHeightClass: 'min-h-[238px] lg:h-[650px]',
         teamRankingCardHeightClass: 'min-h-[320px] lg:h-[650px]',
-        homeDashboardRankingRowClass: 'xl:h-[65px] xl:min-h-[65px]',
+        homeDashboardRankingRowClass: 'xl:min-h-[65px]',
         onRetryWidgets: () => emit('widgets-retry'),
         onRetryRanking: () => emit('ranking-retry'),
         onLoadPreviousRankingSeason: () => emit('ranking-previous'),

@@ -321,7 +321,7 @@ function CheerCardComponent({ post, isHotItem = false, teamColor }: CheerCardPro
                     <div className="flex flex-wrap items-center justify-between gap-1.5 text-body font-semibold">
                         <div className="flex flex-wrap items-center gap-1.5 min-w-0">
                             <span
-                                className="font-bold text-[#0f1419] dark:text-white truncate cursor-pointer hover:underline"
+                                className="min-w-0 break-keep font-bold text-[#0f1419] dark:text-white [overflow-wrap:anywhere] cursor-pointer hover:underline"
                                 onClick={(e) => {
                                     e.stopPropagation();
                                     const targetHandle = (post.repostType === 'SIMPLE' && post.originalPost)
@@ -335,11 +335,11 @@ function CheerCardComponent({ post, isHotItem = false, teamColor }: CheerCardPro
                             >
                                 {(post.repostType === 'SIMPLE' && post.originalPost) ? post.originalPost.author : post.author}
                             </span>
-                            <span className="text-body font-bold text-[#536471] dark:text-white truncate">
+                            <span className="min-w-0 text-body font-bold text-[#536471] dark:text-white [overflow-wrap:anywhere]">
                                 {(post.repostType === 'SIMPLE' && post.originalPost)
                                     ? (post.originalPost.authorHandle || '')
-                                    : (post.authorHandle || `@${(post.team || 'user').toLowerCase()}`)}
-                                · {post.timeAgo}
+                                    : (post.authorHandle || `@${(post.team || 'user').toLowerCase()}`)}{' '}
+                                <span className="inline-block">· {post.timeAgo}</span>
                             </span>
                             {renderPostTypeBadge(effectivePostType, post.teamColor)}
                             {((post.repostType === 'SIMPLE' && post.originalPost && post.isHot) || (!post.repostType && post.isHot)) && (
@@ -400,7 +400,7 @@ function CheerCardComponent({ post, isHotItem = false, teamColor }: CheerCardPro
 
                     {/* Title Display Removed */}
                     <div
-                        className="cheer-card-mobile-copy mt-1 min-w-0 text-body font-bold leading-7 text-[#0f1419] dark:text-white transition-all duration-300 [overflow-wrap:anywhere]"
+                        className="cheer-card-mobile-copy mt-1 min-w-0 break-keep text-body font-bold leading-7 text-[#0f1419] dark:text-white transition-all duration-300 [overflow-wrap:anywhere]"
                     >
                         {(post.repostType === 'SIMPLE' && post.originalPost)
                             ? (post.originalPost.content ? renderCheerContent(post.originalPost.content, accentText, handleTagClick) : '')

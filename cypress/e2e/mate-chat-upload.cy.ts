@@ -1,3 +1,5 @@
+import { splitWords, truncatedLabels } from '../support/clippedControls';
+
 describe('Mate Chat Image Upload', () => {
   beforeEach(() => {
     cy.login('user');
@@ -128,5 +130,15 @@ describe('Mate Chat Image Upload', () => {
     cy.wait('@finalizeChatImageUpload');
     cy.wait('@sendChatMessage');
     cy.get('img[alt="선택한 채팅 이미지 미리보기"]').should('not.exist');
+    // 보낸 사진은 한 번만 전송되고, 서버가 돌려준 경로 그대로 대화에 나타난다.
+    cy.get('@sendChatMessage.all').should('have.length', 1);
+    cy.get(`[data-testid="mate-chat-view"] img[src*="${uploadedChatPath}"]`).should('have.length', 1);
+    cy.get('[data-testid="mate-chat-view"]').should(($view) => {
+      const notices = $view.find('li').toArray().map((item) => item.textContent);
+      expect(notices, 'notices shown').to.have.length.greaterThan(0);
+      expect(new Set(notices).size, 'each notice shown once').to.equal(notices.length);
+      expect(splitWords($view[0]), 'words split across lines').to.deep.equal([]);
+      expect(truncatedLabels($view[0]), 'labels cut with an ellipsis').to.deep.equal([]);
+    });
   });
 });

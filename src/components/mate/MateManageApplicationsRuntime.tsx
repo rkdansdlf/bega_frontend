@@ -153,11 +153,11 @@ export default function MateManageApplicationsRuntime({
         className={`gap-0 overflow-hidden p-0 ${mateSectionCardClass}`}
         data-testid={`manage-application-${tabKey}`}
       >
-        <div className="border-b border-gray-200/80 px-5 py-5 dark:border-border/70">
+        <div className="border-b border-gray-200/80 px-[min(1.25rem,6.25vw)] py-5 dark:border-border/70">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="text-lg font-bold text-gray-900 dark:text-white">{app.applicantName}</p>
+                <p className="min-w-0 break-keep break-words text-lg font-bold text-gray-900 dark:text-white">{app.applicantName}</p>
                 {badgeMeta && (
                   <InlineBadge className={cn(badgeMeta.className)}>
                     <span className="flex items-center gap-1">
@@ -196,7 +196,7 @@ export default function MateManageApplicationsRuntime({
                 )}
               </div>
             </div>
-            <div className={`${mateInsetPanelClass} min-w-[240px] p-4`}>
+            <div className={`${mateInsetPanelClass} min-w-0 p-[min(1rem,5vw)] lg:min-w-[240px]`}>
               <p className={mateMetaLabelClass}>
                 신청 메시지
               </p>
@@ -207,8 +207,8 @@ export default function MateManageApplicationsRuntime({
           </div>
         </div>
 
-        <div className="grid gap-4 px-5 py-5 xl:grid-cols-[minmax(0,1fr)_320px]">
-          <div className={`${mateInsetPanelClass} p-4`}>
+        <div className="grid grid-cols-1 gap-4 px-[min(1.25rem,6.25vw)] py-5 xl:grid-cols-[minmax(0,1fr)_320px]">
+          <div className={`${mateInsetPanelClass} p-[min(1rem,5vw)]`}>
             <p className={mateMetaLabelClass}>
               진행 안내
             </p>
@@ -217,7 +217,7 @@ export default function MateManageApplicationsRuntime({
             </div>
           </div>
 
-          <div className={`${mateInsetPanelClass} p-4`}>
+          <div className={`${mateInsetPanelClass} p-[min(1rem,5vw)]`}>
             <p className={mateMetaLabelClass}>
               다음 단계
             </p>
@@ -321,7 +321,7 @@ export default function MateManageApplicationsRuntime({
       </div>
 
       <div className="mt-6">
-        <div className="grid h-auto w-full grid-cols-3 gap-1 rounded-xl border border-gray-200/70 bg-white p-1.5 dark:border-white/5 dark:bg-card">
+        <div className="grid h-auto w-full grid-cols-[repeat(auto-fit,minmax(min(100%,4.5rem),1fr))] gap-1 rounded-xl border border-gray-200/70 bg-white p-1.5 dark:border-white/5 dark:bg-card">
           {APPLICATION_TABS.map((tab) => {
             const count = tab.key === 'pending'
               ? applicationCounts.pending
@@ -339,7 +339,7 @@ export default function MateManageApplicationsRuntime({
                 aria-pressed={isActive}
                 style={{ minHeight: 44 }}
                 className={cn(
-                  'rounded-lg px-2 py-2 text-body font-semibold transition-colors',
+                  'break-keep rounded-lg px-2 py-2 text-body font-semibold transition-colors',
                   isActive
                     ? 'bg-primary text-primary-foreground shadow-sm'
                     : 'text-gray-500 hover:bg-primary/10 hover:text-primary dark:text-white dark:hover:text-emerald-300',
@@ -392,7 +392,7 @@ export default function MateManageApplicationsRuntime({
           <nav
             aria-label="신청 페이지 이동"
             data-testid="mate-manage-application-pagination"
-            className="mt-5 flex items-center justify-between gap-3"
+            className="mt-5 flex flex-wrap items-center justify-between gap-3 [&_button]:shrink-0 [&_button]:whitespace-nowrap"
           >
             <Button
               type="button"
@@ -404,7 +404,7 @@ export default function MateManageApplicationsRuntime({
             >
               이전
             </Button>
-            <span data-testid="mate-manage-application-page-count" className="text-body text-gray-600 dark:text-white">
+            <span data-testid="mate-manage-application-page-count" className="whitespace-nowrap text-body text-gray-600 dark:text-white">
               {applicationPage + 1} / {applicationTotalPages}
             </span>
             <Button

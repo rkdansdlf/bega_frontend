@@ -2,7 +2,7 @@ import type { BadgeType, PartyStatus } from '../types/mate';
 import { getMateStatusBadgeMeta } from './statusBadgeMeta';
 
 export const matePageShellClass =
-  'relative min-h-screen overflow-x-clip bg-gray-50 dark:bg-background transition-colors duration-200';
+  'relative min-h-screen overflow-x-clip break-keep bg-gray-50 [overflow-wrap:break-word] dark:bg-background transition-colors duration-200';
 
 export const mateHeroCardClass =
   'overflow-hidden rounded-xl border border-gray-200/90 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.06)] dark:border-white/15 dark:bg-card dark:shadow-[0_10px_28px_rgba(0,0,0,0.35)]';
@@ -17,7 +17,7 @@ export const mateMetaLabelClass =
   'text-13 font-semibold leading-snug text-gray-500 dark:text-white/70';
 
 export const mateSummaryGridClass =
-  'grid gap-3 sm:grid-cols-2';
+  'grid grid-cols-1 gap-3 sm:grid-cols-2';
 
 export const mateSubtlePanelClass =
   'rounded-xl border border-dashed border-gray-200 bg-white/80 dark:border-border/70 dark:bg-card/70';

@@ -4921,6 +4921,16 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/mate/MateTicketAutoFillSummary.tsx#MateTicketAutoFillSummary",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
       "id": "src/components/mate/MateTodayCountBadge.tsx#MateTodayCountBadge",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",

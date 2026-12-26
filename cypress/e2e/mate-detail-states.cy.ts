@@ -658,8 +658,11 @@ describe('MateDetail state coverage', () => {
     cy.location('pathname').should('eq', `/mate/${party.id}`);
     cy.contains('고척스카이돔').should('be.visible');
     cy.contains('파티 정보를 불러오는 중').should('not.exist');
+    // The card is only a preview, so the page asks the server once. The dev server's StrictMode
+    // mounts twice and cancels the first request, so only completed requests count.
     cy.get('@getHistoryDetailParty.all').should((requests) => {
-      expect(requests.length).to.be.at.most(1);
+      const completed = (requests as unknown as Array<{ state: string }>).filter(({ state }) => state === 'Complete');
+      expect(completed, 'completed detail requests').to.have.length(1);
     });
   });
 });

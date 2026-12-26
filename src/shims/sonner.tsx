@@ -273,7 +273,7 @@ export function Toaster({
                   __html: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor">${iconSvg}</svg>`,
                 }}
               />
-              <div style={{ minWidth: 0, flex: 1, overflowWrap: 'anywhere' }}>
+              <div style={{ minWidth: 0, flex: 1, overflowWrap: 'anywhere', wordBreak: 'keep-all' }}>
                 <div style={{ fontSize: 14, fontWeight: 700, lineHeight: 1.45 }}>
                   {entry.title}
                 </div>
