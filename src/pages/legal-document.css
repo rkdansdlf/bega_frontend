@@ -15,4 +15,8 @@
   .legal-document-content :is(table, thead, tbody, tr, th, td) {
     display: block;
   }
+
+  .legal-document-content :is(th, td) {
+    padding-inline: 4%;
+  }
 }
