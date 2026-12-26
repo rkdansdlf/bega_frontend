@@ -435,7 +435,7 @@ export default function CoachBriefingContentCardRuntime({
         </div>
 
         {/* ── BODY ─────────────────────────────────────────────── */}
-        <div className="flex flex-col gap-4 px-4 pb-4 pt-5 sm:flex-row sm:items-center sm:gap-5 sm:px-6">
+        <div className="flex flex-col gap-4 px-[min(1rem,5vw)] pb-4 pt-5 sm:flex-row sm:items-center sm:gap-5 sm:px-6">
           {/* Left: Gauge area */}
           <div
             className="flex justify-center sm:block"
@@ -478,7 +478,7 @@ export default function CoachBriefingContentCardRuntime({
                 <h4 className="mb-2 break-keep text-17 font-bold leading-snug text-gray-900 dark:text-white">
                   {activeTitle}
                 </h4>
-                <p className="text-caption font-semibold leading-relaxed text-gray-500 dark:text-white">
+                <p className="text-[length:min(var(--font-caption-size),7vw)] font-semibold leading-relaxed text-gray-500 dark:text-white">
                   {activeMessage}
                 </p>
               </>

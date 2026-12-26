@@ -1,9 +1,16 @@
 /// <reference types="cypress" />
 
+import { readabilityFindings, textContrastOn } from '../support/clippedControls';
+
 // Only fictional IDs, empty schedules and explicit manual-data/error contracts.
 // No real game records, generated baseball facts, provider calls or votes.
 describe('Prediction exact match-route guest state evidence', () => {
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // Only the cells that catch a defect the others miss (docs/design-integrity-escape-analysis.md §25-2).
+    const cells = [
+        { width: 320, font: 16, theme: 'light' }, { width: 320, font: 32, theme: 'dark' },
+        { width: 390, font: 16, theme: 'dark' }, { width: 1280, font: 32, theme: 'light' },
+    ] as const;
+    for (const { width, font, theme } of cells) {
         it(`${width}px / ${font}px / ${theme}`, () => {
             const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl')));
             expect(origin.hostname).to.equal('127.0.0.1');
@@ -66,6 +73,7 @@ describe('Prediction exact match-route guest state evidence', () => {
                     const auth = JSON.parse(win.localStorage.getItem('auth-storage') || '{}'); expect(auth.state?.isLoggedIn).not.to.equal(true);
                     observations.push({ state, path: win.location.pathname, search: win.location.search, text: doc.body.innerText.replace(/\s+/g, ' ').trim(),
                         documentWidth: doc.documentElement.scrollWidth, bodyWidth: doc.body.scrollWidth });
+                    readabilityFindings(doc.querySelector<HTMLElement>('main')!, undefined, '[data-testid="prediction-schedule-date-rail"]').forEach((item) => findings.push(`${state}: ${item}`));
                     if (Math.max(doc.documentElement.scrollWidth, doc.body.scrollWidth) > doc.documentElement.clientWidth + 1) findings.push(`${state}: document overflow`);
                     if (state === 'manual-data-required') {
                         const heading = el.querySelector('h3')!, node = heading.firstChild!;
@@ -81,10 +89,13 @@ describe('Prediction exact match-route guest state evidence', () => {
                 });
                 cy.screenshot(`prediction-match-${id}-${state}`, { capture: 'viewport' }); cy.then(persist);
             };
-            const measure = (state: string) => cy.get(`${errorCard} button`).each(($el) => {
+            const measure = (state: string) => { cy.get(errorCard).then(($card) => $card.find('h3, p').each((_, el) => {
+                const ratio = textContrastOn(el, $card[0]); observations.push({ state, text: el.textContent, contrast: ratio });
+                if (ratio < 4.5) findings.push(`${state}: "${el.textContent}" contrast ${ratio.toFixed(1)}`);
+            })); cy.get(`${errorCard} button`).each(($el) => {
                 const el = $el[0], rect = el.getBoundingClientRect(); observations.push({ state, control: el.textContent?.trim(), width: rect.width, height: rect.height });
                 if (rect.width < 43.99 || rect.height < 43.99) findings.push(`${state}/${el.textContent?.trim()}: below44px`);
-            });
+            }); };
             const retry = () => { align('[data-testid="prediction-empty-retry"]'); cy.get('[data-testid="prediction-empty-retry"]').click({ scrollBehavior: false }); };
             visit(`/prediction/matches/${gameId}?date=${date}`);
             cy.contains('h3', '경기를 불러오는 중...', { timeout: 20000 }).should('exist'); capture('held-loading-text', 'h3', '경기를 불러오는 중...');

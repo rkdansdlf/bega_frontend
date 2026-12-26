@@ -338,6 +338,65 @@
       ]
     },
     {
+      "id": "src/components/mate/MatePaymentSettlementTimeline.tsx#MatePaymentSettlementTimeline",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.detail-settlement-timeline"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "pending",
+            "fail",
+            "error",
+            "completed"
+          ],
+          "reason": "The timeline covers an approval wait, a failed refund, a failed settlement, and a finished settlement.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MatePaymentSettlementTimeline.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The parent mounts the timeline only for the viewer's own paid application.",
+            "owner": "frontend-auth",
+            "testEvidence": "src/components/mate/MatePaymentSettlementTimeline.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The timeline is a read-only list without controls.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MatePaymentSettlementTimeline.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The timeline renders resolved application data and performs no request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MatePaymentSettlementTimeline.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "Done, current, upcoming, and issue steps must stay legible in both themes.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MatePaymentSettlementTimeline.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {},
+      "constraints": []
+    },
+    {
       "id": "src/components/mypage/AchievementCelebrationOverlay.tsx#AchievementCelebrationOverlay",
       "status": "registered",
       "renderAccess": "module-export",
@@ -534,6 +593,71 @@
           "testEvidence": "src/components/prediction/PredictionDeadlineLiveBanner.tsx"
         }
       ]
+    },
+    {
+      "id": "src/components/prediction/PredictionStreakDefenseBanner.tsx#PredictionStreakDefenseBanner",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "prediction.streak-defense-banner"
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The streak summary payload is the only data; it is modeled by the status variant, which seeds the summary query.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-streak-defense-banner-adapter"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The component makes no authorization decision; its parent mounts it only for a logged-in viewer while voting is open.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/prediction/PredictionStreakDefenseBanner.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The single quick-apply button delegates to the parent mutation; hiding it for an active power-up is covered by the component test.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/prediction/PredictionStreakDefenseBanner.test.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Before the summary loads, and when the fetch fails, the component renders nothing.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/prediction/PredictionStreakDefenseBanner.test.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "status",
+            "values": [
+              "at-risk",
+              "protected",
+              "strategy"
+            ],
+            "reason": "At-risk, protected and strategy summaries produce the three distinct tones and call-to-action states.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-streak-defense-banner-adapter"
+          },
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The banner renders inside both application themes.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-streak-defense-banner-adapter"
+          }
+        ]
+      },
+      "constraints": []
     },
     {
       "id": "src/pages/AdminPage.tsx#AdminPage",
@@ -7783,6 +7907,116 @@
         "notApplicable": {
           "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
           "owner": "frontend-platform",
+          "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/cheer/CheerSafetyCheckBanner.tsx#CheerSafetyCheckBanner",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "cheer.safety-check-banner"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "populated",
+            "long-korean"
+          ],
+          "reason": "No input, an ordinary input, and a long Korean moderation reason.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/components/cheer/CheerSafetyCheckBanner.test.tsx"
+        },
+        "permissions": {
+          "values": [
+            "user"
+          ],
+          "reason": "The parent mounts this component only for this role.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/components/cheer/CheerSafetyCheckBanner.test.tsx"
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The only action calls the moderation API, so the harness captures the resting state.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/components/cheer/CheerSafetyCheckBanner.test.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Loading and error states start only after a live moderation request.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerSafetyCheckBanner.test.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "Themes supported by the owning surface.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerSafetyCheckBanner.test.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {},
+      "constraints": []
+    },
+    {
+      "id": "src/components/cheer/CheerComposerRuntime.tsx#LazyCheerSafetyCheckBanner",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/cheer/CheerSafetyCheckBanner.tsx#CheerSafetyCheckBanner:data=populated|permissions=user|interactions=default|variant.theme=light",
+          "state:src/components/cheer/CheerSafetyCheckBanner.tsx#CheerSafetyCheckBanner:data=populated|permissions=user|interactions=default|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The lazy wrapper adds no state; the banner contract owns it.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper adds no state; the banner contract owns it.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper adds no state; the banner contract owns it.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The lazy wrapper adds no state; the banner contract owns it.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme coverage is in the referenced banner scenarios.",
+          "owner": "frontend-cheer",
           "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
         }
       },
@@ -69754,6 +69988,65 @@
           "testEvidence": "src/components/admin/AdminPlaceDialogContent.tsx"
         }
       ]
+    },
+    {
+      "id": "src/components/admin/AdminReportAiTriageCard.tsx#AdminReportAiTriageCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "admin.report-ai-triage-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "populated",
+            "long-korean"
+          ],
+          "reason": "No input, an ordinary input, and a long Korean moderation reason.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/components/admin/AdminReportAiTriageCard.test.tsx"
+        },
+        "permissions": {
+          "values": [
+            "admin"
+          ],
+          "reason": "The parent mounts this component only for this role.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/components/admin/AdminReportAiTriageCard.test.tsx"
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The only action calls the moderation API, so the harness captures the resting state.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/components/admin/AdminReportAiTriageCard.test.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Loading and error states start only after a live moderation request.",
+            "owner": "frontend-admin",
+            "testEvidence": "src/components/admin/AdminReportAiTriageCard.test.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "dark"
+            ],
+            "reason": "Themes supported by the owning surface.",
+            "owner": "frontend-admin",
+            "testEvidence": "src/components/admin/AdminReportAiTriageCard.test.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {},
+      "constraints": []
     },
     {
       "id": "src/components/admin/AdminReportDetailDrawer.tsx#AdminReportDetailDrawer",

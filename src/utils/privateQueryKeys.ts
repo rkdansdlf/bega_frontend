@@ -42,6 +42,8 @@ export const PRIVATE_QUERY_KEYS = {
     viewerScopedQueryKey(['powerups', 'inventory'], scope ?? getViewerQueryScope()),
   activePowerups: (scope?: ViewerQueryScope) =>
     viewerScopedQueryKey(['powerups', 'active'], scope ?? getViewerQueryScope()),
+  streakDefense: (gameId: string, scope?: ViewerQueryScope) =>
+    viewerScopedQueryKey(['powerups', 'streak-defense', gameId], scope ?? getViewerQueryScope()),
   leaderboardMe: (scope?: ViewerQueryScope) =>
     viewerScopedQueryKey(['leaderboard', 'me'], scope ?? getViewerQueryScope()),
   predictionStats: (scope?: ViewerQueryScope) =>

@@ -1925,6 +1925,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'admin.page-shell',
     'admin.place-dialog',
     'admin.posts-panel',
+    'admin.report-ai-triage-card',
     'admin.report-detail-drawer',
     'admin.reports-panel',
     'admin.role-change-dialog',
@@ -2001,6 +2002,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'cheer.live-panel',
     'cheer.mobile-bottom-nav',
     'cheer.runtime',
+    'cheer.safety-check-banner',
     'cheer.sidebar-panels',
     'cheer.theme-control',
     'cheer.wrapper',
@@ -2135,6 +2137,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'mate.detail-runtime',
     'mate.detail-seat-panel',
     'mate.detail-seat-view',
+    'mate.detail-settlement-timeline',
     'mate.filter-bottom-sheet',
     'mate.guest-sample-list',
     'mate.guide-panel',
@@ -2270,6 +2273,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'prediction.scoreboard-section',
     'prediction.section-loading',
     'prediction.stats-panel',
+    'prediction.streak-defense-banner',
     'prediction.top-notice',
     'prediction.user-votes-provider',
     'prediction.vote-panel',
@@ -15239,6 +15243,28 @@ test('mate detail hero adapter maps date and matchup pressure, layouts, favorite
   );
 });
 
+test('mate detail settlement timeline adapter maps payment and settlement states', () => {
+  const componentId = 'src/components/mate/MatePaymentSettlementTimeline.tsx#MatePaymentSettlementTimeline';
+  const failed = resolveComponentStateAdapter('mate.detail-settlement-timeline', {
+    componentId,
+    states: { data: 'error' },
+    variants: { theme: 'dark' },
+  });
+  assert.equal((failed.props.application as { settlementStatus: string }).settlementStatus, 'FAILED');
+  assert.equal(failed.props.partyStatus, 'CHECKED_IN');
+  assert.equal(failed.captureSelector, '[data-testid="mate-detail-settlement-timeline"]');
+  assert.equal(failed.theme, 'dark');
+
+  assert.throws(
+    () => resolveComponentStateAdapter('mate.detail-settlement-timeline', {
+      componentId,
+      states: { data: 'unknown' },
+      variants: { theme: 'light' },
+    }),
+    /지원하지 않는 Visual QA state: data=unknown/,
+  );
+});
+
 test('mate detail participation adapter maps capacity, roster, status, and theme pressure fail closed', () => {
   const componentId = 'src/components/mate/MateDetailReferenceBlocks.tsx#MateDetailParticipationBlock';
   const maximum = resolveComponentStateAdapter('mate.detail-participation-block', {
@@ -15937,7 +15963,8 @@ test('PredictionGamePowerupInventory seeds both hook queries per inventory varia
   assert.deepEqual(active.props, { gameId: 'visual-qa-game' });
   assert.equal(active.theme, 'dark');
   assert.equal(active.captureSelector, '[data-testid="prediction-game-powerup-inventory"]');
-  assert.equal(active.queryData?.length, 2);
+  assert.equal(active.queryData?.length, 3);
+  assert.equal(active.queryData?.[2].data, null);
   assert.deepEqual(active.queryData?.[0].data, { GOLDEN_GLOVE: 2, MAGIC_BAT: 1, SCOUTER: 3 });
   assert.deepEqual(active.queryData?.[1].data, [{ type: 'MAGIC_BAT', gameId: 'visual-qa-game' }]);
 
@@ -15974,4 +16001,19 @@ test('prediction-deadline-live-banner: PredictionDeadlineLiveBanner adapter bind
   const live = resolve('live-relay', 'refreshing');
   assert.equal((live.props.banner as { mode: string }).mode, 'live-relay');
   assert.equal(live.props.isRefreshing, true);
+});
+
+// prediction-streak-defense-banner-adapter
+test('PredictionStreakDefenseBanner seeds the summary query per status variant', () => {
+  const componentId = 'src/components/prediction/PredictionStreakDefenseBanner.tsx#PredictionStreakDefenseBanner';
+  const resolve = (status: string) => resolveComponentStateAdapter(
+    'prediction.streak-defense-banner',
+    { componentId, states: {}, variants: { status, theme: 'light' } },
+  );
+
+  assert.ok(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('prediction.streak-defense-banner'));
+  for (const status of ['at-risk', 'protected', 'strategy']) {
+    assert.equal(resolve(status).queryData?.length, 1);
+  }
+  assert.throws(() => resolve('unknown'));
 });
