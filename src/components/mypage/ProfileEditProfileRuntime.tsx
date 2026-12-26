@@ -66,6 +66,7 @@ export interface ProfileEditProfileRuntimeProps {
   handleSave: () => void;
   handleCancelRequest: () => void;
   handleTeamSelect: (teamId: string) => void;
+  handleFavoriteTeamApplied?: (teamId: string) => void;
 }
 
 export default function ProfileEditProfileRuntime({
@@ -93,6 +94,7 @@ export default function ProfileEditProfileRuntime({
   handleSave,
   handleCancelRequest,
   handleTeamSelect,
+  handleFavoriteTeamApplied,
 }: ProfileEditProfileRuntimeProps) {
   const [showTeamSheet, setShowTeamSheet] = useState(false);
   const isNameChecking = nicknameCheckState === 'checking';
@@ -421,6 +423,7 @@ export default function ProfileEditProfileRuntime({
             isOpen={showTeamTest}
             onClose={() => setShowTeamTest(false)}
             onSelectTeam={handleTeamSelect}
+            onFavoriteTeamApplied={handleFavoriteTeamApplied}
           />
         </Suspense>
       )}

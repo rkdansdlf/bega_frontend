@@ -446,6 +446,46 @@ export const useProfileEdit = ({
     setSaveMessage(null);
   };
 
+  const handleFavoriteTeamApplied = (teamId: string) => {
+    const normalizedTeam = normalizeFavoriteTeam(teamId);
+    const nextFavoriteTeam = normalizedTeam === '없음' ? null : normalizedTeam;
+    setEditingFavoriteTeamState(normalizedTeam);
+    setSaveMessage(null);
+
+    const patchProfileCache = (previousProfile: UserProfile | undefined): UserProfile | undefined => {
+      const baseProfile = previousProfile ?? (userId != null
+        ? {
+          id: userId,
+          email: userEmail ?? '',
+          name: userName || name,
+          handle: userHandle ?? '',
+          favoriteTeam: userFavoriteTeam || null,
+          profileImageUrl: userProfileImageUrl ?? null,
+          role: userRole ?? 'USER',
+          bio: userBio ?? null,
+          cheerPoints: userCheerPoints ?? 0,
+        }
+        : undefined);
+
+      if (!baseProfile) {
+        return previousProfile;
+      }
+
+      return {
+        ...baseProfile,
+        favoriteTeam: nextFavoriteTeam,
+      };
+    };
+
+    queryClient.setQueryData<UserProfile>(['userProfile'], patchProfileCache);
+    if (userId != null) {
+      queryClient.setQueryData<UserProfile>(['userProfile', userId], patchProfileCache);
+    }
+    queryClient.invalidateQueries({ queryKey: ['cheer-posts'] });
+    queryClient.invalidateQueries({ queryKey: ['recent-posts'] });
+    void invalidatePublicProfileQuery(queryClient, userHandle);
+  };
+
   return {
     // State
     profileImage,
@@ -476,6 +516,7 @@ export const useProfileEdit = ({
     handleImageUpload,
     handleSave,
     handleTeamSelect,
+    handleFavoriteTeamApplied,
     handleCancelRequest,
     handleConfirmDiscard,
     handleCloseDiscardDialog,
