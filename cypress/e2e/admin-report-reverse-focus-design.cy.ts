@@ -106,11 +106,11 @@ describe('Report detail native Shift-Tab and return focus', () => {
                         'drawer translation has settled').to.equal(true);
                 });
                 const focusables = 'button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), a[href]';
-                cy.get(drawer).find(focusables).should('have.length', 10);
+                cy.get(drawer).find(focusables).should('have.length', 11);
                 const expected = ['admin-report-action-warning', 'admin-report-action-require-modification',
                     'admin-report-action-restore', 'admin-report-action-dismiss', 'admin-report-action-take-down',
                     'admin-report-appeal-reject', 'admin-report-appeal-accept', 'admin-report-appeal-review',
-                    'admin-report-admin-memo', 'close'];
+                    'admin-report-admin-memo', 'admin-report-ai-triage-run', 'close'];
                 cy.document().then((doc) => {
                     doc.addEventListener('keydown', (event) => {
                         if (event.key === 'Tab') reverseKeys.push({ key: event.key, shift: event.shiftKey, trusted: event.isTrusted });
@@ -186,7 +186,7 @@ describe('Report detail native Shift-Tab and return focus', () => {
                     expect(observations).to.have.length(15);
                     expect(reverseKeys).to.have.length(14);
                     expect(reverseKeys.every((event) => event.key === 'Tab' && event.shift && event.trusted)).to.equal(true);
-                    if (controlArrivals < 11) findings.push('insufficient control arrivals to prove a complete reverse cycle');
+                    if (controlArrivals < 12) findings.push('insufficient control arrivals to prove a complete reverse cycle');
                     finished = true;
                 }); cy.then(persist);
                 cy.then(() => expect(findings, 'Report detail reverse-Tab design findings').to.deep.equal([]));
