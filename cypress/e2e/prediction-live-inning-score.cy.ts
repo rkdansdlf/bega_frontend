@@ -288,8 +288,17 @@ describe('Prediction live inning score updates', () => {
         cy.get('@getLiveInningSnapshot.all').should('have.length', 2);
         cy.get('@getLiveRelayManualRequired.all').should('have.length', 1);
         cy.get('@getGameDetailLiveInning.all').should('have.length', 0);
+        cy.get('[data-testid="prediction-live-relay-banner"] button').should(($buttons) => {
+            expect($buttons).to.have.length(2);
+            $buttons.each((_, button) => {
+                expect(button.getBoundingClientRect().height, `${button.textContent} height`).to.be.at.least(44);
+            });
+        });
         assertReadableAtLargeText('main', 'live-detail', [
-        '[data-testid="prediction-match-score-summary"]', '[data-testid="prediction-match-meta"]',
-    ]);
+            '[data-testid="prediction-match-score-summary"]', '[data-testid="prediction-match-meta"]',
+            '[data-testid="prediction-live-relay-banner"]',
+        ]);
+        cy.get('[data-testid="prediction-live-relay-banner"]').then(($banner) => $banner[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
+        cy.screenshot('large-text-live-banner', { capture: 'viewport' });
     });
 });
