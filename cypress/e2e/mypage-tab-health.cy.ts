@@ -1,5 +1,6 @@
 /// <reference types="cypress" />
 
+import { readabilityFindings } from '../support/clippedControls';
 import {
     DEFAULT_CYPRESS_AUTH_TOKEN,
     seedCypressAuthState,
@@ -1218,7 +1219,7 @@ describe('MyPage tab backend health', () => {
         );
     });
 
-    it('verifies mobile viewport dimensions in CI Docker', () => {
+    it('keeps the diary editor card inside a phone viewport', () => {
         cy.viewport(390, 844);
         cy.visit('/mypage?view=diaryEditor&date=2026-06-13', {
             onBeforeLoad: (win) => seedAuthWithTheme(win, 'dark'),
@@ -1241,6 +1242,15 @@ describe('MyPage tab backend health', () => {
             const height = $el[0].getBoundingClientRect().height;
             cy.log(`Initial diary-green-surface height: ${height}`);
             expect(height).to.be.greaterThan(0);
+        });
+        cy.get('[data-testid="diary-editor-form-card"]').should(($card) => {
+            const rect = $card[0].getBoundingClientRect();
+            expect(rect.left, 'editor card left edge').to.be.at.least(0);
+            expect(rect.right, 'editor card right edge').to.be.at.most(390);
+            // 표정 줄은 옆으로 미는 목록이라 끝의 항목이 카드 밖에 있다.
+            const rail = $card[0].querySelector('.diary-emoji-rail')!;
+            const railLabels = Array.from(rail.querySelectorAll('button, span')).map((el) => el.textContent?.trim());
+            expect(readabilityFindings($card[0]).filter((item) => !railLabels.includes(item.replace('outside the box: ', ''))), 'editor card is readable').to.deep.equal([]);
         });
     });
 
