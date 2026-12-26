@@ -1,5 +1,6 @@
 /// <reference types="cypress" />
 
+import { assertReadableAtLargeText } from '../support/clippedControls';
 import {
     installPredictionAuthenticatedSessionIntercept,
     installPredictionBootstrapIntercept,
@@ -213,5 +214,20 @@ describe('Prediction Date Boundary', () => {
             expect(body.game_id).to.eq(gameId);
         });
         cy.get('@coachAnalyze.all').should('have.length', 1);
+        // 문구가 한 글자씩 써지므로 다 나온 뒤에 잰다.
+        cy.get('[data-testid="coach-briefing-card"]').should('contain.text', '잠시 후 다시 시도해 주세요.');
+        assertReadableAtLargeText('[data-testid="coach-briefing-card"]', 'auto-briefing');
+    });
+
+    it('opens the KST date, not the UTC one, when no date is given at KST 00:30', () => {
+        // 이때 UTC 로는 아직 2월 2일이다.
+        visitPredictionPage({ path: '/prediction', token: 'prediction-date-boundary-token' });
+        cy.tick(100);
+        cy.wait('@getScheduleRange').then(({ request }) => {
+            expect(new URL(request.url).searchParams.get('date')).to.eq(gameDate);
+        });
+        cy.get('[data-testid="prediction-schedule-date-button"][aria-pressed="true"]', { timeout: 20000 })
+            .should('have.attr', 'data-date', gameDate)
+            .and('contain.text', '오늘');
     });
 });

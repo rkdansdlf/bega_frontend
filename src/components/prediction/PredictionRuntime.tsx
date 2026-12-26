@@ -171,7 +171,7 @@ export default function PredictionRuntime({
   const shouldRenderAnimatedSections = contentTab === 'ranking' || hasVisitedRankingTab;
 
   return (
-    <div className="min-h-screen bg-secondary/40 font-sans transition-colors duration-200 dark:bg-background">
+    <div className="min-h-screen break-keep break-words bg-secondary/40 font-sans transition-colors duration-200 dark:bg-background">
       <Toaster position="top-right" />
       <Suspense fallback={null}>
         <PredictionMobileScheduleActions
