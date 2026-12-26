@@ -1,6 +1,8 @@
 /// <reference types="cypress" />
 
-// Capture-only follow-up: fictional future entries, not baseball facts or acceptance passes.
+import { lowContrastText, readabilityFindings } from '../support/clippedControls';
+
+// Fictional future entries, not baseball facts.
 describe('Offseason list selected finding captures', () => {
     for (const [width, font] of [[320, 32], [390, 32]] as const) {
         for (const theme of ['light', 'dark'] as const) {
@@ -37,6 +39,9 @@ describe('Offseason list selected finding captures', () => {
                             text: el.textContent, clientWidth: el.clientWidth, scrollWidth: el.scrollWidth,
                             clientHeight: el.clientHeight, scrollHeight: el.scrollHeight,
                         })) });
+                    });
+                    selector.should(($root) => {
+                        expect([...readabilityFindings($root[0]), ...lowContrastText($root[0])], label).to.deep.equal([]);
                     });
                     cy.screenshot(`offseason-finding-${width}-${font}-${theme}-${label}`, { capture: 'viewport' });
                 };

@@ -1,5 +1,6 @@
 /// <reference types="cypress" />
 
+import { lowContrastText, readabilityFindings } from '../support/clippedControls';
 import { visitHomePage } from '../support/homePage';
 
 const fixedNow = new Date('2026-03-16T12:00:00').getTime();
@@ -67,6 +68,14 @@ const assertNoHorizontalOverflow = () => {
     const viewportWidth = doc.documentElement.clientWidth;
 
     expect(documentWidth, 'document width').to.be.at.most(viewportWidth + 1);
+  });
+};
+
+const assertReadable = (selector: string) => {
+  cy.get(selector).should(($root) => {
+    // 홈의 보조 패널은 옆으로 밀어 본다. 네이버 단추는 네이버 지침의 초록 바탕에 흰 글자를 쓴다(contracts/design-integrity-exceptions-v1.json).
+    const contrast = lowContrastText($root[0]).filter((finding) => !finding.endsWith('네이버로 로그인'));
+    expect([...readabilityFindings($root[0], undefined, '[data-home-panel-priority]'), ...contrast], selector).to.deep.equal([]);
   });
 };
 
@@ -161,6 +170,8 @@ describe('P0 UI browser QA', () => {
           assertMinTarget('button[aria-label="메뉴 열기"]', 'mobile menu button');
         }
 
+        cy.contains('모집 중인 팟이 없습니다.').should('exist');
+        assertReadable('main');
         cy.screenshot(screenshotName(name, 'home'), { capture: 'fullPage', overwrite: true });
       });
 
@@ -193,6 +204,7 @@ describe('P0 UI browser QA', () => {
           assertMinTarget('button[aria-label="메뉴 열기"]', 'mobile menu button');
         }
 
+        assertReadable('[data-testid="mate-logged-out-entry"]');
         cy.screenshot(screenshotName(name, 'mate'), { capture: 'fullPage', overwrite: true });
       });
 
@@ -209,6 +221,7 @@ describe('P0 UI browser QA', () => {
         cy.get('[data-testid="login-password-visibility"]').click({ scrollBehavior: 'center' });
         cy.get('[data-testid="login-password"]').should('have.attr', 'type', 'password');
 
+        assertReadable('main');
         cy.screenshot(screenshotName(name, 'login'), { capture: 'fullPage', overwrite: true });
       });
     });

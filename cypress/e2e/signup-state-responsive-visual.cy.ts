@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { lowContrastText, readabilityFindings } from '../support/clippedControls';
+
 // Fictional identity and credentials; every availability/signup request is answered locally.
 describe('Signup synthetic responsive state flow', () => {
     for (const width of [320, 390, 1280]) {
@@ -53,6 +55,10 @@ describe('Signup synthetic responsive state flow', () => {
                     const persist = () => cy.writeFile(`${Cypress.config('screenshotsFolder')}/signup-state-${id}.json`, { width, font, theme, findings, observations });
                     const snapshot = (state: string, focus = select('header')) => {
                         cy.document().then((doc) => doc.fonts.ready);
+                        // 단추 색이 바뀌는 도중에 재면 대비가 낮게 나온다.
+                        cy.document().should((doc) => {
+                            expect(doc.getAnimations().filter((animation) => 'transitionProperty' in animation), 'running transitions').to.deep.equal([]);
+                        });
                         cy.get(select('form')).then(($form) => {
                             const root = $form[0].parentElement!, doc = root.ownerDocument, win = doc.defaultView!;
                             expect(win.getComputedStyle(doc.documentElement).fontSize).to.equal(`${font}px`);
@@ -67,6 +73,7 @@ describe('Signup synthetic responsive state flow', () => {
                                     clientWidth: el.clientWidth, scrollWidth: el.scrollWidth, clientHeight: el.clientHeight, scrollHeight: el.scrollHeight };
                             });
                             observations.push({ state, documentWidth, copy });
+                            findings.push(...[...readabilityFindings(root), ...lowContrastText(root)].map((finding) => `${state}: ${finding}`));
                         });
                         cy.get(focus).then(($el) => $el[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
                         cy.screenshot(`signup-state-${id}-${state}-focus`, { capture: 'viewport' });
@@ -74,6 +81,12 @@ describe('Signup synthetic responsive state flow', () => {
                         cy.screenshot(`signup-state-${id}-${state}-bottom`, { capture: 'viewport' });
                         cy.then(persist);
                     };
+                    // 가입 단추를 누른 자리에서 스크롤하지 않아도 결과가 보여야 한다.
+                    const resultInView = (role: 'alert' | 'status') => cy.get(`${select('form')} [role="${role}"]`).first().should(($panel) => {
+                        const { top, bottom } = $panel[0].getBoundingClientRect();
+                        expect(top, 'result top').to.be.at.least(0);
+                        expect(bottom, 'result bottom').to.be.at.most($panel[0].ownerDocument.defaultView!.innerHeight);
+                    });
                     const control = (suffix: string, phase = 'blank') => {
                         cy.get(select(suffix)).then(($el) => $el[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
                         cy.get(select(suffix)).then(($el) => {
@@ -143,12 +156,14 @@ describe('Signup synthetic responsive state flow', () => {
                     cy.then(() => releaseSubmit());
                     cy.get(`${select('form')} [role="alert"]`).should('be.visible').and('contain.text', '회원가입 실패')
                         .and('contain.text', '서비스 연결이 불안정합니다. 잠시 후 다시 시도해주세요.');
+                    resultInView('alert');
                     cy.get(select('submit')).should('be.enabled');
                     control('submit', 'submit-error');
                     snapshot('submit-error', `${select('form')} [role="alert"]`);
                     cy.get(select('submit')).click();
-                    cy.get(`${select('form')} [role="status"]`).first().should('contain.text', '회원가입 성공');
-                    cy.get(select('submit')).should('be.disabled').and('contain.text', '성공');
+                    cy.get(`${select('form')} [role="status"]`).first().should('contain.text', '회원가입이 완료되었습니다.').and('contain.text', '인증 메일을 발송했습니다');
+                    resultInView('status');
+                    cy.get(select('submit')).should('be.disabled').and('contain.text', '가입 완료');
                     control('submit', 'success');
                     snapshot('success', `${select('form')} [role="status"]`);
                     cy.tick(3000);

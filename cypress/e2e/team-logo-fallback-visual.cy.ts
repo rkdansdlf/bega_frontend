@@ -1,5 +1,6 @@
 /// <reference types="cypress" />
 
+import { lowContrastText, readabilityFindings } from '../support/clippedControls';
 import {
   DEFAULT_CYPRESS_AUTH_TOKEN,
   seedCypressAuthState,
@@ -80,6 +81,9 @@ describe('24px team logo fallback visual acceptance', () => {
           expect(b.right).to.be.at.most(container.right + 1);
         });
 
+      cy.get('[data-testid="mypage-season-sidebar"]').should(($card) => {
+        expect([...readabilityFindings($card[0], undefined, 'nav'), ...lowContrastText($card[0])], 'profile card').to.deep.equal([]);
+      });
       cy.screenshot(`team-logo-fallback-${scenario.team.code}-${scenario.width}-${scenario.font}-${scenario.theme}`, { capture: 'viewport' });
     });
   }

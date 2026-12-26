@@ -1,5 +1,6 @@
 /// <reference types="cypress" />
 
+import { lowContrastText, readabilityFindings } from '../support/clippedControls';
 import { installPredictionAuthenticatedSessionIntercept, visitPredictionPage } from '../support/predictionPage';
 
 type PreviewPitcher = {
@@ -167,6 +168,19 @@ describe('Prediction schedule logo fallback', () => {
         cy.get('[data-testid="prediction-schedule-match-row"]').first().find('[role="img"]',{timeout:15000}).should('have.length',2).each(($logo,index)=>{
           const el=$logo[0],r=el.getBoundingClientRect(),text=el.querySelector('span')!,range=el.ownerDocument.createRange();range.selectNodeContents(text);const t=range.getBoundingClientRect();
           expect(text.textContent).eq(index===0?'KIA':'NC');expect(el.getAttribute('aria-label')).eq(index===0?'기아 타이거즈 팀 로고':'NC 다이노스 팀 로고');expect(t.height,'single line').at.most(parseFloat(el.ownerDocument.defaultView!.getComputedStyle(text).lineHeight)+1);expect(t.left).at.least(r.left-1);expect(t.right).at.most(r.right+1);expect(el.getAttribute('aria-label')).to.match(/팀 로고$/);observations.push({label:el.getAttribute('aria-label'),visual:text.textContent,box:{left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height},text:{left:t.left,right:t.right,top:t.top,bottom:t.bottom,height:t.height,lineHeight:el.ownerDocument.defaultView!.getComputedStyle(text).lineHeight}});
+        });
+        cy.get('[data-testid="prediction-match-preview-root"]').should(($root) => {
+          expect([...readabilityFindings($root[0], undefined, width===1280?'[data-testid="prediction-schedule-match-list"]':undefined), ...lowContrastText($root[0])]).to.deep.equal([]);
+        });
+        cy.get('[data-testid="prediction-schedule-match-row"]').should(($rows) => {
+          for (const row of Array.from($rows)) {
+            const action = row.querySelector('[data-testid="prediction-match-enter-detail-btn"]')!.getBoundingClientRect();
+            const covered = Array.from(row.querySelectorAll('[data-testid="prediction-schedule-matchup"] :is(p, span, img, [role="img"])')).filter((element) => {
+              const box = element.getBoundingClientRect();
+              return box.width > 0 && box.left < action.right - 1 && box.right > action.left + 1 && box.top < action.bottom - 1 && box.bottom > action.top + 1;
+            }).map((element) => element.textContent || element.getAttribute('alt'));
+            expect(covered, 'hidden behind the detail button').to.deep.equal([]);
+          }
         });
         cy.screenshot(`prediction-full-logo-${id}`,{capture:'viewport'});cy.then(()=>expect(blockedWrites).deep.eq([]));
         cy.writeFile(`${Cypress.config('screenshotsFolder')}/prediction-full-logo-${id}.json`,{width,font,theme,observations,writes,blockedWrites});
