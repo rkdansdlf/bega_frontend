@@ -2223,6 +2223,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'offseason.list.content',
     'offseason.list.desktop-table',
     'offseason.list.detail',
+    'offseason.list.favorite-team-highlight',
     'offseason.list.insights',
     'offseason.list.mobile-cards',
     'offseason.list.page',
