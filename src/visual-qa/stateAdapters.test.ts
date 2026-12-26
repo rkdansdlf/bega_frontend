@@ -2232,6 +2232,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'prediction.coach-briefing-runtime',
     'prediction.coach-verdict-memo',
     'prediction.combo-animation-runtime',
+    'prediction.deadline-live-banner',
     'prediction.error-overlay',
     'prediction.game-powerup-inventory',
     'prediction.game-summary-timeline',
@@ -15961,6 +15962,19 @@ test('PredictionGamePowerupInventory seeds both hook queries per inventory varia
     }),
     /only supports PredictionGamePowerupInventory/,
   );
+});
+
+test('prediction-deadline-live-banner: PredictionDeadlineLiveBanner adapter binds both modes to local copy', () => {
+  const resolve = (mode: string, refresh: string) => resolveComponentStateAdapter('prediction.deadline-live-banner', {
+    componentId: 'src/components/prediction/PredictionDeadlineLiveBanner.tsx#PredictionDeadlineLiveBanner',
+    states: { data: 'populated', interactions: 'default' },
+    variants: { mode, refresh, theme: 'light' },
+  });
+
+  assert.equal((resolve('closing-soon', 'idle').props.banner as { mode: string }).mode, 'closing-soon');
+  const live = resolve('live-relay', 'refreshing');
+  assert.equal((live.props.banner as { mode: string }).mode, 'live-relay');
+  assert.equal(live.props.isRefreshing, true);
 });
 
 // prediction-streak-defense-banner-adapter

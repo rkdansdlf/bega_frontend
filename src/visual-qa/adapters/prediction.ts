@@ -16,10 +16,13 @@ import {
   type ComponentStateAdapterContext,
   type ComponentStateAdapter,
   resolveDeclaredVariant,
+  requireStateValue,
   requireStateValueFromMap,
   resolvePredictionRuntimeBoundary,
   retroFooterInventories,
 } from './shared';
+
+const PREDICTION_DEADLINE_BANNER_INTERACTION_EVENT = 'visual-qa:prediction-deadline-banner';
 
 const resolvePredictionMatchesError = (context: ComponentStateAdapterContext) => {
   const state = context.states.data;
@@ -1607,6 +1610,45 @@ export const predictionStateAdapters: Record<string, ComponentStateAdapter> = {
       },
       surfaceClassName: 'block min-h-0 w-full max-w-[720px] overflow-visible bg-transparent p-0 shadow-none',
       theme,
+    };
+  },
+  'prediction.deadline-live-banner': (context) => {
+    if (context.componentId !== 'src/components/prediction/PredictionDeadlineLiveBanner.tsx#PredictionDeadlineLiveBanner') {
+      throw new Error('prediction.deadline-live-banner only supports PredictionDeadlineLiveBanner');
+    }
+    if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
+      throw new Error('prediction.deadline-live-banner only supports data and interactions states');
+    }
+    if (Object.keys(context.variants).some((key) => !['mode', 'refresh', 'theme'].includes(key))) {
+      throw new Error('prediction.deadline-live-banner only supports mode, refresh, and theme variants');
+    }
+    requireStateValue(context, 'data', 'populated');
+    const banner = resolveDeclaredVariant(context, 'mode', {
+      'closing-soon': {
+        mode: 'closing-soon' as const,
+        minutesUntilStart: 20,
+        headline: '승부예측 마감까지 20분',
+        description: '아직 투표 전입니다. 경기 시작 전 승리 팀을 선택해보세요.',
+      },
+      'live-relay': {
+        mode: 'live-relay' as const,
+        minutesUntilStart: 0,
+        headline: '실시간 경기 중계 진행 중',
+        description: '문자중계와 이닝 스코어를 바로 확인하고 최신 상황으로 새로고침할 수 있습니다.',
+      },
+    });
+    return {
+      props: {
+        banner,
+        isRefreshing: resolveDeclaredVariant(context, 'refresh', { idle: false, refreshing: true }),
+        onRefreshLive: () => emitVisualQaInteraction(PREDICTION_DEADLINE_BANNER_INTERACTION_EVENT, { value: 'refresh' }),
+      },
+      companion: createElement(VisualQaInteractionMarker, {
+        eventName: PREDICTION_DEADLINE_BANNER_INTERACTION_EVENT,
+        testId: 'visual-qa-prediction-deadline-banner-interaction',
+      }),
+      surfaceClassName: 'block min-h-0 w-full max-w-3xl overflow-visible bg-background p-0 shadow-none',
+      theme: resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', { dark: 'dark', light: 'light' }),
     };
   },
   'prediction.live-relay-timeline': (context) => {
