@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-export {};
+import { lowContrastText, readabilityFindings } from '../support/clippedControls';
 
 const profileHandle = 'design_profile_qa';
 const profileName = '합성 프로필';
@@ -106,6 +106,9 @@ describe('Public profile synthetic responsive states', () => {
                             measures.documentWidth = doc.documentElement.scrollWidth;
                             measures.viewport = { width: win.innerWidth, height: win.innerHeight };
                             if (doc.documentElement.scrollWidth > width || doc.body.scrollWidth > width) issues.push('document horizontal overflow');
+                            const main = doc.querySelector('main')!;
+                            // 띄어 쓴 곳이 없는 아이디는 중간에서 끊어도 된다.
+                            issues.push(...readabilityFindings(main).filter((finding) => !finding.includes(profileHandle)), ...lowContrastText(main));
                         });
                         const measureText = (text: string, label: string) => {
                             cy.contains('main h1, main h2, main p, [data-testid="cheer-post-card"] div', text).then(($text) => {

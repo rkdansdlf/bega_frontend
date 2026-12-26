@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 import { seedCypressAuthState } from '../support/auth';
-export {};
+import { lowContrastText, readabilityFindings } from '../support/clippedControls';
 
 describe('Public profile cached refetch failure', () => {
   for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
@@ -41,6 +41,7 @@ describe('Public profile cached refetch failure', () => {
       expect(rect.left).to.be.at.least(-1); expect(rect.right).to.be.at.most(width + 1);
       expect(el.scrollWidth).to.be.at.most(el.clientWidth + 1);
       expect(button.width).to.be.at.least(44); expect(button.height).to.be.at.least(44);
+      expect([...readabilityFindings(el), ...lowContrastText(el)], 'refetch alert').to.deep.equal([]);
     });
     cy.screenshot(`profile-refetch-${width}-${font}-${theme}`, { capture: 'viewport' });
     cy.then(() => { status = 200; }); cy.contains('[role="alert"] button', '다시 시도').click();

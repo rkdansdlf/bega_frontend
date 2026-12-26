@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { lowContrastText, readabilityFindings } from '../support/clippedControls';
+
 type Theme = 'light' | 'dark';
 
 const legalPages = [
@@ -13,6 +15,9 @@ const viewports = [
 ] as const;
 
 const themes: Theme[] = ['light', 'dark'];
+
+// 320px·200%의 한 줄보다 길거나, 가운뎃점·닫는 괄호 뒤에서 줄이 바뀌는 낱말이다.
+const breakableWords = ['개인정보처리방침에', '통신비밀보호법)', 'baseballguide251021@gmail.com', '기술적·관리적', "'회사')은"];
 
 const finalRenderedTextLineRect = (doc: Document, contentBlock: Element): DOMRect => {
   const range = doc.createRange();
@@ -117,10 +122,20 @@ describe('static legal pages responsive acceptance', () => {
             });
           }
           cy.screenshot(`${page.id}-${viewport.id}-${theme}-bottom`, { capture: 'viewport' });
+          cy.get('main').should(($main) => {
+            expect(lowContrastText($main[0]), 'low contrast text').to.deep.equal([]);
+          });
+          cy.viewport(320, 844);
+          cy.document().then((doc) => { doc.documentElement.style.fontSize = '32px'; });
+          cy.get('main').should(($main) => {
+            const findings = readabilityFindings($main[0])
+              .filter((finding) => !breakableWords.some((word) => finding.endsWith(`: ${word}`)));
+            expect(findings, 'readable at 320px / 200%').to.deep.equal([]);
+            expect($main[0].ownerDocument.documentElement.scrollWidth, 'document width at 320px / 200%').to.be.at.most(320);
+          });
         });
       });
     });
   });
 });
 
-export {};

@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { lowContrastText, splitWords } from '../support/clippedControls';
+
 describe('Public bottom navigation synthetic geometry', () => {
   for (const width of [320, 390]) {
     for (const font of [16, 32]) {
@@ -40,6 +42,7 @@ describe('Public bottom navigation synthetic geometry', () => {
               return { label: label!.innerText, box: { left: box.left, right: box.right, top: box.top, bottom: box.bottom, width: box.width, height: box.height }, rects: rects.map(({ left, right, top, bottom }) => ({ left, right, top, bottom })), fontSize: win.getComputedStyle(label!).fontSize, scrollWidth: label!.scrollWidth, clientWidth: label!.clientWidth, scrollHeight: label!.scrollHeight, clientHeight: label!.clientHeight, hit: hit === control || Boolean(hit && control.contains(hit)) };
             });
             cy.writeFile(`${Cypress.config('screenshotsFolder')}/nav-${width}-${font}-${theme}.json`, { width, font, theme, measurements });
+            expect([...splitWords(nav), ...lowContrastText(nav)], 'split words and low contrast').to.deep.equal([]);
             for (const item of measurements) {
               expect(item.box.width, `${item.label} width`).to.be.at.least(44);
               expect(item.box.height, `${item.label} height`).to.be.at.least(44);

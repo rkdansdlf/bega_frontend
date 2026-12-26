@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { toAuthApiUser } from '../support/auth';
+import { lowContrastText, readabilityFindings, splitWords } from '../support/clippedControls';
 
 type ThemeMode = 'light' | 'dark';
 type BootstrapOutcome = 'authenticated' | 'failed';
@@ -99,7 +100,10 @@ const runBootstrapCase = (scenario: (typeof cases)[number], outcome: BootstrapOu
 
   cy.get('[data-testid="root-entry-auth-loading"]', { timeout: 30000 })
     .should('be.visible')
-    .and('contain.text', '로그인 상태를 복구하는 중입니다.');
+    .and('contain.text', '로그인 상태를 복구하는 중입니다.')
+    .should(($loading) => {
+      expect([...readabilityFindings($loading[0]), ...lowContrastText($loading[0])], 'bootstrap screen').to.deep.equal([]);
+    });
   cy.get('[data-testid="root-entry-route-loading-fallback"]').should('not.exist');
   cy.document().should((document) => {
     expect(document.documentElement.style.fontSize).to.equal(`${scenario.fontSize}px`);
@@ -133,6 +137,7 @@ const runBootstrapCase = (scenario: (typeof cases)[number], outcome: BootstrapOu
       .to.be.at.most(scenario.width + 1);
     expect(document.body.scrollWidth, 'resolved body horizontal overflow')
       .to.be.at.most(scenario.width + 1);
+    expect(splitWords(document.querySelector('main')!), 'words split on the resolved screen').to.deep.equal([]);
   });
   cy.screenshot(`root-auth-bootstrap-${id}-resolved`, { capture: 'viewport' });
   cy.then(() => {

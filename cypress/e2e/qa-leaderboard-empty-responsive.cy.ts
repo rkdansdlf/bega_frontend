@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { contrastBetween, readabilityFindings } from '../support/clippedControls';
+
 describe('Leaderboard responsive empty-state visual acceptance', () => {
   type ThemeMode = 'light' | 'dark';
 
@@ -93,6 +95,11 @@ describe('Leaderboard responsive empty-state visual acceptance', () => {
         const bounds = emptyState!.getBoundingClientRect();
         expect(bounds.left, 'empty-state left edge').to.be.at.least(0);
         expect(bounds.right, 'empty-state right edge').to.be.at.most(width);
+
+        // 전광판의 바탕은 검정에 가까운 그라데이션이다. 그중 밝은 쪽 색으로 잰다.
+        const waiting = win.document.querySelector('.retro-news-ticker > div')!;
+        expect(contrastBetween(win.getComputedStyle(waiting).color, 'rgb(26, 10, 26)'), 'ticker waiting text contrast')
+          .to.be.at.least(4.5);
       });
 
       cy.screenshot(`leaderboard-empty-top-${label}`, { capture: 'viewport' });
@@ -108,8 +115,12 @@ describe('Leaderboard responsive empty-state visual acceptance', () => {
           .to.be.at.most(win.document.documentElement.clientWidth);
       });
       cy.screenshot(`leaderboard-empty-bottom-${label}`, { capture: 'viewport' });
+
+      cy.viewport(320, 844);
+      cy.get('[data-testid="leaderboard-page-runtime"]').should(($page) => {
+        expect(readabilityFindings($page[0]), 'readable at 320px').to.deep.equal([]);
+      });
     });
   });
 });
 
-export {};

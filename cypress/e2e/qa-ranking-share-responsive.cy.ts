@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { assertReadableAtLargeText, lowContrastText } from '../support/clippedControls';
+
 type Theme = 'light' | 'dark';
 
 const shareId = '00000000-0000-4000-8000-000000000001';
@@ -123,10 +125,13 @@ describe('Shared ranking prediction responsive error-state QA', () => {
                         `ranking-share-${failure.id}-${viewport.id}-${theme}`,
                         { capture: 'viewport' },
                     );
+                    cy.get('main').should(($main) => {
+                        expect(lowContrastText($main[0]), 'low contrast text').to.deep.equal([]);
+                    });
+                    assertReadableAtLargeText('main', `ranking-share-${failure.id}-${viewport.id}-${theme}`);
                 });
             }
         }
   }
 });
 
-export {};
