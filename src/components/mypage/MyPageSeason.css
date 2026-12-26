@@ -2073,8 +2073,6 @@ button.mypage-season-cell:focus-visible {
   align-items: center;
   gap: 6px;
   overflow-x: auto;
-  /* 버튼의 -1px 아래 여백만큼 비워 두지 않으면 세로 스크롤바가 생긴다. */
-  padding-bottom: 1px;
 }
 
 .mypage-season-tabs button {
@@ -2084,7 +2082,6 @@ button.mypage-season-cell:focus-visible {
   min-width: var(--touch-target-min);
   gap: 6px;
   min-height: var(--touch-target-min);
-  margin-bottom: -1px;
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;

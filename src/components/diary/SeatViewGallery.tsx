@@ -138,7 +138,7 @@ export default function SeatViewGallery({
             <span className="font-bold text-primary">+50 포인트</span>를 받아요!
           </p>
         </div>
-        <Button asChild size="sm" variant="outline" className="h-auto max-w-full whitespace-normal rounded-[1.25rem] !px-[min(0.75rem,2vw)] text-[length:min(var(--font-body-size),7vw)] min-h-11 sm:min-h-9">
+        <Button asChild size="sm" variant="outline" className="h-auto max-w-full whitespace-normal rounded-2xl !px-[min(0.75rem,2vw)] text-[length:min(var(--font-body-size),7vw)] min-h-11 sm:min-h-9">
           <Link to="/mypage" data-testid="seat-view-share-link">다이어리에서 공유하기</Link>
         </Button>
       </div>
@@ -260,7 +260,7 @@ export default function SeatViewGallery({
             onFailure={() => setLightboxFailed(true)}
           />
           {(lightboxPhoto.section || lightboxPhoto.diaryDate) && (
-            <div data-testid="seat-view-lightbox-caption" className={`${lightboxFailed ? 'shrink-0' : 'absolute bottom-6 left-1/2 -translate-x-1/2'} w-max max-w-[calc(100%-2rem)] break-keep rounded-[1.25rem] bg-black/60 px-4 py-1.5 text-center text-body text-white backdrop-blur-sm`}>
+            <div data-testid="seat-view-lightbox-caption" className={`${lightboxFailed ? 'shrink-0' : 'absolute bottom-6 left-1/2 -translate-x-1/2'} w-max max-w-[calc(100%-2rem)] break-keep rounded-2xl bg-black/60 px-4 py-1.5 text-center text-body text-white backdrop-blur-sm`}>
               {lightboxPhoto.section && <span>{lightboxPhoto.section} </span>}
               {lightboxPhoto.diaryDate && <span className="whitespace-nowrap">· {lightboxPhoto.diaryDate}</span>}
             </div>

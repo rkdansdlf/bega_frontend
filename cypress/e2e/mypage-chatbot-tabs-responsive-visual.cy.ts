@@ -210,6 +210,8 @@ describe('My Page chatbot tab responsive layout', () => {
           .should('have.attr', 'aria-selected', 'true');
         const body = { 'chatbot-tab-conversation': null, 'chatbot-tab-history': '아직 저장된 대화가 없습니다.', 'chatbot-tab-favorites': '즐겨찾기한 답변이 없습니다.' }[tabId];
         if (body) cy.contains('[data-testid="chatbot-panel"]', body).should('exist');
+        // 인사말은 뒤늦게 그려진다. 그 전에 재면 빈 화면을 통과시킨다.
+        else cy.contains('[data-testid="chatbot-panel"] .prose', '무엇을 도와드릴까요?').should('exist');
         cy.get('[data-testid="chatbot-panel"]').should(($panel) => {
           expect(splitWords($panel[0]), `${tabId}: words split across lines`).to.deep.equal([]);
           expect(outsideBox($panel[0], 'p, span, button, h3'), `${tabId}: outside the panel`).to.deep.equal([]);
