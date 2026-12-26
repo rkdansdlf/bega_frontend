@@ -532,8 +532,8 @@ export default function CoachAnalysisDialogRuntime({
             placement={isMobileSheet ? 'bottom' : 'center'}
             hideHeader
             className={isMobileSheet
-                ? "h-[100dvh] max-h-[100dvh] w-screen !max-w-none overflow-hidden rounded-none border-0 bg-white p-0 shadow-none dark:bg-[#000000]"
-                : "max-h-[90vh] overflow-hidden rounded-3xl border border-gray-200 bg-white p-0 shadow-2xl sm:max-w-[1080px] dark:border-slate-800 dark:bg-[#000000]"}
+                ? "h-[100dvh] max-h-[100dvh] w-screen !max-w-none break-keep break-words overflow-hidden rounded-none border-0 bg-white p-0 shadow-none dark:bg-[#000000]"
+                : "max-h-[90vh] break-keep break-words overflow-hidden rounded-3xl border border-gray-200 bg-white p-0 shadow-2xl sm:max-w-[1080px] dark:border-slate-800 dark:bg-[#000000]"}
             bodyClassName={isMobileSheet
                 ? "flex h-[100dvh] max-h-[100dvh] flex-col overflow-hidden bg-white p-0 dark:bg-[#000000]"
                 : "flex max-h-[90vh] flex-col overflow-hidden bg-white p-0 dark:bg-[#000000]"}

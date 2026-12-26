@@ -934,6 +934,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/ai/moderation/safety-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["checkCheerSafety"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ai/moderation/triage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["triageReportSafety"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/ai/release-decision/artifacts": {
         parameters: {
             query?: never;
@@ -1914,6 +1946,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/cheer/battle/recap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getBattleRecap"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/cheer/battle/{gameId}/status": {
         parameters: {
             query?: never;
@@ -2546,6 +2594,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["getMessages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/dm/unread-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getUnreadSummary"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4809,6 +4873,9 @@ export interface components {
             postCount?: number;
             role?: string;
         };
+        AiModerationSafetyCheckRequest: {
+            content?: string;
+        };
         ApiResponse: {
             code?: string;
             data?: unknown;
@@ -4947,6 +5014,15 @@ export interface components {
         ApiResponseDmMessageResponse: {
             code?: string;
             data?: components["schemas"]["DmMessageResponse"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponseDmUnreadSummaryDto: {
+            code?: string;
+            data?: components["schemas"]["DmUnreadSummaryDto"];
             errors?: {
                 [key: string]: string;
             };
@@ -5533,6 +5609,13 @@ export interface components {
             stadium?: string;
             verified?: boolean;
         };
+        CheerBattleRecapDto: {
+            /** Format: date */
+            date?: string;
+            games?: components["schemas"]["GameBattleRecap"][];
+            /** Format: int32 */
+            totalVotesAcrossGames?: number;
+        };
         CheerBattleStatusRes: {
             myVote?: string;
             stats?: {
@@ -5921,6 +6004,17 @@ export interface components {
             /** Format: int64 */
             senderId?: number;
         };
+        DmUnreadSummaryDto: {
+            latestUnreadHandle?: string;
+            latestUnreadPreview?: string;
+            /** Format: int64 */
+            latestUnreadRoomId?: number;
+            latestUnreadSenderName?: string;
+            /** Format: int32 */
+            totalRoomCount?: number;
+            /** Format: int32 */
+            unreadRoomCount?: number;
+        };
         EmailVerificationConfirmDto: {
             token: string;
         };
@@ -6034,6 +6128,29 @@ export interface components {
             /** Format: int64 */
             followingCount?: number;
             notifyNewPosts?: boolean;
+        };
+        GameBattleRecap: {
+            /** Format: int32 */
+            awayScore?: number;
+            awayTeam?: string;
+            /** Format: double */
+            awayVoteRate?: number;
+            /** Format: int32 */
+            awayVotes?: number;
+            battleWinnerTeam?: string;
+            gameId?: string;
+            gameStatus?: string;
+            /** Format: int32 */
+            homeScore?: number;
+            homeTeam?: string;
+            /** Format: double */
+            homeVoteRate?: number;
+            /** Format: int32 */
+            homeVotes?: number;
+            shareText?: string;
+            stadium?: string;
+            /** Format: int32 */
+            totalVotes?: number;
         };
         GameDetailDto: {
             /** Format: int32 */
@@ -9954,6 +10071,54 @@ export interface operations {
             };
         };
     };
+    checkCheerSafety: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AiModerationSafetyCheckRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    triageReportSafety: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AiModerationSafetyCheckRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
     releaseDecisionArtifacts: {
         parameters: {
             query?: never;
@@ -11493,6 +11658,28 @@ export interface operations {
             };
         };
     };
+    getBattleRecap: {
+        parameters: {
+            query?: {
+                date?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CheerBattleRecapDto"];
+                };
+            };
+        };
+    };
     getBattleStatus: {
         parameters: {
             query?: never;
@@ -12611,6 +12798,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponseListDmMessageResponse"];
+                };
+            };
+        };
+    };
+    getUnreadSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseDmUnreadSummaryDto"];
                 };
             };
         };

@@ -123,15 +123,16 @@ export default function PredictionMatchDetailPanel({
     hideComboAnimation();
   }, [game.gameId, hideComboAnimation]);
 
+  // 상세가 늦게 와도 날짜가 같으면 순위를 다시 받지 않는다. 다시 받으면 브리핑이 내려갔다 붙으며 AI 를 두 번 부른다.
+  const referenceDate = gameDetail?.gameDate || game.gameDate;
   const rankingSnapshotDate = useMemo(() => {
-    const referenceDate = gameDetail?.gameDate || game.gameDate;
     if (!referenceDate) {
       return null;
     }
 
     const parsed = new Date(referenceDate);
     return Number.isNaN(parsed.getTime()) ? null : parsed;
-  }, [game.gameDate, gameDetail?.gameDate]);
+  }, [referenceDate]);
 
   const seasonYear = useMemo(
     () => Number(getKstDateKey(rankingSnapshotDate ?? new Date()).slice(0, 4)),

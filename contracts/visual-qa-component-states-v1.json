@@ -7913,6 +7913,116 @@
       "constraints": []
     },
     {
+      "id": "src/components/cheer/CheerSafetyCheckBanner.tsx#CheerSafetyCheckBanner",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "cheer.safety-check-banner"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "populated",
+            "long-korean"
+          ],
+          "reason": "No input, an ordinary input, and a long Korean moderation reason.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/components/cheer/CheerSafetyCheckBanner.test.tsx"
+        },
+        "permissions": {
+          "values": [
+            "user"
+          ],
+          "reason": "The parent mounts this component only for this role.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/components/cheer/CheerSafetyCheckBanner.test.tsx"
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The only action calls the moderation API, so the harness captures the resting state.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/components/cheer/CheerSafetyCheckBanner.test.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Loading and error states start only after a live moderation request.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerSafetyCheckBanner.test.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "Themes supported by the owning surface.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerSafetyCheckBanner.test.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {},
+      "constraints": []
+    },
+    {
+      "id": "src/components/cheer/CheerComposerRuntime.tsx#LazyCheerSafetyCheckBanner",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/cheer/CheerSafetyCheckBanner.tsx#CheerSafetyCheckBanner:data=populated|permissions=user|interactions=default|variant.theme=light",
+          "state:src/components/cheer/CheerSafetyCheckBanner.tsx#CheerSafetyCheckBanner:data=populated|permissions=user|interactions=default|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The lazy wrapper adds no state; the banner contract owns it.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper adds no state; the banner contract owns it.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper adds no state; the banner contract owns it.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The lazy wrapper adds no state; the banner contract owns it.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme coverage is in the referenced banner scenarios.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/cheer/CheerDetail.tsx#CheerDetail",
       "status": "registered",
       "renderAccess": "module-export",
@@ -69976,6 +70086,65 @@
           "testEvidence": "src/components/admin/AdminPlaceDialogContent.tsx"
         }
       ]
+    },
+    {
+      "id": "src/components/admin/AdminReportAiTriageCard.tsx#AdminReportAiTriageCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "admin.report-ai-triage-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "populated",
+            "long-korean"
+          ],
+          "reason": "No input, an ordinary input, and a long Korean moderation reason.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/components/admin/AdminReportAiTriageCard.test.tsx"
+        },
+        "permissions": {
+          "values": [
+            "admin"
+          ],
+          "reason": "The parent mounts this component only for this role.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/components/admin/AdminReportAiTriageCard.test.tsx"
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The only action calls the moderation API, so the harness captures the resting state.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/components/admin/AdminReportAiTriageCard.test.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Loading and error states start only after a live moderation request.",
+            "owner": "frontend-admin",
+            "testEvidence": "src/components/admin/AdminReportAiTriageCard.test.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "dark"
+            ],
+            "reason": "Themes supported by the owning surface.",
+            "owner": "frontend-admin",
+            "testEvidence": "src/components/admin/AdminReportAiTriageCard.test.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {},
+      "constraints": []
     },
     {
       "id": "src/components/admin/AdminReportDetailDrawer.tsx#AdminReportDetailDrawer",
