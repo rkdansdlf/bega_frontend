@@ -60,16 +60,16 @@ export default function MateDetailSeatPanel({
         </Button>
       )}
     >
-      <div className="space-y-4 py-2" data-testid="mate-seat-panel">
+      <div className="space-y-4 break-keep py-2 [overflow-wrap:break-word]" data-testid="mate-seat-panel">
         <div className="grid gap-3 md:grid-cols-[1fr_auto]">
-          <div className="rounded-xl border border-gray-200/80 bg-gray-50/90 p-4 dark:border-border/70 dark:bg-secondary/70">
+          <div className="rounded-xl border border-gray-200/80 bg-gray-50/90 p-[min(1rem,5vw)] dark:border-border/70 dark:bg-secondary/70">
             <p className="text-body font-semibold text-gray-500 dark:text-white/55">좌석 정보</p>
             <p className="mt-2 text-base font-semibold text-gray-900 dark:text-white">{section}</p>
             {seatDetailLabel ? (
               <p className="mt-1 text-body font-semibold text-gray-600 dark:text-white/70">{seatDetailLabel}</p>
             ) : null}
             <div className="mt-2 flex items-center gap-2 text-body text-gray-600 dark:text-white/70">
-              <MateMapPinIcon className="h-4 w-4 text-primary" />
+              <MateMapPinIcon className="h-4 w-4 shrink-0 text-primary" />
               <span>{stadiumDisplayName}</span>
             </div>
           </div>
@@ -84,9 +84,9 @@ export default function MateDetailSeatPanel({
         </div>
 
         {currentZone ? (
-          <div className="rounded-xl border border-gray-200/80 bg-gray-50/90 p-4 dark:border-border/70 dark:bg-secondary/70">
+          <div className="rounded-xl border border-gray-200/80 bg-gray-50/90 p-[min(1rem,5vw)] dark:border-border/70 dark:bg-secondary/70">
             <div className="flex items-center gap-2 text-body font-semibold text-gray-900 dark:text-white">
-              <MateInfoIcon className="h-4 w-4 text-primary" />
+              <MateInfoIcon className="h-4 w-4 shrink-0 text-primary" />
               구역 설명
             </div>
             <p className="mt-2 text-body text-gray-600 dark:text-white/70">{currentZone.description}</p>
@@ -105,9 +105,9 @@ export default function MateDetailSeatPanel({
           </div>
         ) : null}
 
-        <div className="rounded-xl border border-gray-200/80 bg-white p-4 dark:border-border/70 dark:bg-card/90">
+        <div className="rounded-xl border border-gray-200/80 bg-white p-[min(1rem,5vw)] dark:border-border/70 dark:bg-card/90">
           <h3 className="mb-4 flex items-center gap-2 text-body font-semibold text-gray-900 dark:text-white">
-            <MateMapPinIcon className="h-4 w-4 text-primary" />
+            <MateMapPinIcon className="h-4 w-4 shrink-0 text-primary" />
             좌석 시야
           </h3>
           <SeatViewGallery

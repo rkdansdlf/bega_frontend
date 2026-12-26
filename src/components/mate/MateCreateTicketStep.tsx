@@ -70,7 +70,7 @@ export default function MateCreateTicketStep({
           data-testid="mate-create-ticket-upload"
           data-upload-state={uploadState}
           aria-busy={isScanning}
-          className={`min-w-0 rounded-xl border-2 border-dashed p-4 text-center transition-colors sm:p-8 ${isScanning
+          className={`min-w-0 rounded-xl border-2 border-dashed px-[min(1rem,5vw)] py-4 text-center transition-colors sm:p-8 ${isScanning
             ? 'border-primary bg-slate-50 dark:bg-card/60'
             : isScanFailed || hasValidationError
               ? 'border-red-500 bg-red-50 dark:bg-red-900/20'
@@ -173,10 +173,10 @@ export default function MateCreateTicketStep({
         )}
       </div>
 
-      <Alert>
+      <Alert className="!flex min-w-0 flex-wrap gap-3 px-[min(1rem,5vw)]">
         <MateAlertCircleIcon className="w-4 h-4" />
-        <AlertDescription>
-          <ul className="list-outside space-y-1 pl-5 text-body">
+        <AlertDescription className="min-w-0 flex-1 basis-40">
+          <ul className="space-y-1 text-body">
             <li>티켓 사진을 올리면 AI가 경기 정보를 자동으로 입력합니다</li>
             <li>예매번호와 좌석 정보가 명확히 보여야 합니다</li>
             <li>개인정보는 가려서 업로드해주세요</li>

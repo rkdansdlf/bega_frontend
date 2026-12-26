@@ -131,7 +131,7 @@ export function CheerFeedErrorState({ onRetry }: CheerFeedErrorStateProps) {
         <button
           type="button"
           onClick={onRetry}
-          className="min-h-11 rounded-full bg-secondary px-6 py-2 text-15 font-bold text-secondary-foreground transition-colors hover:bg-secondary/80"
+          className="min-h-11 rounded-full border border-border bg-secondary px-6 py-2 text-15 font-bold text-secondary-foreground transition-colors hover:bg-secondary/80"
         >
           다시 시도
         </button>

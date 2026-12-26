@@ -112,7 +112,7 @@ export default function MateCreate({
   return (
     <div
       data-testid="mate-create"
-      className="min-h-dvh min-w-0 overflow-x-clip bg-gray-50 transition-colors duration-200 dark:bg-background"
+      className="min-h-dvh min-w-0 overflow-x-clip break-keep bg-gray-50 [overflow-wrap:break-word] transition-colors duration-200 dark:bg-background"
     >
       <OptimizedImage
         src={grassDecor}
@@ -124,7 +124,7 @@ export default function MateCreate({
         fetchPriority="low"
       />
 
-      <div className="relative z-10 mx-auto min-w-0 max-w-3xl px-4 pb-24 pt-6 sm:px-6 sm:py-8 lg:px-8">
+      <div className="relative z-10 mx-auto min-w-0 max-w-3xl px-[min(1rem,5vw)] pb-24 pt-6 sm:px-6 sm:py-8 lg:px-8">
         <div className="mb-6 sm:mb-8">
           <Button
             data-testid="mate-create-back"
@@ -207,7 +207,7 @@ export default function MateCreate({
           </div>
         )}
 
-        <Card className="min-w-0 p-5 sm:p-8">
+        <Card className="min-w-0 px-[min(1.25rem,6.25vw)] py-5 sm:p-8">
           {createStep === 1 && (
             phase === 'ticket-fallback' ? <MateCreateStepFallback /> : (
               <Suspense fallback={<MateCreateStepFallback />}>

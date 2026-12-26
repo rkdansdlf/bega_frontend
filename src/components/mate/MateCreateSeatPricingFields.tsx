@@ -67,7 +67,7 @@ export default function MateCreateSeatPricingFields({
           </span>
         </div>
         <p id="ticket-price-help" className="text-body text-gray-500 mt-2 min-w-0 px-1 [overflow-wrap:anywhere] dark:text-white">
-          * 선택하신 <span className="font-bold text-primary">{effectiveFormData.seatCategory}</span> 기준 예상 가격입니다. 실제 예매 가격과 다를 수 있습니다.
+          * 선택하신 <span className="inline-block font-bold text-primary">{effectiveFormData.seatCategory}</span> 기준 예상 가격입니다. 실제 예매 가격과 다를 수 있습니다.
         </p>
         {effectiveFormData.ticketPrice > 0 && (
           <Alert data-testid="mate-create-ticket-price-alert" className="min-w-0">

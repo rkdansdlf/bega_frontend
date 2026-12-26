@@ -2,7 +2,8 @@
 import { seedCypressAuthState } from '../support/auth';
 
 describe('Cheer edit image loading safety', () => {
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // Cells kept by injected-defect measurement (docs/design-integrity-escape-analysis.md §19-2).
+    for (const [width, font, theme] of [[320, 32, 'dark'], [390, 16, 'light'], [1280, 32, 'light']] as const) {
         it(`${width}px ${font}px ${theme}: pending, failure, retry and image fallback`, () => {
             const origin = new URL(String(Cypress.config('baseUrl')));
             expect(origin.hostname).to.equal('127.0.0.1');

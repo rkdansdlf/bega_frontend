@@ -2,9 +2,9 @@
 
 export {};
 
-// Diagnostic only: compare driver activation on a native fixture and real ticker.
+// Compares driver activation on a native fixture with the real ticker, and checks that the ticker answers the keyboard.
 describe('Landing keyboard driver calibration', () => {
-    it('records press versus type activation without changing product code', () => {
+    it('records press versus type activation and toggles the ticker from the keyboard', () => {
         const origin = new URL(String(Cypress.config('baseUrl')));
         expect(origin.hostname).to.equal('127.0.0.1');
         const observations: Array<Record<string, unknown>> = [];
@@ -40,12 +40,26 @@ describe('Landing keyboard driver calibration', () => {
         const ticker = '[data-testid="landing-ticker-toggle"]';
         const recordTicker = (method: string) => {
             cy.window().then((win) => new Cypress.Promise<void>((resolve) => win.requestAnimationFrame(() => win.requestAnimationFrame(() => resolve()))));
-            cy.get(ticker).then(($el) => observations.push({ target: 'ticker', method, pressed: $el.attr('aria-pressed') }));
+            cy.get(ticker).then(($el) => observations.push({ target: 'ticker', method, label: $el.text().trim() }));
         };
         recordTicker('initial');
         cy.get(ticker).focus(); cy.press(Cypress.Keyboard.Keys.ENTER); recordTicker('press-enter');
+        // The label carries the state, and the moving track has to follow it.
+        const toggles = (method: string, activate: () => void) => {
+            cy.get(ticker).invoke('text').then((before) => {
+                const playing = before.trim() === '티커 일시정지';
+                activate();
+                cy.get(ticker).should('have.text', playing ? '티커 재생' : '티커 일시정지').and('be.focused');
+                cy.get('.landing-ticker-track').should(($track) => {
+                    expect($track.css('animation-play-state'), `${method} track`).to.equal(playing ? 'paused' : 'running');
+                });
+            });
+            recordTicker(method);
+        };
+        // Cypress does not turn its Enter key into a click here, so only Space is asserted.
         cy.get(ticker).focus().type('{enter}'); recordTicker('type-enter');
-        cy.get(ticker).focus(); cy.press(Cypress.Keyboard.Keys.SPACE); recordTicker('press-space');
+        toggles('press-space', () => { cy.get(ticker).focus(); cy.press(Cypress.Keyboard.Keys.SPACE); });
+        toggles('press-space-again', () => { cy.get(ticker).focus(); cy.press(Cypress.Keyboard.Keys.SPACE); });
         cy.then(() => {
             expect(clicks, 'native fixture click listener operational').to.be.greaterThan(0);
             cy.writeFile(`${Cypress.config('screenshotsFolder')}/keyboard-calibration.json`, { observations, events });
