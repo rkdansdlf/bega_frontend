@@ -113,7 +113,7 @@ test('secondary stadium tools and shared dialogs keep mobile controls reachable'
   assert.match(shell, /fullscreenCloseTestId[\s\S]*className="shrink-0 flex h-11 w-11[^\"]*sm:h-8 sm:w-8/);
   assert.match(detail, /aria-label="닫기"[\s\S]*className="absolute right-5 top-5 z-10 flex h-11 w-11[^\"]*sm:h-8 sm:w-8/);
   assert.match(gallery, /다이어리에서 공유하기/);
-  assert.match(gallery, /text-body min-h-11 sm:min-h-9/);
+  assert.match(gallery, /var\(--font-body-size\),7vw\)\] min-h-11 sm:min-h-9/);
   assert.match(coach, /onClick=\{onRequestClose\}[\s\S]*className="[^\"]*min-h-11[^\"]*sm:min-h-9/);
   assert.ok((verification.match(/min-h-11/g) ?? []).length >= 2);
   assert.match(comments, /className="flex h-11 w-11[^\"]*sm:h-8 sm:w-8"[\s\S]*title="삭제"/);

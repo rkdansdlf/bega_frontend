@@ -68,7 +68,7 @@ export default function LoadingSpinner({
         <div className="text-center">
           <div className={`inline-block animate-spin rounded-full border-b-2 border-primary motion-reduce:animate-none ${sizeClasses[size]}`} />
           {resolvedMessage && (
-            <p className="mt-4 min-w-0 max-w-full text-muted-foreground font-semibold text-lg [overflow-wrap:anywhere]">
+            <p className="mt-4 min-w-0 max-w-full break-keep text-muted-foreground font-semibold text-lg [overflow-wrap:anywhere]">
               {resolvedMessage}
             </p>
           )}
