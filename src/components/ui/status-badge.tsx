@@ -58,7 +58,7 @@ const markerToneTextClass: Record<StatusBadgeTone, string> = {
 const sizeClass: Record<StatusBadgeSize, string> = {
   xs: 'min-h-[22px] gap-1.5 px-1.5 py-0.5 text-11',
   sm: 'min-h-[26px] gap-1.5 px-2 py-[3px] text-12',
-  md: 'min-h-8 gap-2 px-2.5 py-1 text-caption',
+  md: 'min-h-8 gap-2 px-[min(0.625rem,3.125vw)] py-1 text-caption',
 };
 
 const lineSizeClass: Record<StatusBadgeSize, string> = {

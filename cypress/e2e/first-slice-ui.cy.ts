@@ -128,7 +128,17 @@ describe('first-slice mobile UI contracts', () => {
     cy.get('body').should(($body) => {
       expect($body.css('overflow')).to.not.equal('hidden');
     });
+    // The guide sits in the page: what is under a tap on the tab bar is still the tab bar.
+    cy.get('[data-testid="public-mobile-bottom-nav"] button').should(($tabs) => {
+      $tabs.each((_, tab) => {
+        const rect = tab.getBoundingClientRect();
+        const hit = tab.ownerDocument.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        expect(tab.contains(hit), `${tab.textContent?.trim()} can be tapped`).to.equal(true);
+      });
+    });
     assertMinTarget('[data-testid="home-onboarding-start-cta"]', 'inline onboarding start CTA');
+    cy.get('[data-testid="home-onboarding-start-cta"]').click();
+    cy.get('[data-testid="home-onboarding-inline"]').should('not.exist');
   });
 
   it('shows Mate guest samples and login CTA together', () => {

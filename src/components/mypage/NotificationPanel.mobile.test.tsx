@@ -45,7 +45,7 @@ test('notification panel keeps every mobile action reachable without overlap', a
   assert.match(source, /data-testid=\{`notification-delete-\$\{notification\.id\}`\}/);
   assert.match(source, /min-h-11 min-w-11/);
   assert.match(source, /opacity-100 sm:opacity-0/);
-  assert.match(source, /break-words \[overflow-wrap:anywhere\]/);
+  assert.match(source, /break-keep \[overflow-wrap:break-word\]/);
   assert.match(source, /focus-visible:ring-2/);
   assert.doesNotMatch(source, /<div\s+key=\{notification\.id\}\s+onClick=/);
 });

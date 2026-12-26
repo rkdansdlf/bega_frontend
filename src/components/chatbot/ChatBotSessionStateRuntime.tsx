@@ -189,7 +189,7 @@ export default function ChatBotSessionStateRuntime({
         </button>
         <div className="col-span-3 row-start-2 min-w-0 md:order-2 md:col-auto md:row-auto md:flex-1">
           <div className="flex min-w-0 flex-col items-start gap-y-1 md:flex-row md:flex-wrap md:items-center md:gap-x-2">
-            <h3 className="m-0 w-full min-w-0 break-words text-body font-bold text-white [overflow-wrap:anywhere] md:w-auto md:text-17">야구 가이드 BEGA</h3>
+            <h3 className="m-0 w-full min-w-0 break-keep text-body font-bold text-white [overflow-wrap:break-word] md:w-auto md:text-17">야구 가이드 BEGA</h3>
             <span className="inline-flex shrink-0 items-center rounded-full border border-white/30 bg-white/20 px-2 py-0.5 text-body font-semibold text-white dark:border-white/50 dark:bg-transparent">
               Beta
             </span>
@@ -203,10 +203,10 @@ export default function ChatBotSessionStateRuntime({
         </div>
       </div>
 
-      <div className="flex h-full flex-col gap-0">
+      <div className="flex h-full flex-col gap-0 break-keep [overflow-wrap:break-word]">
         <div className="border-b border-gray-200 px-4 py-3 dark:border-white/10">
           <div
-            className="flex w-full rounded-2xl border border-gray-200 bg-gray-100 p-1 dark:border-white/10 dark:bg-white/5"
+            className="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,4.75rem),1fr))] rounded-2xl border border-gray-200 bg-gray-100 p-1 dark:border-white/10 dark:bg-white/5"
             role="tablist"
             aria-label="챗봇 보기"
           >
@@ -229,7 +229,7 @@ export default function ChatBotSessionStateRuntime({
                   }`}
                 >
                   <Icon className="hidden h-3.5 w-3.5 flex-shrink-0 xs:block" />
-                  <span className="block w-full min-w-0 whitespace-normal text-center leading-tight [overflow-wrap:anywhere]">{label}</span>
+                  <span className="block w-full min-w-0 whitespace-normal break-keep text-center leading-tight [overflow-wrap:break-word]">{label}</span>
                 </button>
               );
             })}

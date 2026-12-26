@@ -127,15 +127,15 @@ export default function MateCheckInActionRuntime({
             <p className="text-body font-semibold text-gray-900 dark:text-white">체크인 기준</p>
             <ul className="mt-3 space-y-2 text-body text-gray-600 dark:text-white">
               <li className="flex gap-2">
-                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                 <span>내가 체크인하면 전체 진행률에 반영됩니다.</span>
               </li>
               <li className="flex gap-2">
-                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                 <span>QR 코드와 4자리 코드 중 어느 것으로 체크인해도 똑같이 기록됩니다.</span>
               </li>
               <li className="flex gap-2">
-                <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" />
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                 <span>모두 체크인하면 완료됩니다.</span>
               </li>
             </ul>
@@ -157,7 +157,7 @@ export default function MateCheckInActionRuntime({
               {mobileSummary}
             </p>
           </div>
-          <div className={cn('mt-3 grid min-w-0 gap-2', primaryMobileAction ? 'grid-cols-2' : 'grid-cols-1')}>
+          <div className={cn('mt-3 grid min-w-0 gap-2', primaryMobileAction ? 'grid-cols-[repeat(auto-fit,minmax(min(100%,6.5rem),1fr))]' : 'grid-cols-1')}>
             <Button
               data-testid="mate-check-in-mobile-chat"
               onClick={onNavigateToChat}

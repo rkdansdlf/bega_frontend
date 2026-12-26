@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-export {};
+import { findClippedControls } from '../support/clippedControls';
 
 type ThemeMode = 'light' | 'dark';
 
@@ -29,12 +29,9 @@ type VisualScenario = {
   rootFontSize?: number;
 };
 
+// Cells kept by injected-defect measurement (docs/design-integrity-escape-analysis.md §19-2).
 const scenarios: VisualScenario[] = [
-  { id: 'mobile-390-light', viewport: [390, 844] as [number, number], theme: 'light' as ThemeMode },
-  { id: 'mobile-390-dark', viewport: [390, 844] as [number, number], theme: 'dark' as ThemeMode },
   { id: 'desktop-1400-light', viewport: [1400, 900] as [number, number], theme: 'light' as ThemeMode },
-  { id: 'desktop-1400-dark', viewport: [1400, 900] as [number, number], theme: 'dark' as ThemeMode },
-  { id: 'mobile-320-light-200-text', viewport: [320, 844], theme: 'light', rootFontSize: 32 },
   { id: 'mobile-320-dark-200-text', viewport: [320, 844], theme: 'dark', rootFontSize: 32 },
 ];
 
@@ -99,20 +96,24 @@ describe('Cheer edit responsive visual acceptance', () => {
       cy.document().then((document) => document.fonts.ready);
       cy.screenshot(`cheer-edit-visual-acceptance/${scenario.id}`, { capture: 'viewport' });
 
+      cy.document().should((document) => {
+        expect(findClippedControls(document), 'controls cut off').to.deep.equal([]);
+      });
+
       if (scenario.rootFontSize) {
         cy.document().should((document) => {
           expect(document.documentElement.style.fontSize).to.eq(`${scenario.rootFontSize}px`);
         });
-        cy.get('textarea').should('be.visible').then(($target) => {
-          scrollToCenterAndExpectHit($target[0] as HTMLTextAreaElement);
-        });
-        cy.contains('button', '취소').should('be.visible').then(($target) => {
-          scrollToCenterAndExpectHit($target[0] as HTMLButtonElement);
-        });
-        cy.contains('button', '수정 완료').should('be.visible').then(($target) => {
-          scrollToCenterAndExpectHit($target[0] as HTMLButtonElement);
-        });
       }
+      cy.get('textarea').should('be.visible').then(($target) => {
+        scrollToCenterAndExpectHit($target[0] as HTMLTextAreaElement);
+      });
+      cy.contains('button', '취소').should('be.visible').then(($target) => {
+        scrollToCenterAndExpectHit($target[0] as HTMLButtonElement);
+      });
+      cy.contains('button', '수정 완료').should('be.visible').then(($target) => {
+        scrollToCenterAndExpectHit($target[0] as HTMLButtonElement);
+      });
     });
   }
 });

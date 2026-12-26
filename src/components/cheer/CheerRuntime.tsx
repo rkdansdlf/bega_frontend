@@ -550,7 +550,7 @@ export default function CheerRuntime({
                                         }}
                                         aria-label="응원글 검색"
                                         placeholder="응원글, 해시태그 검색"
-                                        className="min-h-11 w-full rounded-full border border-transparent bg-[var(--cheer-panel-bg)] py-2 pl-11 pr-11 text-body font-semibold text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400 focus:bg-[var(--cheer-card-bg)] focus:ring-2 focus:ring-slate-200 dark:text-white dark:placeholder:text-slate-400 dark:focus:border-slate-500 dark:focus:ring-slate-700"
+                                        className="min-h-11 w-full rounded-full border border-transparent bg-[var(--cheer-panel-bg)] py-2 pl-11 pr-11 text-body font-semibold text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400 focus:bg-[var(--cheer-card-bg)] focus:ring-2 focus:ring-slate-200 dark:text-white dark:placeholder:text-slate-400 dark:focus:border-slate-500 dark:focus:ring-slate-700 [&::-webkit-search-cancel-button]:appearance-none"
                                     />
                                     {searchQuery && (
                                         <button

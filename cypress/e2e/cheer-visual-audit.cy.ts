@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-export {};
+import { backgroundLuminance, findClippedControls } from '../support/clippedControls';
 
 type ThemeMode = 'light' | 'dark';
 type CheerVisualState = 'feed' | 'search' | 'live' | 'empty';
@@ -18,14 +18,13 @@ const authToken =
   'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkNoZWVyVXNlciIsImlhdCI6MTUxNjIzOTAyMn0.fake-signature';
 const PRETENDARD_STYLESHEET_URL = 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
 
+// Cells kept by injected-defect measurement (docs/design-integrity-escape-analysis.md §19-2).
 const scenarios: CheerVisualScenario[] = [
   { id: 'mobile-390-light-kia-feed', viewport: [390, 844], theme: 'light', teamId: 'KIA', teamColor: '#EA0029', state: 'feed' },
   { id: 'mobile-390-dark-hh-search', viewport: [390, 844], theme: 'dark', teamId: 'HH', teamColor: '#F37321', state: 'search' },
   { id: 'tablet-834-light-nc-empty', viewport: [834, 1112], theme: 'light', teamId: 'NC', teamColor: '#315288', state: 'empty' },
   { id: 'tablet-834-dark-kia-live', viewport: [834, 1112], theme: 'dark', teamId: 'KIA', teamColor: '#EA0029', state: 'live' },
-  { id: 'tablet-landscape-1112-light-hh-search', viewport: [1112, 834], theme: 'light', teamId: 'HH', teamColor: '#F37321', state: 'search' },
   { id: 'tablet-landscape-1112-dark-nc-feed', viewport: [1112, 834], theme: 'dark', teamId: 'NC', teamColor: '#315288', state: 'feed' },
-  { id: 'desktop-1440-light-nc-live', viewport: [1440, 1100], theme: 'light', teamId: 'NC', teamColor: '#315288', state: 'live' },
   { id: 'desktop-1440-dark-hh-empty', viewport: [1440, 1100], theme: 'dark', teamId: 'HH', teamColor: '#F37321', state: 'empty' },
 ];
 
@@ -320,8 +319,15 @@ describe('Cheer visual audit matrix', () => {
 
       cy.document().then((document) => {
         expect(document.documentElement.scrollWidth, 'horizontal overflow').to.be.lte(scenario.viewport[0]);
+        expect(findClippedControls(document), 'controls cut off').to.deep.equal([]);
       });
       cy.get('input[aria-label="응원글 검색"]').should('be.visible');
+      cy.get(scenario.state === 'live' ? '[data-testid="cheer-live-panel"]' : scenario.state === 'empty'
+        ? '[data-testid="cheer-feed-empty-state"]' : '[data-testid="cheer-post-card"]').first().should(($surface) => {
+        const luminance = backgroundLuminance($surface[0]);
+        if (scenario.theme === 'dark') expect(luminance, 'dark surface').to.be.below(0.1);
+        else expect(luminance, 'light surface').to.be.above(0.8);
+      });
       cy.contains('button', '전체').should('be.visible');
       if (scenario.viewport[0] >= 1024) {
         cy.wait('@getVisualWeeklyLeaderboard');

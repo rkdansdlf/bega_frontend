@@ -78,7 +78,7 @@ export default function MateCheckInStatusRuntime({
       className="min-w-0 space-y-6 overflow-x-clip"
     >
       {!isCheckedIn ? (
-        <Card className={`min-w-0 p-5 sm:p-6 ${mateSectionCardClass}`}>
+        <Card className={`min-w-0 px-[min(1.25rem,6.25vw)] py-5 sm:p-6 ${mateSectionCardClass}`}>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
               <p className={mateMetaLabelClass}>
@@ -90,21 +90,21 @@ export default function MateCheckInStatusRuntime({
               </p>
               <ul className="mt-4 space-y-2 text-body text-gray-600 dark:text-white">
                 <li className="flex gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                   <span className="min-w-0 [overflow-wrap:anywhere]">체크인은 경기 당일 경기장에 도착한 뒤 진행해 주세요.</span>
                 </li>
                 <li className="flex gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                   <span className="min-w-0 [overflow-wrap:anywhere]">체크인 기록은 노쇼 판정 및 분쟁 처리에 사용됩니다.</span>
                 </li>
                 <li className="flex gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" />
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                   <span className="min-w-0 [overflow-wrap:anywhere]">체크인하지 않으면 노쇼로 처리될 수 있습니다.</span>
                 </li>
               </ul>
             </div>
 
-            <div className={`${mateInsetPanelClass} w-full min-w-0 p-5 text-center sm:min-w-[280px] lg:max-w-[320px]`}>
+            <div className={`${mateInsetPanelClass} w-full min-w-0 px-[min(1.25rem,6.25vw)] py-5 text-center sm:min-w-[280px] lg:max-w-[320px]`}>
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-md border border-border bg-muted/40">
                 <MateMapPinIcon className="h-7 w-7 text-foreground" />
               </div>
@@ -135,19 +135,19 @@ export default function MateCheckInStatusRuntime({
           </div>
         </Card>
       ) : (
-        <Card className={`min-w-0 p-5 sm:p-6 ${mateSectionCardClass}`}>
+        <Card className={`min-w-0 px-[min(1.25rem,6.25vw)] py-5 sm:p-6 ${mateSectionCardClass}`}>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
               <h2 className="text-xl font-black text-gray-900 dark:text-white">체크인 완료</h2>
               <p className="mt-2 text-body leading-6 text-gray-600 [overflow-wrap:anywhere] dark:text-white">
                 체크인 시간이 기록되었습니다.
               </p>
-              <div className={`${mateInsetPanelClass} mt-4 min-w-0 p-4 text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white`}>
+              <div className={`${mateInsetPanelClass} mt-4 min-w-0 px-[min(1rem,5vw)] py-4 text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white`}>
                 체크인 시간: {myCheckIn ? new Date(myCheckIn.checkedInAt).toLocaleString('ko-KR') : '-'}
               </div>
             </div>
 
-            <div className={`${mateInsetPanelClass} w-full min-w-0 p-5 text-center sm:min-w-[280px] lg:max-w-[320px]`}>
+            <div className={`${mateInsetPanelClass} w-full min-w-0 px-[min(1.25rem,6.25vw)] py-5 text-center sm:min-w-[280px] lg:max-w-[320px]`}>
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-md border border-border bg-muted/40">
                 <MateCheckCircleIcon className="h-7 w-7 text-green-600 dark:text-green-400" />
               </div>
@@ -173,7 +173,7 @@ export default function MateCheckInStatusRuntime({
         </Card>
       )}
 
-      <Card className={`min-w-0 p-5 sm:p-6 ${mateSectionCardClass}`} data-testid="checkin-progress-card">
+      <Card className={`min-w-0 px-[min(1.25rem,6.25vw)] py-5 sm:p-6 ${mateSectionCardClass}`} data-testid="checkin-progress-card">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
             <h2 className="text-xl font-black text-gray-900 dark:text-white">전체 체크인 진행률</h2>
@@ -196,15 +196,15 @@ export default function MateCheckInStatusRuntime({
           </div>
           <ProgressBar value={safeProgressValue} className="h-3" />
           <div className="grid gap-3 sm:grid-cols-[0.9fr_0.9fr_1.2fr]">
-            <div className={`${mateInsetPanelClass} p-4`}>
+            <div className={`${mateInsetPanelClass} px-[min(1rem,5vw)] py-4`}>
               <p className={mateMetaLabelClass}>완료</p>
               <p className="mt-2 text-lg font-bold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{safeCheckedInCount}명</p>
             </div>
-            <div className={`${mateInsetPanelClass} p-4`}>
+            <div className={`${mateInsetPanelClass} px-[min(1rem,5vw)] py-4`}>
               <p className={mateMetaLabelClass}>대기</p>
               <p className="mt-2 text-lg font-bold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{safeRemainingCount}명</p>
             </div>
-            <div className={`${mateInsetPanelClass} p-4`}>
+            <div className={`${mateInsetPanelClass} px-[min(1rem,5vw)] py-4`}>
               <p className={mateMetaLabelClass}>접속 방법</p>
               <p className="mt-2 text-lg font-bold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{sessionLabel}</p>
             </div>
