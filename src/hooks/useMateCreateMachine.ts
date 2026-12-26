@@ -11,6 +11,15 @@ import { useMateCreateDraft } from './useMateCreateDraft';
 import { STADIUMS, TEAMS } from '../utils/constants';
 import { getApiErrorMessage } from '../utils/errorUtils';
 import type { MateCreateFormErrors, PartyFormData } from '../utils/mateCreateDraft';
+import {
+  buildTicketAutoFillSummary,
+  normalizeTicketCheeringSide,
+  normalizeTicketSeatCategory,
+  toTicketPartySize,
+  validateTicketUploadFile,
+  type TicketAutoFillSummary,
+} from '../utils/ticketAutoFill';
+import { SEAT_CATEGORIES } from '../utils/stadiumData';
 import { isViewerQueryScopeCurrent } from '../utils/viewerQueryScope';
 import { useViewerQueryScope } from './useViewerQueryScope';
 
@@ -55,6 +64,8 @@ export interface UseMateCreateMachineReturn {
   errorMessage: string;
   submitErrorStatus: number | null;
   createdPartyId: number | null;
+  ticketAutoFillSummary: TicketAutoFillSummary | null;
+  dismissTicketAutoFillSummary: () => void;
   uploadTicket: (file: File) => void;
   updateFormData: (data: Partial<PartyFormData>) => void;
   setFormError: (field: keyof MateCreateFormErrors, error: string) => void;
@@ -158,10 +169,20 @@ const getTicketPatch = (ticketInfo: TicketInfo): Partial<PartyFormData> => {
       .join(' ');
     updates.seatDetail = updates.section;
   }
-  if (typeof ticketInfo.peopleCount === 'number') {
-    updates.maxParticipants = ticketInfo.peopleCount;
+  const cheeringSide = normalizeTicketCheeringSide(ticketInfo.cheeringSide);
+  if (cheeringSide) {
+    updates.cheeringSide = cheeringSide;
   }
-  if (typeof ticketInfo.price === 'number') {
+  const seatCategory = normalizeTicketSeatCategory(ticketInfo.seatCategory);
+  if (seatCategory) {
+    // 폼과 좌석 선택 UI는 enum 키가 아니라 표시 라벨을 저장한다.
+    updates.seatCategory = SEAT_CATEGORIES[seatCategory].label;
+  }
+  const partySize = toTicketPartySize(ticketInfo.peopleCount);
+  if (partySize !== undefined) {
+    updates.maxParticipants = partySize;
+  }
+  if (typeof ticketInfo.price === 'number' && ticketInfo.price > 0) {
     updates.ticketPrice = ticketInfo.price;
   }
   if (ticketInfo.reservationNumber) {
@@ -220,6 +241,7 @@ export function useMateCreateMachine(): UseMateCreateMachineReturn {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoadingMatches, setIsLoadingMatches] = useState(false);
   const [isConfirming, setIsConfirming] = useState(false);
+  const [ticketAutoFillSummary, setTicketAutoFillSummary] = useState<TicketAutoFillSummary | null>(null);
   const errorTypeRef = useRef<MateCreateErrorType>(null);
   const verificationTokenRef = useRef<string | null>(null);
 
@@ -233,6 +255,7 @@ export function useMateCreateMachine(): UseMateCreateMachineReturn {
     setIsSubmitting(false);
     setIsLoadingMatches(false);
     setIsConfirming(false);
+    setTicketAutoFillSummary(null);
     errorTypeRef.current = null;
     verificationTokenRef.current = null;
   }, [viewerScope]);
@@ -267,12 +290,9 @@ export function useMateCreateMachine(): UseMateCreateMachineReturn {
   const uploadTicket = async (file: File) => {
     const requestScope = viewerScope;
 
-    if (file.size > 10 * 1024 * 1024) {
-      setFormError('ticketFile', '파일 크기는 10MB 이하여야 합니다.');
-      return;
-    }
-    if (!file.type.startsWith('image/')) {
-      setFormError('ticketFile', '이미지 파일만 업로드 가능합니다.');
+    const validationError = validateTicketUploadFile(file);
+    if (validationError) {
+      setFormError('ticketFile', validationError);
       return;
     }
 
@@ -280,6 +300,7 @@ export function useMateCreateMachine(): UseMateCreateMachineReturn {
     setIsScanning(true);
     clearError();
     setCreatedPartyId(null);
+    setTicketAutoFillSummary(null);
     updateFormData({ ticketFile: file });
     setFormError('ticketFile', '');
 
@@ -288,6 +309,7 @@ export function useMateCreateMachine(): UseMateCreateMachineReturn {
       if (!isViewerQueryScopeCurrent(requestScope)) return;
 
       verificationTokenRef.current = ticketInfo.verificationToken ?? null;
+      setTicketAutoFillSummary(buildTicketAutoFillSummary(ticketInfo));
       updateFormData({
         ...getTicketPatch(ticketInfo),
         ticketFile: file,
@@ -297,6 +319,7 @@ export function useMateCreateMachine(): UseMateCreateMachineReturn {
       if (!isViewerQueryScopeCurrent(requestScope)) return;
 
       verificationTokenRef.current = null;
+      setTicketAutoFillSummary(null);
       setErrorType('scan');
       const fallbackMessage = '이미지 분석에 실패했습니다. 다른 파일로 다시 시도해주세요. (티켓 업로드는 필수)';
       setErrorMessage(
@@ -479,6 +502,7 @@ export function useMateCreateMachine(): UseMateCreateMachineReturn {
     setIsConfirming(false);
     setAvailableMatches([]);
     setCreatedPartyId(null);
+    setTicketAutoFillSummary(null);
     verificationTokenRef.current = null;
     clearError();
     resetForm();
@@ -544,6 +568,8 @@ export function useMateCreateMachine(): UseMateCreateMachineReturn {
     errorMessage,
     submitErrorStatus,
     createdPartyId,
+    ticketAutoFillSummary,
+    dismissTicketAutoFillSummary: () => setTicketAutoFillSummary(null),
     uploadTicket: (file: File) => {
       void uploadTicket(file);
     },
