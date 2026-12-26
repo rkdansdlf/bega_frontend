@@ -425,3 +425,99 @@ test('profile save that resumes after viewer switch does not notify or finish th
     cleanup();
   }
 });
+
+test('handleFavoriteTeamApplied updates editingFavoriteTeam and profile caches without closing team test dialog', async () => {
+  globalThis.__profileEditFixture = {
+    viewer: {
+      userId: 61,
+      userEmail: 'fan@example.invalid',
+      userName: 'Fan',
+      userHandle: 'fan-handle',
+      userFavoriteTeam: '없음',
+      userProfileImageUrl: null,
+      userRole: 'ROLE_USER',
+      userBio: null,
+      userCheerPoints: 10,
+    },
+    profilePatches: [],
+    updateCalls: 0,
+    profileSyncCalls: 0,
+    successToasts: 0,
+    saveCallbacks: 0,
+    updateProfile: async () => ({ success: true, data: {} }),
+    fetchProfileAndAuthenticate: async () => true,
+  };
+
+  const { container, cleanup } = setupFakeDom();
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+  });
+  queryClient.setQueryData(['userProfile'], {
+    id: 61,
+    email: 'fan@example.invalid',
+    name: 'Fan',
+    handle: 'fan-handle',
+    favoriteTeam: null,
+    profileImageUrl: null,
+    role: 'ROLE_USER',
+    bio: null,
+    cheerPoints: 10,
+  });
+  queryClient.setQueryData(['userProfile', 61], {
+    id: 61,
+    email: 'fan@example.invalid',
+    name: 'Fan',
+    handle: 'fan-handle',
+    favoriteTeam: null,
+    profileImageUrl: null,
+    role: 'ROLE_USER',
+    bio: null,
+    cheerPoints: 10,
+  });
+
+  let hookValue: ReturnType<typeof useProfileEdit> | null = null;
+  let root: ReturnType<typeof createRoot> | null = null;
+
+  function Probe() {
+    hookValue = useProfileEdit({
+      initialProfileImage: null,
+      initialName: 'Fan',
+      initialEmail: 'fan@example.invalid',
+      initialFavoriteTeam: '없음',
+      onCancel() {},
+      onSave() {},
+    });
+    return null;
+  }
+
+  try {
+    root = createRoot(container as unknown as HTMLElement);
+    act(() => {
+      root!.render(createElement(QueryClientProvider, { client: queryClient }, createElement(Probe)));
+    });
+
+    act(() => {
+      hookValue!.setShowTeamTest(true);
+    });
+    assert.equal(hookValue!.showTeamTest, true);
+
+    act(() => {
+      hookValue!.handleFavoriteTeamApplied('LG');
+    });
+
+    assert.equal(hookValue!.editingFavoriteTeam, 'LG');
+    assert.equal(hookValue!.showTeamTest, true);
+    assert.equal(
+      (queryClient.getQueryData(['userProfile']) as { favoriteTeam?: string | null } | undefined)?.favoriteTeam,
+      'LG',
+    );
+    assert.equal(
+      (queryClient.getQueryData(['userProfile', 61]) as { favoriteTeam?: string | null } | undefined)?.favoriteTeam,
+      'LG',
+    );
+  } finally {
+    if (root) act(() => root!.unmount());
+    queryClient.clear();
+    cleanup();
+  }
+});

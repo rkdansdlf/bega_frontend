@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Button } from '../ui/button';
 import PlainDialog from '../ui/plain-dialog';
 import TeamLogo from './TeamLogo';
+import TeamRecommendationShareCard from './TeamRecommendationShareCard';
 import baseballLogo from '../../assets/d8ca714d95aedcc16fe63c80cbc299c6e3858c70.png';
 import { TeamRecommendationTestProps } from '../../types/teamTest';
 import { useTeamTest } from '../../hooks/useTeamTest';
@@ -41,6 +42,7 @@ export default function TeamRecommendationTest({
   isOpen,
   onClose,
   onSelectTeam,
+  onFavoriteTeamApplied,
 }: TeamRecommendationTestProps) {
   const {
     currentQuestion,
@@ -64,6 +66,7 @@ export default function TeamRecommendationTest({
   );
 
   const recommendedTeamLabel = getTeamDisplayName(recommendedTeam);
+  const recommendedTeamScore = teamScores[recommendedTeam];
 
   return (
     <PlainDialog
@@ -294,6 +297,15 @@ export default function TeamRecommendationTest({
                   })}
                 </div>
               </div>
+
+              {/* Quick Apply & Share Card */}
+              <TeamRecommendationShareCard
+                recommendedTeam={recommendedTeam}
+                recommendedTeamLabel={recommendedTeamLabel}
+                matchScore={recommendedTeamScore}
+                sortedTeamScores={sortedTeamScores}
+                onFavoriteTeamApplied={onFavoriteTeamApplied}
+              />
 
               {/* Action Buttons */}
               <div className="flex flex-col gap-2">

@@ -101,6 +101,7 @@ export default function ProfileEditSection({
     handleImageUpload,
     handleSave,
     handleTeamSelect,
+    handleFavoriteTeamApplied,
     handleCancelRequest,
     handleConfirmDiscard,
     handleCloseDiscardDialog,
@@ -230,6 +231,7 @@ export default function ProfileEditSection({
             handleSave={handleSave}
             handleCancelRequest={handleCancelRequest}
             handleTeamSelect={handleTeamSelect}
+            handleFavoriteTeamApplied={handleFavoriteTeamApplied}
           />
         </Suspense>
       );

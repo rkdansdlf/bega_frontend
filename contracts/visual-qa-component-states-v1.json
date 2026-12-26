@@ -63551,6 +63551,71 @@
       ]
     },
     {
+      "id": "src/components/common/TeamRecommendationShareCard.tsx#TeamRecommendationShareCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "team-recommendation.share-card"
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The share card receives a single static recommendation result; auth and favorite-team matching are modeled by the status variant.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#team-recommendation-share-card-adapter"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "Guest vs logged-in quick-apply visibility is modeled directly by the status variant.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/common/TeamRecommendationShareCard.test.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Copy, native share, and quick-apply actions trigger async side effects; their pure helper paths are covered by unit tests.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/common/TeamRecommendationShareCard.test.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The card makes no initial network request on mount; mutations occur only after user click.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/common/TeamRecommendationShareCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "status",
+            "values": [
+              "guest",
+              "can-apply",
+              "already-favorite"
+            ],
+            "reason": "Guest, eligible logged-in, and already-favorite states render distinct button and badge combinations.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#team-recommendation-share-card-adapter"
+          },
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The share card renders inside both application themes.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#team-recommendation-share-card-adapter"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/common/TeamRecommendationTest.tsx#TeamRecommendationTest",
       "status": "registered",
       "renderAccess": "module-export",
