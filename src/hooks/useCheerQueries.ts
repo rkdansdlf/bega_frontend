@@ -342,7 +342,8 @@ export const useCheerPost = (id: number, options: CheerPostQueryOptions = {}) =>
         queryKey: ['cheer-post', id],
         queryFn: () => cheerApi.fetchPostDetail(id),
         enabled: options.enabled ?? !!id,
-        retry: options.retry,
+        // An explicit undefined would replace the app default with the library's three delayed retries.
+        ...(options.retry === undefined ? {} : { retry: options.retry }),
     });
 };
 

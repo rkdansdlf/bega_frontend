@@ -21,7 +21,7 @@ export default function AlertsSection({
         </div>
       </div>
 
-      <div className="mypage-season-panel p-0">
+      <div className="mypage-season-panel !p-0 overflow-hidden">
         <NotificationPanel {...notificationPanelPropsOverride} />
       </div>
     </section>

@@ -3,11 +3,9 @@ import { useEffect, useState, type ChangeEvent, type FormEvent, type RefObject }
 import {
   MateCloseIcon,
   MateImageIcon,
-  MateInfoIcon,
   MateLoaderIcon,
   MateSendIcon,
 } from '../icons/MateFlowIcons';
-import { Alert, AlertDescription } from '../ui/alert';
 import { Button } from '../ui/button';
 import { Card } from '../ui/card';
 import { Input } from '../ui/input';
@@ -143,17 +141,6 @@ export default function MateChatComposerPanel({
           </Button>
         </form>
       </Card>
-
-      <Alert className={`mt-4 min-w-0 max-w-full p-[12px] ${mateSectionCardClass} sm:p-4`}>
-        <MateInfoIcon className="h-4 w-4" />
-        <AlertDescription className="min-w-0 text-body [overflow-wrap:anywhere]">
-          <ul className="list-disc space-y-[4px] pl-[20px]">
-            <li>경기 당일까지 채팅에서 만날 위치와 시간을 확정해두세요.</li>
-            <li>개인정보나 결제 민감 정보는 과도하게 공유하지 마세요.</li>
-            <li>체크인 단계가 열리면 이 화면 위의 체크인 버튼으로 바로 이어질 수 있습니다.</li>
-          </ul>
-        </AlertDescription>
-      </Alert>
     </div>
   );
 }

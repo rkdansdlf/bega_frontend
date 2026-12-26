@@ -53,13 +53,13 @@ function SummaryItem({ icon: Icon, label, value, detail }: SummaryItemProps) {
   return (
     <div
       data-testid="mate-check-in-summary-item"
-      className={`${mateInsetPanelClass} min-w-0 overflow-hidden p-4`}
+      className={`${mateInsetPanelClass} min-w-0 overflow-hidden px-[min(1rem,5vw)] py-4`}
     >
-      <div className="flex items-start gap-3">
+      <div className="flex flex-wrap items-start gap-3">
         <div className="shrink-0 rounded-2xl border border-gray-200/80 bg-white p-2.5 shadow-sm dark:border-border/70 dark:bg-card/80">
           <Icon className="h-4 w-4 text-primary" />
         </div>
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0 flex-1 basis-32">
           <p className={`${mateMetaLabelClass} [overflow-wrap:anywhere]`}>
             {label}
           </p>
@@ -157,9 +157,9 @@ export default function MateCheckInOverviewRuntime({
         data-testid="mate-check-in-overview-hero"
         className={`status-badge-hover-scope min-w-0 p-0 ${mateHeroCardClass}`}
       >
-        <div className="border-b border-gray-200/70 bg-muted/40 px-5 py-5 dark:border-border/70 sm:px-8 sm:py-6">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
-            <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:gap-4">
+        <div className="border-b border-gray-200/70 bg-muted/40 px-[min(1.25rem,6.25vw)] py-5 dark:border-border/70 sm:px-8 sm:py-6">
+          <div className="flex flex-col gap-5 lg:flex-row lg:flex-wrap lg:items-start lg:justify-between">
+            <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:gap-4 lg:flex-1 lg:basis-48">
               <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-white/70 bg-white/90 shadow-sm dark:border-white/10 dark:bg-white/10 sm:h-16 sm:w-16">
                 <TeamLogo teamId={getMatePartyDisplayTeamId(party)} size="md" />
               </div>
@@ -190,28 +190,28 @@ export default function MateCheckInOverviewRuntime({
               </div>
             </div>
 
-            <div className={`${mateInsetPanelClass} w-full min-w-0 p-4 sm:min-w-[280px] lg:max-w-[320px]`}>
+            <div className={`${mateInsetPanelClass} w-full min-w-0 px-[min(1rem,5vw)] py-4 sm:min-w-[280px] lg:max-w-[320px]`}>
               <div className="grid gap-3 text-body text-gray-600 dark:text-white">
-                <div className="flex items-start gap-3">
+                <div className="flex flex-wrap items-start gap-3">
                   <MateCalendarIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 basis-32">
                     <p className={mateMetaLabelClass}>일정</p>
                     <p className="mt-1 font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">
                       {formatGameDate(party.gameDate)} {party.gameTime}
                     </p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3">
+                <div className="flex flex-wrap items-start gap-3">
                   <MateMapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 basis-32">
                     <p className={mateMetaLabelClass}>경기장 / 좌석</p>
                     <p className="mt-1 font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{stadiumDisplayName}</p>
                     <p className="text-body text-gray-500 [overflow-wrap:anywhere] dark:text-white">{party.section}</p>
                   </div>
                 </div>
-                <div className="flex items-start gap-3">
+                <div className="flex flex-wrap items-start gap-3">
                   <MateUsersIcon className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                  <div className="min-w-0 flex-1">
+                  <div className="min-w-0 flex-1 basis-32">
                     <p className={mateMetaLabelClass}>참여 인원</p>
                     <p className="mt-1 font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">
                       {safeCheckedInCount}/{safeTotalParticipants}명 체크인

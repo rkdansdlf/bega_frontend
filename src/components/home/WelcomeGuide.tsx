@@ -101,49 +101,50 @@ export default function WelcomeGuide({ logoSrc = baseballLogo }: WelcomeGuidePro
       data-variant="dismissible-banner"
       className="mb-4 overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm"
     >
-      <div className="flex items-start gap-3 border-b border-border/70 px-3 py-3 sm:px-4">
+      {/* The logo and the close button float so that the text moves below them when it has too little room beside them. */}
+      <div className="flow-root border-b border-border/70 px-3 py-3 sm:px-4">
         {imageError ? (
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-muted/40 text-sm font-black text-foreground">
+          <div className="float-left mr-3 flex h-10 w-10 items-center justify-center rounded-md border border-border bg-muted/40 text-sm font-black text-foreground">
             B
           </div>
         ) : (
           <img
             src={logoSrc}
             alt="BEGA 로고"
-            className="h-10 w-10 shrink-0"
+            className="float-left mr-3 h-10 w-10"
             onError={() => setImageError(true)}
           />
         )}
-        <div className="min-w-0 flex-1">
-          <h2 id={titleId} className="text-lg font-black leading-tight text-slate-950 dark:text-white">
-            BEGA 시작하기
-          </h2>
-          <p id={descriptionId} className="mt-1 text-sm font-semibold leading-5 text-slate-600 dark:text-white">
-            오늘 할 행동만 먼저 보여드립니다.
-          </p>
-        </div>
         <Button
           variant="ghost"
           size="iconTouch"
           onClick={handleClose}
-          className="-mr-2 -mt-2 rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-white dark:hover:bg-white/10 dark:hover:text-white"
+          className="float-right -mr-2 -mt-2 ml-3 rounded-md text-slate-500 hover:bg-slate-100 hover:text-slate-800 dark:text-white dark:hover:bg-white/10 dark:hover:text-white"
           aria-label="가이드 닫기"
           data-testid="home-onboarding-close"
         >
           <CloseIcon className="h-5 w-5" />
         </Button>
+        <div className="flow-root min-w-[min(100%,9rem)]">
+          <h2 id={titleId} className="break-keep text-lg font-black leading-tight text-slate-950 dark:text-white">
+            BEGA 시작하기
+          </h2>
+          <p id={descriptionId} className="mt-1 break-keep text-sm font-semibold leading-5 text-slate-600 dark:text-white">
+            오늘 할 행동만 먼저 보여드립니다.
+          </p>
+        </div>
       </div>
 
       <div className="grid gap-2 px-3 py-3 md:grid-cols-3 md:px-4">
         {ENTRY_ACTIONS.map((action) => (
           <div
             key={action.title}
-            className="flex min-h-[52px] items-center gap-3 rounded-md border border-slate-100 bg-slate-50/80 px-3 py-2 dark:border-white/10 dark:bg-white/[0.04]"
+            className="flex min-h-[52px] flex-wrap items-center gap-x-3 gap-y-2 rounded-md border border-slate-100 bg-slate-50/80 px-3 py-2 dark:border-white/10 dark:bg-white/[0.04]"
           >
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-border bg-muted/40 text-foreground">
               {renderActionIcon(action.icon)}
             </div>
-            <div className="min-w-0">
+            <div className="min-w-[min(100%,7rem)] flex-1 break-keep">
               <p className="text-caption font-black leading-5 text-slate-950 dark:text-white">
                 {action.title}
               </p>

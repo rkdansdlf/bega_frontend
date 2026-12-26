@@ -18,6 +18,7 @@ export const useMateHistory = (tab: MateHistoryTab) => {
     isFetchingNextPage,
     hasNextPage,
     fetchNextPage,
+    refetch,
     error,
   } = useInfiniteQuery({
     ...historyQueryOptions,
@@ -62,6 +63,9 @@ export const useMateHistory = (tab: MateHistoryTab) => {
     hasNextPage: Boolean(hasNextPage),
     fetchNextPage,
     isEmpty: parties.length === 0,
+    // 받은 내역이 하나도 없이 실패한 경우만. 403은 토스트와 마찬가지로 빈 목록으로 둔다.
+    isLoadError: Boolean(error) && !data && getApiErrorStatus(error) !== 403,
+    refetch,
     emptyMessage,
   };
 };

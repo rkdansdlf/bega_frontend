@@ -95,7 +95,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
         <div className="group relative max-w-[85%]">
           <div
             className={`
-              rounded-2xl border py-2.5 px-4
+              rounded-2xl border py-2.5 px-[min(1rem,5vw)]
               ${
                 isStreamError
                   ? 'border-red-200 bg-red-50 text-red-700 dark:border-red-700/40 dark:bg-red-900/20 dark:text-red-300'
@@ -316,7 +316,7 @@ export default function ChatBotConversationPanel({
         aria-live="polite"
         aria-label="대화 내용"
         role="log"
-        className="scrollbar-hide flex flex-1 flex-col gap-3 overflow-y-auto p-4"
+        className="scrollbar-hide flex flex-1 flex-col gap-3 overflow-y-auto p-[min(1rem,5vw)]"
       >
         {isLoadingMessages ? (
           <div className="flex h-full items-center justify-center text-body text-muted-foreground">
