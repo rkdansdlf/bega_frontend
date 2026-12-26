@@ -7413,6 +7413,101 @@
       "constraints": []
     },
     {
+      "id": "src/components/cheer/CheerBattleRecapCard.tsx#CheerBattleRecapCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "cheer.battle-recap"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "mixed",
+          "populated",
+          "zero"
+          ],
+          "reason": "The card covers a leading team, a tied vote, and a game without votes through local fixtures without external requests. With no games it renders nothing, which the component unit test covers.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#cheer-battle-recap"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The recap is public and does not branch on authorization.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerBattleRecapCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default",
+            "click",
+            "focus-visible"
+          ],
+          "reason": "The card directly owns the composer shortcut and the share-copy button.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#cheer-battle-recap"
+        },
+        "system": {
+          "values": [
+            "online"
+          ],
+          "reason": "Fixtures are passed as the initial recap, so no request is made.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/components/cheer/CheerBattleRecapCard.tsx"
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "dark",
+              "light"
+            ],
+            "reason": "The card has explicit light and dark treatments.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerBattleRecapCard.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {
+        "click": {
+          "action": "click",
+          "targets": [
+            {
+              "id": "write",
+              "selector": "[data-testid=\"cheer-battle-recap-write\"]"
+            },
+            {
+              "id": "share",
+              "selector": "[data-testid=\"cheer-battle-recap-share\"]"
+            }
+          ],
+          "reason": "Both buttons are present in every rendered data branch.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#cheer-battle-recap"
+        },
+        "focus-visible": {
+          "action": "focus-visible",
+          "targets": [
+            {
+              "id": "write",
+              "selector": "[data-testid=\"cheer-battle-recap-write\"]"
+            },
+            {
+              "id": "share",
+              "selector": "[data-testid=\"cheer-battle-recap-share\"]"
+            }
+          ],
+          "reason": "Both buttons are present in every rendered data branch.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#cheer-battle-recap"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/cheer/CheerCommunityPulse.tsx#CheerCommunityPulse",
       "status": "registered",
       "renderAccess": "module-export",
