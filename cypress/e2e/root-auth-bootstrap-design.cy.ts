@@ -67,6 +67,17 @@ const runBootstrapCase = (scenario: (typeof cases)[number], outcome: BootstrapOu
     req.reply({ statusCode: 503, body: { message: 'UNMOCKED_SYNTHETIC_READ' } });
   });
   cy.mockAPI();
+  cy.intercept('GET', `${origin}/api/dm/unread-summary`, {
+    success: true,
+    data: {
+      unreadRoomCount: 0,
+      totalRoomCount: 0,
+      latestUnreadRoomId: null,
+      latestUnreadHandle: null,
+      latestUnreadSenderName: null,
+      latestUnreadPreview: null,
+    },
+  });
   cy.intercept('GET', `${origin}/api/auth/mypage`, (req) => {
     profileReads.push(req.url);
     req.alias = 'rootProfileBootstrap';
