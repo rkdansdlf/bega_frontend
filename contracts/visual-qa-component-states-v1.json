@@ -46998,6 +46998,104 @@
       "constraints": []
     },
     {
+      "id": "src/components/mate/MateTicketAutoFillSummary.tsx#MateTicketAutoFillSummary",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.ticket-autofill-summary"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single",
+            "partial"
+          ],
+          "reason": "A complete OCR result and a partial result that shows the manual-entry callout.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateTicketAutoFillSummary.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The summary never inspects identity or authorization.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateTicketAutoFillSummary.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default",
+            "hover",
+            "focus-visible",
+            "pressed"
+          ],
+          "reason": "The dismiss button is the only control.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateTicketAutoFillSummary.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The summary renders resolved props and performs no request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateTicketAutoFillSummary.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The banner and callout are theme-aware.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateTicketAutoFillSummary.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {
+        "hover": {
+          "action": "hover",
+          "reason": "The dismiss button is the only interactive control.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateTicketAutoFillSummary.tsx",
+          "targets": [
+            {
+              "id": "dismiss",
+              "selector": "button[aria-label=\"자동 입력 요약 닫기\"]"
+            }
+          ]
+        },
+        "focus-visible": {
+          "action": "focus-visible",
+          "reason": "The dismiss button is the only interactive control.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateTicketAutoFillSummary.tsx",
+          "targets": [
+            {
+              "id": "dismiss",
+              "selector": "button[aria-label=\"자동 입력 요약 닫기\"]"
+            }
+          ]
+        },
+        "pressed": {
+          "action": "pressed",
+          "reason": "The dismiss button is the only interactive control.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateTicketAutoFillSummary.tsx",
+          "targets": [
+            {
+              "id": "dismiss",
+              "selector": "button[aria-label=\"자동 입력 요약 닫기\"]"
+            }
+          ]
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/mate/MateTodayCountBadge.tsx#MateTodayCountBadge",
       "status": "registered",
       "renderAccess": "module-export",
