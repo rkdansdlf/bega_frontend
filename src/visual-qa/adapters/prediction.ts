@@ -1,6 +1,7 @@
 import { createElement } from 'react';
 import { PRIVATE_QUERY_KEYS } from '../../utils/privateQueryKeys';
 import type { CoachRiskItem } from '../../api/coach';
+import type { StreakDefenseSummary } from '../../api/streakDefense';
 import PredictionMatchTabEmptyState from '../../components/prediction/PredictionMatchTabEmptyState';
 import { getViewerQueryScope } from '../../utils/viewerQueryScope';
 import type {
@@ -1768,9 +1769,59 @@ export const predictionStateAdapters: Record<string, ComponentStateAdapter> = {
           queryKey: PRIVATE_QUERY_KEYS.activePowerups(viewerScope),
           data: inventory.activePowerups.map((type) => ({ type, gameId })),
         },
+        // 연승 방어 배너는 자체 시나리오가 검증하므로 여기서는 비워 두고 전송만 막는다.
+        { queryKey: PRIVATE_QUERY_KEYS.streakDefense(gameId, viewerScope), data: null },
       ],
       captureSelector: '[data-testid="prediction-game-powerup-inventory"]',
       surfaceClassName: 'block w-full max-w-[320px] overflow-visible bg-[#1a1a2e] p-0',
+      theme: resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', { dark: 'dark', light: 'light' }),
+    };
+  },
+  'prediction.streak-defense-banner': (context) => {
+    if (context.componentId !== 'src/components/prediction/PredictionStreakDefenseBanner.tsx#PredictionStreakDefenseBanner') {
+      throw new Error('prediction.streak-defense-banner only supports PredictionStreakDefenseBanner');
+    }
+    const gameId = 'visual-qa-game';
+    const base: StreakDefenseSummary = {
+      currentStreak: 4,
+      maxStreak: 6,
+      nextStreakMilestone: 5,
+      winsToNextMilestone: 1,
+      atRisk: true,
+      goldenGloveCount: 2,
+      magicBatCount: 1,
+      scouterCount: 0,
+      goldenGloveActiveForGame: false,
+      magicBatActiveForGame: false,
+      recommendedPowerup: 'GOLDEN_GLOVE',
+      recommendationReason: '현재 4연승 중입니다. 골든 글러브로 1회 실패 시 연승 끊김을 방어하세요.',
+    };
+    const summary = resolveDeclaredVariant<StreakDefenseSummary>(context, 'status', {
+      'at-risk': base,
+      protected: {
+        ...base,
+        atRisk: false,
+        goldenGloveActiveForGame: true,
+        recommendedPowerup: null,
+        recommendationReason: '이번 경기에 골든 글러브 연승 보호가 적용되어 있습니다.',
+      },
+      strategy: {
+        ...base,
+        currentStreak: 1,
+        nextStreakMilestone: 3,
+        winsToNextMilestone: 2,
+        atRisk: false,
+        recommendedPowerup: 'MAGIC_BAT',
+        recommendationReason: '보유 중인 매직 배트를 적용해 이번 경기 예측 점수를 2배로 노려보세요.',
+      },
+    });
+    return {
+      props: { gameId, onQuickUsePowerup: async () => {} },
+      queryData: [
+        { queryKey: PRIVATE_QUERY_KEYS.streakDefense(gameId, getViewerQueryScope()), data: summary },
+      ],
+      captureSelector: '[data-testid="prediction-streak-defense-banner"]',
+      surfaceClassName: 'block w-full max-w-xs overflow-visible bg-transparent p-0',
       theme: resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', { dark: 'dark', light: 'light' }),
     };
   },
