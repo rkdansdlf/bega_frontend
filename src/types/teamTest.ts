@@ -29,4 +29,5 @@ export interface TeamRecommendationTestProps {
   isOpen: boolean;
   onClose: () => void;
   onSelectTeam: (team: string) => void;
+  onFavoriteTeamApplied?: (teamId: string) => void;
 }
