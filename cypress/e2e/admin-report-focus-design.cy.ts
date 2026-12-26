@@ -105,8 +105,8 @@ describe('Report detail synthetic forward-Tab and return focus', () => {
                         'drawer translation has settled').to.equal(true);
                 });
                 const focusables = 'button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), a[href]';
-                cy.get(drawer).find(focusables).should('have.length', 10);
-                const expected = ['close', 'admin-report-admin-memo', 'admin-report-appeal-review', 'admin-report-appeal-accept',
+                cy.get(drawer).find(focusables).should('have.length', 11);
+                const expected = ['close', 'admin-report-ai-triage-run', 'admin-report-admin-memo', 'admin-report-appeal-review', 'admin-report-appeal-accept',
                     'admin-report-appeal-reject', 'admin-report-action-take-down', 'admin-report-action-dismiss',
                     'admin-report-action-restore', 'admin-report-action-require-modification', 'admin-report-action-warning'];
                 let controlArrivals = 0;
@@ -172,7 +172,7 @@ describe('Report detail synthetic forward-Tab and return focus', () => {
                     expect(mutations).to.deep.equal([]); expect(unexpectedReads).to.deep.equal([]);
                     expect(usersReplies).to.equal(1); expect(reportReplies).to.equal(1); expect(detailReplies).to.equal(1);
                     expect(observations).to.have.length(15);
-                    if (controlArrivals < 11) findings.push('insufficient control arrivals to prove a complete forward cycle');
+                    if (controlArrivals < 12) findings.push('insufficient control arrivals to prove a complete forward cycle');
                     finished = true;
                 }); cy.then(persist);
                 cy.then(() => expect(findings, 'Report detail forward-Tab design findings').to.deep.equal([]));

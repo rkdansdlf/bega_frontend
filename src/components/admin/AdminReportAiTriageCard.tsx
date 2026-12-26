@@ -91,10 +91,10 @@ export default function AdminReportAiTriageCard({
         >
           <div className="flex flex-wrap items-center gap-2 font-bold">
             <span>{guidance.riskLabel}</span>
-            <span className="rounded bg-black/30 px-2 py-0.5 text-[11px]">
+            <span className="rounded bg-black/30 px-2 py-0.5 text-11">
               {guidance.categoryLabel}
             </span>
-            <span className="rounded bg-black/30 px-2 py-0.5 text-[11px]">
+            <span className="rounded bg-black/30 px-2 py-0.5 text-11">
               {result.action} · {result.decisionSource}
             </span>
           </div>
@@ -106,7 +106,7 @@ export default function AdminReportAiTriageCard({
                 type="button"
                 data-testid="admin-report-ai-triage-apply-memo"
                 onClick={() => onApplyMemo(formatAdminTriageMemoLine(result))}
-                className="min-h-9 rounded-md bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-white/20"
+                className="min-h-9 rounded-md bg-white/10 px-2.5 py-1 text-11 font-semibold text-white hover:bg-white/20"
               >
                 권장 근거 메모 반영
               </button>

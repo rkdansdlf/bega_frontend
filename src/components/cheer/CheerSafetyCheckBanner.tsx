@@ -94,16 +94,16 @@ export default function CheerSafetyCheckBanner({
         >
           <div className="flex flex-wrap items-center gap-2 font-bold">
             <span>{guidance.riskLabel}</span>
-            <span className="rounded-full bg-black/10 px-2 py-0.5 text-[11px] font-semibold dark:bg-white/10">
+            <span className="rounded-full bg-black/10 px-2 py-0.5 text-11 font-semibold dark:bg-white/10">
               {guidance.categoryLabel}
             </span>
-            <span className="text-[11px] font-medium opacity-75">
+            <span className="text-11 font-medium opacity-75">
               {result.decisionSource}
             </span>
           </div>
           <p className="mt-1 leading-relaxed">{result.reason || guidance.composerHint}</p>
           {guidance.tone !== 'safe' ? (
-            <p className="mt-1 text-[11px] opacity-85">{guidance.composerHint}</p>
+            <p className="mt-1 text-11 opacity-85">{guidance.composerHint}</p>
           ) : null}
         </div>
       ) : null}
