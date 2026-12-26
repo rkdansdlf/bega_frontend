@@ -142,6 +142,10 @@ describe('Mate host application pagination', () => {
         expect(controls.flatMap(splitWords), `words split across lines at ${font}px`).to.deep.equal([]);
         expect(splitWords(card.querySelector('p')!), `applicant name at ${font}px`).to.deep.equal([]);
       });
+      cy.get('[data-testid="mate-manage-overview-runtime"]').should(($page) => {
+        expect(outsideBox($page[0], 'h1, h2, p, button, span'), `outside the page at ${font}px`).to.deep.equal([]);
+        expect(splitWords($page[0]), `page words split across lines at ${font}px`).to.deep.equal([]);
+      });
       cy.get('[data-testid="mate-manage-applications-tab-pending"]').scrollIntoView();
       cy.screenshot(`mate-applications-320-${font}`, { capture: 'viewport' });
     }

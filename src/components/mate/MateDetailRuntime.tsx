@@ -195,7 +195,7 @@ export default function MateDetailRuntime({
     <div
       data-testid="mate-detail-runtime"
       data-phase="populated"
-      className={isPanel ? 'relative min-w-0 overflow-x-clip bg-gray-50 pb-10 dark:bg-background' : 'relative min-w-0 overflow-x-clip min-h-screen bg-gray-50 pb-0 dark:bg-background lg:pb-16'}
+      className={isPanel ? 'relative min-w-0 overflow-x-clip break-keep [overflow-wrap:break-word] bg-gray-50 pb-10 dark:bg-background' : 'relative min-w-0 overflow-x-clip break-keep [overflow-wrap:break-word] min-h-screen bg-gray-50 pb-0 dark:bg-background lg:pb-16'}
     >
       <div className={isPanel ? 'w-full px-4 py-5' : 'mx-auto w-full max-w-full px-3 py-4 sm:max-w-[720px] sm:px-5 sm:py-5 lg:max-w-[1080px] lg:px-6 xl:max-w-[1120px]'}>
         <div className="mb-[18px] flex items-center justify-between gap-3">

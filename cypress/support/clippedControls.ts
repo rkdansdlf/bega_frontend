@@ -71,13 +71,16 @@ export const textContrast = (element: Element): number => {
     return contrast(luminanceOf(style.color), luminanceOf(style.backgroundColor));
 };
 
-/** Words broken inside themselves by a line wrap ("메시" / "지"); wrapping between words is fine. */
+/**
+ * Words broken inside themselves by a line wrap ("메시" / "지"). Wrapping between words is fine, and so
+ * is wrapping after a slash or hyphen ("일반/" / "시야") or before an emoji, where a line may end anyway.
+ */
 export const splitWords = (element: Element): string[] => {
     const doc = element.ownerDocument;
     const walker = doc.createTreeWalker(element, doc.defaultView!.NodeFilter.SHOW_TEXT);
     const split: string[] = [];
     for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
-        for (const { 0: word, index } of node.data.matchAll(/\S+/g)) {
+        for (const { 0: word, index } of node.data.matchAll(/[^\s/\-\p{Extended_Pictographic}]+/gu)) {
             const range = doc.createRange();
             range.setStart(node, index);
             range.setEnd(node, index + word.length);
@@ -98,4 +101,13 @@ export const outsideBox = (box: Element, selector: string): string[] => {
         const rect = element.getBoundingClientRect();
         return rect.width > 0 && (rect.left < bounds.left - 1 || rect.right > bounds.right + 1);
     }).map((element) => element.dataset.testid || element.getAttribute('aria-label') || element.textContent?.trim().slice(0, 30) || element.tagName);
+};
+
+/** Single-line labels cut with an ellipsis, so the reader never sees the end of them. Text typed into a field scrolls instead. */
+export const truncatedLabels = (root: Element): string[] => {
+    const win = root.ownerDocument.defaultView!;
+    return Array.from(root.querySelectorAll<HTMLElement>('*'))
+        .filter((element) => element.tagName !== 'INPUT' && win.getComputedStyle(element).textOverflow === 'ellipsis'
+            && element.clientWidth > 0 && element.scrollWidth > element.clientWidth)
+        .map((element) => element.textContent?.trim().slice(0, 30) ?? element.tagName);
 };

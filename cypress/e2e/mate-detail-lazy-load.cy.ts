@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { splitWords } from '../support/clippedControls';
+
 describe('MateDetail auxiliary panel lazy load', () => {
   const fakeToken = 'mate-detail-lazy-token';
   const testUser = {
@@ -80,7 +82,6 @@ describe('MateDetail auxiliary panel lazy load', () => {
     return {
       qrPanel: countChunkLoads('/MateDetailQrPanel.tsx') + countChunkLoads('MateDetailQrPanel-') + countChunkLoads('/MateDetailQrRuntime.tsx') + countChunkLoads('MateDetailQrRuntime-'),
       seatPanel: countChunkLoads('/MateDetailSeatPanel.tsx') + countChunkLoads('MateDetailSeatPanel-'),
-      qrVendor: countChunkLoads('react-qr-code') + countChunkLoads('vendor-qr-'),
       seatGallery: countChunkLoads('/SeatViewGallery.tsx') + countChunkLoads('SeatViewGallery-'),
     };
   };
@@ -139,17 +140,32 @@ describe('MateDetail auxiliary panel lazy load', () => {
       const chunkCounts = getAuxChunkResourceCounts(win);
       expect(chunkCounts.qrPanel).to.eq(0);
       expect(chunkCounts.seatPanel).to.eq(0);
-      expect(chunkCounts.qrVendor).to.eq(0);
       expect(chunkCounts.seatGallery).to.eq(0);
     });
 
     cy.get('[data-testid="mate-open-qr-panel"]').click();
     cy.wait('@createCheckinQrSession');
-    cy.get('[data-testid="mate-qr-panel"]').should('be.visible');
+    cy.get('[data-testid="mate-qr-panel"]').should('be.visible').and(($panel) => {
+      expect($panel.find('svg').length, 'QR code drawn').to.be.greaterThan(0);
+      expect(splitWords($panel[0]), 'words split across lines').to.deep.equal([]);
+    });
+    // 이름이 바뀐 청크를 세느라 위의 0이 저절로 통과하지 않도록, 연 뒤에는 실제로 받은 것이 보여야 한다.
+    cy.window().then((win) => {
+      const chunkCounts = getAuxChunkResourceCounts(win);
+      expect(chunkCounts.qrPanel, 'QR panel chunk').to.be.greaterThan(0);
+      expect(chunkCounts.seatPanel, 'seat panel chunk').to.eq(0);
+    });
     cy.contains('닫기').click();
 
     cy.get('[data-testid="mate-open-seat-panel"]').click();
     cy.wait('@getSeatViews');
-    cy.get('[data-testid="mate-seat-panel"]').should('be.visible');
+    cy.get('[data-testid="mate-seat-panel"]').should('be.visible').and('contain.text', detailParty.section)
+      .and(($panel) => expect(splitWords($panel[0]), 'words split across lines').to.deep.equal([]));
+    cy.window().then((win) => {
+      const chunkCounts = getAuxChunkResourceCounts(win);
+      expect(chunkCounts.seatPanel, 'seat panel chunk').to.be.greaterThan(0);
+      expect(chunkCounts.seatGallery, 'seat gallery chunk').to.be.greaterThan(0);
+    });
+    cy.get('@createCheckinQrSession.all').should('have.length', 1);
   });
 });
