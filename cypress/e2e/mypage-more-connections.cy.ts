@@ -227,6 +227,7 @@ describe('MyPage more menu backend connections', () => {
         cy.get('[data-testid="mypage-badge-showcase"]')
             .find('[data-testid="mypage-badge-orb"]')
             .should('have.length', 5);
+        cy.get('[data-testid="mypage-badge-showcase"] [data-earned="true"]').should('have.length', 3);
         assertReadableAtLargeText('[data-testid="mypage-badge-catalog"]');
     });
 

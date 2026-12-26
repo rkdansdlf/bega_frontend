@@ -10,8 +10,15 @@ const makeParty = (index: number): MateParty => ({ id: 990100 + index, hostId: 9
   gameDate: '2099-01-01', gameTime: '12:00:00', section: '합성 좌석', currentParticipants: 2, maxParticipants: 3,
   status: 'MATCHED', description: '실제 이용 내역이 아닌 합성 화면 자료입니다.' });
 
+// Only the cells that catch a defect the others miss (docs/design-integrity-escape-analysis.md §23-2).
+const cells = [
+  { width: 320, font: 32, theme: 'dark' },
+  { width: 390, font: 16, theme: 'light' },
+  { width: 1280, font: 32, theme: 'light' },
+] as const;
+
 describe('My Page mate history supported read states', () => {
-  for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+  for (const { width, font, theme } of cells) {
     it(`${width}px / ${font}px / ${theme}`, () => {
       const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
       expect(new URL(origin).hostname).to.equal('127.0.0.1');
