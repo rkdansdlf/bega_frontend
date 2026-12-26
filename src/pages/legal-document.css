@@ -5,3 +5,18 @@
     padding-left: 24px;
   }
 }
+
+.legal-document-content {
+  container-type: inline-size;
+}
+
+/* 글자 크기에 견줘 표가 좁으면 두 칸 모두 낱말이 끊긴다. 칸을 위아래로 쌓는다. */
+@container (max-width: 14rem) {
+  .legal-document-content :is(table, thead, tbody, tr, th, td) {
+    display: block;
+  }
+
+  .legal-document-content :is(th, td) {
+    padding-inline: 4%;
+  }
+}

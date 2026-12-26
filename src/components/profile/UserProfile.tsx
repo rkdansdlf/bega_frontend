@@ -231,7 +231,7 @@ export default function UserProfile({
         || profileErrorStatus === 408 || profileErrorStatus === 429;
     if (profileError && !profileNotFound && (!profile || !mayShowPreviousProfile)) {
         return (
-            <div className="flex min-h-[60vh] flex-col items-center justify-center px-4 text-center" role="alert">
+            <div className="flex min-h-[60vh] flex-col items-center justify-center break-keep break-words px-4 text-center" role="alert">
                 <UserProfileXCircleIcon className="mb-4 h-12 w-12 text-red-600 dark:text-red-500" />
                 <h2 className="mb-2 text-xl font-bold text-gray-900 dark:text-white">프로필을 불러오지 못했습니다.</h2>
                 <p className="mb-6 text-gray-500 dark:text-white">잠시 후 다시 시도해 주세요.</p>
@@ -245,12 +245,12 @@ export default function UserProfile({
 
     if (profileNotFound || !profile) {
         return (
-            <div className="flex flex-col items-center justify-center min-h-[60vh] px-4">
+            <div className="flex min-h-[60vh] flex-col items-center justify-center break-keep break-words px-4 text-center">
                 <UserProfileXCircleIcon className="h-12 w-12 text-red-600 dark:text-red-500 mb-4" />
                 <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
                     사용자를 찾을 수 없습니다.
                 </h2>
-                <p className="text-gray-500 text-center mb-6">
+                <p className="mb-6 text-gray-500 dark:text-white">
                     존재하지 않거나 삭제된 사용자일 수 있습니다.
                 </p>
                 <button
@@ -289,7 +289,7 @@ export default function UserProfile({
                 : '팔로우한 사용자에게만 메시지를 보낼 수 있습니다.';
 
     return (
-        <div className="max-w-2xl mx-auto pb-8">
+        <div className="max-w-2xl mx-auto break-keep break-words pb-8">
             {profileError && (
                 <div role="alert" className="mx-4 mt-4 flex flex-wrap items-center gap-2 rounded-lg border border-red-200 p-3 text-red-700 dark:border-red-900 dark:text-red-300">
                     <span>프로필을 다시 불러오지 못했습니다. 표시된 정보가 이전 내용일 수 있습니다.</span>
@@ -372,7 +372,7 @@ export default function UserProfile({
                 </div>
 
                 {/* Statistics Row */}
-                <div className="flex items-center justify-around py-4 border-y border-[var(--cheer-line-10)]">
+                <div className="flex flex-wrap items-center justify-around gap-y-2 py-4 border-y border-[var(--cheer-line-10)]">
                     <div className="text-center">
                         <span className="font-bold text-lg text-gray-900 dark:text-white block">
                             {formatCount(totalPosts)}
@@ -413,7 +413,7 @@ export default function UserProfile({
                 {/* Action Buttons */}
                 {!isOwnProfile && isLoggedIn && (
                     <div className="mt-4 px-6 mb-6 space-y-2">
-                        <div className="flex gap-3">
+                        <div className="flex flex-wrap gap-3">
                             <Suspense
                                 fallback={
                                     <div className="h-10 flex-1 rounded-md border border-gray-200 bg-gray-50 dark:border-border dark:bg-secondary/50" />
@@ -428,7 +428,7 @@ export default function UserProfile({
                                     onFollowChange={handleFollowChange}
                                     size="default"
                                     showNotifyOption={true}
-                                    className="flex-1 sm:min-h-11"
+                                    className="min-w-fit flex-1 sm:min-h-11"
                                     style={{
                                         backgroundColor: theme.primary,
                                         color: theme.contrastText,
@@ -437,7 +437,7 @@ export default function UserProfile({
                             </Suspense>
                             <Button
                                 variant="outline"
-                                className="flex-1 sm:min-h-11"
+                                className="min-w-fit flex-1 sm:min-h-11"
                                 onClick={scrollToPostsSection}
                             >
                                 <UserProfilePenSquareIcon className="w-4 h-4 mr-2" />
@@ -471,12 +471,12 @@ export default function UserProfile({
                 )}
 
                 {/* Bio Section */}
-                <div className="px-6 mb-6">
-                    <div className="p-4 bg-[var(--cheer-sub-card)] rounded-xl relative">
+                <div className="px-[min(1.5rem,5vw)] mb-6">
+                    <div className="px-[min(1rem,3vw)] py-4 bg-[var(--cheer-sub-card)] rounded-xl relative">
                         <span aria-hidden="true" className="absolute top-2.5 left-3 text-lg leading-none text-gray-300 dark:text-white">
                             "
                         </span>
-                        <div className="pl-6">
+                        <div className="pl-[min(1.5rem,5vw)]">
                             {profile.bio ? (
                                 <p className="text-gray-600 dark:text-white whitespace-pre-wrap leading-relaxed">
                                     {profile.bio}
@@ -493,7 +493,7 @@ export default function UserProfile({
 
             {/* Posts Section */}
             <div ref={postsSectionRef} className="mt-6 px-4">
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-4">
                     <h2 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
                         <UserProfilePenSquareIcon className="w-5 h-5" style={{ color: theme.accent }} />
                         작성한 게시글
