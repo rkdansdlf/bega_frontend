@@ -126,7 +126,7 @@ export default function StadiumGuidePlacesRuntime({
             onChange={(e) => setSearchQuery(e.target.value)}
             disabled={listControlsDisabled}
             data-testid={testId ? `${testId}-search` : undefined}
-            className="stadium-guide-control min-h-11 pl-9 text-body"
+            className="placeholder:text-[length:min(1em,4.4vw)] stadium-guide-control min-h-11 pl-9 text-body"
           />
         </div>
         <div className="relative min-w-0 max-w-[6.5rem] flex-shrink-0">
