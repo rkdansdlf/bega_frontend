@@ -193,8 +193,8 @@ function BlockSearch({
           type="search"
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          placeholder="블록/구역/좌석 타입 검색"
-          className="h-11 w-full rounded-xl border bg-white pl-9 pr-3 text-sm font-semibold text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-[#315288] dark:bg-slate-950 dark:text-white sm:h-10"
+          placeholder="블록/좌석 검색"
+          className="h-11 w-full rounded-xl border bg-white pl-9 pr-3 text-sm font-semibold text-slate-800 outline-none placeholder:text-[length:min(1em,4.4vw)] transition-colors placeholder:text-slate-400 focus:border-[#315288] dark:bg-slate-950 dark:text-white sm:h-10"
           style={{ borderColor }}
         />
       </label>
@@ -232,15 +232,15 @@ function BlockSearch({
                       {block.imageGeometry.shortLabel}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-black text-slate-800 dark:text-white">
+                      <span className="block text-sm font-black text-slate-800 dark:text-white">
                         {getChangwonBlockDisplayName(block)}
                       </span>
-                      <span className="block truncate text-11 font-semibold text-slate-500 dark:text-white">
+                      <span className="block text-11 font-semibold text-slate-500 dark:text-white">
                         {isChangwonSpecialSelectableArea(block) ? '특수 구역 · ' : ''}
                         {category.label} · {getChangwonLevelLabel(block.level)} · {block.seatTypes.join(' · ')}
                       </span>
                       {matchLabels.length > 0 && (
-                        <span className="mt-1 block truncate text-10 font-bold text-slate-500 dark:text-white">
+                        <span className="mt-1 block text-10 font-bold text-slate-500 dark:text-white">
                           매칭: {matchLabels.join(' · ')}
                         </span>
                       )}

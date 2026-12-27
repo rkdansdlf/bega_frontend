@@ -27,15 +27,6 @@ describe('Stadium SeatMap — Split Spec Smoke', () => {
     cy.intercept('GET', 'https://dapi.kakao.com/**', { forceNetworkError: true }).as('kakaoSdkFail');
   });
 
-  it('split stadium seatmap specs keep the default Jamsil seatmap smoke green', () => {
-    visitStadiumGuide();
-
-    cy.get('[data-testid="jamsil-seatmap-zoom-in"]', { timeout: 10000 })
-      .filter(':visible')
-      .first()
-      .should('be.visible');
-  });
-
   it('9개 공식 구장은 좌석도 fallback 없이 렌더되어야 한다', () => {
     visitStadiumGuide();
 
@@ -66,6 +57,24 @@ describe('Stadium SeatMap — Split Spec Smoke', () => {
   // 구역 상세와 안내 카드는 구장마다 다른 글을 담는다. 글자를 200%로 키워 한 구장씩 넘겨 보며 끊기거나 가려진 곳을 모은다
   // (docs/design-integrity-escape-analysis.md §28).
   const isCode = (finding: string) => /[A-Za-z]+[_=]|\dx\d|correctedLabel/.test(finding);
+  const pageFindings = (page: HTMLElement) => [
+    ...readabilityFindings(page, undefined, '[class*="overflow-x-auto"], .seatmap-block-detail'),
+    ...lowContrastText(page),
+  ];
+  // 드롭다운과 검색 칸은 글자가 칸을 넘쳐도 DOM 에 드러나지 않으므로 고른 구장 이름과 안내 문구의 너비를 직접 잰다.
+  const fieldFindings = (page: HTMLElement) => Array.from(page.querySelectorAll<HTMLInputElement | HTMLSelectElement>('select, input[placeholder]'))
+    .filter((field) => field.getBoundingClientRect().width > 0)
+    .flatMap((field) => {
+      const win = field.ownerDocument.defaultView!;
+      const box = win.getComputedStyle(field);
+      const isSelect = field.tagName === 'SELECT';
+      const text = isSelect ? (field as HTMLSelectElement).selectedOptions[0].text : (field as HTMLInputElement).placeholder;
+      const font = isSelect ? box : win.getComputedStyle(field, '::placeholder');
+      const context = field.ownerDocument.createElement('canvas').getContext('2d')!;
+      context.font = `${font.fontWeight} ${font.fontSize} ${font.fontFamily}`;
+      const room = field.clientWidth - parseFloat(box.paddingLeft) - parseFloat(box.paddingRight);
+      return context.measureText(text).width > room ? [`text does not fit its field: ${text}`] : [];
+    });
   const visibleElement = (doc: Document, selector: string) =>
     Array.from(doc.querySelectorAll<HTMLElement>(selector)).find((element) => element.getBoundingClientRect().width > 0);
 
@@ -87,7 +96,12 @@ describe('Stadium SeatMap — Split Spec Smoke', () => {
         const key = stadiumId.toLowerCase();
         const map = `[data-testid="${key}-seatmap-transform-layer"]:visible, [data-testid="${key}-seatmap-viewport"]:visible`;
         cy.get('#stadium-guide-select').select(stadiumId, { force: true });
-        cy.get(map, { timeout: 12000 }).find('[role="button"][tabindex="0"]').eq(3).then(($block) => {
+        // 구역 검색 목록은 구역을 고르면 접히므로 먼저 읽는다. 휴대폰에서는 데스크톱 배치가 잠깐 그려졌다 바뀌므로 자리 잡을 때까지 기다린다.
+        cy.get(map, { timeout: 12000 }).should('exist');
+        cy.get<HTMLElement>('.stadium-guide-page').should(($page) => {
+          expect([...pageFindings($page[0]), ...fieldFindings($page[0])].filter((finding) => !isCode(finding)), `${stadiumId} 구역을 고르기 전`).to.deep.equal([]);
+        });
+        cy.get(map).find('[role="button"][tabindex="0"]').eq(3).then(($block) => {
           $block[0].dispatchEvent(new MouseEvent('click', { bubbles: true }));
         });
         cy.document().should((doc) => {
@@ -100,7 +114,7 @@ describe('Stadium SeatMap — Split Spec Smoke', () => {
           const page = doc.querySelector<HTMLElement>('.stadium-guide-page')!;
           const found = [
             ...readabilityFindings(detail), ...lowContrastText(detail),
-            ...readabilityFindings(page, undefined, '[class*="overflow-x-auto"], .seatmap-block-detail'), ...lowContrastText(page),
+            ...pageFindings(page),
           ];
           if (detail.scrollWidth > detail.clientWidth + 1) found.push('detail is wider than its box');
           if (detail.classList.contains('seatmap-bottom-sheet') && detail.scrollHeight > detail.clientHeight + 1) found.push(`sheet content is taller than the sheet: ${detail.scrollHeight}/${detail.clientHeight}`);

@@ -326,7 +326,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                   disabled={stadiumControlsDisabled}
                   aria-label="구장 선택"
                   aria-busy={stadiumsStatus === 'loading'}
-                  className="stadium-guide-select stadium-guide-control w-full rounded-2xl border-2 bg-white px-4 py-4 pr-11 text-base font-bold shadow-sm transition-all cursor-pointer focus:ring-2 focus:ring-primary/20 dark:text-white sm:px-6 sm:py-6 sm:pr-12 sm:text-lg"
+                  className="stadium-guide-select stadium-guide-control w-full rounded-2xl border-2 bg-white pl-[min(1rem,4vw)] py-4 pr-[min(2.75rem,15vw)] text-[length:min(1rem,5.5vw)] font-bold shadow-sm transition-all cursor-pointer focus:ring-2 focus:ring-primary/20 dark:text-white sm:pl-6 sm:py-6 sm:pr-12 sm:text-lg"
                   style={{
                     borderColor: isDark ? STADIUM_DARK_COLORS.borderStrong : THEME_COLORS.primary,
                   }}
@@ -346,9 +346,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                     </option>
                   ))}
                 </select>
-                <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 sm:right-6">
+                <div className="pointer-events-none absolute right-[min(1rem,4vw)] top-1/2 -translate-y-1/2 sm:right-6">
                   <CaretDownIcon
-                    className="h-7 w-7"
+                    className="h-7 max-h-[9vw] w-7 max-w-[9vw]"
                     style={{ color: isDark ? STADIUM_DARK_COLORS.accentHex : THEME_COLORS.primary }}
                     aria-hidden="true"
                   />

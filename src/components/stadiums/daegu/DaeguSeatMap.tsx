@@ -125,8 +125,8 @@ function SectionFinder({
             value={searchTerm}
             onChange={(event) => onSearchChange(event.target.value)}
             autoFocus={autoFocusInput}
-            placeholder="블록, 구역명 검색 (예: 1-1, 블루존)"
-            className="h-11 w-full rounded-xl border bg-slate-50 pl-9 pr-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-[#074CA1] focus:bg-white dark:bg-slate-800 dark:text-white dark:focus:bg-slate-900 sm:h-10"
+            placeholder="예: 1-1, 블루존"
+            className="h-11 w-full rounded-xl border bg-slate-50 pl-9 pr-3 text-sm font-semibold text-slate-700 outline-none placeholder:text-[length:min(1em,4.4vw)] transition focus:border-[#074CA1] focus:bg-white dark:bg-slate-800 dark:text-white dark:focus:bg-slate-900 sm:h-10"
             style={{ borderColor }}
           />
         </label>
@@ -164,7 +164,7 @@ function SectionFinder({
                         </span>
                         <span className="text-xs font-black text-slate-800 dark:text-white">{block.name}</span>
                       </div>
-                      <p className="mt-1 truncate text-11 font-semibold text-slate-500 dark:text-white">
+                      <p className="mt-1 text-11 font-semibold text-slate-500 dark:text-white">
                         {cat.label} · {getDaeguSideLabel(block.side)} · {getDaeguFanRoleLabel(block.fanRole)}
                       </p>
                     </div>

@@ -261,7 +261,7 @@ function SectionFinder({
   return (
     <aside
       data-testid="daejeon-section-finder"
-      className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900"
+      className="rounded-2xl border border-slate-200 bg-white p-[min(1rem,5vw)] shadow-sm dark:border-slate-700 dark:bg-slate-900"
     >
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
@@ -281,7 +281,7 @@ function SectionFinder({
           onChange={(event) => onSearchChange(event.target.value)}
           autoFocus={autoFocusInput}
           placeholder="구역명, 블록 검색"
-          className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm font-semibold text-slate-800 outline-none transition-colors placeholder:text-slate-400 focus:border-orange-400 dark:border-slate-700 dark:bg-slate-950 dark:text-white sm:h-10"
+          className="h-11 w-full rounded-xl border border-slate-200 bg-white pl-9 pr-3 text-sm font-semibold text-slate-800 outline-none placeholder:text-[length:min(1em,4.4vw)] transition-colors placeholder:text-slate-400 focus:border-orange-400 dark:border-slate-700 dark:bg-slate-950 dark:text-white sm:h-10"
         />
       </label>
       <div className="max-h-[420px] space-y-1.5 overflow-y-auto pr-1">
@@ -324,7 +324,7 @@ function SectionFinder({
                     aria-disabled={isPendingReview}
                     aria-pressed={isActive}
                     aria-label={`구역 선택 ${block.name} ${block.blockCode}`}
-                    className="flex w-full cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-70"
+                    className="flex w-full cursor-pointer items-center gap-[min(0.75rem,3vw)] rounded-xl border px-[min(0.75rem,3vw)] py-2.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-70"
                     style={{
                       background: isActive ? `${accent}18` : 'transparent',
                       borderColor: isActive ? `${accent}66` : (mode === 'dark' ? '#334155' : '#e2e8f0'),
@@ -332,8 +332,8 @@ function SectionFinder({
                   >
                     <span className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: accent }} />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-black text-slate-800 dark:text-white">{block.name}</span>
-                      <span className="block truncate text-11 font-semibold text-slate-600 dark:text-white">
+                      <span className="block text-sm font-black text-slate-800 dark:text-white">{block.name}</span>
+                      <span className="block text-11 font-semibold text-slate-600 dark:text-white">
                         {block.blockCode} · {cat.label} · {getDaejeonSideLabel(block.side)}
                       </span>
                       {isPendingReview && (
