@@ -91,9 +91,9 @@ const createSectionFinderPlugin = (): Plugin => ({
     if (!overflowMutation) return undefined;
     const mutations = [
       ['flex min-w-0 items-center', 'flex items-center'],
-      ['min-w-0 max-w-[50%] shrink-0 rounded-full ', 'shrink-0 whitespace-nowrap rounded-full '],
+      ['min-w-0 max-w-[50%] shrink-0 [overflow-wrap:anywhere] rounded-full ', 'shrink-0 whitespace-nowrap rounded-full '],
       ['flex min-w-0 max-w-full flex-wrap', 'flex flex-wrap'],
-      ['max-w-full rounded-full ', 'shrink-0 whitespace-nowrap rounded-full '],
+      ['max-w-[max(50%,min(100%,7.5rem))] truncate whitespace-nowrap rounded-full ', 'shrink-0 whitespace-nowrap rounded-full '],
       ['min-w-0 max-w-full break-words text-xs ', 'text-xs '],
     ] as const;
     let transformed = code;

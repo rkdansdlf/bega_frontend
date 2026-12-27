@@ -377,7 +377,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                         <div className="shrink-0 p-1.5 bg-primary/10 rounded-lg dark:bg-[rgba(126,211,179,0.08)]">
                           <MapPinIcon className="w-5 h-5" style={{ color: stadiumAccentColor }} />
                         </div>
-                        <h3 className="min-w-0 flex-1 basis-[8.5rem] break-keep text-[length:min(1.25rem,7.5vw)] leading-snug [overflow-wrap:anywhere] dark:text-white" style={{ fontWeight: 800, color: stadiumTitleColor }}>
+                        <h3 className="min-w-0 max-w-full break-keep text-[length:min(1.25rem,7.5vw)] leading-[1.4] [overflow-wrap:anywhere] dark:text-white" style={{ fontWeight: 800, color: stadiumTitleColor }}>
                           {selectedStadiumDisplayName}
                         </h3>
                         {isLoggedIn && selectedStadiumId && (
