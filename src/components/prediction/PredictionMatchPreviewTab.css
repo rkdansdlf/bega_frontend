@@ -1,0 +1,44 @@
+/*
+ * 모바일 경기 줄은 시간, 대진, "전력" 단추를 고정된 폭으로 나란히 둔다. 글자를 키우면 단추만 커져 상태와 홈팀을 덮었다.
+ * 컨테이너 쿼리의 rem 은 화면에 적용된 글자 크기를 따르므로, 자리가 모자라면 대진을 다음 줄 전체로 내린다.
+ */
+.prediction-schedule-row-host {
+  container-type: inline-size;
+}
+
+/* 320px 화면에서는 팀명 옆으로 뺀 "홈" 배지가 "전력" 단추 밑으로 들어간다. 배지를 팀명과 한 줄에 두고, 넘치면 아래로 내린다. */
+@container (max-width: 17.5rem) {
+  .prediction-schedule-row .prediction-schedule-home-name {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .prediction-schedule-row .prediction-schedule-home-badge {
+    position: static;
+  }
+}
+
+@container (max-width: 15rem) {
+  .prediction-schedule-row-host > .prediction-schedule-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .prediction-schedule-row > .prediction-schedule-time > * {
+    text-align: left;
+  }
+
+  .prediction-schedule-row > .prediction-schedule-action {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .prediction-schedule-row > .prediction-schedule-matchup {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .prediction-schedule-row > .prediction-schedule-stadium {
+    grid-column: 1 / -1;
+  }
+}

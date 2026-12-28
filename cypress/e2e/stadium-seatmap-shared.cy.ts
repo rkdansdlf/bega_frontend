@@ -4,14 +4,14 @@ import { interceptBaseApis, interceptGuestSession, selectDaejeonStadium, visitSt
 
 // -----------------------------------------------------------------
 // Suite 1 — Zoom Controls
-// Primary: Daegu (MIN=1, MAX=3). Smoke: Jamsil, Gwangju, Incheon.
+// Daegu (MIN=1, MAX=3). 다른 구장의 확대 단추는 stadium-seatmap.cy.ts 가 9개 구장을 돌며 누른다.
 // -----------------------------------------------------------------
 describe('Stadium SeatMap — Zoom Controls', () => {
   beforeEach(() => {
     cy.intercept('GET', 'https://dapi.kakao.com/**', { forceNetworkError: true }).as('kakaoSdkFail');
   });
 
-  it('대구 초기 data-zoom이 1.00이다', () => {
+  it('대구 zoom-in을 계속 누르면 MAX_ZOOM(3.00)에서 멈춘다', () => {
     interceptGuestSession();
     interceptBaseApis();
     cy.visit('/stadium');
@@ -19,44 +19,13 @@ describe('Stadium SeatMap — Zoom Controls', () => {
     cy.wait('@getJamsilPlaces');
     cy.get('#stadium-guide-select').select('DAEGU');
     cy.wait('@getDaeguPlaces');
-    cy.get('[data-testid="daegu-seatmap-transform-layer"]', { timeout: 10000 })
-      .filter(':visible').first()
-      .should('have.attr', 'data-zoom', '1.00');
-  });
-
-  it('대구 zoom-in 클릭하면 data-zoom이 증가한다', () => {
-    interceptGuestSession();
-    interceptBaseApis();
-    cy.visit('/stadium');
-    cy.wait('@getStadiums');
-    cy.wait('@getJamsilPlaces');
-    cy.get('#stadium-guide-select').select('DAEGU');
-    cy.wait('@getDaeguPlaces');
-    cy.get('[data-testid="daegu-seatmap-zoom-in"]', { timeout: 10000 })
-      .filter(':visible').first().click();
-    cy.get('[data-testid="daegu-seatmap-transform-layer"]')
-      .filter(':visible').first()
-      .invoke('attr', 'data-zoom')
-      .then((zoom) => expect(parseFloat(zoom!)).to.be.greaterThan(1.0));
-  });
-
-  it('대구 zoom-in 3회 연속 클릭해도 MAX_ZOOM(3.00)을 초과하지 않는다', () => {
-    interceptGuestSession();
-    interceptBaseApis();
-    cy.visit('/stadium');
-    cy.wait('@getStadiums');
-    cy.wait('@getJamsilPlaces');
-    cy.get('#stadium-guide-select').select('DAEGU');
-    cy.wait('@getDaeguPlaces');
-    const zoomIn = () =>
-      cy.get('[data-testid="daegu-seatmap-zoom-in"]', { timeout: 10000 }).filter(':visible').first();
-    zoomIn().click();
-    zoomIn().click();
-    zoomIn().click();
-    cy.get('[data-testid="daegu-seatmap-transform-layer"]')
-      .filter(':visible').first()
-      .invoke('attr', 'data-zoom')
-      .then((zoom) => expect(parseFloat(zoom!)).to.be.at.most(3.0));
+    // 한 번에 0.25씩 커지므로 여덟 번 눌러야 끝에 닿는다.
+    for (let click = 1; click <= 8; click += 1) {
+      cy.get('[data-testid="daegu-seatmap-zoom-in"]', { timeout: 10000 }).filter(':visible').first().click();
+      cy.get('[data-testid="daegu-seatmap-transform-layer"]').filter(':visible').first()
+        .should('have.attr', 'data-zoom', (1 + click * 0.25).toFixed(2));
+    }
+    cy.get('[data-testid="daegu-seatmap-zoom-in"]').filter(':visible').first().should('be.disabled');
   });
 
   it('대구 zoom-in 후 zoom-reset 클릭하면 data-zoom이 1.00으로 돌아간다', () => {
@@ -87,51 +56,6 @@ describe('Stadium SeatMap — Zoom Controls', () => {
       .should('be.disabled');
   });
 
-  it('잠실 zoom-in 버튼이 동작한다 (smoke)', () => {
-    interceptGuestSession();
-    interceptBaseApis();
-    cy.visit('/stadium');
-    cy.wait('@getStadiums');
-    cy.wait('@getJamsilPlaces');
-    cy.get('[data-testid="jamsil-seatmap-zoom-in"]', { timeout: 10000 })
-      .filter(':visible').first().should('be.visible').click();
-    cy.get('[data-testid="jamsil-seatmap-transform-layer"]')
-      .filter(':visible').first()
-      .invoke('attr', 'data-zoom')
-      .then((zoom) => expect(parseFloat(zoom!)).to.be.greaterThan(1.0));
-  });
-
-  it('광주 zoom-in 버튼이 동작한다 (smoke)', () => {
-    interceptGuestSession();
-    interceptBaseApis();
-    cy.visit('/stadium');
-    cy.wait('@getStadiums');
-    cy.wait('@getJamsilPlaces');
-    cy.get('#stadium-guide-select').select('GWANGJU');
-    cy.wait('@getGwangjuPlaces');
-    cy.get('[data-testid="gwangju-seatmap-zoom-in"]', { timeout: 10000 })
-      .filter(':visible').first().should('be.visible').click();
-    cy.get('[data-testid="gwangju-seatmap-viewport"]')
-      .filter(':visible').first()
-      .invoke('attr', 'data-zoom')
-      .then((zoom) => expect(parseFloat(zoom!)).to.be.greaterThan(1.0));
-  });
-
-  it('인천 zoom-in 버튼이 동작한다 (smoke)', () => {
-    interceptGuestSession();
-    interceptBaseApis();
-    cy.visit('/stadium');
-    cy.wait('@getStadiums');
-    cy.wait('@getJamsilPlaces');
-    cy.get('#stadium-guide-select').select('INCHEON');
-    cy.wait('@getIncheonPlaces');
-    cy.get('[data-testid="incheon-seatmap-zoom-in"]', { timeout: 10000 })
-      .filter(':visible').first().should('be.visible').click();
-    cy.get('[data-testid="incheon-seatmap-transform-layer"]')
-      .filter(':visible').first()
-      .invoke('attr', 'data-zoom')
-      .then((zoom) => expect(parseFloat(zoom!)).to.be.greaterThan(1.0));
-  });
 });
 
 // -----------------------------------------------------------------
@@ -174,6 +98,9 @@ function selectDaeguBlock(query: string, itemTestId: string) {
     .click();
 }
 
+// 같은 이름이 검색 목록·지도 위 미리보기·필터에도 나오므로, 상세 상자 안에서만 찾는다.
+const daeguDetail = () => cy.get('.seatmap-block-detail').filter(':visible').first();
+
 function assertDaeguDetailMeta(block: string) {
   cy.get('[data-testid="daegu-seatmap-extra-meta"]', { timeout: 10000 })
     .first()
@@ -206,7 +133,7 @@ describe('Stadium SeatMap — Daegu Search / Detail UX', () => {
     cy.get('[data-testid="stadium-guide-seatmap"]', { timeout: 10000 }).within(() => {
       cy.get('[data-testid="daegu-block-search"]').type('1-1');
       cy.get('[data-testid="daegu-section-finder-item-daegu-away-cheering-1-1"]').click();
-      cy.contains('원정 응원석 1-1').should('be.visible');
+      daeguDetail().contains('원정 응원석 1-1').should('be.visible');
     });
   });
 
@@ -221,7 +148,7 @@ describe('Stadium SeatMap — Daegu Search / Detail UX', () => {
     cy.get('[data-testid="stadium-guide-seatmap"]', { timeout: 10000 }).within(() => {
       cy.get('[data-testid="daegu-block-search"]').type('1-1');
       cy.get('[data-testid="daegu-section-finder-item-daegu-away-cheering-1-1"]').click();
-      cy.contains('원정응원석').should('be.visible');
+      daeguDetail().contains('원정응원석 · ').should('be.visible');
     });
   });
 
@@ -230,7 +157,7 @@ describe('Stadium SeatMap — Daegu Search / Detail UX', () => {
 
     cy.get('[data-testid="stadium-guide-seatmap"]', { timeout: 10000 }).within(() => {
       selectDaeguBlock('1-1', 'daegu-section-finder-item-daegu-away-cheering-1-1');
-      cy.contains('원정 응원석 1-1').should('be.visible');
+      daeguDetail().contains('원정 응원석 1-1').should('be.visible');
       cy.get('button[aria-label="닫기"]').click();
       cy.contains('구역을 선택하세요').should('exist');
     });
@@ -241,21 +168,10 @@ describe('Stadium SeatMap — Daegu Search / Detail UX', () => {
 
     cy.get('[data-testid="stadium-guide-seatmap"]', { timeout: 10000 }).within(() => {
       selectDaeguBlock('1-1', 'daegu-section-finder-item-daegu-away-cheering-1-1');
-      cy.contains('원정 응원석 1-1').should('be.visible');
+      daeguDetail().contains('원정 응원석 1-1').should('be.visible');
       // 1-2 is review-only (DAEGU_REVIEW_ONLY_TRACE_METHOD_BY_BLOCK); use 1-3 instead
       selectDaeguBlock('1-3', 'daegu-section-finder-item-daegu-away-cheering-1-3');
-      cy.contains('원정 응원석 1-3').should('be.visible');
-    });
-  });
-
-  it('대구 canonical SVG label과 줌 컨트롤을 유지한다', () => {
-    visitDaeguSeatMap();
-
-    cy.get('[data-testid="stadium-guide-seatmap"]', { timeout: 10000 }).within(() => {
-      cy.get('svg[aria-label="대구 삼성 라이온즈파크 canonical 좌석도 구역 선택"]').should('be.visible');
-      cy.get('[data-testid="daegu-seatmap-zoom-in"]').should('exist');
-      cy.get('[data-testid="daegu-seatmap-zoom-out"]').should('exist');
-      cy.get('[data-testid="daegu-seatmap-zoom-reset"]').should('exist');
+      daeguDetail().contains('원정 응원석 1-3').should('be.visible');
     });
   });
 

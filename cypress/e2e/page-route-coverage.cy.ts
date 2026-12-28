@@ -113,8 +113,9 @@ describe('page-by-page route coverage', () => {
     cy.wait('@getNoticePosts');
 
     cy.get('h1').should('contain.text', '공지사항');
-    cy.contains('공지 확인용 안내').should('be.visible').click();
+    cy.contains('공지 확인용 안내').should('be.visible');
     cy.contains('일반 응원글은 공지 목록에서 제외').should('not.exist');
+    cy.contains('공지 확인용 안내').click();
     cy.location('pathname').should('eq', '/cheer/501');
     cy.wait('@getSelectedNotice');
     cy.get('[data-testid="cheer-detail-article"]')

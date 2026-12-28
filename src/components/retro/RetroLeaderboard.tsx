@@ -497,10 +497,11 @@ export default function RetroLeaderboard({
                         className="retro-leaderboard-empty"
                         style={{
                           background: 'rgba(0, 0, 0, 0.4)',
-                          padding: '40px 60px',
+                          padding: '40px min(60px, 6vw)',
                           borderRadius: '12px',
                           color: '#fff',
                           fontSize: '18px',
+                          wordBreak: 'keep-all',
                           fontFamily: retroText,
                           textShadow: '2px 2px 0 #000',
                           imageRendering: 'pixelated',

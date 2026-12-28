@@ -53,7 +53,7 @@ const HOME_MATCH_PANEL_COPY: Record<LeagueTab, HomeBoardCopy> = {
   },
 };
 
-const BOARD_SHELL_CLASS = 'rounded-3xl border border-primary/20 bg-white p-3 shadow-home-board ring-1 ring-primary/10 dark:border-primary/25 dark:bg-card sm:p-4';
+const BOARD_SHELL_CLASS = 'break-keep break-words rounded-3xl border border-primary/20 bg-white p-3 shadow-home-board ring-1 ring-primary/10 dark:border-primary/25 dark:bg-card sm:p-4';
 const BOARD_GRID_CLASS = 'grid grid-cols-1 items-stretch gap-2.5 lg:grid-cols-2';
 // An unpaired last card spans the row, so odd counts and single games leave no empty cell.
 const isUnpairedLastCard = (index: number, count: number) => count % 2 === 1 && index === count - 1;

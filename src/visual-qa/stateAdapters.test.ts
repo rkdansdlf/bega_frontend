@@ -2286,6 +2286,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'profile.page',
     'profile.user-list-modal',
     'profile.user-profile',
+    'profile.user-profile-activity-strip',
     'profile.user-profile-modal',
     'profile.user-profile-posts-section',
     'public-navbar.desktop-auth-controls',
@@ -2363,6 +2364,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'stadium.map-fallback',
     'suwon.seat-map',
     'suwon.seat-map-svg',
+    'team-recommendation.share-card',
     'team-recommendation.test',
     'team.logo',
     'terms-of-service.page',
@@ -16037,5 +16039,20 @@ test('PredictionStreakDefenseBanner seeds the summary query per status variant',
   for (const status of ['at-risk', 'protected', 'strategy']) {
     assert.equal(resolve(status).queryData?.length, 1);
   }
+  assert.throws(() => resolve('unknown'));
+});
+
+// team-recommendation-share-card-adapter
+test('TeamRecommendationShareCard adapter binds auth state per status variant', () => {
+  const componentId = 'src/components/common/TeamRecommendationShareCard.tsx#TeamRecommendationShareCard';
+  const resolve = (status: string) => resolveComponentStateAdapter(
+    'team-recommendation.share-card',
+    { componentId, states: {}, variants: { status, theme: 'light' } },
+  );
+
+  assert.ok(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('team-recommendation.share-card'));
+  assert.equal(resolve('guest').harnessAuthState?.user, null);
+  assert.equal(resolve('can-apply').harnessAuthState?.user?.favoriteTeam, '없음');
+  assert.equal(resolve('already-favorite').harnessAuthState?.user?.favoriteTeam, 'LG');
   assert.throws(() => resolve('unknown'));
 });

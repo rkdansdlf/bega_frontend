@@ -109,17 +109,17 @@ function JamsilOperatorVisitMeta({
     <div
       data-testid="jamsil-operator-visit-check"
       data-operator-data-status={operatorGuidance.operatorDataStatus}
-      className="border-t border-slate-100 px-5 py-4 dark:border-slate-800"
+      className="border-t border-slate-100 seatmap-detail-section py-4 dark:border-slate-800"
     >
-      <div className="mb-2 flex items-center justify-between gap-2">
-        <div>
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+        <div className="min-w-0 flex-1 basis-36">
           <div className="text-10 font-black text-slate-500 dark:text-slate-400">직관 체크</div>
           <p className="mt-1 text-12 font-semibold leading-relaxed text-slate-500 dark:text-white">
             검수된 정적 자료 기준으로만 출입구, 편의시설, 운영 동선을 표시합니다.
           </p>
         </div>
         <span
-          className="shrink-0 rounded-full px-2.5 py-1 text-10 font-black"
+          className="max-w-full rounded-full px-2.5 py-1 text-10 font-black"
           style={{ background: `${accent}18`, color: accent }}
         >
           현장 최종 안내 확인
@@ -131,7 +131,7 @@ function JamsilOperatorVisitMeta({
           {operatorDataStatusLabel}
         </div>
       </div>
-      <div className="mt-3 grid gap-2">
+      <div className="mt-3 grid grid-cols-1 gap-2">
         {operatorTiles.map((tile) => (
           <div
             key={tile.label}

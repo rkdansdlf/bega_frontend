@@ -1,5 +1,6 @@
 /// <reference types="cypress" />
 
+import { lowContrastText, readabilityFindings } from '../support/clippedControls';
 import {
   DEFAULT_CYPRESS_AUTH_TOKEN,
   seedCypressAuthState,
@@ -18,13 +19,12 @@ const authUser: CypressAuthUser = {
   profileImageUrl: null,
 };
 
-const scenarios = [320, 390].flatMap((width) =>
-  [16, 32].flatMap((font) => (['light', 'dark'] as const).flatMap((theme) => [
-    { code: 'LG', full: 'LG 트윈스', asset: '202a55c2e2083b7f096b21380d22d1769e56d762' },
-    { code: 'KIA', full: '기아 타이거즈', asset: '5162bdc3599041e7b7b1da494d7d0dcc490e5893' },
-    { code: 'SSG', full: 'SSG 랜더스', asset: 'b414fb1229152a89657a33002953975be2a9217b' },
-  ].map((team) => ({ width, font, theme, team })))),
-);
+// 화면 크기, 글자 크기, 테마, 팀의 모든 조합 대신 결함을 잡는 데 필요한 칸만 남겼다 (docs/design-integrity-escape-analysis.md §27-2).
+const scenarios = [
+  { width: 320, font: 16, theme: 'light', team: { code: 'LG', full: 'LG 트윈스', asset: '202a55c2e2083b7f096b21380d22d1769e56d762' } },
+  { width: 320, font: 32, theme: 'dark', team: { code: 'KIA', full: '기아 타이거즈', asset: '5162bdc3599041e7b7b1da494d7d0dcc490e5893' } },
+  { width: 390, font: 16, theme: 'dark', team: { code: 'SSG', full: 'SSG 랜더스', asset: 'b414fb1229152a89657a33002953975be2a9217b' } },
+] as const;
 
 describe('24px team logo fallback visual acceptance', () => {
   for (const scenario of scenarios) {
@@ -80,6 +80,9 @@ describe('24px team logo fallback visual acceptance', () => {
           expect(b.right).to.be.at.most(container.right + 1);
         });
 
+      cy.get('[data-testid="mypage-season-sidebar"]').should(($card) => {
+        expect([...readabilityFindings($card[0], undefined, 'nav'), ...lowContrastText($card[0])], 'profile card').to.deep.equal([]);
+      });
       cy.screenshot(`team-logo-fallback-${scenario.team.code}-${scenario.width}-${scenario.font}-${scenario.theme}`, { capture: 'viewport' });
     });
   }

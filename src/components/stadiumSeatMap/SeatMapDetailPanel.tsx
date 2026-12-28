@@ -16,6 +16,7 @@ import type {
   SeatMapThemeMode,
 } from './seatMapCommonTypes';
 import { STADIUM_SEATMAP_DARK_COLORS, seatAccentInk } from './seatMapTheme';
+import './SeatMapBlockDetail.css';
 
 interface SeatMapDetailPanelProps<TSection> {
   section: TSection | null;
@@ -101,7 +102,7 @@ export function SeatMapDetailPanel<TSection>({
     return (
       <div
         data-testid={testId}
-        className="sticky top-4 overflow-y-auto overflow-x-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+        className="seatmap-block-detail sticky top-4 overflow-y-auto overflow-x-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
         style={{ ...panelStyle, maxHeight: 'calc(100vh - 32px)', minHeight: 220 }}
       >
         <EmptyState copy={copy} mode={mode} />
@@ -125,10 +126,10 @@ export function SeatMapDetailPanel<TSection>({
   return (
     <div
       data-testid={testId}
-      className="sticky top-4 overflow-y-auto overflow-x-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+      className="seatmap-block-detail sticky top-4 overflow-y-auto overflow-x-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
       style={{ ...panelStyle, maxHeight: 'calc(100vh - 32px)' }}
     >
-      <div className="relative px-5 pb-4 pt-5">
+      <div className="relative seatmap-detail-section pb-4 pt-5">
         <button
           type="button"
           data-testid={testId ? `${testId}-close` : undefined}
@@ -180,7 +181,7 @@ export function SeatMapDetailPanel<TSection>({
         )}
       </div>
 
-      <div className="grid grid-cols-2 gap-2.5 px-5 pb-4">
+      <div className="seatmap-info-grid grid grid-cols-2 gap-2.5 seatmap-detail-section pb-4">
         <InfoTile label={blockLabel} value={adapter.getBlock(section)} mode={mode} />
         <InfoTile label="위치" value={adapter.getSideLabel(section)} mode={mode} />
         <InfoTile label="팬 구분" value={adapter.getFanRoleLabel(section)} mode={mode} />
@@ -189,7 +190,7 @@ export function SeatMapDetailPanel<TSection>({
 
       {extraMeta?.(section, accentInk)}
 
-      <div className="border-t border-slate-100 px-5 py-4 dark:border-slate-800" style={{ borderColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.border : undefined }}>
+      <div className="border-t border-slate-100 seatmap-detail-section py-4 dark:border-slate-800" style={{ borderColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.border : undefined }}>
         <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">
           {copy?.officialBlocksTitle ?? '공식 블록 묶음'}
         </div>
@@ -215,7 +216,7 @@ export function SeatMapDetailPanel<TSection>({
       </div>
 
       {(notes || tags.length > 0) && (
-        <div className="border-t border-slate-100 px-5 py-4 dark:border-slate-800" style={{ borderColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.border : undefined }}>
+        <div className="border-t border-slate-100 seatmap-detail-section py-4 dark:border-slate-800" style={{ borderColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.border : undefined }}>
           {notes && <p className="text-sm font-semibold leading-relaxed text-slate-600 dark:text-white" style={{ color: isDark ? STADIUM_SEATMAP_DARK_COLORS.muted : undefined }}>{notes}</p>}
           {tags.length > 0 && (
             <div className="mt-3 flex flex-wrap gap-1.5">
@@ -233,7 +234,7 @@ export function SeatMapDetailPanel<TSection>({
         </div>
       )}
 
-      <div className="border-t border-slate-100 px-5 py-4 dark:border-slate-800" style={{ borderColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.border : undefined }}>
+      <div className="border-t border-slate-100 seatmap-detail-section py-4 dark:border-slate-800" style={{ borderColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.border : undefined }}>
         <div className="mb-3">
           <div className="text-10 font-black text-slate-500 dark:text-slate-400">
             {copy?.galleryTitle ?? '실제 시야 사진'}
@@ -254,7 +255,7 @@ export function SeatMapDetailPanel<TSection>({
       {footerExtra?.(section, accentInk)}
 
       <div
-        className="sticky bottom-0 border-t border-slate-100 bg-white px-5 py-4 dark:border-slate-800 dark:bg-slate-900"
+        className="sticky bottom-0 border-t border-slate-100 bg-white seatmap-detail-section py-4 dark:border-slate-800 dark:bg-slate-900"
         style={{
           backgroundColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.raised : undefined,
           borderColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.border : undefined,

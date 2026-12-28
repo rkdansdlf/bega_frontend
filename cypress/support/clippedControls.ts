@@ -75,6 +75,36 @@ export const textContrast = (element: Element): number => {
 export const textContrastOn = (element: Element, card: Element): number =>
     contrast(luminanceOf(element.ownerDocument.defaultView!.getComputedStyle(element).color), backgroundLuminance(card));
 
+const channelsOf = (color: string) => (color.match(/[\d.]+/g) ?? []).map(Number);
+
+/** Contrast between two opaque colours, for text on a gradient or an image whose colour the test knows. */
+export const contrastBetween = (a: string, b: string): number => contrast(luminanceOf(a), luminanceOf(b));
+
+/**
+ * 배경과 구별하기 어려운 글자. 반투명한 배경은 아래 색과 섞어서 본다. 큰 글자(24px 이상)는 3:1, 나머지는 4.5:1이 기준이다.
+ * 이미지나 그라데이션 위의 글자, 장식용(aria-hidden) 글자, 누를 수 없는 버튼은 보지 않는다.
+ */
+export const lowContrastText = (root: Element): string[] => {
+    const win = root.ownerDocument.defaultView!;
+    return Array.from(root.querySelectorAll<HTMLElement>('*')).flatMap((element) => {
+        const text = Array.from(element.childNodes).filter((node) => node.nodeType === 3).map((node) => node.textContent!.trim()).join('');
+        if (!text || element.getBoundingClientRect().width === 0 || element.closest('[aria-hidden="true"], :disabled')) return [];
+        const layers: number[][] = [];
+        for (let box: Element | null = element; box; box = box.parentElement) {
+            const { backgroundImage, backgroundColor } = win.getComputedStyle(box);
+            if (backgroundImage !== 'none') return [];
+            const [r, g, b, alpha = 1] = channelsOf(backgroundColor);
+            if (alpha > 0) layers.push([r, g, b, alpha]);
+            if (alpha === 1) break;
+        }
+        const mix = (under: number[], [r, g, b, alpha = 1]: number[]) => [r, g, b].map((value, i) => value * alpha + under[i] * (1 - alpha));
+        const under = layers.reverse().reduce(mix, [255, 255, 255]);
+        const style = win.getComputedStyle(element);
+        const ratio = contrastBetween(`rgb(${mix(under, channelsOf(style.color)).join(',')})`, `rgb(${under.join(',')})`);
+        return ratio < (parseFloat(style.fontSize) >= 24 ? 3 : 4.5) ? [`low contrast ${ratio.toFixed(2)}: ${text.slice(0, 30)}`] : [];
+    });
+};
+
 /**
  * Words broken inside themselves by a line wrap ("메시" / "지"). Wrapping between words is fine, and so
  * is wrapping after a slash or hyphen ("일반/" / "시야") or before an emoji, where a line may end anyway.
