@@ -2285,6 +2285,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'profile.page',
     'profile.user-list-modal',
     'profile.user-profile',
+    'profile.user-profile-activity-strip',
     'profile.user-profile-modal',
     'profile.user-profile-posts-section',
     'public-navbar.desktop-auth-controls',
