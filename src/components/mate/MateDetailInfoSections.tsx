@@ -10,6 +10,7 @@ import {
 import type { MateHostReviewsModalVisualQaStateOverride } from './MateHostReviewsModal';
 import type { MateDetailReviewsSectionVisualQaStateOverride } from './MateDetailReviewsSection';
 import type { Party } from '../../types/mate';
+import MateHostDirectMessageCard from './MateHostDirectMessageCard';
 
 const LazyMateDetailReviewsSection = lazy(() => import('./MateDetailReviewsSection'));
 const LazyMateHostReviewsModal = lazy(() => import('./MateHostReviewsModal'));
@@ -79,6 +80,13 @@ export default function MateDetailInfoSections({
         visualQaPhotoCountOverride={visualQaStateOverride?.seatPhotoCount}
       />
       <MateDetailHostBlock party={party} onOpenHostProfile={onOpenHostProfile} onOpenChat={onOpenChat} />
+      {!isHost && party.hostHandle && !visualQaStateOverride ? (
+        <MateHostDirectMessageCard
+          hostHandle={party.hostHandle}
+          hostName={party.hostName}
+          section={party.section}
+        />
+      ) : null}
       <MateDetailIntroBlock party={party} summaryPolicyText={summaryPolicyText} />
       <MateDetailReviewBlock
         party={party}

@@ -8,6 +8,7 @@ import {
 
 interface AdminReportAiTriageCardProps {
   reportId: number;
+  postContent?: string | null;
   postPreview?: string | null;
   reportReason?: string | null;
   onApplyMemo?: (memoLine: string) => void;
@@ -22,6 +23,7 @@ const BADGE_CLASS_MAP = {
 
 export default function AdminReportAiTriageCard({
   reportId,
+  postContent,
   postPreview,
   reportReason,
   onApplyMemo,
@@ -36,7 +38,7 @@ export default function AdminReportAiTriageCard({
     setError(null);
   }, [reportId, initialResult]);
 
-  const triageInput = buildAdminTriageInput(postPreview, reportReason);
+  const triageInput = buildAdminTriageInput(postContent ?? postPreview, reportReason);
 
   const handleAnalyze = async () => {
     if (!triageInput || loading) {
@@ -75,7 +77,7 @@ export default function AdminReportAiTriageCard({
       </div>
 
       {!triageInput ? (
-        <p className="mt-2 text-slate-400">분석할 신고 사유 또는 게시물 미리보기가 없습니다.</p>
+        <p className="mt-2 text-slate-400">분석할 신고 사유 또는 게시물 내용이 없습니다.</p>
       ) : null}
 
       {error ? (

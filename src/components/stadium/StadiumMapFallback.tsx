@@ -47,7 +47,7 @@ const SYMBOL_CLASS =
   'flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-slate-500 shadow-sm ring-1 ring-slate-200 lg:h-14 lg:w-14 dark:bg-white/8 dark:text-slate-300 dark:ring-white/10';
 // 위치 카드의 '카카오맵 길찾기'(Button size="touch")와 같은 높이·반경.
 const ACTION_BASE_CLASS =
-  'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 text-sm font-bold transition-colors lg:text-15';
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-[min(1.25rem,5vw)] text-[length:min(0.875rem,6vw)] font-bold transition-colors lg:text-15';
 const PRIMARY_ACTION_CLASS = 'bg-primary text-white hover:bg-primary-hover';
 const SECONDARY_ACTION_CLASS =
   'border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 dark:border-border dark:bg-transparent dark:text-white dark:hover:bg-white/8';

@@ -421,7 +421,7 @@ export default function GwangjuSeatMap({ stateOverride }: GwangjuSeatMapProps = 
     if (derivedRanges.length === 0) return null;
 
     return (
-      <div className="border-t border-slate-100 px-5 py-4 dark:border-slate-800">
+      <div className="border-t border-slate-100 seatmap-detail-section py-4 dark:border-slate-800">
         <div className="mb-2 text-10 font-black text-slate-500 dark:text-slate-400">운영자 파생 구역</div>
         <div className="flex flex-wrap gap-1.5">
           <DerivedRangeBadges ranges={derivedRanges} mode={mode} />

@@ -381,23 +381,23 @@ export default function GocheokSeatMap({ stateOverride }: GocheokSeatMapProps = 
     return (
       <div
         data-testid="gocheok-visit-check"
-        className="border-t border-slate-100 px-5 py-4 dark:border-slate-800"
+        className="border-t border-slate-100 seatmap-detail-section py-4 dark:border-slate-800"
       >
-        <div className="mb-2 flex items-center justify-between gap-2">
-          <div>
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+          <div className="min-w-0 flex-1 basis-36">
             <div className="text-10 font-black text-slate-500 dark:text-slate-400">직관 체크</div>
             <p className="mt-1 text-12 font-semibold leading-relaxed text-slate-500 dark:text-white">
               {hint.context}
             </p>
           </div>
           <span
-            className="shrink-0 rounded-full px-2.5 py-1 text-10 font-black"
+            className="max-w-full rounded-full px-2.5 py-1 text-10 font-black"
             style={{ background: `${accent}18`, color: accent }}
           >
             {hint.finalCheckLabel}
           </span>
         </div>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <div className="seatmap-info-grid grid grid-cols-2 gap-2 sm:grid-cols-3">
           {tiles.map((tile) => (
             <div key={tile.label} className="rounded-xl bg-slate-50 p-2.5 dark:bg-slate-800">
               <div className="text-9 font-bold tracking-widest text-slate-500 dark:text-slate-400">{tile.label}</div>
@@ -415,7 +415,7 @@ export default function GocheokSeatMap({ stateOverride }: GocheokSeatMapProps = 
             </li>
           ))}
         </ul>
-        <div className="mt-3 grid gap-2">
+        <div className="mt-3 grid grid-cols-1 gap-2">
           {operatorTiles.map((tile) => (
             <div
               key={tile.label}

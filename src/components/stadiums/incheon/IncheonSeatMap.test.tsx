@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import * as moduleApi from 'node:module';
 import test from 'node:test';
 
 import { createElement } from 'react';
@@ -17,10 +18,21 @@ import {
   getIncheonSourceLabel,
   type IncheonBlock,
 } from '../../../data/incheonSeatData';
-import { SeatMapDetailPanel } from '../../stadiumSeatMap/SeatMapDetailPanel';
 import type { SeatMapSectionAdapter } from '../../stadiumSeatMap/seatMapCommonTypes';
-import { SeatMapBottomSheet } from '../../stadiumSeatMap/SeatMapBottomSheet';
-import IncheonSeatMap, { IncheonOperatorVisitGuidePanel } from './IncheonSeatMap';
+
+// 구역 상세는 CSS 파일을 불러오므로, 노드에서는 빈 모듈로 대신한다.
+type NextLoad = (url: string, context: unknown) => unknown;
+const { registerHooks } = moduleApi as unknown as {
+  registerHooks: (hooks: { load: (url: string, context: unknown, next: NextLoad) => unknown }) => void;
+};
+registerHooks({
+  load: (url, context, next) => (url.endsWith('.css')
+    ? { format: 'module', shortCircuit: true, source: 'export default {};' }
+    : next(url, context)),
+});
+const { SeatMapDetailPanel } = await import('../../stadiumSeatMap/SeatMapDetailPanel');
+const { SeatMapBottomSheet } = await import('../../stadiumSeatMap/SeatMapBottomSheet');
+const { default: IncheonSeatMap, IncheonOperatorVisitGuidePanel } = await import('./IncheonSeatMap');
 
 const incheonSectionAdapter: SeatMapSectionAdapter<IncheonBlock> = {
   getId: (section) => section.id,

@@ -1,0 +1,55 @@
+/*
+ * 구역 상세(휴대폰 하단 시트와 데스크톱 옆 패널). 칸이 좁아 글자를 키우면 낱말이 한 글자씩 끊기고 닫기 단추가 화면 밖으로 밀렸다.
+ * 컨테이너 쿼리의 rem 은 화면에 적용된 글자 크기를 따르므로, 칸 너비를 글자 크기에 견줘 배치를 바꾼다.
+ */
+.seatmap-block-detail {
+  container-type: inline-size;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.seatmap-detail-section {
+  padding-inline: min(1.25rem, 8cqi);
+}
+
+@container (max-width: 16rem) {
+  .seatmap-block-detail .seatmap-info-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 하단 시트는 바깥 여백이 이미 있으니 안쪽 여백을 겹치지 않는다. */
+  .seatmap-bottom-sheet .seatmap-detail-section {
+    padding-inline: 0;
+  }
+
+  /* 블록 번호와 단추를 첫 줄에, 구역 이름을 다음 줄 전체에 둔다. */
+  .seatmap-sheet-header {
+    flex-wrap: wrap;
+  }
+
+  .seatmap-sheet-title {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .seatmap-sheet-tile {
+    width: auto;
+    min-width: min(2.75rem, 16cqi);
+    margin-right: auto;
+    padding-inline: 1cqi;
+    font-size: min(0.75rem, 6cqi);
+  }
+
+  .seatmap-sheet-close {
+    width: min(2.75rem, 16cqi);
+  }
+
+  .seatmap-sheet-tile,
+  .seatmap-sheet-close {
+    height: min(2.75rem, 16cqi);
+  }
+
+  .seatmap-sheet-search {
+    min-height: min(2.75rem, 16cqi);
+  }
+}

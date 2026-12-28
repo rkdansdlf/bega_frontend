@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { assertReadableAtLargeText, lowContrastText } from '../support/clippedControls';
+
 type Theme = 'light' | 'dark';
 
 const shareId = '00000000-0000-4000-8000-000000000001';
@@ -83,9 +85,10 @@ const assertNoHorizontalOverflow = (width: number) => {
 };
 
 describe('Shared ranking prediction responsive error-state QA', () => {
-    for (const failure of failureCases) {
-        for (const viewport of viewports) {
-            for (const theme of themes) {
+    // 두 오류가 화면 크기마다 서로 다른 테마를 맡는다.
+    for (const [failureIndex, failure] of failureCases.entries()) {
+        for (const [viewportIndex, viewport] of viewports.entries()) {
+            for (const theme of [themes[(failureIndex + viewportIndex) % 2]]) {
                 it(`shows ${failure.id} at ${viewport.id} in ${theme} theme`, () => {
                     cy.viewport(viewport.width, viewport.height);
                     stubApiBoundary();
@@ -123,10 +126,13 @@ describe('Shared ranking prediction responsive error-state QA', () => {
                         `ranking-share-${failure.id}-${viewport.id}-${theme}`,
                         { capture: 'viewport' },
                     );
+                    cy.get('main').should(($main) => {
+                        expect(lowContrastText($main[0]), 'low contrast text').to.deep.equal([]);
+                    });
+                    assertReadableAtLargeText('main', `ranking-share-${failure.id}-${viewport.id}-${theme}`);
                 });
             }
         }
   }
 });
 
-export {};

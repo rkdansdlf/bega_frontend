@@ -259,7 +259,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
   return (
     <>
     <div
-      className="stadium-guide-page min-h-screen bg-white dark:bg-background transition-colors duration-200"
+      className="stadium-guide-page min-h-screen break-keep [overflow-wrap:anywhere] bg-white dark:bg-background transition-colors duration-200"
       data-testid="stadium-guide-runtime"
     >
       <div className="stadium-guide-content-shell max-w-7xl mx-auto py-8">
@@ -326,7 +326,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                   disabled={stadiumControlsDisabled}
                   aria-label="구장 선택"
                   aria-busy={stadiumsStatus === 'loading'}
-                  className="stadium-guide-select stadium-guide-control w-full rounded-2xl border-2 bg-white px-4 py-4 pr-11 text-base font-bold shadow-sm transition-all cursor-pointer focus:ring-2 focus:ring-primary/20 dark:text-white sm:px-6 sm:py-6 sm:pr-12 sm:text-lg"
+                  className="stadium-guide-select stadium-guide-control w-full rounded-2xl border-2 bg-white pl-[min(1rem,4vw)] py-4 pr-[min(2.75rem,15vw)] text-[length:min(1rem,5.5vw)] font-bold shadow-sm transition-all cursor-pointer focus:ring-2 focus:ring-primary/20 dark:text-white sm:pl-6 sm:py-6 sm:pr-12 sm:text-lg"
                   style={{
                     borderColor: isDark ? STADIUM_DARK_COLORS.borderStrong : THEME_COLORS.primary,
                   }}
@@ -346,9 +346,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                     </option>
                   ))}
                 </select>
-                <div className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 sm:right-6">
+                <div className="pointer-events-none absolute right-[min(1rem,4vw)] top-1/2 -translate-y-1/2 sm:right-6">
                   <CaretDownIcon
-                    className="h-7 w-7"
+                    className="h-7 max-h-[9vw] w-7 max-w-[9vw]"
                     style={{ color: isDark ? STADIUM_DARK_COLORS.accentHex : THEME_COLORS.primary }}
                     aria-hidden="true"
                   />
@@ -371,13 +371,13 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                     borderColor: isDark ? undefined : THEME_COLORS.primary,
                   }}
                 >
-                  <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
-                    <div className="flex-1">
-                      <div className="mb-3 flex items-center gap-3">
+                  <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:flex-wrap md:items-center">
+                    <div className="min-w-0 flex-1 md:basis-52">
+                      <div className="mb-3 flex flex-wrap items-center gap-3">
                         <div className="shrink-0 p-1.5 bg-primary/10 rounded-lg dark:bg-[rgba(126,211,179,0.08)]">
                           <MapPinIcon className="w-5 h-5" style={{ color: stadiumAccentColor }} />
                         </div>
-                        <h3 className="min-w-0 break-keep text-xl [overflow-wrap:anywhere] dark:text-white" style={{ fontWeight: 800, color: stadiumTitleColor }}>
+                        <h3 className="min-w-0 max-w-full break-keep text-[length:min(1.25rem,7.5vw)] leading-[1.4] [overflow-wrap:anywhere] dark:text-white" style={{ fontWeight: 800, color: stadiumTitleColor }}>
                           {selectedStadiumDisplayName}
                         </h3>
                         {isLoggedIn && selectedStadiumId && (
@@ -527,7 +527,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
               </div>
 
               <div>
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
                   <h2
                     ref={mobileSeatMapHeadingRef}
                     tabIndex={-1}
@@ -600,7 +600,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
         </div>
 
         <div className="mt-8 hidden lg:block" data-testid="stadium-guide-seatmap">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-xl font-bold dark:text-white" style={{ color: stadiumTitleColor }}>
               좌석 배치도
             </h2>
