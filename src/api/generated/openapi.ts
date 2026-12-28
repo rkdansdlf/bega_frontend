@@ -2794,6 +2794,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/home/favorite-team-focus": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getFavoriteTeamFocus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/home/navigation": {
         parameters: {
             query?: never;
@@ -3511,6 +3527,22 @@ export interface paths {
         };
         /** 내 알림을 페이지 단위로 조회합니다. */
         get: operations["getMyNotifications"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notifications/my/category-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMyCategorySummary"];
         put?: never;
         post?: never;
         delete?: never;
@@ -4598,6 +4630,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/users/profile/{handle}/activity-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPublicActivitySummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/users/profile/{handle}/block": {
         parameters: {
             query?: never;
@@ -5123,6 +5171,15 @@ export interface components {
             message?: string;
             success?: boolean;
         };
+        ApiResponseHomeFavoriteTeamFocusDto: {
+            code?: string;
+            data?: components["schemas"]["HomeFavoriteTeamFocusDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
         ApiResponseInitMediaUploadResponse: {
             code?: string;
             data?: components["schemas"]["InitMediaUploadResponse"];
@@ -5484,6 +5541,15 @@ export interface components {
         ApiResponseProfileImageDto: {
             code?: string;
             data?: components["schemas"]["ProfileImageDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponsePublicProfileActivitySummaryDto: {
+            code?: string;
+            data?: components["schemas"]["PublicProfileActivitySummaryDto"];
             errors?: {
                 [key: string]: string;
             };
@@ -6456,6 +6522,19 @@ export interface components {
             scheduledGamesWindow?: components["schemas"]["HomePageScheduledGameDto"][];
             selectedDate?: string;
         };
+        HomeFavoriteTeamFocusDto: {
+            focusDate?: string;
+            focusType?: string;
+            game?: components["schemas"]["HomePageGameDto"];
+            hasGameToday?: boolean;
+            headline?: string;
+            homeGame?: boolean;
+            opponentTeamId?: string;
+            opponentTeamName?: string;
+            teamColor?: string;
+            teamId?: string;
+            teamName?: string;
+        };
         HomePageGameDto: {
             /** Format: int32 */
             awayScore?: number;
@@ -7317,6 +7396,18 @@ export interface components {
             reasons?: string[];
             startTime?: string;
         };
+        NotificationCategorySummaryDto: {
+            /** Format: int32 */
+            cheerUnread?: number;
+            /** Format: int32 */
+            mateUnread?: number;
+            /** Format: int32 */
+            predictionUnread?: number;
+            /** Format: int32 */
+            securityUnread?: number;
+            /** Format: int32 */
+            totalUnread?: number;
+        };
         NotificationResponse: {
             /** Format: date-time */
             createdAt?: string;
@@ -7914,6 +8005,22 @@ export interface components {
             storagePath?: string;
             /** Format: int64 */
             userId?: number;
+        };
+        PublicProfileActivitySummaryDto: {
+            activityTier?: string;
+            /** Format: int32 */
+            cheerPostCount?: number;
+            /** Format: int32 */
+            diaryCount?: number;
+            favoriteTeamId?: string;
+            favoriteTeamName?: string;
+            handle?: string;
+            /** Format: int64 */
+            mateHostedCount?: number;
+            /** Format: int64 */
+            mateJoinedCount?: number;
+            /** Format: int64 */
+            totalMateCount?: number;
         };
         PublicUserProfileDto: {
             bio?: string;
@@ -13213,6 +13320,28 @@ export interface operations {
             };
         };
     };
+    getFavoriteTeamFocus: {
+        parameters: {
+            query?: {
+                date?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseHomeFavoriteTeamFocusDto"];
+                };
+            };
+        };
+    };
     getNavigation: {
         parameters: {
             query?: {
@@ -14255,6 +14384,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponse"];
+                };
+            };
+        };
+    };
+    getMyCategorySummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NotificationCategorySummaryDto"];
                 };
             };
         };
@@ -16111,6 +16260,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponsePublicUserProfileDto"];
+                };
+            };
+        };
+    };
+    getPublicActivitySummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                handle: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePublicProfileActivitySummaryDto"];
                 };
             };
         };
