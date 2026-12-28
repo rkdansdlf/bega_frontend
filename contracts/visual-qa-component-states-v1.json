@@ -115055,6 +115055,56 @@
       "constraints": []
     },
     {
+      "id": "src/components/profile/UserProfile.tsx#UserProfileActivityStrip",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/profile/UserProfile.tsx#UserProfile:variant.phase=fallback|variant.theme=light",
+          "state:src/components/profile/UserProfile.tsx#UserProfile:variant.phase=fallback|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The hosted leaf is mounted by direct parent src/components/profile/UserProfile.tsx#UserProfile; payload coverage remains with the child contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/profile/UserProfile.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted leaf does not make an independent authorization decision.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/profile/UserProfile.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership remains with the direct parent or child contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/profile/UserProfile.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted leaf performs no independent transport request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/profile/UserProfile.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/profile/UserProfile.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/profile/UserProfile.tsx#UserProfilePostsSection",
       "status": "registered",
       "renderAccess": "hosted",
@@ -115480,6 +115530,62 @@
           "owner": "frontend-platform",
           "testEvidence": "src/components/profile/UserProfilePostsSection.tsx"
         }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/profile/UserProfileActivityStrip.tsx#UserProfileActivityStrip",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "profile.user-profile-activity-strip"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single",
+            "maximum-supported"
+          ],
+          "reason": "The strip renders rookie and high-count enthusiast activity summaries.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/profile/UserProfileActivityStrip.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "Public profile activity summaries do not inspect viewer permissions.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/profile/UserProfileActivityStrip.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The activity summary strip is read-only and has no interactive controls.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/profile/UserProfileActivityStrip.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass initialSummary and perform no network request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/profile/UserProfileActivityStrip.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The activity strip exposes light and dark surfaces.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/profile/UserProfileActivityStrip.tsx"
+          }
+        ]
       },
       "constraints": []
     },

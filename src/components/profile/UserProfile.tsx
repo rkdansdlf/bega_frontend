@@ -29,6 +29,7 @@ import { isViewerQueryScopeCurrent } from '../../utils/viewerQueryScope';
 const FollowButton = lazy(() => import('./FollowButton'));
 const UserListModal = lazy(() => import('./UserListModal'));
 const UserProfilePostsSection = lazy(() => import('./UserProfilePostsSection'));
+const UserProfileActivityStrip = lazy(() => import('./UserProfileActivityStrip'));
 
 function ProfileBadge({
     className = '',
@@ -489,6 +490,14 @@ export default function UserProfile({
                         </div>
                     </div>
                 </div>
+
+                {/* Fan Activity Summary Strip */}
+                <Suspense fallback={null}>
+                    <UserProfileActivityStrip
+                        handle={profile.handle}
+                        accentColor={theme.accent}
+                    />
+                </Suspense>
             </div>
 
             {/* Posts Section */}
