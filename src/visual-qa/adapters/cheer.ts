@@ -5,6 +5,7 @@ import type {
   EmbeddedPost,
   LinkedContent,
 } from '../../api/cheerApi';
+import type { CheerBattleRecapResponse } from '../../api/cheerBattleRecap';
 import type { CheerCommunityPulseVisualQaStateOverride } from '../../components/cheer/CheerCommunityPulse';
 import type { CheerComposerRuntimeVisualQaStateOverride } from '../../components/cheer/CheerComposerRuntime';
 import type { CheerHotVisualQaStateOverride } from '../../components/cheer/CheerHot';
@@ -66,6 +67,7 @@ const CHEER_WRITE_MODAL_INTERACTION_EVENT = 'visual-qa:cheer-write-modal-interac
 const CHEER_COMMENT_MODAL_INTERACTION_EVENT = 'visual-qa:cheer-comment-modal-interaction';
 const CHEER_LIVE_PANEL_INTERACTION_EVENT = 'visual-qa:cheer-live-panel-interaction';
 const CHEER_COMMUNITY_PULSE_INTERACTION_EVENT = 'visual-qa:cheer-community-pulse-interaction';
+const CHEER_BATTLE_RECAP_INTERACTION_EVENT = 'visual-qa:cheer-battle-recap-interaction';
 const CHEER_HOT_INTERACTION_EVENT = 'visual-qa:cheer-hot-interaction';
 const CHEER_SIDEBAR_PANELS_INTERACTION_EVENT = 'visual-qa:cheer-sidebar-panels-interaction';
 const CHEER_FEED_RUNTIME_INTERACTION_EVENT = 'visual-qa:cheer-feed-runtime-interaction';
@@ -945,6 +947,77 @@ export const cheerStateAdapters: Record<string, ComponentStateAdapter> = {
       captureSelector: '[data-testid="cheer-mobile-bottom-nav"]',
       initialPathname: activeItem === 'team' ? '/cheer' : '/cheer/bookmarks',
       surfaceClassName: 'relative block min-h-[844px] w-full max-w-[390px] overflow-visible bg-background p-0 shadow-none',
+      theme,
+    };
+  },
+  'cheer.battle-recap': (context) => {
+    if (context.componentId !== 'src/components/cheer/CheerBattleRecapCard.tsx#CheerBattleRecapCard') {
+      throw new Error('cheer.battle-recap only supports CheerBattleRecapCard');
+    }
+    if (Object.keys(context.states).some((key) => !['data', 'interactions', 'system'].includes(key))) {
+      throw new Error('cheer.battle-recap only supports data, interactions, and system state axes');
+    }
+    if (Object.keys(context.variants).some((key) => key !== 'theme')) {
+      throw new Error('cheer.battle-recap only supports the theme variant');
+    }
+
+    const data = requireStateValueFromMap(context, 'data', {
+      mixed: 'mixed',
+      populated: 'populated',
+      zero: 'zero',
+    });
+    const interaction = requireStateValueFromMap(context, 'interactions', {
+      default: 'default',
+      click: 'click',
+      'focus-visible': 'focus-visible',
+    });
+    requireStateValue(context, 'system', 'online');
+    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+      dark: 'dark',
+      light: 'light',
+    });
+    const targetId = context.interactionTargetId;
+    if (interaction === 'default' && targetId !== undefined) {
+      throw new Error('cheer.battle-recap default state does not accept interaction targets');
+    }
+    if (interaction !== 'default' && targetId !== 'write' && targetId !== 'share') {
+      throw new Error(`cheer.battle-recap expected write or share, received ${targetId ?? '<missing>'}`);
+    }
+
+    const homeVotes = data === 'zero' ? 0 : data === 'mixed' ? 40 : 100;
+    const awayVotes = data === 'zero' ? 0 : data === 'mixed' ? 40 : 60;
+    const totalVotes = homeVotes + awayVotes;
+    const initialRecap: CheerBattleRecapResponse = {
+      date: '2026-07-11',
+      totalVotesAcrossGames: totalVotes,
+      games: [{
+        gameId: 'visual-qa-battle',
+        stadium: '잠실',
+        homeTeam: 'LG',
+        awayTeam: 'DB',
+        homeScore: data === 'zero' ? null : 5,
+        awayScore: data === 'zero' ? null : 3,
+        gameStatus: data === 'zero' ? 'SCHEDULED' : 'COMPLETED',
+        homeVotes,
+        awayVotes,
+        totalVotes,
+        homeVoteRate: data === 'populated' ? 62.5 : 50,
+        awayVoteRate: data === 'populated' ? 37.5 : 50,
+        battleWinnerTeam: data === 'populated' ? 'LG' : 'DRAW',
+        shareText: '로컬 Visual QA 리캡 문구',
+      }],
+    };
+    return {
+      props: {
+        initialRecap,
+        onOpenComposer: () => emitVisualQaInteraction(CHEER_BATTLE_RECAP_INTERACTION_EVENT, { value: 'write' }),
+      },
+      companion: createElement(VisualQaInteractionMarker, {
+        eventName: CHEER_BATTLE_RECAP_INTERACTION_EVENT,
+        testId: 'visual-qa-cheer-battle-recap-interaction',
+      }),
+      captureSelector: '[data-testid="cheer-battle-recap-card"]',
+      surfaceClassName: 'block min-h-0 w-full max-w-2xl overflow-visible bg-background p-0 shadow-none',
       theme,
     };
   },

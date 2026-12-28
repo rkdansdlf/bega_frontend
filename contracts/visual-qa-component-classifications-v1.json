@@ -1100,6 +1100,16 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/cheer/CheerBattleRecapCard.tsx#CheerBattleRecapCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
       "id": "src/components/cheer/CheerCommunityPulse.tsx#CheerCommunityPulse",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -6546,6 +6556,16 @@
     },
     {
       "id": "src/components/common/TeamLogo.tsx#TeamLogo",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/common/TeamRecommendationShareCard.tsx#TeamRecommendationShareCard",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
       "reason": "The callable contains JSX and is included as a visual React render unit.",
@@ -19551,6 +19571,15 @@
       "exportName": "default"
     },
     {
+      "id": "src/components/profile/UserProfile.tsx#UserProfileActivityStrip",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/profile/UserProfile.tsx#UserProfilePostsSection",
       "classification": "visual",
       "basis": "reviewed-react-wrapper",
@@ -19840,6 +19869,16 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/profile/UserProfileActivityStrip.tsx#UserProfileActivityStrip",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
       "id": "src/components/profile/UserProfilePostsSection.tsx#UserProfilePostsSection",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -19945,6 +19984,16 @@
       "testEvidence": "visual-qa icon gallery exact symbol coverage",
       "renderAccess": "module-export",
       "exportName": "RankingRotateCcwIcon"
+    },
+    {
+      "id": "src/components/ranking/RankingPredictionAccuracyCard.tsx#RankingPredictionAccuracyCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
     },
     {
       "id": "src/components/ranking/RankingPredictionResultPanel.tsx#RankingPredictionResultPanel",

@@ -3,13 +3,69 @@ import { FRANCHISE_TEAM_IDS } from '../../constants/teams';
 import { TEAM_DATA_BASE } from '../../constants/teamIdentity';
 import {
   type ComponentStateAdapter,
+  requireStateValue,
   resolveDeclaredVariant,
   requireStateValueFromMap,
 } from './shared';
 
 const RANKING_SHARE_PAGE_COMPONENT_ID = 'src/pages/RankingPredictionSharePage.tsx#RankingPredictionSharePage';
+const RANKING_ACCURACY_CARD_COMPONENT_ID = 'src/components/ranking/RankingPredictionAccuracyCard.tsx#RankingPredictionAccuracyCard';
 
 export const rankingStateAdapters: Record<string, ComponentStateAdapter> = {
+  'ranking.accuracy-card': (context) => {
+    if (context.componentId !== RANKING_ACCURACY_CARD_COMPONENT_ID) {
+      throw new Error('ranking.accuracy-card only supports RankingPredictionAccuracyCard');
+    }
+    if (Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))) {
+      throw new Error('ranking.accuracy-card only supports data and interactions states');
+    }
+    if (Object.keys(context.variants).some((key) => !['accuracy', 'theme'].includes(key))) {
+      throw new Error('ranking.accuracy-card only supports accuracy and theme variants');
+    }
+    requireStateValue(context, 'data', 'populated');
+    requireStateValueFromMap(context, 'interactions', {
+      default: true,
+      'focus-visible': true,
+    });
+    const accuracy = resolveDeclaredVariant(context, 'accuracy', {
+      exact: 'exact',
+      'missing-rank': 'missing-rank',
+      mismatch: 'mismatch',
+    });
+    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+      dark: 'dark',
+      light: 'light',
+    });
+    const teams = ['LG', 'DB', 'SS', 'KIA', 'KT'] as const;
+    const mismatchRanks = [3, 1, 5, 2, 7];
+    const teamDetails = teams.map((teamId, index) => ({
+      teamId,
+      teamName: TEAM_DATA_BASE[teamId]?.fullName ?? teamId,
+      currentRank: accuracy === 'exact'
+        ? index + 1
+        : accuracy === 'missing-rank'
+          ? null
+          : mismatchRanks[index] ?? null,
+      lastSeasonRank: index + 1,
+    }));
+    return {
+      props: {
+        result: {
+          createdAt: '2026-08-23T00:00:00Z',
+          exactMatchCount: accuracy === 'exact' ? teamDetails.length : 0,
+          id: 1,
+          seasonYear: 2026,
+          settledAt: accuracy === 'missing-rank' ? null : '2026-08-23T00:00:00Z',
+          shareId: 'visual-qa-ranking',
+          teamDetails,
+          teamIdsInOrder: [...teams],
+        },
+      },
+      captureSelector: '[data-testid="ranking-accuracy-summary-card"]',
+      surfaceClassName: 'block min-h-0 w-full max-w-2xl overflow-visible bg-transparent p-0 shadow-none',
+      theme,
+    };
+  },
   'ranking.share-page': (context) => {
     if (context.componentId !== RANKING_SHARE_PAGE_COMPONENT_ID
       || Object.keys(context.states).length > 0
