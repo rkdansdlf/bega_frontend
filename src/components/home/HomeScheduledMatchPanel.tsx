@@ -20,6 +20,7 @@ interface HomeScheduledMatchPanelProps {
   scheduledPrimaryGamesBySourceDate: Array<[string, Game[]]>;
   scheduledSecondaryGamesBySourceDate: Array<[string, Game[]]>;
   shouldMountTeamLogos: boolean;
+  favoriteTeamFocusSlot?: ReactNode;
   onRetry: () => void;
   onSelectPrediction: (game: Game) => void;
   onToggleSecondarySection: () => void;
@@ -82,9 +83,11 @@ function HomeScheduledBoardHeader({
 function HomeScheduledEmptyState({
   children,
   style,
+  headerSupplement,
 }: {
   children: ReactNode;
   style: CSSProperties;
+  headerSupplement?: ReactNode;
 }) {
   return (
     <div className={BOARD_SHELL_CLASS} style={style} {...MATCH_PRIORITY_REGION_PROPS}>
@@ -92,6 +95,7 @@ function HomeScheduledEmptyState({
         countLabel="0경기"
         detailLabel="7일 일정"
       />
+      {headerSupplement}
       <div className="flex min-h-[160px] items-center justify-center rounded-xl border border-dashed border-gray-200 bg-gray-50 px-4 py-10 text-center text-body font-bold text-gray-500 dark:border-white/12 dark:bg-white/[0.04] dark:text-white">
         {children}
       </div>
@@ -188,6 +192,7 @@ export default function HomeScheduledMatchPanel({
   scheduledPrimaryGamesBySourceDate,
   scheduledSecondaryGamesBySourceDate,
   shouldMountTeamLogos,
+  favoriteTeamFocusSlot,
   onRetry,
   onSelectPrediction,
   onToggleSecondarySection,
@@ -232,7 +237,10 @@ export default function HomeScheduledMatchPanel({
 
   if (scheduledPrimaryGames.length === 0 && scheduledSecondaryGames.length === 0) {
     return (
-      <HomeScheduledEmptyState style={matchSectionMinHeightStyle}>
+      <HomeScheduledEmptyState
+        style={matchSectionMinHeightStyle}
+        headerSupplement={favoriteTeamFocusSlot}
+      >
         선택한 날짜부터 7일 내 예정 경기가 없습니다.
       </HomeScheduledEmptyState>
     );
@@ -244,6 +252,7 @@ export default function HomeScheduledMatchPanel({
         countLabel={`${scheduledTotalGames}경기`}
         detailLabel={`예정 ${scheduledPrimaryGames.length}건 · 변동 ${scheduledSecondaryGames.length}건`}
       />
+      {favoriteTeamFocusSlot}
 
       {scheduledPrimaryGames.length > 0 && (
         <section className="space-y-3">

@@ -95522,6 +95522,164 @@
       "constraints": []
     },
     {
+      "id": "src/components/home/HomeFavoriteTeamFocusCard.tsx#HomeFavoriteTeamFocusCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "home.favorite-team-focus"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single",
+            "long-korean",
+            "unbroken-token"
+          ],
+          "reason": "The favorite team focus card owns empty/no-upcoming, populated, Korean copy-pressure, and unbroken-token states.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card renders when given a favoriteTeam prop and performs no permission check.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default",
+            "hover",
+            "focus-visible",
+            "pressed"
+          ]
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass games or initialFocus and perform no network request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The focus card exposes light and dark surfaces.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+          },
+          {
+            "name": "mode",
+            "values": [
+              "today-home",
+              "next-scheduled",
+              "no-upcoming"
+            ],
+            "reason": "The focus card renders today match, next scheduled fallback, and no-upcoming fallback modes.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.test.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {
+        "hover": {
+          "action": "hover",
+          "targets": [
+            {
+              "id": "cheer-link",
+              "selector": "[data-testid=\"home-favorite-focus-cheer\"]"
+            }
+          ],
+          "reason": "The cheer shortcut link is present in all rendered focus card states and exposes hover feedback.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+        },
+        "focus-visible": {
+          "action": "focus-visible",
+          "targets": [
+            {
+              "id": "cheer-link",
+              "selector": "[data-testid=\"home-favorite-focus-cheer\"]"
+            }
+          ],
+          "reason": "The cheer shortcut link is keyboard reachable with a visible focus ring.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+        },
+        "pressed": {
+          "action": "pressed",
+          "targets": [
+            {
+              "id": "cheer-link",
+              "selector": "[data-testid=\"home-favorite-focus-cheer\"]"
+            }
+          ],
+          "reason": "The cheer shortcut link remains measurable while pressed.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/home/HomeFavoriteTeamFocusCard.tsx#LazyTeamLogo",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/home/HomeFavoriteTeamFocusCard.tsx#HomeFavoriteTeamFocusCard:data=single|interactions=default|variant.theme=light|variant.mode=today-home",
+          "state:src/components/home/HomeFavoriteTeamFocusCard.tsx#HomeFavoriteTeamFocusCard:data=single|interactions=default|variant.theme=dark|variant.mode=today-home"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The hosted leaf is mounted by direct parent src/components/home/HomeFavoriteTeamFocusCard.tsx#HomeFavoriteTeamFocusCard; payload coverage remains with the parent contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted leaf does not make an independent authorization decision.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership remains with the direct parent or child contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted leaf performs no independent transport request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/home/HomeGameCard.tsx#HomeGameCard",
       "status": "registered",
       "renderAccess": "module-export",
@@ -96413,6 +96571,56 @@
         "notApplicable": {
           "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
           "owner": "frontend-home",
+          "testEvidence": "src/components/home/HomeMatchPanel.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/home/HomeMatchPanel.tsx#LazyHomeFavoriteTeamFocusCard",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/home/HomeMatchPanel.tsx#HomeMatchPanel:data=populated|interactions=default|system=idle|variant.tab=regular|variant.theme=light",
+          "state:src/components/home/HomeMatchPanel.tsx#HomeMatchPanel:data=populated|interactions=default|system=idle|variant.tab=regular|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The hosted leaf is mounted by direct parent src/components/home/HomeMatchPanel.tsx#HomeMatchPanel; payload coverage remains with the parent contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeMatchPanel.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted leaf does not make an independent authorization decision.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeMatchPanel.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership remains with the direct parent or child contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeMatchPanel.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted leaf performs no independent transport request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeMatchPanel.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
+          "owner": "frontend-platform",
           "testEvidence": "src/components/home/HomeMatchPanel.tsx"
         }
       },

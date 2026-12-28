@@ -2047,6 +2047,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'gwangju.seat-map-editor',
     'gwangju.seat-map-svg',
     'home.deferred-surfaces',
+    'home.favorite-team-focus',
     'home.game-card',
     'home.match-error-state',
     'home.match-panel',
