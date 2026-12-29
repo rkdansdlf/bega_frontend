@@ -4133,6 +4133,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/reviews/pending": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List pending mate reviews for current user */
+        get: operations["getPendingReviews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/seat-views": {
         parameters: {
             query?: never;
@@ -5514,6 +5531,15 @@ export interface components {
         ApiResponsePayoutHoldPageDto: {
             code?: string;
             data?: components["schemas"]["PayoutHoldPageDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponsePendingReviewReminderDto: {
+            code?: string;
+            data?: components["schemas"]["PendingReviewReminderDto"];
             errors?: {
                 [key: string]: string;
             };
@@ -7747,6 +7773,25 @@ export interface components {
             totalElements?: number;
             /** Format: int32 */
             totalPages?: number;
+        };
+        PendingReviewItem: {
+            awayTeam?: string;
+            /** Format: date */
+            gameDate?: string;
+            homeTeam?: string;
+            myRole?: string;
+            /** Format: int64 */
+            partyId?: number;
+            revieweeHandle?: string;
+            revieweeName?: string;
+            revieweeRole?: string;
+            section?: string;
+            stadium?: string;
+        };
+        PendingReviewReminderDto: {
+            items?: components["schemas"]["PendingReviewItem"][];
+            /** Format: int32 */
+            totalPendingCount?: number;
         };
         PitcherDto: {
             era: string | null;
@@ -15526,6 +15571,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["MateReviewResponse"][];
+                };
+            };
+        };
+    };
+    getPendingReviews: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePendingReviewReminderDto"];
                 };
             };
         };
