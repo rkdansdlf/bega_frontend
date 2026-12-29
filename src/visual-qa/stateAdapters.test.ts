@@ -2315,6 +2315,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'retro.leaderboard',
     'retro.leaderboard-decorations',
     'retro.leaderboard-footer-panels',
+    'retro.leaderboard-rival-promotion-card',
     'retro.leaderboard-row',
     'retro.leaderboard-rules-overlay',
     'retro.level-badge',

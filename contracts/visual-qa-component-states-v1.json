@@ -116818,6 +116818,64 @@
       "constraints": []
     },
     {
+      "id": "src/components/retro/LeaderboardRivalPromotionCard.tsx#LeaderboardRivalPromotionCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "retro.leaderboard-rival-promotion-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single",
+            "long-korean"
+          ],
+          "reason": "The card renders #1 Hall of Fame copy, mid-rank rival overtake and promotion metrics, and long Korean nickname wrapping.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/retro/LeaderboardRivalPromotionCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "AuthenticatedRetroLeaderboard controls mounting; the card does not branch on viewer permissions.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/AuthenticatedRetroLeaderboard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The prediction CTA is a standard route link; direct harness states render resting views.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/retro/LeaderboardRivalPromotionCard.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass initialSummary and perform no network request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardRivalPromotionCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card metrics, badges, ladder rows, and CTA follow both application themes.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardRivalPromotionCard.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/retro/LeaderboardRow.tsx#LeaderboardRow",
       "status": "registered",
       "renderAccess": "module-export",
