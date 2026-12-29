@@ -4,6 +4,7 @@ import test from 'node:test';
 import React, { createElement, createRef } from 'react';
 
 import { normalizeAiStreamMeta } from '../../api/aiMeta';
+import { decodeAiStreamV2Event } from '../../api/aiStreamContract';
 import { getApiBaseUrl } from '../../api/apiBase';
 import { submitChatFeedback } from '../../api/chatSessions';
 import type { Message } from '../../types/chatbot';
@@ -108,6 +109,17 @@ test('스트림 meta의 캐시 키와 fingerprint를 보존한다', () => {
   assert.equal(meta.answerKey, 'abcd1234');
   assert.deepEqual(meta.fingerprint, { prompt_hash: 'p1' });
   assert.equal(normalizeAiStreamMeta({ fingerprint: null }).fingerprint, undefined);
+});
+
+test('v2 chat.meta는 fingerprint 객체와 null을 허용한다', () => {
+  const decode = (fingerprint: unknown) => decodeAiStreamV2Event({
+    event: 'chat.meta',
+    data: JSON.stringify({ version: 2, type: 'chat.meta', data: { fingerprint } }),
+  });
+
+  assert.doesNotThrow(() => decode({ prompt_hash: 'p1' }));
+  assert.doesNotThrow(() => decode(null));
+  assert.throws(() => decode('p1'));
 });
 
 test('submitChatFeedback은 평가를 피드백 API로 보낸다', async (t) => {
