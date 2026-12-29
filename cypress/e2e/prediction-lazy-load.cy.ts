@@ -1028,7 +1028,9 @@ describe('Prediction Lazy Load', () => {
             win.dispatchEvent(new Event('focus'));
             (win as PredictionDeferredIdleWindow).__flushPredictionDeferredWork?.();
         });
-        cy.wait(100);
+        // 다음 주기가 실제로 돌 때까지 기다린다. 시간만 재면 주기가 늦을 때 아무것도 확인하지 않고 통과한다.
+        cy.wait('@getManualRelayLiveSnapshotLazy');
+        cy.wait(500);
         // Only /live-relay polling is suppressed by manual-data-required — the
         // /live score snapshot is independent and keeps polling normally on
         // every tick (including this focus-triggered one).
