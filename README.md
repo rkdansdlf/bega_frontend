@@ -195,9 +195,9 @@ GitHub Actions의 [.github/workflows/cloudflare-deploy.yml](.github/workflows/cl
 
 ## 📄 라이선스
 
-Copyright © BEGA (BASEBALL GUIDE). All rights reserved.
+Copyright (c) 2026 BEGA. All Rights Reserved.
 
-이 저장소는 비공개(`UNLICENSED`) 프로젝트입니다. 저작권자의 사전 서면 허가 없이 복제, 수정, 배포하거나 상업적으로 이용할 수 없습니다.
+본 저장소의 소스 코드 및 리소스는 별도 허가 없이 복제, 수정, 재배포 또는 상업적으로 이용할 수 없습니다.
 
 <div align="right">
 
