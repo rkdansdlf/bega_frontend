@@ -4342,6 +4342,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/stadiums/{stadiumId}/today": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getTodaySummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/storage/image": {
         parameters: {
             query?: never;
@@ -6338,6 +6354,13 @@ export interface components {
             followingCount?: number;
             notifyNewPosts?: boolean;
         };
+        Game: {
+            awayTeam?: string;
+            gameId?: string;
+            gameStatus?: string;
+            homeTeam?: string;
+            startTime?: string;
+        };
         GameBattleRecap: {
             /** Format: int32 */
             awayScore?: number;
@@ -7538,7 +7561,7 @@ export interface components {
             relatedId?: number;
             title?: string;
             /** @enum {string} */
-            type?: "APPLICATION_RECEIVED" | "APPLICATION_APPROVED" | "APPLICATION_REJECTED" | "PARTY_EXPIRED" | "PARTY_AUTO_COMPLETED" | "GAME_TOMORROW_REMINDER" | "GAME_DAY_REMINDER" | "HOST_RESPONSE_NUDGE" | "REVIEW_REQUEST" | "PARTY_CANCELLED_HOST_DELETED" | "PARTY_PARTICIPANT_LEFT" | "POST_COMMENT" | "COMMENT_REPLY" | "POST_LIKE" | "POST_REPOST" | "NEW_FOLLOWER" | "FOLLOWING_NEW_POST" | "NEW_DEVICE_LOGIN" | "RANKING_PREDICTION_SETTLED" | "PREDICTION_DEADLINE_REMINDER";
+            type?: "APPLICATION_RECEIVED" | "APPLICATION_APPROVED" | "APPLICATION_REJECTED" | "PARTY_EXPIRED" | "PARTY_AUTO_COMPLETED" | "GAME_TOMORROW_REMINDER" | "GAME_DAY_REMINDER" | "CHECK_IN_DEADLINE_REMINDER" | "HOST_RESPONSE_NUDGE" | "REVIEW_REQUEST" | "PARTY_CANCELLED_HOST_DELETED" | "PARTY_PARTICIPANT_LEFT" | "POST_COMMENT" | "COMMENT_REPLY" | "POST_LIKE" | "POST_REPOST" | "NEW_FOLLOWER" | "FOLLOWING_NEW_POST" | "NEW_DEVICE_LOGIN" | "RANKING_PREDICTION_SETTLED" | "PREDICTION_DEADLINE_REMINDER";
         };
         OAuthEmailChallengeConfirmDto: {
             token: string;
@@ -8255,6 +8278,18 @@ export interface components {
         RecordRequest: {
             term?: string;
         };
+        RecruitingParty: {
+            awayTeam?: string;
+            /** Format: int32 */
+            currentParticipants?: number;
+            gameTime?: string;
+            homeTeam?: string;
+            /** Format: int64 */
+            id?: number;
+            /** Format: int32 */
+            maxParticipants?: number;
+            section?: string;
+        };
         RecruitmentLinkedContentRes: {
             awayTeam?: string;
             /** Format: int32 */
@@ -8503,6 +8538,16 @@ export interface components {
             stadiumId?: string;
             stadiumName?: string;
             team?: string;
+        };
+        StadiumTodaySummaryDto: {
+            /** Format: date */
+            date?: string;
+            games?: components["schemas"]["Game"][];
+            manualDataRequest?: components["schemas"]["ManualBaseballDataRequest"];
+            parties?: components["schemas"]["RecruitingParty"][];
+            /** Format: int32 */
+            recruitingPartyCount?: number;
+            stadiumId?: string;
         };
         StoredChatMessage: {
             cached?: boolean;
@@ -16011,6 +16056,29 @@ export interface operations {
                 content: {
                     "application/json; charset=UTF-8": components["schemas"]["PlaceDto"][];
                     "application/json;charset=UTF-8": components["schemas"]["PlaceDto"][];
+                };
+            };
+        };
+    };
+    getTodaySummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                stadiumId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json; charset=UTF-8": components["schemas"]["StadiumTodaySummaryDto"];
+                    "application/json;charset=UTF-8": components["schemas"]["StadiumTodaySummaryDto"];
                 };
             };
         };
