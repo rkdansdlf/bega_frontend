@@ -134,7 +134,7 @@ export const usePredictionSchedule = ({
   const currentDateIndexRef = useRef(0);
   const selectedGameRef = useRef(0);
   const dayNavigationByDateRef = useRef<Record<string, MatchDayNavigationMeta>>({});
-  const dayRequestInFlightRef = useRef<Map<string, Promise<MatchDayResult>>>(new Map());
+  const dayRequestInFlightRef = useRef<Map<string, { promise: Promise<MatchDayResult>; isPrefetch: boolean }>>(new Map());
   const adjacentPrefetchCancelRef = useRef<PredictionDeferredWorkCancel | null>(null);
   const adjacentPrefetchPendingAnchorRef = useRef<string | null>(null);
   const adjacentPrefetchCompletedAnchorsRef = useRef<Set<string>>(new Set());
@@ -452,45 +452,44 @@ export const usePredictionSchedule = ({
     }
   }, []);
 
-  const startPredictionDayRequest = useCallback((normalizedDate: string): Promise<MatchDayResult> => {
-    const newerRequest = dayRequestInFlightRef.current.get(normalizedDate);
-    if (newerRequest) {
-      return newerRequest;
-    }
-
-    const nextRequest = fetchMatchesByDay(normalizedDate).finally(() => {
-      if (dayRequestInFlightRef.current.get(normalizedDate) === nextRequest) {
-        dayRequestInFlightRef.current.delete(normalizedDate);
-      }
-    });
-
-    dayRequestInFlightRef.current.set(normalizedDate, nextRequest);
-    return nextRequest;
-  }, []);
-
-  const requestPredictionDay = useCallback((targetDate: string): Promise<MatchDayResult> => {
+  const requestPredictionDay = useCallback(async (
+    targetDate: string,
+    isPrefetch: boolean,
+  ): Promise<MatchDayResult> => {
     const normalizedDate = normalizePredictionDate(targetDate);
     if (!normalizedDate) {
-      return Promise.resolve({
+      return {
         ok: false,
         error: {
           message: '유효한 날짜가 아닙니다.',
           code: 'INVALID_DATE',
           status: 400,
         },
-      });
+      };
     }
 
-    const existingRequest = dayRequestInFlightRef.current.get(normalizedDate);
-    if (existingRequest) {
-      // 미리 불러오던 요청에 올라탔는데 그 요청이 실패하면, 사용자는 한 번도 시도하지 않은 셈이라 직접 다시 부른다.
-      return existingRequest.then((result) => (
-        result.ok || isRangeResultCanceled(result.error) ? result : startPredictionDayRequest(normalizedDate)
-      ));
+    let inFlight = dayRequestInFlightRef.current.get(normalizedDate);
+    if (inFlight?.isPrefetch && !isPrefetch) {
+      const prefetched = await inFlight.promise;
+      if (prefetched.ok || isRangeResultCanceled(prefetched.error)) {
+        return prefetched;
+      }
+      // 미리 불러오기가 실패했을 뿐 사용자는 아직 한 번도 시도하지 않았으므로 직접 부른다.
+      inFlight = dayRequestInFlightRef.current.get(normalizedDate);
+    }
+    if (inFlight) {
+      return inFlight.promise;
     }
 
-    return startPredictionDayRequest(normalizedDate);
-  }, [startPredictionDayRequest]);
+    const promise = fetchMatchesByDay(normalizedDate).finally(() => {
+      if (dayRequestInFlightRef.current.get(normalizedDate)?.promise === promise) {
+        dayRequestInFlightRef.current.delete(normalizedDate);
+      }
+    });
+
+    dayRequestInFlightRef.current.set(normalizedDate, { promise, isPrefetch });
+    return promise;
+  }, []);
 
   const fetchAndCacheInteractiveUserVotes = useCallback(async (
     games: Game[],
@@ -563,7 +562,7 @@ export const usePredictionSchedule = ({
       };
     }
 
-    const result = await requestPredictionDay(normalizedDate);
+    const result = await requestPredictionDay(normalizedDate, options.requestKeySuffix.startsWith('prefetch:'));
     if (isStale()) {
       return CANCELED_MATCH_DAY_RESULT;
     }
