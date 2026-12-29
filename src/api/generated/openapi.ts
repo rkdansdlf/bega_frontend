@@ -6772,7 +6772,6 @@ export interface components {
             stagingObjectKey?: string;
             uploadUrl?: string;
         };
-        JsonNode: unknown;
         LastMessagePreview: {
             content?: string;
             /** Format: date-time */
@@ -8552,7 +8551,9 @@ export interface components {
         StoredChatMessage: {
             cached?: boolean;
             cancelled?: boolean;
-            citations?: components["schemas"]["JsonNode"];
+            citations?: {
+                [key: string]: unknown;
+            }[];
             content?: string;
             /** Format: date-time */
             createdAt?: string;
@@ -8563,7 +8564,9 @@ export interface components {
             intent?: string;
             /** Format: int64 */
             messageId?: number;
-            metadata?: components["schemas"]["JsonNode"];
+            metadata?: {
+                [key: string]: unknown;
+            };
             plannerCacheHit?: boolean;
             plannerMode?: string;
             /** @enum {string} */
@@ -8573,7 +8576,9 @@ export interface components {
             /** @enum {string} */
             status?: "COMPLETED" | "CANCELLED" | "ERROR";
             strategy?: string;
-            toolCalls?: components["schemas"]["JsonNode"];
+            toolCalls?: {
+                [key: string]: unknown;
+            }[];
             toolExecutionMode?: string;
             /** Format: date-time */
             updatedAt?: string;

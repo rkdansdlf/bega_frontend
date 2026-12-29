@@ -256,6 +256,7 @@ export default function NotificationPanel({
       case 'PARTY_EXPIRED': return <NotificationAlertTriangleIcon className="h-5 w-5 text-orange-500" />;
       case 'PARTY_AUTO_COMPLETED': return <NotificationCheckIcon className="h-5 w-5 text-gray-500" />;
       case 'GAME_TOMORROW_REMINDER': return <NotificationCalendarIcon className="h-5 w-5 text-blue-500" />;
+      case 'CHECK_IN_DEADLINE_REMINDER': return <NotificationClockIcon className="h-5 w-5 text-amber-500" />;
       case 'GAME_DAY_REMINDER': return <NotificationCalendarIcon className="h-5 w-5 text-green-500" />;
       case 'HOST_RESPONSE_NUDGE': return <NotificationClockIcon className="h-5 w-5 text-orange-500" />;
       case 'REVIEW_REQUEST': return <NotificationStarIcon className="h-5 w-5 text-yellow-500" />;
