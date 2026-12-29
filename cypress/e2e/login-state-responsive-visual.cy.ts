@@ -22,8 +22,12 @@ describe('Login synthetic responsive state flow', () => {
             const persist = () => cy.writeFile(`${Cypress.config('screenshotsFolder')}/login-state-${id}.json`, {
                 width, font, theme, findings, observations,
             });
-            cy.intercept({ url: '**', middleware: true }, (req) => {
-                if (new URL(req.url).origin !== origin.origin) req.reply({ statusCode: 204, log: false });
+            // 외부 요청만 막는다. '**'로 같은 서버의 요청까지 가로채면 /terms로 옮긴 직후 스펙이 끝날 때
+            // 다음 스펙의 브라우저 연결이 가끔 멈춘다(§29).
+            let blockedForeign = 0;
+            cy.intercept({ url: /^https?:\/\/(?!127\.0\.0\.1[:/])/, middleware: true }, (req) => {
+                blockedForeign++;
+                req.reply({ statusCode: 204, log: false });
             });
             cy.intercept('**/api/**', (req) => {
                 if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) unknownWrites++;
@@ -166,6 +170,7 @@ describe('Login synthetic responsive state flow', () => {
                 expect(submissions).to.equal(3);
                 expect(authenticatedProfileReads).to.be.greaterThan(0);
                 expect(unknownWrites).to.equal(0);
+                expect(blockedForeign, '막은 외부 요청').to.be.greaterThan(0);
             });
             cy.window().then((win) => {
                 expect(win.localStorage.getItem('savedEmail')).to.equal(profile.email);

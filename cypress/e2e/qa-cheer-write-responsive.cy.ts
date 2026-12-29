@@ -141,7 +141,17 @@ describe('Cheer write route responsive visual QA', () => {
                     expect(rect.height).to.be.at.least(44);
                 });
             cy.get('[data-testid="cheer-write-modal"]').then(($dialog) => {
-                expect(readabilityFindings($dialog[0]), 'composer text').to.deep.equal([]);
+                // 창은 넘친 내용을 자르므로 문서 넘침으로는 드러나지 않는다.
+                const box = $dialog[0].getBoundingClientRect();
+                const outside = Array.from($dialog[0].querySelectorAll<HTMLElement>('select, textarea, button'))
+                    .filter((el) => el.getClientRects().length > 0)
+                    .filter((el) => {
+                        const rect = el.getBoundingClientRect();
+                        return rect.left < box.left - 1 || rect.right > box.right + 1;
+                    })
+                    .map((el) => el.dataset.testid ?? el.textContent);
+                expect(outside, '창 밖으로 나간 입력 요소').to.deep.equal([]);
+                expect(readabilityFindings($dialog[0], 'h2, label, p, span, button, input, select, textarea'), 'composer text').to.deep.equal([]);
             });
             assertNoHorizontalOverflow(viewport.width);
             cy.screenshot(`cheer-write-${viewport.id}-${theme}`, { capture: 'viewport' });

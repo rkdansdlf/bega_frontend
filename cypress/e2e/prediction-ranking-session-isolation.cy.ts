@@ -6,6 +6,8 @@ import {
 } from '../support/predictionPage';
 
 describe('Prediction ranking viewer-session isolation', () => {
+  let clock: { tick: (ms: number) => void } | undefined;
+
   it('ignores a delayed viewer A ranking response after switching to viewer B', () => {
     // 개발 모드는 처음 부를 때 요청을 두 번 보낸다. 순서가 아니라 로그인한 사람으로 나눠 센다.
     let isViewerB = false;
@@ -19,7 +21,8 @@ describe('Prediction ranking viewer-session isolation', () => {
     cy.clearAllCookies();
     cy.clearAllLocalStorage();
     cy.mockAPI({ skipRankings: true });
-    cy.clock(new Date('2026-02-03T12:00:00').getTime(), ['Date', 'setTimeout', 'clearTimeout']);
+    cy.clock(new Date('2026-02-03T12:00:00').getTime(), ['Date', 'setTimeout', 'clearTimeout'])
+      .then((created) => { clock = created; });
     installPredictionAuthenticatedSessionIntercept('getRankingIsolationSession');
 
     cy.intercept(/^https?:\/\/(?!(?:localhost|127\.0\.0\.1)(?::|\/|$))/, (request) => {
@@ -91,10 +94,9 @@ describe('Prediction ranking viewer-session isolation', () => {
     });
     cy.contains('전력분석실', { timeout: 20000 }).should('be.visible');
     cy.contains('button', '순위예측').click({ force: true });
-    cy.tick(100);
-    cy.wait(200);
-    cy.tick(100);
+    // 화면 조각이 늦게 도착해도 멈춘 시계 때문에 요청이 빠지지 않도록 기다리는 동안 계속 돌린다.
     cy.wrap(null).should(() => {
+      clock?.tick(100);
       expect(viewerARequestCount, 'viewer A ranking init request started').to.be.at.least(1);
     });
 
