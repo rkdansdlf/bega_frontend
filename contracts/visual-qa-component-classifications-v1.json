@@ -6779,8 +6779,7 @@
       "reason": "The callable contains JSX and is included as a visual React render unit.",
       "testEvidence": "visual-qa-component-inventory containsJsx=true",
       "owner": "frontend-platform",
-      "renderAccess": "module-export",
-      "exportName": "default"
+      "renderAccess": "hosted"
     },
     {
       "id": "src/components/admin/AdminAiFeedbackQualityPanel.tsx#AdminAiFeedbackQualityView",

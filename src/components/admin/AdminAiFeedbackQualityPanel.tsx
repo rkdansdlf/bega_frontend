@@ -60,7 +60,7 @@ export function AdminAiFeedbackQualityView({
               최근 {option}일
             </Button>
           ))}
-          <Button type="button" variant="ghost" onClick={onRefresh} disabled={loading} className="min-h-11 text-slate-300">
+          <Button type="button" variant="ghost" data-testid="admin-ai-feedback-refresh" onClick={onRefresh} disabled={loading} className="min-h-11 text-slate-300">
             새로고침
           </Button>
         </div>
