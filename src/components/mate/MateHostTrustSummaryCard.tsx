@@ -75,7 +75,7 @@ export default function MateHostTrustSummaryCard({
             type="button"
             onClick={onOpenHostReviews}
             data-testid="mate-host-trust-open-reviews"
-            className="rounded-full border border-gray-300 bg-white px-2.5 py-1 text-xs font-semibold text-gray-700 transition hover:bg-gray-100 dark:border-border dark:bg-secondary dark:text-white dark:hover:bg-secondary/80"
+            className="rounded-full border border-gray-300 bg-white px-2.5 py-1 text-xs font-semibold text-gray-700 transition hover:bg-gray-100 dark:border-border dark:bg-secondary dark:text-white dark:hover:bg-input/50"
           >
             전체 후기 {summary.totalReviewCount}개
           </button>
