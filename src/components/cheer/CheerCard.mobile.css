@@ -1,0 +1,89 @@
+@media (max-width: 639px) {
+  .cheer-card-mobile {
+    min-width: 0;
+    max-width: 100%;
+    padding-inline: min(theme(spacing[3]), 4vw);
+  }
+
+  .cheer-card-mobile-layout {
+    flex-direction: column;
+    gap: theme(spacing[3]);
+  }
+
+  .cheer-card-mobile-content {
+    flex: 0 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .cheer-card-mobile-copy {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .cheer-card-mobile-interactions {
+    flex-wrap: wrap;
+    row-gap: theme(spacing[1]);
+  }
+
+  .cheer-card-mobile-interactions > button,
+  .cheer-card-mobile-interactions > div > button {
+    min-width: var(--touch-target-min);
+    min-height: var(--touch-target-min);
+  }
+
+  .cheer-card-mobile-interactions > button > span.relative,
+  .cheer-card-mobile-interactions > div > button > span.relative {
+    width: var(--touch-target-min);
+    height: var(--touch-target-min);
+    flex-shrink: 0;
+  }
+
+  .cheer-card-mobile-interactions [data-testid='rolling-number'] {
+    min-width: max-content;
+    white-space: nowrap;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  .cheer-card-mobile-label {
+    margin-left: 0;
+    min-width: 0;
+  }
+
+  .cheer-card-mobile-label > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .cheer-card-mobile-label > svg {
+    flex-shrink: 0;
+  }
+
+  .mypage-season-cheer-list {
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+  }
+
+  /* 글마다 상자가 있으니 좁은 화면에서는 바깥 상자를 겹치지 않는다. */
+  .mypage-season-panel:has(> .mypage-season-cheer-list) {
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+  }
+}
+
+/*
+ * The action row needs about 330px. Below 430px, use balanced 2x2 rows instead
+ * of leaving only the bookmark action on a wrapped second line.
+ */
+@media (max-width: 429px) {
+  div.cheer-card-mobile-interactions {
+    display: grid;
+    /* Two columns only while a column still fits one icon+count button (about 6rem); at 200% text
+       the button is ~135px, so the row falls back to one column instead of pushing past the card. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, max(6rem, 50% - 1rem)), 1fr));
+    justify-items: start;
+  }
+}

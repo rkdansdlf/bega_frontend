@@ -118,7 +118,7 @@ export const usePasswordResetConfirm = () => {
     setError(null);
 
     if (!token) {
-      setError('유효하지 않은 토큰입니다.');
+      setError('잘못된 링크입니다. 메일을 확인해주세요.');
       return;
     }
 

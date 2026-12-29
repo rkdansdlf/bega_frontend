@@ -5,8 +5,10 @@ import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 describe('Admin AI presets read and selected focus states', () => {
     const focusOnly = Cypress.expose('presetsFocusOnly') === true;
     const boundaryOnly = Cypress.expose('presetsBoundaryOnly') === true;
-    for (const width of focusOnly ? [1280] : boundaryOnly ? [1023, 1024] : [320, 390, 1280]) for (const font of focusOnly || boundaryOnly ? [32] : [16, 32]) for (const theme of ['light', 'dark'] as const) {
-        it(`${width} / ${font} / ${theme}`, () => {
+    // Four of the original 12 cells: 390px and the second theme caught nothing these miss (docs §13-3).
+    for (const width of focusOnly ? [1280] : boundaryOnly ? [1023, 1024] : [320, 1280]) for (const font of focusOnly || boundaryOnly ? [32] : [16, 32]) for (const theme of (focusOnly || boundaryOnly ? ['light', 'dark'] : [(width === 320) === (font === 16) ? 'light' : 'dark']) as Array<'light' | 'dark'>) {
+        // Held replies are intercept callbacks, and Cypress fails one that outlives defaultCommandTimeout.
+        it(`${width} / ${font} / ${theme}`, { defaultCommandTimeout: 60000 }, () => {
             const origin = new URL(String(Cypress.config('baseUrl'))).origin, id = `${width}-${font}-${theme}`;
             expect(new URL(origin).hostname).to.equal('127.0.0.1');
             const viewer = { id: 990771, email: 'preset-ui@example.invalid', name: '합성 관리자', handle: 'synthetic_presets', role: 'ROLE_ADMIN', hasPassword: true, favoriteTeam: null, profileImageUrl: null };
@@ -22,7 +24,6 @@ describe('Admin AI presets read and selected focus states', () => {
                 const promise = new Cypress.Promise<void>((resolve) => { release = resolve; });
                 return { promise, release };
             });
-            const held = new Cypress.Promise<void>(() => {});
             const reads: number[] = [], replies: number[] = [], mutations: string[] = [], unknown: string[] = [], findings: string[] = [];
             const observations: Array<Record<string, unknown>> = [], tabs: Array<{ trusted: boolean; shift: boolean }> = [];
             const siblings: Record<string, number> = { health: 0, 'eval-cases': 0, artifacts: 0 };
@@ -52,12 +53,12 @@ describe('Admin AI presets read and selected focus states', () => {
                 expect(Array.from(url.searchParams.entries()).sort(([a], [b]) => a.localeCompare(b))).to.deep.equal([
                     ['end_date', expectedDate], ['start_date', expectedDate], ['window', 'today'],
                 ]);
-                observations.push({ state: 'isolated-health-request', url: url.href }); siblings.health++; return held;
+                observations.push({ state: 'isolated-health-request', url: url.href }); siblings.health++; req.reply({ statusCode: 503, delay: 120000, body: {} });
             });
-            for (const kind of ['eval-cases', 'artifacts']) cy.intercept('GET', `${origin}/api/ai/release-decision/${kind}`, () => { siblings[kind]++; return held; });
+            for (const kind of ['eval-cases', 'artifacts']) cy.intercept('GET', `${origin}/api/ai/release-decision/${kind}`, (req) => { siblings[kind]++; req.reply({ statusCode: 503, delay: 120000, body: {} }); });
             cy.intercept('GET', `${origin}/api/ai/release-decision/presets`, (req) => {
                 const attempt = reads.length + 1; reads.push(attempt); req.alias = `presets-${attempt}`;
-                if (attempt > 4) return held;
+                if (attempt > 4) return req.reply({ statusCode: 503, delay: 120000, body: {} });
                 return gates[attempt - 1].promise.then(() => {
                     const status = attempt === 1 || attempt === 3 ? 503 : 200; replies.push(status);
                     req.reply({ statusCode: status, body: status === 200 ? presets : { message: 'SYNTHETIC_PRESETS_UNAVAILABLE' } });
@@ -116,8 +117,11 @@ describe('Admin AI presets read and selected focus states', () => {
                 observer.observe(doc.querySelector(root)!, { subtree: true, childList: true, characterData: true });
             });
             cy.then(() => gates[0].release()); cy.wait('@presets-1');
+            // One failed read stays failed: no automatic repeat until the refresh button is pressed.
+            cy.get(error).should('have.attr', 'role', 'alert').and('not.be.empty'); cy.wait(500); cy.then(() => expect(reads).to.deep.equal([1])); sample('after503-error');
+            align(refresh); cy.get(refresh).click({ scrollBehavior: false });
             cy.wrap(null).should(() => expect(reads).to.deep.equal([1, 2]));
-            cy.get(scenario).should('be.disabled'); sample('after503-auto-repeat-held');
+            cy.get(scenario).should('be.disabled'); sample('after503-refresh-held');
             cy.then(() => observer?.disconnect());
             cy.then(() => gates[1].release()); cy.wait('@presets-2');
             const assertData = (enabled = true) => {

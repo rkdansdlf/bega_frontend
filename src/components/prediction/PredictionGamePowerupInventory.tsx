@@ -3,6 +3,7 @@ import { useMemo } from 'react';
 import { usePowerups } from '../../hooks/useLeaderboardPrivate';
 import { bindPowerupToGame } from '../../hooks/powerupGameBinding';
 import PowerUpInventory from '../retro/PowerUpInventory';
+import PredictionStreakDefenseBanner from './PredictionStreakDefenseBanner';
 
 interface PredictionGamePowerupInventoryProps {
   gameId: string;
@@ -23,6 +24,13 @@ export default function PredictionGamePowerupInventory({ gameId }: PredictionGam
 
   return (
     <div className="mb-4">
+      <PredictionStreakDefenseBanner
+        key={gameId}
+        gameId={gameId}
+        activePowerups={activePowerups}
+        disabled={isLoading || isUsingPowerup}
+        onQuickUsePowerup={handleUsePowerup}
+      />
       <PowerUpInventory
         gameId={gameId}
         powerups={powerups}

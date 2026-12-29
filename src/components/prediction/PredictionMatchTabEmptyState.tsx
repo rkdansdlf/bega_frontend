@@ -57,11 +57,9 @@ export default function PredictionMatchTabEmptyState({
         </button>
       </div>
 
-      <div className="relative mb-4 rounded-full border border-white/20 bg-white/10 p-4">
-        <PredictionTrendingUpIcon className="h-8 w-8 text-emerald-200" />
-      </div>
+      <PredictionTrendingUpIcon className="relative mb-4 h-8 w-8 text-white/80" />
       <div className="relative mb-3">
-        <p className="inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-12 font-extrabold text-emerald-100">
+        <p className="text-13 font-semibold tabular-nums text-white/80">
           {formatDate(currentDate)}
         </p>
       </div>
@@ -78,7 +76,7 @@ export default function PredictionMatchTabEmptyState({
           type="button"
           variant="outline"
           data-testid="prediction-empty-nearest-date-btn"
-          className="relative mt-5 min-h-11 w-full max-w-xs border-0 bg-white text-primary-dark shadow-[0_8px_20px_-8px_rgba(0,0,0,0.4)] hover:bg-emerald-50"
+          className="relative mt-5 min-h-11 w-full max-w-xs border-0 bg-white text-primary-dark shadow-sm hover:bg-white/90"
           onClick={onNearestNavigation}
         >
           {nearestNavigationDate.isPast ? '이전 경기 결과 보기' : '다음 경기 예측하러 가기'}

@@ -1,9 +1,13 @@
 /// <reference types="cypress" />
 
+import { assertAuthTheme, findClippedControls } from '../support/clippedControls';
+
+// Kept cells: docs/design-integrity-escape-analysis.md §18-2. Phone and desktop, both themes, and 32px text on the narrowest phone.
 const viewports = [
-    { width: 390, height: 844 },
-    { width: 1440, height: 900 },
-];
+    { width: 1440, height: 900, theme: 'light' },
+    { width: 390, height: 844, theme: 'dark' },
+] as const;
+const largeTextViewport = { width: 320, height: 844, theme: 'light' } as const;
 
 const pages = [
     { route: '/login', name: 'login', selector: '[data-testid="login-form"]', uniqueSelectors: [] },
@@ -69,7 +73,7 @@ const inspectRenderedText = (element: Element, win: Window) => {
 describe('authentication page visual evidence', () => {
     for (const page of pages) {
         for (const viewport of viewports) {
-            for (const theme of ['light', 'dark'] as const) {
+            for (const theme of [viewport.theme]) {
                 it(`captures ${page.name} at ${viewport.width}x${viewport.height} in ${theme}`, () => {
                     cy.viewport(viewport.width, viewport.height);
                     blockExternalRequests();
@@ -77,7 +81,6 @@ describe('authentication page visual evidence', () => {
                     cy.visit(page.route, {
                         onBeforeLoad(win) {
                             win.localStorage.setItem('kbo-theme', theme);
-                            win.document.documentElement.classList.add(theme);
                         },
                     });
 
@@ -85,10 +88,11 @@ describe('authentication page visual evidence', () => {
                     for (const uniqueSelector of page.uniqueSelectors ?? []) {
                         cy.get(uniqueSelector).should('have.length', 1);
                     }
-                    cy.get('html').should('have.class', theme);
+                    assertAuthTheme(theme);
                     cy.document().then((doc) => {
                         const win = doc.defaultView!;
                         expect(doc.documentElement.scrollWidth).to.be.at.most(win.innerWidth);
+                        expect(findClippedControls(doc), 'clipped controls').to.deep.equal([]);
                     });
 
                     cy.screenshot(`auth-pages/${page.name}-${viewport.width}x${viewport.height}-${theme}-top`, {
@@ -114,11 +118,8 @@ describe('authentication page visual evidence', () => {
     }
 
     for (const page of pages) {
-        for (const viewport of [
-            { width: 320, height: 844 },
-            { width: 390, height: 844 },
-        ]) {
-            for (const theme of ['light', 'dark'] as const) {
+        for (const viewport of [largeTextViewport]) {
+            for (const theme of [viewport.theme] as Array<'light' | 'dark'>) {
                 it(`captures ${page.name} at ${viewport.width}x${viewport.height} in ${theme} with 32px root text`, () => {
                     cy.viewport(viewport.width, viewport.height);
                     blockExternalRequests();
@@ -126,7 +127,6 @@ describe('authentication page visual evidence', () => {
                     cy.visit(page.route, {
                         onBeforeLoad(win) {
                             win.localStorage.setItem('kbo-theme', theme);
-                            win.document.documentElement.classList.add(theme);
                         },
                     });
 
@@ -140,13 +140,13 @@ describe('authentication page visual evidence', () => {
                     for (const uniqueSelector of page.uniqueSelectors ?? []) {
                         cy.get(uniqueSelector).should('have.length', 1);
                     }
-                    cy.get('html').should('have.class', theme);
+                    assertAuthTheme(theme);
                     cy.document().then((doc) => {
                         const win = doc.defaultView!;
                         expect(doc.documentElement.scrollWidth).to.be.at.most(win.innerWidth);
                         expect(doc.body.scrollWidth).to.be.at.most(win.innerWidth);
 
-                        if (viewport.width === 320) {
+                        {
                             const textControls = page.name === 'login'
                                 ? [
                                     { selector: '[data-testid="login-social-google-label"]', maximumLines: 2 },
@@ -169,19 +169,7 @@ describe('authentication page visual evidence', () => {
                             });
                         }
 
-                        const visibleControls = Array.from(
-                            doc.querySelectorAll('input, button, select, textarea, a[href], [role="button"]'),
-                        ).filter((element) => {
-                            const style = win.getComputedStyle(element);
-                            const rect = element.getBoundingClientRect();
-                            return style.display !== 'none' && style.visibility !== 'hidden' && rect.width > 0;
-                        });
-
-                        visibleControls.forEach((element) => {
-                            const rect = element.getBoundingClientRect();
-                            expect(rect.left, `${element.tagName} left edge`).to.be.at.least(-1);
-                            expect(rect.right, `${element.tagName} right edge`).to.be.at.most(win.innerWidth + 1);
-                        });
+                        expect(findClippedControls(doc), 'clipped controls').to.deep.equal([]);
                     });
 
                     cy.screenshot(`auth-pages/${page.name}-${viewport.width}x${viewport.height}-${theme}-32px-top`, {

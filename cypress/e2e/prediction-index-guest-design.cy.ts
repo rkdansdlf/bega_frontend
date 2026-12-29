@@ -1,7 +1,14 @@
 /// <reference types="cypress" />
 
+import { readabilityFindings, textContrastOn } from '../support/clippedControls';
+
 describe('Prediction index clean-guest day-query states', () => {
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // Only the cells that catch a defect the others miss (docs/design-integrity-escape-analysis.md §25-2).
+    const cells = [
+        { width: 320, font: 16, theme: 'light' }, { width: 320, font: 32, theme: 'dark' },
+        { width: 390, font: 16, theme: 'dark' }, { width: 1280, font: 32, theme: 'light' },
+    ] as const;
+    for (const { width, font, theme } of cells) {
         it(`${width}px / ${font}px / ${theme}`, () => {
             const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
             expect(new URL(origin).hostname).to.equal('127.0.0.1');
@@ -55,13 +62,17 @@ describe('Prediction index clean-guest day-query states', () => {
                     expect(doc.cookie.includes('Authorization=')).to.equal(false);
                     observations.push({ state, path: win.location.pathname, search: win.location.search, text: $el[0].innerText,
                         documentWidth: doc.documentElement.scrollWidth, bodyWidth: doc.body.scrollWidth });
+                    readabilityFindings(doc.querySelector<HTMLElement>('main')!, undefined, '[data-testid="prediction-schedule-date-rail"]').forEach((item) => findings.push(`${state}: ${item}`));
                     if (Math.max(doc.documentElement.scrollWidth, doc.body.scrollWidth) > doc.documentElement.clientWidth + 1) findings.push(`${state}: document overflow`);
                 }); cy.screenshot(`prediction-index-${id}-${state}`, { capture: 'viewport' }); cy.then(persist);
             };
-            const measureError = (state: string) => cy.get(`${error} button`).each(($el) => {
+            const measureError = (state: string) => { cy.get(error).then(($card) => $card.find('h3, p').each((_, el) => {
+                const ratio = textContrastOn(el, $card[0]); observations.push({ state, text: el.textContent, contrast: ratio });
+                if (ratio < 4.5) findings.push(`${state}: "${el.textContent}" contrast ${ratio.toFixed(1)}`);
+            })); cy.get(`${error} button`).each(($el) => {
                 const el = $el[0], r = el.getBoundingClientRect(); observations.push({ state, control: el.textContent?.trim(), width: r.width, height: r.height });
                 if (r.width < 43.99 || r.height < 43.99) findings.push(`${state}: control below44px`);
-            });
+            }); };
             const word = (state: string, getHeading: () => Cypress.Chainable<JQuery<HTMLElement>>, text: string) => getHeading().then(($el) => {
                 const el = $el[0], node = el.firstChild!, start = node.textContent!.indexOf(text); expect(start).to.be.at.least(0);
                 const range = el.ownerDocument.createRange(); range.setStart(node, start); range.setEnd(node, start + text.length);
@@ -69,7 +80,7 @@ describe('Prediction index clean-guest day-query states', () => {
                 observations.push({ state, word: text, lines: rects.length }); if (rects.length !== 1) findings.push(`${state}: ${text} split across ${rects.length} lines`);
             });
             const retry = () => { cy.get('[data-testid="prediction-empty-retry"]').then(($el) => align($el[0])); cy.get('[data-testid="prediction-empty-retry"]').click({ scrollBehavior: false }); };
-            cy.contains('main h3', '데이터 워밍업 중...', { timeout: 20000 }).should('exist'); capture('held-loading', () => cy.contains('main h3', '데이터 워밍업 중...'));
+            cy.contains('main h3', '경기를 불러오는 중...', { timeout: 20000 }).should('exist'); capture('held-loading', () => cy.contains('main h3', '경기를 불러오는 중...'));
             cy.then(() => release()); cy.wait('@day-manual').its('response.statusCode').should('equal', 409);
             cy.get(error).should('contain.text', '야구 데이터 준비가 필요합니다').and('contain.text', '운영자가 데이터를 제공하면 다시 확인할 수 있습니다.');
             capture('manual-data-required', () => cy.get(error)); measureError('manual'); word('manual-title', () => cy.get(`${error} h3`), '필요합니다');

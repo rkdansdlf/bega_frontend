@@ -3,7 +3,7 @@ import { AdminBadge } from './AdminPanelPrimitives';
 import { Button } from '../ui/button';
 import PlainDialog from '../ui/plain-dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import { TEAM_DATA } from '../../constants/teams';
 import { getTimeAgo } from '../../utils/formatters';
 import { AdminMessageSquareIcon, AdminTrashIcon } from './AdminPanelIcons';

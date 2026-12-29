@@ -84,8 +84,8 @@ test('getPredictionManualDataUiState는 수동 야구 데이터 계약의 사용
   assert.ok(state);
   assert.equal(state.code, 'MANUAL_BASEBALL_DATA_REQUIRED');
   assert.match(state.summaryMessage, /임의로 채우지 않습니다/);
-  assert.match(state.scoreboardMessage, /game_inning_scores 또는 game_events 데이터/);
-  assert.match(state.coachMessage, /AI 코치 분석 캐시가 있으면/);
+  assert.match(state.scoreboardMessage, /점수가 입력되면 자동으로 표시됩니다/);
+  assert.match(state.coachMessage, /준비된 AI 코치 분석이 있으면/);
   assert.equal(getPredictionManualDataUiState('SERVER'), null);
 });
 
@@ -235,7 +235,7 @@ test('AdvancedMatchCardSupplementaryRuntime는 주요 기록 결측을 일반 �
   }));
 
   assert.match(html, /경기 주요 기록/);
-  assert.match(html, /game_summary 데이터를 입력하면/);
+  assert.match(html, /운영자가 기록을 입력하면/);
   assert.match(html, /MANUAL_BASEBALL_DATA_REQUIRED/);
   assert.doesNotMatch(html, /표시할 경기 상세 정보가 없습니다/);
 });
@@ -294,6 +294,6 @@ test('AdvancedMatchCardSupplementaryRuntime는 문자중계 manual 상태를 sco
   }));
 
   assert.match(html, /문자중계 데이터 준비가 필요합니다/);
-  assert.match(html, /score\/inning polling은 계속 진행됩니다/);
+  assert.match(html, /점수와 이닝은 계속 업데이트됩니다/);
   assert.match(html, /MANUAL_BASEBALL_DATA_REQUIRED/);
 });

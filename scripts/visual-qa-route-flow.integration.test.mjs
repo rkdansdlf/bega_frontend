@@ -61,19 +61,19 @@ test('route-flow evidence records keep Home registration and its route evidence 
   const byId = new Map(ROUTE_FLOW_EVIDENCE_RECORDS.map((record) => [record.id, record]));
   assert.deepEqual(byId.get('home-content-and-navigation').contractStatuses, ['registered']);
   assert.deepEqual(byId.get('home-content-and-navigation').hostScenarioIds, [
-    'state:src/components/AppRoutes.tsx#AppRoutes:data=single|variant.route=home|variant.theme=light',
-    'state:src/components/AppRoutes.tsx#AppRoutes:data=single|variant.route=home|variant.theme=dark',
+    'state:src/pages/AppRoutes.tsx#AppRoutes:data=single|variant.route=home|variant.theme=light',
+    'state:src/pages/AppRoutes.tsx#AppRoutes:data=single|variant.route=home|variant.theme=dark',
   ]);
   assert.deepEqual(byId.get('mypage-stats-and-ticket-host').contractComponentIds, [
-    'src/components/AppRoutes.tsx#MyPage',
+    'src/pages/AppRoutes.tsx#MyPage',
   ]);
   assert.deepEqual(byId.get('ticket-upload-modal-host').contractComponentIds, [
-    'src/components/MyPageRuntime.tsx#TicketUploadModal',
+    'src/components/mypage/MyPageRuntime.tsx#TicketUploadModal',
   ]);
   assert.deepEqual(byId.get('stadium-guide-route-and-runtime').contractComponentIds, [
-    'src/components/AppRoutes.tsx#StadiumGuide',
-    'src/components/StadiumGuide.tsx#StadiumGuide',
-    'src/components/StadiumGuide.tsx#StadiumGuideRuntime',
+    'src/pages/AppRoutes.tsx#StadiumGuide',
+    'src/components/stadium/StadiumGuide.tsx#StadiumGuide',
+    'src/components/stadium/StadiumGuide.tsx#StadiumGuideRuntime',
   ]);
   for (const record of ROUTE_FLOW_EVIDENCE_RECORDS) {
     assert.ok(record.fixtureIds.length > 0, `${record.id} fixture link`);
@@ -130,7 +130,7 @@ test('route-flow screenshot filenames are unique per browser', () => {
 });
 
 test('product evidence keeps source identifiers and real interaction selectors explicit', () => {
-  assert.equal(PRODUCT_DEFECT_SOURCES.navbar.source, 'src/components/PublicNavbar.tsx');
+  assert.equal(PRODUCT_DEFECT_SOURCES.navbar.source, 'src/components/layout/PublicNavbar.tsx');
   assert.equal(PRODUCT_DEFECT_SOURCES.ticketModal.source, 'src/components/ticket/TicketUploadModal.tsx');
   assert.ok(PRODUCT_DEFECT_SOURCES.navbar.selectors.includes('[data-testid="navbar-dm-icon"]'));
   assert.ok(PRODUCT_DEFECT_SOURCES.navbar.selectors.includes('a[aria-label="BEGA BASEBALL GUIDE 홈"]'));
@@ -268,7 +268,7 @@ test('home route flags visible navbar children outside their capsule', () => {
 });
 
 test('home evidence names the actual source and stable interaction selectors', () => {
-  assert.equal(HOME_FLOW_SOURCE.source, 'src/components/HomeRuntime.tsx');
+  assert.equal(HOME_FLOW_SOURCE.source, 'src/components/home/HomeRuntime.tsx');
   assert.equal(HOME_FLOW_SOURCE.symbol, 'HomeRuntime');
   assert.equal(HOME_FLOW_SOURCE.route, '/home');
   assert.equal(HOME_FLOW_SOURCE.selectors.priorityPanel, '[data-testid="home-match-priority-panel"]');
@@ -276,7 +276,7 @@ test('home evidence names the actual source and stable interaction selectors', (
 });
 
 test('MyPage evidence names the runtime source and requires each child flow', () => {
-  assert.equal(MY_PAGE_FLOW_SOURCE.source, 'src/components/MyPageRuntime.tsx');
+  assert.equal(MY_PAGE_FLOW_SOURCE.source, 'src/components/mypage/MyPageRuntime.tsx');
   assert.equal(MY_PAGE_FLOW_SOURCE.symbol, 'MyPageRuntime');
   assert.equal(MY_PAGE_FLOW_SOURCE.route, '/mypage');
   assert.ok(MY_PAGE_ASSERTION_IDS.includes('mypage-ticket-escape-missing'));

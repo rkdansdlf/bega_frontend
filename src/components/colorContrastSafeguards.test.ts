@@ -70,26 +70,26 @@ test('production sample and status labels use the reviewed accessible colors', a
     daejeonSeatMap,
     sajikSeatMap,
   ] = await Promise.all([
-    loadSource('./Landing.css'),
-    loadSource('./CheerCardInteractionsRuntime.tsx'),
-    loadSource('./CheerDetailActionBarRuntime.tsx'),
-    loadSource('./CheerDetailArticleRuntime.tsx'),
-    loadSource('./CheerCard.tsx'),
-    loadSource('./RepostModal.tsx'),
+    loadSource('./landing/Landing.css'),
+    loadSource('./cheer/CheerCardInteractionsRuntime.tsx'),
+    loadSource('./cheer/CheerDetailActionBarRuntime.tsx'),
+    loadSource('./cheer/CheerDetailArticleRuntime.tsx'),
+    loadSource('./cheer/CheerCard.tsx'),
+    loadSource('./common/RepostModal.tsx'),
     loadSource('./prediction/PredictionStatsPanel.tsx'),
-    loadSource('./MateDetailActionSection.tsx'),
-    loadSource('./MateDetailContentRuntime.tsx'),
-    loadSource('./StadiumGuideRuntime.tsx'),
-    loadSource('./StadiumGuidePlacesRuntime.tsx'),
-    loadSource('./MateManageApplicationsRuntime.tsx'),
-    loadSource('./MateManageContentRuntime.tsx'),
+    loadSource('./mate/MateDetailActionSection.tsx'),
+    loadSource('./mate/MateDetailContentRuntime.tsx'),
+    loadSource('./stadium/StadiumGuideRuntime.tsx'),
+    loadSource('./stadium/StadiumGuidePlacesRuntime.tsx'),
+    loadSource('./mate/MateManageApplicationsRuntime.tsx'),
+    loadSource('./mate/MateManageContentRuntime.tsx'),
     loadSource('./profile/BlockButton.tsx'),
     loadSource('./profile/FollowButton.tsx'),
-    loadSource('./PublicNavbarMenuPanel.tsx'),
-    loadSource('./PublicNavbarDesktopAuthControls.tsx'),
-    loadSource('./Navbar.tsx'),
-    loadSource('./daejeon/DaejeonSeatMapSvg.tsx'),
-    loadSource('./sajik/SajikSeatMapSvg.tsx'),
+    loadSource('./layout/PublicNavbarMenuPanel.tsx'),
+    loadSource('./layout/PublicNavbarDesktopAuthControls.tsx'),
+    loadSource('./layout/Navbar.tsx'),
+    loadSource('./stadiums/daejeon/DaejeonSeatMapSvg.tsx'),
+    loadSource('./stadiums/sajik/SajikSeatMapSvg.tsx'),
   ]);
 
   assert.match(landingCss, /\.landing-ticker-status-live\s*\{\s*color:\s*#fca5a5;/);
@@ -123,7 +123,7 @@ test('production sample and status labels use the reviewed accessible colors', a
     assert.match(source, /text-red-700[^\n]*dark:text-red-200/);
   }
 
-  assert.match(cheerDetailArticle, /bg-orange-50[^\n]*text-orange-700[^\n]*dark:[^\n]*text-orange-300/);
+  assert.match(cheerDetailArticle, /bg-card[^\n]*text-orange-700[^\n]*dark:text-orange-300/);
   assert.match(predictionStats, /text-orange-700 dark:text-orange-400/);
   assert.doesNotMatch(predictionStats, /text-orange-500\/70/);
   assert.match(mateDetailActions, /border-orange-600 text-orange-700[^']*dark:border-orange-400\/70 dark:text-orange-300/);

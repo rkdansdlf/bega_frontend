@@ -17,7 +17,7 @@ import { getApiErrorMessage } from '../../utils/errorUtils';
 import { useAuthAccessActions } from '../../store/authStore';
 import { PRIVATE_QUERY_KEYS } from '../../utils/privateQueryKeys';
 import { useViewerQueryScope } from '../../hooks/useViewerQueryScope';
-import VerificationRequiredDialog from '../VerificationRequiredDialog';
+import VerificationRequiredDialog from '../common/VerificationRequiredDialog';
 import { Button } from '../ui/button';
 import MyPageSeasonEmptyState from './MyPageSeasonEmptyState';
 import AccountSettingsReadError from './AccountSettingsReadError';
@@ -34,7 +34,6 @@ export interface AccountSettingsSecurityRuntimeVisualQaStateOverride {
   deviceSessions?: DeviceSessionItem[];
   isSessionLoading?: boolean;
   isSessionError?: boolean;
-  sessionErrorMessage?: string;
   trustedDevices?: TrustedDeviceItem[];
   isTrustedDevicesLoading?: boolean;
   isDeleteSessionPending?: boolean;
@@ -107,9 +106,6 @@ export default function AccountSettingsSecurityRuntime({
   const deviceSessions = visualQaStateOverride?.deviceSessions ?? deviceSessionsQuery.data ?? [];
   const isSessionLoading = visualQaStateOverride?.isSessionLoading ?? deviceSessionsQuery.isLoading;
   const isSessionError = visualQaStateOverride?.isSessionError ?? deviceSessionsQuery.isError;
-  const sessionError = visualQaStateOverride?.sessionErrorMessage
-    ? new Error(visualQaStateOverride.sessionErrorMessage)
-    : deviceSessionsQuery.error;
   const refetchDeviceSessions = deviceSessionsQuery.refetch;
   const hasSessionData = visualQaStateOverride === undefined ? deviceSessionsQuery.data !== undefined : deviceSessions.length > 0;
 
@@ -309,7 +305,6 @@ export default function AccountSettingsSecurityRuntime({
       <section className="mypage-account-sessions mb-8">
         <h3 className="mb-4 text-body font-semibold text-muted-foreground">현재 기기</h3>
         {isSessionError && <AccountSettingsReadError source="sessions" title="기기 정보를 불러오지 못했습니다."
-          description={<>다시 시도해 주세요.{sessionError instanceof Error ? ` (${sessionError.message})` : ''}</>}
           isRetrying={deviceSessionsQuery.isFetching} onRetry={visualQaStateOverride === undefined ? refetchDeviceSessions : undefined} />}
         {isSessionLoading ? (
           <p className="text-body text-muted-foreground">기기 정보를 불러오는 중입니다.</p>
@@ -353,7 +348,7 @@ export default function AccountSettingsSecurityRuntime({
                           </span>
                         ) : null}
                       </div>
-                      <p className="mt-1 truncate text-body text-muted-foreground">
+                      <p className="mt-1 text-body text-muted-foreground">
                         {[session.browser || '브라우저', session.os || 'OS'].filter(Boolean).join(' · ')}
                       </p>
 
@@ -395,7 +390,7 @@ export default function AccountSettingsSecurityRuntime({
                 disabled={visualQaStateOverride?.isDeleteOtherSessionsPending ?? deleteOtherSessionsMutation.isPending}
                 onClick={handleDeleteOtherSessions}
               >
-                {deleteOtherSessionsMutation.isPending ? '세션 정리 중...' : '다른 기기에서 로그아웃'}
+                {deleteOtherSessionsMutation.isPending ? '로그아웃 중...' : '다른 기기에서 로그아웃'}
               </Button>
             )}
           </div>
@@ -457,7 +452,7 @@ export default function AccountSettingsSecurityRuntime({
       </section>
 
       <section className="border-t border-border pt-6">
-        <div className="rounded-xl border border-border bg-gradient-to-br from-muted/80 via-card to-card p-5">
+        <div className="mypage-account-advanced-card rounded-xl border border-border bg-muted/40 p-5">
           <div className="mypage-account-advanced-layout flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="mypage-account-advanced-copy flex flex-col items-center text-center sm:items-start sm:text-left">
               <div className="space-y-1.5">

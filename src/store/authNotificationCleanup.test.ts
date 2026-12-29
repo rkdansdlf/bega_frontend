@@ -20,8 +20,8 @@ const { useNotificationStore } = await import('./notificationStore');
 const { useMateRecentSearchStore } = await import('./mateRecentSearchStore');
 const { useCheerRecentSearchStore } = await import('./cheerRecentSearchStore');
 const { getViewerQueryScope, isViewerQueryScopeCurrent } = await import('../utils/viewerQueryScope');
-const { completeNotificationRead } = await import('../components/notificationClickSession');
-const { runNotificationSessionAction } = await import('../components/notificationSessionAction');
+const { completeNotificationRead } = await import('../components/mypage/notificationClickSession');
+const { runNotificationSessionAction } = await import('../components/mypage/notificationSessionAction');
 
 const notification = (id: number): NotificationData => ({
   id,

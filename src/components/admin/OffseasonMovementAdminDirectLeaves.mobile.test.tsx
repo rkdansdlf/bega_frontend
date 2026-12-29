@@ -4,8 +4,8 @@ import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { chromium } from 'playwright';
 import { createServer, type Plugin } from 'vite';
-import { createViteCacheDir } from '../viteTestCacheDir';
-import { newScaledPage, scaledTimeout } from '../browserTestTimeouts';
+import { createViteCacheDir } from '../common/viteTestCacheDir';
+import { newScaledPage, scaledTimeout } from '../common/browserTestTimeouts';
 
 const resultsSource = readFileSync(new URL('./OffseasonMovementAdminResultsRuntime.tsx', import.meta.url), 'utf8');
 const dialogsSource = readFileSync(new URL('./OffseasonMovementAdminDialogs.tsx', import.meta.url), 'utf8');

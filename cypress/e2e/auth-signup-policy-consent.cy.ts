@@ -74,6 +74,6 @@ describe('SignUp policy consent payload', () => {
 
     cy.wait('@requiredPolicies');
     cy.wait('@signup');
-    cy.contains('회원가입 성공!').should('be.visible');
+    cy.contains('회원가입이 완료되었습니다.').should('be.visible');
   });
 });

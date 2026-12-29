@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { buildSeatViewSectionQueries, dedupeSeatViewPhotos } from '../components/SeatViewGallery';
+import { buildSeatViewSectionQueries, dedupeSeatViewPhotos } from '../components/diary/SeatViewGallery';
 import {
   JAMSIL_BLOCKS,
   JAMSIL_CATEGORIES,
@@ -355,8 +355,8 @@ test('SeatViewGallery alias helper는 조회 순서와 사진 중복 제거를 �
 
 test('잠실 일반 좌석도 UI에는 햇빛/날씨 레이어 잔여 코드가 없다', () => {
   const files = [
-    '../components/jamsil/JamsilSeatMap.tsx',
-    '../components/jamsil/JamsilSeatMapSvg.tsx',
+    '../components/stadiums/jamsil/JamsilSeatMap.tsx',
+    '../components/stadiums/jamsil/JamsilSeatMapSvg.tsx',
     '../components/stadiumSeatMap/SeatViewDirectUploadModal.tsx',
     '../components/stadiumSeatMap/SeatMapDetailPanel.tsx',
     '../components/stadiumSeatMap/SeatMapBottomSheet.tsx',

@@ -18,7 +18,7 @@ import { FRANCHISE_TEAM_IDS, TEAM_DATA } from '../../constants/teams';
 import { cn } from '../../lib/utils';
 import { formatDate } from '../../utils/formatters';
 import { AdminBadge } from './AdminPanelPrimitives';
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import { Button } from '../ui/button';
 import { Input } from '../ui/input';
 import PlainDialog from '../ui/plain-dialog';

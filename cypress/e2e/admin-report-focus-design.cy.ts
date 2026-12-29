@@ -4,8 +4,10 @@ import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 
 // Read-only report detail: Tab and Escape only; never activate a management action.
 describe('Report detail synthetic forward-Tab and return focus', () => {
-    for (const role of ['ROLE_ADMIN', 'ROLE_SUPER_ADMIN'] as const) {
-        for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // Four of the original 24 cells: 390px and the second theme caught nothing these miss, and no measured
+    // component reads the viewer's role (docs §14-3).
+    for (const role of ['ROLE_ADMIN'] as const) {
+        for (const width of [320, 1280]) for (const font of [16, 32]) for (const theme of ([(width === 320) === (font === 16) ? 'light' : 'dark']) as Array<'light' | 'dark'>) {
             it(`${role} / ${width}px / ${font}px / ${theme}`, () => {
                 const id = `${role}-${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
                 expect(new URL(origin).hostname).to.equal('127.0.0.1');
@@ -103,8 +105,8 @@ describe('Report detail synthetic forward-Tab and return focus', () => {
                         'drawer translation has settled').to.equal(true);
                 });
                 const focusables = 'button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), a[href]';
-                cy.get(drawer).find(focusables).should('have.length', 10);
-                const expected = ['close', 'admin-report-admin-memo', 'admin-report-appeal-review', 'admin-report-appeal-accept',
+                cy.get(drawer).find(focusables).should('have.length', 11);
+                const expected = ['close', 'admin-report-ai-triage-run', 'admin-report-admin-memo', 'admin-report-appeal-review', 'admin-report-appeal-accept',
                     'admin-report-appeal-reject', 'admin-report-action-take-down', 'admin-report-action-dismiss',
                     'admin-report-action-restore', 'admin-report-action-require-modification', 'admin-report-action-warning'];
                 let controlArrivals = 0;
@@ -170,7 +172,7 @@ describe('Report detail synthetic forward-Tab and return focus', () => {
                     expect(mutations).to.deep.equal([]); expect(unexpectedReads).to.deep.equal([]);
                     expect(usersReplies).to.equal(1); expect(reportReplies).to.equal(1); expect(detailReplies).to.equal(1);
                     expect(observations).to.have.length(15);
-                    if (controlArrivals < 11) findings.push('insufficient control arrivals to prove a complete forward cycle');
+                    if (controlArrivals < 12) findings.push('insufficient control arrivals to prove a complete forward cycle');
                     finished = true;
                 }); cy.then(persist);
                 cy.then(() => expect(findings, 'Report detail forward-Tab design findings').to.deep.equal([]));

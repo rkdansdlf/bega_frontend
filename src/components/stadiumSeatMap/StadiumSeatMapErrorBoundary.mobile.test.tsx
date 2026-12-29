@@ -6,12 +6,12 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { chromium, type Browser } from 'playwright';
 import { createServer, type Plugin, type ViteDevServer } from 'vite';
-import { newScaledPage } from '../browserTestTimeouts';
+import { newScaledPage } from '../common/browserTestTimeouts';
 
 const pagePath = '/__stadium-seatmap-error-boundary-test.html';
 const entryPath = '/__stadium-seatmap-error-boundary-test.tsx';
 const moduleId = '\0virtual:stadium-seatmap-error-boundary-test';
-const componentSourcePath = 'src/components/StadiumSeatMapStates.tsx';
+const componentSourcePath = 'src/components/stadium/StadiumSeatMapStates.tsx';
 
 const createBoundaryPlugin = (mutate: boolean): Plugin => ({
   name: 'stadium-seatmap-error-boundary-actual-browser-test',
@@ -48,7 +48,7 @@ const createBoundaryPlugin = (mutate: boolean): Plugin => ({
       import {
         StadiumSeatMapErrorBoundary,
         StadiumSeatMapErrorFallback,
-      } from '/src/components/StadiumSeatMapStates.tsx';
+      } from '/src/components/stadium/StadiumSeatMapStates.tsx';
       import '/src/index.css';
 
       const query = new URLSearchParams(window.location.search);
@@ -270,7 +270,7 @@ test('StadiumSeatMapErrorBoundary browser test is wired exactly once into the vi
 });
 
 test('StadiumSeatMapErrorBoundary evidence source is content-addressable', async () => {
-  const source = await readFile(new URL('../StadiumSeatMapStates.tsx', import.meta.url));
+  const source = await readFile(new URL('../stadium/StadiumSeatMapStates.tsx', import.meta.url));
   const sourceHash = createHash('sha256').update(source).digest('hex');
   assert.equal(sourceHash.length, 64);
 });

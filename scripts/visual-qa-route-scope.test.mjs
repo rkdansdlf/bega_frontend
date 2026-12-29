@@ -95,7 +95,7 @@ test('exact internal exclusions cannot swallow a newly added adjacent route', ()
 });
 
 test('current AppRoutes declarations all have a representative or exact documented exclusion', async () => {
-  const source = await readFile(new URL('../src/components/AppRoutes.tsx', import.meta.url), 'utf8');
+  const source = await readFile(new URL('../src/pages/AppRoutes.tsx', import.meta.url), 'utf8');
   const report = buildRouteScopeReport({ declarations: extractRouteDeclarations(source) });
   assert.deepEqual(report.missingPatterns, []);
   assert.deepEqual(report.unmatchedSamples, []);

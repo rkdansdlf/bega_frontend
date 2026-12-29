@@ -14,7 +14,7 @@ import BadgeShowcase from './BadgeShowcase';
 import {
   MyPageBarChartIcon,
   MyPageMapPinIcon,
-  MyPageSparklesIcon,
+  MyPageEditIcon,
 } from './MyPageFlowIcons';
 import MyPageSeasonEmptyState from './MyPageSeasonEmptyState';
 
@@ -481,7 +481,7 @@ export default function DiaryStatistics({
           {activeEmojiStats.length === 0 ? (
             <MyPageSeasonEmptyState
               className="is-compact"
-              icon={<MyPageSparklesIcon />}
+              icon={<MyPageEditIcon />}
               title="기분 분석 데이터가 아직 없습니다"
               description="일지에 기분을 남기면 시즌 감정 흐름이 표시돼요."
             />

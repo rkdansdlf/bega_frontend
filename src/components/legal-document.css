@@ -1,6 +1,0 @@
-@media (max-width: 639px) {
-  .legal-document-content ul,
-  .legal-document-content ol {
-    padding-left: var(--space-24);
-  }
-}

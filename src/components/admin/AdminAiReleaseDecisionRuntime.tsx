@@ -1,4 +1,4 @@
-import { type FocusEvent, type ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
+import { type FocusEvent, type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   draftReleaseDecision,
   evaluateReleaseDecisionDraft,
@@ -239,29 +239,16 @@ export default function AdminAiReleaseDecisionRuntime({
     }
   }, []);
 
+  // Read each catalog once per mount. An empty list is a normal answer and an error keeps its own
+  // refresh button; repeating the read whenever a list is empty loops without a pause.
+  const hasRequestedCatalogsRef = useRef(false);
   useEffect(() => {
-    if (visualQaStateOverride) return;
-    if (releasePresets.length === 0 && !releasePresetsLoading) {
-      void loadReleasePresets();
-    }
-    if (releaseEvalCases.length === 0 && !releaseEvalCasesLoading) {
-      void loadReleaseEvalCases();
-    }
-    if (releaseArtifacts.length === 0 && !releaseArtifactsLoading) {
-      void loadReleaseArtifacts();
-    }
-  }, [
-    loadReleaseArtifacts,
-    loadReleaseEvalCases,
-    loadReleasePresets,
-    visualQaStateOverride,
-    releaseArtifacts.length,
-    releaseArtifactsLoading,
-    releaseEvalCases.length,
-    releaseEvalCasesLoading,
-    releasePresets.length,
-    releasePresetsLoading,
-  ]);
+    if (visualQaStateOverride || hasRequestedCatalogsRef.current) return;
+    hasRequestedCatalogsRef.current = true;
+    void loadReleasePresets();
+    void loadReleaseEvalCases();
+    void loadReleaseArtifacts();
+  }, [loadReleaseArtifacts, loadReleaseEvalCases, loadReleasePresets, visualQaStateOverride]);
 
   useEffect(() => {
     if (releaseScenarioEvalCases.length === 0) {
@@ -685,10 +672,10 @@ export default function AdminAiReleaseDecisionRuntime({
                 {!releaseSelectedCaseId && (
                   <option value="">
                     {releaseEvalCasesLoading
-                      ? '평가 케이스 로딩 중...'
+                      ? '로딩 중'
                       : releaseScenarioEvalCases.length === 0
-                        ? '시나리오용 케이스 없음'
-                        : '평가 케이스 선택'}
+                        ? '없음'
+                        : '선택'}
                   </option>
                 )}
                 {releaseScenarioEvalCases.map((item) => (

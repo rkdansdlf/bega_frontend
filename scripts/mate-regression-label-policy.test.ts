@@ -30,7 +30,7 @@ test('extractLabelGlobs reads only the full mate regression glob list', () => {
 
 test('loadFullMateRegressionGlobs reads the repository labeler config', () => {
   const globs = loadFullMateRegressionGlobs();
-  assert.ok(globs.includes('src/components/Mate*.tsx'));
+  assert.ok(globs.includes('src/components/mate/*.tsx'));
   assert.ok(globs.includes('src/store/mate*.ts'));
   assert.equal(globs.includes('src/store/authStore.ts'), false);
 });
@@ -39,7 +39,7 @@ test('shouldApplyFullMateRegressionLabel matches mate-critical files only', () =
   const globs = loadFullMateRegressionGlobs();
 
   assert.equal(
-    shouldApplyFullMateRegressionLabel(['src/components/MateDetail.tsx'], globs),
+    shouldApplyFullMateRegressionLabel(['src/components/mate/MateDetail.tsx'], globs),
     true,
   );
   assert.equal(
@@ -72,7 +72,7 @@ test('mate-regression-label-check accepts changed files from --file', () => {
   try {
     writeFileSync(changedFilesPath, [
       'README.md',
-      'src/components/MateDetailRuntime.tsx',
+      'src/components/mate/MateDetailRuntime.tsx',
     ].join('\n'));
 
     const result = spawnSync(process.execPath, [
@@ -88,7 +88,7 @@ test('mate-regression-label-check accepts changed files from --file', () => {
     assert.equal(result.status, 0);
     const payload = JSON.parse(result.stdout);
     assert.equal(payload.shouldApply, true);
-    assert.deepEqual(payload.matches, ['src/components/MateDetailRuntime.tsx']);
+    assert.deepEqual(payload.matches, ['src/components/mate/MateDetailRuntime.tsx']);
   } finally {
     rmSync(tempDir, { recursive: true, force: true });
   }

@@ -12,7 +12,7 @@ const HomeSecondaryPanels = lazy(() => import('./HomeSecondaryPanels'));
 const HOME_DASHBOARD_TEAM_COUNT = 10;
 const HOME_DASHBOARD_MOBILE_CARD_HEIGHT_CLASS = 'min-h-[238px]';
 const HOME_DASHBOARD_DESKTOP_CARD_HEIGHT_CLASS = 'lg:h-[650px]';
-const HOME_DASHBOARD_RANKING_ROW_CLASS = 'xl:h-[65px] xl:min-h-[65px]';
+const HOME_DASHBOARD_RANKING_ROW_CLASS = 'xl:min-h-[65px]';
 const HOME_DASHBOARD_CARD_HEIGHT_CLASS = `${HOME_DASHBOARD_MOBILE_CARD_HEIGHT_CLASS} ${HOME_DASHBOARD_DESKTOP_CARD_HEIGHT_CLASS}`;
 const TEAM_RANKING_CARD_HEIGHT_CLASS = `min-h-[320px] ${HOME_DASHBOARD_DESKTOP_CARD_HEIGHT_CLASS}`;
 
@@ -150,11 +150,11 @@ export default function HomeSecondaryPanelsContainer({
   const featuredMatesError = widgetsFailedWithoutData ? '직관 메이트 목록을 불러오지 못했습니다.' : null;
   const rankingSourceMessage = rankingSnapshot?.rankingSourceMessage ?? '';
   const rankingDataVisibilityMessage = displayableRankings.length === 0 && (rankingSnapshot?.rankings.length ?? 0) > 0
-    ? '순위 데이터에서 정규 팀이 아닌 항목이 감지되어 표시 가능한 팀 순위가 없습니다.'
-    : (rankingSourceMessage || '현재 시즌의 팀 순위 집계 데이터가 없습니다.');
+    ? '지금은 표시할 수 있는 팀 순위가 없습니다.'
+    : (rankingSourceMessage || '이번 시즌 팀 순위가 아직 없습니다.');
   const rankingStatusHintMessage = rankingSnapshot?.isOffSeason
-    ? '현재는 비시즌이므로 이전 시즌 순위를 표시하고 있습니다.'
-    : '현재 시즌이 시작된 상태입니다. 시즌 순위는 경기 결과 집계 후 표시됩니다.';
+    ? '비시즌이라 지난 시즌 순위를 보여드립니다.'
+    : '시즌 순위는 경기 결과가 집계되면 표시됩니다.';
 
   const handleRetryWidgets = () => {
     if (visualQaStateOverride !== undefined) {

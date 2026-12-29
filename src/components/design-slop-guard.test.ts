@@ -10,53 +10,53 @@ const componentsRoot = path.dirname(fileURLToPath(import.meta.url));
 const focusFiles = [
   'home/HomeMatchPanel.tsx',
   'home/HomeScheduledMatchPanel.tsx',
-  'HomeRuntime.tsx',
+  'home/HomeRuntime.tsx',
   'prediction/PredictionRuntime.tsx',
   'prediction/PredictionRankingTab.tsx',
   'prediction/PredictionStatsPanel.tsx',
-  'Mate.tsx',
-  'MatePage.tsx',
-  'MateListControlsRuntime.tsx',
-  'MateCheckInStatusRuntime.tsx',
-  'MateCheckInOverviewRuntime.tsx',
-  'MateChatViewRuntime.tsx',
-  'MateManageOverviewRuntime.tsx',
+  'mate/Mate.tsx',
+  '../pages/MatePage.tsx',
+  'mate/MateListControlsRuntime.tsx',
+  'mate/MateCheckInStatusRuntime.tsx',
+  'mate/MateCheckInOverviewRuntime.tsx',
+  'mate/MateChatViewRuntime.tsx',
+  'mate/MateManageOverviewRuntime.tsx',
 ] as const;
 
 const authFlowFiles = [
   'ui/auth-primitives.tsx',
   'auth/AuthLayout.tsx',
   'auth/auth-layout.css',
-  'Login.tsx',
-  'SignUp.tsx',
-  'PasswordReset.tsx',
-  'PasswordResetConfirm.tsx',
-  'AccountDeletionRecovery.tsx',
+  'auth/Login.tsx',
+  'auth/SignUp.tsx',
+  'auth/PasswordReset.tsx',
+  'auth/PasswordResetConfirm.tsx',
+  'auth/AccountDeletionRecovery.tsx',
 ] as const;
 
 const landingHeaderFiles = [
-  'Landing.tsx',
-  'Landing.css',
+  'landing/Landing.tsx',
+  'landing/Landing.css',
 ] as const;
 
 const threeCardRhythmFiles = [
-  'Landing.tsx',
-  'OffSeasonHomePrimaryRuntime.tsx',
-  'OffSeasonHomeHighlightsRuntime.tsx',
-  'AdminPageDataRuntime.tsx',
+  'landing/Landing.tsx',
+  'offseason/OffSeasonHomePrimaryRuntime.tsx',
+  'offseason/OffSeasonHomeHighlightsRuntime.tsx',
+  'admin/AdminPageDataRuntime.tsx',
 ] as const;
 
 const summaryLayoutFiles = [
   'prediction/PredictionStatsPanel.tsx',
-  'MateCheckInStatusRuntime.tsx',
-  'MateCheckInOverviewRuntime.tsx',
-  'MateChatViewRuntime.tsx',
-  'MateManageOverviewRuntime.tsx',
+  'mate/MateCheckInStatusRuntime.tsx',
+  'mate/MateCheckInOverviewRuntime.tsx',
+  'mate/MateChatViewRuntime.tsx',
+  'mate/MateManageOverviewRuntime.tsx',
 ] as const;
 
 const adminVisualDebtFiles = [
-  'AdminPageRuntimeContent.tsx',
-  'AdminPageDataRuntime.tsx',
+  'admin/AdminPageRuntimeContent.tsx',
+  'admin/AdminPageDataRuntime.tsx',
   'admin/AdminAiReleaseDecisionRuntime.tsx',
   'admin/AdminCoachAutoBriefOpsPanel.tsx',
   'admin/AdminDeletePlaceDialogContent.tsx',
@@ -77,19 +77,19 @@ const adminVisualDebtFiles = [
 ] as const;
 
 const navGlassChromeFiles = [
-  'Navbar.tsx',
-  'PublicNavbar.tsx',
+  'layout/Navbar.tsx',
+  'layout/PublicNavbar.tsx',
 ] as const;
 
 const solidChromeFiles = [
   'auth/auth-layout.css',
-  'LoadingSpinner.tsx',
-  'Landing.css',
+  'common/LoadingSpinner.tsx',
+  'landing/Landing.css',
 ] as const;
 
 const placeholderCopyFiles = [
-  'SignUp.tsx',
-  'ReportModal.tsx',
+  'auth/SignUp.tsx',
+  'common/ReportModal.tsx',
   'admin/OffseasonMovementAdminDialogs.tsx',
   'admin/AdminGameStatusRepairPanel.tsx',
   'admin/AdminPlaceDialogContent.tsx',
@@ -100,17 +100,17 @@ const typographyHierarchyLockFiles = [
   'admin/OffseasonMovementAdminPanelContent.tsx',
   'admin/OffseasonMovementAdminResultsRuntime.tsx',
   'admin/AdminGameStatusRepairPanel.tsx',
-  'MateManageApplicationsRuntime.tsx',
-  'MateManageContentRuntime.tsx',
-  'MateApply.tsx',
-  'MateCheckIn.tsx',
-  'MateCheckInActionRuntime.tsx',
+  'mate/MateManageApplicationsRuntime.tsx',
+  'mate/MateManageContentRuntime.tsx',
+  'mate/MateApply.tsx',
+  'mate/MateCheckIn.tsx',
+  'mate/MateCheckInActionRuntime.tsx',
 ] as const;
 
 const adminMotionLockFiles = [
-  'AdminPage.tsx',
-  'AdminPageRuntimeContent.tsx',
-  'AdminPageDataRuntime.tsx',
+  '../pages/AdminPage.tsx',
+  'admin/AdminPageRuntimeContent.tsx',
+  'admin/AdminPageDataRuntime.tsx',
   'admin/StatCard.tsx',
   'admin/OffseasonMovementAdminResultsRuntime.tsx',
   'admin/PostsAdminPanel.tsx',
@@ -120,25 +120,25 @@ const adminMotionLockFiles = [
 ] as const;
 
 const consistencyLockFiles = [
-  'AdminPage.tsx',
-  'AdminPageRuntimeContent.tsx',
-  'AdminPageDataRuntime.tsx',
+  '../pages/AdminPage.tsx',
+  'admin/AdminPageRuntimeContent.tsx',
+  'admin/AdminPageDataRuntime.tsx',
   'admin/StatCard.tsx',
   '../utils/mateFlowUi.ts',
-  'MateApply.tsx',
-  'MateManageApplicationsRuntime.tsx',
-  'MateManageContentRuntime.tsx',
-  'MateCheckIn.tsx',
+  'mate/MateApply.tsx',
+  'mate/MateManageApplicationsRuntime.tsx',
+  'mate/MateManageContentRuntime.tsx',
+  'mate/MateCheckIn.tsx',
 ] as const;
 
 const inlineSvgAllowedFiles = new Set([
-  'Login.tsx',
-  'CoachBriefingContentCardRuntime.tsx',
-  'StadiumGuideRuntimeSeatMaps.gwangju.ts',
+  'auth/Login.tsx',
+  'chatbot/CoachBriefingContentCardRuntime.tsx',
+  'stadium/StadiumGuideRuntimeSeatMaps.gwangju.ts',
   'design-slop-guard.test.ts',
-  'ImageLightbox.mobile.test.tsx',
+  'common/ImageLightbox.mobile.test.tsx',
   'admin/ClientErrorTrendChart.mobile.test.tsx',
-  'AdminIcons.tsx',
+  'admin/AdminIcons.tsx',
   'admin/ClientErrorTrendChart.tsx',
   'admin/AdminDetailIcons.tsx',
   'admin/AdminPanelIcons.tsx',
@@ -183,33 +183,33 @@ const inlineSvgAllowedFiles = new Set([
   'prediction/PredictionShellIcons.tsx',
   'profile/UserProfileIcons.tsx',
   'ranking/RankingPredictionIcons.tsx',
-  'daejeon/DaejeonSeatMapSvg.tsx',
-  'daegu/DaeguSeatMapSvg.tsx',
-  'gocheok/GocheokFacilityGuide.tsx',
-  'gocheok/GocheokSeatMapSvg.tsx',
-  'gwangju/GwangjuSeatMapEditor.tsx',
-  'gwangju/GwangjuSeatMapSvg.tsx',
-  'incheon/IncheonSeatMapSvg.tsx',
-  'jamsil/JamsilBaseballField.tsx',
-  'jamsil/JamsilSeatMapSvg.tsx',
-  'jamsil/JamsilSunOverlay.tsx',
+  'stadiums/daejeon/DaejeonSeatMapSvg.tsx',
+  'stadiums/daegu/DaeguSeatMapSvg.tsx',
+  'stadiums/gocheok/GocheokFacilityGuide.tsx',
+  'stadiums/gocheok/GocheokSeatMapSvg.tsx',
+  'stadiums/gwangju/GwangjuSeatMapEditor.tsx',
+  'stadiums/gwangju/GwangjuSeatMapSvg.tsx',
+  'stadiums/incheon/IncheonSeatMapSvg.tsx',
+  'stadiums/jamsil/JamsilBaseballField.tsx',
+  'stadiums/jamsil/JamsilSeatMapSvg.tsx',
+  'stadiums/jamsil/JamsilSunOverlay.tsx',
   'mypage/AccountSettingsSection.tsx',
   'prediction/PredictionMatchPreviewTab.tsx',
   'prediction/PredictionMatchTabEmptyState.tsx',
   'prediction/PredictionStatsPanel.tsx',
-  'sajik/SajikSeatMap.test.ts',
-  'sajik/SajikSeatMapEditor.tsx',
-  'sajik/SajikSeatMapSvg.tsx',
-  'suwon/SuwonSeatMapSvg.tsx',
-  'changwon/ChangwonSeatMapSvg.tsx',
+  'stadiums/sajik/SajikSeatMap.test.ts',
+  'stadiums/sajik/SajikSeatMapEditor.tsx',
+  'stadiums/sajik/SajikSeatMapSvg.tsx',
+  'stadiums/suwon/SuwonSeatMapSvg.tsx',
+  'stadiums/changwon/ChangwonSeatMapSvg.tsx',
   'DaejeonStadiumUxAuditContract.test.ts',
-  'ImageLightbox.mobile.test.tsx',
+  'common/ImageLightbox.mobile.test.tsx',
   'admin/ClientErrorTrendChart.mobile.test.tsx',
   'visual-qa/ImageLightboxHarness.tsx',
   // 휴지통 SVG 를 앱 아이콘(createAppIcon→_AppIcon 공유 청크)으로 바꾸면 Navbar/CheerBookmarks 매니페스트가
   // bundle-guard 의 forbidden manifest dependency 에 걸린다. 의도적으로 인라인 SVG 를 유지한다.
   'common/SwipeToRevealRow.tsx',
-  'StadiumGuideRuntimeSeatMaps.test.ts',
+  'stadium/StadiumGuideRuntimeSeatMaps.test.ts',
 ]);
 
 function readComponent(relativePath: string) {

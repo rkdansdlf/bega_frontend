@@ -2,8 +2,8 @@
 
 // Synthetic confirmation responses only; no request is forwarded to an auth backend.
 describe('OAuth email Enter Chrome blocked-request diagnostic', () => {
-  for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
-    if (Cypress.expose('keyboardSmoke') === true && !(width === 320 && font === 16 && theme === 'light')) continue;
+  for (const width of [320, 1280]) for (const font of [width === 1280 ? 16 : 32]) for (const theme of [width === 320 ? 'dark' : 'light'] as Array<'light' | 'dark'>) {
+    if (Cypress.expose('keyboardSmoke') === true && width !== 320) continue;
     it(`${width} / ${font} / ${theme}`, () => {
       const origin = new URL(String(Cypress.config('baseUrl'))).origin;
       expect(new URL(origin).hostname).to.equal('127.0.0.1');
@@ -74,6 +74,7 @@ describe('OAuth email Enter Chrome blocked-request diagnostic', () => {
         });
         observations.push({ state: 'header-words', words });
         if (words.some((word) => word.lines !== 1)) findings.push('header: word split across lines');
+        if (el.scrollWidth > el.clientWidth + 1) findings.push('header: description clipped');
         const home = doc.querySelector<HTMLElement>('[data-testid="auth-home-button"]')!.getBoundingClientRect();
         const header = el.closest('header')!;
         const overlaps = Array.from(header.querySelectorAll('h1,p')).some((text) => {
@@ -138,7 +139,7 @@ describe('OAuth email Enter Chrome blocked-request diagnostic', () => {
       }));
       cy.then(() => {
         expect(calls).to.equal(2); expect(writes).to.deep.equal([]); expect(unknown).to.deep.equal([]);
-        expect(blockedReissue).to.equal(1);
+        expect(blockedReissue, 'confirm page never bootstraps a session').to.equal(0);
         expect(nativeKeys.every((event) => event.trusted)).to.equal(true);
         if (reachedRetry) { expect(nativeKeys.filter((event) => event.key === 'Enter')).to.have.length(1); expect(retryClicks).to.deep.equal([true]); }
         expect(foreign.every((url) => url === 'https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css')).to.equal(true);

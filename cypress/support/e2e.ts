@@ -13,13 +13,16 @@ import './commands';
 // Production builds serve hashed /assets/ files, so CI against a build never saw it.
 // A middleware registered first passes those source modules straight through:
 // once it calls req.continue(), no later stub handles the request.
-// Only /src/api/ is passed through. Specs intercept other source modules on purpose
+// cy.intercept('**/auth/**') does the same to /src/components/auth/ (AuthLayout.tsx), so every
+// login, recovery and OAuth screen died the same way (account-recovery-read-design 0/12).
+// Only those two folders are passed through. Specs intercept other source modules on purpose
 // (chatbot-modal-a11y delays ChatBotSessionRuntime.tsx to show its loading fallback,
 // auth.cy.ts and account-recovery-token-privacy watch /src/main.tsx), and a wider
-// pass-through silently disables those handlers.
-const API_SOURCE_MODULE = /^\/src\/api\//;
+// pass-through silently disables those handlers. AccountDeletionRecovery.tsx is left out for the same
+// reason: account-recovery-token-privacy holds it back to check the address before it loads.
+const STUB_SHADOWED_SOURCE_MODULE = /^\/src\/(?:api\/|components\/auth\/(?!AccountDeletionRecovery\.tsx))/;
 beforeEach(() => {
-    cy.intercept({ pathname: API_SOURCE_MODULE, middleware: true }, (req) => {
+    cy.intercept({ pathname: STUB_SHADOWED_SOURCE_MODULE, middleware: true }, (req) => {
         req.continue();
     });
 });

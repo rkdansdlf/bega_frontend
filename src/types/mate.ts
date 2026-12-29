@@ -93,6 +93,7 @@ export interface Application {
   applicantRating: number;
   message: string;
   depositAmount?: number;
+  isPaid?: boolean;
   paymentType?: 'DEPOSIT' | 'FULL';
   feeAmount?: number;
   netSettlementAmount?: number;

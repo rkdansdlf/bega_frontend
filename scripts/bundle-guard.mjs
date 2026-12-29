@@ -506,7 +506,7 @@ const manifestImportGuards = [
     label: 'HomeMatchPanel manifest avoids eager team logo',
     directory: clientAssetsDir,
     filePattern: /^HomeMatchPanel-.*\.js$/,
-    forbiddenImportSubstrings: ['src/components/TeamLogo.tsx', 'TeamLogo-'],
+    forbiddenImportSubstrings: ['src/components/common/TeamLogo.tsx', 'TeamLogo-'],
   },
   {
     label: 'AuthenticatedLayoutChrome manifest avoids eager realtime and toaster internals',
@@ -520,7 +520,7 @@ const manifestImportGuards = [
       'sonner-',
       'vendor-realtime-',
       'src/hooks/useNotificationSocket.ts',
-      'src/components/ChatBotFloatingButton.tsx',
+      'src/components/chatbot/ChatBotFloatingButton.tsx',
       'ChatBotFloatingButton-',
     ],
   },
@@ -1284,7 +1284,7 @@ const manifestImportGuards = [
       'vendor-icons-',
       'PublicShellIcons-',
       'src/components/icons/PublicShellIcons.tsx',
-      'src/components/CheerCard.tsx',
+      'src/components/cheer/CheerCard.tsx',
       'src/components/ads/AdSlot.tsx',
     ],
   },
@@ -1683,7 +1683,7 @@ const manifestImportGuards = [
 
 const landingScreenshotStaticClosureGuard = {
   label: 'Landing static closure avoids screenshot-era assets',
-  entrypoints: ['src/components/Landing.tsx'],
+  entrypoints: ['src/components/landing/Landing.tsx'],
   forbiddenSubstrings: ['landing-showcase-'],
 };
 
@@ -1692,8 +1692,8 @@ const homeFirstLoadStaticClosureGuards = [
     label: '/home first-load static closure',
     entrypoints: [
       'index.html',
-      'src/components/Layout.tsx',
-      'src/components/Home.tsx',
+      'src/components/layout/Layout.tsx',
+      'src/components/home/Home.tsx',
       'src/components/home/HomeMatchPanel.tsx',
     ],
     maxJsBytes: 290_000,
@@ -1712,7 +1712,7 @@ const homeFirstLoadStaticClosureGuards = [
       'src/components/home/HomeRecoveryBanner.tsx',
       'src/components/home/HomeDeferredSurfaces.tsx',
       'src/components/home/GameCardSkeleton.tsx',
-      'src/components/TeamLogo.tsx',
+      'src/components/common/TeamLogo.tsx',
       'HomeDeferredSurfaces-',
       'TeamLogo-',
       'HomeRecoveryBanner-',
@@ -1742,8 +1742,8 @@ const routeStaticClosureTargets = [
     maxJsGzipBytes: 96_000,
     entrypoints: [
       'index.html',
-      'src/components/Layout.tsx',
-      'src/components/Home.tsx',
+      'src/components/layout/Layout.tsx',
+      'src/components/home/Home.tsx',
       'src/components/home/HomeMatchPanel.tsx',
     ],
   },
@@ -1753,7 +1753,7 @@ const routeStaticClosureTargets = [
     maxJsGzipBytes: 86_900,
     entrypoints: [
       'index.html',
-      'src/components/Login.tsx',
+      'src/components/auth/Login.tsx',
     ],
   },
   {
@@ -1762,7 +1762,7 @@ const routeStaticClosureTargets = [
     maxJsGzipBytes: 88_200,
     entrypoints: [
       'index.html',
-      'src/components/SignUp.tsx',
+      'src/components/auth/SignUp.tsx',
     ],
   },
   {
@@ -1771,7 +1771,7 @@ const routeStaticClosureTargets = [
     maxJsGzipBytes: 83_500,
     entrypoints: [
       'index.html',
-      'src/components/PasswordReset.tsx',
+      'src/components/auth/PasswordReset.tsx',
     ],
   },
   {
@@ -1780,7 +1780,7 @@ const routeStaticClosureTargets = [
     maxJsGzipBytes: 85_000,
     entrypoints: [
       'index.html',
-      'src/components/PasswordResetConfirm.tsx',
+      'src/components/auth/PasswordResetConfirm.tsx',
     ],
   },
   {
@@ -1789,7 +1789,7 @@ const routeStaticClosureTargets = [
     maxJsGzipBytes: 82_600,
     entrypoints: [
       'index.html',
-      'src/components/AccountDeletionRecovery.tsx',
+      'src/components/auth/AccountDeletionRecovery.tsx',
     ],
   },
   {
@@ -1798,8 +1798,8 @@ const routeStaticClosureTargets = [
     maxJsGzipBytes: 122_000,
     entrypoints: [
       'index.html',
-      'src/components/StadiumGuide.tsx',
-      'src/components/StadiumGuideRuntime.tsx',
+      'src/components/stadium/StadiumGuide.tsx',
+      'src/components/stadium/StadiumGuideRuntime.tsx',
     ],
   },
   {
@@ -1808,8 +1808,8 @@ const routeStaticClosureTargets = [
     maxJsGzipBytes: 101_000,
     entrypoints: [
       'index.html',
-      'src/components/Layout.tsx',
-      'src/components/Prediction.tsx',
+      'src/components/layout/Layout.tsx',
+      'src/components/prediction/Prediction.tsx',
     ],
   },
   {
@@ -1826,8 +1826,8 @@ const routeStaticClosureTargets = [
     maxJsGzipBytes: 122_200,
     entrypoints: [
       'index.html',
-      'src/components/Cheer.tsx',
-      'src/components/CheerRuntime.tsx',
+      'src/components/cheer/Cheer.tsx',
+      'src/components/cheer/CheerRuntime.tsx',
     ],
   },
   {
@@ -1836,10 +1836,10 @@ const routeStaticClosureTargets = [
     maxJsGzipBytes: 155_000,
     entrypoints: [
       'index.html',
-      'src/components/Layout.tsx',
-      'src/components/AppQueryProvider.tsx',
-      'src/components/Cheer.tsx',
-      'src/components/CheerRuntime.tsx',
+      'src/components/layout/Layout.tsx',
+      'src/components/layout/AppQueryProvider.tsx',
+      'src/components/cheer/Cheer.tsx',
+      'src/components/cheer/CheerRuntime.tsx',
     ],
   },
   {
@@ -1848,8 +1848,8 @@ const routeStaticClosureTargets = [
     maxJsGzipBytes: 91_500,
     entrypoints: [
       'index.html',
-      'src/components/Layout.tsx',
-      'src/components/MatePage.tsx',
+      'src/components/layout/Layout.tsx',
+      'src/pages/MatePage.tsx',
     ],
   },
 ];

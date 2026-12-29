@@ -1,9 +1,17 @@
 /// <reference types="cypress" />
 
+import { readabilityFindings } from '../support/clippedControls';
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 
+// Only the cells that catch a defect the others miss (docs/design-integrity-escape-analysis.md §24-2).
+const cells = [
+  { width: 320, font: 32, theme: 'dark' },
+  { width: 390, font: 16, theme: 'light' },
+  { width: 1280, font: 32, theme: 'light' },
+] as const;
+
 describe('My Page own Cheer read states without post mutations', () => {
-  for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+  for (const { width, font, theme } of cells) {
     it(`${width}px / ${font}px / ${theme}`, () => {
       const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
       expect(new URL(origin).hostname).to.equal('127.0.0.1');
@@ -87,6 +95,8 @@ describe('My Page own Cheer read states without post mutations', () => {
               ? [{ index, cardLeft: cr.left, cardRight: cr.right, sectionLeft: r.left, sectionRight: r.right }] : [];
           });
           observations.push({ state, documentWidth, escaped, count: el.querySelectorAll('[data-testid="cheer-post-card"]').length, text: el.textContent?.slice(0, 500) });
+          // 띄어쓰기 없는 긴 사용자 이름은 어디서든 나뉘어야 상자를 벗어나지 않는다.
+          findings.push(...readabilityFindings(el).filter((item) => !item.includes('TESTH') && !item.endsWith(viewer.handle)).map((item) => `${state}: ${item}`));
           if (documentWidth > width + 1 || escaped.length) findings.push(`${state}: card/section horizontal overflow`);
         }); persist(); cy.screenshot(`own-cheer-${id}-${state}`, { capture: 'viewport' });
       };
@@ -105,7 +115,7 @@ describe('My Page own Cheer read states without post mutations', () => {
       cy.get(error).should('contain.text', '응원석 글을 불러오지 못했습니다.'); cy.get(empty).should('not.exist'); sample('initial-error'); measure(retry, 'initial-retry');
       cy.then(() => { mode = 'empty'; }); cy.get(retry).click(); cy.wait('@own-posts-0');
       cy.get(empty).should('contain.text', '작성한 응원석 글이 없습니다'); cy.get(error).should('not.exist'); sample('healthy-empty'); measure(write, 'empty-write');
-      cy.then(() => { mode = 'data'; }); visit(); cy.wait('@own-posts-0'); assertPosts(10); sample('page0');
+      cy.then(() => { mode = 'data'; }); visit(); cy.wait('@own-posts-0', { timeout: 20000 }); assertPosts(10); sample('page0');
       const image = `${cards} img[alt="게시 이미지 1"]`, placeholder = `${cards} [role="img"][aria-label="게시 이미지 2을 불러올 수 없습니다"]`;
       align(image); cy.get(image).should(($el) => { const img = $el[0] as HTMLImageElement; expect(img.complete && img.naturalWidth > 0).to.equal(true); });
       cy.get(placeholder).should('exist'); sample('decoded-and-fallback');

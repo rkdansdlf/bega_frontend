@@ -35,8 +35,9 @@ import {
   PREDICTION_SOFT_CHIP_CLASS,
   PREDICTION_SURFACE_CARD_CLASS,
 } from './predictionUiTokens';
+import './PredictionMatchPreviewTab.css';
 
-const TeamLogo = lazy(() => import('../TeamLogo'));
+const TeamLogo = lazy(() => import('../common/TeamLogo'));
 
 interface PredictionMatchPreviewTabProps {
   currentDateGames: Game[];
@@ -51,12 +52,12 @@ interface PredictionMatchPreviewTabProps {
 const ScheduleTeamLogo = ({ team }: { team: string }) => (
   <Suspense
     fallback={(
-      <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white text-8 font-black text-slate-700 ring-1 ring-slate-200 sm:h-7 sm:w-7 sm:text-9 lg:h-[34px] lg:w-[34px] lg:text-10">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-12 font-black text-slate-700 ring-1 ring-slate-200 lg:h-10 lg:w-10">
         {getPredictionScheduleTeamShortName(team)}
       </div>
     )}
   >
-    <TeamLogo team={team} size="full" shortFallback className="h-6 w-6 shrink-0 sm:h-7 sm:w-7 lg:h-[34px] lg:w-[34px]" />
+    <TeamLogo team={team} size="full" shortFallback className="h-9 w-9 shrink-0 lg:h-10 lg:w-10" />
   </Suspense>
 );
 
@@ -71,12 +72,12 @@ const renderScheduleTeamLogo = (
       <div className="relative shrink-0">
         <div
           data-testid="prediction-schedule-winning-logo"
-          className="rounded-full bg-emerald-50 p-1 ring-2 ring-emerald-400 ring-offset-2 ring-offset-white transition-all dark:bg-emerald-950/30 dark:ring-emerald-300 dark:ring-offset-card"
+          className="rounded-full p-1 ring-2 ring-primary ring-offset-2 ring-offset-white transition-all dark:ring-primary-light dark:ring-offset-card"
           aria-label="승리 팀 로고"
         >
           <ScheduleTeamLogo team={team} />
         </div>
-        <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-500 px-1 text-9 font-black text-white shadow-sm sm:h-5 sm:min-w-5 sm:text-10">
+        <span className="absolute -right-1 -top-1 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-700 px-1 text-12 font-black text-white shadow-sm">
           승
         </span>
       </div>
@@ -85,7 +86,8 @@ const renderScheduleTeamLogo = (
 
   return (
     <div className="relative shrink-0">
-      <div className="rounded-full transition-all">
+      {/* 승리 팀 로고와 같은 여백을 두어 양 팀 이름 줄이 어긋나지 않게 한다. */}
+      <div className="rounded-full p-1">
         <ScheduleTeamLogo team={team} />
       </div>
     </div>
@@ -141,7 +143,8 @@ export default function PredictionMatchPreviewTab({
   );
 
   // Each row has team, status, action, and mobile stadium metadata.
-  const ESTIMATED_ROW_HEIGHT = 112;
+  // Only a first guess: rows are measured, since mobile rows are taller than desktop ones.
+  const ESTIMATED_ROW_HEIGHT = 144;
   const rowVirtualizer = useVirtualizer({
     count: rowViewModels.length,
     getScrollElement: () => matchListScrollRef.current,
@@ -275,17 +278,17 @@ export default function PredictionMatchPreviewTab({
       </div>
 
       <Card
-        className={`${PREDICTION_SURFACE_CARD_CLASS} overflow-hidden rounded-2xl text-slate-900 dark:text-white`}
+        className={`${PREDICTION_SURFACE_CARD_CLASS} gap-0 overflow-hidden rounded-2xl text-slate-900 dark:text-white sm:gap-0`}
         data-testid="prediction-match-preview-root"
       >
-        <div className="flex min-h-[4.5rem] items-center justify-between border-b border-slate-100 px-4 dark:border-border sm:px-7">
+        <div className="flex min-h-[4.5rem] flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-slate-100 px-4 dark:border-border sm:px-7">
           <div>
             <h2 className="text-xl font-black tracking-normal sm:text-2xl">KBO리그</h2>
             <p className="mt-1 text-12 font-bold text-slate-500 dark:text-white/60 md:hidden">
               좌우 스와이프로 날짜 이동
             </p>
           </div>
-          <span className={`${PREDICTION_SOFT_CHIP_CLASS} rounded-full px-3 py-1 text-12 font-extrabold`}>
+          <span className={`${PREDICTION_SOFT_CHIP_CLASS} rounded-md px-2 py-0.5 text-12 font-semibold tabular-nums`}>
             {currentDateGames.length}경기
           </span>
         </div>
@@ -294,7 +297,7 @@ export default function PredictionMatchPreviewTab({
           <div className="relative">
             <div
               ref={matchListScrollRef}
-              className="max-h-[40rem] overflow-x-hidden overflow-y-auto lg:overflow-x-auto"
+              className="overflow-x-hidden overflow-y-auto lg:max-h-[40rem] lg:overflow-x-auto"
               data-testid="prediction-schedule-match-list"
               tabIndex={0}
               aria-label="경기 일정 가로 스크롤 영역"
@@ -311,7 +314,9 @@ export default function PredictionMatchPreviewTab({
                   return (
                     <div
                       key={game.gameId}
+                      ref={rowVirtualizer.measureElement}
                       data-index={virtualItem.index}
+                      className="prediction-schedule-row-host"
                       style={{
                         position: 'absolute',
                         top: 0,
@@ -328,10 +333,10 @@ export default function PredictionMatchPreviewTab({
                         data-testid="prediction-schedule-match-row"
                         data-game-id={game.gameId}
                         aria-label={viewModel.ariaLabel}
-                        className="grid min-h-28 animate-fade-in-up grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-1 px-2 py-3 motion-reduce:animate-none sm:grid-cols-[4.25rem_minmax(0,1fr)_4.25rem] sm:gap-3 sm:px-4 lg:grid-cols-[5rem_minmax(8rem,10rem)_minmax(28rem,1fr)_11rem] lg:gap-4 lg:px-6 lg:py-4"
+                        className="prediction-schedule-row grid min-h-28 animate-fade-in-up transition-colors grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-x-1 gap-y-2.5 px-2 py-3 motion-reduce:animate-none sm:grid-cols-[4.25rem_minmax(0,1fr)_4.25rem] sm:gap-3 sm:px-4 lg:grid-cols-[5rem_minmax(8rem,10rem)_minmax(28rem,1fr)_11rem] lg:gap-4 lg:px-6 lg:py-4 lg:hover:bg-muted/40 dark:lg:hover:bg-input/20"
                       >
-                        <div className="min-w-0 lg:hidden">
-                          <p className="text-13 font-black leading-tight tabular-nums text-slate-900 dark:text-white sm:text-15">
+                        <div className="prediction-schedule-time min-w-0 lg:hidden">
+                          <p className="text-center text-13 font-black leading-tight tabular-nums text-slate-900 dark:text-white sm:text-15">
                             {viewModel.startTimeLabel}
                           </p>
                         </div>
@@ -342,62 +347,68 @@ export default function PredictionMatchPreviewTab({
                           {viewModel.stadiumLabel}
                         </div>
                         <div
-                          className="grid min-w-0 grid-cols-[minmax(0,1fr)_40px_minmax(0,1fr)] items-center gap-1 sm:grid-cols-[minmax(0,1fr)_3.25rem_minmax(0,1fr)] sm:gap-2 lg:grid-cols-[minmax(10rem,1fr)_6.25rem_minmax(10rem,1fr)] lg:gap-3"
+                          className="prediction-schedule-matchup grid min-w-0 grid-cols-[minmax(0,1fr)_40px_minmax(0,1fr)] items-center gap-1 sm:grid-cols-[minmax(0,1fr)_3.25rem_minmax(0,1fr)] sm:gap-2 lg:grid-cols-[minmax(10rem,1fr)_6.25rem_minmax(10rem,1fr)] lg:gap-3"
                           data-testid="prediction-schedule-matchup"
                         >
-                          <div className="flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 sm:min-h-14 sm:flex-row sm:justify-end sm:gap-2 lg:min-h-[3.75rem] lg:gap-3">
+                          {/* 모바일은 양 팀 모두 로고, 팀명, 투수 순서로 쌓고, sm 부터는 로고가 가운데를 향하도록 좌우를 뒤집는다. */}
+                          <div className="flex min-w-0 flex-col items-center gap-1 sm:min-h-14 sm:flex-row-reverse sm:gap-2 lg:gap-3">
+                            {renderScheduleTeamLogo(viewModel.awayTeam.rawName, 'away', viewModel.winnerSide)}
                             <div className="w-full min-w-0 text-center sm:w-auto sm:text-right">
                               <p
-                                className="truncate text-13 font-black leading-tight text-slate-900 dark:text-white sm:text-15 lg:text-xl"
+                                className="truncate text-15 font-black leading-tight text-slate-900 dark:text-white lg:text-xl"
                                 aria-label={viewModel.awayTeam.fullName}
                               >
                                 {viewModel.awayTeam.shortName}
                               </p>
-                              <p className="truncate text-10 font-semibold leading-tight text-slate-500 dark:text-white sm:text-xs lg:text-body">
+                              <p className="mt-0.5 truncate text-12 font-medium leading-tight text-muted-foreground lg:text-body">
                                 {viewModel.awayTeam.pitcherName}
                               </p>
                             </div>
-                            {renderScheduleTeamLogo(viewModel.awayTeam.rawName, 'away', viewModel.winnerSide)}
                           </div>
                           <div className={`text-center text-12 font-black sm:text-sm lg:text-lg ${getStatusToneClass(viewModel.status.tone)}`}>
                             {viewModel.status.hasScore ? (
                               <span
-                                className="inline-flex min-w-10 items-center justify-center rounded-md bg-slate-100 px-1 py-1 text-slate-900 tabular-nums dark:bg-secondary dark:text-white sm:min-w-[3.25rem] sm:px-2 lg:min-w-[5.5rem] lg:rounded-full lg:px-3 lg:py-1.5"
+                                className="inline-flex min-w-10 items-center justify-center rounded-lg bg-muted px-0.5 py-1 text-foreground tabular-nums sm:min-w-[3.25rem] sm:px-2 lg:min-w-[5.5rem] lg:rounded-md lg:px-3 lg:py-1.5"
                                 aria-label={`${viewModel.status.label} ${viewModel.status.scoreLabel}`}
                               >
                                 <span className="lg:hidden">{compactScoreLabel}</span>
                                 <span className="hidden lg:inline">{viewModel.status.scoreLabel}</span>
                               </span>
                             ) : (
-                              viewModel.status.label
+                              <span className="inline-flex min-w-10 items-center justify-center break-keep rounded-lg bg-muted px-0.5 py-1 leading-tight lg:rounded-md lg:px-4 lg:py-1.5 lg:text-base">
+                                {viewModel.status.label}
+                              </span>
                             )}
                           </div>
-                          <div className="flex min-h-12 min-w-0 flex-col items-center justify-center gap-0.5 sm:min-h-14 sm:flex-row sm:gap-2 lg:min-h-[3.75rem] lg:gap-3">
+                          <div className="flex min-w-0 flex-col items-center gap-1 sm:min-h-14 sm:flex-row sm:gap-2 lg:gap-3">
                             {renderScheduleTeamLogo(viewModel.homeTeam.rawName, 'home', viewModel.winnerSide)}
-                            <div className="w-full min-w-0 sm:w-auto">
+                            <div className="w-full min-w-0 text-center sm:w-auto sm:text-left">
                               <p
-                                className="flex w-full min-w-0 items-center justify-center gap-0.5 text-13 font-black leading-tight text-slate-900 dark:text-white sm:w-auto sm:justify-start sm:text-15 lg:gap-1.5 lg:text-xl"
+                                className="flex min-w-0 items-center justify-center text-15 font-black leading-tight text-slate-900 dark:text-white sm:justify-start lg:text-xl"
                                 aria-label={viewModel.homeTeam.fullName}
                               >
-                                <span className="truncate">{viewModel.homeTeam.shortName}</span>
-                                <span className="inline-flex h-4 min-w-4 shrink-0 items-center justify-center rounded bg-slate-400 px-0.5 text-10 font-black text-white sm:h-5 sm:min-w-5 sm:text-11 lg:h-6 lg:min-w-6 lg:rounded-md lg:px-1 lg:text-caption">
-                                  홈
+                                <span className="prediction-schedule-home-name relative inline-flex min-w-0 max-w-full items-center sm:gap-1.5">
+                                  <span className="truncate">{viewModel.homeTeam.shortName}</span>
+                                  {/* 모바일에서는 팀명이 로고 바로 아래 중앙에 오도록 배지를 흐름에서 뺀다. */}
+                                  <span className="prediction-schedule-home-badge absolute left-full ml-0.5 shrink-0 rounded border border-border bg-card px-1 text-12 font-semibold leading-4 text-muted-foreground sm:static sm:ml-0 lg:px-1.5 lg:leading-5">
+                                    홈
+                                  </span>
                                 </span>
                               </p>
-                              <p className="truncate text-10 font-semibold leading-tight text-slate-500 dark:text-white sm:text-xs lg:text-body">
+                              <p className="mt-0.5 truncate text-12 font-medium leading-tight text-muted-foreground lg:text-body">
                                 {viewModel.homeTeam.pitcherName}
                               </p>
                             </div>
                           </div>
                         </div>
-                        <div className="sticky right-0 z-20 flex justify-end bg-white pl-1 dark:bg-card lg:static lg:bg-transparent lg:pl-0">
+                        <div className="prediction-schedule-action sticky right-0 z-20 flex justify-end bg-white pl-1 dark:bg-card lg:static lg:bg-transparent lg:pl-0">
                           {viewModel.canEnterDetail ? (
                             <Button
                               type="button"
                               variant="outline"
                               size="sm"
                               data-testid="prediction-match-enter-detail-btn"
-                              className="h-11 min-h-11 min-w-11 scroll-mb-[136px] rounded-lg border-slate-200 bg-white px-2 text-12 font-black text-primary sm:h-9 sm:min-h-9 sm:px-3 sm:text-caption lg:h-10 lg:min-h-10 lg:min-w-[4.5rem] lg:px-4 lg:text-body dark:border-border dark:bg-card dark:text-primary-light dark:hover:bg-input/50 hover:bg-emerald-50"
+                              className="h-11 min-h-11 min-w-11 scroll-mb-[136px] rounded-lg border-slate-200 bg-white px-2 text-12 font-black text-primary sm:px-3 sm:text-caption lg:h-10 lg:min-h-10 lg:min-w-[4.5rem] lg:px-4 lg:text-body dark:border-border dark:bg-card dark:text-primary-light dark:hover:bg-input/50 hover:bg-muted"
                               onFocus={(event) => {
                                 const action = event.currentTarget;
                                 const keepActionVisible = () => {
@@ -442,7 +453,7 @@ export default function PredictionMatchPreviewTab({
                         </div>
                         <div
                           data-testid="prediction-schedule-stadium-meta"
-                          className="col-span-3 min-w-0 whitespace-normal break-keep rounded-md bg-slate-50 px-2 py-1 text-center text-11 font-bold leading-snug text-slate-500 dark:bg-white/[0.03] dark:text-white sm:text-13 lg:hidden"
+                          className="prediction-schedule-stadium col-span-3 min-w-0 whitespace-normal break-keep rounded-lg border border-border/60 bg-muted/60 px-3 py-1.5 text-center text-12 font-medium leading-snug text-muted-foreground sm:text-13 lg:hidden"
                         >
                           {viewModel.stadiumLabel}
                         </div>
@@ -459,10 +470,8 @@ export default function PredictionMatchPreviewTab({
               <path d="M200 210 L80 120 L200 30 L320 120 Z" fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="1.5" />
               <path d="M30 230 A200 200 0 0 1 370 230" fill="none" stroke="rgba(255,255,255,.06)" strokeWidth="1.5" />
             </svg>
-            <div className="relative mb-3 rounded-full border border-white/20 bg-white/10 p-3 sm:mb-4 sm:p-4">
-              <PredictionTrendingUpIcon className="h-6 w-6 text-emerald-200 sm:h-8 sm:w-8" />
-            </div>
-            <p className="relative mb-2 inline-flex rounded-full border border-white/20 bg-white/10 px-3 py-1 text-12 font-extrabold text-emerald-100">
+            <PredictionTrendingUpIcon className="relative mb-3 h-7 w-7 text-white/80 sm:mb-4 sm:h-8 sm:w-8" />
+            <p className="relative mb-2 text-13 font-semibold tabular-nums text-white/80">
               {formatDate(currentDate)}
             </p>
             <h3 className="relative mb-2 break-keep text-20 font-black tracking-normal text-white">
@@ -478,7 +487,7 @@ export default function PredictionMatchPreviewTab({
                 type="button"
                 variant="outline"
                 data-testid="prediction-empty-nearest-date-btn"
-                className="relative mt-5 min-h-11 w-full max-w-xs border-0 bg-white text-primary-dark shadow-[0_8px_20px_-8px_rgba(0,0,0,0.4)] hover:bg-emerald-50"
+                className="relative mt-5 min-h-11 w-full max-w-xs border-0 bg-white text-primary-dark shadow-sm hover:bg-white/90"
                 onClick={onNearestNavigation}
               >
                 {nearestNavigationDate.isPast ? '이전 경기 결과 보기' : '다음 경기 예측하러 가기'}

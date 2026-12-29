@@ -234,6 +234,8 @@ describe('Leaderboard page', () => {
     }).as('useMagicBat');
 
     cy.visit('/leaderboard');
+    // POWER-UPS loads when scrolled near; scrolling before the list renders stops short of it.
+    cy.contains('한화스타').should('be.visible');
     cy.scrollTo('bottom');
     cy.contains('POWER-UPS', { timeout: 10000 }).should('be.visible');
     cy.wait('@getPowerupGameSchedule');
@@ -269,6 +271,8 @@ describe('Leaderboard page', () => {
       .as('unexpectedPowerupUse');
 
     cy.visit('/leaderboard');
+    // POWER-UPS loads when scrolled near; scrolling before the list renders stops short of it.
+    cy.contains('한화스타').should('be.visible');
     cy.scrollTo('bottom');
     cy.contains('POWER-UPS', { timeout: 10000 }).should('be.visible');
     cy.wait('@missingInternalSchedule');

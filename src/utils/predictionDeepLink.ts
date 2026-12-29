@@ -224,7 +224,7 @@ export const sanitizePredictionDeepLinkParams = (
     if (!nextGameId) {
       nextSearchParams.delete('gameId');
       hasChange = true;
-      invalidNotice = '요청 경로의 gameId 형식이 유효하지 않아 링크를 무시했습니다.';
+      invalidNotice = '링크의 경기 정보가 올바르지 않아 적용하지 않았습니다.';
     } else {
       normalizedGameId = nextGameId;
       if (nextGameId !== rawDeepLinkGameId) {
@@ -241,8 +241,8 @@ export const sanitizePredictionDeepLinkParams = (
       nextSearchParams.delete('date');
       hasChange = true;
       invalidNotice = invalidNotice
-        ? `${invalidNotice} 날짜 파라미터도 함께 무효합니다.`
-        : '요청 경로의 date 형식이 유효하지 않아 링크를 무시했습니다.';
+        ? `${invalidNotice} 날짜도 올바르지 않습니다.`
+        : '링크의 날짜가 올바르지 않아 적용하지 않았습니다.';
     } else {
       normalizedDate = nextDate;
       if (nextDate !== rawDeepLinkDate) {

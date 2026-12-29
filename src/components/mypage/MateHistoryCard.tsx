@@ -1,7 +1,7 @@
 // components/MyPage/MateHistoryCard.tsx
 import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import { StatusBadge } from '../ui/status-badge';
 import { seedMatePartyQueryData } from '../../hooks/mateList';
 import { MateParty } from '../../types/mate';

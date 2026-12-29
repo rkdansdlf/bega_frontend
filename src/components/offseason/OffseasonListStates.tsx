@@ -33,16 +33,16 @@ export function OffseasonErrorState({
     const message = normalizeOffseasonErrorMessage(error);
 
     return (
-        <Card className="rounded-3xl border border-red-200 bg-red-50/60 p-6 text-center shadow-sm sm:p-8 dark:border-red-900/50 dark:bg-red-950/20">
+        <Card className="rounded-3xl border border-border bg-card p-6 text-center shadow-sm sm:p-8">
             <div className="mx-auto flex max-w-md flex-col items-center gap-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-red-600 dark:text-red-500 shadow-sm dark:bg-zinc-900">
+                <div className="text-red-600 dark:text-red-500">
                     <AlertCircleIcon className="h-8 w-8" />
                 </div>
                 <div className="space-y-2">
                     <h3 className="text-xl font-black tracking-tight text-zinc-900 dark:text-white">이적 현황을 가져오지 못했습니다.</h3>
                     <p className="text-15 font-semibold text-zinc-500 dark:text-white">{message}</p>
                 </div>
-                <Button size="touch" onClick={onRetry} className="rounded-full px-5">
+                <Button size="touch" onClick={onRetry} className="px-5">
                     <RefreshIcon className="h-4 w-4" />
                     다시 시도
                 </Button>
@@ -63,7 +63,7 @@ export function OffseasonEmptyState({
     return (
         <Card className="rounded-3xl border-2 border-dashed border-zinc-200 bg-white/70 p-6 text-center shadow-sm sm:p-12 dark:border-zinc-800 dark:bg-zinc-900/70">
             <div className="mx-auto flex max-w-sm flex-col items-center gap-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-zinc-100 text-zinc-400 dark:bg-zinc-800">
+                <div className="text-muted-foreground">
                     <SearchIcon className="h-7 w-7" />
                 </div>
                 <div className="space-y-2">
@@ -75,7 +75,7 @@ export function OffseasonEmptyState({
                     </p>
                 </div>
                 {hasActiveFilters && (
-                    <Button variant="outline" size="touch" onClick={onReset} className="rounded-full px-5">
+                    <Button variant="outline" size="touch" onClick={onReset} className="px-5">
                         <XIcon className="h-4 w-4" />
                         필터 초기화
                     </Button>

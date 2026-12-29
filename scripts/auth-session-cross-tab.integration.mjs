@@ -83,7 +83,7 @@ try {
   const sender = await context.newPage();
   const receiver = await context.newPage();
   const syncModuleRequest = receiver.waitForRequest(
-    (request) => decodeURIComponent(request.url()).includes('/src/components/AuthSessionSync.tsx'),
+    (request) => decodeURIComponent(request.url()).includes('/src/components/auth/AuthSessionSync.tsx'),
   );
 
   await Promise.all([

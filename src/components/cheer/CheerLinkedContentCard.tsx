@@ -40,7 +40,7 @@ export default function CheerLinkedContentCard({
         data-error-code={MANUAL_BASEBALL_DATA_REQUIRED_CODE}
       >
         <p className="text-body font-bold text-amber-900 dark:text-amber-200">
-          운영자 제공 내부 야구 데이터가 필요합니다.
+          운영자가 제공하는 야구 데이터가 필요합니다.
         </p>
         <p className="mt-1 text-body font-semibold text-amber-800 dark:text-amber-300">
           {MANUAL_BASEBALL_DATA_REQUIRED_MESSAGE}

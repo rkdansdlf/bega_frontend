@@ -870,7 +870,7 @@ describe('Mate Visual QA', () => {
     cy.viewport(390, 844);
     assertViewport(390, 844);
     cy.contains('체크인').should('be.visible');
-    cy.contains('QR 세션').should('be.visible');
+    cy.contains('QR 코드').should('be.visible');
     assertNoHorizontalOverflow();
     captureViewport('mate-visual-checkin-mobile-dark');
   });
@@ -882,7 +882,7 @@ describe('Mate Visual QA', () => {
     cy.wait('@getMateCheckIns');
     assertViewport(1440, 900);
     cy.contains('체크인').should('be.visible');
-    cy.contains('QR 세션').should('be.visible');
+    cy.contains('QR 코드').should('be.visible');
     assertNoHorizontalOverflow();
     captureViewport('mate-visual-checkin-desktop-light');
   });

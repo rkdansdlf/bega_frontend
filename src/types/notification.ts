@@ -17,7 +17,8 @@ export type NotificationType =
   | 'NEW_FOLLOWER'
   | 'FOLLOWING_NEW_POST'
   | 'NEW_DEVICE_LOGIN'
-  | 'RANKING_PREDICTION_SETTLED';
+  | 'RANKING_PREDICTION_SETTLED'
+  | 'PREDICTION_DEADLINE_REMINDER';
 
 export interface NotificationData {
   id: number;

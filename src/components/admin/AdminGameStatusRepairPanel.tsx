@@ -69,7 +69,7 @@ const cleanupStatusLabel: Record<AdminNonCanonicalCleanupTrackerStatus, string> 
 };
 const adminFieldLabelClassName =
   'text-caption font-semibold text-slate-400';
-const adminActionButtonClassName = 'min-w-0 max-w-full whitespace-normal text-center [overflow-wrap:anywhere]';
+const adminActionButtonClassName = 'min-h-11 min-w-0 max-w-full sm:min-h-11 whitespace-normal text-center [overflow-wrap:anywhere]';
 const formatTimeLabel = (value: string | null | undefined) => value ? value.slice(0, 5) : '-';
 
 const formatScoreLabel = (homeScore: number | null, awayScore: number | null) => {
@@ -645,6 +645,7 @@ export function AdminGameStatusRepairPanel({
   const [cleanupStatus, setCleanupStatus] = useState<AdminNonCanonicalCleanupTrackerStatus>(visualQaState?.cleanupStatus ?? 'draft');
   const [cleanupNote, setCleanupNote] = useState(visualQaState?.cleanupNote ?? '');
   const [cleanupSavedAt, setCleanupSavedAt] = useState<string | null>(visualQaState?.cleanupSavedAt ?? null);
+  const [cleanupTrackersError, setCleanupTrackersError] = useState<string | null>(null);
   const [cleanupTrackerMessage, setCleanupTrackerMessage] = useState<string | null>(visualQaState?.cleanupTrackerMessage ?? null);
 
   const runDiagnosis = async ({
@@ -694,12 +695,14 @@ export function AdminGameStatusRepairPanel({
     }
 
     setLoadingCleanupTrackers(true);
+    setCleanupTrackersError(null);
 
     try {
       const result = await fetchAdminNonCanonicalCleanupTrackers();
       setCleanupTrackers(result);
     } catch (error) {
-      setCleanupTrackerMessage(getApiErrorMessage(error, '정제 티켓 추적 이력을 불러오지 못했습니다.'));
+      // The ticket section, where cleanupTrackerMessage shows, is hidden until there is something to track.
+      setCleanupTrackersError(getApiErrorMessage(error, '정제 티켓 추적 이력을 불러오지 못했습니다.'));
     } finally {
       setLoadingCleanupTrackers(false);
     }
@@ -1140,7 +1143,7 @@ export function AdminGameStatusRepairPanel({
                   setStartDate(event.target.value);
                   setNonCanonicalCopyState('idle');
                 }}
-                className="min-w-0 max-w-full border-slate-700 bg-slate-900 text-slate-100"
+                className="min-h-11 min-w-0 max-w-full border-slate-700 bg-slate-900 text-slate-100"
               />
             </label>
             <label className="min-w-0 space-y-2">
@@ -1153,7 +1156,7 @@ export function AdminGameStatusRepairPanel({
                   setEndDate(event.target.value);
                   setNonCanonicalCopyState('idle');
                 }}
-                className="min-w-0 max-w-full border-slate-700 bg-slate-900 text-slate-100"
+                className="min-h-11 min-w-0 max-w-full border-slate-700 bg-slate-900 text-slate-100"
               />
             </label>
           </div>
@@ -1252,6 +1255,13 @@ export function AdminGameStatusRepairPanel({
           <div className="mt-5 flex items-start gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-caption text-rose-200">
             <AdminAlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{panelError}</span>
+          </div>
+        )}
+
+        {cleanupTrackersError && (
+          <div data-testid="admin-game-status-trackers-error" className="mt-5 flex items-start gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-caption text-rose-200">
+            <AdminAlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+            <span>정제 티켓 추적 이력: {cleanupTrackersError}</span>
           </div>
         )}
 
@@ -1455,7 +1465,7 @@ export function AdminGameStatusRepairPanel({
           <Button
             data-testid="admin-game-status-refresh-suggestions"
             variant="outline"
-            className="border-slate-700 bg-slate-900 text-slate-100 hover:bg-slate-800"
+            className="min-h-11 border-slate-700 bg-slate-900 text-slate-100 sm:min-h-11 hover:bg-slate-800"
             onClick={() => {
               void loadRecentRecommendations();
             }}
@@ -1477,7 +1487,7 @@ export function AdminGameStatusRepairPanel({
           <div className="mt-5 rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-10 text-center text-caption text-slate-400">
             최근 이슈 날짜를 확인 중입니다.
           </div>
-        ) : recentRecommendations.length === 0 ? (
+        ) : suggestionsError && recentRecommendations.length === 0 ? null : recentRecommendations.length === 0 ? (
           <div className="mt-5 rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-10 text-center text-caption text-slate-400">
             최근 14일 범위에서 추천할 이상 날짜가 없습니다.
           </div>

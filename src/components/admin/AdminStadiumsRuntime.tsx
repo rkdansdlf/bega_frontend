@@ -17,6 +17,7 @@ import {
   updatePlace,
 } from '../../api/admin';
 import { getStadiumDisplayName } from '../../utils/stadiumDisplay';
+import PlainDialog from '../ui/plain-dialog';
 import type AdminDeletePlaceDialogContentComponent from './AdminDeletePlaceDialogContent';
 import type AdminPlaceDialogContentComponent from './AdminPlaceDialogContent';
 import type { AdminStadiumsPanel as AdminStadiumsPanelComponent } from './AdminStadiumsPanel';
@@ -101,21 +102,19 @@ const AdminStadiumsPanelFallback = () => (
   </div>
 );
 
-const AdminStadiumsDialogFallback = ({ mode }: { mode: AdminStadiumsDialogMode }) => (
-  <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4">
-    <div
-      data-testid={`admin-stadiums-${mode}-dialog-fallback`}
-      role="dialog"
-      aria-modal="true"
-      aria-busy="true"
-      aria-label={dialogLabels[mode]}
-      className="min-w-0 w-full max-w-lg rounded-xl border border-slate-800 bg-slate-900 px-4 py-8 text-center text-slate-300 shadow-xl [overflow-wrap:anywhere]"
-    >
-      <p role="status" aria-live="polite">
-        {dialogLabels[mode]} 창 로딩 중...
-      </p>
-    </div>
-  </div>
+const AdminStadiumsDialogFallback = ({ mode, onClose }: { mode: AdminStadiumsDialogMode; onClose: () => void }) => (
+  <PlainDialog
+    open
+    onClose={onClose}
+    contentTestId={`admin-stadiums-${mode}-dialog-fallback`}
+    ariaBusy
+    ariaLabel={dialogLabels[mode]}
+    className="max-w-lg !border-slate-800 !bg-slate-900 !text-slate-300 [&>div:first-child]:!border-slate-800"
+  >
+    <p role="status" aria-live="polite" className="min-w-0 break-keep text-center [overflow-wrap:anywhere]">
+      {dialogLabels[mode]} 창 로딩 중...
+    </p>
+  </PlainDialog>
 );
 
 export default function AdminStadiumsRuntime({
@@ -412,14 +411,18 @@ export default function AdminStadiumsRuntime({
       : <AdminPlaceDialogContent {...placeDialogProps} />;
   };
 
+  const closeDialog = () => {
+    setPlaceDialog(null);
+    setDeletingPlaceId(null);
+  };
   const dialogContent = dialogMode === null
     ? null
     : visualQaStateOverride?.dialogPhase === 'fallback'
-      ? <AdminStadiumsDialogFallback mode={dialogMode} />
+      ? <AdminStadiumsDialogFallback mode={dialogMode} onClose={closeDialog} />
       : visualQaStateOverride?.dialogPhase === 'resolved'
         ? renderResolvedDialog()
         : (
-          <Suspense fallback={<AdminStadiumsDialogFallback mode={dialogMode} />}>
+          <Suspense fallback={<AdminStadiumsDialogFallback mode={dialogMode} onClose={closeDialog} />}>
             {renderResolvedDialog()}
           </Suspense>
         );

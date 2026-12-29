@@ -406,7 +406,7 @@ describe('MateDetail state coverage', () => {
     visitWithAuth('/mate/not-a-party-id');
 
     cy.contains('파티를 불러오지 못했습니다').should('be.visible');
-    cy.contains('유효하지 않은 파티 ID입니다.').should('be.visible');
+    cy.contains('잘못된 파티 주소입니다.').should('be.visible');
   });
 
   it('preserves the mate detail redirect target when auth bootstrap returns 401', () => {
@@ -658,8 +658,11 @@ describe('MateDetail state coverage', () => {
     cy.location('pathname').should('eq', `/mate/${party.id}`);
     cy.contains('고척스카이돔').should('be.visible');
     cy.contains('파티 정보를 불러오는 중').should('not.exist');
+    // The card is only a preview, so the page asks the server once. The dev server's StrictMode
+    // mounts twice and cancels the first request, so only completed requests count.
     cy.get('@getHistoryDetailParty.all').should((requests) => {
-      expect(requests.length).to.be.at.most(1);
+      const completed = (requests as unknown as Array<{ state: string }>).filter(({ state }) => state === 'Complete');
+      expect(completed, 'completed detail requests').to.have.length(1);
     });
   });
 });

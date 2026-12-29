@@ -1174,7 +1174,7 @@ describe('AI Chatbot', () => {
             typeAndSend(message);
             cy.wait('@rateLimitedMessage');
 
-            cy.get('[data-testid="chatbot-panel"]').contains('전 경기 실시간 스탯을 집계하고 있습니다.').should('exist');
+            cy.get('[data-testid="chatbot-panel"]').contains('요청이 많아 지금은 답변할 수 없습니다.').should('exist');
             cy.get('[data-testid="chatbot-panel"]').contains('11초 후 다시 시도').should('exist');
             cy.get('[data-testid="chatbot-panel"]').contains('button', '메시지 복구').should('exist').and('not.be.disabled');
 

@@ -246,11 +246,11 @@ export const logoutUser = async (isCurrentRequest?: () => boolean): Promise<void
     try {
       await privateGet<void>('/auth/logout/csrf', { skipAuthSessionHandling: true });
     } catch {
-      throw new AuthRequestNotDispatchedError('로그아웃 CSRF 토큰을 발급받지 못했습니다. 다시 시도해주세요.');
+      throw new AuthRequestNotDispatchedError('로그아웃하지 못했습니다. 다시 시도해주세요.');
     }
     if (isCurrentRequest && !isCurrentRequest()) throw new AuthOperationSupersededError();
     xsrfToken = getLogoutXsrfToken();
-    if (!xsrfToken) throw new AuthRequestNotDispatchedError('로그아웃 CSRF 토큰을 발급받지 못했습니다. 다시 시도해주세요.');
+    if (!xsrfToken) throw new AuthRequestNotDispatchedError('로그아웃하지 못했습니다. 다시 시도해주세요.');
   }
 
   await privatePost<void, undefined>('/auth/logout', undefined, {

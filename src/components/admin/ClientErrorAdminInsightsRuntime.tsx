@@ -10,8 +10,10 @@ import {
 
 export default function ClientErrorAdminInsightsRuntime({
   dashboard,
+  failed = false,
 }: {
   dashboard: AdminClientErrorDashboard | null;
+  failed?: boolean;
 }) {
   return (
     <div
@@ -70,7 +72,7 @@ export default function ClientErrorAdminInsightsRuntime({
               aria-live="polite"
               className="rounded-2xl border border-dashed border-slate-800 px-3 py-10 text-center text-caption text-slate-400 sm:px-4"
             >
-              최근 피드백이 없습니다.
+              {failed ? '최근 피드백을 불러오지 못했습니다.' : '최근 피드백이 없습니다.'}
             </div>
           )}
         </div>
@@ -138,7 +140,7 @@ export default function ClientErrorAdminInsightsRuntime({
               aria-live="polite"
               className="rounded-2xl border border-dashed border-slate-800 px-3 py-10 text-center text-caption text-slate-400 sm:px-4"
             >
-              최근 알림 이력이 없습니다.
+              {failed ? '최근 알림 이력을 불러오지 못했습니다.' : '최근 알림 이력이 없습니다.'}
             </div>
           )}
         </div>

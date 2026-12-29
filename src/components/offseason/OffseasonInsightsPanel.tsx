@@ -41,23 +41,22 @@ export function OffseasonInsightsPanel({
     const sectionMax = sectionSummary[0]?.[1] ?? 1;
 
     return (
-        <section className="min-w-0 space-y-4" data-testid="offseason-insights-panel">
+        <section className="min-w-0 space-y-4 break-keep" data-testid="offseason-insights-panel">
             <div className="px-1">
                 <h2 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white">현재 필터 요약</h2>
                 <p className="mt-1 text-15 font-semibold text-zinc-500 dark:text-white">
-                    지금 보이는 결과 기준으로 가장 활발한 팀, 구분 비중, 주요 이적을 바로 훑어볼 수 있습니다.
+                    선택한 조건에서 이적이 많은 팀과 주요 이적입니다.
                 </p>
             </div>
 
             <div className="grid gap-4 xl:grid-cols-[1.2fr_1fr_1.1fr]">
                 <Card className="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                    <div className="space-y-4 p-5">
+                    <div className="space-y-4 p-[min(1.25rem,5vw)]">
                         <div className="flex items-center gap-3">
-                            <div className="rounded-2xl bg-zinc-100 p-2 text-zinc-700 dark:bg-zinc-800 dark:text-white">
+                            <div className="rounded-md border border-border bg-muted/40 p-2 text-foreground">
                                 <Building2Icon className="h-5 w-5" />
                             </div>
                             <div>
-                                <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">Active Teams</p>
                                 <p className="text-lg font-black tracking-tight text-zinc-900 dark:text-white">가장 활발한 구단</p>
                             </div>
                         </div>
@@ -65,18 +64,18 @@ export function OffseasonInsightsPanel({
                             {teamSummary.map(([teamName, count], index) => (
                                 <div
                                     key={teamName}
-                                    className="flex min-w-0 items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50/80 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950/70"
+                                    className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50/80 px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950/70"
                                 >
-                                    <div className="flex min-w-0 items-center gap-3">
-                                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-zinc-900 text-caption font-black text-white dark:bg-white dark:text-white">
+                                    <div className="flex min-w-0 flex-auto flex-wrap items-center gap-3">
+                                        <span className="w-6 shrink-0 text-center text-lg font-black tabular-nums text-foreground">
                                             {index + 1}
                                         </span>
-                                        <div className="min-w-0">
+                                        <div className="min-w-0 flex-1 basis-24">
                                             <p className="break-words text-15 font-black tracking-tight text-zinc-900 [overflow-wrap:anywhere] dark:text-white">{teamName}</p>
-                                            <p className="text-caption font-semibold text-zinc-400 dark:text-white">현재 조건 기준 이동 건수</p>
+                                            <p className="text-caption font-semibold text-zinc-500 dark:text-white">현재 조건 기준 이동 건수</p>
                                         </div>
                                     </div>
-                                    <OffseasonPill className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-caption font-bold text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
+                                    <OffseasonPill className="text-caption font-bold tabular-nums text-foreground">
                                         {count}건
                                     </OffseasonPill>
                                 </div>
@@ -86,16 +85,15 @@ export function OffseasonInsightsPanel({
                 </Card>
 
                 <Card className="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                    <div className="space-y-4 p-5">
+                    <div className="space-y-4 p-[min(1.25rem,5vw)]">
                         <div>
-                            <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">Section Mix</p>
                             <p className="text-lg font-black tracking-tight text-zinc-900 dark:text-white">구분별 비중</p>
                         </div>
                         <div className="space-y-3">
                             {sectionSummary.map(([section, count]) => (
                                 <div key={section} className="space-y-2">
-                                    <div className="flex items-center justify-between gap-3">
-                                        <OffseasonSectionPill section={section} />
+                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                                        <OffseasonSectionPill section={section} className="min-w-fit" />
                                         <span className="text-caption font-bold text-zinc-500 dark:text-white">{count}건</span>
                                     </div>
                                     <div className="h-2 rounded-full bg-zinc-100 dark:bg-zinc-800">
@@ -111,13 +109,12 @@ export function OffseasonInsightsPanel({
                 </Card>
 
                 <Card className="rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                    <div className="space-y-4 p-5">
+                    <div className="space-y-4 p-[min(1.25rem,5vw)]">
                         <div className="flex items-center gap-3">
-                            <div className="rounded-2xl bg-zinc-100 p-2 text-zinc-700 dark:bg-zinc-800 dark:text-white">
+                            <div className="rounded-md border border-border bg-muted/40 p-2 text-foreground">
                                 <NewspaperIcon className="h-5 w-5" />
                             </div>
                             <div>
-                            <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-500 dark:text-zinc-400">Headlines</p>
                                 <p className="text-lg font-black tracking-tight text-zinc-900 dark:text-white">지금 볼 만한 이동</p>
                             </div>
                         </div>
@@ -127,19 +124,19 @@ export function OffseasonInsightsPanel({
                                     key={movement.id}
                                     type="button"
                                     onClick={() => onSelect(movement)}
-                                    className="min-h-11 w-full min-w-0 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-4 text-left transition-colors hover:border-emerald-300 hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99] dark:border-zinc-800 dark:bg-zinc-950/70 dark:hover:border-emerald-900/60 dark:hover:bg-emerald-950/20"
+                                    className="min-h-11 w-full min-w-0 rounded-2xl border border-zinc-200 bg-zinc-50/80 p-[min(1rem,4vw)] text-left transition-colors hover:border-zinc-400 hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99] dark:border-zinc-800 dark:bg-zinc-950/70 dark:hover:border-zinc-600 dark:hover:bg-zinc-800"
                                     data-testid={`offseason-insight-headline-${movement.id}`}
                                 >
                                     <div className="flex flex-wrap items-center justify-between gap-3">
                                         <div className="min-w-0">
-                                            <p className="break-words text-caption font-black uppercase tracking-[0.18em] text-zinc-500 [overflow-wrap:anywhere] dark:text-zinc-400">
+                                            <p className="break-words text-caption font-bold tabular-nums text-zinc-500 [overflow-wrap:anywhere] dark:text-zinc-400">
                                                 {formatDateLabel(movement.date)}
                                             </p>
                                             <p className="mt-1 break-words text-15 font-black tracking-tight text-zinc-900 [overflow-wrap:anywhere] dark:text-white">
                                                 {movement.player} · {getTeamKoreanName(movement.team)}
                                             </p>
                                         </div>
-                                        <OffseasonPill className="rounded-full border border-yellow-200 bg-yellow-100 px-2 py-0.5 text-caption font-black text-yellow-800 dark:border-yellow-900/60 dark:bg-yellow-950/40 dark:text-yellow-200">
+                                        <OffseasonPill className="shrink-0 border border-foreground/25 px-1.5 py-0.5 text-caption font-bold text-foreground">
                                             주요
                                         </OffseasonPill>
                                     </div>

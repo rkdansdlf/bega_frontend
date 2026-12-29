@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-export {};
+import { outsideBox } from '../support/clippedControls';
 
 const fixedNow = new Date('2026-06-14T12:00:00').getTime();
 const today = '2026-06-14';
@@ -111,6 +111,11 @@ describe('Home information priority', () => {
       .and('have.attr', 'data-priority', 'secondary')
       .and('contain', '전력분석실');
     cy.get('[data-testid="home-primary-prediction-cta"]').should('not.exist');
+    cy.get('[data-testid="home-secondary-panels"]', { timeout: 10000 }).should(($panels) => {
+      const matches = $panels[0].ownerDocument.querySelector('[data-testid="home-match-priority-panel"]')!;
+      expect(matches.getBoundingClientRect().bottom, 'matches come before the support panels')
+        .to.be.at.most($panels[0].getBoundingClientRect().top);
+    });
   });
 
   it('marks ranking, cheer, and mate as secondary support panels', () => {
@@ -123,5 +128,22 @@ describe('Home information priority', () => {
 
     cy.get('[data-testid="home-secondary-panels"] [data-home-panel-priority="secondary"]')
       .should('have.length', 3);
+  });
+
+  it('keeps the support panels inside a 320px screen with 200% text', () => {
+    cy.viewport(320, 844);
+    visitHome();
+    cy.document().then((doc) => { doc.documentElement.style.fontSize = '32px'; });
+
+    cy.get('[data-testid="home-secondary-ranking-next"]', { timeout: 10000 }).scrollIntoView();
+    cy.get('[data-testid="home-secondary-panels"]').should(($panels) => {
+      const panel = $panels[0].querySelector('[data-testid="home-secondary-ranking-next"]')!.closest('section')!;
+      expect(outsideBox(panel, 'button, h3'), 'outside the ranking panel').to.deep.equal([]);
+      for (const name of ['previous', 'next']) {
+        const rect = panel.querySelector(`[data-testid="home-secondary-ranking-${name}"]`)!.getBoundingClientRect();
+        expect(Math.min(rect.width, rect.height), `${name} season button`).to.be.at.least(44);
+      }
+    });
+    cy.screenshot('home-season-switcher-320-200', { capture: 'viewport' });
   });
 });

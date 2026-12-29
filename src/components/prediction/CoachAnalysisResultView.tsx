@@ -12,7 +12,7 @@ import { useMediaQuery } from '../../hooks/useMediaQuery';
 // react-markdown(+remark-gfm, ~50-70KB)은 오직 여기서만 쓰이고 기본 접힘 "상세 리포트" 안에 있다.
 // 펼칠 때만 청크를 받도록 lazy 분리한다.
 const CoachMarkdown = lazy(() => import('../common/CoachMarkdown'));
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import { resolveWinProbabilityDisplay } from '../../utils/coachWinProbability';
 import {
     getCoachReviewOutcomeLabel,
@@ -41,6 +41,8 @@ import RiskTimeline from './RiskTimeline';
 import RiskVersus from './RiskVersus';
 import { shortTeamName, useIsDark } from './coachRiskHelpers';
 import { getCoachTokens, IMPACT } from './coachStyleTokens';
+import { requestChatbotOpenWithPrompt } from '../../utils/chatbotLauncher';
+import { buildCoachFollowUpPrompts } from '../../utils/coachFollowUpPrompt';
 
 export interface CoachAnalysisResultViewProps {
     analysisData: CoachAnalysisData | null;
@@ -67,15 +69,15 @@ export interface CoachAnalysisResultViewProps {
 /** data_quality 별 톤(칩/사이드바 행). 신규 하드코딩 hex 없이 Tailwind arbitrary class 재사용. */
 const DATA_QUALITY_TONE: Record<CoachDataQuality, { chip: string; row: string }> = {
     grounded: {
-        chip: 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-200',
+        chip: 'border-border bg-card text-emerald-700 dark:text-emerald-300',
         row: 'text-emerald-700 dark:text-emerald-300',
     },
     partial: {
-        chip: 'border-slate-200 bg-slate-50 text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-white',
+        chip: 'border-border bg-card text-foreground',
         row: 'text-slate-700 dark:text-white',
     },
     insufficient: {
-        chip: 'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900/50 dark:bg-rose-950/30 dark:text-rose-200',
+        chip: 'border-border bg-card text-rose-700 dark:text-rose-300',
         row: 'text-rose-700 dark:text-rose-300',
     },
 };
@@ -553,14 +555,14 @@ function C1SummaryRail({
                             aria-current={active ? 'location' : undefined}
                             className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-13 font-extrabold transition-colors ${
                                 active
-                                    ? 'bg-emerald-50 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-100'
+                                    ? 'bg-muted text-foreground'
                                     : 'text-slate-600 hover:bg-slate-100 dark:text-white dark:hover:bg-white/5'
                             }`}
                         >
                             <Icon aria-hidden="true" className="h-3.5 w-3.5 shrink-0" />
                             <span className="min-w-0 flex-1 truncate">{item.label}</span>
                             {item.count !== null && (
-                                <span className="rounded-full bg-slate-200 px-1.5 py-0.5 text-10 font-black text-slate-600 dark:bg-slate-700 dark:text-white">
+                                <span className="text-11 font-semibold tabular-nums text-muted-foreground">
                                     {item.count}
                                 </span>
                             )}
@@ -658,7 +660,7 @@ function C1VersusHero({
                         {rows.slice(0, 2).map((row, idx) => (
                             <span
                                 key={`${name}-tag-${row.label}-${idx}`}
-                                className="rounded-full px-2 py-1 text-[11.5px] font-extrabold"
+                                className="rounded-md px-2 py-1 text-[11.5px] font-extrabold"
                                 style={shouldHighlight
                                     ? { background: t.c1TagWinBg, color: t.c1TagWinFg }
                                     : { background: t.c1TagLoseBg, color: t.c1TagLoseFg }}
@@ -771,11 +773,11 @@ function RiskEmptyState({ isReviewMode }: { isReviewMode: boolean }) {
                 <p style={{ margin: 0, fontSize: 13.5, fontWeight: 800, lineHeight: 1.4, color: t.textColor, wordBreak: 'keep-all' }}>
                     {isReviewMode
                         ? '경기에서 두드러진 리스크 요인이 나타나지 않았습니다.'
-                        : '현재 데이터 기준 특이 리스크가 식별되지 않았습니다.'}
+                        : '지금까지의 기록에서는 눈에 띄는 위험 요인이 없습니다.'}
                 </p>
                 {!isReviewMode && (
                     <p style={{ margin: '4px 0 0', fontSize: 12.5, fontWeight: 600, lineHeight: 1.5, color: t.subColor, wordBreak: 'keep-all' }}>
-                        데이터가 더 들어오면 회차 분포·영향 방향으로 업데이트됩니다.
+                        기록이 더 쌓이면 이닝별 위험 요인을 보여줍니다.
                     </p>
                 )}
             </div>
@@ -1045,6 +1047,46 @@ export default function CoachAnalysisResultView({
                             </details>
                         </section>
                     )}
+
+                    {(() => {
+                        const followUpPrompts = buildCoachFollowUpPrompts({
+                            analysisData,
+                            awayTeamName: awayTeamId ? shortTeamName(awayTeamId) : null,
+                            homeTeamName: homeTeamId ? shortTeamName(homeTeamId) : null,
+                            isReviewMode,
+                        });
+                        return (
+                            <section
+                                data-testid="coach-chatbot-followup"
+                                aria-label="AI 챗봇 이어서 질문하기"
+                                className="mt-8 rounded-xl border border-emerald-200/80 bg-emerald-50/60 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/30"
+                            >
+                                <div className="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <p className="m-0 text-15 font-extrabold text-slate-950 dark:text-white">
+                                            이 분석 내용으로 AI 챗봇에게 더 물어보기
+                                        </p>
+                                        <p className="m-0 mt-0.5 text-13 text-slate-600 dark:text-slate-300">
+                                            아래 추천 질문을 선택하면 챗봇 입력창에 경기 맥락이 바로 채워집니다.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className="mt-3 flex flex-wrap gap-2">
+                                    {followUpPrompts.map((item) => (
+                                        <button
+                                            key={item.id}
+                                            type="button"
+                                            data-testid={`coach-followup-${item.id}`}
+                                            onClick={() => requestChatbotOpenWithPrompt(item.prompt)}
+                                            className="inline-flex min-h-9 items-center rounded-full border border-emerald-300 bg-white px-3 py-1.5 text-13 font-semibold text-emerald-900 shadow-xs transition-colors hover:bg-emerald-100/80 dark:border-emerald-700/70 dark:bg-slate-900 dark:text-emerald-200 dark:hover:bg-emerald-900/50"
+                                        >
+                                            {item.label}
+                                        </button>
+                                    ))}
+                                </div>
+                            </section>
+                        );
+                    })()}
                 </div>
             </div>
         </div>

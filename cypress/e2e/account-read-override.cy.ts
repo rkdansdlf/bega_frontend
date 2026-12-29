@@ -26,7 +26,9 @@ describe('Account read override isolation', () => {
             const module = await load();
             unmount = module.mountAccountReadOverrideHarness(win.document.querySelector('#probe')!);
         });
-        cy.get('[data-testid="account-settings-sessions-error"]').should('contain.text', 'Synthetic read failure');
+        cy.get('[data-testid="account-settings-sessions-error"]')
+            .should('contain.text', '잠시 후 다시 시도해주세요.')
+            .and('not.contain.text', 'Synthetic read failure');
         cy.get('[data-testid="account-settings-sessions-retry"]').should('be.disabled').then(($button) => {
             ($button[0] as HTMLButtonElement).click();
         });

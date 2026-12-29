@@ -1,10 +1,12 @@
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import {
   PREDICTION_BRAND_TEXT_CLASS,
   PREDICTION_SOFT_CHIP_CLASS,
   PREDICTION_SURFACE_CARD_CLASS,
 } from '../prediction/predictionUiTokens';
 import type { SavedPredictionResponse } from '../../types/ranking';
+import { formatRankDiffBadge } from '../../utils/rankingAccuracy';
+import RankingPredictionAccuracyCard from './RankingPredictionAccuracyCard';
 import { RankingCheckIcon } from './RankingPredictionIcons';
 
 interface RankingPredictionResultPanelProps {
@@ -25,17 +27,21 @@ export default function RankingPredictionResultPanel({ result }: RankingPredicti
           {result.seasonYear} 시즌 결과
         </h2>
         <span
-          className={`${PREDICTION_SOFT_CHIP_CLASS} rounded-full px-3 py-1 text-body font-bold`}
+          className={`${PREDICTION_SOFT_CHIP_CLASS} rounded-md px-2 py-0.5 text-body font-semibold tabular-nums`}
           data-testid="ranking-result-score"
         >
           {teamDetails.length}개 중 {exactMatchCount}개 적중
         </span>
       </div>
 
+      <RankingPredictionAccuracyCard result={result} />
+
       <div className="grid gap-2 sm:grid-cols-2">
         {teamDetails.map((detail, index) => {
           const predictedRank = index + 1;
           const isExactMatch = detail.currentRank === predictedRank;
+          const rankDiff = detail.currentRank != null ? predictedRank - detail.currentRank : null;
+          const rankDiffBadge = formatRankDiffBadge(rankDiff);
 
           return (
             <div
@@ -43,7 +49,7 @@ export default function RankingPredictionResultPanel({ result }: RankingPredicti
               data-testid={`ranking-result-row-${detail.teamId}`}
               className={`min-w-0 overflow-hidden flex items-center gap-2.5 rounded-xl border p-2.5 ${
                 isExactMatch
-                  ? 'border-emerald-200 bg-emerald-50 dark:border-emerald-900/60 dark:bg-primary/10'
+                  ? 'border-primary/50 bg-white dark:border-primary-light/50 dark:bg-card'
                   : 'border-slate-200 bg-white dark:border-border dark:bg-card'
               }`}
             >
@@ -62,9 +68,23 @@ export default function RankingPredictionResultPanel({ result }: RankingPredicti
                   aria-label="정확히 적중"
                 />
               ) : (
-                <span className="flex-shrink-0 text-body font-semibold text-slate-400 dark:text-white/60">
-                  실제 {detail.currentRank ?? '-'}위
-                </span>
+                <div className="flex flex-shrink-0 items-center gap-1.5">
+                  {rankDiffBadge && (
+                    <span
+                      data-testid={`ranking-result-diff-${detail.teamId}`}
+                      className={`rounded-full px-1.5 py-0.5 text-11 font-bold tabular-nums ${
+                        (rankDiff ?? 0) > 0
+                          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+                          : 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'
+                      }`}
+                    >
+                      {rankDiffBadge}
+                    </span>
+                  )}
+                  <span className="text-body font-semibold text-slate-400 dark:text-white/60">
+                    실제 {detail.currentRank ?? '-'}위
+                  </span>
+                </div>
               )}
             </div>
           );

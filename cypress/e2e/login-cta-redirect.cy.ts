@@ -69,7 +69,7 @@ describe('Login CTA redirect preservation', () => {
         visitAsGuest('/account/deletion/recovery?token=recovery-token&redirect=%2Fmypage%3Fview%3DaccountSettings');
         cy.wait('@getRecoveryInfo');
 
-        cy.contains('로그인 화면으로').click();
+        cy.contains('로그인으로 돌아가기').click();
         cy.location('pathname').should('eq', '/login');
         cy.location('search').should('eq', `?redirect=${encodeURIComponent(accountSettingsRedirect)}`);
     });

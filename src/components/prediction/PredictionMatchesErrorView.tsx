@@ -3,12 +3,14 @@ import { Card } from '../ui/card';
 import EmptyState from '../common/EmptyState';
 import { isManualBaseballDataRequiredCode } from '../../utils/errorUtils';
 import { PredictionTrendingUpIcon } from './PredictionShellIcons';
+import { PREDICTION_SURFACE_CARD_CLASS } from './predictionUiTokens';
 
 interface PredictionMatchesErrorViewProps {
   matchesLoadErrorMessage: string | null;
   matchesLoadErrorCode: string | null;
   predictionRecoveryPath: string;
   onReloadMatches: () => void;
+  isRetrying?: boolean;
 }
 
 export default function PredictionMatchesErrorView({
@@ -16,6 +18,7 @@ export default function PredictionMatchesErrorView({
   matchesLoadErrorCode,
   predictionRecoveryPath,
   onReloadMatches,
+  isRetrying = false,
 }: PredictionMatchesErrorViewProps) {
   const isManualDataRequired = isManualBaseballDataRequiredCode(matchesLoadErrorCode);
   const title = isManualDataRequired
@@ -31,31 +34,16 @@ export default function PredictionMatchesErrorView({
   return (
     <Card
       data-testid="prediction-empty-state"
-      className={`relative overflow-hidden rounded-2xl border p-5 text-center shadow-sm dark:bg-card dark:shadow-md sm:p-7 ${
-        isManualDataRequired
-          ? 'border-amber-200 bg-amber-50/80 dark:border-amber-900/50'
-          : 'border-slate-200/70 bg-slate-50 dark:border-border'
-      }`}
+      className={`rounded-2xl p-5 text-center sm:p-8 ${PREDICTION_SURFACE_CARD_CLASS}`}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(115deg,rgba(100,116,139,0.07)_0px,rgba(100,116,139,0.07)_1px,transparent_1px,transparent_13px)]"
-      />
       <EmptyState
         testId="prediction-empty-state-content"
         title={title}
         description={description}
         tone={isManualDataRequired ? 'warning' : 'danger'}
-        className="relative min-h-0 border-0 bg-transparent p-0 shadow-none [&_h3]:break-keep"
+        className="min-h-0 border-0 bg-transparent p-0 text-foreground shadow-none dark:bg-transparent dark:text-foreground [&_h3]:break-keep [&_h3]:[overflow-wrap:anywhere] [&_p]:break-keep [&_p]:[overflow-wrap:anywhere]"
         icon={(
-          <div className="flex h-16 w-16 items-center justify-center rounded-full border border-slate-200 bg-white shadow-sm dark:border-border dark:bg-secondary">
-            <PredictionTrendingUpIcon className={`h-7 w-7 ${
-              isManualDataRequired
-                ? 'text-amber-600 dark:text-amber-300'
-                : 'text-slate-500 dark:text-white'
-            }`}
-            />
-          </div>
+          <PredictionTrendingUpIcon className="h-6 w-6" />
         )}
         action={(
           <>
@@ -63,9 +51,11 @@ export default function PredictionMatchesErrorView({
               data-testid="prediction-empty-retry"
               size="touch"
               variant="brand"
+              disabled={isRetrying}
+              aria-busy={isRetrying}
               onClick={onReloadMatches}
             >
-              다시 불러오기
+              {isRetrying ? '확인 중' : '다시 불러오기'}
             </Button>
             <Button
               data-testid="prediction-empty-recovery"

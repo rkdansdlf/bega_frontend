@@ -1,7 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import { useShallow } from 'zustand/react/shallow';
 
-import { useAuthStore } from '../store/authStore';
+import { isAdminRole, useAuthStore } from '../store/authStore';
 import {
   getPersistedAuthBootstrapMeta,
   hasPersistedAuthBootstrapHint,
@@ -11,12 +11,14 @@ import {
 export const useAuthBootstrapUiState = () => {
   const location = useLocation();
   const {
+    isAdmin,
     isAuthLoading,
     isLoggedIn,
     publicAuthBootstrapPhase,
     userId,
   } = useAuthStore(
     useShallow((state) => ({
+      isAdmin: isAdminRole(state.user?.role),
       isAuthLoading: state.isAuthLoading,
       isLoggedIn: Boolean(state.user),
       publicAuthBootstrapPhase: state.publicAuthBootstrapPhase,
@@ -31,6 +33,7 @@ export const useAuthBootstrapUiState = () => {
 
   return {
     authBootstrapMode,
+    isAdmin,
     isAuthBootstrapPending: !isLoggedIn && publicAuthBootstrapPhase !== 'idle',
     isAuthLoading,
     isLoggedIn,

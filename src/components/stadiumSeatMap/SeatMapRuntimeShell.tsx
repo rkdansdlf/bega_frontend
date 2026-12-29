@@ -11,8 +11,8 @@ import {
   StadiumSeatMapErrorBoundary,
   StadiumSeatMapErrorFallback,
   StadiumSeatMapLoadingSkeleton,
-} from '../StadiumSeatMapStates';
-import type { StadiumSeatMapShellTemplate } from '../stadiumSeatMapRegistry';
+} from '../stadium/StadiumSeatMapStates';
+import type { StadiumSeatMapShellTemplate } from '../stadium/stadiumSeatMapRegistry';
 
 interface SeatMapRuntimeShellProps {
   template: StadiumSeatMapShellTemplate;

@@ -2,7 +2,7 @@ import type { SVGProps } from 'react';
 
 import { CoachRiskItem } from '../../api/coach';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import {
     PredictionBaseballOutlineIcon,
     PredictionBrainIcon,

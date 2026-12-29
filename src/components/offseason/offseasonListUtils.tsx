@@ -11,26 +11,31 @@ const trimToText = (value?: string | null) => {
     return value.trim();
 };
 
-export const getSectionColor = (section: string) => {
-    const normalized = section?.toUpperCase() || '';
+const isFaSection = (section: string) => (section?.toUpperCase() || '').includes('FA');
 
-    if (normalized.includes('FA')) {
-        return 'border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-900/60 dark:bg-blue-950/30 dark:text-blue-200';
+export const getSectionColor = (section: string) => (
+    isFaSection(section)
+        ? 'border-primary bg-primary text-primary-foreground'
+        : 'border-border bg-card text-foreground'
+);
+
+export const getSectionAccent = (section: string): string | null => {
+    const normalized = section || '';
+
+    if (isFaSection(normalized)) {
+        return null;
     }
     if (normalized.includes('트레이드')) {
-        return 'border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-900/60 dark:bg-orange-950/30 dark:text-orange-200';
+        return 'bg-orange-500';
     }
     if (normalized.includes('외국인') || normalized.includes('용병')) {
-        return 'border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-900/60 dark:bg-violet-950/30 dark:text-violet-200';
-    }
-    if (normalized.includes('방출') || normalized.includes('웨이버')) {
-        return 'border-zinc-200 bg-zinc-100 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800/80 dark:text-white';
+        return 'bg-violet-500';
     }
     if (normalized.includes('군') || normalized.includes('상무') || normalized.includes('입대') || normalized.includes('전역')) {
-        return 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200';
+        return 'bg-emerald-600';
     }
 
-    return 'border-zinc-200 bg-white text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white';
+    return 'bg-zinc-400';
 };
 
 export const formatRemarks = (text?: string | null) => {

@@ -80,7 +80,7 @@ export default function BlockedUsersSection({
 
     return (
         <div
-            className="mypage-blocked-panel bg-card rounded-2xl shadow-lg border-2 border-border p-4 sm:p-6 md:p-8 mb-6"
+            className="mypage-blocked-panel bg-card rounded-2xl border border-border p-4 sm:p-6 md:p-8 mb-6"
             data-screen-label="차단 관리"
             data-testid="mypage-blocked-users-section"
         >

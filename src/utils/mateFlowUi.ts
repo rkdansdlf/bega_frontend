@@ -2,7 +2,7 @@ import type { BadgeType, PartyStatus } from '../types/mate';
 import { getMateStatusBadgeMeta } from './statusBadgeMeta';
 
 export const matePageShellClass =
-  'relative min-h-screen overflow-x-clip bg-gray-50 dark:bg-background transition-colors duration-200';
+  'relative min-h-screen overflow-x-clip break-keep bg-gray-50 [overflow-wrap:break-word] dark:bg-background transition-colors duration-200';
 
 export const mateHeroCardClass =
   'overflow-hidden rounded-xl border border-gray-200/90 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.06)] dark:border-white/15 dark:bg-card dark:shadow-[0_10px_28px_rgba(0,0,0,0.35)]';
@@ -17,7 +17,7 @@ export const mateMetaLabelClass =
   'text-13 font-semibold leading-snug text-gray-500 dark:text-white/70';
 
 export const mateSummaryGridClass =
-  'grid gap-3 sm:grid-cols-2';
+  'grid grid-cols-1 gap-3 sm:grid-cols-2';
 
 export const mateSubtlePanelClass =
   'rounded-xl border border-dashed border-gray-200 bg-white/80 dark:border-border/70 dark:bg-card/70';
@@ -46,20 +46,20 @@ export const getBadgeMeta = (badge?: BadgeType): { label: string; className: str
       return {
         label: '인증 호스트',
         className:
-          'border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-900/60 dark:bg-sky-950/35 dark:text-sky-300',
+          'border-border bg-card text-foreground',
       };
     case 'TRUSTED':
       return {
         label: '신뢰 배지',
         className:
-          'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900/60 dark:bg-amber-950/35 dark:text-amber-300',
+          'border-border bg-card text-foreground',
       };
     case 'NEW':
     default:
       return {
         label: '신규 호스트',
         className:
-          'border-slate-200 bg-slate-100 text-slate-600 dark:border-slate-800 dark:bg-slate-900/40 dark:text-white',
+          'border-border bg-card text-muted-foreground',
       };
   }
 };

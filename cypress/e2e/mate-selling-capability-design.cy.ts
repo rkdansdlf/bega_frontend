@@ -11,7 +11,7 @@ const party = { id: 990051, hostId: 990052, hostHandle: 'synthetic_seller', host
   description: '실제 판매가 아닌 합성 화면 검증입니다.', createdAt: '2098-12-01T00:00:00' };
 
 describe('Mate selling capability presentation without submission', () => {
-  for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+  for (const width of [320, 1280]) for (const font of [16, 32]) for (const theme of ([(width === 320) === (font === 16) ? 'light' : 'dark']) as Array<'light' | 'dark'>) {
     it(`${width}px / ${font}px / ${theme}`, () => {
       const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
       expect(new URL(origin).hostname).to.equal('127.0.0.1');
@@ -40,6 +40,7 @@ describe('Mate selling capability presentation without submission', () => {
       cy.intercept('**/api/**', (req) => { unexpected.push(`${req.method} ${req.url}`); req.reply({ statusCode: 503, body: {} }); });
       cy.intercept('**/auth/**', (req) => { unexpected.push(`${req.method} ${req.url}`); req.reply({ statusCode: 401, body: {} }); });
       cy.intercept('GET', `${origin}/api/auth/mypage`, { body: { success: true, data: toAuthApiUser(viewer) } });
+      cy.intercept('GET', `${origin}/api/users/${viewer.id}/social-verified`, { body: { success: true, data: true } });
       cy.intercept('GET', `${origin}/api/dm/rooms/my`, { body: { success: true, data: [] } });
       cy.intercept('GET', `${origin}/api/chat/my/unread-counts`, { body: { success: true, data: 0 } });
       cy.intercept('GET', `${origin}/api/notifications/my`, { body: [] });
@@ -119,11 +120,11 @@ describe('Mate selling capability presentation without submission', () => {
       };
       cy.viewport(width, width === 1280 ? 900 : 844); visit();
       cy.wrap(null).should(() => expect(capabilityReads).to.equal(1));
-      sample('pending', '결제 모드를 확인하는 중입니다.');
+      sample('pending', '구매 가능 여부를 확인하는 중입니다.');
       cy.then(() => release()); cy.wait('@selling-capability').its('response.statusCode').should('equal', 503);
-      sample('error', '결제 모드 정보를 확인할 수 없어 판매 신청을 잠시 막았습니다.');
+      sample('error', '구매 가능 여부를 확인하지 못해 신청을 잠시 막았어요. 새로고침 후 다시 시도해 주세요.');
       cy.then(() => { mode = 'required'; }); visit(); cy.wait('@selling-capability').its('response.statusCode').should('equal', 200);
-      sample('required', '현재 서버가 앱 결제를 요구하지만 결제 화면이 아직 연결되지 않았습니다.');
+      sample('required', '지금은 티켓 구매 신청을 받을 수 없어요. 앱 결제 기능을 준비하고 있습니다.');
       cy.then(() => { mode = 'available'; }); visit(); cy.wait('@selling-capability').its('response.statusCode').should('equal', 200);
       sample('available', '구매 신청 후 호스트 승인 시 채팅으로 직거래 시간과 장소를 조율합니다.');
       cy.then(() => {

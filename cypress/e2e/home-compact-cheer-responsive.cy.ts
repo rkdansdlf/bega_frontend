@@ -130,8 +130,12 @@ const visitResponsiveHome = () => {
   });
 };
 
+// Kept cells: together they catch every injected defect the full matrix caught
+// (docs/design-integrity-escape-analysis.md §20-2).
+const cells=[{width:1280,font:32,theme:'dark'},{width:1536,font:16,theme:'light'}] as const;
+
 describe('Home compact cheer row readability',()=>{
- for(const width of [1280,1536]) for(const font of [16,32]) for(const theme of ['light','dark'] as const){
+ for(const {width,font,theme} of cells){
   it(`${width}-${font}-${theme}`,()=>{
    let writes=0; const id=`${width}-${font}-${theme}`;
    cy.intercept({url:'**',middleware:true},req=>{const u=new URL(req.url),origin=new URL(String(Cypress.config('baseUrl')));if(!['GET','HEAD','OPTIONS'].includes(req.method)){writes++;return req.reply({statusCode:503,body:'blocked'});}if(u.origin!==origin.origin)return req.reply({forceNetworkError:true,log:false});if(!u.searchParams.has('import')&&/\/(202a55c2e2083b7f096b21380d22d1769e56d762|5162bdc3599041e7b7b1da494d7d0dcc490e5893|b414fb1229152a89657a33002953975be2a9217b)[^/]*\.png$/i.test(u.pathname))return req.reply({statusCode:404,body:''});});
@@ -144,10 +148,29 @@ describe('Home compact cheer row readability',()=>{
       const counts=el.lastElementChild!.querySelectorAll('span');const countRect=el.lastElementChild!.getBoundingClientRect();
       expect(r.width,'logo width').closeTo(24,0.5);expect(logo.textContent).eq(expected);expect(text.height,'fallback single line').at.most(12);expect(text.left).at.least(r.left-1);expect(text.right).at.most(r.right+1);
       expect(t.width,'title space').at.least(Math.min(8*font,inner)-1);expect(el.scrollWidth,'row horizontal fit').at.most(el.clientWidth+1);
+      const card=el.closest('.overflow-y-auto')!;expect(card.scrollWidth,'panel does not scroll sideways').at.most(card.clientWidth+1);
       expect(counts).have.length(2);expect(counts[0].textContent?.trim()).eq('43');expect(counts[1].textContent?.trim()).eq('4');
       expect(t.right<=countRect.left+1 || countRect.right<=t.left+1 || t.bottom<=countRect.top+1 || countRect.bottom<=t.top+1,'title and counts do not overlap').eq(true);
     });
    }
+   // Large text used to cut the ranking rows at a fixed height, hiding the team names, and shorten the panel titles.
+   cy.get('html').should(($html) => expect($html[0].scrollWidth, 'document width').to.be.at.most(width));
+   cy.get('[data-testid="home-secondary-panels"]').should(($panels) => {
+    const area=$panels[0].getBoundingClientRect();
+    expect(area.left>=0&&area.right<=width,`panels ${area.left}-${area.right} inside the ${width}px screen`).to.equal(true);
+    const shown=(el:Element)=>el.getBoundingClientRect().width>0;
+    const titles=Array.from($panels[0].querySelectorAll('h3')).filter(shown);
+    expect(titles.map((title)=>title.textContent?.trim())).to.include.members(['실시간 인기 응원글','직관 메이트 찾기','팀 순위']);
+    titles.forEach((title)=>title.querySelectorAll('span').forEach((text)=>expect(text.scrollWidth,`${text.textContent} fits`).to.be.at.most(text.clientWidth+1)));
+    const bars=Array.from($panels[0].querySelectorAll('[role="img"][aria-label*="시즌 전적 막대"]')).filter(shown);
+    expect(bars,'ranking rows').to.have.length(4);
+    bars.forEach((bar)=>{
+     const row=bar.closest('.group')!, box=row.getBoundingClientRect(), name=row.querySelector('p')!;
+     expect(name.getBoundingClientRect().width,`${name.textContent} width`).to.be.at.least(48);
+     expect(name.scrollWidth,`${name.textContent} is not shortened`).to.be.at.most(name.clientWidth+1);
+     row.querySelectorAll('p').forEach((text)=>{const r=text.getBoundingClientRect();expect(r.top>=box.top-1&&r.bottom<=box.bottom+1&&r.right<=box.right+1,`${text.textContent} inside its row`).to.equal(true);});
+    });
+   });
    cy.screenshot(`home-compact-row-${id}`,{capture:'viewport'});cy.then(()=>expect(writes).eq(0));
   });
  }

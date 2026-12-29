@@ -29,14 +29,11 @@ class ClosedSocket extends EventTarget {
 
 type Scenario = 'empty' | 'pending' | 'approved';
 const cases: Array<{ width: number; font: number; theme: 'light' | 'dark'; scenario: Scenario; editing?: boolean }> = [
-    { width: 320, font: 16, theme: 'light', scenario: 'empty' },
     { width: 320, font: 32, theme: 'dark', scenario: 'pending' },
     { width: 390, font: 32, theme: 'light', scenario: 'approved' },
-    { width: 640, font: 16, theme: 'dark', scenario: 'empty' },
     { width: 1023, font: 16, theme: 'light', scenario: 'pending' },
     { width: 1024, font: 16, theme: 'dark', scenario: 'empty' },
     { width: 320, font: 32, theme: 'light', scenario: 'empty', editing: true },
-    { width: 1280, font: 16, theme: 'light', scenario: 'pending' },
 ];
 
 describe('Mate manage delete entry (synthetic)', () => {
@@ -109,8 +106,8 @@ describe('Mate manage delete entry (synthetic)', () => {
                     const html = String(res.body)
                         .replace(/<link[^>]*rel="(?:dns-prefetch|preconnect)"[^>]*>/g, '')
                         .replace(/<noscript>[\s\S]*?cdn\.jsdelivr\.net[\s\S]*?<\/noscript>/, '')
-                        .replace(/<script>\s*\(function \(\) \{\s*var HREF = 'https:\/\/cdn\.jsdelivr\.net[\s\S]*?<\/script>/, '');
-                    expect(html, 'no deferred external font loader').not.to.contain('cdn.jsdelivr.net');
+                        .replace(/<script[^>]*src="\/pretendard-loader\.js"[^>]*><\/script>/, '');
+                    expect(html, 'no deferred external font loader').not.to.contain('cdn.jsdelivr.net').and.not.to.contain('pretendard-loader.js');
                     res.body = html;
                 });
             });

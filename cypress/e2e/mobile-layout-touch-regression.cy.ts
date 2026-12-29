@@ -275,9 +275,14 @@ const assertNoBottomNavOverlap = (navTestId: string) => {
   cy.get(`[data-testid="${navTestId}"]`).should('be.visible');
   Cypress._.times(6, () => {
     cy.window().then((win) => {
-      win.scrollTo(0, win.document.documentElement.scrollHeight);
+      // 페이지의 부드러운 스크롤을 따르면 끝에 닿기 전에 겹침을 재게 된다.
+      win.scrollTo({ top: win.document.documentElement.scrollHeight, behavior: 'instant' });
     });
     cy.wait(250);
+  });
+  cy.window().should((win) => {
+    const root = win.document.documentElement;
+    expect(root.scrollHeight - root.clientHeight - win.scrollY, 'page is scrolled to the end').to.be.at.most(1);
   });
 
   cy.get(`[data-testid="${navTestId}"]`).then(($nav) => {

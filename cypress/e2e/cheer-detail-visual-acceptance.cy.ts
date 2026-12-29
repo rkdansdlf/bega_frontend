@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-export {};
+import { backgroundLuminance, findClippedControls, splitWords } from '../support/clippedControls';
 
 type ThemeMode = 'light' | 'dark';
 
@@ -11,11 +11,10 @@ interface Scenario {
 }
 
 const postId = 7101;
+// Cells kept by injected-defect measurement (docs/design-integrity-escape-analysis.md §19-2).
 const scenarios: Scenario[] = [
-  { id: 'mobile-390-light', viewport: [390, 844], theme: 'light' },
   { id: 'mobile-390-dark', viewport: [390, 844], theme: 'dark' },
   { id: 'desktop-1440-light', viewport: [1440, 900], theme: 'light' },
-  { id: 'desktop-1440-dark', viewport: [1440, 900], theme: 'dark' },
 ];
 
 const post = {
@@ -74,8 +73,8 @@ describe('Cheer post detail visual acceptance', () => {
     }).as('getCheerComments');
   });
 
-  it('renders the populated guest detail in mobile and desktop light/dark viewports', () => {
-    scenarios.forEach((scenario) => {
+  scenarios.forEach((scenario) => {
+    it(`renders the populated guest detail at ${scenario.id}`, () => {
       cy.viewport(...scenario.viewport);
       cy.visit(`/cheer/${postId}`, {
         onBeforeLoad(win) {
@@ -103,6 +102,28 @@ describe('Cheer post detail visual acceptance', () => {
       cy.contains('응원 기록자').should('be.visible');
       cy.get('body').should(($body) => {
         expect($body[0].innerText.split(post.content).length - 1).to.eq(1);
+      });
+      cy.get('html').should(scenario.theme === 'dark' ? 'have.class' : 'not.have.class', 'dark');
+      cy.get('[data-testid="cheer-detail-article"]').should(($article) => {
+        const luminance = backgroundLuminance($article[0]);
+        if (scenario.theme === 'dark') expect(luminance, 'dark article surface').to.be.below(0.1);
+        else expect(luminance, 'light article surface').to.be.above(0.8);
+      });
+      // The article hides its overflow, so a control that is too wide never widens the document.
+      cy.document().should((doc) => {
+        expect(findClippedControls(doc), 'controls cut off').to.deep.equal([]);
+      });
+      ['좋아요', '댓글', '리포스트', '북마크'].forEach((label) => {
+        cy.get(`[data-testid="cheer-detail-article"] button[aria-label*="${label}"]`).first().should(($button) => {
+          const rect = $button[0].getBoundingClientRect();
+          expect(rect.width, `${label} width`).to.be.at.least(44);
+          expect(rect.height, `${label} height`).to.be.at.least(44);
+        });
+      });
+      // The date may wrap between words, never inside one ("9" on one line, "일" on the next).
+      cy.contains('span', '원문 작성').next().should(($date) => {
+        expect($date.text().trim().split(/\s+/).length, 'date words').to.be.greaterThan(1);
+        expect(splitWords($date[0]), 'date words split across lines').to.deep.equal([]);
       });
       cy.screenshot(`cheer-detail-${scenario.id}-top`, { capture: 'viewport' });
 

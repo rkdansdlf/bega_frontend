@@ -4,8 +4,10 @@ import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 
 // Native forward Tab only. Never activate a menu or management action.
 describe('Admin menu synthetic role and forward-Tab visibility', () => {
-    for (const role of ['ROLE_ADMIN', 'ROLE_SUPER_ADMIN'] as const) {
-        for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // Reduced by detection (docs/design-integrity-escape-analysis.md §17-2).
+    for (const [role, width, font, theme] of [
+        ['ROLE_ADMIN', 320, 32, 'dark'], ['ROLE_SUPER_ADMIN', 390, 16, 'light'], ['ROLE_SUPER_ADMIN', 1280, 16, 'light'],
+    ] as const) {
             it(`${role} / ${width}px / ${font}px / ${theme}`, () => {
                 const id = `${role}-${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
                 expect(new URL(origin).hostname).to.equal('127.0.0.1');
@@ -95,6 +97,5 @@ describe('Admin menu synthetic role and forward-Tab visibility', () => {
                 }); cy.then(persist);
                 cy.then(() => expect(findings, 'Admin menu forward-Tab design findings').to.deep.equal([]));
             });
-        }
     }
 });

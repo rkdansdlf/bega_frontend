@@ -10,6 +10,11 @@ const LazyHomeQueryProvider = lazy(() => import('./HomeQueryProvider'));
 const LazyHomeSecondaryPanels = lazy(() => import('./HomeSecondaryPanelsContainer'));
 
 const HOME_DEFERRED_AD_SLOT_DELAY_MS = 400;
+const shouldShowWelcomeGuide = () => (
+  typeof window !== 'undefined'
+  && !localStorage.getItem('bega_dont_show_guide')
+  && !localStorage.getItem('bega_has_visited')
+);
 const getCalendarMonth = (date: Date) => new Date(date.getFullYear(), date.getMonth(), 1);
 
 interface HomeDeferredSurfacesProps {
@@ -49,7 +54,7 @@ export default function HomeDeferredSurfaces({
   const wasCalendarOpenRef = useRef(false);
   const [calendarMonth, setCalendarMonth] = useState(() => getCalendarMonth(selectedDate));
   const [shouldMountAdSlot, setShouldMountAdSlot] = useState(false);
-  const [shouldMountWelcomeGuide, setShouldMountWelcomeGuide] = useState(false);
+  const [shouldMountWelcomeGuide] = useState(shouldShowWelcomeGuide);
 
   useEffect(() => {
     if (visualQaDisableAdSlot || shouldMountAdSlot) {
@@ -68,15 +73,6 @@ export default function HomeDeferredSurfaces({
       }
     };
   }, [shouldMountAdSlot, visualQaDisableAdSlot]);
-
-  useEffect(() => {
-    const dontShowAgain = localStorage.getItem('bega_dont_show_guide');
-    const hasVisited = localStorage.getItem('bega_has_visited');
-
-    if (!dontShowAgain && !hasVisited) {
-      setShouldMountWelcomeGuide(true);
-    }
-  }, []);
 
   useEffect(() => {
     // Only re-sync the browsed month when the dialog transitions from closed

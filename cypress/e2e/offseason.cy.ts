@@ -190,3 +190,28 @@ describe('OffSeasonHome manual baseball data state', () => {
         cy.contains(/시상식 결과|\d{4} 포스트시즌 결과|최종 순위|V3/).should('not.exist');
     });
 });
+
+describe('OffSeasonHome postseason bracket season', () => {
+    for (const [layout, width, height] of [['mobile', 390, 844], ['desktop', 1280, 900]] as const) {
+        it(`does not show the 2025 bracket as the 2026 result on ${layout}`, () => {
+            cy.intercept('GET', '**/kbo/offseason/movements*', { statusCode: 200, body: [] }).as('getMovements');
+            cy.intercept('GET', '**/kbo/offseason/metadata*', { statusCode: 200, body: { awards: [] } }).as('getMetadata');
+            cy.intercept('GET', '**/kbo/rankings/2026*', {
+                statusCode: 200,
+                body: { rankingSeasonYear: 2026, rankingSourceMessage: '', isOffSeason: true, rankings: [] },
+            }).as('getRankings');
+
+            cy.viewport(width, height);
+            // 2026-11-01 00:30 KST: the first day the page reports the 2026 season.
+            cy.clock(Date.UTC(2026, 9, 31, 15, 30), ['Date']);
+            cy.visit('/offseason');
+            cy.wait(['@getMovements', '@getMetadata', '@getRankings']);
+
+            cy.contains('h2', '2026 포스트시즌 결과').should('be.visible');
+            cy.get('[data-testid="offseason-postseason-unavailable"]').scrollIntoView().should('be.visible');
+            cy.contains(/와일드카드|플레이오프|한국시리즈|V3/).should('not.exist');
+            cy.contains('h2', '시상식 결과').should('exist');
+            cy.contains('h2', '최종 순위').should('exist');
+        });
+    }
+});

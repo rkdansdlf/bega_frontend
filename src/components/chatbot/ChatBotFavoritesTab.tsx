@@ -66,7 +66,7 @@ export default function ChatBotFavoritesTab({
   const renderedIsLoadingFavorites = visualQaStateOverride?.isLoadingFavorites ?? isLoadingFavorites;
 
   return (
-    <div className="flex h-full flex-col" data-testid="chatbot-favorites-tab">
+    <div className="flex h-full flex-col break-keep [overflow-wrap:break-word]" data-testid="chatbot-favorites-tab">
       <p className="mb-3 text-body text-muted-foreground">저장한 답변을 다시 열고, 복사하거나 같은 질문을 이어갈 수 있습니다.</p>
       <div className="flex-1 space-y-3 overflow-y-auto">
         {renderedIsLoadingFavorites ? (

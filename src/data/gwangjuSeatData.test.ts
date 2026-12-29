@@ -614,7 +614,7 @@ test('광주 외부 시야 페이지는 운영자 수동 참고로만 보존한�
 });
 
 test('광주 정상 좌석도는 운영자 pending 안내 배너를 노출하지 않는다', () => {
-  const source = readFileSync(new URL('../components/gwangju/GwangjuSeatMapSvg.tsx', import.meta.url), 'utf8');
+  const source = readFileSync(new URL('../components/stadiums/gwangju/GwangjuSeatMapSvg.tsx', import.meta.url), 'utf8');
 
   assert.equal(source.includes('일부 좌석 선택 준비 중'), false);
   assert.equal(source.includes('hasPendingOperatorSections'), false);
@@ -625,7 +625,7 @@ test('광주 정상 좌석도는 운영자 pending 안내 배너를 노출하지
 });
 
 test('광주 M/N 시설 마커 차단 layer는 좌석 hit-area 위에서 선택을 막는다', () => {
-  const source = readFileSync(new URL('../components/gwangju/GwangjuSeatMapSvg.tsx', import.meta.url), 'utf8');
+  const source = readFileSync(new URL('../components/stadiums/gwangju/GwangjuSeatMapSvg.tsx', import.meta.url), 'utf8');
   const seatLayerIndex = source.indexOf('GWANGJU_BLOCKS.map');
   const markerLayerIndex = source.indexOf('GWANGJU_NON_SELECTABLE_MARKER_ZONES.map');
   const markerLayerSource = source.slice(markerLayerIndex);
@@ -1111,8 +1111,8 @@ test('광주 구역별 정밀화 manifest와 package script는 v44 image alignme
   const visualHitSplitAuditSource = coreQaSource;
   const artifactScopeAuditSource = readFileSync(new URL('../../scripts/gwangju-seatmap-artifact-scope-audit.mjs', import.meta.url), 'utf8');
   const packageSource = readFileSync(new URL('../../package.json', import.meta.url), 'utf8');
-  const svgSource = readFileSync(new URL('../components/gwangju/GwangjuSeatMapSvg.tsx', import.meta.url), 'utf8');
-  const componentSource = readFileSync(new URL('../components/gwangju/GwangjuSeatMap.tsx', import.meta.url), 'utf8');
+  const svgSource = readFileSync(new URL('../components/stadiums/gwangju/GwangjuSeatMapSvg.tsx', import.meta.url), 'utf8');
+  const componentSource = readFileSync(new URL('../components/stadiums/gwangju/GwangjuSeatMap.tsx', import.meta.url), 'utf8');
   const runtimeLayerSource = coreQaSource;
   const browserAuditSource = readFileSync(new URL('../../scripts/stadium-ux-audit.mjs', import.meta.url), 'utf8');
   const browserEvidenceSource = evidenceWorksetOpsSource;

@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { chromium, type Browser, type Page } from 'playwright';
 import { createServer, type Plugin, type ViteDevServer } from 'vite';
-import { newScaledPage } from '../browserTestTimeouts';
+import { newScaledPage } from '../common/browserTestTimeouts';
 
 const pagePath = '/__seat-map-section-finder-test.html';
 const entryPath = '/__seat-map-section-finder-test.tsx';
@@ -91,9 +91,9 @@ const createSectionFinderPlugin = (): Plugin => ({
     if (!overflowMutation) return undefined;
     const mutations = [
       ['flex min-w-0 items-center', 'flex items-center'],
-      ['min-w-0 max-w-[50%] shrink-0 truncate ', 'shrink-0 '],
+      ['min-w-0 max-w-[50%] shrink-0 [overflow-wrap:anywhere] rounded-full ', 'shrink-0 whitespace-nowrap rounded-full '],
       ['flex min-w-0 max-w-full flex-wrap', 'flex flex-wrap'],
-      ['max-w-[50%] shrink-0 truncate whitespace-nowrap rounded-full ', 'shrink-0 whitespace-nowrap rounded-full '],
+      ['max-w-[max(50%,min(100%,7.5rem))] truncate whitespace-nowrap rounded-full ', 'shrink-0 whitespace-nowrap rounded-full '],
       ['min-w-0 max-w-full break-words text-xs ', 'text-xs '],
     ] as const;
     let transformed = code;

@@ -5,7 +5,8 @@ import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 
 // Only fictional catalog reads and local selections. Never generate or evaluate a draft.
 describe('Admin AI evaluation catalog read presentation', () => {
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // Four of the original 12 cells: 390px and the second theme caught nothing these miss (docs §13-3).
+    for (const width of [320, 1280]) for (const font of [16, 32]) for (const theme of ([(width === 320) === (font === 16) ? 'light' : 'dark']) as Array<'light' | 'dark'>) {
         it(`${width} / ${font} / ${theme}`, () => {
             const origin = new URL(String(Cypress.config('baseUrl'))).origin, id = `${width}-${font}-${theme}`;
             expect(new URL(origin).hostname).to.equal('127.0.0.1');
@@ -161,10 +162,13 @@ describe('Admin AI evaluation catalog read presentation', () => {
                 });
             };
             sampleSiblingAiCardLayout();
-            cy.get(select).should('be.disabled').and('contain.text', '평가 케이스 로딩 중'); cy.get(run).should('be.disabled'); sample('initial-held');
+            cy.get(select).should('be.disabled').and('contain.text', '로딩 중'); cy.get(run).should('be.disabled'); sample('initial-held');
             cy.then(() => gates[0].release()); cy.wait('@eval-cases-1');
+            // One failed read stays failed: no automatic repeat until the refresh button is pressed.
+            cy.get(error).should('have.attr', 'role', 'alert').and('not.be.empty'); cy.wait(500); cy.then(() => expect(requests).to.deep.equal([1])); sample('after503-error');
+            align(refresh); cy.get(refresh).click({ scrollBehavior: false });
             cy.wrap(null).should(() => expect(requests).to.deep.equal([1, 2]));
-            cy.get(select).should('be.disabled'); sample('after503-repeat-held');
+            cy.get(select).should('be.disabled'); sample('after503-refresh-held');
             cy.then(() => gates[1].release()); cy.wait('@eval-cases-2');
             cy.get(select).should('be.enabled'); align(select); cy.get(select).select('CASE_B', noScrollSelectOptions);
             const assertData = (enabled = true) => {
@@ -202,19 +206,16 @@ describe('Admin AI evaluation catalog read presentation', () => {
             cy.wrap(null).should(() => expect(requests).to.deep.equal([1, 2, 3, 4])); cy.then(() => gates[3].release()); cy.wait('@eval-cases-4');
             cy.get(error).should('not.exist'); assertData(); sample('recovered');
             align(scenario); cy.get(scenario).select('UI_EMPTY', noScrollSelectOptions);
-            cy.get(select).should('be.disabled').and('contain.text', '시나리오용 케이스 없음'); cy.get(keywords).should('not.exist'); cy.get(error).should('not.exist'); sample('filtered-empty');
+            cy.get(select).should('be.disabled').and('contain.text', '없음'); cy.get(keywords).should('not.exist'); cy.get(error).should('not.exist'); sample('filtered-empty');
             align(scenario); cy.get(scenario).select('UI_ALPHA', noScrollSelectOptions); cy.get(select).should('have.value', 'CASE_A');
             cy.get(keywords).children().should(($nodes) => expect(Array.from($nodes, (node) => node.textContent)).to.deep.equal(['alpha', 'safe']));
             cy.get(run).should('be.disabled'); sample('filter-return');
             cy.then(() => {
                 expect(findings, 'AI evaluation and tab layout').to.deep.equal([]);
                 expect(siblingLayoutFindings, 'AI sibling card layout').to.deep.equal([]);
-                expect(requests.length).to.be.within(4, 5);
-                expect(replies.slice(0, 4)).to.deep.equal([503, 200, 503, 200]);
-                expect(replies.slice(4)).to.deep.equal(Array(requests.length - 4).fill(200));
-                expect(siblings.presets).to.be.within(1, 2);
-                expect(siblings.health).to.be.at.least(1);
-                expect(siblings.artifacts).to.be.at.least(1);
+                expect(requests).to.deep.equal([1, 2, 3, 4]);
+                expect(replies).to.deep.equal([503, 200, 503, 200]);
+                expect(siblings.presets).to.equal(1); expect(siblings.health).to.equal(1); expect(siblings.artifacts).to.equal(1);
                 expect(tabs).to.deep.equal([{ trusted: true, shift: false }, { trusted: true, shift: true }]);
                 expect(writes).to.deep.equal([]); expect(unknown).to.deep.equal([]);
                 expect(foreignRequests).to.deep.equal([

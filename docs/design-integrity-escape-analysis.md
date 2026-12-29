@@ -267,8 +267,134 @@ npm run design-snapshots:update   # 의도한 변경일 때 후보 기준 이미
 | auth-secondary-pages-visual-acceptance | 20 | 20 | 4 | 유지 | 0 |
 | logout-revocation | 13 | 13 | 3 | 유지 | 0 |
 | design-responsive-regression (§8-11) | 38 | 22 | 7 (보강 전 6) | 7/7 | 0 |
+| account-recovery-read-design (§13-3) | 12 | 4 | 4 | 4/4 | 0 |
+| admin-ai-health-summary-regression (§13-3) | 12 | 4 | 4 | 4/4 | 0 |
+| admin-ai-artifacts-design (§13-3) | 12 | 4 | 4 | 4/4 | 0 |
+| admin-ai-presets-design (§13-3) | 12 | 4 | 4 | 4/4 | 0 |
+| admin-ai-eval-cases-design (§13-3) | 12 | 4 | 4 | 4/4 | 0 |
+| admin-ai-read-states-design (§13-3) | 12 | 4 | 4 | 4/4 | 0 |
+| admin-report-focus-design (§14-3) | 24 | 4 | 4 | 4/4 | 0 |
+| admin-report-reverse-focus-design (§14-3) | 24 | 4 | 4 | 4/4 | 0 |
+| admin-report-nested-confirm-design (§14-3) | 24 | 4 | 4 | 4/4 | 0 |
+| admin-seat-view-focus-design (§14-3) | 24 | 4 | 4 | 4/4 | 0 |
+| admin-community-delete-dialog-design (§14-3) | 24 | 8 | 5 | 5/5 | 0 |
+| admin-user-delete-dialog-design (§14-3) | 24 | 4 | 4 | 4/4 | 0 |
+| admin-stats-unknown-design (§14-3) | 12 | 4 | 3 | 3/3 | 0 |
+| admin-shell-copy-design (§14-3) | 12 | 4 | 3 | 3/3 | 0 |
+| admin-game-status-read-design (§15-2) | 12 | 4 | 5 | 5/5 | 0 |
+| admin-place-delete-dialog-design (§15-2) | 12 | 4 | 5 | 5/5 | 0 |
+| qa-legal-pages-large-text-visual (§15-2) | 24 | 8 | 6 | 6/6 | 0 |
+| mate-manage-delete-entry (§15-2) | 8 | 5 | 5 | 5/5 | 0 |
+| dm-inbox-visual-acceptance (§15-2) | 16 | 6 | 6 | 6/6 | 0 |
+| stadium-state-responsive-visual (§15-2) | 12 | 4 | 5 | 5/5 | 0 |
+| mate-selling-capability-design (§15-2) | 12 | 4 | 3 | 3/3 | 0 |
+| not-found-short-copy (§16-2) | 16 | 3 | 7 | 7/7 | 0 |
+| not-found-short-copy-390 (§16-2) | 4 | 2 | 6 | 6/6 | 0 |
+| not-found-short-enter (§16-2) | 12 | 3 | 8 | 8/8 | 0 |
+| not-found-short-focused (§16-2) | 12 | 3 | 8 | 8/8 | 0 |
+| not-found-short-keyboard (§16-2) | 12 | 3 | 7 | 7/7 | 0 |
+| not-found-short-pointer (§16-2) | 12 | 3 | 7 | 7/7 | 0 |
+| not-found-short-privacy-enter (§16-2) | 12 | 3 | 9 | 9/9 | 0 |
+| not-found-static-synthetic (§16-2) | 12 | 2 | 7 | 7/7 | 0 |
+| oauth-email-confirm-copy-regression (§16-2) | 12 | 3 | 8 | 8/8 | 0 |
+| oauth-email-confirm-enter-chrome-diagnostic (§16-2) | 12 | 2 | 8 | 8/8 | 0 |
+| oauth-email-confirm-enter-design (§16-2) | 12 | 2 | 8 | 8/8 | 0 |
+| oauth-email-confirm-keyboard-design (§16-2) | 12 | 2 | 8 | 8/8 | 0 |
+| oauth-email-confirm-retry-design (§16-2) | 12 | 2 | 7 | 7/7 | 0 |
+| admin-client-errors-states-design (§17-2) | 12 | 3 | 8 | 8/8 | 0 |
+| admin-community-states-design (§17-2) | 24 | 4 | 7 | 7/7 | 0 |
+| admin-dark-only-theme (§17-2) | 4 | 2 | 3 | 3/3 | 0 |
+| admin-menu-keyboard-design (§17-2) | 24 | 3 | 7 | 7/7 | 0 |
+| admin-offseason-read-states-design (§17-2) | 12 | 4 | 7 | 7/7 | 0 |
+| admin-role-dialog-design (§17-2) | 12 | 3 | 7 | 7/7 | 0 |
+| admin-users-states-design (§17-2) | 24 | 3 | 7 | 7/7 | 0 |
+| auth-page-visual-acceptance (§18-2) | 24 | 9 | 7 | 7/7 | 0 |
+| auth-recovery-large-text-visual (§18-2) | 24 | 6 | 8 | 8/8 | 0 |
+| auth-route-acceptance (§18-2) | 10 | 6 | 5 | 5/5 | 0 |
+| badge (§18-2) | 4 | 4 | 6 | 6/6 | 0 |
+| chaos-auth-session (§18-2) | 4 | 4 | 4 | 4/4 | 0 |
+| chaos-backend-errors (§18-2) | 8 | 8 | 4 | 4/4 | 0 |
+| cheer-api-outage-fallback (§18-2) | 2 | 2 | 3 | 3/3 | 0 |
+| cheer-board (§18-2) | 11 | 11 | 8 | 8/8 | 0 |
+| cheer-detail-visual-acceptance (§19-2) | 4 | 2 | 5 | 5/5 | 0 |
+| cheer-edit-image-safety (§19-2) | 12 | 3 | 7 | 7/7 | 0 |
+| cheer-edit-states-design (§19-2) | 12 | 3 | 9 | 9/9 | 0 |
+| cheer-edit-visual-acceptance (§19-2) | 6 | 2 | 3 | 3/3 | 0 |
+| cheer-guest-states-design (§19-2) | 12 | 3 | 7 | 7/7 | 0 |
+| cheer-mobile-nav (§19-2) | 6 | 6 | 6 | 6/6 | 0 |
+| cheer-pagination-end-state (§19-2) | 4 | 4 | 4 | 4/4 | 0 |
+| cheer-visual-audit (§19-2) | 8 | 6 | 6 | 6/6 | 0 |
+| diary-editor-responsive-visual (§20-2) | 12 | 3 | 9 | 9/9 | 0 |
+| diary-emoji-keyboard-design (§20-2) | 4 | 2 | 5 | 5/5 | 0 |
+| dm-conversation-large-text-visual (§20-2) | 12 | 4 | 7 | 7/7 | 0 |
+| dm-conversation-visual-acceptance (§20-2) | 3 | 3 | 8 | 8/8 | 0 |
+| dm-inbox (§20-2) | 6 | 6 | 7 | 7/7 | 0 |
+| first-slice-ui (§20-2) | 4 | 4 | 5 | 5/5 | 0 |
+| home-compact-cheer-responsive (§20-2) | 8 | 2 | 7 | 7/7 | 0 |
+| home-error-ux (§20-2) | 24 | 24 | 7 | 7/7 | 0 |
+| home-featured-mates (§21-2) | 1 | 1 | 4 | 4/4 | 0 |
+| home-game-card-metadata-design (§21-2) | 12 | 3 | 9 | 9/9 | 0 |
+| home-information-priority (§21-2) | 3 | 3 | 5 | 5/5 | 0 |
+| home-onboarding-compact (§21-2) | 2 | 2 | 6 | 6/6 | 0 |
+| home-secondary-deferred (§21-2) | 1 | 1 | 4 | 4/4 | 0 |
+| home-to-prediction (§21-2) | 5 | 5 | 6 | 6/6 | 0 |
+| landing-keyboard-calibration (§21-2) | 1 | 1 | 3 | 3/3 | 0 |
+| mate-applications-pagination (§21-2) | 1 | 1 | 6 | 6/6 | 0 |
+| mate-chat-upload (§22-2) | 1 | 1 | 5 | 5/5 | 0 |
+| mate-checkin-qr-host-visual (§22-2) | 12 | 3 | 10 | 10/10 | 0 |
+| mate-checkin-responsive-visual (§22-2) | 12 | 3 | 10 | 10/10 | 0 |
+| mate-create-states-design (§22-2) | 12 | 3 | 11 | 11/11 | 0 |
+| mate-detail-lazy-load (§22-2) | 1 | 1 | 3 | 3/3 | 0 |
+| mate-flow-policy (§22-2) | 5 | 5 | 4 | 4/4 | 0 |
+| mate-guest-design (§22-2) | 12 | 3 | 10 | 10/10 | 0 |
+| mate-mobile-smoke (§22-2) | 5 | 5 | 6 | 6/6 | 0 |
+| mate-party-card-responsive-design (§23-2) | 8 | 2 | 9 | 9/9 | 0 |
+| mate-qr-refresh (§23-2) | 2 | 2 | 4 | 4/4 | 0 |
+| mate-seat-gallery-api-error (§23-2) | 12 | 3 | 10 | 10/10 | 0 |
+| mate-seat-gallery-focus-local (§23-2) | 12 | 3 | 11 | 11/11 | 0 |
+| mobile-layout-touch-regression (§23-2) | 5 | 5 | 7 | 7/7 | 0 |
+| mypage-chatbot-tabs-responsive-visual (§23-2) | 12 | 3 | 11 | 11/11 | 0 |
+| mypage-mate-history-states-design (§23-2) | 12 | 3 | 11 | 11/11 | 0 |
+| mypage-more-connections (§23-2) | 4 | 4 | 8 | 8/8 | 0 |
+| mypage-own-cheer-states-design (§24-2) | 12 | 3 | 10 | 10/10 | 0 |
+| mypage-password-entry (§24-2) | 2 | 2 | 4 | 4/4 | 0 |
+| mypage-stats-short-viewport (§24-2) | 4 | 2 | 5 | 5/5 | 0 |
+| mypage-tab-health (§24-2) | 8 | 8 | 7 | 7/7 | 0 |
+| not-found-responsive-visual (§24-2) | 12 | 3 | 8 | 8/8 | 0 |
+| notification-responsive-visual (§24-2) | 57 | 15 | 12 | 12/12 | 0 |
+| oauth-email-challenge-confirm (§24-2) | 4 | 4 | 5 | 5/5 | 0 |
+| password-reset-request-state-visual (§24-2) | 12 | 3 | 11 | 11/11 | 0 |
+| prediction-coach-briefing (§25-2) | 22 | 22 | 5 | 5/5 | 0 |
+| prediction-date-boundary (§25-2) | 2 | 2 | 4 | 4/4 | 0 |
+| prediction-detail-stability (§25-2) | 1 | 1 | 4 | 4/4 | 0 |
+| prediction-index-guest-design (§25-2) | 12 | 4 | 12 | 12/12 | 0 |
+| prediction-live-inning-score (§25-2) | 6 | 6 | 7 | 7/7 | 0 |
+| prediction-match-states-design (§25-2) | 12 | 4 | 12 | 12/12 | 0 |
+| prediction-status-recovery (§25-2) | 1 | 1 | 3 | 3/3 | 0 |
+| qa-prediction-deeplink-responsive (§25-2) | 8 | 4 | 3 | 3/3 | 0 |
+| public-bottom-nav-diagnostic (§26-2) | 8 | 2 | 5 | 5/5 | 0 |
+| public-profile-keyboard-visual (§26-2) | 12 | 3 | 7 | 7/7 | 0 |
+| public-profile-refetch-design (§26-2) | 12 | 4 | 11 | 11/11 | 0 |
+| public-profile-responsive-visual (§26-2) | 84 | 22 | 12 | 12/12 | 0 |
+| qa-leaderboard-empty-responsive (§26-2) | 4 | 2 | 6 | 6/6 | 0 |
+| qa-legal-pages-responsive (§26-2) | 8 | 4 | 7 | 7/7 | 0 |
+| qa-ranking-share-responsive (§26-2) | 8 | 4 | 8 | 8/8 | 0 |
+| root-auth-bootstrap-design (§26-2) | 24 | 8 | 10 | 10/10 | 0 |
+| offseason-list-findings-capture (§27-2) | 4 | 2 | 5 | 5/5 | 0 |
+| p0-ui-qa (§27-2) | 9 | 6 | 5 | 5/5 | 0 |
+| page-route-coverage (§27-2) | 9 | 9 | 1 | 1/1 | 0 |
+| prediction-schedule-logo-other-responsive (§27-2) | 12 | 4 | 9 | 9/9 | 0 |
+| prediction-schedule-logo-responsive (§27-2) | 12 | 1 | 9 | 5/9 (나머지 4종은 other 스펙이 잡음) | 0 |
+| signup-helper-measurement (§27-2) | 1 | 1 | 1 | 1/1 | 0 |
+| signup-state-responsive-visual (§27-2) | 12 | 4 | 12 | 12/12 | 0 |
+| team-logo-fallback-visual (§27-2) | 24 | 3 | 9 | 9/9 | 0 |
+| url-capture (§27-2) | 2 | 2 | 2 | 2/2 | 0 |
+| stadium-gallery-image-responsive (§28-2) | 12 | 3 | 12 | 12/12 | 0 |
+| stadium-seatmap (§28-2) | 5 | 4 | 17 | 17/17 | 0 |
+| stadium-seatmap-jamsil (§28-2) | 6 | 6 | 2 | 2/2 | 0 |
+| stadium-seatmap-shared (§28-2) | 32 | 26 | 5 | 5/5 | 0 |
 
-줄일 수 있었던 칸은 같은 컴포넌트를 다른 경로에서 반복하거나(독), 같은 레이아웃 구간의 더 넓은 폭에서 넘침을 반복하는 칸(북마크 390, Mate 932x430)뿐이었다. 테마는 모든 스펙에서 한쪽 테마만 잡는 결함이 있었다. 이번 측정에서 더 큰 성과는 칸 축소가 아니라 단언 누락 3건(MyPage 통계 문구 잘림, 코치 카드 글자 세로 쌓임, 홈 날짜 버튼이 독에 붙음)을 찾은 것이다. 셋 다 사람이 화면을 보면 바로 보이는 결함인데 스펙은 통과했다.
+줄일 수 있었던 칸은 같은 컴포넌트를 다른 경로에서 반복하거나(독), 같은 레이아웃 구간의 더 넓은 폭에서 넘침을 반복하는 칸(북마크 390, Mate 932x430)뿐이었다. 테마는 §13-3의 6개를 뺀 모든 스펙에서 한쪽 테마만 잡는 결함이 있었다. 이번 측정에서 더 큰 성과는 칸 축소가 아니라 단언 누락 3건(MyPage 통계 문구 잘림, 코치 카드 글자 세로 쌓임, 홈 날짜 버튼이 독에 붙음)을 찾은 것이다. 셋 다 사람이 화면을 보면 바로 보이는 결함인데 스펙은 통과했다.
 
 ### 8-11. `design-responsive-regression.cy.ts` (38 → 22개)
 
@@ -346,6 +472,7 @@ b671742(#154, "Mate 영역 스타일 드리프트 39건 정확 치환")가 §10-
 - `mate-visual` 27/32 → 32/32. Mate 단위 테스트·반응형 글자 계약 153/153, 픽셀 스냅샷 10개 0픽셀 차이.
 - 복구한 px 값 39건은 "의도된 고정 px" 사유로 UI 정책 기준선에 올렸다(정책 게이트 통과).
 - 같은 종류의 회귀를 막으려면 정책 게이트의 "같은 값 치환" 안내에 루트 글자 크기 조건을 넣어야 한다. 루트 글자 200%에서 px와 rem 토큰은 같은 값이 아니다.
+- 후속(2026-12-22): 크기·간격·타이포·반경 드리프트로 실패하면 정책 게이트가 루트 글자 조건을 한 줄로 안내한다(`scripts/ui-style-drift.mjs` `FIXED_SIZE_HINT`). 같은 조건을 [design-tokens.md](design-tokens.md) §6 "고정 px와 rem 토큰"과 codemod 주석·출력에 적었다.
 
 ### 10-4. 나머지 스펙 복구와 CI 편입 (2026-12-15)
 
@@ -727,3 +854,1160 @@ PR 147(모바일 하단 바 개편)이 들어온 `main`에서 두 단계 클릭 
 - 기준: 이모지 여정 두 개가 수정 전 4건 실패, 수정 후 0건. 결함 주입 검사에 "선택기가 대화상자 본문 아래로 열림" 결함과 "버튼 위로 열림" 정상 변경을 더했다. 31/31 검출, 오탐 0/11.
 - 1280x900·720·644·600·540, 390x844·640·560에서 선택기가 대화상자 안에 다 들어온다.
 - 남은 위험: 열린 뒤 창 크기를 바꾸면 다시 재지 않는다. `dm-thread-mobile-light` 기준 이미지는 변경과 무관하게 챗봇 마스코트 아이콘에서 0 또는 113픽셀 차이가 번갈아 나온다(로컬, 변경 전 소스에서도 같다).
+
+### 12-20. 이적 목록 스펙에 단어 중간 줄바꿈 단언, 상세 시트 머리 (2026-12-22)
+
+§12-12 후속에서 고친 히어로 줄바꿈은 수동 프로브로만 확인했다. `offseason-list-state-visual`은 넘침과 잘림만 단언하므로 같은 결함이 돌아와도 CI가 잡지 못한다.
+
+**단언 추가.**
+
+- 상세를 뺀 모든 상태에서 히어로(`h1`이 든 `section`) 안의 글(`h1`, `p`, 자식 없는 `span`)을 잰다. 글자마다 줄 위치를 재고, 공백이나 텍스트 노드 경계(`<br>`)로 나눈 한 단어가 두 줄 이상에 걸치면 `hero word split across lines <단어>`로 실패한다. 같은 줄 판정은 글자 높이 절반 이내다.
+- 셀렉터가 바뀌어 아무것도 재지 못하고 통과하는 일을 막으려고, "스토브리그"를 재지 못하면 `hero copy not measured`로 실패한다.
+- 결함 주입: 히어로 `break-keep`과 제목 크기 상한을 되돌리자 12칸 중 8칸이 이 단언으로 실패했다. 320px/16px(소개 문구 "있/게"), 320px/32px("스토/브리그", "있/게"), 390px/32px("스토/브리그", "현/황", "업데/이트"), 1280px/32px(소개 문구 "선/수"). 1280px/32px는 프로브에서 보지 못했던 칸이다. 390·1280px/16px 네 칸은 원래 끊기지 않는다.
+
+**상세 시트 머리(320px/32px).** 수정 전 코드에서 돌린 첫 실행에서 320px/32px/다크가 `detail: copy bounds/clipping 한화`, `합성선수가`로 실패했다. 새 단언과는 관계없는 기존 결함이다.
+
+- 같은 칸 라이트도 같은 배치였다. 팀 로고 옆 이름 열 폭은 28~43px였고 선수 이름이 한 음절씩 쌓여 높이 320px였다. "FA"와 "주요 소식" 배지도 세로로 쌓였다. 라이트는 글자가 열 폭에 딱 맞아 넘침이 없어서 통과했고, 다크는 배치가 안정되기 전(시트 스크롤 높이 5041→4809px)에 재서 몇 px 넘쳤다. 그래서 간헐적으로 실패한다.
+- 원인은 §12-6·§12-12와 같다. 시트 본문 `!px-4`, 머리 카드 `p-5`, 로고 상자 `p-3`(안의 로고는 40px 고정), 로고-이름 간격 `gap-3`이 200%에서 두 배가 되어 이름 열이 58px로 줄었다.
+- 수정: 모바일 값만 px로 고정했다(`!px-[16px]`, `p-[20px] sm:p-5`, `p-[12px] sm:p-3`, `gap-[12px] sm:gap-4`). 고정 px 3종은 이유와 함께 `ui-style-drift-baseline-v1.json`에 올렸다. 간격만 고치면 이름 열이 166px인데, 48px 글자의 다섯 음절 이름(약 240px)은 여전히 단어 중간에서 끊긴다. 그래서 히어로 제목과 같은 방식으로 이름에 `text-[length:min(1.5rem,10vw)]`와 `text-2xl`의 줄 높이 비율 `leading-[calc(4/3)]`를 주고 `sm:text-2xl`로 되돌렸다.
+- 결과: 100% 글자에서는 320·390·1280px 모두 이름 열 폭, 글자 크기, 줄 높이가 이전과 같다(24px/32px). 320px/32px에서 이름 열 58→166px, 이름 높이 320→43px(32px 글자 한 줄). 390px/32px는 두 줄이던 이름이 한 줄(39px)이 됐다. 1280px는 두 크기 모두 그대로다.
+
+**남은 것.** 상세 시트 안내 문구("정/보를", "확인/할")처럼 히어로 밖의 글은 여전히 음절 사이에서 끊기고, 이 단언의 범위도 히어로뿐이다. 넓히려면 다른 화면의 긴 이름·금액에 `[overflow-wrap:anywhere]`로 허용한 줄바꿈과 구분해야 한다.
+
+### 12-21. 단어 중간 줄바꿈 단언을 화면 전체로 넓힘 (2026-12-22)
+
+§12-20의 단언은 히어로만 쟀다. 이번에 이적 목록 화면 전체와 상세 시트로 넓혔다.
+
+**규칙.** 보이는 모든 텍스트 노드를 글자 단위로 잰다. 공백이나 요소 경계에서 끊은 한 단어가 두 줄 이상에 걸치면, 다음 둘 중 하나일 때 실패한다.
+
+- 그 단어의 폭(글자 폭의 합)이 줄을 만드는 상자(가장 가까운 inline이 아닌 조상)의 내용 폭보다 좁거나 같다. 한 줄에 들어가는 단어를 음절 사이에서 끊은 것이다(`word split across lines`).
+- 글자마다 한 줄씩 쌓였다. 상자가 한 단어보다 좁게 눌린 것이다. 줄이 아무리 좁아도 의도된 줄바꿈이 아니다(`word stacked one glyph per line`).
+
+줄보다 넓은 단어는 줄바꿈을 허용한다. 긴 이름·금액에 `[overflow-wrap:anywhere]`를 둔 이유가 이것이라, 예외 목록 없이 둘을 구분한다. 320px/200% 모바일 카드의 선수 이름(168px 단어, 117px 줄)이 허용되는 예다. 아무것도 재지 못한 채 통과하지 않도록, 상세가 아닌 상태는 "스토브리그", 상세는 "합성선수가"를 쟀는지 확인한다.
+
+**찾은 결함.**
+
+1. 화면 곳곳의 음절 줄바꿈. 수정 전 12칸 중 10칸이 실패했다. 320px/32px 한 칸에서만 35건이었다. 예: 뒤로 가기 "홈으로", 안내 "확인하세요.", 오류 제목 "가져오지", 빈 상태 "맞는", 상세 안내 "정보를". 390px·320px/16px처럼 글자를 키우지 않은 칸도 실패했다. 수정: 화면 루트(`offseason-list-runtime`)와 상세 시트(포털로 그려져 루트 밖이다)에 `break-keep`. `word-break`는 상속되므로 두 곳이면 된다.
+2. 데스크톱 표 구분 배지(1280px/32px). "TRADE", "FA"가 글자마다 한 줄씩 쌓여 행 높이가 311px였다. 열 머리는 `w-[130px]`인데 칸 여백 `px-3`과 배지 여백 `px-3`이 200%에서 두 배가 되어 글자 자리가 28px였다. 배지의 `[overflow-wrap:anywhere]` 때문에 칸의 최소 폭이 한 글자라 열도 넓어지지 않았다. 첫 규칙(단어가 줄보다 넓으면 허용)은 이것을 놓쳤고, 두 번째 규칙을 더한 이유다. 수정: 표 안의 배지만 `![overflow-wrap:normal]`. 표는 이미 가로로 스크롤되므로 열이 191px로 넓어지고 행 높이가 185px가 됐다. 모바일 카드·상세·인사이트의 배지는 긴 API 문자열을 줄바꿈해야 한다는 단위 테스트 계약(`OffSeasonPages.mobile.test.tsx`)을 그대로 지킨다.
+
+**결과.** 수정 후 `scripts/ci-cypress-included.sh 5176 cypress/e2e/offseason-list-state-visual.cy.ts` 12/12. 결함 주입: 표 배지 수정만 되돌리면 1280px/32px 두 칸이 "FA", "TRADE" 쌓임으로 실패한다. 1의 수정 전 결과가 첫 번째 주입이다.
+
+**남은 위험.**
+
+- 1280px/200%에서 데스크톱 표의 가로 스크롤이 5px에서 72px로 늘었다. 금액 열 일부는 스크롤해야 보인다.
+- 요소 경계에서 단어를 끊어 세므로, `<span>합성</span>선수`처럼 한 단어를 두 요소로 나눈 글은 잡지 못한다.
+- 다른 화면은 이 단언을 쓰지 않는다. 같은 방식(루트 `break-keep`)이 맞는지는 화면마다 재야 한다.
+
+## 13. CI 밖 스펙 복구 2차 (2026-12-22)
+
+### 13-1. 전체 훑기
+
+workflow에 이름이 없는 스펙 가운데 실서버가 필요한 `*-real`을 뺀 나머지를 모두 돌렸다. 가장 큰 발견은 결함보다 실행 환경이다. 많은 스펙이 **개발 서버가 아니라 프로덕션 빌드를 상대로** 쓰였다.
+
+- `/api`와 정적 파일 말고는 503으로 막는 스펙은 개발 서버의 `/src/*.tsx`를 못 불러와 빈 화면에서 실패한다.
+- 요청 횟수를 세는 스펙은 개발 빌드의 StrictMode가 효과를 두 번 실행해 실패한다.
+- 반대로 `/src`나 `cypress/support/*Harness.tsx`를 직접 불러오는 스펙은 개발 서버에서만 돈다.
+
+빌드를 `vite preview`로 띄우고 한 스펙에서 3건 실패하면 멈추게 해 돌린 결과(수정 전 앱 코드), 95개가 그대로 통과했다. 세 갈래 이상을 함께 돌린 측정이라, 실패는 단독 재실행 전까지 확정이 아니다.
+
+개발 서버에는 공용 문제가 하나 더 있었다. `**/auth/**` 스텁(61개 스펙)이 `/src/components/auth/AuthLayout.tsx`까지 가로채 인증 화면이 아예 뜨지 않았다. §10-6의 `**/api/**`와 같은 문제라 `cypress/support/e2e.ts`의 통과 규칙에 그 폴더를 더했다. `account-recovery-token-privacy`가 일부러 붙잡는 `AccountDeletionRecovery.tsx`만 뺐다.
+
+### 13-2. 이번에 고친 것
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 관리자 AI 운영 | 목록이 비어 있거나 503이면 간격 없이 다시 요청했다. 빈 응답에서 10초에 4,586번. 저장한 초안이 없는 정상 상태도 해당한다 | 화면을 열 때 한 번만 읽는다(10초에 3번). 다시 읽기는 새로고침 버튼으로 한다 |
+| 관리자 화면 전체 | 화면이 뜬 뒤 로그인 확인 요청이 한 번 더 시작되면 스피너로 바뀌었다가 처음부터 다시 만들어졌다. 스크롤과 입력이 사라지고 목록을 두 번 읽는다. 프로덕션 빌드에서 40번 중 3번 | 관리자로 확인된 사용자는 다시 확인하는 동안 화면을 유지한다(`ProtectedRoute`와 같은 규칙). 확인이 실패하거나 권한이 바뀌면 전처럼 내보낸다 |
+| 모든 화면 이동 | 맨 위로 올리는 동작이 화면을 그린 뒤에 실행돼, 그 사이의 스크롤을 되돌렸다. 80번 중 1번 | 그리기 전에 올린다(`useLayoutEffect`). 두 수정 뒤 80번 모두 정상 |
+| 탈퇴 취소 오류 화면 | 문장과 "다시 확인하기"가 한 줄에 놓여 320px·200%에서 글자가 한 자씩 세로로 쌓였다 | 위아래로 놓는다 |
+| 인증 화면 공통 | 설명과 상태 문구가 단어 중간에서 줄바꿈됐다. 휴대폰 옆 여백이 200% 글자에서 두 배가 됐다 | `word-break: keep-all`, 휴대폰 옆 여백을 px로 고정(16px 글자에서는 크기가 거의 같다. 상태 카드만 320px에서 18px → 12.8px) |
+| 탈퇴 취소 "다시 확인하기" | 640px 이상에서 44px보다 작았다 | `size="touch"` |
+| 관리자 AI 건강 패널 | 200% 글자에서 음수 여백이 패널 안쪽 여백보다 커져 왼쪽 글자가 잘렸다 | 음수 여백을 12px로 고정 |
+| 관리자 AI 평가 카드 | 두 겹 여백이 200%에서 두 배가 돼 "KEYWORDS"가 넘쳤다 | 휴대폰 여백 12px, 휴대폰에서는 대문자로 바꾸지 않는다 |
+
+테스트 쪽 수정:
+
+- 관리자 AI 스펙 3개는 자동 반복 요청을 정상 동작으로 적어 두었다. 이제 오류 뒤 0.5초 동안 다시 읽지 않는 것을 확인하고 새로고침을 누른다. `read-states`는 반복 요청을 기록만 했는데 이제 실패로 처리한다.
+- `artifacts`, `presets`는 응답을 일부러 10초 넘게 붙잡아 Cypress의 콜백 시간 한도에 걸렸다. 두 스펙의 한도만 60초로 늘렸다. 단언은 그대로다.
+- `leaderboard`는 목록이 뜨기 전에 맨 아래로 내려 POWER-UPS 구역에 닿지 못할 때가 있었다. 목록이 보인 뒤 내린다(6번 반복 통과).
+- `home-auth-navigation`은 주소가 바뀐 직후, 곧 교체될 이전 화면의 상단 바 버튼을 눌러 60번 중 4번 실패했다. 홈 화면이 뜬 뒤 누른다(60번 모두 통과).
+- `account-recovery-token-privacy`는 `VITE_CLIENT_ERROR_REPORTING_ENABLED=true`인 개발 서버가 필요하다. 앱 결함은 없었다. 다만 `cy.go('forward')` 뒤의 문구가 이동 전과 같아 검사가 즉시 통과했고, 끝나지 않은 이동이 다음 테스트의 `cy.visit`을 멈추게 했다. 이동이 끝난 것을 확인하도록 고쳤다(그 구간 반복: 수정 전 12번째에서 멈춤, 수정 후 180/180).
+- `admin-ai-health-window-design`은 지웠다. `admin-ai-health-summary-regression`이 같은 단언 전부에 제목 검사를 더한 파일이다.
+- `security-surface-real`의 타입 오류 2건을 고쳤다. 실행 동작은 그대로이고, 실서버가 없어 돌려 보지는 못했다.
+
+### 13-3. 매트릭스 측정 (12 → 4칸)
+
+앱 복사본에 결함을 심어 빌드하고 스펙 6개를 12칸 전부 돌렸다. A는 rem 여백과 단어 끊김, B는 44px 미만 버튼, C는 상태 결함(반복 요청, 숨은 현재 값, 가로 배치), D는 1024px 이상에서만 나는 넘침, E는 무해한 변경(모서리, 테두리 색)이다. 표는 결함을 잡은 칸 수다.
+
+| 스펙 | A | B | C | D | E(대조군) |
+|---|---|---|---|---|---|
+| admin-ai-artifacts-design | 4/12 | 12/12 | 12/12 | 4/12 | 0/12 |
+| admin-ai-eval-cases-design | 6/12 | 12/12 | 12/12 | 4/12 | 0/12 |
+| admin-ai-health-summary-regression | 6/12 | 12/12 | 12/12 | 4/12 | 0/12 |
+| account-recovery-read-design | 12/12 | 2/12 | 4/12 | 4/12 | 0/12 |
+| admin-ai-presets-design | 6/12 | 12/12 | 12/12 | 4/12 | 0/12 |
+| admin-ai-read-states-design | 6/12 | 12/12 | 12/12 | 4/12 | 0/12 |
+
+- 밝은 테마와 다크 테마의 결과가 모든 쌍에서 같았다. 관리자 화면은 다크 전용이고, 탈퇴 취소 스펙은 위치와 크기만 잰다.
+- 390px는 320px가 놓친 것을 하나도 잡지 못했다.
+- 그래서 320px·1280px × 16px·32px의 4칸만 남기고 테마는 칸마다 번갈아 쓴다. 줄인 매트릭스에 A-D를 다시 심은 결과: 스펙 6개 × 결함 4종을 24/24 다시 잡았다. 대조군 오탐은 12칸 측정에서 0/72다.
+
+### 13-4. CI 편입
+
+새 작업 `recovered-e2e`가 개발 서버 12개와 프로덕션 빌드 6개를 돌린다. `scripts/ci-cypress-included.sh`에 `CYPRESS_APP_SERVER=preview`를 더했다. CI와 같은 명령을 로컬에서 돌려 92/92 통과, 약 11분 걸렸다(한도 40분).
+
+### 13-5. 다음 묶음
+
+프로덕션 빌드에서 이미 통과해 CI에 넣기만 하면 되는 후보: `admin-client-errors-states-design`, `admin-community-states-design`, `admin-dark-only-theme`, `admin-menu-keyboard-design`, `admin-offseason-read-states-design`, `admin-role-dialog-design`, `admin-users-states-design`, `auth-page-visual-acceptance`, `auth-recovery-large-text-visual`, `auth-route-acceptance`, `badge`, `chaos-auth-session`, `chaos-backend-errors`, `cheer-api-outage-fallback`, `cheer-board`, `cheer-detail-visual-acceptance`, `cheer-edit-image-safety`, `cheer-edit-states-design`, `cheer-edit-visual-acceptance`, `cheer-guest-states-design`, `cheer-mobile-nav`, `cheer-pagination-end-state`, `cheer-visual-audit`, `diary-editor-responsive-visual`, `diary-emoji-keyboard-design`, `dm-conversation-large-text-visual`, `dm-conversation-visual-acceptance`, `dm-inbox`, `first-slice-ui`, `home-compact-cheer-responsive`, `home-error-ux`, `home-featured-mates`, `home-game-card-metadata-design`, `home-information-priority`, `home-onboarding-compact`, `home-secondary-deferred`, `home-to-prediction`, `landing-keyboard-calibration`, `mate-applications-pagination`, `mate-chat-upload`, `mate-checkin-qr-host-visual`, `mate-checkin-responsive-visual`, `mate-create-states-design`, `mate-detail-lazy-load`, `mate-detail-states`, `mate-execution-flow`, `mate-flow-policy`, `mate-guest-design`, `mate-list-url-state`, `mate-mobile-smoke`, `mate-party-card-responsive-design`, `mate-qr-refresh`, `mate-seat-gallery-api-error`, `mate-seat-gallery-focus-local`, `mobile-layout-touch-regression`, `mypage-chatbot-tabs-responsive-visual`, `mypage-mate-history-states-design`, `mypage-more-connections`, `mypage-own-cheer-states-design`, `mypage-password-entry`, `mypage-stats-short-viewport`, `mypage-tab-health`, `not-found-responsive-visual`, `notification-responsive-visual`, `oauth-email-challenge-confirm`, `offseason-list-findings-capture`, `p0-ui-qa`, `page-route-coverage`, `password-reset-request-state-visual`, `prediction-coach-briefing`, `prediction-date-boundary`, `prediction-detail-stability`, `prediction-index-guest-design`, `prediction-live-inning-score`, `prediction-match-states-design`, `prediction-schedule-logo-other-responsive`, `prediction-schedule-logo-responsive`, `prediction-status-recovery`, `public-bottom-nav-diagnostic`, `public-profile-keyboard-visual`, `public-profile-refetch-design`, `public-profile-responsive-visual`, `qa-leaderboard-empty-responsive`, `qa-legal-pages-responsive`, `qa-prediction-deeplink-responsive`, `qa-ranking-share-responsive`, `root-auth-bootstrap-design`, `signup-helper-measurement`, `signup-state-responsive-visual`, `stadium-gallery-image-responsive`, `stadium-seatmap-jamsil`, `stadium-seatmap-shared`, `stadium-seatmap`, `team-logo-fallback-visual`, `url-capture`
+
+실패한 스펙의 첫 증상별 묶음(원인은 아직 확인하지 않았다):
+
+| 증상 | 스펙 |
+|---|---|
+| 주소가 `127.0.0.1:5214`여야 한다 | `not-found-short-*` 7개, `not-found-static-synthetic` |
+| 개발 서버 모듈이나 하네스가 필요하다 | `cheer-composer-lifecycle`, `cheer-linked-content-navigation`, `cheer-linked-entry-actions`, `diary-session-isolation`, `plan-a-viewer-cache-screen`, `plain-dialog-react-lifecycle` |
+| 관리자 사용자 목록을 한 번이 아니라 두 번 읽는다. 13-2의 관리자 화면 결함이 원인이다. 수정 뒤 결과는 표 아래 | `admin-report-focus`, `admin-report-reverse-focus`, `admin-report-nested-confirm`, `admin-seat-view-focus`, `admin-community-delete-dialog`, `admin-user-delete-dialog`, `admin-stats-unknown`, `admin-shell-copy` |
+| 응답을 10초 넘게 붙잡아 Cypress 한도에 걸린다 | `admin-place-delete-dialog`, `stadium-state-responsive-visual`, `mate-selling-capability` |
+| 토큰 재발급 요청 수가 1이어야 하는데 0이다 | `oauth-email-confirm-*` 5개 |
+| 스펙이 디자인 결함을 보고한다 | `admin-game-status-read`(읽기 실패를 정상 빈 상태로 표시), `qa-legal-pages-large-text`(200% 글자에서 목록 들여쓰기 2배), `mate-manage-delete-entry`(삭제 버튼이 가려짐), `dm-inbox-visual-acceptance`(머리말에 가려짐) |
+
+관리자 화면 결함을 고친 뒤 위 8개를 다시 돌렸다. 6개는 통과했고, `admin-shell-copy`와 `admin-seat-view-focus`가 실제 디자인 결함을 보고했다. 결과는 §14에 있다.
+
+## 14. 관리자 스펙 8개 복구 (2026-12-22)
+
+### 14-1. 고친 결함
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 데스크톱의 공용 대화상자 | 챗봇 버튼(z-index 9999)이 모든 대화상자(80 이상) 위에 떠서 버튼을 가렸다. 좌석 사진 상세에서 "티켓 이미지"와 "부적절 이미지"의 오른쪽을 누르면 챗봇이 열렸다 | 70으로 내렸다. 상단 바(60)보다 위, 공용 대화상자보다 아래다. 열린 챗봇 창은 그대로 맨 위다 |
+| 신고 상세 | 위 문제를 피하려고 데스크톱에서 버튼 오른쪽을 96px 비워 두었다 | 원인이 없어져 여백을 뺐다 |
+| 관리자 메뉴 | 320px·200% 글자에서 "스토브리그"와 "클라이언트 에러"가 단어 중간에서 끊겼다. 옆 여백과 아이콘 간격이 rem이라 글자와 함께 두 배가 됐다 | px로 고정했다. 보통 글자에서는 크기가 같다 |
+
+z-index 50을 쓰는 오래된 창(응원 글쓰기, 마이페이지 일부, 구장 좌석도 시트)은 여전히 상단 바(60)와 챗봇 버튼보다 아래다. 이번 수정으로 나빠지지는 않았고, 확인하지 않은 채 남겼다.
+
+### 14-2. 측정 방법
+
+`cy.press`를 쓰는 스펙은 한 파일의 첫 테스트만 빠르고 두 번째부터 Tab 한 번에 약 4.5초씩 걸린다(6초 → 68초). 측정할 때는 저장소 밖 사본에서 칸마다 파일을 나눠 칸당 약 10초로 줄였다. 4코어에서 5개를 함께 돌리면 첫 요청이 10초를 넘겨 거짓 실패가 나므로 3개까지만 함께 돌린다.
+
+### 14-3. 매트릭스 측정 (168 → 36칸)
+
+고친 빌드는 168칸을 모두 통과했다. 여기에 결함을 심어 다시 빌드했다.
+
+- A: 챗봇 버튼과 메뉴 여백을 수정 전으로 되돌림, 휴대폰 통계 숫자가 줄바꿈하지 않음
+- B: 휴대폰 하단 탭바가 대화상자 위로 올라옴, 데스크톱 통계 숫자와 메뉴 폭 넘침
+- C: 밝은 테마에서만 대화상자가 흰 바탕이 됨
+- D: 닫은 뒤 초점이 돌아오지 않음, 메뉴가 초점 테두리를 자름, 통계 오류 문구가 잘림
+- E: Tab이 대화상자 밖으로 나감, 머리말을 스크롤할 수 없음, Escape가 부모 창까지 닫음
+- F: 데스크톱 버튼이 44px 미만, 슈퍼 관리자 전용 열이 행 버튼을 가림
+- G(대조군): 모서리와 그림자만 바꿈
+
+| 스펙 | A | B | C | D | E | F | G(대조군) |
+|---|---|---|---|---|---|---|---|
+| admin-report-focus | 2/12 | 8/12 | - | 12/12 | 12/12 | - | 0/12 |
+| admin-report-reverse-focus | 2/12 | 8/12 | - | 12/12 | 12/12 | - | 0/12 |
+| admin-report-nested-confirm | 0/12 | 0/12 | 6/12 | 12/12 | 12/12 | 2/12 | 0/12 |
+| admin-seat-view-focus | 2/12 | 8/12 | - | 12/12 | 12/12 | - | 0/12 |
+| admin-community-delete-dialog | 0/24 | 4/24 | 12/24 | 24/24 | 24/24 | 4/24 | 0/24 |
+| admin-user-delete-dialog | 0/24 | 0/24 | 12/24 | 24/24 | 24/24 | 14/24 | 0/24 |
+| admin-stats-unknown | 8/12 | 4/12 | - | 12/12 | 0/12 | - | 0/12 |
+| admin-shell-copy | 8/12 | 4/12 | - | 12/12 | 0/12 | - | 0/12 |
+
+`-`는 그 결함이 건드리지 않는 화면이라 돌리지 않았다. 신고 스펙 3개와 좌석 스펙은 측정한 화면이 역할을 읽지 않아 일반 관리자 12칸만 돌렸다. A에는 대화상자 높이 제한을 없애는 변경도 넣었지만 내용이 844px 안에 들어가 넘치지 않았다. 결함으로 세지 않는다.
+
+- 390px는 320px가 놓친 것을 하나도 잡지 못했다.
+- 챗봇 버튼 결함과 44px 미만 버튼은 1280px·16px 칸이 있어야 잡힌다(신고 2개, 좌석, 중첩 확인 창). 데스크톱 칸을 빼면 놓친다.
+- C는 밝은 테마만 잡는다. 테마를 칸마다 번갈아 쓰면 밝은 칸이 둘 남아 놓치지 않는다. 게시글과 메이트는 창이 달라 각각 4칸을 남긴다.
+- 유저 삭제는 일반 관리자가 잡은 것을 슈퍼 관리자가 모두 잡고, F의 전용 열은 슈퍼 관리자만 잡는다. 그래서 슈퍼 관리자 4칸을 남겼다.
+
+줄인 매트릭스에 A-F를 다시 심은 결과, 전체 칸이 잡았던 스펙·결함 쌍 31개를 31/31 다시 잡았다. 재탐지는 main의 상단 바 수정(#189)을 합친 코드로 했다. 대조군 오탐은 0/120이다.
+
+### 14-4. CI 편입
+
+새 작업 `recovered-admin-e2e`가 프로덕션 빌드로 8개를 돌린다. CI와 같은 명령을 로컬에서 돌려 36/36 통과, 빌드까지 약 16분 걸렸다(한도 45분).
+
+### 14-5. 다음 묶음
+
+디자인 결함을 보고한 4개와 응답 지연 3개를 복구했다. 결과는 §15에 있다.
+
+## 15. 읽기 상태·200% 글자 스펙 7개 복구 (2026-12-22)
+
+### 15-1. 고친 결함
+
+수정 전 코드에서는 96칸 중 64칸이 실패했다. 앞의 실패를 고치자 뒤에 가려 있던 결함이 더 나왔다. 아래는 모두 스크린샷이나 측정값으로 확인했다.
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 관리자 경기 상태 | 추천 날짜를 읽지 못해도 "추천할 이상 날짜가 없습니다."가 함께 떴다. 정제 티켓 이력의 읽기 오류(403 포함)는 어디에도 보이지 않았다 | 실패하면 빈 상태 문구를 숨기고, 티켓 오류를 패널 위에 표시한다 |
+| 관리자 경기 상태 | 데스크톱 버튼과 날짜 입력이 36~42px였다 | 44px 이상으로 올렸다 |
+| 구장 장소 삭제·추가·수정 | 창을 불러오는 동안 초점이 뒤 화면에 남고, 뒤 화면이 스크롤되고, Escape나 버튼으로 닫을 수 없었다 | 로딩 창도 공용 대화상자(`PlainDialog`)로 바꿨다 |
+| 약관·개인정보 | 320px·200% 글자에서 목록 들여쓰기와 본문 여백이 두 배가 되어 글이 들어갈 폭이 161px만 남았다. 들여쓰기는 #166의 토큰 교체로 되살아난 결함이다 | 들여쓰기 24px, 옆 여백 12px로 고정했다. 보통 글자에서는 크기가 같다 |
+| 같이가요 관리 | 200% 글자의 휴대폰에서 화면에 붙은 "관리 요약" 카드가 "파티 삭제"를 가렸다 | 글자에 비해 폭이 좁으면 붙이지 않는다 |
+| 같이가요 관리 | 데스크톱에서 "지금 먼저 할 일" 카드가 화면에 붙어 바로 아래 "파티 수정·삭제" 카드를 덮었다 | 붙이지 않는다 |
+| 티켓 구매 신청 | 신청이 막혀 있는데 "현재 상태"는 "구매 신청 가능"이었다 | 막힌 동안 "결제 준비 중"으로 표시한다 |
+| 티켓 구매 신청 | 320px·200% 글자에서 신청 버튼 문구가 단어 중간에서 끊기고 정보 칸의 글이 잘렸다 | 단어 단위로 줄을 바꾸고, 좁으면 한 열로 놓는다 |
+| 구장 가이드 | 320px·200% 글자에서 장소 검색창에 돋보기만 남았고, 돋보기를 누르면 입력이 되지 않았다 | 정렬 선택을 다음 줄로 내리고 돋보기가 누름을 막지 않게 했다 |
+
+테스트가 틀린 곳:
+
+- `mate-manage-delete-entry`: 글꼴 로더가 `/pretendard-loader.js`로 옮겨져 빼내는 코드가 듣지 않았다.
+- `stadium-state-responsive-visual`: 휴대폰 하단 메뉴 이름이 `stadium-mobile-bottom-nav`로 바뀌었다.
+- `mate-selling-capability`: 안내 문구 세 개가 #137에서 바뀌었고, 그때 생긴 본인인증 조회를 가로채지 않았다.
+- `dm-inbox-visual-acceptance`: Cypress의 `scrollIntoView()`는 `scroll-padding`을 따르지 않아 줄을 상단 바 아래에 놓는다. 브라우저 기본 스크롤로 바꿨다.
+- `admin-place-delete-dialog`: 응답을 붙잡는 동안 Tab을 여러 번 눌러 Cypress의 10초 한도를 넘긴다. 이 스펙만 한도를 60초로 늘렸다.
+
+단언은 빼거나 느슨하게 하지 않았다.
+
+### 15-2. 매트릭스 측정 (96 → 35칸)
+
+고친 빌드는 96칸을 모두 통과했다. 여기에 결함을 심어 다시 빌드했다.
+
+- A: 15-1의 결함 일부를 되돌림. 창을 닫은 뒤 초점이 돌아오지 않음, 장소 목록 재시도 버튼 32px
+- B: 휴대폰에서 폭 넘침, 단어 끊김, 36px 버튼
+- C: 데스크톱에서 폭 넘침, 32px 입력, 누를 수 없는 버튼
+- D: 어두운 테마에서만 넘침·잘림, 밝은 테마에서만 삭제 창이 흰 바탕
+- E: 휴대폰 하단 메뉴가 화면 절반을 덮음, 200% 글자에서 제목 넘침, Tab이 창 밖으로 나감
+- F: 한 상태나 한 폭에서만 나는 결함. 이용약관만 넘침, 쪽지 빈 상태만 넘침, 768~1023px에서 삭제 버튼이 사라짐, 데스크톱 신청 버튼 34px
+- K(대조군): 모서리, 색, 줄 간격만 바꿈
+
+| 스펙 | A | B | C | D | E | F | K(대조군) |
+|---|---|---|---|---|---|---|---|
+| admin-game-status-read | 12/12 | 8/12 | 2/12 | 8/12 | 8/12 | - | 0/12 |
+| admin-place-delete-dialog | 12/12 | 8/12 | 2/12 | 6/12 | 12/12 | - | 0/12 |
+| qa-legal-pages-large-text | 8/24 | 16/24 | 8/24 | 12/24 | 1/24 | 12/24 | 0/24 |
+| mate-manage-delete-entry | 3/8 | 4/8 | 2/8 | 3/8 | 0/8 | 1/8 | 0/8 |
+| dm-inbox-visual-acceptance | 4/16 | 4/16 | 4/16 | 8/16 | 7/16 | 8/16 | 1/16 |
+| stadium-state-responsive | 8/12 | 8/12 | 4/12 | 6/12 | 8/12 | - | 0/12 |
+| mate-selling-capability | 12/12 | 4/12 | 0/12 | 0/12 | 0/12 | 4/12 | 0/12 |
+
+- `-`는 그 결함이 건드리지 않는 화면이라 돌리지 않았다.
+- 대조군의 1칸은 쪽지 빈 상태의 안내 문구 검사다. 15-1에 적은 Cypress 스크롤 문제가 이 검사에도 남아 있었다. 고친 뒤 줄인 매트릭스에서는 0/35다.
+- 390px는 320px가 놓친 것을 하나도 잡지 못했다. 테마는 칸마다 번갈아 쓴다.
+- 약관과 개인정보는 파일이 달라 각각 4칸을 남겼다. F는 이용약관 칸만 잡는다.
+- `mate-manage-delete-entry`는 상태마다 확인하는 내용이 달라 5칸을 남겼다. 1023px 칸은 F를 혼자 잡는다.
+
+줄인 매트릭스에 A-F를 다시 심은 결과, 전체 칸이 잡았던 스펙·결함 쌍 35개를 35/35 다시 잡았다. 재탐지할 때 F에 결함 두 개를 더했다. 데스크톱에서 붙는 카드(15-1)와 승인된 참여자가 있어도 삭제 창이 열리는 결함이다. 앞의 것은 1024px 칸이, 뒤의 것은 390px 승인 칸이 잡았다. 붙는 카드 결함은 전체 96칸이 통과한 뒤 칸을 줄이면서 드러났다. 앞 테스트가 없으면 스크롤 위치가 달라지기 때문이다.
+
+약관 스펙의 E는 파일에서 개인정보를 처음 여는 칸만 잡는다. 하단 메뉴가 아주 높을 때 푸터가 아직 없으면 마지막 줄을 올릴 자리가 모자라서다. 이 쌍은 칸의 순서에 기대므로 약한 증거다.
+
+### 15-3. CI 편입
+
+새 작업 `recovered-state-e2e`가 프로덕션 빌드로 7개를 돌린다. CI와 같은 명령을 로컬에서 돌려 35/35 통과, 빌드까지 약 7분 걸렸다(한도 45분).
+
+### 15-4. 남은 것
+
+- §13-5의 표에 남아 있던 19개는 §16에서 복구했다.
+- 티켓 구매 신청의 아래쪽 카드가 320px·200% 글자에서 화면을 가리던 문제는 PR 195에서 고정을 풀어 고쳤다.
+
+## 16. 404·이메일 확인·화면 격리 스펙 19개 복구 (2026-12-23)
+
+§13-5의 표에 남아 있던 스펙이다. 이것으로 그 표의 스펙은 모두 CI에 있다.
+
+### 16-1. 원인
+
+앱 결함은 1건이다.
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 공용 버튼(`.bf`) | `overflow-wrap: anywhere`만 있어 한국어 문구가 단어 중간에서 끊겼다. 390px·200% 글자의 이메일 확인 화면에서 "로그인으로 돌아/가기"로 드러났다 | `word-break: keep-all`을 더했다. 버튼보다 긴 단어는 여전히 접힌다 |
+
+나머지는 테스트가 틀렸다.
+
+- `oauth-email-confirm-*` 5개: 토큰 재발급 요청 1번을 기대했다. 이 화면은 주소에서 토큰을 지우기 전에 세션을 확인하지 않도록 일부러 제외돼 있고, 유닛 테스트가 이를 지킨다. 기대값을 0으로 바꿨다.
+- `not-found-*` 8개: 작성자 컴퓨터의 포트(5214)를 요구했다. 다른 스펙처럼 `127.0.0.1`인지만 확인한다.
+- `not-found-short-keyboard`: Chromium은 `scrollIntoView()`를 부른 요소부터 다음 Tab을 시작한다. 직전에 "이전 페이지로" 버튼을 스크롤해서 Tab이 앱 밖으로 나갔다. 시작점을 페이지 맨 위로 되돌린다.
+- `plan-a-viewer-cache-screen`: 403 프로필의 문구가 옛것이었다. 지금 문구는 `public-profile-refetch-design`도 확인한다.
+- 개발 서버용 나머지 5개는 고치지 않아도 통과했다. CI가 돌리지 않았을 뿐이다.
+
+결함을 심어 보니 통과만 하고 지키지 못하는 단언이 있어 강화했다.
+
+- `oauth-email-confirm-*`: 머리말이 화면 오른쪽에서 잘려도 통과했다. 잘림 단언을 더했다.
+- `cheer-composer-lifecycle`: 늦은 응답이 반영되기 전에 확인을 끝냈고, 두 테스트는 응답을 화면이 바뀌기 전에 보냈다. 화면이 바뀐 뒤 응답을 보내고, 반영될 시간을 준 다음 확인한다. 보호 장치를 모두 없앤 결함(V)을 잡은 테스트가 0개에서 3개가 됐다.
+- `diary-session-isolation`: 마지막 확인 전에 같은 시간을 준다.
+- `cheer-linked-content-navigation`: 테스트가 이동을 먼저 막아서 앱이 링크를 취소해도 통과했다. 앱이 취소했는지 따로 확인한다.
+
+### 16-2. 매트릭스 측정 (152 → 33칸)
+
+404와 이메일 확인 화면에 결함을 심어 프로덕션 빌드로 쟀다.
+
+- A: 단어 중간 줄바꿈. B: 줄바꿈 금지로 넘침. C: 데스크톱에서만 36px 버튼. D: 어두운 테마에서만 36px 버튼
+- E: 버튼이 Tab 순서에서 빠짐, 휴대폰에서 완료 상태가 넘침. F: "이전 페이지로"가 항상 약관으로 감, 토큰이 주소에 있을 때 세션 확인
+- G: 키보드로 눌러도 반응 없음. H: 홈 버튼을 포인터로 누를 수 없음, 확인 요청이 두 번 나감
+- K(대조군): 모서리, 색, 여백만 바꿈
+
+| 스펙 | A | B | C | D | E | F | G | H | K(대조군) |
+|---|---|---|---|---|---|---|---|---|---|
+| not-found-short-copy | 10/16 | 4/16 | 4/16 | 8/16 | 16/16 | 0/16 | 0/16 | 16/16 | 0/16 |
+| not-found-short-copy-390 | 4/4 | 2/4 | 0/4 | 2/4 | 4/4 | 0/4 | 0/4 | 4/4 | 0/4 |
+| not-found-short-enter, -focused | 4/12 | 2/12 | 4/12 | 6/12 | 12/12 | 0/12 | 12/12 | 12/12 | 0/12 |
+| not-found-short-keyboard, -pointer | 4/12 | 2/12 | 4/12 | 6/12 | 12/12 | 0/12 | 0/12 | 12/12 | 0/12 |
+| not-found-short-privacy-enter | 4/12 | 2/12 | 4/12 | 6/12 | 12/12 | 12/12 | 12/12 | 12/12 | 0/12 |
+| not-found-static-synthetic | 8/12 | 4/12 | 4/12 | 6/12 | 12/12 | 0/12 | 0/12 | 12/12 | 0/12 |
+| oauth-email-confirm-copy-regression | 2/12 | 0/12 | 4/12 | 6/12 | 0/12 | 12/12 | 0/12 | 12/12 | 0/12 |
+| oauth-email-confirm-enter-*, -keyboard | 0/12 | 0/12 | 4/12 | 6/12 | 12/12 | 12/12 | 12/12 | 12/12 | 0/12 |
+| oauth-email-confirm-retry | 0/12 | 0/12 | 4/12 | 6/12 | 0/12 | 12/12 | 0/12 | 12/12 | 0/12 |
+
+- 한 줄에 스펙이 둘 이상이면 각각의 값이 같다.
+- 이메일 확인의 B는 잘림 단언을 더하기 전 값이다. E의 완료 상태 넘침은 이 표를 잴 때 스타일이 덮여 듣지 않았다. 둘 다 고쳐서 줄인 매트릭스에서 다시 쟀다.
+- 이메일 확인 화면의 A는 390px·200% 글자에서만 드러난다. 그래서 문구 스펙에는 390px 칸을 남겼다.
+- 640px 칸은 A-H에서 혼자 잡은 것이 없지만, 버튼이 옆으로 놓이는 구간이라 남겼다.
+
+줄인 33칸은 전체 칸이 잡은 스펙·결함 쌍 78개를 78/78 다시 잡았고, 대조군은 0/33이다. 새로 잡은 쌍이 20개다. 잘림 단언이 B를 5개 스펙에서, 고친 E를 2개 스펙에서 잡았다. 나머지 13개는 새로 심은 I(640~1023px에서만 작은 버튼, 밝은 테마에서만 작거나 누를 수 없는 버튼)이고 13개 스펙이 모두 잡았다. I는 줄인 매트릭스에서만 쟀다.
+
+개발 서버용 6개(40칸)는 칸마다 확인하는 동작이 달라 줄이지 않았다.
+
+| 넣은 결함 | 잡은 칸 |
+|---|---|
+| P: 사용자별 캐시 구분과 정리를 없앰 | plan-a 15/15, diary-session 1/1 |
+| Q: 늦은 응답 보호를 한 겹만 없앰 | linked-entry 2/8 |
+| V: 늦은 응답 보호를 모두 없앰, 카드 안 링크가 카드 이동과 겹침 | composer 3/7(강화 전 0/7), linked-content 1/1, linked-entry 4/8 |
+| W: 임시 글이 남음, 삭제 버튼이 동작하지 않음, 잘못된 링크 주소 | composer 1/7, linked-content 1/1, linked-entry 2/8 |
+| R: Escape 한 번에 모든 대화상자가 닫힘 | plain-dialog 6/8 |
+| T: 옛 닫기 함수를 부름, 같은 대상을 다시 조회함 | plain-dialog 8/8, composer 1/7 |
+| U: 대화상자 잠금을 한 번만 얻음 | plain-dialog 4/8 |
+| Z: 앞 사용자의 일기 폼이 남음 | diary-session 1/1 |
+| M: 프로필·팔로우·게시글 캐시를 사용자끼리 공유 | plan-a 6/15 |
+| N: 메이트 캐시를 사용자끼리 공유 | plan-a 4/15 |
+| O: 사용자 구분 없이 저장된 옛 초안을 로그인 때 지우지 않음 | diary-session 1/1 |
+| S: 카드 안 파티 링크를 눌러도 동작하지 않음 | linked-content 1/1(강화 전 0/1) |
+| L(대조군): 배경 농도와 모서리만 바꿈 | 0/40 |
+
+여섯 스펙 모두 실제 결함을 3종 이상 잡았고 대조군에서는 통과했다.
+
+일기의 좌석 초안에 심은 X(저장소를 사용자별로 나누지 않음), Y(초안을 지우지 않음), J(X에 더해 초안 주인도 확인하지 않음)는 잡히지 않았다. 폼 비우기, 주인 확인, 로그인 때의 정리가 겹쳐 있어 하나만 없애서는 화면에 나타나지 않는다.
+
+### 16-3. CI 편입
+
+`recovered-state-e2e`에 19개를 더했다. 프로덕션 빌드로 13개, 이어서 개발 서버로 6개를 돌린다. CI와 같은 명령을 로컬에서 돌려 기존 7개를 포함한 108개 테스트가 모두 통과했고, 12분 24초 걸렸다.
+
+### 16-4. 다음 묶음
+
+§13-5의 "이미 통과해 CI에 넣기만 하면 되는 후보" 95개. 그중 관리자 스펙 7개를 §17에서 복구했다.
+
+## 17. 관리자 읽기 상태·대화상자 스펙 7개 복구 (2026-12-23)
+
+§13-5의 "이미 통과하는 후보" 95개 가운데 첫 묶음이다. 통과하던 스펙에서도 앱 결함이 나왔다.
+
+### 17-1. 고친 결함
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 클라이언트 에러 | 서버가 503을 줘도 "조건에 맞는 이벤트가 없습니다", "총 0건"으로 표시했다 | 읽기별로 오류를 나눠 불러오지 못했다고 알린다 |
+| 클라이언트 에러 | 이벤트 상세를 다시 읽어 성공해도 이전 오류 알림이 남았다 | 상세를 열거나 새로 고치면 지운다 |
+| 클라이언트 에러 | 데스크톱에서 버튼 4종이 40~42px였다 | 44px로 맞췄다 |
+| 게시글·메이트 목록 | 유저 응답이 늦게 오면 목록을 한 번 더 요청해, 오류 문구와 "읽는 중" 상태가 함께 나타났다 | 목록마다 효과를 나눴다 |
+
+스펙도 고쳤다.
+
+- `admin-client-errors-states`: 위 결함을 JSON 파일에 적기만 하고 통과했다. 이제 단언한다.
+- `admin-community-states`: 목록 요청 수를 세지 않았다. 유저 응답을 늦추고, 열 때마다 요청이 한 번인지 확인한다. 이 결함은 측정 중 상관없는 변형에서 2칸이 불규칙하게 실패해 드러났다.
+- `admin-offseason-read-states`: 컨트롤의 크기만 보고 가려졌는지는 보지 않았다. 가운데를 누를 수 있는지 확인한다.
+- `admin-menu-keyboard`, `admin-users-states`, `admin-role-dialog`, `admin-dark-only-theme`: 칸만 줄였다.
+
+### 17-2. 매트릭스 측정 (112 → 22칸)
+
+결함을 심어 프로덕션 빌드로 쟀다. 측정은 칸을 파일로 나눈 사본에서 했고(§14-2), 재탐지는 저장소의 스펙 그대로 했다.
+
+- A: 휴대폰에서 문구가 넘치거나 단어가 끊김, 로딩 아이콘이 찌그러짐. B: 데스크톱에서만 36px 버튼, 흰 배경
+- C: 밝은 테마 설정에서만 흰 배경과 36px 버튼. D: 실패나 대기를 정상 빈 목록으로 표시, 초점이 돌아오지 않음, 관리자 화면의 어두운 테마가 빠짐
+- E: 첫 응답에 로딩이 끝남, 실패하면 기존 목록이 사라짐, 오류 알림이 남음, 초점만 옮겨도 탭이 바뀜
+- F: 슈퍼 관리자 전용 선택 상자가 30px, 메뉴 하나가 Tab 순서에서 빠짐, Escape로 닫히지 않음
+- G: 휴대폰 화면 아래쪽 절반을 투명한 층이 덮음. H: 버튼이 2.5rem(보통 글자에서만 40px). M: 목록을 두 번 요청
+- K(대조군): 모서리, 그림자, 여백만 바꿈
+
+| 스펙 | A | B | C | D | E | F | G | H | K(대조군) |
+|---|---|---|---|---|---|---|---|---|---|
+| admin-client-errors-states | 8/12 | 4/12 | 6/12 | 12/12 | 12/12 | 12/12 | 8/12 | 6/12 | 0/12 |
+| admin-community-states | 0/24 | 8/24 | 12/24 | 24/24 | 24/24 | 0/24 | 16/24 | 12/24 | 0/24 |
+| admin-dark-only-theme | 0/4 | ※ | 2/4 | 4/4 | 0/4 | 0/4 | 0/4 | 0/4 | 0/4 |
+| admin-menu-keyboard | 0/24 | 8/24 | 12/24 | 24/24 | 24/24 | 24/24 | 16/24 | 12/24 | 0/24 |
+| admin-offseason-read-states | 8/12 | 4/12 | 6/12 | 12/12 | 12/12 | 0/12 | 0/12 | 6/12 | 0/12 |
+| admin-role-dialog | ※ | 4/12 | 6/12 | 12/12 | 0/12 | 12/12 | 8/12 | 6/12 | 0/12 |
+| admin-users-states | ※ | 8/24 | 12/24 | 24/24 | 0/24 | 12/24 | 16/24 | 12/24 | 0/24 |
+
+- ※는 심은 스타일이 앱 스타일에 밀리거나 너무 약해 화면이 망가지지 않은 칸이다. 고쳐서 줄인 매트릭스에서 다시 쟀다.
+- 커뮤니티의 A와 F에서 1칸씩 실패했지만 결함 탐지가 아니라 위의 중복 요청이라 0으로 적었다.
+- 스토브리그의 G는 단언을 더하기 전 값이다.
+- C는 밝은 칸만, B는 데스크톱만, H는 16px만, F의 선택 상자는 슈퍼 관리자만 잡는다. 390px나 320px 한쪽, 32px, 어두운 테마, 일반 관리자에서만 잡힌 결함은 없다.
+- 그래서 1280/16/밝음과 390/16/밝음(역할 창은 320/16/밝음)을 남기고, 320/32/어두움 한 칸으로 나머지 조건을 묶었다. 게시글과 메이트는 패널이 달라 나눠 남겼고, 스토브리그의 1280/32는 큰 글자의 필터 줄 배치를 혼자 확인해 남겼다. `admin-dark-only-theme`는 밝은 2칸이다.
+
+줄인 22칸은 전체 칸이 잡은 스펙·결함 쌍 41개를 41/41 다시 잡았고, 대조군은 0/22다. 새로 잡은 쌍이 5개다. 다시 심은 A(역할 창 2/3, 유저 2/3)와 B(다크 테마 1/2), 단언을 더한 스토브리그의 G(2/4), 커뮤니티의 M(4/4)이다.
+
+잡히지 않은 것도 있다. E에 함께 넣은 "본인 삭제 허용"은 역할 검사가 한 번 더 막아 화면에 나타나지 않는다. 역할 창을 닫은 뒤의 스크롤 보정을 없앤 것도 잡히지 않았다. 스펙의 흐름에서는 버튼이 머리말에 가려지지 않아 보정이 필요 없기 때문이다.
+
+### 17-3. CI 편입
+
+`recovered-admin-e2e`에 7개를 더했다. CI와 같은 명령을 로컬에서 돌려 기존 8개를 포함한 58개 테스트가 모두 통과했고, 빌드까지 21분 9초 걸렸다(유닛 테스트 등과 함께 돌린 시간, 한도 45분).
+
+### 17-4. 남은 것
+
+- 후보 88개가 남았다. 다음 8개는 §18에서 다뤘다.
+- `mypage-mate-history-states-design`도 결함을 파일에 적기만 하는 항목이 있다(`pendingStateFindings`). 그 묶음에서 확인한다.
+
+## 18. 인증·장애·응원 스펙 8개 복구 (2026-12-25)
+
+남은 후보 88개 가운데 두 번째 묶음이다.
+
+### 18-1. 고친 결함
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 공개 레이아웃(응원, 프로필, 구장, 메이트 목록 등) | 알림을 그리는 `Toaster`가 없었다. 글을 고친 뒤의 "수정되었습니다"가 상세 화면으로 넘어가며 사라지고, 좋아요·리포스트 실패 알림은 아예 나오지 않았다 | `Layout`이 공개 화면에도 올린다. 자체 `Toaster`가 있는 전력분석실은 제외한다 |
+| 응원 목록 | 리포스트 메뉴가 다음 글 카드 밑에 깔려 "인용하기"를 누를 수 없었다(1280px). 가상 목록의 행마다 `transform`이 있어 메뉴의 `z-index`가 행 밖으로 나가지 못했다 | 메뉴가 열린 행을 위로 올린다 |
+
+두 결함 모두 테스트가 가리고 있었다. 리포스트 테스트는 `click({ force: true })`를 썼고, 글 수정 테스트는 요청 주소만 봤다.
+
+스펙도 고쳤다.
+
+- 인증 세 스펙: 테마 클래스를 테스트가 직접 붙이고 그 클래스를 확인했다. 이제 앱이 적용하게 두고, 인증 화면과 복구 화면은 폼 배경의 밝기도 본다.
+- `auth-page-visual-acceptance`, `auth-recovery-large-text-visual`: `.auth-shell`이 `overflow: hidden`이라 폼이 잘려도 문서 너비는 그대로였다. 잘린 컨트롤을 직접 찾는다(`cypress/support/clippedControls.ts`).
+- `badge`: 같은 이유로 배지가 패널 안에 있는지 확인한다. 강제 클릭을 없앴다.
+- `chaos-auth-session`: 앱에 없는 `role="alertdialog"`가 없다고 확인하고 있었다. 실제 로그인 창을 본다. 재발급 횟수는 두 요청이 모두 재시도된 뒤에 센다.
+- `chaos-backend-errors`: 오류 문구가 뜬 뒤에 원문 노출을 확인한다. Cypress 16은 `<option>`을 보이지 않는 요소로 다뤄, 선택 상자와 선택된 항목을 확인하게 바꿨다.
+- `cheer-api-outage-fallback`: "다시 시도"가 실제로 다시 요청하는지 확인한다.
+- `cheer-board`: 수정·삭제·북마크·리포스트의 결과를 화면에서 확인한다. 인기 탭은 옆 패널의 같은 글 때문에 탭이 고장 나도 통과해, 목록 카드에서 확인한다.
+
+### 18-2. 매트릭스 측정 (87 → 50칸)
+
+결함을 심어 프로덕션 빌드로 쟀다. 빌드마다 스펙별로 다른 결함을 하나씩 넣었다.
+
+- A: 휴대폰에서 폼이 넓어 잘림, 대기 중에도 제출 가능, 로그인 뒤 다른 화면으로 이동, 배지 36px, 세션 만료 가드 제거, 5xx 원문 노출, 오류를 빈 목록으로 표시, 새 글이 목록에 없음
+- B: 큰 글자에서 가입 버튼 줄바꿈, 버튼 36px, 옛 프로필 주소 이동 오류, 자물쇠 없음, 401 뒤 재발급 안 함, 오류인데 선택 상자 사용 가능, 다시 시도 무반응, 좋아요 상태 미반영
+- C: 어두운 테마에서 흰 폼, 오류 문구 숨김, 재발급 중복, 429 원문 노출, 오류 화면에서 렌더 실패, 지운 글이 남음
+- D: 데스크톱에서 설명이 한 줄로 잘림, 로그인 오류 사유 유실, 배지 수 고정, 로그인 창이 뜨지 않음, 구장 이름 대신 ID, 북마크 상태 미반영
+- E: 긴 폼의 아래쪽이 잘림, 같은 식별자 중복, 관리자 확인 전에 이동, 배지 설명 줄 제한 없음, 수정 뒤 이동하지 않음
+- F: 휴대폰·어두운 테마에서만 폼이 넓음, 배지 줄이 넘침, 리포스트 상태 미반영, 공개 화면의 알림 제거(§18-1)
+- G: 밝은 테마의 큰 글자에서만 버튼이 잘림, 잠긴 배지 표시 없음, 리포스트 메뉴가 가려짐(§18-1)
+- N: 데스크톱에서 폼이 넓어 잘림, 소셜 버튼 글자 깨짐, 하단 탭바가 빈 상태를 덮음, 만료 이벤트 중복, 아바타 36px, 인기 탭이 일반 목록을 부름
+- K(대조군): 모서리, 선 굵기, 간격만 바꿈
+
+| 스펙 | A | B | C | D | E | F | G | N | K(대조군) |
+|---|---|---|---|---|---|---|---|---|---|
+| auth-page-visual-acceptance | 18/24 | 2/24 | 12/24 | ※ | 20/24 | 9/24 | 3/24 | 8/24 | 0/24 |
+| auth-recovery-large-text-visual | 24/24 | 12/24 | 24/24 | 6/24 | 16/24 | 8/24 | 2/24 | 8/24 | 0/24 |
+| auth-route-acceptance | 4/10 | 4/10 | ※ | 1/10 | 1/10 | - | - | 2/10 | 0/10 |
+| badge | 1/4 | 1/4 | ※ | 1/4 | 1/4 | 1/4 | 1/4 | - | 0/4 |
+| chaos-auth-session | ※ | 4/4 | 1/4 | 2/4 | - | - | - | 1/4 | 0/4 |
+| chaos-backend-errors | 2/8 | 1/8 | 2/8 | 1/8 | - | - | - | - | 0/8 |
+| cheer-api-outage-fallback | 2/2 | 2/2 | 2/2 | - | - | - | - | - | 0/2 |
+| cheer-board | 2/11 | 1/11 | 1/11 | 1/11 | 2/11 | 1/11 | 0/11 | 1/11 | 0/11 |
+
+- `-`는 그 스펙에 맞춘 결함을 넣지 않은 칸이다.
+- ※는 심은 결함이 화면을 망가뜨리지 못한 칸이다. 인증 화면의 D와 배지의 C는 스타일이 약했고, 같은 종류를 N과 F에서 다시 쟀다. 경로의 C(하단 여백 제거)는 푸터가 이미 여백을 갖고 있어 가려지는 것이 없었고, N에서 탭바를 키워 다시 쟀다. 세션의 A(만료 가드 제거)는 로그아웃이 두 번째 실패를 먼저 막아 이벤트가 한 번만 나간다. N에서 이벤트를 두 번 보내 다시 쟀다.
+- 응원의 F는 리포스트 상태만 잡고 알림 제거는 놓쳤고, G는 0칸이었다. 전체 칸에서는 N의 인기 탭도 놓쳤다. 그래서 상세 화면이 뜬 뒤의 알림, 메뉴 항목이 눌리는지, 목록 카드의 인기 글을 확인하는 단언을 더했다.
+- 인증 화면은 1440/16/밝음, 390/16/어두움, 320/32/밝음을 남겼다. B와 G는 320/32에서만, F는 어두운 휴대폰에서만, N은 데스크톱에서만 잡힌다.
+- 복구 화면은 390/16/어두움, 320/32/밝음, 1280/32/어두움을 남겼다. B는 16px에서만, 재설정의 D는 1280/32에서만 잡힌다.
+- 경로는 폭과 테마를 390/어두움, 1440/밝음으로 묶었다. 나머지 스펙은 칸마다 다른 동작을 보므로 줄이지 않았다.
+
+줄인 50칸은 전체 칸이 잡은 스펙·결함 쌍 44개를 44/44 다시 잡았고, 대조군은 0/50이다. 응원의 G를 새로 잡아 45개가 됐다. 측정한 뒤 main의 로그인 화면 변경을 합쳤고, 그 상태에서도 50칸이 모두 통과한다. 결함은 합치기 전 빌드로 쟀다.
+
+### 18-3. CI 편입
+
+`recovered-state-e2e`의 프로덕션 빌드 쪽에 8개를 더했다. 로컬에서는 3개씩 나눠 돌려 약 2분이 걸렸다.
+
+### 18-4. 남은 것
+
+- 후보 80개가 남았다.
+- 휴대폰에서 화면 아래쪽 글의 리포스트 메뉴를 열면 "인용하기"가 하단 탭바에 가려진다. 스크롤하면 누를 수 있다. 메뉴를 위로 여는 동작이 필요해 이번에는 고치지 않았다.
+
+## 19. 응원 상세·수정·목록 스펙 8개 복구 (2026-12-25)
+
+남은 후보 80개 가운데 세 번째 묶음이다. 8개 모두 고치지 않은 상태에서도 통과했다. 결함은 화면 캡처와 코드를 직접 보고 찾았다.
+
+### 19-1. 고친 결함
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 응원 목록 | 다음 페이지를 못 불러오면 이미 불러온 글이 모두 사라지고 오류 화면만 남았다. 같은 요청도 멈추지 않고 되풀이했다 | 불러온 글을 남기고 목록 끝에 "다시 시도"를 둔다. 실패한 뒤에는 자동으로 요청하지 않는다 |
+| 공개 프로필 글 목록 | 다음 페이지를 못 불러오면 이미 불러온 글이 모두 사라졌다 | 같은 방식으로 고쳤다 |
+| 응원글 수정 | 없는 글의 주소를 열면 재시도를 세 번 하느라 8초 넘게 지나서야 안내가 나왔다. `retry: undefined`를 넘기면 앱 기본값(1회) 대신 라이브러리 기본값(3회)이 쓰인다 | 재시도하지 않고 바로 안내한다. 값을 주지 않으면 앱 기본값을 쓴다 |
+| 응원글 수정 권한 안내 | 320px·글자 200%에서 글자가 한 자씩 세로로 떨어졌다 | 좁은 화면의 여백을 줄이고 단어 단위로 줄을 바꾼다 |
+| 응원글 검색 | 지우기 X가 두 개 나왔다 | 브라우저 기본 X를 끈다 |
+| 응원 목록 오류 화면 | 어두운 테마에서 "다시 시도" 버튼의 모양이 배경과 구분되지 않았다(명암비 1.00:1) | 테두리를 둔다 |
+| 응원 상세 | 작성 시각이 "9 / 일"처럼 단어 중간에서 줄바꿈됐다 | 단어 단위로 줄을 바꾼다 |
+
+스펙도 고쳤다. 7건 모두 수정을 되돌리면 실패하는 단언이 있다.
+
+- `cheer-detail-visual-acceptance`: 한 테스트가 네 화면을 돌아 첫 실패에서 멈췄다. 화면마다 나눴다. 글 카드의 밝기, 잘린 컨트롤, 버튼 크기 44px, 날짜 줄바꿈을 본다.
+- `cheer-edit-visual-acceptance`: 큰 글자 화면에서만 보던 누름 확인을 모든 칸에서 한다. 잘린 컨트롤도 찾는다.
+- `cheer-edit-states-design`: 권한 안내 제목이 한 줄에 네 글자 이상 들어가는지, 없는 글을 한 번만 요청하고 3초 안에 안내하는지 본다. 재시도 대기가 사라져 12칸이 6분에서 1분 남짓으로 줄었다.
+- `cheer-guest-states-design`: 오류 화면 버튼의 명암비를 잰다.
+- `cheer-mobile-nav`: 브라우저 기본 X를 끄는 규칙이 있는지 본다.
+- `cheer-pagination-end-state`: 다음 페이지 실패 테스트를 목록과 프로필에 하나씩 더했다.
+- `cheer-visual-audit`: 화면마다 표면 밝기와 잘린 컨트롤을 본다.
+
+### 19-2. 매트릭스 측정 (64 → 29칸)
+
+§18-2와 같은 방식이다. 빌드마다 스펙별로 다른 결함을 넣었다.
+
+- A: 수정 화면 머리글 버튼이 줄바꿈되지 않음, 상세 버튼 36px, 다음 페이지 실패 때 목록이 사라짐(§19-1), 북마크 화면의 돌아가기가 홈으로 감
+- B: 이미지 삭제 버튼 32px, 어두운 상세에 흰 카드, 실패한 요청 반복(§19-1), 검색 X 두 개(§19-1), 빈 화면 글쓰기 버튼 32px
+- C: 이미지 오류 문구 숨김, 버튼 테두리 제거(§19-1), 어두운 테마에서 흰 실시간 패널, 데스크톱 상세 버튼 넘침, 북마크 화면의 하단 메뉴 없음
+- D: 이미지 확인 전에 저장 가능, 오류를 빈 목록으로 표시, 하단 로더가 계속 보임, 휴대폰 상세 버튼 넘침, 프로필 스피너가 계속 보임
+- E: 이미지 대체 화면이 라벨에 가려짐, 휴대폰 카드 버튼 줄 넘침, 검색어가 주소에 잘못 들어감
+- F: 어두운 휴대폰에서만 입력칸 넘침, 어두운 데스크톱에서만 카드 넘침, 로그인 버튼 32px, 실시간 버튼 넘침
+- G: 390px에서만 머리글 넘침, 밝은 휴대폰에서만 카드 넘침, 이미지 재시도 때 고친 글이 사라짐
+- H: 큰 글자 오류 문구가 줄바꿈되지 않음, 이미지 실패를 준비 완료로 처리, 하단 메뉴 칸이 좁음, 이미지 대체 화면 높이 0, 프로필 목록이 사라짐(§19-1)
+- J: 없는 글을 재시도함(§19-1), 실시간 화면에 글쓰기 칸이 보임, 어두운 로딩 화면이 보이지 않음, 태블릿 글쓰기 버튼 넘침
+- L: 권한 안내 글자가 세로로 떨어짐(§19-1), 데스크톱에서만 입력칸 넘침, 가로 태블릿에서만 카드 넘침, 데스크톱에서만 글쓰기 버튼 넘침
+- N: 상세 날짜가 단어 중간에서 줄바꿈됨(§19-1)
+- K(대조군): 모서리와 간격만 바꿈
+
+| 스펙 | A | B | C | D | E | F | G | H | J | L | K(대조군) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| cheer-detail-visual-acceptance | 4/4 | 2/4 | 2/4 | 2/4 | - | - | - | - | - | - | 0/4 |
+| cheer-edit-image-safety | - | 6/12 | 12/12 | 12/12 | - | 2/12 | 12/12 | 12/12 | - | 2/12 | 0/12 |
+| cheer-edit-states-design | 4/12 | 6/12 | 12/12 | - | 12/12 | 4/12 | 4/12 | 10/10 | 9/9 | 8/12 | 0/12 |
+| cheer-edit-visual-acceptance | 2/6 | - | - | - | - | 2/6 | - | - | - | 2/6 | 0/6 |
+| cheer-guest-states-design | - | 6/12 | 12/12 | 12/12 | 4/12 | 7/12 | 4/12 | 12/12 | - | - | 0/12 |
+| cheer-mobile-nav | 1/6 | 1/6 | 2/6 | - | 1/6 | - | - | 1/6 | 2/6 | - | 0/6 |
+| cheer-pagination-end-state | 1/4 | 1/4 | - | 3/4 | - | - | - | 1/4 | - | - | 0/4 |
+| cheer-visual-audit | - | - | 1/8 | - | 2/8 | 2/8 | 1/8 | - | 1/8 | 3/8 | 0/8 |
+
+- `-`는 그 빌드에서 실패한 칸이 없는 스펙이다. 그 스펙이 보는 화면에 결함을 넣지 않았거나, 넣은 결함이 그 화면에 영향을 주지 않는다.
+- 수정 상태 스펙의 H와 J는 시간 제한으로 측정이 끊겨 일부 칸만 쟀다. 잰 칸은 모두 결함을 잡았다.
+- L은 다른 결함이 먼저 실패해 가려진 데스크톱 결함을 따로 재려고 더했다. L이 없었다면 수정 스펙의 데스크톱 칸을 잘못 뺐을 것이다.
+- N은 단언을 더한 뒤 남긴 칸에서만 쟀다. 데스크톱 칸에서 잡힌다.
+- 수정 상태는 320/32/어두움, 390/16/밝음, 1280/16/밝음을 남겼다. B와 G는 390/16에서, A와 F는 320/32에서 잡힌다.
+- 이미지 안전은 320/32/어두움, 390/16/밝음, 1280/32/밝음을 남겼다. F는 320/32, B는 390/16, L은 1280/32에서만 잡힌다.
+- 비회원 목록은 320/32/어두움, 390/16/밝음, 1280/32/어두움을 남겼다. E는 320/32, B와 G는 390/16에서만 잡히고, 1280/32는 어두운 데스크톱 카드 결함을 본다.
+- 상세는 휴대폰·어두움과 데스크톱·밝음, 수정 화면은 320/200%·어두움과 1400/밝음을 남겼다. 전체 화면 점검은 검색과 실시간의 겹치는 칸을 하나씩 뺐다.
+- 하단 메뉴와 페이지 끝 스펙은 칸마다 다른 동작을 보므로 줄이지 않았다.
+
+줄인 29칸은 심은 스펙·결함 쌍 47개를 47/47 다시 잡았고, 대조군은 0/29다. 재측정은 main을 합친 뒤의 빌드로 했다.
+
+### 19-3. CI 편입
+
+`recovered-state-e2e`의 프로덕션 빌드 쪽에 8개를 더했다. 로컬에서는 3개씩 나눠 돌려 약 1분 40초가 걸렸다.
+
+### 19-4. 남은 것
+
+- 후보 72개가 남았다.
+- §18-4의 리포스트 메뉴 문제는 그대로다.
+
+## 20. 일기·메시지·홈 스펙 8개 복구 (2026-12-25)
+
+남은 후보 72개 가운데 네 번째 묶음이다. 7개는 고치지 않은 상태에서도 통과했다. `diary-editor-responsive-visual`만 12칸 모두 실패했는데, 저장 안내 문구가 "다이어리가 작성되었습니다."로 바뀐 것을 스펙이 몰랐다. 문구 변경은 의도된 것이라 스펙을 고쳤다. 화면 결함은 캡처를 직접 보거나 새 단언으로 찾았다.
+
+### 20-1. 고친 결함
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 일기 작성·보기 | "작성하기"와 "수정하기"가 진한 초록 위의 검은 글자였다(밝은 테마 명암비 1.41:1) | 초록 면의 글자를 배경색으로 바꿨다 |
+| 일기 좌석 정보 | 입력칸이 상자 밖으로 나가 잘렸다 | 자리에 맞춰 칸 수를 정한다. 좁으면 한 줄에 하나씩 놓인다 |
+| 메시지 대화 | 320px·글자 200%에서 내가 보낸 메시지의 글자 자리가 0px였다 | 자리가 부족하면 삭제 버튼이 말풍선 아래로 내려간다. 큰 글자에서만 안쪽 여백이 줄어든다 |
+| 메시지 대화·접근 안내 | 같은 조건에서 보내기 버튼, 안내 제목, 상대 이름, 돌아가기 버튼이 단어 중간에서 끊겼다 | 단어 단위로 줄을 바꾸고, 이름은 자리가 부족하면 프로필 사진 아래로 내려간다 |
+| 홈 팀 순위·패널 제목 | 1280px·글자 200%에서 순위 줄이 잘려 팀 이름이 보이지 않았고 패널 제목이 줄어들었다 | 줄 높이를 고정하지 않고, 이름과 제목을 줄이지 않고 줄바꿈한다 |
+
+스펙도 고쳤다. 고친 결함마다 수정을 되돌리면 실패하는 단언이 있다.
+
+- `diary-editor-responsive-visual`: 저장·수정 버튼의 명암비, 좌석 칸과 다른 컨트롤이 카드 안에 있는지 본다.
+- `dm-conversation-large-text-visual`, `dm-conversation-visual-acceptance`: 메시지가 말풍선과 대화 영역 안에 들어가는지 본다. 앞의 것은 단어가 끊기는지도 본다.
+- `dm-inbox`: 대화를 누르면 주소만 바뀌는지 보던 것을, 실제로 대화가 열리는지까지 본다. 읽지 않음 점과 배지가 보이는지도 확인한다.
+- `first-slice-ui`: 온보딩이 떠 있어도 하단 메뉴를 누를 수 있고, "바로 시작"으로 닫히는지 본다. 전에는 온보딩이 화면을 덮어도 통과했다.
+- `home-compact-cheer-responsive`: 패널이 화면 안에 있는지, 순위 네 줄에 팀 이름이 다 보이는지 본다.
+- `home-error-ux`: 점수가 화면 안에 있는지, 응답을 기다리는 동안에도 오류가 뜨지 않는지 본다. 실패 직후 재시도 억제 테스트는 최근 성공 기록이 없어 억제가 없어도 통과했으므로 그 기록을 더했다.
+
+### 20-2. 매트릭스 측정 (73 → 48칸)
+
+§18-2와 같은 방식이다. 빌드마다 스펙별로 다른 결함을 넣었다.
+
+- A: 승패 버튼이 넓어짐, 기분 버튼이 초점을 따라 스크롤되지 않음, 메시지 돌아가기 버튼이 머리글에 가려짐, 대화가 하나면 빈 화면, 같이가요 로그인 버튼 32px, 홈 응원글 줄이 줄바꿈되지 않음, 연결 경고가 1.5초 만에 뜸
+- B: 저장 중에도 저장 버튼이 눌림, 대화 카드가 넘치고 메시지 영역이 낮음, 대화 주소가 틀림, 어두운 테마에서만 홈 응원글이 넓음, 비회원에게 운영자용 안내가 보임
+- C: 밝은 테마에서만 사진 칸이 넓음, 어두운 테마에서만 기분 줄이 스크롤되지 않음, 긴 메시지가 줄바꿈되지 않음, 읽지 않음 점 없음, 랜딩 제목 자간이 음수, 순위 팀 이름이 줄어듦
+- D: 승패가 선택되지 않음, 기분 버튼이 가장자리에 걸림, 메시지 입력 안내가 버튼과 겹치고 어두운 테마에서 입력칸이 넓음, 메시지 아이콘이 다른 화면으로 감, 본문 아래 여백 없음, 순위 줄 높이 고정, 실패 직후 재시도 억제 없음
+- E: 데스크톱에서만 메모 칸이 넓음, 메시지에서 하단 메뉴가 올라오고 데스크톱 메시지 영역이 넓음, 읽지 않은 대화 하나면 배지 없음, 넓은 데스크톱에서만 홈 패널이 넘침, 순위 오류 문구 없음
+- F: 어두운 테마에서만 저장 글자가 흐림, 밝은 테마에서만 기분 하나가 안 보임, 접근 안내 이유 없음, 연결 상태가 항상 연결 중, 마지막 메시지 없음, 온보딩이 화면을 덮음, 댓글 수가 틀림, 점수 줄이 화면을 벗어남
+- G: "저장 중" 표시 없음, 돌아가기 버튼이 눌리지 않음, 패널마다 다시 시도 버튼이 보임
+- P: 승패 버튼이 넓어짐(A와 같은 결함), 320px에서만 기분 버튼이 넓음, 내 말풍선이 오른쪽으로 벗어남, 빈 메시지함에 제목 없음, 온보딩 시작 버튼 32px, 실패한 요청을 더 되풀이함
+- O: §20-1의 수정을 모두 되돌린 앱
+- K(대조군): 모서리와 간격만 바꿈
+
+| 스펙 | A | B | C | D | E | F | G | P | O | K(대조군) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| diary-editor-responsive-visual | 12/12 | 12/12 | 6/12 | 12/12 | 4/12 | 6/12 | 12/12 | 12/12 | 12/12 | 0/12 |
+| diary-emoji-keyboard-design | 4/4 | - | 2/4 | 4/4 | - | 2/4 | - | 2/4 | - | 0/4 |
+| dm-conversation-large-text-visual | - | 6/12 | 4/12 | 4/12 | 12/12 | 4/12 | - | 4/12 | 8/12 | 0/12 |
+| dm-conversation-visual-acceptance | 2/3 | 3/3 | 1/3 | 1/3 | 1/3 | 2/3 | 2/3 | 1/3 | - | 0/3 |
+| dm-inbox | 4/6 | 1/6 | 1/6 | 1/6 | 1/6 | 1/6 | - | 1/6 | - | 0/6 |
+| first-slice-ui | 1/4 | - | 1/4 | 1/4 | - | 1/4 | - | 1/4 | - | 0/4 |
+| home-compact-cheer-responsive | 4/8 | 4/8 | 2/8 | 4/8 | 4/8 | 8/8 | - | - | 4/8 | 0/8 |
+| home-error-ux | 1/24 | 2/24 | - | 1/24 | 1/24 | 1/24 | 2/24 | 1/24 | - | 0/24 |
+
+- `-`는 그 빌드에서 실패한 칸이 없거나, 그 스펙이 보는 결함을 넣지 않은 경우다.
+- 일기 편집은 320/32/어두움, 390/16/밝음, 1280/32/밝음을 남겼다. F는 320/32에서, E는 1280/32에서만 잡힌다.
+- 기분 줄은 320/어두움과 390/밝음을 남겼다. C와 P는 320에서, F는 390에서만 잡힌다.
+- 큰 글자 메시지는 320/어두움의 세 상태와 390/밝음의 긴 대화를 남겼다.
+- 홈 응원글은 1280/32/어두움과 1536/16/밝음을 남겼다. E는 1536에서, 나머지 대부분은 1280/32에서만 잡힌다.
+- 다른 네 스펙은 칸마다 다른 동작을 보므로 줄이지 않았다.
+- `first-slice-ui`의 F, `home-error-ux`의 A와 F는 처음에 놓쳐서 단언을 더한 뒤 다시 쟀다.
+
+줄인 48칸은 심은 스펙·결함 쌍 55개를 55/55 다시 잡았고, 대조군은 0/48이다.
+
+### 20-3. CI 편입
+
+`recovered-state-e2e`의 프로덕션 빌드 쪽에 8개를 더했다. 로컬에서는 3개씩 나눠 돌려 약 2분이 걸렸다.
+
+### 20-4. 남은 것
+
+- 후보 64개가 남았다.
+- §18-4의 리포스트 메뉴 문제는 그대로다.
+
+## 21. 홈·랜딩·신청 관리 스펙 8개 복구 (2026-12-25)
+
+남은 후보 64개 가운데 다섯 번째 묶음이다. 8개 모두 고치지 않은 앱에서 통과했다. 결함은 320px·글자 200% 화면을 직접 보거나 새 단언으로 찾았다.
+
+### 21-1. 고친 결함
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 홈 경기 카드 | 320px·글자 200%에서 팀 이름이 보이지 않았고, 팀 로고가 눌려 길쭉했다 | 자리가 부족하면 점수가 아래로 내려가고, 이름은 줄이지 않고 줄바꿈한다. 로고 크기는 글자 크기를 따라간다 |
+| 홈 시작 안내 | 같은 조건에서 설명이 한 글자씩 세로로 끊기고 닫기 버튼이 제목과 겹쳤다 | 자리가 부족하면 글이 로고와 닫기 버튼 아래로 내려간다 |
+| 홈 팀 순위 | 같은 조건에서 시즌 이동 버튼이 패널 밖으로 나갔다 | 버튼과 연도 너비를 화면에 맞춘다. 버튼은 44px 이상이다 |
+| 같이가요 신청 관리 | 320px에서는 기본 글자 크기에서도 신청 메시지 상자가 카드 밖으로 나가 잘렸다 | 좁은 화면에서 최소 너비를 없애고, 탭과 페이지 이동은 자리에 맞춰 줄바꿈한다 |
+| 전력분석실, 하단 메뉴 | 320px·글자 200%에서 안내 문구와 메뉴 이름이 "…"로 줄었다 | 단어 단위로 줄바꿈한다 |
+| 같이가요 상세 | 홈·목록·기록의 카드에서 들어가면 카드의 일부 정보만으로 만든 임시 값을 최신으로 여겨 서버에 다시 묻지 않았다. 방장 이름, 후기 수, 예약금이 빈 값으로 남았다 | 임시 값을 오래된 값으로 저장한다. 바로 보이지만 상세 화면이 서버에 다시 묻는다 |
+
+스펙도 고쳤다.
+
+- `home-featured-mates`: 이제 화면에 없는 문구가 안 보이는지만 확인하고 있었고, 상세 요청이 나가지 않아도 통과했다. 상세 응답을 붙잡아 둔 채 미리보기를 확인하고, 응답 뒤에 새 값이 보이는지 본다.
+- `home-secondary-deferred`: 지연 옵션 이름이 틀려(`delayMs`) 지연이 없었다. 응답을 직접 붙잡아 두고, 경기보다 먼저 패널을 받지 않는지, 응답 전에 "모집 중인 팟이 없습니다"라고 하지 않는지 본다.
+- `landing-keyboard-calibration`: 기록만 하고 단언이 없었다. 스페이스 키로 티커가 멈추고 다시 움직이는지 본다. Enter는 Cypress가 버튼 클릭으로 바꿔 주지 않아 단언하지 않는다. 실제 브라우저 키 입력으로는 Enter도 동작하는 것을 따로 확인했다.
+- `home-game-card-metadata-design`, `home-onboarding-compact`, `home-information-priority`, `home-to-prediction`, `mate-applications-pagination`: 320px·글자 200%에서 글자가 줄거나 끊기거나 상자를 벗어나지 않는지 본다.
+
+CI가 잡아 준 것도 있다. 하단 메뉴 이름이 두 줄이 되면서 그 아이콘만 줄에서 벗어났고(`design-integrity`), 로고 수정이 기본 크기의 배치를 2px 밀었다(`design-snapshots`). 둘 다 기준을 바꾸지 않고 코드를 고쳤다. `mate-detail-states`는 상세 요청이 "1번 이하"인지만 봐서 요청이 없어도 통과했으므로, 완료된 요청이 정확히 1번인지 보게 했다.
+
+### 21-2. 매트릭스 측정 (26 → 17칸)
+
+§18-2와 같은 방식이다.
+
+- A: 구장 이름이 줄어듦, 경기 카드가 목록으로만 감, 신청 페이지가 넘어가지 않음, 티커가 멈추지 않음, 시작 안내를 닫은 기록 없음, 넓은 화면에서 보조 패널이 경기 위로 올라옴
+- B: 카드의 접근성 이름에서 구장이 빠짐, 탭 숫자가 현재 페이지의 건수, 티커가 키보드로 안 눌림, 시작 안내가 너무 높음, 보조 패널이 주요 영역으로 표시됨, 불러오는 중에 "없습니다"라고 함
+- C: 데스크톱에서만 카드가 화면을 벗어남, 돌아올 때 예정경기 탭을 잊음, 다음 버튼이 한 페이지를 건너뜀, 티커 이름이 바뀌지 않음, 시작 안내 문구가 줄바꿈되지 않음, 전력분석실 버튼과 보조 패널이 안 보임
+- D: 어두운 테마에서만 팀 이름이 안 보임, 320px에서 전력분석실 탭이 넓음, 신청 탭 이름이 끊김, 시즌 버튼 30px
+- E: 밝은 테마에서만 로고가 눌림, 없는 경기 안내 문구가 틀림, 페이지 이동 줄이 넘침
+- F: 경기보다 먼저 보조 패널을 받음, 상세를 다시 묻는 동안 미리보기를 지움, 데스크톱에서만 카드가 화면을 벗어남, 시작 안내 문구가 줄바꿈되지 않음
+- G: 320px에서만 구장 이름이 줄바꿈되지 않음, 닫기 버튼이 제목과 겹침, 불러오는 중에 "없습니다"라고 함
+- H: 390px에서만 구장 이름이 줄바꿈되지 않음
+- O: §21-1의 수정을 모두 되돌린 앱
+- K(대조군): 모서리와 아이콘 크기만 바꿈
+
+| 스펙 | A | B | C | D | E | F | G | H | O | K(대조군) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| home-featured-mates | 1/1 | - | 1/1 | - | - | 1/1 | - | - | 1/1 | 0/1 |
+| home-game-card-metadata-design | 8/12 | 12/12 | 4/12 | 4/12 | 8/12 | 4/12 | 4/12 | 4/12 | 6/12 | 0/12 |
+| home-information-priority | 1/3 | 1/3 | 2/3 | 1/3 | - | - | - | - | 1/3 | 0/3 |
+| home-onboarding-compact | 1/2 | 1/2 | 2/2 | - | - | 1/2 | 1/2 | - | 1/2 | 0/2 |
+| home-secondary-deferred | - | 1/1 | 1/1 | - | - | 1/1 | 1/1 | - | - | 0/1 |
+| home-to-prediction | 4/5 | - | 4/5 | 1/5 | 1/5 | 4/5 | - | - | 1/5 | 0/5 |
+| landing-keyboard-calibration | 1/1 | 1/1 | 1/1 | - | - | - | - | - | - | 0/1 |
+| mate-applications-pagination | 1/1 | 1/1 | 1/1 | 1/1 | 1/1 | - | - | - | 1/1 | 0/1 |
+
+- `-`는 그 빌드에서 실패한 칸이 없거나, 그 스펙이 보는 결함을 넣지 않은 경우다.
+- 경기 카드는 320/32/어두움, 390/16/밝음, 1280/32/밝음을 남겼다. D와 G는 320에서, H는 390에서, C와 F는 1280에서만 잡힌다. 나머지 일곱 스펙은 칸마다 다른 동작을 보거나 한 칸뿐이라 줄이지 않았다.
+- `home-featured-mates`의 A와 C, `home-to-prediction`의 C와 F는 카드를 누를 수 없어서 실패한 것이다.
+- 경기 카드의 C, 시작 안내의 C와 F, `home-secondary-deferred`의 B·F·G, `home-featured-mates`의 F는 처음에 놓치거나 우연히 잡혀서 단언을 고친 뒤 다시 쟀다.
+- 홈에서 넘긴 경기 정보를 지우는 변경은 화면이 달라지지 않아 결함에서 뺐다. 앱이 다른 응답에서 같은 정보를 채운다.
+
+줄인 17칸은 스펙·결함 쌍 43개를 43/43 다시 잡았고, 대조군은 0/17이다.
+
+### 21-3. CI 편입
+
+`recovered-state-e2e`의 프로덕션 빌드 쪽에 8개를 더했다. 로컬에서는 3개씩 나눠 돌려 약 1분이 걸렸다.
+
+### 21-4. 남은 것
+
+- 후보 56개가 남았다. (이미 PR CI에서 도는 3개를 잘못 셌다. 실제로는 53개다. §22-4)
+- §18-4의 리포스트 메뉴 문제는 그대로다.
+
+## 22. 같이가요 스펙 8개 복구 (2026-12-25)
+
+여섯 번째 묶음이다. 8개 모두 고치지 않은 앱에서 통과했지만, 320px·글자 200% 화면은 읽기 어려운 상태였다. 단어 쪼개짐, "…"로 줄어든 글자, 상자를 벗어난 글자를 보는 단언을 더해 결함을 찾았다.
+
+### 22-1. 고친 결함
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 메이트 만들기 | 320px·글자 200%에서 응원 진영 버튼의 글자가 한 글자씩 세로로 쌓였다 | 한 줄에 셋이 안 들어가면 아래로 쌓는다 |
+| 메이트 만들기 | 팀 이름이 줄었다. 320px은 기본 글자 크기에서도 "LG …", "두산 …"이었다 | 이름을 줄이지 않고 줄바꿈한다 |
+| 메이트 만들기 | 1280px·글자 200%에서 글자 수 표시가 "200/자"로 갈라졌다. 좁은 화면은 안내 문구와 확인 창의 여백이 글자 자리를 빼앗았다 | 숫자는 줄이지 않고 여백을 화면 너비에 맞춘다 |
+| 체크인 | 안내 문구가 단어 중간에서 끊기고, 상태 배지가 "매칭 …"으로 줄었다. 1280px·글자 200%에서도 날짜가 "2099.05.1 / 5"로 갈라졌다 | 단어 단위로 줄바꿈하고, 자리가 부족하면 일정 상자가 아래로 내려간다 |
+| 채팅 | 같은 주의 문구 상자가 두 번 나왔다 | 입력창 쪽 중복을 없앤다 |
+| 메이트 상세 | 배지의 아이콘이 글자 위에 얹혀 배지가 두 줄이 됐다. 390px·기본 글자에서 "좌석이에/요."로 끊겼다 | 아이콘을 글자와 같은 줄에 두고, 단어 단위로 줄바꿈한다 |
+| 알림 토스트 | 기본 글자 크기에서도 "잠/시"처럼 끊겼다 | 단어 단위로 줄바꿈한다 |
+
+CI가 잡아 준 것도 있다. 채팅·체크인·신청 관리가 함께 쓰는 배경 스타일에 단어 단위 줄바꿈을 넣자, 신청 관리 화면이 320px·글자 200%에서 상자 밖으로 밀렸다(`mate-applications-pagination`). 단언은 그대로 두고 안내 상자와 요약 칸이 화면 너비에 맞춰 줄어들게 했다. 같은 스펙이 신청 목록만 보고 있어서, 이제 관리 화면 전체에서 밀리거나 끊긴 글자가 없는지도 본다.
+
+스펙도 고쳤다.
+
+- `mate-detail-lazy-load`: 이제 만들어지지 않는 파일(`qrVendor`)을 세고 있어서 늘 통과했다. QR 그림이 실제로 그려지는지, 패널을 연 뒤에 파일을 받는지, QR 세션을 한 번만 만드는지 본다.
+- `mate-chat-upload`: 요청만 보고 화면은 보지 않았다. 보낸 이미지가 대화에 보이고, 미리보기가 지워지고, 안내가 한 번씩만 나오는지 본다.
+- `mate-flow-policy`: 신청 뒤 이동한 주소, 승인 전에는 대화 기록을 요청하지 않는지, 승인 뒤에는 메시지가 보이는지 본다.
+- `mate-mobile-smoke`: 끊기거나 줄어든 글자와 배지 아이콘의 위치를 본다.
+- 공용 `splitWords`는 `/`, `-`, 이모지 앞에서 나뉜 줄을 끊긴 단어로 세지 않는다. 브라우저가 원래 줄을 바꾸는 자리다.
+
+### 22-2. 매트릭스 측정 (60 → 24칸)
+
+§18-2와 같은 방식이다.
+
+- A: 참여자 줄이 줄바꿈되지 않음, 응원 진영이 항상 세 칸, 비로그인 제목이 아무 데서나 끊김, 채팅 안내가 두 번 나옴, 좌석 파일을 미리 받음, 판매 신청 메시지가 틀림, 인기 검색어를 눌러도 창이 닫히지 않음
+- B: 어두운 테마에서만 체크인 제목이 잘리고, 티켓 올리기 상자가 넘치고, 비로그인 버튼이 30px. 채팅에 엉뚱한 이미지 주소를 보냄, QR이 그려지지 않음, 신청 뒤 목록으로 감, 배지 아이콘이 글자 위로 감
+- C: 밝은 테마에서만 체크인·확인 창 버튼이 32px이고 비로그인 문구가 잘림. 보낸 뒤 미리보기가 남음, QR 세션을 두 번 만듦, 승인 전에 채팅이 열림
+- D: 1280px에서만 버튼이 작고 글자가 잘림
+- E: 390px에서만 상자가 화면을 벗어남
+- F: 기본 글자 크기에서만 버튼과 입력창이 32px
+- G: 다시 시도가 아무 일도 하지 않음, QR 세션 번호를 빠뜨림, 확인 창으로 초점이 가지 않음, 로그인 뒤 홈으로 감
+- H: 처리 중에도 버튼이 눌림, 경기 조회 실패를 "경기 없음"으로 보여 줌, 어두운 테마에서만 제목이 잘림, 같은 검색어를 여러 번 기록함
+- I: 1280px·글자 200%에서만 글자가 잘리거나 넘침
+- J: 체크인 문구가 단어 중간에서 끊김, 대화가 비어 보임, 팀 이름이 줄어듦, 최근 검색어가 저장되지 않음, 비로그인 화면의 버튼에 키보드로 갈 수 없음
+- L: 로그인하지 않은 방문도 검색 기록을 서버로 보냄(`mate-mobile-smoke`만 쟀다)
+- O: §22-1의 수정을 모두 되돌린 앱
+- K(대조군): 모서리, QR 크기, 문구 하나만 바꿈
+
+| 스펙 | A | B | C | D | E | F | G | H | I | J | O | K(대조군) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| mate-chat-upload | 1/1 | 1/1 | 1/1 | - | - | - | - | - | - | 1/1 | 1/1 | 0/1 |
+| mate-checkin-qr-host-visual | - | 6/12 | 6/12 | 4/12 | 4/12 | 8/12 | 12/12 | 12/12 | 4/12 | 12/12 | 12/12 | 0/12 |
+| mate-checkin-responsive-visual | - | 6/12 | 6/12 | 4/12 | 4/12 | 6/12 | 12/12 | 12/12 | 4/12 | 12/12 | 12/12 | 0/12 |
+| mate-create-states-design | 4/12 | 3/12 | 6/12 | 4/12 | 4/12 | 6/12 | 7/12 | 12/12 | 4/12 | 4/12 | 12/12 | 0/12 |
+| mate-detail-lazy-load | 1/1 | 1/1 | 1/1 | - | - | - | - | - | - | - | - | 0/1 |
+| mate-flow-policy | 2/5 | 3/5 | 1/5 | - | - | - | - | - | - | 1/5 | - | 0/5 |
+| mate-guest-design | 8/12 | 6/12 | 6/12 | 4/12 | 4/12 | 10/12 | 12/12 | 6/12 | 2/12 | 12/12 | - | 0/12 |
+| mate-mobile-smoke | 1/5 | 1/5 | - | - | - | - | - | 2/5 | - | 1/5 | 2/5 | 0/5 |
+
+- `-`는 그 빌드에서 실패한 칸이 없거나, 그 스펙이 보는 결함을 넣지 않은 경우다.
+- 네 화면 스펙은 320/32/어두움, 390/16/밝음, 1280/32/밝음을 남겼다. E는 390에서, F는 기본 글자 크기에서, D와 I는 1280에서, B는 어두운 테마에서만 잡힌다. 나머지 네 스펙은 칸마다 다른 동작을 보거나 한 칸뿐이라 줄이지 않았다.
+- 글쓰기의 G는 12칸이 모두 실패했지만 5칸은 화면이 20초 안에 뜨지 않은 탓이라 세지 않았다. 줄인 3칸을 다시 돌렸을 때는 모두 초점 단언으로 잡혔다.
+- `mate-mobile-smoke`의 비로그인 칸은 A~J와 O에서 아무것도 잡지 못했다. 그 동작을 깨는 L을 따로 넣어 1/5로 잡히는 것을 확인하고 남겼다.
+- `mate-chat-upload`에서 이미지가 보이는지, `mate-detail-lazy-load`에서 QR이 그려지는지는 이번에 더한 단언이 잡는다.
+
+줄인 24칸은 스펙·결함 쌍 59개를 59/59 다시 잡았고, 대조군은 0/24다.
+
+### 22-3. CI 편입
+
+`recovered-state-e2e`의 프로덕션 빌드 쪽에 8개를 더했다. 로컬에서는 3개씩 나눠 돌려 약 1분 40초가 걸렸다.
+
+### 22-4. 남은 것
+
+- 후보 45개가 남았다. §21-4의 56개에는 이미 `frontend-mate.yml`이 PR마다 돌리는 `mate-detail-states`, `mate-list-url-state`, `mate-execution-flow`가 들어 있었다. 이 셋을 빼면 53개였고, 이번에 8개를 더했다.
+- 빈 화면 공용 부품(`EmptyState`)은 제목과 설명을 아무 글자에서나 끊는다(`break-all`). 여러 화면에 걸쳐 있어 이번에는 고치지 않았다.
+- §18-4의 리포스트 메뉴 문제는 그대로다.
+
+## 23. 메이트·마이페이지 스펙 8개 복구 (2026-12-26)
+
+일곱 번째 묶음이다. 8개 모두 고치지 않은 앱에서 통과했지만, 결함을 기록만 하고 실패시키지 않는 스펙이 둘 있었고, 나머지도 끊기거나 줄어든 글자를 보지 않았다.
+
+### 23-1. 고친 결함
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 마이페이지 메이트 내역 | 조회에 실패해도 "참여한 메이트 내역이 없습니다"라고 했다. 실패는 잠깐 뜨는 토스트로만 알렸다 | 실패했다고 알리고 "다시 시도" 버튼을 보여 준다 |
+| 마이페이지 메이트 내역 | 320px은 기본 글자 크기에서도 "확인해/요"로 끊겼다. 좁은 화면에서 구장 이름과 배지만 가운데로 몰렸다. 탭 줄에 필요 없는 세로 스크롤바가 생겼다 | 단어 단위로 줄바꿈하고, 왼쪽으로 맞추고, 스크롤바를 없앤다 |
+| 좌석 시야 사진 | 320px·글자 200%에서 사진이 28px쯤으로 줄고, "다이어리에서 공유하기"가 한 글자씩 세로로 쌓였다 | 한 줄에 놓는 사진 수를 줄이고, 버튼과 설명을 단어 단위로 줄바꿈한다 |
+| 챗봇 | "즐겨/찾기", "히스/토리"와 대화 문구가 단어 중간에서 끊겼다 | 자리가 부족하면 탭이 아래 줄로 내려간다 |
+| 알림 | 320px·글자 200%에서 제목과 내용이 한두 글자씩 끊겼다 | 상자가 겹친 여백을 없애고, 자리가 부족하면 글자가 아이콘 아래로 내려간다 |
+| 배지 도감 | "남/음"으로 끊겼다 | 숫자 자리를 줄이지 않는다 |
+| 계정 설정 | 기기, 보안 활동, 고급 설정의 글자가 끊기고 연동 이메일이 "test.g…"로 줄었다 | 세 겹 여백과 글자 크기를 화면 너비에 맞추고, 이메일을 모두 보여 준다 |
+| 공용 로딩 문구 | "불/러오는 중"으로 끊겼다 | 단어 단위로 줄바꿈한다 |
+
+스펙도 고쳤다.
+
+- `mypage-mate-history-states-design`: 위의 조회 실패 결함을 결과 파일에 적기만 했다. 이제 실패 안내와 "다시 시도"의 동작을 단언한다.
+- `mate-seat-gallery-focus-local`: 이름에 "lightbox"가 든 항목만 단언했다. 이제 기록한 항목을 모두 단언한다. 1280px의 공용 버튼은 원래 36px이라 그 폭에서만 36px을 기준으로 삼는다.
+- `mate-qr-refresh`: 만료된 QR을 다시 받지 않아도 통과했다. 정확히 한 번 새로 받는지, QR이 보이는지 본다.
+- `mypage-more-connections`: 획득한 배지가 모두 "미획득"으로 나와도 통과했다. 획득한 개수를 세고, 세 화면을 320px·글자 200%에서도 본다.
+- `mobile-layout-touch-regression`: 페이지의 부드러운 스크롤이 끝나기 전에 겹침을 재서, 고친 앱에서도 두 번 실패했다. 끝에 닿은 것을 확인한 뒤에 잰다.
+- `mypage-chatbot-tabs-responsive-visual`: 늦게 그려지는 인사말을 기다린다. 기다리지 않으면 빈 대화를 재고 통과했다.
+
+### 23-2. 매트릭스 측정 (67 → 25칸)
+
+§18-2와 같은 방식이다.
+
+- A: 챗봇 여백·공유 버튼·사진 칸·로딩 문구·메이트 카드를 큰 글자에 맞추지 않음, QR을 제때 새로 받지 않음, 알림 글자가 끊김, 하단 링크가 44px보다 작음
+- B: 어두운 테마에서만 구장 이름이 줄고, 좌석 문구와 챗봇 탭이 넘침. QR 로딩 문구가 틀림, 알림 메뉴가 배지 화면으로 감, 하단 링크가 작음
+- C: 밝은 테마에서만 좌석 영역과 카드의 구장 정보가 넘치고 챗봇 탭 이름이 잘림. QR을 쉬지 않고 새로 받음, 획득한 배지가 미획득으로 나옴, 랜딩 버튼이 32px
+- D: 1280px에서만 탭이 작거나 상자가 넘침
+- E: 390px에서만 상자가 넘침
+- F: 기본 글자 크기에서만 버튼이 32px이거나 카드 상태가 잘림
+- G: 조회 실패를 "없음"으로 보여 줌, 확대 사진을 닫아도 초점이 돌아오지 않음, QR 세션을 두 번 만듦, 이메일이나 호스트 이름이 줄어듦, 구장 화면 아래 여백이 모자람
+- H: 320px·기본 글자 크기를 중심으로 단어가 끊김
+- I: 1280px·글자 200%에서만 글자가 끊기거나 잘림
+- J: "다시 시도"가 아무 일도 하지 않음, 불러오지 못한 사진의 확대 창이 닫힘, 조회 실패를 "사진 없음"으로 보여 줌, 챗봇 탭이 한 줄에 눌림, 카드 상태가 관심 버튼을 덮음, 하단 메뉴가 36px
+- N, P: 앞의 결함 가운데 화면을 바꾸지 못한 것을 대신한다. 밝은 테마에서만 구장 이름이 줄어듦, 어두운 테마나 320px에서만 카드 상태가 잘림, 1280px·글자 200%에서만 구장 이름이 줄어듦, 예전 프로필 주소가 마이페이지로 감
+- Q, R: 하단 메뉴가 응원석(767px)이나 320px·글자 200%의 링크를 덮음(`mobile-layout-touch-regression`만 쟀다)
+- O: §23-1의 앱 수정을 모두 되돌린 앱
+- K(대조군): 모서리, 여백 1px, QR 크기, 문구 하나만 바꿈
+
+| 스펙 | A | B | C | D | E | F | G | H | I | J | N | P | O | K(대조군) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| mate-party-card-responsive-design | 6/8 | - | 4/8 | - | 4/8 | 8/8 | 8/8 | - | - | 8/8 | 4/8 | 4/8 | 6/8 | 0/8 |
+| mate-qr-refresh | 1/2 | 1/2 | 1/2 | - | - | - | 1/2 | - | - | - | - | - | - | 0/2 |
+| mate-seat-gallery-api-error | 2/12 | 6/12 | 6/12 | 4/12 | 4/12 | - | 12/12 | 4/12 | 4/12 | 12/12 | - | - | 6/12 | 0/12 |
+| mate-seat-gallery-focus-local | 2/12 | 6/12 | 6/12 | 4/12 | 4/12 | 6/12 | 12/12 | 4/12 | 4/12 | 12/12 | - | - | 6/12 | 0/12 |
+| mobile-layout-touch-regression | 1/5 | 1/5 | 1/5 | - | - | - | 1/5 | - | - | 1/5 | - | - | - | 0/5 |
+| mypage-chatbot-tabs-responsive-visual | 2/12 | 4/12 | 6/12 | 4/12 | 4/12 | 6/12 | 8/12 | 4/12 | 2/12 | 4/12 | - | - | 12/12 | 0/12 |
+| mypage-mate-history-states-design | 4/12 | 6/12 | - | 4/12 | 4/12 | 6/12 | 12/12 | 4/12 | - | 12/12 | 6/12 | 2/12 | 12/12 | 0/12 |
+| mypage-more-connections | 1/4 | 1/4 | 1/4 | - | - | - | 1/4 | - | - | 1/4 | 1/4 | 1/4 | 3/4 | 0/4 |
+
+- `-`는 그 빌드에서 실패한 칸이 없거나, 그 스펙이 보는 결함을 넣지 않은 경우다. Q와 R은 각각 1/5로 잡혔다.
+- `mobile-layout-touch-regression`은 처음 잴 때 위의 스크롤 문제로 고친 앱과 대조군에서도 한 칸씩 실패했다. 표에는 스펙을 고친 뒤의 값을 적었다. `mypage-more-connections`의 C도 배지 개수 단언을 더한 뒤의 값이다.
+- 좌석 사진 두 스펙과 메이트 내역은 320/32/어두움, 390/16/밝음, 1280/32/밝음을 남겼다. 챗봇은 B가 320/32에서 잡히지 않아 320/32/밝음, 390/16/어두움, 1280/32/밝음을 남겼다. 카드는 휴대폰 화면만 보므로 320/32/어두움과 390/16/밝음이다.
+- 나머지 세 스펙은 칸마다 다른 동작을 보고, 칸마다 그 칸만 잡는 결함이 하나 이상 있어 줄이지 않았다.
+
+줄인 25칸은 스펙·결함 쌍 71개를 71/71 다시 잡았고, 대조군은 0/25다.
+
+### 23-3. CI 편입
+
+`recovered-state-e2e`의 프로덕션 빌드 쪽에 8개를 더했다. 로컬에서는 3개씩 나눠 돌려 약 1분 20초가 걸렸다.
+
+### 23-4. 남은 것
+
+- 후보 37개가 남았다.
+- 알림, 계정 설정, 공유 버튼은 글자가 화면 너비의 7%보다 커지지 않는다. 320px에서는 200% 대신 140%쯤에서 멈춘다. 그보다 크면 한 낱말도 한 줄에 들어가지 않는다.
+- §22-4의 `EmptyState`와 §18-4의 리포스트 메뉴 문제는 그대로다.
+
+## 24. 마이페이지·알림·인증 스펙 8개 복구 (2026-12-26)
+
+여덟 번째 묶음이다. 8개 모두 고치지 않은 앱에서 통과했다. 하지만 어느 스펙도 끊긴 낱말과 "…"로 줄어든 글자를 함께 보지 않았고, 비밀번호와 알림 스펙은 보낸 값과 삭제 결과를 확인하지 않았다.
+
+### 24-1. 고친 결함
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 응원글 카드(응원석, 마이페이지 응원석 글) | 작성자 이름과 날짜가 "…"로 줄었다. 320px·글자 200%에서 본문이 낱말 중간에서 끊겼다 | 이름과 날짜를 줄을 바꿔 모두 보여 주고, 본문은 낱말 단위로 줄바꿈한다 |
+| 마이페이지 응원석 글 | 휴대폰에서 상자가 두 겹이라 글이 들어갈 폭이 좁았다 | 좁은 화면에서는 바깥 상자를 없앤다 |
+| 인증 화면 공용 | 320px·글자 200%에서 제목 "확인해주/세요", 링크 "돌아/가기", 오류 문구가 끊겼다 | 제목 크기를 화면 너비의 11%까지로 제한하고, 링크와 오류 문구는 낱말 단위로 줄바꿈한다 |
+| 마이페이지 비밀번호 설정·변경 | 320px·글자 200%에서 "취소"와 저장 버튼의 글자가 끊겼다 | 자리가 부족하면 버튼이 아래 줄로 내려간다 |
+| 로그인 필요 안내창 | "서/비스", "이/동"으로 끊겼다 | 낱말 단위로 줄바꿈한다 |
+
+스펙도 고쳤다.
+
+- 8개 모두 끊긴 낱말, 줄어든 글자, 상자를 벗어난 글자를 `readabilityFindings` 하나로 본다.
+- `mypage-password-entry`: 변경 화면은 입력란이 보이는지만 봤다. 이제 보낸 값과 로그인 화면으로 가는 것까지 본다. 테스트가 심어 둔 로그인 정보가 비밀번호를 바꾼 뒤에도 남아 마이페이지로 되돌아갔으므로, 서버처럼 세션을 끊는다.
+- `notification-responsive-visual`: 삭제 버튼이 눌리는 자리에 있는지만 봤다. 이제 눌러서 요청이 나가고 항목이 사라지는지 본다.
+- `mypage-tab-health`: 화면 크기 칸은 테스트가 정한 크기를 그대로 다시 확인할 뿐이었다. 이제 일기 편집 카드가 화면 안에 있고 읽을 수 있는지 본다.
+- `mypage-stats-short-viewport`: 결과를 프로젝트 바깥 폴더에 썼다. 스크린샷 폴더로 옮겼다.
+- `oauth-email-challenge-confirm`: 화면을 떠난 직후에 요청을 세서, 늦게 나간 요청을 놓칠 때가 있었다. 로그인 화면이 다 그려진 뒤에 센다.
+
+### 24-2. 매트릭스 측정 (111 → 40칸)
+
+§18-2와 같은 방식이다.
+
+- A: 좁은 화면의 큰 글자에서 낱말이 끊기거나 버튼이 눌림
+- B, C: 어두운 테마, 밝은 테마에서만 상자가 넘침
+- D, E: 1280px, 390px에서만 상자가 넘치거나 버튼이 작음
+- F, G: 기본 글자 크기, 1280px·글자 200%에서만 상자가 넘침
+- H: 다음 쪽 조회 실패가 이미 보던 글을 가림, "이전 페이지로"가 다른 곳으로 감, 알림 탭이 걸러 내지 않고 삭제한 알림이 남음, 재설정 이메일이 지워짐, 잘못된 링크에도 "다시 시도"가 나옴, 현재 비밀번호를 틀리게 보냄, 짧은 화면에서 안내가 하단 메뉴에 가림
+- I: "다시 시도"가 아무 일도 하지 않음, 알림 없음 문구가 넘침, 돌아갈 주소를 잃음, 확인 완료를 만료로 보여 줌, 비밀번호가 없는 계정에 현재 비밀번호를 물음, 900px 화면에서만 안내가 하단 메뉴에 가림
+- J: 알림 창이 하단 메뉴를 덮음, 알림 오류 문구가 넘침, 이메일 확인 토큰이 주소에 남음, 전송 중에도 이메일을 고칠 수 있음
+- P, Q, R: 테마별 대비 부족, 테마를 바꾸면 높이가 달라짐, 일기 편집 카드의 글자가 끊김(`mypage-tab-health`와 `mypage-stats-short-viewport`만 쟀다)
+- T: 짧은 화면이나 어두운 테마에서만 통계 안내가 아래로 밀림(위와 같은 두 스펙)
+- U, V, W: 앞의 결함으로는 한 번도 실패하지 않은 칸을 확인하려고 더했다. 창 크기를 바꿔도 알림 창이 따라오지 않음, 알림 로딩을 "없음"으로 보여 줌, 화면을 떠나며 확인 요청을 다시 보냄, 시스템 테마를 따르지 않음, 통계를 다시 불러옴, 배지 화면의 대비 부족
+- O: §24-1의 앱 수정을 모두 되돌린 앱
+- K(대조군): 모서리, 자간, 여백만 조금 바꿈
+
+| 스펙 | O | A | B | C | D | E | F | G | H | I | J | P | Q | R | T | U | V | W | K(대조군) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| mypage-own-cheer-states-design | 8/12 | 4/12 | 6/12 | 6/12 | 4/12 | - | 6/12 | 2/12 | 12/12 | 12/12 | - | - | - | - | - | 4/12 | - | - | 0/12 |
+| mypage-password-entry | 2/2 | 2/2 | - | - | - | - | - | - | 2/2 | 2/2 | - | - | - | - | - | - | - | - | 0/2 |
+| mypage-stats-short-viewport | - | - | 2/4 | 2/4 | - | - | - | - | 2/4 | 2/4 | - | - | - | - | 2/4 | - | - | - | 0/4 |
+| mypage-tab-health | - | 1/8 | - | - | - | - | - | - | - | - | - | 1/8 | 4/8 | 1/8 | - | 1/8 | 3/8 | 1/8 | 0/8 |
+| not-found-responsive-visual | - | 2/12 | 5/12 | 5/12 | 4/12 | 4/12 | 4/12 | - | 12/12 | - | - | - | - | - | - | 2/12 | - | - | 0/12 |
+| notification-responsive-visual | - | 2/57 | 24/57 | 24/57 | 4/57 | 4/57 | 24/57 | 8/57 | 20/57 | 22/57 | 22/57 | - | - | - | - | 17/57 | 5/57 | - | 0/57 |
+| oauth-email-challenge-confirm | - | 1/4 | - | - | - | - | - | - | 1/4 | 1/4 | 3/4 | - | - | - | - | 1/4 | - | - | 0/4 |
+| password-reset-request-state-visual | 4/12 | 4/12 | - | - | 4/12 | 4/12 | 6/12 | 2/12 | 12/12 | 12/12 | 12/12 | - | - | - | - | 6/12 | 6/12 | - | 0/12 |
+
+- `-`는 그 빌드에서 실패한 칸이 없거나, 그 스펙이 보는 결함을 넣지 않은 경우다.
+- `oauth-email-challenge-confirm`의 U는 처음에 0/4였다. 위에 적은 요청 세는 시점을 고친 뒤 네 칸을 세 번 다시 재서 모두 1/4였다.
+- `mypage-password-entry`의 K는 처음에 1/2였다. 위에 적은 로그인 정보 문제 때문이고, 고친 뒤에는 0/2다.
+- 화면 크기로 도는 네 스펙은 320/32/어두움, 390/16/밝음, 1280/32/밝음을 남겼다. 알림은 네 상태를 세 칸씩 보고, 높이 480px 두 칸과 창 크기 변경 한 칸을 더해 15칸이다. 통계는 633px/어두움과 900px/밝음이다.
+- 나머지 세 스펙은 칸마다 다른 동작을 보므로 줄이지 않았다. 다만 `mypage-tab-health`의 테마 전환 칸은 이번에 넣은 결함 가운데 그 칸만 잡는 것이 없었다. 측정으로는 빼도 되지만, 버튼으로 테마를 되돌렸을 때 전체 배경색이 처음과 같은지 보는 칸은 이것뿐이라 남겼다.
+
+줄인 40칸은 스펙·결함 쌍 62개를 62/62 다시 잡았고, 대조군은 0/40이다.
+
+### 24-3. CI 편입
+
+`recovered-state-e2e`의 프로덕션 빌드 쪽에 8개를 더했다. 로컬에서는 3개씩 나눠 돌려 약 2분 30초가 걸렸다.
+
+### 24-4. 남은 것
+
+- 후보 29개가 남았다.
+- 띄어쓰기 없는 긴 사용자 이름은 큰 글자에서 중간에 나뉜다. 나누지 않으면 카드를 벗어나므로 그대로 둔다.
+- §22-4의 `EmptyState`와 §18-4의 리포스트 메뉴 문제는 그대로다.
+
+## 25. 예측 화면 스펙 8개 복구 (2026-12-26)
+
+아홉 번째 묶음이다. 8개 모두 고치지 않은 앱에서 통과했다. 하지만 좁은 화면의 큰 글자에서 읽을 수 있는지는 거의 보지 않았고, 테마를 바꿔 돌면서도 글자 대비를 재지 않았다.
+
+### 25-1. 고친 결함
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 경기 카드의 점수 | 320px·글자 200%에서 점수 칸이 한 글자 폭으로 줄어 점수가 잘리고 "경기 종료 (9회)"가 한 글자씩 세로로 쌓였다. 구장 이름도 상자를 벗어났다 | 자리가 모자라면 점수를 두 팀 위의 한 줄 전체로 올린다(`AdvancedMatchCard.css`의 컨테이너 쿼리). 안쪽 여백은 화면 너비에 맞춰 줄인다 |
+| AI 코치 브리핑 | 상세 응답이 늦게 오면 날짜가 같아도 순위를 다시 받았다. 그동안 브리핑이 내려갔다 붙어서, 첫 응답이 저장되기 전이면 같은 AI 요청이 한 번 더 나갔다(36번 중 2번) | 날짜 문자열이 바뀔 때만 순위를 다시 받는다 |
+| 실시간 중계 배너 | 320px·글자 200%에서 "중계 새로고침"이 배너를 벗어났다. 두 버튼의 높이가 약 28px이었다 | 자리가 모자라면 버튼을 다음 줄로 내리고, 높이를 44px 이상으로 한다 |
+| 예측 화면 전체 | 320px·글자 200%에서 안내 문구와 제목이 낱말 중간에서 끊겼다 | 화면 바깥 틀에서 낱말 단위로 줄바꿈한다 |
+| 경기 상세 오류 안내 | 아이콘 옆 좁은 칸에 문구가 몰려 낱말이 끊겼다 | 자리가 모자라면 문구를 아이콘 아래로 내린다 |
+| AI 코치 분석 창, 로그인 만료 안내 | "매치업의", "만료되었습니다." 같은 낱말이 끊겼다 | 낱말 단위로 줄바꿈하고, 안내 글자 크기를 화면 너비의 7%까지로 제한한다 |
+
+스펙도 고쳤다.
+
+- 8개 모두 320px·글자 200%에서 `readabilityFindings`를 본다. 목록과 경기 화면 스펙은 글자 대비도 잰다. 옆으로 미는 날짜 목록은 상자 검사에서 뺐다.
+- `splitWords`는 여는 괄호 앞에서 줄이 바뀌는 것("종료" / "(9회)")을 끊김으로 보지 않는다.
+- `prediction-coach-briefing`: 상세가 늦게 도착해도 순위 요청이 한 번인지 본다. 중복 AI 요청은 가끔만 나타나지만, 순위를 다시 받는 것은 매번 드러난다.
+- `prediction-date-boundary`: 이름과 달리 날짜 계산이 UTC로 바뀌어도 통과했다. 한국 시각 0시 30분에 날짜 없이 열면 한국 날짜를 조회하는지 보는 테스트를 더했다. 브리핑 문구는 한 글자씩 써지므로 다 나온 뒤에 잰다.
+- `prediction-live-inning-score`: "다른 경기 조회" 테스트는 일정 요청이 새로 나가야 한다고 요구했다. 첫 조회가 끝나기 전에 누르면 앱은 이미 받은 같은 날짜 일정으로 그리므로 가끔 실패했다. 이제 같은 날짜의 그 경기가 목록에 보이는지 확인한다. 실시간 점수가 오기 전에 "예정"이 비치는지는 0.15초 뒤 한 번만, 그것도 화면에 없는 문구로 확인했다. 이제 1.5초 뒤에도 행이 없는지 본다.
+
+### 25-2. 매트릭스 측정 (64 → 44칸)
+
+§18-2와 같은 방식이다.
+
+- A: 예측 화면의 낱말 단위 줄바꿈을 뺌
+- B: 좁아져도 점수를 윗줄로 올리지 않음
+- C: 오류 카드의 버튼 높이가 36px
+- D, E: 어두운 테마, 밝은 테마에서만 오류 카드의 대비 부족
+- F, R, G: 1024px 이상, 390px, 320px에서만 경기 정보가 점수를 덮음
+- H, I: 1280px 이상, 390px에서만 오류 카드가 화면을 벗어남
+- J: 320px·기본 글자 크기에서만 오류 카드가 화면을 벗어남
+- P: 운영자 데이터가 필요하다는 안내 대신 일반 오류를 보여 줌
+- Q: "다시 불러오기"가 아무 일도 하지 않음
+- S: 1024px 이상에서만 제목이 낱말 중간에서 끊김
+- T: 390px의 어두운 테마와 1280px의 밝은 테마에서만 설명의 대비 부족
+- U: 준비 중 응답을 끝없이 다시 요청, 인증 확인을 건너뜀, 마크다운 기호가 남음, 근거 부족 안내가 사라짐, 끝난 경기를 "예측"으로 표시, 실시간 점수보다 "예정"을 먼저 그림
+- V: 준비 중 응답을 다시 요청하지 않음, 진행 중인 경기를 "예측"으로 표시, 순위 경쟁이 아닌 경기는 브리핑을 부르지 않음, 다른 경기로 옮겨도 처음 경기를 요청, 날짜를 UTC로 계산
+- W: 브리핑 로딩 표시가 없음, 상세 오류 안내가 사라짐, 브리핑 문구가 잘림
+- O: §25-1의 앱 수정을 모두 되돌린 앱
+- K(대조군): 모서리, 자간, 여백만 조금 바꿈
+
+| 스펙 | O | A | B | C | D | E | F | G | H | I | J | P | Q | R | S | T | U | V | W | K(대조군) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| prediction-coach-briefing | 7/22 | 5/22 | · | · | · | · | · | · | · | · | · | · | · | · | · | · | 8/22 | 6/22 | 6/22 | 0/22 |
+| prediction-date-boundary | 1/2 | 1/2 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 1/2 | 1/2 | 0/2 |
+| prediction-detail-stability | 1/1 | 1/1 | 1/1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 1/1 | 0/1 |
+| prediction-index-guest-design | 5/12 | 4/12 | - | 12/12 | 6/12 | 6/12 | - | - | 4/12 | 4/12 | 2/12 | 12/12 | 12/12 | - | 4/12 | 4/12 | · | · | · | 0/12 |
+| prediction-live-inning-score | 2/6 | 2/6 | 1/6 | - | - | - | 1/6 | 1/6 | - | - | - | - | - | 1/6 | - | - | 1/6 | - | - | 0/6 |
+| prediction-match-states-design | 12/12 | 11/12 | - | 12/12 | 6/12 | 6/12 | - | - | 4/12 | 4/12 | 2/12 | 12/12 | 12/12 | - | 4/12 | 4/12 | · | · | · | 0/12 |
+| prediction-status-recovery | 1/1 | 1/1 | 1/1 | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | - | 0/1 |
+| qa-prediction-deeplink-responsive | - | - | - | - | - | - | - | - | 4/8 | 4/8 | - | 8/8 | - | - | - | - | · | · | · | 0/8 |
+
+- `-`는 그 빌드에서 실패한 칸이 없다는 뜻이고, `·`는 그 스펙이 보지 않는 결함이라 재지 않았다는 뜻이다. U, V, W는 줄인 칸으로는 모든 스펙에서 쟀다.
+- `prediction-live-inning-score`는 처음에 결함이 없는 앱에서도 가끔 1/6이 실패했다. 위에 적은 요청 요구를 고친 뒤 결함이 없는 앱과 대조군에서 세 번씩 돌려 모두 통과했다. 표의 값은 고친 뒤에 다시 잰 것이다.
+- 화면 크기로 도는 두 스펙은 320/16/밝음, 320/32/어두움, 390/16/어두움, 1280/32/밝음을 남겼다. `qa-prediction-deeplink-responsive`는 두 경로를 휴대폰과 데스크톱에서 테마를 엇갈려 한 번씩 본다.
+- 나머지 다섯 스펙은 테스트마다 다른 동작이나 다른 화면 폭을 보므로 줄이지 않았다.
+
+중계 배너는 측정이 끝난 뒤 main에 들어왔다. 합친 앱에서 `prediction-live-inning-score`가 바로 잡아 고쳤고, 위 표에는 들어 있지 않다.
+
+줄인 44칸은 스펙·결함 쌍 50개를 50/50 다시 잡았고, 대조군은 0/44다.
+
+### 25-3. CI 편입
+
+`recovered-state-e2e`의 프로덕션 빌드 쪽에 8개를 더했다.
+
+### 25-4. 남은 것
+
+- 후보 21개가 남았다.
+- §22-4의 `EmptyState`와 §18-4의 리포스트 메뉴 문제는 그대로다.
+
+## 26. 공개 화면 스펙 8개 복구 (2026-12-26)
+
+열 번째 묶음이다. 공개 프로필, 하단 메뉴, 첫 화면의 로그인 복구, 리더보드, 약관, 랭킹 공유를 본다. 8개 모두 고치지 않은 앱에서 통과했지만, 글자가 읽히는지는 보지 않았다.
+
+### 26-1. 고친 결함
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 공개 프로필 | 320px·글자 200%에서 이름("프로/필"), 자기소개, 오류 안내, "팔로우" 같은 단추 글자까지 낱말 중간에서 끊겼다 | 낱말 단위로 줄바꿈한다. 단추와 통계는 자리가 모자라면 다음 줄로 내리고, 자기소개 상자의 여백은 화면 너비에 맞춘다 |
+| 공개 프로필(없는 사용자) | 어두운 테마에서 "존재하지 않거나 삭제된 사용자…"의 대비가 4.34로 기준(4.5)에 못 미쳤다 | 다른 안내와 같은 색을 쓴다 |
+| 개인정보처리방침의 표 | 320px·200%에서 두 칸이 눌려 "Ama/zon"처럼 깨졌다 | 글자 크기에 견줘 표가 좁으면 칸을 위아래로 쌓는다 |
+| 약관·개인정보처리방침, 랭킹 공유, 랜딩, 홈 일정 안내 | 큰 글자에서 낱말이 끊겼다 | 낱말 단위로 줄바꿈한다. 약관 제목은 화면 너비의 10%까지만 커진다 |
+| 리더보드 | "데이터가 없습니다"가 기본 글자 크기의 320px에서도 끊겼다. "실시간 업데이트 대기 중"은 대비가 3.28이었다 | 안쪽 여백을 화면 너비에 맞추고, 대기 문구를 밝게 한다 |
+
+스펙과 헬퍼도 고쳤다.
+
+- 키보드 포커스 스펙을 뺀 7개가 낱말 끊김과 글자 대비를 본다. 리더보드와 약관, 랭킹 공유는 끝에 320px로 좁혀 다시 본다.
+- `clippedControls.ts`에 `lowContrastText`를 더했다. 화면 안의 글자를 모두 찾아 반투명한 배경까지 섞은 색과 견준다. 이미지나 그라데이션 위의 글자는 재지 못하므로 건너뛴다.
+- 띄어 쓴 곳이 없는 아이디와, 약관에서 한 줄보다 긴 낱말은 끊겨도 되는 것으로 적어 두었다.
+
+### 26-2. 매트릭스 측정 (160 → 49칸)
+
+§18-2와 같은 방식이다.
+
+- A: 본문의 낱말 단위 줄바꿈을 뺌
+- B: 자리가 모자라도 프로필의 단추와 통계를 다음 줄로 내리지 않음
+- C: 단추와 하단 메뉴의 높이가 36px
+- D, E: 어두운 테마, 밝은 테마에서만 글자의 대비 부족
+- F, G: 390px, 1280px 이상에서만 본문이 화면을 벗어남
+- H, I: 320px·기본 글자 크기, 1280px·200%에서만 본문이 화면을 벗어남
+- J: 포커스가 옮겨 갈 때 상단·하단 메뉴에 가리지 않게 비켜 주는 여백이 없음
+- L: 하단 메뉴 이름이 잘림
+- P: 없는 사용자를 일반 오류로 안내, 게시글 "다시 시도"가 아무 일도 하지 않음, 랭킹 공유 오류의 이유를 숨김, 로그인 복구 중이라는 안내가 없음, 빈 리더보드 안내가 없음
+- Q: 390px의 어두운 테마에서만 화면 아래쪽이 덮임
+- R: 새로고침에 실패하면 이미 보이던 프로필을 지움, 게시글 오류를 "글 없음"으로 표시, 랭킹 공유 오류 안내가 없음, 로그인되어도 홈으로 옮기지 않음
+- T: 휴대폰에서 문서의 끝이 하단 메뉴에 가림
+- O: §26-1의 앱 수정을 모두 되돌린 앱
+- K(대조군): 모서리, 자간, 여백만 조금 바꿈
+
+| 스펙 | O | A | B | C | D | E | F | G | H | I | J | L | P | Q | R | T | K(대조군) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| public-bottom-nav-diagnostic | - | - | - | 8/8 | 4/8 | 4/8 | - | - | - | - | - | 8/8 | - | 2/8 | - | - | 0/8 |
+| public-profile-keyboard-visual | - | - | 8/12 | - | - | - | 4/12 | 4/12 | - | - | 8/12 | - | - | 2/12 | 6/12 | 4/12 | 0/12 |
+| public-profile-refetch-design | 6/12 | 6/12 | 2/12 | 12/12 | 6/12 | 6/12 | 4/12 | 2/12 | 2/12 | - | - | - | 12/12 | - | 12/12 | - | 0/12 |
+| public-profile-responsive-visual | 41/84 | 40/84 | 16/84 | 72/84 | 36/84 | 36/84 | 28/84 | 28/84 | 14/84 | 14/84 | - | - | 24/84 | - | 12/84 | - | 0/84 |
+| qa-leaderboard-empty-responsive | 4/4 | - | - | - | 2/4 | 2/4 | 2/4 | 2/4 | - | - | - | - | 4/4 | - | - | - | 0/4 |
+| qa-legal-pages-responsive | 8/8 | 8/8 | - | - | 4/8 | 4/8 | 4/8 | 4/8 | - | - | - | - | - | - | - | 4/8 | 0/8 |
+| qa-ranking-share-responsive | 8/8 | 8/8 | - | - | 4/8 | 4/8 | 4/8 | 4/8 | - | - | - | - | 8/8 | - | 8/8 | - | 0/8 |
+| root-auth-bootstrap-design | 16/24 | 16/24 | - | - | 12/24 | 12/24 | 8/24 | 8/24 | 4/24 | 4/24 | - | - | 24/24 | - | 12/24 | - | 0/24 |
+
+- `-`는 그 빌드에서 실패한 칸이 없다는 뜻이다.
+- 화면 크기로 도는 스펙은 320/16/밝음, 320/32/어두움, 390/16/어두움, 1280/32/밝음을 남겼다. 프로필의 아바타 대체 그림과 로딩 화면은 배치 결함을 다른 상태와 똑같이 잡아 한 칸씩만 남겼다.
+- 키보드 포커스 스펙은 글을 못 불러온 화면만 본다. 빈 화면의 단추를 모두 갖고 "다시 시도"가 더 있어, 빈 화면에서만 잡힌 결함이 없었다.
+- 약관과 랭킹 공유는 두 문서, 두 오류가 화면 크기마다 서로 다른 테마를 맡는다.
+
+줄인 49칸은 스펙·결함 쌍 66개를 66/66 다시 잡았고, 대조군은 0/49다.
+
+### 26-3. CI 편입
+
+`recovered-state-e2e`의 프로덕션 빌드 쪽에 8개를 더했다.
+
+### 26-4. 남은 것
+
+- 후보 13개가 남았다.
+- 리더보드와 랜딩은 글자 크기를 px로 고정해, 브라우저에서 글자를 키워도 커지지 않는다. 레트로 전광판과 소개 화면의 디자인을 바꾸는 일이라 여기서는 고치지 않았다.
+- §22-4의 `EmptyState`와 §18-4의 리포스트 메뉴 문제는 그대로다.
+
+## 27. 가입·로고·경로 스펙 9개 복구 (2026-12-26)
+
+열한 번째 묶음이다. 가입 화면, 팀 로고 대체 표시, 예측 일정, 스토브리그 요약, 주요 화면 경로를 본다. `signup-state-responsive-visual`은 12칸 모두 실패했다. 성공 문구가 #187에서 "회원가입이 완료되었습니다."로 바뀐 것을 스펙이 몰랐다. 나머지 8개는 고치지 않은 앱에서 통과했지만, 결함이 화면에 보이는데도 통과한 것이 많았다.
+
+### 27-1. 고친 결함
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 예측 일정 | 320px와 390px에서 글자를 200%로 키우면 "전력" 단추가 경기 상태와 홈팀을 덮었다. 320px에서는 기본 글자에서도 "홈" 배지가 단추 밑에 들어갔다 | 글자 크기에 견줘 줄이 좁으면 대진을 다음 줄 전체로 내린다. 320px에서는 배지를 팀명과 한 줄에 둔다 |
+| 회원가입 결과 | 가입 단추는 양식 맨 아래, 결과 안내는 맨 위에 있다. 작은 화면에서는 실패 이유도 "인증 메일을 발송했습니다"도 화면 밖이었고, 성공하면 3초 뒤 로그인 화면으로 넘어갔다 | 결과가 나오면 안내가 보이는 자리로 화면을 옮긴다 |
+| 회원가입 글자 | 320px·200%에서 "불안정합니/다", "시도해주세/요", "있으신가/요?"처럼 끊겼다 | 낱말 단위로 줄바꿈하고, 아이콘 옆 자리가 좁으면 글을 아이콘 아래로 내린다 |
+| 스토브리그 요약 | 200%에서 "TRAD/E", "2099.11/.21"처럼 끊겼다. "현재 조건 기준 이동 건수"는 대비가 2.48이었다 | 안쪽 여백을 화면 너비에 맞추고, 글자색을 진하게 한다 |
+
+스펙도 고쳤다.
+
+- `signup-state-responsive-visual`은 단추를 누른 자리에서 스크롤하지 않아도 결과가 보이는지 확인한다. 단추 색이 바뀌는 도중에 대비를 재지 않도록 기다린다.
+- `prediction-schedule-logo-*`는 "전력" 단추가 대진을 가리지 않는지 본다. 예전에는 로고 상자만 재서 단추에 덮인 홈팀을 놓쳤다.
+- `offseason-list-findings-capture`는 화면만 찍고 아무것도 확인하지 않았다. 낱말 끊김, 대비, 화면 넘침을 확인한다.
+- `url-capture`는 API 요청이 하나라도 있으면 통과했고, 가짜 응답이 처리한 요청은 보지 못했다. 이제 모든 요청을 보고, 화면에 필요한 요청이 나갔는지와 모두 앱 자신의 주소로 가는지 확인한다.
+- `page-route-coverage`의 공지 테스트는 상세로 옮겨 간 뒤에 "일반 글은 목록에 없다"를 확인해 늘 통과했다. 목록에서 확인하도록 순서를 바꿨다.
+- `p0-ui-qa`와 `team-logo-fallback-visual`은 낱말 끊김과 대비도 본다. 네이버 단추의 흰 글자는 네이버 지침이라 뺐다(`contracts/design-integrity-exceptions-v1.json`과 같은 예외).
+
+### 27-2. 매트릭스 측정 (85 → 32칸)
+
+- A: 본문의 낱말 단위 줄바꿈을 뺌
+- B, C: 어두운 테마, 밝은 테마에서만 글자의 대비 부족
+- D, E, F: 360~500px, 1024px 이상, 350px 이하에서만 본문이 화면을 벗어남
+- G: 단추와 입력칸의 높이가 34px
+- H: 200% 글자에서만 이름이 잘림
+- I: 예측 일정의 줄 바꿈 수정을 끄고, 320px·기본 글자에서만 가입 안내와 팀명이 끊기거나 잘림
+- J: 가입 결과로 화면을 옮기지 않음, KIA 로고 대체 글자가 넘침, 공지 목록에 일반 글이 섞임
+- L: SSG 로고 대체 글자가 넘침
+- P: LG 로고 대체 글자가 넘침, 일정 API 주소가 틀림, 가입 처리 중에 입력칸이 잠기지 않음
+- O: 이 묶음의 앱 수정을 모두 되돌린 앱
+- K(대조군): 모서리, 자간, 여백만 조금 바꿈
+
+| 스펙 | O | A | B | C | D | E | F | G | H | I | J | L | P | K(대조군) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| offseason-list-findings-capture | 2/4 | 4/4 | 2/4 | 2/4 | - | - | - | - | 2/4 | - | - | - | - | 0/4 |
+| p0-ui-qa | - | 3/9 | - | 9/9 | 6/9 | 3/9 | - | 6/9 | - | - | - | - | - | 0/9 |
+| page-route-coverage | - | - | - | - | - | - | - | - | - | - | - | - | - | 0/9 |
+| prediction-schedule-logo-other-responsive | 6/12 | - | 6/12 | 6/12 | 4/12 | 4/12 | 4/12 | - | 6/12 | 6/12 | - | 12/12 | - | 0/12 |
+| prediction-schedule-logo-responsive | 6/12 | - | 6/12 | 6/12 | 4/12 | 4/12 | 4/12 | - | 6/12 | 6/12 | 12/12 | - | - | 0/12 |
+| signup-helper-measurement | - | - | - | - | - | - | - | - | - | - | - | - | - | 0/1 |
+| signup-state-responsive-visual | 12/12 | 12/12 | 6/12 | 6/12 | 4/12 | 4/12 | 4/12 | 12/12 | 4/12 | 4/12 | 12/12 | - | 12/12 | 0/12 |
+| team-logo-fallback-visual | - | - | 12/24 | 12/24 | 12/24 | - | 12/24 | - | 12/24 | 6/24 | 8/24 | 8/24 | 8/24 | 0/24 |
+| url-capture | - | - | - | - | - | - | - | - | - | - | - | - | 1/2 | 0/2 |
+
+- `-`는 그 빌드에서 실패한 칸이 없다는 뜻이다.
+- 가입과 일정 스펙은 320/16/밝음, 320/32/어두움, 390/16/어두움, 1280/32/밝음을 남겼다. 로고 스펙은 세 칸이 팀 하나씩을 맡는다.
+- `prediction-schedule-logo-responsive`는 팀만 다르고 화면이 `…-other-…`와 같다. 이 스펙에서만 잡힌 것은 KIA 로고(J)뿐이라 한 칸만 남겼다. 이 칸이 놓치는 B, D, E, H는 `…-other-…`의 네 칸이 모두 잡는다.
+- `p0-ui-qa`의 430px은 390px이 놓친 것을 하나도 잡지 못해 뺐다.
+- 표의 page-route-coverage가 J를 놓친 것을 보고 공지 테스트의 순서가 틀린 것을 찾았고(§27-1), 고친 뒤에는 잡는다. `offseason-list-findings-capture`가 놓친 D와 F도 화면 넘침 단언을 더한 뒤 잡는다.
+- 칸이 없는 기능 스펙은 따로 쟀다. R(공지에 일반 글이 섞임, 일기 화면이 다른 주소로 API 요청, 복구 토큰을 빈 값으로 보냄, 공유 예측을 수정할 수 있음, 약관과 개인정보 제목이 뒤바뀜, 북마크·404 단추가 다른 곳으로 감 등)에서 `page-route-coverage`는 9/9, `url-capture`는 1/2가 실패했다. `signup-helper-measurement`는 줄 수를 세는 헬퍼를 두 가지로 망가뜨렸을 때 모두 실패했다.
+
+줄인 32칸은 처음 잡힌 결함을 모두 다시 잡았고, 대조군은 0/32다.
+
+### 27-3. CI 편입
+
+`recovered-state-e2e`의 프로덕션 빌드 쪽에 9개를 더했다.
+
+### 27-4. 남은 것
+
+- 후보 4개가 남았다. 모두 야구장 스펙이다: `stadium-gallery-image-responsive`, `stadium-seatmap-jamsil`, `stadium-seatmap-shared`, `stadium-seatmap`.
+- §13-5의 후보 목록에 없던 스펙도 CI 밖에 남아 있다. 예를 들어 `landing-visual`과 `ranking-share-large-text-visual`은 실패한다. 후보를 마친 뒤 따로 정리한다.
+- 전체 단위 테스트에서 `StadiumGuideRuntimeSeatMaps.test.ts`의 45개가 결과에 나오지 않을 때가 있다. 그 파일만 돌리면 모두 통과한다.
+
+## 28. 야구장 스펙 4개 복구 (2026-12-27)
+
+열두 번째이자 후보 목록의 마지막 묶음이다. 네 스펙 모두 고치지 않은 앱에서 통과했다. 그러나 구역 상세와 구역 목록은 아무 스펙도 읽지 않아, 9개 구장 모두에서 큰 글자 결함이 그대로 있었다.
+
+### 28-1. 고친 결함
+
+| 화면 | 결함 | 수정 |
+|---|---|---|
+| 구역 상세(하단 시트, 옆 패널) | 200%에서 구역 이름이 한 글자씩 세로로 쌓이고, 320px에서는 닫기 단추가 화면 밖으로 밀렸다 | 칸 너비를 글자 크기에 견줘, 좁으면 이름을 다음 줄 전체로 내리고 정보 칸을 한 줄로 바꾼다 |
+| 창원 좌석도 | 확대 단추 묶음이 두 벌 겹쳐 있어, 320px에서는 확대 단추가 눌리지 않았다 | 지도 위에는 한 벌만 둔다. 전체화면은 그대로다 |
+| 여러 구장의 확대 단추 | 휴대폰 200%에서 확대 단추가 지도 밖으로 잘렸다 | 화면 너비에 맞춰 줄이고 줄바꿈한다 |
+| 구장 선택 칸 | 휴대폰 200%에서 고른 구장 이름이 잘렸다 | 글자와 여백을 화면 너비에 맞춘다 |
+| 구역 찾기 목록 | 잠실, 대전, 사직, 수원에서 구역 이름이 "…"로 잘리거나 낱말이 끊겼다 | 줄바꿈하고 안쪽 여백을 줄인다 |
+| 구역·장소 검색 칸 | 안내 문구가 잘렸다 | 안내 문구 크기를 화면 너비에 맞추고, 대구와 창원의 긴 문구는 줄인다 |
+| 구장 위치 카드, 처음 방문 안내, 후보 비교 | 200%에서 구장 이름이 한 글자씩 쌓이거나 제목이 눌렸다 | 자리가 좁으면 줄바꿈한다 |
+| 시야 사진 안내 | 어두운 테마에서 "+50 포인트"의 대비가 4.23이었다 | 글자색을 밝게 한다 |
+
+스펙도 고쳤다.
+
+- `stadium-seatmap`은 200% 글자에서 9개 구장을 돌며 구역 목록, 구역 상세, 구장 선택 칸을 읽고 닫기와 확대 단추를 누른다.
+- `stadium-gallery-image-responsive`는 사진을 둘러싼 구역 상세와 확대 화면의 글자도 읽는다.
+- `stadium-seatmap-shared`의 "다른 블록 선택 시 상세패널이 갱신된다"는 상세가 바뀌지 않아도 통과했다. 같은 이름이 지도 위 미리보기에도 나오기 때문이다. 상세 상자 안에서만 찾게 했다. 구역 이름과 등급 확인도 같다.
+- "zoom-in 3회"는 최대 배율까지 누르지 않아 상한이 풀려도 통과했다. 끝까지 누르고 단추가 꺼지는지 본다.
+- 영문 자료 상태 코드(`MANUAL_BASEBALL_DATA_REQUIRED` 등)는 한 낱말이라 끊김 검사에서 뺐다.
+
+### 28-2. 매트릭스 측정 (55 → 39칸)
+
+- A: 낱말 단위 줄바꿈을 뺌
+- B, C: 어두운 테마, 밝은 테마에서만 글자의 대비 부족
+- D, E, F: 360~500px, 1024px 이상, 350px 이하에서만 화면을 벗어남
+- G: 닫기, 검색, 사진 단추의 높이가 34px
+- H: 200% 글자에서만 이름이 잘림
+- I: 구역 상세의 줄 바꿈 수정을 끔
+- J: 대구 확대와 초기화가 동작하지 않음, 사진 실패 안내가 없음, 대전 지도가 흐림, 고척 시설 안내가 다른 탭을 엶
+- L: 대구 최대 배율이 5배, 닫기가 동작하지 않음, 광주 확대가 동작하지 않음, 인천 지도 이름이 틀림, 대전 검색이 일부만 찾음
+- P: 대구와 대전 필터가 거르지 않음, 잠실과 인천 확대가 동작하지 않음, 창원 단추가 겹침, 키보드 스크롤이 동작하지 않음
+- Q: 잠실 층·위치·등급 필터와 대전 응원석 필터가 거르지 않음, 대구 축소 단추가 최소 배율에서도 켜짐
+- R: 사직과 수원 지도를 불러오지 못함, 대구에서 다른 구역을 골라도 상세가 그대로임, 등급 표시 없음, 검색 결과 없음 문구에서 검색어가 빠짐
+- S, U, W: 창원 단추 겹침, 인천 확대, 광주 확대를 하나씩만 넣음
+- T: 구역 상세만 고치고, 구장 선택 칸과 구역 목록은 고치기 전
+- O: 이 묶음의 앱 수정을 모두 되돌린 앱
+- K(대조군): 모서리, 자간, 여백만 조금 바꿈
+
+줄인 칸으로 잰 결과다.
+
+| 스펙 | O | A | B | C | D | E | F | G | H | I | J | L | P | Q | R | K(대조군) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| stadium-gallery-image-responsive | 3/3 | 3/3 | 1/3 | 2/3 | 1/3 | 1/3 | 1/3 | 3/3 | 2/3 | 1/3 | 3/3 | - | 1/3 | - | - | 0/3 |
+| stadium-seatmap | 3/4 | 3/4 | 1/4 | 2/4 | 1/4 | 1/4 | 1/4 | 2/4 | 3/4 | 3/4 | 3/4 | 3/4 | 3/4 | - | 4/4 | 0/4 |
+| stadium-seatmap-jamsil | - | - | - | - | - | - | - | - | - | - | - | - | - | 4/6 | 2/6 | 0/6 |
+| stadium-seatmap-shared | (4/26) | - | - | - | - | - | - | - | - | - | 4/26 | 4/26 | 6/26 | 3/26 | 9/26 | 0/26 |
+
+- `-`는 그 빌드에서 실패한 칸이 없다는 뜻이다. S, U, W, T는 `stadium-seatmap`에서만 쟀고 모두 3/4가 실패했다.
+- `stadium-seatmap-shared`의 O는 결함을 잡은 것이 아니다. 상세 상자를 가리키는 새 이름이 옛 앱에 없어서 실패한 것이라 §8의 탐지 수에서 뺐다.
+- 사진 스펙은 320/32/밝음, 390/16/어두움, 1280/32/밝음을 남겼다. 뺀 9칸은 남긴 칸이 놓친 것을 하나도 잡지 못했다.
+- 기능 테스트 7개를 뺐다. 대구의 초기 배율과 1회 확대는 "최대 배율까지" 테스트가, 잠실·광주·인천 확대는 9개 구장을 도는 테스트가(S, U, W로 하나씩 확인), 대구 지도 이름은 9개 구장 지도 테스트의 대구 칸이 똑같이 확인한다. `stadium-seatmap`의 잠실 기본 화면도 9개 구장 테스트에 들어 있다.
+- 처음 측정에서 1280px 칸이 Q에서 한 번 실패하고 다음에는 통과했다. 원인을 보니 구역을 고르면 접히는 목록이 우연히 남아 있을 때만 대전의 잘린 이름을 잡은 것이었다. 구역을 고르기 전에 목록을 먼저 읽게 하자 잠실, 사직, 수원의 결함까지 드러났다(§28-1). T는 이 확인이 늘 동작하는지 본 것이다.
+- 지도 이름 테스트의 잠실, 대구, 대전, 고척, 광주, 창원 칸은 이번 결함에서 실패하지 않았다. 구장마다 지도가 따로 있어 다른 칸이 대신하지 못하므로 남겼다.
+
+줄인 39칸은 처음 잡힌 결함을 모두 다시 잡았고, 대조군은 0/39다.
+
+### 28-3. CI 편입
+
+`recovered-state-e2e`의 프로덕션 빌드 쪽에 4개를 더했다.
+
+### 28-4. 남은 것
+
+- §13-5의 후보는 모두 끝났다.
+- 후보 목록에 없던 스펙은 아직 CI 밖에 있다. 따로 정리한다. `stadium-seatmap-incheon`(1/11)과 `stadium-seatmap-mobile-menu-layer`(1/1)는 이 변경 전의 앱에서도 똑같이 실패한다.
+- 휴대폰에서 구장을 바꾸면 데스크톱 배치가 잠깐 그려졌다가 휴대폰 배치로 바뀐다. 이번에는 고치지 않았고, 스펙은 배치가 자리 잡을 때까지 기다린다.

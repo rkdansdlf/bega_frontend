@@ -251,7 +251,7 @@ export default function UserProfileModal({
                                         width={96}
                                         height={96}
                                         showRing
-                                        ringClassName="bg-white/95 p-1 shadow-lg dark:bg-border"
+                                        ringClassName="bg-white/95 p-1 shadow-sm dark:bg-border"
                                     />
                                 </div>
 

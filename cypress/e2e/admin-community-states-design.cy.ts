@@ -21,10 +21,11 @@ const mates = [
 ];
 
 describe('Admin community list design states', () => {
-    for (const tab of ['posts', 'parties'] as const) {
-        for (const width of [320, 390, 1280]) {
-            for (const font of [16, 32]) {
-                for (const theme of ['light', 'dark'] as const) {
+    // Reduced by detection (docs/design-integrity-escape-analysis.md §17-2).
+    for (const [tab, width, font, theme] of [
+        ['posts', 320, 32, 'dark'], ['posts', 1280, 16, 'light'],
+        ['parties', 390, 16, 'light'], ['parties', 1280, 16, 'light'],
+    ] as const) {
                     it(`${tab} / ${width}px / ${font}px / ${theme}`, () => {
                         const id = `${tab}-${width}-${font}-${theme}`;
                         const origin = new URL(String(Cypress.config('baseUrl')));
@@ -39,6 +40,7 @@ describe('Admin community list design states', () => {
                         let writes = 0, pending = 0, release!: () => void, releaseRest!: () => void;
                         const gate = new Cypress.Promise<void>((resolve) => { release = resolve; });
                         const restGate = new Cypress.Promise<void>((resolve) => { releaseRest = resolve; });
+                        let usersGate = Cypress.Promise.resolve(), releaseUsers!: () => void, usersHeld = false;
                         const persist = () => cy.writeFile(`${Cypress.config('screenshotsFolder')}/admin-community-${id}.json`, {
                             tab, width, font, theme, role: admin.role, browserCacheDisabled: true, findings, observations, responses, writes,
                         });
@@ -58,7 +60,10 @@ describe('Admin community list design states', () => {
                         cy.intercept('**/auth/**', { statusCode: 503, body: {} });
                         cy.intercept('GET', '**/auth/mypage*', { statusCode: 200, body: { success: true, data: admin } });
                         cy.intercept('GET', '**/api/admin/stats*', { statusCode: 200, body: { success: true, data: { totalUsers: 1, totalPosts: 2, totalMates: 2 } } });
-                        cy.intercept('GET', '**/api/admin/users*', { statusCode: 200, body: { success: true, data: [] } }).as('users');
+                        cy.intercept('GET', '**/api/admin/users*', (req) => {
+                            usersHeld = true;
+                            return usersGate.then(() => req.reply({ statusCode: 200, body: { success: true, data: [] } }));
+                        }).as('users');
                         cy.intercept('GET', '**/api/chat/my/unread-counts', { statusCode: 200, body: { success: true, data: 0 } });
                         cy.intercept('GET', '**/api/notifications/my*', { statusCode: 200, body: [] });
                         cy.intercept('GET', `**/api/admin/${kind}`, (req) => {
@@ -78,14 +83,16 @@ describe('Admin community list design states', () => {
                         cy.then(() => Cypress.automation('remote:debugger:protocol', {
                             command: 'Network.setCacheDisabled', params: { cacheDisabled: true },
                         }));
-                        const visit = () => {
+                        const visit = (lateUsers = false) => {
+                            if (lateUsers) cy.then(() => { usersHeld = false; usersGate = new Cypress.Promise<void>((resolve) => { releaseUsers = resolve; }); });
                             cy.visit('/admin', { onBeforeLoad(win) {
                                 win.localStorage.clear(); win.sessionStorage.clear();
                                 seedCypressAuthState(win, admin, undefined, { theme });
                                 win.document.documentElement.style.fontSize = `${font}px`;
                                 win.document.documentElement.style.scrollBehavior = 'auto';
                             } });
-                            cy.wait('@users');
+                            if (lateUsers) cy.wrap(null).should(() => expect(usersHeld, 'held users request observed').to.equal(true));
+                            else cy.wait('@users');
                             cy.get(`[data-testid="admin-tab-${tab}"]`, { timeout: 20000 }).then(($el) => $el[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
                             cy.get(`[data-testid="admin-tab-${tab}"]`).click();
                             cy.get(panel).should('exist');
@@ -158,9 +165,11 @@ describe('Admin community list design states', () => {
                             if (!reachable) findings.push('delete control obscured after table and page scroll');
                         });
                         capture('populated-end', panel, false);
-                        cy.then(() => { phase = 'error'; }); visit();
+                        // The users read finishes after this list failed: it must not send the list request again.
+                        cy.then(() => { phase = 'error'; }); visit(true);
                         cy.wait('@adminList-error').its('response.statusCode').should('equal', 503);
                         cy.get('[data-testid="admin-error-message"]', { timeout: 15000 }).should('contain.text', tab === 'posts' ? '게시글' : '메이트');
+                        cy.then(() => releaseUsers()); cy.wait('@users').its('response.statusCode').should('equal', 200);
                         snapshot('error'); capture('error-alert', '[data-testid="admin-error-message"]'); capture('error-panel');
                         cy.then(() => { phase = 'recover'; });
                         cy.get('[data-testid="admin-tab-users"]').then(($el) => $el[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
@@ -180,12 +189,11 @@ describe('Admin community list design states', () => {
                         cy.get(empty).should('exist');
                         cy.wrap(null).should(() => expect(responses.some((r) => r.state === 'empty' && r.status === 200)).to.equal(true));
                         snapshot('empty'); capture('empty');
-                        cy.then(() => { expect(writes).to.equal(0); observations.push({ finished: true }); });
+                        cy.then(() => { expect(writes).to.equal(0);
+                            expect(responses.map((r) => r.state), 'one list request per opening').to.deep.equal(['populated', 'populated', 'error', 'recover', 'empty']);
+                            observations.push({ finished: true }); });
                         cy.then(persist);
                         cy.then(() => expect(findings, 'Admin list design findings').to.deep.equal([]));
                     });
-                }
-            }
-        }
     }
 });

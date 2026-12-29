@@ -180,12 +180,12 @@ export const usePredictionVoteFlow = ({
 
   const getRunProgressMessageByStage = useCallback((stage: PredictionRunTimeoutStage) => {
     if (stage === 'warning') {
-      return '예측 처리 지연: 백그라운드로 전환해 계속 진행합니다.';
+      return '예측 저장이 늦어지고 있습니다. 계속 처리하는 중입니다.';
     }
     if (stage === 'fatal') {
-      return '예측 응답이 오래 지연돼 복구 액션을 제공합니다.';
+      return '예측 저장이 너무 오래 걸리고 있습니다. 잠시 후 결과를 확인해 주세요.';
     }
-    return '예측 처리 결과를 동기화하는 중입니다.';
+    return '예측 결과를 확인하는 중입니다.';
   }, []);
 
   const getRunElapsedMs = useCallback(() => {
@@ -348,7 +348,7 @@ export const usePredictionVoteFlow = ({
       setRunTimeoutStage('fatal');
       setRunProgressMessage(getRunProgressMessageByStage('fatal'));
       showPredictionErrorOverlay('TIMEOUT', {
-        message: '예측 요청이 지연되고 있습니다. 재시도 또는 목록 복귀로 이동할 수 있습니다.',
+        message: '예측 저장이 늦어지고 있습니다. 다시 시도하거나 목록으로 돌아가주세요.',
         copyKey: 'timeout_hint',
         toastKey: 'run_timeout',
         recovery: {
@@ -609,7 +609,7 @@ export const usePredictionVoteFlow = ({
       const teamName = team === 'home'
         ? getFullTeamName(game.homeTeam)
         : getFullTeamName(game.awayTeam);
-      toast.success(`${teamName} 승리 예측이 저장되었습니다! ⚾`);
+      toast.success(`${teamName} 승리 예측이 저장되었습니다.`);
 
       const resolvedCurrentStreak = currentUserStats?.currentStreak ?? (
         isLoggedIn

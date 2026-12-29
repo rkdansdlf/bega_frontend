@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-export {};
+import { outsideBox, splitWords } from '../support/clippedControls';
 
 const fixedNow = new Date('2026-03-16T12:00:00').getTime();
 
@@ -103,5 +103,27 @@ describe('Home inline onboarding', () => {
     cy.window().then((win) => {
       expect(win.localStorage.getItem('bega_has_visited')).to.equal('true');
     });
+  });
+
+  it('keeps the guide readable at 320px with 200% text', () => {
+    cy.viewport(320, 844);
+    visitFirstHome();
+    cy.wait('@getHomeBootstrap');
+    cy.document().then((doc) => { doc.documentElement.style.fontSize = '32px'; });
+    cy.tick(2000);
+
+    cy.get('[data-testid="home-onboarding-inline"]').scrollIntoView().should(($guide) => {
+      const guide = $guide[0];
+      const texts = Array.from(guide.querySelectorAll<HTMLElement>('h2, p, button'));
+      expect(texts.flatMap(splitWords), 'words split across lines').to.deep.equal([]);
+      expect(outsideBox(guide, 'h2, p, button, img'), 'outside the guide').to.deep.equal([]);
+      texts.forEach((text) => expect(text.scrollWidth, `"${text.textContent?.trim().slice(0, 12)}" fits`).to.be.at.most(text.clientWidth + 1));
+      const title = guide.querySelector('h2')!.getBoundingClientRect();
+      const close = guide.querySelector('[data-testid="home-onboarding-close"]')!.getBoundingClientRect();
+      expect(close.bottom <= title.top + 1 || close.left >= title.right - 1, 'close button clear of the title').to.equal(true);
+    });
+    cy.screenshot('home-onboarding-320-200', { capture: 'viewport' });
+    cy.get('[data-testid="home-onboarding-close"]').click();
+    cy.get('[data-testid="home-onboarding-inline"]').should('not.exist');
   });
 });

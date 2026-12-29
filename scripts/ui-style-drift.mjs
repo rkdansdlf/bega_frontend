@@ -189,6 +189,13 @@ export const collectUiStyleDriftFindings = ({ root = process.cwd(), sources, con
   return findings;
 };
 
+// A px value and the token with the same number are the same size only at a 16px root font size.
+// Rem tokens scale with the user's text size and px does not, so an "exact" swap can double a
+// value at 200% text (b671742 and the 320px layouts in docs/design-integrity-escape-analysis.md).
+const FIXED_SIZE_FAILURE = /^UI style drift (?:arbitrary-dimension-spacing|arbitrary-typography-radius): /;
+export const FIXED_SIZE_HINT = 'UI style drift hint: a px value equals the rem token with the same number (p-[12px] = p-3, gap-[8px] = gap-2, text-[14px] = text-caption) only at a 16px root font size; at 200% text the token doubles and the px value does not. '
+  + 'Before swapping px for a token, check the screen at 320px width with 200% text. A px value that caps mobile spacing or size at large text is intended: keep it and add a baseline entry with the reason. See docs/design-tokens.md section 6.';
+
 const entryKey = ({ file, rule, value }) => JSON.stringify([file, rule, value]);
 
 export const collectUiStyleDriftFailures = ({ root = process.cwd(), sources, baseline, config = tailwindConfig } = {}) => {
@@ -220,6 +227,7 @@ export const collectUiStyleDriftFailures = ({ root = process.cwd(), sources, bas
       const allowed = budget.get(key) ?? 0;
       if (finding.count > allowed) failures.push(`UI style drift ${finding.rule}: ${finding.file}:${finding.line} ${finding.value} (${finding.count} > ${allowed} baseline occurrences).`);
     }
+    if (failures.some((failure) => FIXED_SIZE_FAILURE.test(failure))) failures.push(FIXED_SIZE_HINT);
     return failures;
   } catch (error) {
     return [`Unable to check UI style drift: ${error instanceof Error ? error.message : String(error)}`];

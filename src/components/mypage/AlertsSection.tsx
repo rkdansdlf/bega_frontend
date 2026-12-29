@@ -1,5 +1,5 @@
-import NotificationPanel from '../NotificationPanel';
-import type { NotificationPanelProps } from '../NotificationPanel';
+import NotificationPanel from './NotificationPanel';
+import type { NotificationPanelProps } from './NotificationPanel';
 
 export type AlertsSectionProps = {
   notificationPanelPropsOverride?: NotificationPanelProps;
@@ -21,7 +21,7 @@ export default function AlertsSection({
         </div>
       </div>
 
-      <div className="mypage-season-panel p-0">
+      <div className="mypage-season-panel !p-0 overflow-hidden">
         <NotificationPanel {...notificationPanelPropsOverride} />
       </div>
     </section>

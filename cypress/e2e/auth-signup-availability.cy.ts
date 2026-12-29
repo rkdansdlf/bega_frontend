@@ -112,7 +112,7 @@ describe('SignUp availability checks', () => {
 
     cy.wait('@requiredPolicies');
     cy.wait('@signupSuccess');
-    cy.contains('회원가입 성공!').should('be.visible');
+    cy.contains('회원가입이 완료되었습니다.').should('be.visible');
   });
 
   it('ignores stale handle availability responses and keeps the latest state', () => {

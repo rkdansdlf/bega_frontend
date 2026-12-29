@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { installPredictionBootstrapIntercept } from '../support/predictionPage';
+import { outsideBox } from '../support/clippedControls';
 import { visitHomePage } from '../support/homePage';
 
 describe('Home to Prediction deep link', () => {
@@ -407,23 +408,44 @@ describe('Home to Prediction deep link', () => {
         cy.contains('경기 목록에서 다시 선택해주세요.').should('be.visible');
         cy.get('@getScheduleDay.all').should('have.length', 0);
         cy.get('@getGameDetail.all').should('have.length', 0);
+
+        // The same header at 320px with 200% text.
+        cy.viewport(320, 844);
+        cy.document().then((doc) => { doc.documentElement.style.fontSize = '32px'; });
+        cy.get('[data-testid="prediction-tab-match"]').should(($tab) => {
+            const doc = $tab[0].ownerDocument;
+            const header = doc.querySelector('a[href="/leaderboard"]')!.closest('.bg-card')!;
+            expect(outsideBox(header, 'a, button, h2'), 'outside the header card').to.deep.equal([]);
+            const share = header.querySelector<HTMLElement>('a[href="/mypage"]')!;
+            expect(share.scrollWidth, 'share hint is not shortened').to.be.at.most(share.clientWidth + 1);
+            const tabs = Array.from(header.querySelectorAll<HTMLElement>('[data-testid^="prediction-tab-"]'));
+            tabs.forEach((tab) => expect(tab.scrollWidth, `${tab.textContent} fits`).to.be.at.most(tab.clientWidth + 1));
+            const labels = Array.from(doc.querySelectorAll<HTMLElement>('.mobile-chrome-label')).filter((label) => label.getClientRects().length > 0);
+            expect(labels, 'bottom menu labels').to.have.length(4);
+            labels.forEach((label) => expect(label.scrollWidth, `${label.textContent} is not shortened`).to.be.at.most(label.clientWidth + 1));
+        });
+        cy.screenshot('prediction-header-320-200', { capture: 'viewport' });
     });
 
-    it('keeps seeded game data visible while background detail refresh is running', () => {
-        cy.intercept('GET', matchDetailPattern, {
-            delay: 2500,
-            statusCode: 200,
-            body: {
-                gameId: `${todayCompact}HHLG0`,
-                gameDate: today,
-                startTime: '18:30',
-                stadium: '대전 한화생명볼파크',
-                homeTeam: 'HH',
-                awayTeam: 'LG',
-                gameStatus: 'SCHEDULED',
-                homePitcher: '류현진',
-                awayPitcher: '임찬규'
-            }
+    it('keeps seeded game data visible while background detail refresh is running', { defaultCommandTimeout: 30000 }, () => {
+        let releaseDetail = () => {};
+        const detailGate = new Promise<void>((resolve) => { releaseDetail = resolve; });
+        cy.intercept('GET', matchDetailPattern, async (req) => {
+            await detailGate;
+            req.reply({
+                statusCode: 200,
+                body: {
+                    gameId: `${todayCompact}HHLG0`,
+                    gameDate: today,
+                    startTime: '18:30',
+                    stadium: '대전 한화생명볼파크',
+                    homeTeam: 'HH',
+                    awayTeam: 'LG',
+                    gameStatus: 'SCHEDULED',
+                    homePitcher: '류현진',
+                    awayPitcher: '임찬규'
+                }
+            });
         }).as('getDelayedGameDetail');
 
         cy.viewport(1280, 720);
@@ -441,9 +463,12 @@ describe('Home to Prediction deep link', () => {
             .click();
 
         expectPredictionDetailRoute(`${todayCompact}HHLG0`, today);
-        cy.get('[data-testid="prediction-match-detail-root"]', { timeout: 20000 }).should('be.visible');
+        // The detail request is still held back, so the teams must already be there without it.
+        cy.get('[data-testid="prediction-match-detail-root"]', { timeout: 20000 }).should('be.visible')
+            .and('contain.text', 'LG').and('contain.text', '한화');
         cy.contains(/LG(\s*트윈스)?/).should('be.visible');
         cy.contains(/한화(\s*이글스)?/).should('be.visible');
+        cy.then(() => releaseDetail());
         cy.wait('@getDelayedGameDetail').then((interception) => {
             expect(interception.request.url).to.include(`${todayCompact}HHLG0`);
         });

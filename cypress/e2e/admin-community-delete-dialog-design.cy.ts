@@ -5,7 +5,8 @@ import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 describe('Admin post and Mate delete confirmation presentation and dismissal', () => {
     const approvedPolicy = Boolean(Cypress.expose('matePolicyApproved'));
     const policyOnly = Boolean(Cypress.expose('matePolicyOnly')) || approvedPolicy;
-    for (const tab of ['posts', 'parties'] as const) for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // Eight of the original 24 cells: 390px and the second theme caught nothing these miss (docs §14-3).
+    for (const tab of ['posts', 'parties'] as const) for (const width of [320, 1280]) for (const font of [16, 32]) for (const theme of ([(width === 320) === (font === 16) ? 'light' : 'dark']) as Array<'light' | 'dark'>) {
         if (policyOnly && tab !== 'parties') continue;
         if (Cypress.expose('singleCase') && !(width === 320 && font === 32 && theme === 'dark')) continue;
         it(`${tab} / ${width} / ${font} / ${theme}`, () => {

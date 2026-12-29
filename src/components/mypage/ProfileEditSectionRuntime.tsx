@@ -13,7 +13,7 @@ import { FRANCHISE_TEAM_IDS } from '../../constants/teams';
 import { ProfileAvatar } from '../ui/ProfileAvatar';
 import { ProfileSection } from '../../types/profile';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
-import VerificationRequiredDialog from '../VerificationRequiredDialog';
+import VerificationRequiredDialog from '../common/VerificationRequiredDialog';
 import PlainDialog from '../ui/plain-dialog';
 
 export interface ProfileEditSectionRuntimeProps {
@@ -101,6 +101,7 @@ export default function ProfileEditSection({
     handleImageUpload,
     handleSave,
     handleTeamSelect,
+    handleFavoriteTeamApplied,
     handleCancelRequest,
     handleConfirmDiscard,
     handleCloseDiscardDialog,
@@ -230,6 +231,7 @@ export default function ProfileEditSection({
             handleSave={handleSave}
             handleCancelRequest={handleCancelRequest}
             handleTeamSelect={handleTeamSelect}
+            handleFavoriteTeamApplied={handleFavoriteTeamApplied}
           />
         </Suspense>
       );

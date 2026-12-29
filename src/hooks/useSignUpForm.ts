@@ -5,12 +5,11 @@ import {
   normalizeSignUpEmailValue,
   normalizeSignUpHandleInput,
   normalizeSignUpHandleValue,
-  sanitizeLoginPasswordText,
-  sanitizeLoginText,
   SIGNUP_AVAILABILITY_DEBOUNCE_MS,
   validateAllFields,
   validateField,
-} from '../utils/validation';
+} from '../utils/signUpValidation';
+import { sanitizeLoginPasswordText, sanitizeLoginText } from '../utils/validation';
 import {
   type FieldErrors,
   type FieldName,

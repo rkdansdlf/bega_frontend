@@ -1,6 +1,6 @@
 import { createElement, useState } from 'react';
 
-import ImageLightbox from '../ImageLightbox';
+import ImageLightbox from '../common/ImageLightbox';
 
 type ImageLightboxData = 'single' | 'multiple-three' | 'maximum-supported' | 'broken-image';
 

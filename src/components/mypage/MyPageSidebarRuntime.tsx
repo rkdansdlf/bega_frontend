@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { getMyFollowCounts } from '../../api/followApi';
 import { getFullTeamName, TEAM_DATA } from '../../constants/teams';
 import type { ViewMode } from '../../types/profile';
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import { ProfileAvatar } from '../ui/ProfileAvatar';
 import { keepFocusedNavItemVisible } from './keepFocusedNavItemVisible';
 import {

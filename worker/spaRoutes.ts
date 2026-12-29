@@ -2,7 +2,7 @@ import { STADIUM_ID_PATTERN } from '../src/utils/stadiumId';
 
 /**
  * Known SPA route matcher for the Cloudflare Worker.
- * Keep in sync with src/components/AppRoutes.tsx — unknown HTML navigations must 404.
+ * Keep in sync with src/pages/AppRoutes.tsx — unknown HTML navigations must 404.
  */
 
 const EXACT_SPA_ROUTES = new Set([

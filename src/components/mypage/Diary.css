@@ -78,7 +78,7 @@
 .mypage-season-root .diary-green-surface .bg-emerald-500,
 .mypage-season-root .diary-green-surface .hover\:bg-primary\/90:hover {
   background: var(--mp-accent) !important;
-  color: var(--mp-fg-soft) !important;
+  color: var(--mp-bg) !important;
 }
 
 .mypage-season-root .diary-green-surface .bg-primary\/10,

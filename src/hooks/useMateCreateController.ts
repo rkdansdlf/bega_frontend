@@ -102,9 +102,15 @@ export function useMateCreateController({
     if (suppressExternalEffects) {
       return;
     }
-    if (createStep === 3 && formData.stadium && formData.seatCategory && formData.gameDate) {
+    if (
+      createStep === 3
+      && formData.stadium
+      && formData.seatCategory
+      && formData.gameDate
+      && formData.ticketPrice <= 0
+    ) {
       const estimated = getEstimatedPrice(formData.stadium, formData.seatCategory as SeatCategory, formData.gameDate);
-      if (estimated && estimated !== formData.ticketPrice) {
+      if (estimated) {
         updateFormData({ ticketPrice: estimated });
       }
     }
@@ -213,7 +219,7 @@ export function useMateCreateController({
       return;
     }
     if (createdPartyId) {
-      toast.success('파티가 생성되었습니다!');
+      toast.success('파티가 생성되었습니다.');
       navigate(`/mate/${createdPartyId}`);
       return;
     }

@@ -780,7 +780,7 @@ describe('Viewer-scoped QueryClient screen regressions', () => {
 
     cy.then(() => releaseViewerBProfile?.());
     cy.wait('@getViewerBPrivateProfile').its('response.statusCode').should('eq', 403);
-    cy.contains('사용자를 찾을 수 없습니다.').should('be.visible');
+    cy.contains('h2', '프로필을 불러오지 못했습니다.').should('be.visible');
     cy.contains('VIEWER_A_PRIVATE_PROFILE_BIO_SENTINEL').should('not.exist');
     cy.screenshot('plan-a-private-profile-viewer-b-denied', { capture: 'viewport' });
     cy.window().then(async (win) => {

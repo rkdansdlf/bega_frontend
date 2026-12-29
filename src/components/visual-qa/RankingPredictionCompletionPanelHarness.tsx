@@ -1,6 +1,6 @@
 import { createElement, useState } from 'react';
 
-import RankingPredictionCompletionPanel from '../RankingPredictionCompletionPanel';
+import RankingPredictionCompletionPanel from '../prediction/RankingPredictionCompletionPanel';
 
 const teamValues = {
   'null-optional': undefined,

@@ -3647,8 +3647,8 @@ const runRuntimeLayerAudit = async () => {
   const reportDir = path.join(frontendRoot, 'reports/stadium');
   const browserQaSummaryPath = path.join(repoRoot, 'output/playwright/stadium-ux-gwangju-validate/stadium-mobile-smoke-summary.json');
   const traceManifestPath = path.join(reportDir, 'gwangju-seatmap-trace-review.json');
-  const componentPath = path.join(frontendRoot, 'src/components/gwangju/GwangjuSeatMapSvg.tsx');
-  const shellComponentPath = path.join(frontendRoot, 'src/components/gwangju/GwangjuSeatMap.tsx');
+  const componentPath = path.join(frontendRoot, 'src/components/stadiums/gwangju/GwangjuSeatMapSvg.tsx');
+  const shellComponentPath = path.join(frontendRoot, 'src/components/stadiums/gwangju/GwangjuSeatMap.tsx');
   const packagePath = path.join(frontendRoot, 'package.json');
   const outputPaths = {
     json: path.join(reportDir, 'gwangju-seatmap-runtime-layer-audit.json'),
@@ -4008,8 +4008,8 @@ const runReleaseGate = async () => {
         '--test-concurrency=1',
         '--test-name-pattern',
         '광주|Gwangju',
-        'src/components/StadiumGuideRuntimeSeatMaps.test.ts',
-        'src/components/gwangju/GwangjuSeatMapEditor.test.tsx',
+        'src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts',
+        'src/components/stadiums/gwangju/GwangjuSeatMapEditor.test.tsx',
         'src/data/gwangjuSeatData.test.ts',
       ],
     },

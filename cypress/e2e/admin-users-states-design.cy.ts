@@ -4,10 +4,10 @@ import { seedCypressAuthState } from '../support/auth';
 
 // Fictional local accounts only; do not activate deletion or role changes.
 describe('Admin users state and role presentation', () => {
-    for (const role of ['ROLE_ADMIN', 'ROLE_SUPER_ADMIN'] as const) {
-        for (const width of [320, 390, 1280]) {
-            for (const font of [16, 32]) {
-                for (const theme of ['light', 'dark'] as const) {
+    // Reduced by detection (docs/design-integrity-escape-analysis.md §17-2).
+    for (const [role, width, font, theme] of [
+        ['ROLE_ADMIN', 320, 32, 'dark'], ['ROLE_SUPER_ADMIN', 390, 16, 'light'], ['ROLE_SUPER_ADMIN', 1280, 16, 'light'],
+    ] as const) {
                     it(`${role} / ${width}px / ${font}px / ${theme}`, () => {
                         const id = `${role}-${width}-${font}-${theme}`;
                         const origin = new URL(String(Cypress.config('baseUrl')));
@@ -178,8 +178,5 @@ describe('Admin users state and role presentation', () => {
                         cy.then(persist);
                         cy.then(() => expect(findings, 'Admin users design findings').to.deep.equal([]));
                     });
-                }
-            }
-        }
     }
 });

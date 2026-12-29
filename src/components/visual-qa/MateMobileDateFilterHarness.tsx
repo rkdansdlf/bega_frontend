@@ -1,6 +1,6 @@
 import { createElement, useState, type UIEvent } from 'react';
 
-import MateMobileDateFilter from '../MateMobileDateFilter';
+import MateMobileDateFilter from '../mate/MateMobileDateFilter';
 
 const toDateString = (date: Date | null) => {
   if (date === null) return 'all';

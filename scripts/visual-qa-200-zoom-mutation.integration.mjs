@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import { productDefectAssertions } from './visual-qa-route-flow.integration.mjs';
 
 const CANDIDATES = {
-  navbar: 'src/components/PublicNavbar.tsx',
+  navbar: 'src/components/layout/PublicNavbar.tsx',
   dialog: 'src/components/ui/plain-dialog.tsx',
   ticketModal: 'src/components/ticket/TicketUploadModal.tsx',
 };

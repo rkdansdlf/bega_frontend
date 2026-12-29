@@ -15,12 +15,11 @@ const profile = {
 };
 
 describe('Admin route dark-only theme boundary', () => {
-  const cases = [
+  // Reduced by detection (docs/design-integrity-escape-analysis.md §17-2).
+  const cases: Array<{ width: number; height: number; theme: 'light' | 'dark' }> = [
     { width: 390, height: 844, theme: 'light' },
-    { width: 390, height: 844, theme: 'dark' },
     { width: 1400, height: 900, theme: 'light' },
-    { width: 1400, height: 900, theme: 'dark' },
-  ] as const;
+  ];
 
   for (const scenario of cases) {
     it(`keeps the full Admin route dark at ${scenario.width}px with ${scenario.theme} preference`, () => {

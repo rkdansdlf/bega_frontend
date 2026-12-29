@@ -1175,11 +1175,11 @@ const STADIUMS = {
         },
         {
           command: 'node',
-          args: ['--import', 'tsx', '--test', 'src/data/sajikSeatData.test.ts', 'src/components/sajik/SajikSeatMap.test.ts'],
+          args: ['--import', 'tsx', '--test', 'src/data/sajikSeatData.test.ts', 'src/components/stadiums/sajik/SajikSeatMap.test.ts'],
         },
         {
           command: 'node',
-          args: ['--import', 'tsx', '--test', '--test-name-pattern', '사직|Sajik', 'src/components/StadiumGuideRuntimeSeatMaps.test.ts'],
+          args: ['--import', 'tsx', '--test', '--test-name-pattern', '사직|Sajik', 'src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts'],
         },
         {
           task: 'full',

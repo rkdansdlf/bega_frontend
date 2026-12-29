@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-const source = readFileSync(new URL('./Navbar.tsx', import.meta.url), 'utf8');
-const publicSource = readFileSync(new URL('./PublicNavbar.tsx', import.meta.url), 'utf8');
+const source = readFileSync(new URL('./layout/Navbar.tsx', import.meta.url), 'utf8');
+const publicSource = readFileSync(new URL('./layout/PublicNavbar.tsx', import.meta.url), 'utf8');
 
 type StateEntry = {
   id: string;
@@ -59,17 +59,17 @@ test('navbar exposes every mobile interaction surface and contains pressure copy
 });
 
 test('navbar direct and Layout hosted contracts reuse executable scenarios', () => {
-  const direct = entries.get('src/components/Navbar.tsx#Navbar');
+  const direct = entries.get('src/components/layout/Navbar.tsx#Navbar');
   assert.equal(direct?.status, 'registered');
   assert.equal(direct?.render?.mode, 'direct');
   assert.equal(direct?.render?.adapterId, 'navbar.shell');
 
-  const hosted = entries.get('src/components/Layout.tsx#Navbar');
+  const hosted = entries.get('src/components/layout/Layout.tsx#Navbar');
   assert.equal(hosted?.status, 'registered');
   assert.equal(hosted?.render?.mode, 'hosted');
   assert.equal(hosted?.render?.hostScenarioIds?.length, 24);
   assert.ok(hosted?.render?.hostScenarioIds?.every((id) => (
-    id.startsWith('state:src/components/Navbar.tsx#Navbar:')
+    id.startsWith('state:src/components/layout/Navbar.tsx#Navbar:')
     && id.includes('variant.shell=authenticated')
   )));
 });

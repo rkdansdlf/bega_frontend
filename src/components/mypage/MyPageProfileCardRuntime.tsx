@@ -9,7 +9,7 @@ import {
   MyPageUserPlusIcon,
   MyPageUsersIcon,
 } from './MyPageFlowIcons';
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import { Button } from '../ui/button';
 import { Card } from '../ui/card';
 import { ProfileAvatar } from '../ui/ProfileAvatar';

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useMateHistory } from '../../hooks/useMateHistory';
 import { MateHistoryTab, MateParty } from '../../types/mate';
 import MateHistoryCard from './MateHistoryCard';
-import LoadingSpinner from '../LoadingSpinner';
+import LoadingSpinner from '../common/LoadingSpinner';
 
 export interface MateHistorySectionVisualQaTabState {
   parties: MateParty[];
@@ -46,6 +46,23 @@ function MateHistoryContent({ tab, visualQaStateOverride }: MateHistoryContentPr
   if (isLoading) {
     return (
       <LoadingSpinner size="md" text="메이트 내역을 불러오는 중..." fullScreen={false} />
+    );
+  }
+
+  if (!overrideState && liveState.isLoadError) {
+    return (
+      <div role="alert" data-testid="mypage-mate-history-error" className="mypage-season-empty is-danger">
+        <strong className="mypage-season-empty-title">메이트 내역을 불러오지 못했습니다.</strong>
+        <p className="mypage-season-empty-copy">잠시 후 다시 시도해주세요.</p>
+        <button
+          type="button"
+          data-testid="mypage-mate-history-retry"
+          className="mypage-season-empty-action mypage-season-mate-history-load-more"
+          onClick={() => void liveState.refetch()}
+        >
+          다시 시도
+        </button>
+      </div>
     );
   }
 

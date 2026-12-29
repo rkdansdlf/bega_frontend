@@ -36,5 +36,5 @@ export const SECTION_FILTER_OPTIONS: Array<{ value: SectionFilter; label: string
 export const SORT_OPTIONS: Array<{ value: SortOrder; label: string }> = [
     { value: 'latest', label: '최신순' },
     { value: 'amount', label: '금액순' },
-    { value: 'headline', label: '헤드라인순' },
+    { value: 'headline', label: '주요순' },
 ];

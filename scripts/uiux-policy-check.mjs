@@ -116,7 +116,7 @@ export const collectUiUxPolicyFailures = ({ root = process.cwd(), overrides = {}
     stateContract = readJson(root, 'contracts/visual-qa-component-states-v1.json');
     guidelines = overrides.guidelines ?? readText(root, 'src/guidelines/Guidelines.md');
     css = overrides.css ?? readText(root, 'src/index.css');
-    appRoutes = readText(root, 'src/components/AppRoutes.tsx');
+    appRoutes = readText(root, 'src/pages/AppRoutes.tsx');
     sourceSnapshot = read('sourceSnapshot', 'design-system/bega/source.json');
     decisionLedger = read('ledger', 'contracts/ui-ux-decision-ledger-v1.json');
   } catch (error) {

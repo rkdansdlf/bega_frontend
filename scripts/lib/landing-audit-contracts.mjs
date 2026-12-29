@@ -5,7 +5,7 @@ export const getPhoneWidthFailure = ({ label, phoneWidth, viewportWidth }) => {
     return `${label}: missing phone width metric (received ${String(phoneWidth)}).`;
   }
 
-  // .landing-phone-scale caps at 380px (src/components/Landing.css) since the
+  // .landing-phone-scale caps at 380px (src/components/landing/Landing.css) since the
   // 2026-08-30 landing redesign; below that it scales to fit the viewport.
   const maxPhoneWidth = Math.min(380, viewportWidth - 28);
   return phoneWidth > maxPhoneWidth

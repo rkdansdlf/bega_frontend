@@ -247,7 +247,7 @@ const main = async () => {
   }
   await browser.close();
   const sourceFiles = [
-    'src/components/MyPageRuntime.tsx',
+    'src/components/mypage/MyPageRuntime.tsx',
     'src/components/mypage/MyPageSidebarRuntime.tsx',
     'src/components/mypage/Diarystatistics.tsx',
     'src/components/mypage/MyPageSeason.css',

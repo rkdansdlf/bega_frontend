@@ -273,7 +273,7 @@ test('logoutUser는 CSRF bootstrap 실패 시 logout POST를 보내지 않고 �
   t.after(() => { delete (globalThis as { document?: unknown }).document; });
   const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 401 }));
 
-  await assert.rejects(() => logoutUser(), /로그아웃 CSRF 토큰/);
+  await assert.rejects(() => logoutUser(), /로그아웃하지 못했습니다/);
   assert.equal(fetch.mock.callCount(), 1);
   assert.match(String(fetch.mock.calls[0].arguments[0]), /\/api\/auth\/logout\/csrf$/);
 });
@@ -312,6 +312,6 @@ test('logoutUser는 bootstrap 뒤 브라우저에 CSRF 쿠키가 없으면 logou
   t.after(() => { delete (globalThis as { document?: unknown }).document; });
   const fetch = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 204 }));
 
-  await assert.rejects(() => logoutUser(), /로그아웃 CSRF 토큰/);
+  await assert.rejects(() => logoutUser(), /로그아웃하지 못했습니다/);
   assert.equal(fetch.mock.callCount(), 1);
 });

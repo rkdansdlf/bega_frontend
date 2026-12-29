@@ -43,7 +43,7 @@ const getKakaoMapLoadErrorMessage = () => {
     return '네트워크 연결이 없어 카카오맵을 불러올 수 없습니다. 연결 상태를 확인한 뒤 다시 시도해주세요.';
   }
 
-  return '카카오맵 스크립트를 불러오지 못했습니다. 네트워크, 광고 차단, API 키 도메인 허용 설정을 확인해주세요.';
+  return '카카오맵을 불러오지 못했습니다. 네트워크 연결과 광고 차단 설정을 확인한 뒤 다시 시도해주세요.';
 };
 
 const waitForKakaoMapSdkReady = () => new Promise<void>((resolve, reject) => {
@@ -56,7 +56,7 @@ const waitForKakaoMapSdkReady = () => new Promise<void>((resolve, reject) => {
   const timeoutId = window.setTimeout(() => {
     if (!isResolved) {
       isResolved = true;
-      reject(new Error('지도를 초기화하지 못했습니다. 카카오맵 API 키와 도메인 허용 설정을 확인해주세요.'));
+      reject(new Error('지도를 표시하지 못했습니다. 잠시 후 다시 시도해주세요.'));
     }
   }, 5000);
 
@@ -76,7 +76,7 @@ export const loadKakaoMapScript = (
   onError?: (message?: string, reason?: KakaoMapLoadFailureReason) => void,
 ) => {
   if (!KAKAO_API_KEY) {
-    onError?.('카카오맵 API 키가 없습니다. 운영 환경의 VITE_KAKAO_MAP_KEY 설정을 확인해주세요.', 'missing-key');
+    onError?.('지금은 지도를 표시할 수 없습니다.', 'missing-key');
     return;
   }
 

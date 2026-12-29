@@ -29,7 +29,7 @@ test('host probe consumes the design_system remote with React.lazy imports', () 
 });
 
 test('internal Module Federation probe route is gated by dev or remote entry', () => {
-  const source = readProjectFile('src/components/AppRoutes.tsx');
+  const source = readProjectFile('src/pages/AppRoutes.tsx');
 
   assert.match(source, /import\.meta\.env\.DEV \|\| import\.meta\.env\.VITE_MF_DESIGN_SYSTEM_ENTRY/);
   assert.match(source, /path="\/internal\/module-federation-design-system"/);

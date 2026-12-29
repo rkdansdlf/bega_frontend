@@ -1,6 +1,7 @@
 // hooks/usePasswordReset.ts
 import { useState } from 'react';
-import { sanitizeLoginText, validateLoginField } from '../utils/validation';
+import { validateLoginField } from '../utils/loginValidation';
+import { sanitizeLoginText } from '../utils/validation';
 
 let authPublicModulePromise: Promise<typeof import('../api/authPublic')> | null = null;
 

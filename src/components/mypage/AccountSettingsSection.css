@@ -50,7 +50,18 @@
 
 @media (max-width: 1023px) {
   .mypage-account-panel {
-    padding: theme(spacing[3]);
+    padding: min(theme(spacing[3]), 3vw);
+    word-break: keep-all;
+  }
+
+  /* 상자가 세 겹이라, 글자를 키우면 가장 안쪽 상자에는 한 낱말도 들어가지 않는다. */
+  .mypage-account-panel .text-body {
+    font-size: min(var(--font-body-size), 7vw);
+  }
+
+  .mypage-account-panel .mypage-account-session-meta > div,
+  .mypage-account-panel .mypage-account-advanced-card {
+    padding: min(theme(spacing[3]), 3vw);
   }
 
   .mypage-account-panel .mypage-account-provider-layout,
@@ -81,7 +92,7 @@
   .mypage-account-provider-card,
   .mypage-account-session-card,
   .mypage-account-event-card {
-    padding: theme(spacing[3]);
+    padding: min(theme(spacing[3]), 3vw);
   }
 
   .mypage-account-panel .mypage-account-session-meta {

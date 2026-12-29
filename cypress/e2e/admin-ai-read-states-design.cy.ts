@@ -5,7 +5,8 @@ import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 
 // Read-only synthetic UI. Never generate/evaluate/save a draft or copy a command.
 describe('Admin AI initial reads and health states', () => {
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // Four of the original 12 cells: 390px and the second theme caught nothing these miss (docs §13-3).
+    for (const width of [320, 1280]) for (const font of [16, 32]) for (const theme of ([(width === 320) === (font === 16) ? 'light' : 'dark']) as Array<'light' | 'dark'>) {
         it(`${width}px / ${font}px / ${theme}`, () => {
             const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
             expect(new URL(origin).hostname).to.equal('127.0.0.1');
@@ -168,7 +169,7 @@ describe('Admin AI initial reads and health states', () => {
                 expect(mutations).to.deep.equal([]); expect(unexpectedReads).to.deep.equal([]);
                 observations.push({ finished: true });
             }); cy.then(persist);
-            cy.then(() => expect(findings, 'Admin AI bounded read-state findings').to.deep.equal([]));
+            cy.then(() => { expect(findings, 'Admin AI bounded read-state findings').to.deep.equal([]); expect(behaviorFindings, 'automatic repeat reads').to.deep.equal([]); });
         });
     }
 });

@@ -80,6 +80,7 @@ describe('Mate Flow Policy', () => {
     cy.get('textarea#message').type('직거래 신청 메시지 테스트입니다');
     cy.contains('참여 신청하기').click();
     cy.wait('@createDirectTradePendingApplication');
+    cy.location('pathname').should('eq', '/mate/666');
   });
 
   it('DIRECT_TRADE SELLING 신청은 price/FULL 스냅샷으로 생성한다', () => {
@@ -144,6 +145,7 @@ describe('Mate Flow Policy', () => {
     cy.contains('현재 상태').should('be.visible');
     cy.contains('직거래 신청하기').click();
     cy.wait('@createDirectTradeSellingApplication');
+    cy.location('pathname').should('eq', '/mate/667');
   });
 
   it('SELLING 파티는 결제 없이 참여 신청 API를 호출한다', () => {
@@ -190,6 +192,7 @@ describe('Mate Flow Policy', () => {
     cy.contains('정책 안내').should('be.visible');
     cy.contains('직거래 신청하기').click();
     cy.wait('@createApplication');
+    cy.location('pathname').should('eq', '/mate/777');
   });
 
   it('승인 전에는 채팅 화면에서 접근 차단 상태를 보여준다', () => {
@@ -222,11 +225,15 @@ describe('Mate Flow Policy', () => {
       body: null,
     }).as('myPendingApplication');
 
+    cy.intercept({ method: 'GET', pathname: '/api/chat/party/888' }, { statusCode: 200, body: [] }).as('blockedChatHistory');
+
     cy.visit('/mate/888/chat');
     cy.wait('@getPendingParty');
     cy.wait('@myPendingApplication');
     cy.contains('승인 전에는 채팅이 열리지 않습니다').should('be.visible');
     cy.contains('승인 전에는 채팅 기록 조회와 메시지 전송이 모두 제한됩니다.').should('be.visible');
+    cy.get('[data-testid="mate-chat-view"]').should('not.exist');
+    cy.get('@blockedChatHistory.all').should('have.length', 0);
   });
 
   it('승인 후에는 채팅 조회 접근이 허용된다', () => {
@@ -273,5 +280,6 @@ describe('Mate Flow Policy', () => {
     cy.wait('@chatAllowed')
       .its('response.statusCode')
       .should('eq', 200);
+    cy.contains('[data-testid="mate-chat-view"]', '채팅 입장 가능합니다.').should('exist');
   });
 });

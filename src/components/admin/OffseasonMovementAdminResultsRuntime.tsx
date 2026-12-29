@@ -4,7 +4,7 @@ import type { AdminOffseasonMovement } from '../../types/admin';
 import { formatDate } from '../../utils/formatters';
 import { sanitizeExternalUrl } from '../../utils/safeExternalUrl';
 import { AdminEditIcon, AdminLinkIcon } from './AdminDetailIcons';
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import { Button } from '../ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import {

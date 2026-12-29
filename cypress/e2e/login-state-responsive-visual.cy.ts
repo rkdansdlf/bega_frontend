@@ -97,10 +97,12 @@ describe('Login synthetic responsive state flow', () => {
                             if (suffix === 'password' && width < 640) {
                                 const toggle = doc.querySelector<HTMLElement>(select('password-visibility'))!;
                                 const toggleRect = toggle.getBoundingClientRect();
-                                observations.push({ phase, layout: 'mobile-password-separated', inputBottom: r.bottom,
-                                    toggleTop: toggleRect.top, paddingLeft: style.paddingLeft, paddingRight: style.paddingRight });
-                                if (toggleRect.top < r.bottom || style.paddingRight !== style.paddingLeft) {
-                                    findings.push(`${phase}: mobile password/toggle overlap or asymmetric padding`);
+                                observations.push({ phase, layout: 'mobile-password-inline', inputTop: r.top, inputBottom: r.bottom,
+                                    toggleTop: toggleRect.top, toggleBottom: toggleRect.bottom, paddingLeft: style.paddingLeft, paddingRight: style.paddingRight });
+                                const centerOffset = Math.abs((toggleRect.top + toggleRect.bottom) / 2 - (r.top + r.bottom) / 2);
+                                if (centerOffset > 1 || toggleRect.left < r.left || toggleRect.right > r.right
+                                    || r.right - parseFloat(style.paddingRight) > toggleRect.left + 1) {
+                                    findings.push(`${phase}: mobile password toggle not centered inside input or covers its text`);
                                 }
                             }
                             observations.push({ control: suffix, phase, width: r.width, height: r.height, left: r.left, right: r.right,

@@ -1996,7 +1996,7 @@ describe('Game Prediction', CI_FLAKE_RETRIES, () => {
         cy.contains('경기 주요 기록 입력이 필요합니다.').should('be.visible');
         cy.contains('임의로 채우지 않습니다').should('be.visible');
         cy.contains('스코어보드 상세 입력 대기').should('be.visible');
-        cy.contains('AI 코치 상세 분석은 수동 데이터 입력 후 제공됩니다.').should('be.visible');
+        cy.contains('AI 코치 상세 분석은 경기 데이터 입력 후 제공됩니다.').should('be.visible');
         // manual-data 상태는 비활성 트리거 버튼 대신 인라인 메시지 + 재시도 버튼으로 대체됨.
         cy.contains('button', '데이터 다시 확인').should('be.visible');
         cy.contains('상세 요약을 확인 중입니다.').should('not.exist');
@@ -2055,7 +2055,7 @@ describe('Game Prediction', CI_FLAKE_RETRIES, () => {
 
         openPredictionPage({ captureFlowEvents: true });
         cy.get('[data-testid="vote-home-btn"]').should('be.visible');
-        cy.contains('예측 처리 지연: 백그라운드로 전환해 계속 진행합니다.').should('not.exist');
+        cy.contains('예측 저장이 늦어지고 있습니다. 계속 처리하는 중입니다.').should('not.exist');
         cy.contains('button', '다시 시도').should('not.exist');
     });
 
@@ -2093,7 +2093,7 @@ describe('Game Prediction', CI_FLAKE_RETRIES, () => {
         cy.wait('@getVoteStatus');
         cy.tick(1000);
         cy.get('[data-testid="vote-home-btn"]').should('be.visible');
-        cy.contains('예측 처리 지연: 백그라운드로 전환해 계속 진행합니다.').should('not.exist');
+        cy.contains('예측 저장이 늦어지고 있습니다. 계속 처리하는 중입니다.').should('not.exist');
         cy.contains('button', '다시 시도').should('not.exist');
         cy.get('@submitVote.all').should('have.length', 0);
     });

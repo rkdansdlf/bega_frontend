@@ -385,7 +385,7 @@ describe('linked cheer posts in the production application', () => {
       .closest('[role="dialog"]')
       .within(() => {
         cy.contains('button', '게시하기').should('be.disabled');
-        cy.get('textarea[placeholder="지금 우리 팀에게 응원을 남겨주세요!"]')
+        cy.get('textarea[placeholder="우리 팀에게 응원을 남겨주세요."]')
           .type('직관의 열기를 응원석에 남깁니다.');
         cy.contains('button', '게시하기').should('not.be.disabled').click();
       });
@@ -458,7 +458,7 @@ describe('linked cheer posts in the production application', () => {
     cy.get('[data-testid="cheer-linked-preview"]')
       .closest('[role="dialog"]')
       .within(() => {
-        cy.get('textarea[placeholder="지금 우리 팀에게 응원을 남겨주세요!"]')
+        cy.get('textarea[placeholder="우리 팀에게 응원을 남겨주세요."]')
           .type('함께 응원할 동행을 모집합니다.');
         cy.contains('button', '게시하기').click();
       });

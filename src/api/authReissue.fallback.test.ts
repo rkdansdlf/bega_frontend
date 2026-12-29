@@ -19,7 +19,7 @@ import {
   trackAuthLogout,
 } from './authSessionGeneration';
 import { useAuthStore } from '../store/authStore';
-import { resolveProtectedRoutePresentation } from '../components/ProtectedRoute';
+import { resolveProtectedRoutePresentation } from '../pages/ProtectedRoute';
 import { getPersistedAuthBootstrapMeta, hasPersistedAuthBootstrapHint, setPersistedAuthBootstrapHint } from '../utils/authBootstrap';
 
 // Every test here runs in a browser WITHOUT `navigator.locks` (plain-HTTP origin or an

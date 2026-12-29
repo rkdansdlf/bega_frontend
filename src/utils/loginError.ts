@@ -17,7 +17,7 @@ export const getLoginQueryErrorMessage = (search: string): string | null => {
     case 'manual_link_required':
       return '기존 계정으로 로그인 후 마이페이지에서 소셜 계정을 연동해주세요.';
     case 'invalid_oauth2_request':
-      return 'OAuth2 인증 요청이 유효하지 않습니다. 다시 시도해주세요.';
+      return '소셜 로그인 요청이 올바르지 않습니다. 다시 시도해주세요.';
     case 'oauth2_link_session_expired':
       return '계정 연동 세션이 만료되었습니다. 마이페이지에서 다시 시도해주세요.';
     case 'oauth2_link_replayed':

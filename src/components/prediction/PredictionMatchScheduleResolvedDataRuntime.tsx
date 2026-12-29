@@ -75,7 +75,7 @@ export default function PredictionMatchScheduleResolvedDataRuntime({
     setProgrammaticSearchParams,
   } = schedule;
 
-  if (loading) {
+  if (loading && matchesLoadState !== 'error') {
     return <LoadingView topNotice={null} />;
   }
 
@@ -86,6 +86,7 @@ export default function PredictionMatchScheduleResolvedDataRuntime({
         matchesLoadErrorCode={matchesLoadErrorCode}
         predictionRecoveryPath="/prediction"
         onReloadMatches={reloadMatches}
+        isRetrying={loading}
       />
     );
   }

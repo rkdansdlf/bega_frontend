@@ -64,6 +64,10 @@ const settleMs = parsePositiveInt(argMap.get('--settle-ms') || process.env.CWV_L
 const jsonPath = path.resolve(process.cwd(), argMap.get('--json') || 'reports/cwv-lab-audit.json');
 const markdownPath = path.resolve(process.cwd(), argMap.get('--markdown') || 'reports/cwv-lab-audit.md');
 const failOnReview = parseBooleanFlag('--fail-on-review', 'CWV_LAB_FAIL_ON_REVIEW');
+// PR runs mock every /api/* call so a live API outage cannot fail a PR.
+// --live-api wins over the env var for a one-off run against the real API.
+const mockAllApi = !argMap.has('--live-api')
+  && parseBooleanFlag('--mock-all-api', 'CWV_LAB_MOCK_ALL_API');
 
 const CWV_TARGETS = {
   lcp: {
@@ -404,7 +408,38 @@ const runSyntheticInteraction = async (page, routePath) => {
 // nothing to do with real users (who load from the whitelisted production
 // origin and never see this banner). Stub the calls that drive that banner so
 // the audit measures genuine successful-render performance instead.
+const fulfillUnmockedApi = (route) => {
+  const request = route.request();
+  const headers = {
+    'access-control-allow-origin': new URL(baseUrl).origin,
+    'access-control-allow-credentials': 'true',
+  };
+  if (request.method() === 'OPTIONS') {
+    return route.fulfill({
+      status: 204,
+      headers: {
+        ...headers,
+        'access-control-allow-methods': 'GET, POST, PUT, PATCH, DELETE, OPTIONS',
+        'access-control-allow-headers': request.headers()['access-control-request-headers'] || '*',
+      },
+    });
+  }
+  return route.fulfill({
+    status: 200,
+    headers,
+    contentType: 'application/json',
+    body: '{}',
+  });
+};
+
 const installApiMocks = async (page) => {
+  // Playwright tries the most recently registered route first, so this catch-all
+  // must stay above the specific mocks below. It matches on the pathname to
+  // leave bundled assets whose URL merely contains "/api/" alone.
+  if (mockAllApi) {
+    await page.route((url) => url.pathname.startsWith('/api/'), fulfillUnmockedApi);
+  }
+
   await page.route('**/api/auth/mypage*', (route) => route.fulfill({
     status: 401,
     contentType: 'application/json',
@@ -618,6 +653,7 @@ const writeReports = async (report) => {
     `- Iterations: ${report.iterations}`,
     `- Settle: ${report.settleMs}ms`,
     `- Mode: ${report.failOnReview ? 'gate (review fails)' : 'audit-only'}`,
+    `- API: ${report.mockAllApi ? 'all /api/* mocked' : 'live, except the home and auth mocks'}`,
     '- Note: Synthetic lab audit. INP is field-only here; use PageSpeed/CrUX/Search Console for final INP proof.',
     `- Official Good: LCP <= ${formatMs(CWV_TARGETS.lcp.officialGood)}, INP <= ${formatMs(CWV_TARGETS.inp.officialGood)}, CLS <= ${formatCls(CWV_TARGETS.cls.officialGood)}`,
     `- Internal SLO: LCP <= ${formatMs(CWV_TARGETS.lcp.strictGood)}, INP <= ${formatMs(CWV_TARGETS.inp.strictGood)}, CLS <= ${formatCls(CWV_TARGETS.cls.strictGood)}`,
@@ -705,6 +741,7 @@ const run = async () => {
     timeoutMs,
     settleMs,
     failOnReview,
+    mockAllApi,
     targets: CWV_TARGETS,
     summaries,
     samples,

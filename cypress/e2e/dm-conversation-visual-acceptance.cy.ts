@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { findClippedControls, outsideBox } from '../support/clippedControls';
+
 const viewports = [
     { name: 'mobile-320', width: 320, height: 844 },
     { name: 'mobile-320-short', width: 320, height: 568 },
@@ -286,6 +288,18 @@ describe('DM conversation responsive visual acceptance', () => {
             assertBackButtonBelowStickyHeader();
             cy.contains('긴 합성 DM입니다').should('be.visible');
             cy.contains('확인했습니다! 경기장에서 만나요.').should('be.visible');
+            cy.get('[data-testid="dm-message-viewport"]').should(($area) => {
+                expect(outsideBox($area[0], '.group p, .group button'), 'messages outside the conversation').to.deep.equal([]);
+            });
+            cy.get('[data-testid="dm-message-viewport"] .group p').should(($messages) => {
+                $messages.each((_, text) => {
+                    expect(text.scrollWidth, `"${text.textContent?.slice(0, 12)}" fits its bubble`).to.be.at.most(text.clientWidth + 1);
+                });
+            });
+            // The conversation card hides its overflow, so a message area that is too wide never widens the document.
+            cy.document().should((doc) => {
+                expect(findClippedControls(doc).filter((name) => !name.includes('cut off vertically')), 'controls cut off').to.deep.equal([]);
+            });
             assertNoHorizontalOverflow();
             assertMessageViewportHasMinimumHeight(viewport.width);
             if (viewport.width < 768) {

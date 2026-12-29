@@ -8,7 +8,7 @@ const heroSource = fs.readFileSync(
   'utf8',
 );
 const landingStyles = fs.readFileSync(
-  new URL('../src/components/Landing.css', import.meta.url),
+  new URL('../src/components/landing/Landing.css', import.meta.url),
   'utf8',
 );
 

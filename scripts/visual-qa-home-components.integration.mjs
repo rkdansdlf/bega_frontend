@@ -10,6 +10,7 @@ import { chromium, webkit } from 'playwright';
 import {
   AUTOMATIC_COMPONENT_STATE_SCENARIOS,
 } from '../src/visual-qa/harnessCatalog.ts';
+import { readAdapterSources } from './visual-qa-adapter-sources.mjs';
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const FRONTEND_ROOT = resolve(dirname(SCRIPT_PATH), '..');
@@ -308,7 +309,7 @@ const main = async () => {
     sourceSnapshots: {
       homeGameCard: await hashFile(resolve(FRONTEND_ROOT, 'src/components/home/HomeGameCard.tsx')),
       homeMatchPanel: await hashFile(resolve(FRONTEND_ROOT, 'src/components/home/HomeMatchPanel.tsx')),
-      stateAdapters: await hashFile(resolve(FRONTEND_ROOT, 'src/visual-qa/stateAdapters.ts')),
+      stateAdapters: hashBytes(await readAdapterSources(FRONTEND_ROOT)),
       stateContract: await hashFile(resolve(FRONTEND_ROOT, 'contracts/visual-qa-component-states-v1.json')),
       validator: await hashFile(SCRIPT_PATH),
     },

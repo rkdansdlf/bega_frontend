@@ -8,7 +8,7 @@ const read = (relativePath: string) => readFile(new URL(relativePath, import.met
 // rem-aware treatments so a refactor cannot silently bring back syllable-column wrapping.
 
 test('Admin tabs derive their column count from rem track width, not viewport breakpoints', async () => {
-  const source = await read('./AdminPageRuntimeContent.tsx');
+  const source = await read('./admin/AdminPageRuntimeContent.tsx');
 
   assert.match(source, /grid-cols-\[repeat\(auto-fit,minmax\(min\(100%,6\.5rem\),1fr\)\)\]/);
   // From sm up the tabs size to their own label (flex-wrap, no fixed column count), so
@@ -20,7 +20,7 @@ test('Admin tabs derive their column count from rem track width, not viewport br
 });
 
 test('Admin console title wraps by phrase beside its icon', async () => {
-  const source = await read('./AdminPage.tsx');
+  const source = await read('../pages/AdminPage.tsx');
 
   assert.match(source, /flex flex-wrap items-center gap-4/);
   assert.match(source, /basis-\[12rem\]/);
@@ -28,7 +28,7 @@ test('Admin console title wraps by phrase beside its icon', async () => {
 });
 
 test('Mate chat hero lets the title drop below the team logo instead of squeezing it', async () => {
-  const source = await read('./MateChatViewRuntime.tsx');
+  const source = await read('./mate/MateChatViewRuntime.tsx');
 
   assert.match(source, /flex min-w-0 flex-wrap gap-\[12px\] sm:gap-4/);
   assert.match(source, /min-w-0 flex-1 basis-full lg:basis-0/);
@@ -46,14 +46,14 @@ test('My Page scrolling nav keeps focus rings inside the clipped row', async () 
 });
 
 test('Desktop admin navbar button is wide enough for its full label', async () => {
-  const source = await read('./PublicNavbarDesktopAuthControls.tsx');
+  const source = await read('./layout/PublicNavbarDesktopAuthControls.tsx');
 
   assert.match(source, /style=\{authButtonStyle\(98\)\}/);
   assert.match(source, /style=\{labelStyle\(50\)\}/);
 });
 
 test('Desktop navbar auth buttons keep px heights and icon sizes under text zoom', async () => {
-  const source = await read('./PublicNavbarDesktopAuthControls.tsx');
+  const source = await read('./layout/PublicNavbarDesktopAuthControls.tsx');
 
   assert.doesNotMatch(source, /\bh-10\b/);
   assert.match(source, /min-h-\[40px\] sm:min-h-\[40px\]/);

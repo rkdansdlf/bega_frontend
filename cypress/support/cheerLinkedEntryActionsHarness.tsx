@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { Toaster } from 'sonner';
 
-import MateDetailRuntime from '../../src/components/MateDetailRuntime';
+import MateDetailRuntime from '../../src/components/mate/MateDetailRuntime';
 import { ConfirmDialogProvider } from '../../src/components/contexts/ConfirmDialogContext';
 import DiaryViewSection from '../../src/components/mypage/DiaryformRuntime';
 import { useAuthStore } from '../../src/store/authStore';

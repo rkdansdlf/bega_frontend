@@ -224,8 +224,7 @@ export const usePredictionGameData = ({
       toast.loading('경기 상세 정보를 불러오는 중입니다.', {
         id: PREDICTION_DETAIL_LOADING_TOAST_ID,
         duration: Number.POSITIVE_INFINITY,
-        description: '카드는 그대로 두고 상세 영역만 준비합니다.',
-      });
+        });
     }, PREDICTION_DETAIL_LOADING_TOAST_DELAY_MS);
   }, [clearPredictionDetailLoadingToastTimer]);
 

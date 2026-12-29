@@ -4,8 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { after, before, test } from 'node:test';
 import { chromium, type Browser, type Locator, type Page } from 'playwright';
 import { createServer, type Plugin, type ViteDevServer } from 'vite';
-import { createViteCacheDir } from '../viteTestCacheDir';
-import { newScaledPage, scaledTimeout } from '../browserTestTimeouts';
+import { createViteCacheDir } from '../common/viteTestCacheDir';
+import { newScaledPage, scaledTimeout } from '../common/browserTestTimeouts';
 
 const packageManifest = JSON.parse(
   readFileSync(new URL('../../../package.json', import.meta.url), 'utf8'),

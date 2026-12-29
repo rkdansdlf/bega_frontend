@@ -8,7 +8,7 @@ const readSource = (file: string) => readFile(new URL(file, import.meta.url), 'u
 
 describe('accessible name and role contract', () => {
   it('home link name contains every visible logo text (WCAG 2.5.3 label in name)', async () => {
-    for (const file of ['./Navbar.tsx', './PublicNavbar.tsx']) {
+    for (const file of ['./layout/Navbar.tsx', './layout/PublicNavbar.tsx']) {
       const source = await readSource(file);
       const label = source.match(/<Link\s+to="\/home"\s+aria-label="([^"]+)"/)?.[1];
       assert.ok(label, `${file} home link has aria-label`);
@@ -18,7 +18,7 @@ describe('accessible name and role contract', () => {
   });
 
   it('stadium place sort select has an accessible name', async () => {
-    const source = await readSource('./StadiumGuidePlacesRuntime.tsx');
+    const source = await readSource('./stadium/StadiumGuidePlacesRuntime.tsx');
     assert.match(source, /<select\s+aria-label="장소 정렬"/);
   });
 

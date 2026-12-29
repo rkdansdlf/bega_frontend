@@ -29,8 +29,10 @@ describe('Offseason home synthetic state matrix', () => {
                     const highlights = '[data-testid="offseason-home-highlights-runtime"]';
                     const manual = '[data-testid="offseason-manual-data-required"]';
                     const back = '[data-testid="offseason-home-back"]', list = '[data-testid="offseason-home-list-link"]';
-                    cy.intercept({ url: '**', middleware: true }, (req) => {
-                        if (new URL(req.url).origin !== origin.origin) req.reply({ statusCode: 204, log: false });
+                    // Match other hosts only. A '**' middleware also holds every Vite dev module of the five visits
+                    // below, and Cypress 16 leaves some of those requests pending, so lazy routes never resolve.
+                    cy.intercept({ hostname: /^(?!127\.0\.0\.1$)/, middleware: true }, (req) => {
+                        req.reply({ statusCode: 204, log: false });
                     });
                     // Only the app's /api/ backend path: a bare **/api/** glob also catches Vite dev module
                     // URLs such as /src/api/*.ts and breaks the app's dynamic imports.

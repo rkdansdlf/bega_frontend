@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 
 import type { MateStatusTabKey } from '../../utils/mateListUrlState';
 import type { MateSortOptionKey } from '../../utils/mateSortOptions';
-import MateSeatFilterButtons from '../MateSeatFilterButtons';
-import MateSortDropdown from '../MateSortDropdown';
-import MateStatusTabs from '../MateStatusTabs';
+import MateSeatFilterButtons from '../mate/MateSeatFilterButtons';
+import MateSortDropdown from '../mate/MateSortDropdown';
+import MateStatusTabs from '../mate/MateStatusTabs';
 
 export function mateStatusTabsVisualQaHarness({
   initialActiveTab,

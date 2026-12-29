@@ -48,6 +48,6 @@ test('SignUpStatusPanel shows email verification guidance on signup success', ()
     error: null,
   }));
 
-  assert.match(html, /회원가입 성공!/);
+  assert.match(html, /회원가입이 완료되었습니다/);
   assert.match(html, /인증 메일을 발송했습니다/);
 });

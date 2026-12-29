@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import { cn } from "../../lib/utils";
+import { AuthHeaderActionContext } from "./authHeaderAction";
 
 type Tone = "default" | "success" | "error" | "warning";
 
@@ -41,10 +42,21 @@ function AuthHeader({
   description,
   ...props
 }: AuthHeaderProps) {
+  const headerAction = React.useContext(AuthHeaderActionContext);
+  const onHeaderPresenceChange = headerAction?.onHeaderPresenceChange;
+
+  React.useLayoutEffect(() => {
+    onHeaderPresenceChange?.(true);
+    return () => onHeaderPresenceChange?.(false);
+  }, [onHeaderPresenceChange]);
+
   return (
     <header data-slot="auth-header" className={cn("auth-header", className)} {...props}>
       <div className="space-y-2">
-        <h1 className="auth-title">{title}</h1>
+        <div className="flex items-start justify-between gap-3">
+          <h1 className="auth-title min-w-0">{title}</h1>
+          {headerAction?.action}
+        </div>
         {description ? <p className="auth-description">{description}</p> : null}
       </div>
     </header>

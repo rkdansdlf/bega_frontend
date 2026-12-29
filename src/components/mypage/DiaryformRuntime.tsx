@@ -6,7 +6,7 @@ import { toast } from 'sonner';
 import './Diary.css';
 
 import { useDiaryView } from '../../hooks/useDiaryView';
-import AchievementCelebrationOverlay from '../AchievementCelebrationOverlay';
+import AchievementCelebrationOverlay from './AchievementCelebrationOverlay';
 import { useWeekCalendar } from '../../hooks/useWeekCalendar';
 import { useMonthCalendar } from '../../hooks/useMonthCalendar';
 import { useMediaQuery } from '../../hooks/useMediaQuery';

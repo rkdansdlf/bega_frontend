@@ -33,8 +33,8 @@ const argValue = (name, fallback) => {
 
 const reportDir = path.resolve(frontendRoot, argValue('--report-dir', defaultReportDir));
 const precisionAuditPath = path.join(reportDir, 'daegu-seatmap-precision-audit.json');
-const svgSourcePath = path.join(frontendRoot, 'src/components/daegu/DaeguSeatMapSvg.tsx');
-const pageSourcePath = path.join(frontendRoot, 'src/components/daegu/DaeguSeatMap.tsx');
+const svgSourcePath = path.join(frontendRoot, 'src/components/stadiums/daegu/DaeguSeatMapSvg.tsx');
+const pageSourcePath = path.join(frontendRoot, 'src/components/stadiums/daegu/DaeguSeatMap.tsx');
 
 const csvEscape = (value) => {
   const text = String(value ?? '');

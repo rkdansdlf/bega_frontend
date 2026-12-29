@@ -1,4 +1,4 @@
-import { useEffect, useState, type Dispatch, type SetStateAction } from 'react';
+import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react';
 import { useAuthSession } from '../store/authStore';
 import {
   createInitialMateCreateFormErrors,
@@ -43,8 +43,16 @@ const loadInitialDraft = (viewerId: number | null): MateCreateDraftState => {
 export const useMateCreateDraft = () => {
   const { userId, sessionEpoch } = useAuthSession();
   const [draftState, setDraftState] = useState(() => loadInitialDraft(userId));
+  const loadedScopeRef = useRef({ userId, sessionEpoch });
 
   useEffect(() => {
+    if (
+      loadedScopeRef.current.userId === userId
+      && loadedScopeRef.current.sessionEpoch === sessionEpoch
+    ) {
+      return;
+    }
+    loadedScopeRef.current = { userId, sessionEpoch };
     setDraftState(loadInitialDraft(userId));
   }, [sessionEpoch, userId]);
 

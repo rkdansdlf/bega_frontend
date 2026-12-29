@@ -22,7 +22,7 @@ const PROJECT_ROOT = resolve(dirname(SCRIPT_PATH), '..');
 
 export const PRODUCT_DEFECT_SOURCES = {
   navbar: {
-    source: 'src/components/PublicNavbar.tsx',
+    source: 'src/components/layout/PublicNavbar.tsx',
     symbol: 'PublicNavbar',
     selectors: [
       'a[aria-label="BEGA BASEBALL GUIDE 홈"]',
@@ -45,7 +45,7 @@ export const PRODUCT_DEFECT_SOURCES = {
 };
 
 export const HOME_FLOW_SOURCE = {
-  source: 'src/components/HomeRuntime.tsx',
+  source: 'src/components/home/HomeRuntime.tsx',
   symbol: 'HomeRuntime',
   route: '/home',
   selectors: {
@@ -58,7 +58,7 @@ export const HOME_FLOW_SOURCE = {
 };
 
 export const MY_PAGE_FLOW_SOURCE = {
-  source: 'src/components/MyPageRuntime.tsx',
+  source: 'src/components/mypage/MyPageRuntime.tsx',
   symbol: 'MyPageRuntime',
   route: '/mypage',
   selectors: {
@@ -98,17 +98,17 @@ export const MY_PAGE_ASSERTION_IDS = [
 
 export const STADIUM_FLOW_SOURCE_IDENTITIES = [
   {
-    source: 'src/components/AppRoutes.tsx',
+    source: 'src/pages/AppRoutes.tsx',
     symbol: 'StadiumGuide',
     responsibility: 'route binding for /stadium',
   },
   {
-    source: 'src/components/StadiumGuide.tsx',
+    source: 'src/components/stadium/StadiumGuide.tsx',
     symbol: 'StadiumGuide',
     responsibility: 'lazy fallback and runtime boundary',
   },
   {
-    source: 'src/components/StadiumGuide.tsx',
+    source: 'src/components/stadium/StadiumGuide.tsx',
     symbol: 'StadiumGuideRuntime',
     responsibility: 'resolved stadium guide surface',
   },
@@ -150,11 +150,11 @@ export const ROUTE_FLOW_EVIDENCE_RECORDS = [
     id: 'home-content-and-navigation',
     flow: 'home',
     source: HOME_FLOW_SOURCE,
-    contractComponentIds: ['src/components/AppRoutes.tsx#Home'],
+    contractComponentIds: ['src/pages/AppRoutes.tsx#Home'],
     contractStatuses: ['registered'],
     hostScenarioIds: [
-      'state:src/components/AppRoutes.tsx#AppRoutes:data=single|variant.route=home|variant.theme=light',
-      'state:src/components/AppRoutes.tsx#AppRoutes:data=single|variant.route=home|variant.theme=dark',
+      'state:src/pages/AppRoutes.tsx#AppRoutes:data=single|variant.route=home|variant.theme=light',
+      'state:src/pages/AppRoutes.tsx#AppRoutes:data=single|variant.route=home|variant.theme=dark',
     ],
     fixtureIds: ['home bootstrap', 'home widgets'],
     scenarioIds: ['/home#home-content-and-navigation'],
@@ -165,11 +165,11 @@ export const ROUTE_FLOW_EVIDENCE_RECORDS = [
     id: 'mypage-stats-and-ticket-host',
     flow: 'mypage',
     source: MY_PAGE_FLOW_SOURCE,
-    contractComponentIds: ['src/components/AppRoutes.tsx#MyPage'],
+    contractComponentIds: ['src/pages/AppRoutes.tsx#MyPage'],
     contractStatuses: ['registered'],
     hostScenarioIds: [
-      'state:src/components/AppRoutes.tsx#AppRoutes:data=single|variant.route=mypage|variant.theme=light',
-      'state:src/components/AppRoutes.tsx#AppRoutes:data=single|variant.route=mypage|variant.theme=dark',
+      'state:src/pages/AppRoutes.tsx#AppRoutes:data=single|variant.route=mypage|variant.theme=light',
+      'state:src/pages/AppRoutes.tsx#AppRoutes:data=single|variant.route=mypage|variant.theme=dark',
     ],
     fixtureIds: ['auth/mypage', 'my page diary entries', 'my page diary statistics'],
     scenarioIds: ['/mypage#stats-tab-open', '/mypage#ticket-dialog-keyboard'],
@@ -180,7 +180,7 @@ export const ROUTE_FLOW_EVIDENCE_RECORDS = [
     id: 'ticket-upload-modal-host',
     flow: 'mypage',
     source: TICKET_MODAL_FLOW_SOURCE_IDENTITIES,
-    contractComponentIds: ['src/components/MyPageRuntime.tsx#TicketUploadModal'],
+    contractComponentIds: ['src/components/mypage/MyPageRuntime.tsx#TicketUploadModal'],
     contractStatuses: ['registered'],
     hostScenarioIds: [
       'state:src/components/ticket/TicketUploadModal.tsx#TicketUploadModal:data=empty|interactions=default|system=online|variant.gameMatch=missing',
@@ -195,16 +195,16 @@ export const ROUTE_FLOW_EVIDENCE_RECORDS = [
     flow: 'stadium',
     source: STADIUM_FLOW_SOURCE_IDENTITIES,
     contractComponentIds: [
-      'src/components/AppRoutes.tsx#StadiumGuide',
-      'src/components/StadiumGuide.tsx#StadiumGuide',
-      'src/components/StadiumGuide.tsx#StadiumGuideRuntime',
+      'src/pages/AppRoutes.tsx#StadiumGuide',
+      'src/components/stadium/StadiumGuide.tsx#StadiumGuide',
+      'src/components/stadium/StadiumGuide.tsx#StadiumGuideRuntime',
     ],
     contractStatuses: ['registered', 'registered', 'registered'],
     hostScenarioIds: [
-      'state:src/components/StadiumGuide.tsx#StadiumGuide:variant.phase=fallback|variant.theme=light',
-      'state:src/components/StadiumGuide.tsx#StadiumGuide:variant.phase=fallback|variant.theme=dark',
-      'state:src/components/StadiumGuide.tsx#StadiumGuide:variant.phase=runtime|variant.theme=light',
-      'state:src/components/StadiumGuide.tsx#StadiumGuide:variant.phase=runtime|variant.theme=dark',
+      'state:src/components/stadium/StadiumGuide.tsx#StadiumGuide:variant.phase=fallback|variant.theme=light',
+      'state:src/components/stadium/StadiumGuide.tsx#StadiumGuide:variant.phase=fallback|variant.theme=dark',
+      'state:src/components/stadium/StadiumGuide.tsx#StadiumGuide:variant.phase=runtime|variant.theme=light',
+      'state:src/components/stadium/StadiumGuide.tsx#StadiumGuide:variant.phase=runtime|variant.theme=dark',
     ],
     fixtureIds: ['stadium guide list', 'stadium guide places'],
     scenarioIds: ['/stadium#seat-map-render-focus'],
@@ -227,7 +227,7 @@ export const ROUTE_FLOW_EVIDENCE_RECORDS = [
     id: 'ticket-modal-200-percent-surface',
     flow: 'product-defects',
     source: TICKET_MODAL_FLOW_SOURCE_IDENTITIES,
-    contractComponentIds: ['src/components/MyPageRuntime.tsx#TicketUploadModal'],
+    contractComponentIds: ['src/components/mypage/MyPageRuntime.tsx#TicketUploadModal'],
     contractStatuses: ['registered'],
     hostScenarioIds: [
       'state:src/components/ticket/TicketUploadModal.tsx#TicketUploadModal:data=empty|interactions=default|system=online|variant.gameMatch=missing',

@@ -18,27 +18,27 @@ const expectedIncludedFiles = [
   'docs/stadium-seatmap-standard-shell-pr-scope.md',
   'package.json',
   'scripts/stadium-seatmap-standard-shell-pr-scope-guard.mjs',
-  'src/components/StadiumGuideRuntime.tsx',
-  'src/components/StadiumGuideRuntimeSeatMaps.test.ts',
-  'src/components/changwon/ChangwonBottomSheet.tsx',
-  'src/components/changwon/ChangwonSeatMap.tsx',
-  'src/components/daegu/DaeguBottomSheet.tsx',
-  'src/components/daegu/DaeguSeatMap.tsx',
-  'src/components/daejeon/DaejeonBottomSheet.tsx',
-  'src/components/daejeon/DaejeonSeatMap.tsx',
-  'src/components/gocheok/GocheokBottomSheet.tsx',
-  'src/components/gocheok/GocheokSeatMap.tsx',
-  'src/components/gwangju/GwangjuBottomSheet.tsx',
-  'src/components/gwangju/GwangjuSeatMap.tsx',
-  'src/components/incheon/IncheonBottomSheet.tsx',
-  'src/components/incheon/IncheonSeatMap.test.tsx',
-  'src/components/incheon/IncheonSeatMap.tsx',
-  'src/components/incheon/IncheonSeatMapSvg.tsx',
-  'src/components/jamsil/JamsilBottomSheet.tsx',
-  'src/components/jamsil/JamsilSeatMap.tsx',
-  'src/components/jamsil/JamsilSidePanelV2.tsx',
-  'src/components/sajik/SajikBottomSheet.tsx',
-  'src/components/sajik/SajikSeatMap.tsx',
+  'src/components/stadium/StadiumGuideRuntime.tsx',
+  'src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts',
+  'src/components/stadiums/changwon/ChangwonBottomSheet.tsx',
+  'src/components/stadiums/changwon/ChangwonSeatMap.tsx',
+  'src/components/stadiums/daegu/DaeguBottomSheet.tsx',
+  'src/components/stadiums/daegu/DaeguSeatMap.tsx',
+  'src/components/stadiums/daejeon/DaejeonBottomSheet.tsx',
+  'src/components/stadiums/daejeon/DaejeonSeatMap.tsx',
+  'src/components/stadiums/gocheok/GocheokBottomSheet.tsx',
+  'src/components/stadiums/gocheok/GocheokSeatMap.tsx',
+  'src/components/stadiums/gwangju/GwangjuBottomSheet.tsx',
+  'src/components/stadiums/gwangju/GwangjuSeatMap.tsx',
+  'src/components/stadiums/incheon/IncheonBottomSheet.tsx',
+  'src/components/stadiums/incheon/IncheonSeatMap.test.tsx',
+  'src/components/stadiums/incheon/IncheonSeatMap.tsx',
+  'src/components/stadiums/incheon/IncheonSeatMapSvg.tsx',
+  'src/components/stadiums/jamsil/JamsilBottomSheet.tsx',
+  'src/components/stadiums/jamsil/JamsilSeatMap.tsx',
+  'src/components/stadiums/jamsil/JamsilSidePanelV2.tsx',
+  'src/components/stadiums/sajik/SajikBottomSheet.tsx',
+  'src/components/stadiums/sajik/SajikSeatMap.tsx',
   'src/components/stadiumSeatMap/SeatMapAttribution.tsx',
   'src/components/stadiumSeatMap/SeatMapBottomSheet.tsx',
   'src/components/stadiumSeatMap/SeatMapDetailPanel.tsx',
@@ -49,10 +49,10 @@ const expectedIncludedFiles = [
   'src/components/stadiumSeatMap/SeatMapTemplateShell.tsx',
   'src/components/stadiumSeatMap/seatMapCommonTypes.ts',
   'src/components/stadiumSeatMap/useSeatMapSelectionState.ts',
-  'src/components/stadiumSeatMapRegistry.tsx',
-  'src/components/suwon/SuwonBottomSheet.tsx',
-  'src/components/suwon/SuwonSeatMap.tsx',
-  'src/components/suwon/SuwonSeatMapSvg.tsx',
+  'src/components/stadium/stadiumSeatMapRegistry.tsx',
+  'src/components/stadiums/suwon/SuwonBottomSheet.tsx',
+  'src/components/stadiums/suwon/SuwonSeatMap.tsx',
+  'src/components/stadiums/suwon/SuwonSeatMapSvg.tsx',
   'src/data/incheonSeatData.test.ts',
   'src/data/incheonSeatData.ts',
   'src/data/incheonVisitGuide.test.ts',
@@ -86,7 +86,7 @@ const partialStagingRequiredFiles = [
     ],
   },
   {
-    file: 'src/components/StadiumGuideRuntimeSeatMaps.test.ts',
+    file: 'src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts',
     reason: 'The shared contract file contains standard shell guards plus separate release-lock/operator assertions.',
     includeOnly: [
       'standard shellTemplate assertions',
@@ -109,7 +109,7 @@ const partialStagingRequiredFiles = [
     ],
   },
   {
-    file: 'src/components/daegu/DaeguSeatMap.tsx',
+    file: 'src/components/stadiums/daegu/DaeguSeatMap.tsx',
     reason: 'Daegu shell migration is mixed with normal-selectable/review-only precision workflow changes.',
     includeOnly: [
       'shared filter/legend/attribution/detail/bottom-sheet wiring',
@@ -126,7 +126,7 @@ const partialStagingRequiredFiles = [
     ],
   },
   {
-    file: 'src/components/gocheok/GocheokSeatMap.tsx',
+    file: 'src/components/stadiums/gocheok/GocheokSeatMap.tsx',
     reason: 'Gocheok shell migration can be mixed with operator visit guidance and facility-operation UX.',
     includeOnly: [
       'shared filter/legend/attribution/detail/bottom-sheet wiring',
@@ -142,7 +142,7 @@ const partialStagingRequiredFiles = [
     ],
   },
   {
-    file: 'src/components/incheon/IncheonSeatMap.test.tsx',
+    file: 'src/components/stadiums/incheon/IncheonSeatMap.test.tsx',
     reason: 'Incheon runtime markup assertions can mix standard shell coverage with comparison tray and operator guide separation checks.',
     includeOnly: [
       'standard shell markup assertions',
@@ -159,7 +159,7 @@ const partialStagingRequiredFiles = [
     ],
   },
   {
-    file: 'src/components/incheon/IncheonSeatMap.tsx',
+    file: 'src/components/stadiums/incheon/IncheonSeatMap.tsx',
     reason: 'Incheon shell migration can be mixed with first-visit guide, operator visit guidance, mobile tabs, and diary draft UX.',
     includeOnly: [
       'shared filter/legend/attribution/detail/bottom-sheet wiring',
@@ -178,7 +178,7 @@ const partialStagingRequiredFiles = [
     ],
   },
   {
-    file: 'src/components/incheon/IncheonSeatMapSvg.tsx',
+    file: 'src/components/stadiums/incheon/IncheonSeatMapSvg.tsx',
     reason: 'Incheon SVG changes can be gesture-specific mobile UX work rather than standard shell migration.',
     includeOnly: [
       'standard shell SVG contract preservation when present',
@@ -194,7 +194,7 @@ const partialStagingRequiredFiles = [
     ],
   },
   {
-    file: 'src/components/stadiumSeatMapRegistry.tsx',
+    file: 'src/components/stadium/stadiumSeatMapRegistry.tsx',
     reason: 'Registry standard shell changes can be mixed with stadium-specific Daegu naming and alias updates.',
     includeOnly: [
       'standard shell registry contract changes',
@@ -208,7 +208,7 @@ const partialStagingRequiredFiles = [
     ],
   },
   {
-    file: 'src/components/jamsil/JamsilSeatMap.tsx',
+    file: 'src/components/stadiums/jamsil/JamsilSeatMap.tsx',
     reason: 'Jamsil shell migration is mixed with operator visit guidance runtime UI.',
     includeOnly: [
       'shared filter/legend/attribution/detail/bottom-sheet wiring',
@@ -224,7 +224,7 @@ const partialStagingRequiredFiles = [
     ],
   },
   {
-    file: 'src/components/gwangju/GwangjuSeatMap.tsx',
+    file: 'src/components/stadiums/gwangju/GwangjuSeatMap.tsx',
     reason: 'Gwangju shell migration is mixed with release/operator derived-range metadata.',
     includeOnly: [
       'shared filter/legend/attribution/detail/bottom-sheet wiring',
@@ -240,7 +240,7 @@ const partialStagingRequiredFiles = [
     ],
   },
   {
-    file: 'src/components/suwon/SuwonSeatMap.tsx',
+    file: 'src/components/stadiums/suwon/SuwonSeatMap.tsx',
     reason: 'Suwon shell migration is mixed with first-visit guide and operator visit guidance runtime UI.',
     includeOnly: [
       'shared filter/legend/attribution/detail/bottom-sheet wiring',
@@ -257,7 +257,7 @@ const partialStagingRequiredFiles = [
     ],
   },
   {
-    file: 'src/components/suwon/SuwonSeatMapSvg.tsx',
+    file: 'src/components/stadiums/suwon/SuwonSeatMapSvg.tsx',
     reason: 'Suwon SVG shell work can be mixed with comparison highlighting and hit-layer state.',
     includeOnly: [
       'comparisonIds prop plumbing',
@@ -288,7 +288,7 @@ const partialStagingRequiredFiles = [
     ],
   },
   {
-    file: 'src/components/sajik/SajikSeatMap.tsx',
+    file: 'src/components/stadiums/sajik/SajikSeatMap.tsx',
     reason: 'Sajik shell migration keeps the first-visit guide slot, while polygon/editor work is separate.',
     includeOnly: [
       'shared filter/legend/attribution/detail/bottom-sheet wiring',
@@ -320,8 +320,8 @@ const includedRules = [
     id: 'standard-shell-runtime',
     reason: 'Runtime and registry standard shell contract',
     match: (file) => [
-      'src/components/StadiumGuideRuntime.tsx',
-      'src/components/stadiumSeatMapRegistry.tsx',
+      'src/components/stadium/StadiumGuideRuntime.tsx',
+      'src/components/stadium/stadiumSeatMapRegistry.tsx',
     ].includes(file),
   },
   {
@@ -333,17 +333,17 @@ const includedRules = [
     id: 'stadium-seatmap-components',
     reason: 'Per-stadium seatmap components migrated to the standard shell',
     match: (file) => [
-      'src/components/changwon/ChangwonSeatMap.tsx',
-      'src/components/daegu/DaeguSeatMap.tsx',
-      'src/components/daejeon/DaejeonSeatMap.tsx',
-      'src/components/gocheok/GocheokSeatMap.tsx',
-      'src/components/gwangju/GwangjuSeatMap.tsx',
-      'src/components/incheon/IncheonSeatMap.tsx',
-      'src/components/incheon/IncheonSeatMapSvg.tsx',
-      'src/components/jamsil/JamsilSeatMap.tsx',
-      'src/components/sajik/SajikSeatMap.tsx',
-      'src/components/suwon/SuwonSeatMap.tsx',
-      'src/components/suwon/SuwonSeatMapSvg.tsx',
+      'src/components/stadiums/changwon/ChangwonSeatMap.tsx',
+      'src/components/stadiums/daegu/DaeguSeatMap.tsx',
+      'src/components/stadiums/daejeon/DaejeonSeatMap.tsx',
+      'src/components/stadiums/gocheok/GocheokSeatMap.tsx',
+      'src/components/stadiums/gwangju/GwangjuSeatMap.tsx',
+      'src/components/stadiums/incheon/IncheonSeatMap.tsx',
+      'src/components/stadiums/incheon/IncheonSeatMapSvg.tsx',
+      'src/components/stadiums/jamsil/JamsilSeatMap.tsx',
+      'src/components/stadiums/sajik/SajikSeatMap.tsx',
+      'src/components/stadiums/suwon/SuwonSeatMap.tsx',
+      'src/components/stadiums/suwon/SuwonSeatMapSvg.tsx',
     ].includes(file),
   },
   {
@@ -355,7 +355,7 @@ const includedRules = [
     id: 'incheon-guide-removal',
     reason: 'Incheon first-visit guide and visit quick actions are removed from the standard shell PR',
     match: (file) => [
-      'src/components/incheon/IncheonSeatMap.test.tsx',
+      'src/components/stadiums/incheon/IncheonSeatMap.test.tsx',
       'src/data/incheonSeatData.test.ts',
       'src/data/incheonSeatData.ts',
       'src/data/incheonVisitGuide.test.ts',
@@ -366,7 +366,7 @@ const includedRules = [
     id: 'shared-contract-tests',
     reason: 'Static contract tests for standard shell and Incheon guide removal',
     match: (file) => [
-      'src/components/StadiumGuideRuntimeSeatMaps.test.ts',
+      'src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts',
       'src/data/jamsilSeatData.test.ts',
       'src/data/suwonSeatData.test.ts',
     ].includes(file),
@@ -404,8 +404,8 @@ const separateRules = [
     id: 'non-stadium-frontend-work',
     reason: 'Non-stadium frontend UI changes are unrelated to the stadium standard shell split.',
     match: (file) => file.startsWith('src/components/prediction/')
-      || file === 'src/components/CoachAnalysisDialogResultRuntime.tsx'
-      || file === 'src/components/CoachAnalysisDialogRuntime.tsx'
+      || file === 'src/components/chatbot/CoachAnalysisDialogResultRuntime.tsx'
+      || file === 'src/components/chatbot/CoachAnalysisDialogRuntime.tsx'
       || file === 'src/utils/coachAnalysisText.ts',
   },
   {
@@ -414,7 +414,7 @@ const separateRules = [
     match: (file) => file === 'docs/stadium/'
       || file.startsWith('docs/stadium/')
       || file === 'docs/incheon-seatmap-release-handoff.md'
-      || file === 'src/components/gocheok/GocheokFacilityGuide.tsx'
+      || file === 'src/components/stadiums/gocheok/GocheokFacilityGuide.tsx'
       || file === 'src/data/gocheokOperatorVisitGuide.ts'
       || file === 'src/data/gocheokOperatorVisitGuideSeatData.test.ts'
       || file === 'src/data/incheonOperatorVisitGuide.ts'
@@ -461,7 +461,7 @@ const separateRules = [
   {
     id: 'daegu-search-and-naming-work',
     reason: 'Daegu search helper and naming alias work belongs in a separate PR.',
-    match: (file) => file === 'src/components/daegu/daeguSeatMapSearch.ts'
+    match: (file) => file === 'src/components/stadiums/daegu/daeguSeatMapSearch.ts'
       || file === 'src/data/stadiums.ts'
       || file === 'src/utils/constants.ts'
       || file === 'src/utils/stadiumData.ts',
@@ -471,8 +471,8 @@ const separateRules = [
     reason: 'Daegu precision, release, and operator workflow belongs in a separate PR.',
     match: (file) => file.startsWith('docs/daegu-')
       || file.startsWith('scripts/daegu-')
-      || file === 'src/components/StadiumGuideRuntimeSeatMaps.daegu-review.test.ts'
-      || file === 'src/components/daegu/DaeguSeatMapSvg.tsx'
+      || file === 'src/components/stadium/StadiumGuideRuntimeSeatMaps.daegu-review.test.ts'
+      || file === 'src/components/stadiums/daegu/DaeguSeatMapSvg.tsx'
       || file.startsWith('src/data/daegu'),
   },
   {
@@ -495,10 +495,10 @@ const separateRules = [
     reason: 'Sajik polygon v2, editor, dataset, and release-lock work belongs in a separate PR.',
     match: (file) => file.startsWith('docs/sajik-')
       || file.startsWith('scripts/sajik-')
-      || file === 'src/components/AppRoutes.tsx'
-      || file === 'src/components/sajik/SajikSeatMap.test.ts'
-      || file === 'src/components/sajik/SajikSeatMapEditor.tsx'
-      || file === 'src/components/sajik/SajikSeatMapSvg.tsx'
+      || file === 'src/pages/AppRoutes.tsx'
+      || file === 'src/components/stadiums/sajik/SajikSeatMap.test.ts'
+      || file === 'src/components/stadiums/sajik/SajikSeatMapEditor.tsx'
+      || file === 'src/components/stadiums/sajik/SajikSeatMapSvg.tsx'
       || file.startsWith('src/data/sajik')
       || file === 'src/utils/seatMapPolygonValidator.ts',
   },
@@ -637,7 +637,7 @@ function buildStagingManifest({
       'git diff --cached --name-status',
       'git diff --cached --check',
       'npm run stadium:seatmap:standard-shell-pr-scope-guard',
-      'node --import tsx --test --test-concurrency=1 --test-name-pattern "StadiumGuideRuntime|좌석도 registry|인천 전용 guide|구장별 전용 모바일|구장별 secondary|좌석도 공통 UI" src/components/StadiumGuideRuntimeSeatMaps.test.ts',
+      'node --import tsx --test --test-concurrency=1 --test-name-pattern "StadiumGuideRuntime|좌석도 registry|인천 전용 guide|구장별 전용 모바일|구장별 secondary|좌석도 공통 UI" src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts',
     ],
     partialStagingRequiredFiles,
     forbiddenCommands: [

@@ -166,9 +166,9 @@ test('default viewport coverage matches all dimensions in the normative visual Q
 
 test('shared mobile navigation stays compact and accessibly labeled in short landscape viewports', () => {
   const styles = readFileSync(new URL('../src/index.css', import.meta.url), 'utf8');
-  const publicNavbar = readFileSync(new URL('../src/components/PublicNavbar.tsx', import.meta.url), 'utf8');
-  const authNavbar = readFileSync(new URL('../src/components/Navbar.tsx', import.meta.url), 'utf8');
-  const cheerNavbar = readFileSync(new URL('../src/components/CheerMobileBottomNav.tsx', import.meta.url), 'utf8');
+  const publicNavbar = readFileSync(new URL('../src/components/layout/PublicNavbar.tsx', import.meta.url), 'utf8');
+  const authNavbar = readFileSync(new URL('../src/components/layout/Navbar.tsx', import.meta.url), 'utf8');
+  const cheerNavbar = readFileSync(new URL('../src/components/cheer/CheerMobileBottomNav.tsx', import.meta.url), 'utf8');
 
   assert.match(styles, /@media\s*\(orientation:\s*landscape\)\s*and\s*\(max-height:\s*430px\)[\s\S]{0,240}--mobile-chrome-height:\s*3\.5rem/);
   assert.match(styles, /\.mobile-chrome-label[\s\S]{0,220}clip:\s*rect\(0,\s*0,\s*0,\s*0\)/);
@@ -730,8 +730,8 @@ test('issue signatures select one representative screenshot per contiguous anoma
 test('intentional marquee and segmented control geometry declare narrow Visual QA exceptions', () => {
   const ticker = readFileSync(new URL('../src/components/landing/LandingTicker.tsx', import.meta.url), 'utf8');
   const prediction = readFileSync(new URL('../src/components/prediction/PredictionRuntime.tsx', import.meta.url), 'utf8');
-  const navbar = readFileSync(new URL('../src/components/Navbar.tsx', import.meta.url), 'utf8');
-  const cheerNav = readFileSync(new URL('../src/components/CheerMobileBottomNav.tsx', import.meta.url), 'utf8');
+  const navbar = readFileSync(new URL('../src/components/layout/Navbar.tsx', import.meta.url), 'utf8');
+  const cheerNav = readFileSync(new URL('../src/components/cheer/CheerMobileBottomNav.tsx', import.meta.url), 'utf8');
 
   assert.match(ticker, /data-testid="landing-score-ticker"[\s\S]{0,120}data-vqa-overflow="allowed"/);
   assert.doesNotMatch(ticker, /<aside[^>]+data-vqa-ignore/);
@@ -752,13 +752,13 @@ test('season heatmap cells satisfy the 24px target-and-spacing baseline', () => 
 });
 
 test('mate filter panel is not a large sticky obstruction on mobile', () => {
-  const controls = readFileSync(new URL('../src/components/MateListControlsRuntime.tsx', import.meta.url), 'utf8');
+  const controls = readFileSync(new URL('../src/components/mate/MateListControlsRuntime.tsx', import.meta.url), 'utf8');
   assert.doesNotMatch(controls, /className="sticky top-16/);
   assert.match(controls, /className="[^"]*md:sticky md:top-16/);
 });
 
 test('interaction-state controls keep mobile touch targets and tab semantics', () => {
-  const filterSheet = readFileSync(new URL('../src/components/MateFilterBottomSheet.tsx', import.meta.url), 'utf8');
+  const filterSheet = readFileSync(new URL('../src/components/mate/MateFilterBottomSheet.tsx', import.meta.url), 'utf8');
   const dialog = readFileSync(new URL('../src/components/ui/plain-dialog.tsx', import.meta.url), 'utf8');
   const chatbotPanel = readFileSync(new URL('../src/components/chatbot/ChatBotConversationPanel.tsx', import.meta.url), 'utf8');
   const chatbotTabs = readFileSync(new URL('../src/components/chatbot/ChatBotSessionStateRuntime.tsx', import.meta.url), 'utf8');
@@ -774,11 +774,11 @@ test('interaction-state controls keep mobile touch targets and tab semantics', (
 });
 
 test('first-pass visual findings keep touch targets and mobile fixed layers separated', () => {
-  const mateDetail = readFileSync(new URL('../src/components/MateDetailRuntime.tsx', import.meta.url), 'utf8');
-  const cheerBookmarks = readFileSync(new URL('../src/components/CheerBookmarks.tsx', import.meta.url), 'utf8');
-  const offseason = readFileSync(new URL('../src/components/OffSeasonList.tsx', import.meta.url), 'utf8');
+  const mateDetail = readFileSync(new URL('../src/components/mate/MateDetailRuntime.tsx', import.meta.url), 'utf8');
+  const cheerBookmarks = readFileSync(new URL('../src/components/cheer/CheerBookmarks.tsx', import.meta.url), 'utf8');
+  const offseason = readFileSync(new URL('../src/components/offseason/OffSeasonList.tsx', import.meta.url), 'utf8');
   const mateFlowUi = readFileSync(new URL('../src/utils/mateFlowUi.ts', import.meta.url), 'utf8');
-  const mateDetailContent = readFileSync(new URL('../src/components/MateDetailContentRuntime.tsx', import.meta.url), 'utf8');
+  const mateDetailContent = readFileSync(new URL('../src/components/mate/MateDetailContentRuntime.tsx', import.meta.url), 'utf8');
 
   assert.equal((mateDetail.match(/size="touch"/g) ?? []).length >= 2, true);
   assert.match(cheerBookmarks, /bottom-6 right-24[\s\S]{0,180}md:flex lg:hidden/);
@@ -790,7 +790,7 @@ test('first-pass visual findings keep touch targets and mobile fixed layers sepa
 });
 
 test('review star radios implement roving keyboard selection', () => {
-  const reviewDialog = readFileSync(new URL('../src/components/ReviewDialog.tsx', import.meta.url), 'utf8');
+  const reviewDialog = readFileSync(new URL('../src/components/common/ReviewDialog.tsx', import.meta.url), 'utf8');
 
   assert.match(reviewDialog, /role="radiogroup"/);
   assert.match(reviewDialog, /tabIndex=\{rating === num \|\| \(rating === 0 && num === 1\) \? 0 : -1\}/);

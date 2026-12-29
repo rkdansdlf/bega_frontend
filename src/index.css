@@ -415,6 +415,26 @@
       position: static;
     }
   }
+  /* 200% 글자에서는 관리 요약 카드가 화면 절반을 넘어 신청 처리·삭제 버튼을 덮으므로 붙여 두지 않는다.
+     컨테이너 쿼리의 rem은 실제 글자 크기를 따른다(320px·100% = 약 18rem, 390px·200% = 약 11rem). */
+  .mate-manage-column {
+    container: mate-manage-column / inline-size;
+  }
+  @container mate-manage-column (max-width: 15rem) {
+    .mate-dock {
+      position: static;
+    }
+  }
+  /* 같이가요 신청 하단 CTA 바도 같은 기준(320px·200% = 약 10rem)으로 풀어 준다.
+     fixed 잔디 장식이 컨테이너 기준으로 바뀌지 않도록 본문·CTA 바만 감싼다. */
+  .mate-apply-column {
+    container: mate-apply-column / inline-size;
+  }
+  @container mate-apply-column (max-width: 15rem) {
+    .mate-dock {
+      position: static;
+    }
+  }
   .mate-chat-scroll {
     max-height: 55dvh;
   }
@@ -436,6 +456,8 @@
     max-width: 100%;
     flex-shrink: 1;
     overflow-wrap: anywhere;
+    /* Korean labels wrap between words; a word wider than the button still breaks. */
+    word-break: keep-all;
     text-align: center;
     white-space: normal;
     transition-duration: 150ms;

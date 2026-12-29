@@ -371,7 +371,7 @@ export const useDiaryView = (
         setAchievementQueue((prev) => [...prev, ...(result.unlockedAchievements ?? [])]);
       }
 
-      toast.success('다이어리가 작성되었습니다!');
+      toast.success('다이어리가 작성되었습니다.');
       setIsEditMode(false);
     },
     onError: (_error, _variables, mutationContext) => {
@@ -415,7 +415,7 @@ export const useDiaryView = (
       await refreshDiaryQueries(scope);
       if (!isViewerQueryScopeCurrent(scope)) return;
 
-      toast.success('다이어리가 수정되었습니다!');
+      toast.success('다이어리가 수정되었습니다.');
       setIsEditMode(false);
     },
     onError: (error, _variables, mutationContext) => {

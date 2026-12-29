@@ -8,6 +8,15 @@ describe('Account recovery token privacy', () => {
     });
   });
 
+  // Back and forward show the same text here, so wait for the move itself. Without this the checks pass
+  // before it happens, and a move still pending when the test ends can stop the next cy.visit from loading.
+  const travel = (direction: 'back' | 'forward') => {
+    let arrived = false;
+    cy.window().then((window) => window.addEventListener('popstate', () => { arrived = true; }, { capture: true, once: true }));
+    cy.go(direction);
+    cy.wrap(null).should(() => { expect(arrived, `history ${direction} finished`).to.equal(true); });
+  };
+
   it('does not send the legacy query as a referrer when bootstrap fails', () => {
     cy.intercept({ pathname: '/api/**' }, { statusCode: 503, body: { message: 'unmocked API' } });
     cy.intercept('GET', '**/account/deletion/recovery?token=referrer-secret', (request) => {
@@ -31,7 +40,7 @@ describe('Account recovery token privacy', () => {
       statusCode: 200, body: { success: true, data: { scheduledFor: '2099-12-31T09:00:00Z' } },
     }).as('fallbackInfo');
     cy.intercept('GET', '**/theme-init.js*', { forceNetworkError: true });
-    cy.intercept('GET', '**/src/components/AccountDeletionRecovery.tsx*', (request) => {
+    cy.intercept('GET', '**/src/components/auth/AccountDeletionRecovery.tsx*', (request) => {
       moduleRequested = true;
       return gate.then(() => request.continue());
     }).as('recoveryEntry');
@@ -55,7 +64,7 @@ describe('Account recovery token privacy', () => {
     let moduleRequested = false;
     const gate = new Cypress.Promise<void>((resolve) => { releaseModule = resolve; });
     cy.intercept({ pathname: '/api/**' }, { statusCode: 503, body: { message: 'unmocked API' } });
-    cy.intercept('GET', '**/src/components/AccountDeletionRecovery.tsx*', (request) => {
+    cy.intercept('GET', '**/src/components/auth/AccountDeletionRecovery.tsx*', (request) => {
       moduleRequested = true;
       return gate.then(() => request.continue());
     }).as('recoveryModule');
@@ -163,9 +172,9 @@ describe('Account recovery token privacy', () => {
     });
     cy.wait('@historyTokenInfo');
     cy.get('[data-testid="account-recovery-submit"]').should('be.enabled');
-    cy.go('back');
+    travel('back');
     cy.get('[data-testid="account-recovery-status-panel"]').should('contain.text', '이메일의 링크를 다시 열어 주세요');
-    cy.go('forward');
+    travel('forward');
     cy.get('[data-testid="account-recovery-status-panel"]').should('contain.text', '이메일의 링크를 다시 열어 주세요');
   });
 
@@ -183,9 +192,9 @@ describe('Account recovery token privacy', () => {
     });
     cy.wait('@fallbackHistoryInfo').its('request.body').should('deep.equal', { token: 'fallback-history' });
     cy.get('[data-testid="account-recovery-submit"]').should('be.enabled');
-    cy.go('back');
+    travel('back');
     cy.get('[data-testid="account-recovery-status-panel"]').should('contain.text', '이메일의 링크를 다시 열어 주세요');
-    cy.go('forward');
+    travel('forward');
     cy.get('[data-testid="account-recovery-status-panel"]').should('contain.text', '이메일의 링크를 다시 열어 주세요');
   });
 

@@ -9,11 +9,11 @@ const auditSource = fs.readFileSync(
   'utf8',
 );
 const daejeonSeatMapSvgSource = fs.readFileSync(
-  path.join(projectRoot, 'src/components/daejeon/DaejeonSeatMapSvg.tsx'),
+  path.join(projectRoot, 'src/components/stadiums/daejeon/DaejeonSeatMapSvg.tsx'),
   'utf8',
 );
 const daejeonSeatMapSource = fs.readFileSync(
-  path.join(projectRoot, 'src/components/daejeon/DaejeonSeatMap.tsx'),
+  path.join(projectRoot, 'src/components/stadiums/daejeon/DaejeonSeatMap.tsx'),
   'utf8',
 );
 

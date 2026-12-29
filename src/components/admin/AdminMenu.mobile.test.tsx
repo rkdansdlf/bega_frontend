@@ -12,7 +12,7 @@ registerHooks({ load(url, context, next) {
   if (url.endsWith('.css')) return { format: 'module', shortCircuit: true, source: 'export default {};' };
   return next(url, context);
 } });
-const { default: Runtime } = await import('../AdminPageRuntimeContent');
+const { default: Runtime } = await import('./AdminPageRuntimeContent');
 
 test('admin menu bounds mobile columns, keeps wide-screen labels on one line, and keeps tab semantics', () => {
   const html = renderToStaticMarkup(createElement<NonNullable<Parameters<typeof Runtime>[0]>>(Runtime, { dataRuntimeOverride: createElement('p', null, '합성 패널') }));

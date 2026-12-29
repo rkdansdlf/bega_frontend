@@ -1,7 +1,7 @@
 // hooks/useLoginForm.ts
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { validateLoginField, validateLoginForm } from '../utils/validation';
+import { validateLoginField, validateLoginForm } from '../utils/loginValidation';
 import { LoginFormData } from '../types/auth';
 import { resolveLoginCompletionPath } from '../utils/authFlow';
 import { getLoginQueryErrorMessage } from '../utils/loginError';

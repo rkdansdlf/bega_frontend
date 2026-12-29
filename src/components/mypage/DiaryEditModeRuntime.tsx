@@ -191,7 +191,7 @@ export default function DiaryEditModeRuntime({
 
       await handlePhotoUpload(files, 'TICKET_SCAN');
 
-      toast.success('티켓 분석 완료!', {
+      toast.success('티켓 정보를 불러왔습니다.', {
         description: `경기장: ${ticketInfo.stadium || '미확인'} / 날짜: ${ticketInfo.date || '미확인'} / 좌석: ${ticketInfo.section || ''} ${ticketInfo.row || ''} ${ticketInfo.seat || ''}`,
       });
     } catch (error) {
@@ -267,9 +267,9 @@ export default function DiaryEditModeRuntime({
           <button
             type="button"
             onClick={() => updateForm({ type: 'attended' })}
-            className={`flex-1 rounded-lg transition-all ${
+            className={`flex-1 rounded-lg transition-colors ${
               diaryForm.type === 'attended'
-                ? 'scale-105 shadow-md'
+                ? ''
                 : 'bg-muted'
             }`}
             style={
@@ -292,9 +292,9 @@ export default function DiaryEditModeRuntime({
           <button
             type="button"
             onClick={() => updateForm({ type: 'scheduled' })}
-            className={`flex-1 rounded-lg transition-all ${
+            className={`flex-1 rounded-lg transition-colors ${
               diaryForm.type === 'scheduled'
-                ? 'scale-105 shadow-md'
+                ? ''
                 : 'bg-muted'
             }`}
             style={
@@ -328,9 +328,9 @@ export default function DiaryEditModeRuntime({
                 type="button"
                 onFocus={keepFocusedEmojiVisible}
                 onClick={() => updateForm({ emoji: item.emoji, emojiName: item.name })}
-                className={`flex min-w-[80px] flex-col items-center gap-2 rounded-xl px-3 py-2 transition-all ${
+                className={`flex min-w-[80px] flex-col items-center gap-2 rounded-xl px-3 py-2 transition-colors ${
                   diaryForm.emojiName === item.name
-                    ? 'scale-110 bg-card shadow-md'
+                    ? 'bg-card'
                     : 'bg-muted hover:bg-muted/80'
                 }`}
               >
@@ -451,34 +451,34 @@ export default function DiaryEditModeRuntime({
               티켓 인증 + 승인 시야뷰 = 리워드 대상
             </span>
           </div>
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3">
             <input
               type="text"
               placeholder="구역 (예: 1루 레드석)"
               value={diaryForm.section || ''}
               onChange={(event) => updateForm({ section: event.target.value })}
-              className="rounded-lg border border-border bg-card p-2 text-body text-foreground"
+              className="w-full min-w-0 rounded-lg border border-border bg-card p-2 text-body text-foreground"
             />
             <input
               type="text"
               placeholder="블록 (예: 101블록)"
               value={diaryForm.block || ''}
               onChange={(event) => updateForm({ block: event.target.value })}
-              className="rounded-lg border border-border bg-card p-2 text-body text-foreground"
+              className="w-full min-w-0 rounded-lg border border-border bg-card p-2 text-body text-foreground"
             />
             <input
               type="text"
               placeholder="열 (예: 5열)"
               value={diaryForm.seatRow || ''}
               onChange={(event) => updateForm({ seatRow: event.target.value })}
-              className="rounded-lg border border-border bg-card p-2 text-body text-foreground"
+              className="w-full min-w-0 rounded-lg border border-border bg-card p-2 text-body text-foreground"
             />
             <input
               type="text"
               placeholder="번 (예: 13번)"
               value={diaryForm.seatNumber || ''}
               onChange={(event) => updateForm({ seatNumber: event.target.value })}
-              className="rounded-lg border border-border bg-card p-2 text-body text-foreground"
+              className="w-full min-w-0 rounded-lg border border-border bg-card p-2 text-body text-foreground"
             />
           </div>
         </div>
@@ -497,9 +497,7 @@ export default function DiaryEditModeRuntime({
                 key={value}
                 type="button"
                 onClick={() => updateForm({ winningName: value })}
-                className={`flex-1 transform rounded-xl border-2 px-4 py-4 transition-all ${
-                  isSelected ? 'scale-105 shadow-lg' : 'hover:scale-105'
-                }`}
+                className="flex-1 rounded-xl border-2 px-4 py-4 transition-colors"
                 style={
                   isSelected
                     ? {

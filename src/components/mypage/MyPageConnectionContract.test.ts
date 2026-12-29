@@ -68,7 +68,7 @@ test('마이페이지 계정 설정은 auth providers 백엔드 흐름으로 연
 });
 
 test('/mypage/:handle은 공개 프로필 전용 /profile/:handle로만 리다이렉트된다', () => {
-  const appRoutesSource = readSource('src/components/AppRoutes.tsx');
+  const appRoutesSource = readSource('src/pages/AppRoutes.tsx');
   const profilePublicApiSource = readSource('src/api/profilePublic.ts');
   const userControllerSource = readBackendSource('BEGA_PROJECT/src/main/java/com/example/auth/controller/UserController.java');
 

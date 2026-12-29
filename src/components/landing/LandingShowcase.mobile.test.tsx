@@ -80,7 +80,7 @@ test('landing ticker visibly labels its scores as sample data', () => {
 });
 
 test('reduced-motion visitors do not get a ticker pause control for disabled animation', () => {
-  const stylesheet = readFileSync(new URL('../Landing.css', import.meta.url), 'utf8');
+  const stylesheet = readFileSync(new URL('./Landing.css', import.meta.url), 'utf8');
 
   assert.match(
     stylesheet,

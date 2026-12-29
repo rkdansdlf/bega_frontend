@@ -103,19 +103,19 @@ export function ProfileAvatar({
     return source[0]?.toUpperCase() || '?';
   })();
 
+  // 흰 글자와 4.5:1 이상 대비가 나는 단색만 쓴다.
   const fallbackClassByName = (() => {
     const source = (fallbackName || alt || '').trim();
     const index = source ? source.charCodeAt(0) : 0;
     const palette = [
-      'from-blue-500 to-indigo-600',
-      'from-emerald-500 to-green-600',
-      'from-fuchsia-500 to-pink-600',
-      'from-orange-500 to-amber-600',
-      'from-cyan-500 to-blue-600',
-      'from-violet-500 to-purple-600',
+      'bg-blue-700',
+      'bg-emerald-700',
+      'bg-fuchsia-700',
+      'bg-orange-700',
+      'bg-cyan-700',
+      'bg-violet-700',
     ];
-    const color = palette[Math.abs(index) % palette.length];
-    return `bg-gradient-to-br ${color}`;
+    return palette[Math.abs(index) % palette.length];
   })();
 
   const requestedWidth = width ?? height;

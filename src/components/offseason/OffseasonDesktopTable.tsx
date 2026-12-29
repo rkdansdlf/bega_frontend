@@ -1,6 +1,6 @@
-import { ArrowUpDownIcon, SparklesIcon } from '../icons/OffseasonIcons';
+import { ArrowUpDownIcon } from '../icons/OffseasonIcons';
 import { getTeamKoreanName } from '../../utils/teamNames';
-import TeamLogo from '../TeamLogo';
+import TeamLogo from '../common/TeamLogo';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import { OffseasonMovement, SORT_OPTIONS, SortOrder } from './offseasonListTypes';
 import { OffseasonPill, OffseasonSectionPill } from './offseasonUi';
@@ -25,16 +25,15 @@ export function OffseasonDesktopTable({
         <div className="space-y-4 px-4 pb-4 pt-2 md:px-5 md:pb-5" data-testid="offseason-desktop-table">
             <div className="flex min-w-0 items-center justify-between gap-3 rounded-28 border border-zinc-200/80 bg-white px-5 py-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
                 <div className="min-w-0 space-y-1">
-                    <p className="text-15 font-black uppercase tracking-[0.2em] text-zinc-400">Desktop Table View</p>
                     <p className="text-15 font-semibold text-zinc-600 dark:text-white">
-                        헤드라인 {headlineCount}건, 금액 표기 {amountVisibleCount}건 포함
+                        주요 이적 {headlineCount}건, 금액 표기 {amountVisibleCount}건 포함
                     </p>
                 </div>
                 <div className="flex min-w-0 flex-wrap items-center justify-end gap-2">
-                    <OffseasonPill className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-caption font-bold text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200">
+                    <OffseasonPill className="text-caption font-semibold tabular-nums text-muted-foreground">
                         정렬: {activeSortLabel}
                     </OffseasonPill>
-                    <OffseasonPill className="rounded-full border border-zinc-200 bg-white px-3 py-1 text-caption font-semibold text-zinc-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white">
+                    <OffseasonPill className="text-caption font-semibold tabular-nums text-muted-foreground">
                         총 {movements.length}행
                     </OffseasonPill>
                 </div>
@@ -47,67 +46,49 @@ export function OffseasonDesktopTable({
                             <button
                                 type="button"
                                 onClick={() => onSortChange('latest')}
-                                className={`flex h-14 w-full items-center justify-between rounded-2xl border px-4 text-left transition-colors ${sortOrder === 'latest'
-                                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200'
+                                className={`flex h-11 w-full items-center justify-between rounded-2xl border px-4 text-left transition-colors ${sortOrder === 'latest'
+                                    ? 'border-zinc-900 bg-white text-zinc-900 dark:border-zinc-300 dark:bg-zinc-900 dark:text-white'
                                     : 'border-zinc-200 bg-white text-zinc-500 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:hover:text-zinc-100'
                                     }`}
                                 aria-pressed={sortOrder === 'latest'}
                                 data-testid="offseason-table-sort-latest"
                             >
-                                <span className="space-y-1">
-                                    <span className="block text-caption font-black uppercase tracking-[0.2em]">Date</span>
-                                    <span className="block text-15 font-bold">날짜</span>
-                                </span>
+                                <span className="text-15 font-bold">날짜</span>
                                 <ArrowUpDownIcon className={`h-4 w-4 ${sortOrder === 'latest' ? 'opacity-100' : 'opacity-40'}`} />
                             </button>
                         </TableHead>
                         <TableHead className="h-auto w-[130px] px-2 py-0">
-                            <div className="flex h-14 items-center rounded-2xl border border-zinc-200 bg-white px-4 text-left dark:border-zinc-800 dark:bg-zinc-900">
-                                <span className="space-y-1">
-                                    <span className="block text-caption font-black uppercase tracking-[0.2em] text-zinc-400">Section</span>
-                                    <span className="block text-15 font-bold text-zinc-700 dark:text-white">구분</span>
-                                </span>
+                            <div className="flex h-11 items-center rounded-2xl border border-zinc-200 bg-white px-4 text-left dark:border-zinc-800 dark:bg-zinc-900">
+                                <span className="text-15 font-bold text-zinc-700 dark:text-white">구분</span>
                             </div>
                         </TableHead>
                         <TableHead className="h-auto w-[220px] px-2 py-0">
-                            <div className="flex h-14 items-center rounded-2xl border border-zinc-200 bg-white px-4 text-left dark:border-zinc-800 dark:bg-zinc-900">
-                                <span className="space-y-1">
-                                    <span className="block text-caption font-black uppercase tracking-[0.2em] text-zinc-400">Club</span>
-                                    <span className="block text-15 font-bold text-zinc-700 dark:text-white">팀</span>
-                                </span>
+                            <div className="flex h-11 items-center rounded-2xl border border-zinc-200 bg-white px-4 text-left dark:border-zinc-800 dark:bg-zinc-900">
+                                <span className="text-15 font-bold text-zinc-700 dark:text-white">팀</span>
                             </div>
                         </TableHead>
                         <TableHead className="h-auto w-[220px] px-2 py-0">
-                            <div className="flex h-14 items-center rounded-2xl border border-zinc-200 bg-white px-4 text-left dark:border-zinc-800 dark:bg-zinc-900">
-                                <span className="space-y-1">
-                                    <span className="block text-caption font-black uppercase tracking-[0.2em] text-zinc-400">Player</span>
-                                    <span className="block text-15 font-bold text-zinc-700 dark:text-white">선수</span>
-                                </span>
+                            <div className="flex h-11 items-center rounded-2xl border border-zinc-200 bg-white px-4 text-left dark:border-zinc-800 dark:bg-zinc-900">
+                                <span className="text-15 font-bold text-zinc-700 dark:text-white">선수</span>
                             </div>
                         </TableHead>
                         <TableHead className="h-auto min-w-[340px] px-2 py-0">
-                            <div className="flex h-14 items-center rounded-2xl border border-zinc-200 bg-white px-4 text-left dark:border-zinc-800 dark:bg-zinc-900">
-                                <span className="space-y-1">
-                                    <span className="block text-caption font-black uppercase tracking-[0.2em] text-zinc-400">Details</span>
-                                    <span className="block text-15 font-bold text-zinc-700 dark:text-white">계약 내용</span>
-                                </span>
+                            <div className="flex h-11 items-center rounded-2xl border border-zinc-200 bg-white px-4 text-left dark:border-zinc-800 dark:bg-zinc-900">
+                                <span className="text-15 font-bold text-zinc-700 dark:text-white">계약 내용</span>
                             </div>
                         </TableHead>
                         <TableHead className="h-auto w-[170px] px-2 py-0">
                             <button
                                 type="button"
                                 onClick={() => onSortChange('amount')}
-                                className={`ml-auto flex h-14 w-full items-center justify-between rounded-2xl border px-4 text-right transition-colors ${sortOrder === 'amount'
-                                    ? 'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/30 dark:text-emerald-200'
+                                className={`ml-auto flex h-11 w-full items-center justify-between rounded-2xl border px-4 text-right transition-colors ${sortOrder === 'amount'
+                                    ? 'border-zinc-900 bg-white text-zinc-900 dark:border-zinc-300 dark:bg-zinc-900 dark:text-white'
                                     : 'border-zinc-200 bg-white text-zinc-500 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:hover:text-zinc-100'
                                     }`}
                                 aria-pressed={sortOrder === 'amount'}
                                 data-testid="offseason-table-sort-amount"
                             >
-                                <span className="space-y-1 text-right">
-                                    <span className="block text-caption font-black uppercase tracking-[0.2em]">Amount</span>
-                                    <span className="block text-15 font-bold">금액</span>
-                                </span>
+                                <span className="text-15 font-bold">금액</span>
                                 <ArrowUpDownIcon className={`h-4 w-4 ${sortOrder === 'amount' ? 'opacity-100' : 'opacity-40'}`} />
                             </button>
                         </TableHead>
@@ -136,80 +117,71 @@ export function OffseasonDesktopTable({
                                 }}
                             >
                                 <TableCell className={`rounded-l-26 border-y border-l px-5 py-4 align-top ${item.isBigEvent
-                                    ? 'border-emerald-200 bg-emerald-50/75 dark:border-emerald-900/50 dark:bg-emerald-950/20'
+                                    ? 'border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900'
                                     : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/90'
                                     }`}>
                                     <div className="relative pl-4">
-                                        <span className={`absolute left-0 top-0 h-full w-1 rounded-full ${item.isBigEvent ? 'bg-yellow-400' : 'bg-zinc-200 dark:bg-zinc-700'}`} />
+                                        <span className={`absolute left-0 top-0 h-full w-1 rounded-full ${item.isBigEvent ? 'bg-primary' : 'bg-zinc-200 dark:bg-zinc-700'}`} />
                                         <div className="space-y-2">
-                                            <p className="text-caption font-black uppercase tracking-[0.2em] text-zinc-400">
-                                                {item.isBigEvent ? 'Headline' : 'Update'}
-                                            </p>
                                             <p className="text-15 font-black tabular-nums tracking-tight text-zinc-900 dark:text-white">
                                                 {formatDateLabel(item.date)}
                                             </p>
-                                            <p className="text-caption font-semibold text-zinc-400 dark:text-white">ID #{item.id}</p>
                                         </div>
                                     </div>
                                 </TableCell>
                                 <TableCell className={`border-y px-3 py-4 align-top ${item.isBigEvent
-                                    ? 'border-emerald-200 bg-emerald-50/75 dark:border-emerald-900/50 dark:bg-emerald-950/20'
+                                    ? 'border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900'
                                     : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/90'
                                     }`}>
-                                    <OffseasonSectionPill section={item.section} />
+                                    {/* The table scrolls sideways, so keep the label whole: [overflow-wrap:anywhere] made its
+                                        minimum width one letter, and at 200% text "TRADE" stacked a letter per line. */}
+                                    <OffseasonSectionPill section={item.section} className="![overflow-wrap:normal]" />
                                 </TableCell>
                                 <TableCell className={`border-y px-3 py-4 align-top ${item.isBigEvent
-                                    ? 'border-emerald-200 bg-emerald-50/75 dark:border-emerald-900/50 dark:bg-emerald-950/20'
+                                    ? 'border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900'
                                     : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/90'
                                     }`}>
                                     <div className="flex items-center gap-3">
-                                        <div className="rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm transition-transform group-hover:-translate-y-0.5 dark:border-zinc-700 dark:bg-zinc-800">
+                                        <div className="rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm dark:border-zinc-700 dark:bg-zinc-800">
                                             <TeamLogo team={teamName} size={28} />
                                         </div>
                                         <div className="space-y-0.5">
                                             <p className="break-words text-15 font-extrabold tracking-tight text-zinc-800 [overflow-wrap:anywhere] dark:text-white">{teamName}</p>
-                                            <p className="break-words text-caption font-semibold uppercase tracking-wide text-zinc-400 [overflow-wrap:anywhere] dark:text-white">{item.team}</p>
+                                            <p className="break-words text-caption font-semibold text-zinc-400 [overflow-wrap:anywhere] dark:text-white">{item.team}</p>
                                         </div>
                                     </div>
                                 </TableCell>
                                 <TableCell className={`border-y px-3 py-4 align-top ${item.isBigEvent
-                                    ? 'border-emerald-200 bg-emerald-50/75 dark:border-emerald-900/50 dark:bg-emerald-950/20'
+                                    ? 'border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900'
                                     : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/90'
                                     }`}>
                                     <div className="space-y-2">
                                         <div className="flex items-center gap-2">
                                             <span className="break-words text-base font-black tracking-tight text-zinc-900 [overflow-wrap:anywhere] dark:text-white">{item.player}</span>
-                                            {item.isBigEvent && (
-                                                <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-yellow-400/90 text-[#173b34] shadow-sm">
-                                                    <SparklesIcon className="h-3.5 w-3.5" />
-                                                </span>
-                                            )}
                                         </div>
                                         {item.isBigEvent && (
-                                                <OffseasonPill className="rounded-full border border-yellow-200 bg-yellow-100 px-2 py-0.5 text-caption font-black text-yellow-800 dark:border-yellow-900/60 dark:bg-yellow-950/40 dark:text-yellow-200">
-                                                    헤드라인 이동
+                                                <OffseasonPill className="shrink-0 border border-foreground/25 px-1.5 py-0.5 text-caption font-bold text-foreground">
+                                                    주요 이적
                                                 </OffseasonPill>
                                             )}
                                     </div>
                                 </TableCell>
                                 <TableCell className={`border-y px-3 py-4 align-top text-15 font-semibold leading-relaxed ${item.isBigEvent
-                                    ? 'border-emerald-200 bg-emerald-50/75 text-zinc-700 dark:border-emerald-900/50 dark:bg-emerald-950/20 dark:text-white'
+                                    ? 'border-zinc-300 bg-white text-zinc-700 dark:border-zinc-600 dark:bg-zinc-900 dark:text-white'
                                     : 'border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950/90 dark:text-white'
                                     }`}>
                                     <div className="space-y-2">
-                                        <p className="text-15 font-black uppercase tracking-[0.18em] text-zinc-400">Summary</p>
                                         <div className="line-clamp-2 break-words [overflow-wrap:anywhere]">{formatRemarks(summary)}</div>
                                     </div>
                                 </TableCell>
                                 <TableCell className={`rounded-r-26 border-y border-r px-5 py-4 align-top text-right ${item.isBigEvent
-                                    ? 'border-emerald-200 bg-emerald-50/75 dark:border-emerald-900/50 dark:bg-emerald-950/20'
+                                    ? 'border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900'
                                     : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/90'
                                     }`}>
                                     <div className="space-y-2">
-                                        <p className="text-caption font-black uppercase tracking-[0.18em] text-zinc-400">Deal Value</p>
-                                        <div className={`inline-flex rounded-2xl px-3 py-2 text-15 font-black tracking-tight ${amountLabel
-                                            ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-200'
-                                            : 'bg-zinc-100 text-zinc-500 dark:bg-zinc-800 dark:text-white'
+                                        <div className={`text-15 font-black tabular-nums tracking-tight ${amountLabel
+                                            ? 'text-foreground'
+                                            : 'text-muted-foreground'
                                             }`}>
                                             {amountLabel || '비공개'}
                                         </div>

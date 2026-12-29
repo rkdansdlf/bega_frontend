@@ -29,9 +29,11 @@ const visibleDirectChildren = ($capsule: JQuery<HTMLElement>) => (
 );
 
 const assertNavbarCapsuleContainsChrome = (label: string) => {
+  // Retry: the capsule animates its layout (240ms) after a viewport or root font change, and the
+  // logged-in controls compact asynchronously (ResizeObserver) when the nav segment needs the space.
   cy.get('[data-testid="navbar-capsule"]')
     .should('be.visible')
-    .then(($capsule) => {
+    .should(($capsule) => {
       const capsuleRect = $capsule[0].getBoundingClientRect();
       const overflowLabels = visibleDirectChildren($capsule)
         .filter((element) => {

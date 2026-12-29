@@ -1,6 +1,6 @@
 import { lazy, startTransition, Suspense, useState } from 'react';
 
-import ViewportDeferred from '../ViewportDeferred';
+import ViewportDeferred from '../common/ViewportDeferred';
 import { Card } from '../ui/card';
 import {
     OffseasonEmptyState,
@@ -123,11 +123,11 @@ export function OffseasonListContentRuntime({
                     <div className="min-w-0">
                         <h2 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white">이적 타임라인</h2>
                         <p className="mt-1 text-15 font-semibold text-zinc-500 dark:text-white">
-                            {isMobile ? '모바일 카드 보기' : '데스크톱 테이블 보기'}로 현재 필터 결과를 확인하세요.
+                            선택한 조건에 맞는 이적 소식입니다.
                         </p>
                     </div>
                     {!isMobile && (
-                            <span className="max-w-full break-words rounded-full border border-zinc-200 bg-white px-3 py-1.5 text-caption font-semibold text-zinc-500 [overflow-wrap:anywhere] dark:border-zinc-800 dark:bg-zinc-900 dark:text-white">
+                            <span className="max-w-full break-words text-caption font-semibold text-muted-foreground [overflow-wrap:anywhere]">
                             {sortOrder === 'headline'
                                 ? '주요 소식 우선 정렬'
                                 : SORT_OPTIONS.find((option) => option.value === sortOrder)?.label}
@@ -153,11 +153,11 @@ export function OffseasonListContentRuntime({
                                     현재 조건에 맞는 이적 {filteredList.length}건
                                 </p>
                                 <p className="break-words text-caption font-semibold text-zinc-500 [overflow-wrap:anywhere] dark:text-white">
-                                    선수, 팀, 계약 내용을 같은 구조로 보여주도록 목록을 정리했습니다.
+                                    선수를 누르면 계약 내용과 출처를 볼 수 있습니다.
                                 </p>
                             </div>
                             {bigOnly && (
-                                <OffseasonPill className="rounded-full border border-yellow-200 bg-yellow-100 px-3 py-1 text-caption font-bold text-yellow-800 dark:border-yellow-900/60 dark:bg-yellow-950/40 dark:text-yellow-200">
+                                <OffseasonPill className="shrink-0 border border-foreground/25 px-1.5 py-0.5 text-caption font-bold text-foreground">
                                     주요 소식 필터 적용
                                 </OffseasonPill>
                             )}

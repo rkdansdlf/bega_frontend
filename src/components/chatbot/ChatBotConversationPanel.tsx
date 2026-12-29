@@ -1,6 +1,6 @@
 import { memo, type FormEvent, type KeyboardEvent, type MouseEvent, type RefObject } from 'react';
 
-import DeferredMarkdown from '../DeferredMarkdown';
+import DeferredMarkdown from '../common/DeferredMarkdown';
 import {
   ChatBotConversationBrainCircuitIcon as ChatBotBrainCircuitIcon,
   ChatBotConversationCheckIcon as ChatBotCheckIcon,
@@ -11,9 +11,11 @@ import {
   ChatBotConversationSpinnerIcon as ChatBotSpinnerIcon,
   ChatBotConversationSquareIcon as ChatBotSquareIcon,
   ChatBotConversationStarIcon as ChatBotStarIcon,
+  ChatBotConversationThumbsDownIcon as ChatBotThumbsDownIcon,
+  ChatBotConversationThumbsUpIcon as ChatBotThumbsUpIcon,
   ChatBotConversationZapIcon as ChatBotZapIcon,
 } from './ChatBotConversationIcons';
-import type { ChatQueueStatus, Message } from '../../types/chatbot';
+import type { ChatFeedbackRating, ChatQueueStatus, Message } from '../../types/chatbot';
 
 type RateLimitCopy = {
   main: string;
@@ -45,6 +47,11 @@ const TOOL_NAME_KO: Record<string, string | null> = {
   get_current_datetime: null,
 };
 
+const FEEDBACK_OPTIONS = [
+  { rating: 'UP', label: '도움이 됐어요', Icon: ChatBotThumbsUpIcon },
+  { rating: 'DOWN', label: '도움이 안 됐어요', Icon: ChatBotThumbsDownIcon },
+] as const;
+
 const formatToolParams = (params: Record<string, unknown>): string => {
   const parts: string[] = [];
   if (params.player_name) parts.push(String(params.player_name));
@@ -68,6 +75,7 @@ type ConversationMessageProps = {
   onCopyMessage: (text: string, index: number) => void;
   onToggleToolCalls: (index: number) => void;
   onFavoriteToggle: (message: Message, event: MouseEvent<HTMLButtonElement>) => void;
+  onRateMessage?: (message: Message, rating: ChatFeedbackRating) => void;
 };
 
 const ChatConversationMessage = memo(function ChatConversationMessage({
@@ -78,6 +86,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
   onCopyMessage,
   onToggleToolCalls,
   onFavoriteToggle,
+  onRateMessage,
 }: ConversationMessageProps) {
   if (message.sender === 'bot' && !message.text) return null;
 
@@ -95,7 +104,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
         <div className="group relative max-w-[85%]">
           <div
             className={`
-              rounded-2xl border py-2.5 px-4
+              rounded-2xl border py-2.5 px-[min(1rem,5vw)]
               ${
                 isStreamError
                   ? 'border-red-200 bg-red-50 text-red-700 dark:border-red-700/40 dark:bg-red-900/20 dark:text-red-300'
@@ -116,18 +125,18 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
             />
             <div className="mt-1 flex flex-wrap items-center gap-1.5">
               {isCancelled && (
-                <span className="inline-flex items-center gap-0.5 rounded-full border border-amber-200 bg-amber-100 px-1.5 py-0.5 text-15 font-semibold text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-200">
+                <span className="inline-flex items-center gap-0.5 rounded-md border border-border bg-card px-1.5 py-0.5 text-15 font-semibold text-amber-700 dark:text-amber-200">
                   응답 취소됨
                 </span>
               )}
               {message.cached && (
-                <span className="inline-flex items-center gap-0.5 rounded-full border border-amber-200 bg-amber-50 px-1.5 py-0.5 text-15 font-semibold text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/10 dark:text-amber-400">
+                <span className="inline-flex items-center gap-0.5 rounded-md border border-border bg-card px-1.5 py-0.5 text-15 font-semibold text-foreground">
                   <ChatBotZapIcon className="h-3 w-3" />
                   빠른 응답
                 </span>
               )}
               {message.favorite && (
-                <span className="inline-flex items-center gap-0.5 rounded-full border border-emerald-200 bg-emerald-50 px-1.5 py-0.5 text-15 font-semibold text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-200">
+                <span className="inline-flex items-center gap-0.5 rounded-md border border-border bg-card px-1.5 py-0.5 text-15 font-semibold text-foreground">
                   <ChatBotStarIcon className="h-3 w-3 fill-current" />
                   즐겨찾기
                 </span>
@@ -142,8 +151,8 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
           </div>
           {message.strategy === 'llm_knowledge_db_unavailable' && (
             <div className="mt-1.5 rounded-xl border border-orange-200 bg-orange-50 px-3 py-2 text-body text-orange-700 dark:border-orange-700/40 dark:bg-orange-900/20 dark:text-orange-300">
-              현재 통계 DB에 일시적으로 접근할 수 없어 일반 지식 기반으로 답변드렸습니다.
-              수치는 부정확할 수 있습니다.
+              지금은 야구 기록을 조회할 수 없어 AI가 아는 내용으로 답했습니다.
+              수치가 정확하지 않을 수 있습니다.
             </div>
           )}
           {!isStreamError && !isCancelled && (() => {
@@ -194,6 +203,32 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
               </div>
             );
           })()}
+          {onRateMessage && isFavoritable && !isStreamError && (
+            <div className="mt-1.5 flex items-center gap-1" role="group" aria-label="답변 평가">
+              {FEEDBACK_OPTIONS.map(({ rating, label, Icon }) => {
+                const selected = message.feedbackRating === rating;
+                return (
+                  <button
+                    key={rating}
+                    type="button"
+                    onClick={() => onRateMessage(message, rating)}
+                    disabled={Boolean(message.feedbackRating)}
+                    data-testid={`chatbot-message-feedback-${rating.toLowerCase()}`}
+                    className={`flex min-h-11 min-w-11 items-center justify-center rounded-full border p-1 focus:outline-none focus:ring-2 focus:ring-primary/50 sm:min-h-10 sm:min-w-10 ${
+                      selected
+                        ? 'border-primary bg-primary text-white'
+                        : 'border-gray-200 bg-white text-gray-500 hover:text-gray-700 disabled:opacity-40 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                    }`}
+                    aria-pressed={selected}
+                    aria-label={label}
+                    title={label}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                  </button>
+                );
+              })}
+            </div>
+          )}
           {!isStreamError && (
             <div className="mt-1.5 flex items-center justify-end gap-1 opacity-100 transition-opacity duration-150 sm:absolute sm:-right-2 sm:-top-2 sm:mt-0 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
               {isFavoritable && (
@@ -273,6 +308,7 @@ interface ChatBotConversationPanelProps {
   onCopyMessage: (text: string, index: number) => void;
   onToggleToolCalls: (index: number) => void;
   onFavoriteToggle: (message: Message, event: MouseEvent<HTMLButtonElement>) => void;
+  onRateMessage?: (message: Message, rating: ChatFeedbackRating) => void;
   onCancelStream: () => void;
   onRetrySend: () => void;
   onRestorePendingMessage: () => void;
@@ -304,6 +340,7 @@ export default function ChatBotConversationPanel({
   onCopyMessage,
   onToggleToolCalls,
   onFavoriteToggle,
+  onRateMessage,
   onCancelStream,
   onRetrySend,
   onRestorePendingMessage,
@@ -316,7 +353,7 @@ export default function ChatBotConversationPanel({
         aria-live="polite"
         aria-label="대화 내용"
         role="log"
-        className="scrollbar-hide flex flex-1 flex-col gap-3 overflow-y-auto p-4"
+        className="scrollbar-hide flex flex-1 flex-col gap-3 overflow-y-auto p-[min(1rem,5vw)]"
       >
         {isLoadingMessages ? (
           <div className="flex h-full items-center justify-center text-body text-muted-foreground">
@@ -335,6 +372,7 @@ export default function ChatBotConversationPanel({
                 onCopyMessage={onCopyMessage}
                 onToggleToolCalls={onToggleToolCalls}
                 onFavoriteToggle={onFavoriteToggle}
+                onRateMessage={onRateMessage}
               />
             ))}
             {isTyping && (

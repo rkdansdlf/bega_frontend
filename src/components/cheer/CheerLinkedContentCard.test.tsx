@@ -149,7 +149,7 @@ test('surfaces manual baseball data requirements as an operator-only no-link sta
   });
 
   assert.match(html, /MANUAL_BASEBALL_DATA_REQUIRED/);
-  assert.match(html, /운영자 제공 내부 야구 데이터가 필요합니다/);
+  assert.match(html, /운영자가 제공하는 야구 데이터가 필요합니다/);
   assert.doesNotMatch(html, /연결된 원본 정보가 삭제되었거나 현재 제공되지 않습니다/);
   assert.doesNotMatch(html, /href=/);
 });
