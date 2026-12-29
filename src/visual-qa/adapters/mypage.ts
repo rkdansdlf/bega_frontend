@@ -2377,6 +2377,54 @@ export const mypageStateAdapters: Record<string, ComponentStateAdapter> = {
       theme,
     };
   },
+  'mypage.diary-season-report-card': (context) => {
+    const data = requireStateValueFromMap(context, 'data', {
+      empty: 'empty',
+      single: 'single',
+      'long-korean': 'long-korean',
+    });
+    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+      dark: 'dark',
+      light: 'light',
+    });
+    const isEmpty = data === 'empty';
+    const isLongKorean = data === 'long-korean';
+
+    return {
+      props: {
+        initialReport: {
+          seasonYear: 2026,
+          personaTitle: isEmpty ? '시즌 첫 직관 대기 중' : '직관 불패 승리 요정',
+          personaTagline: isLongKorean
+            ? '좁은 화면에서도 가로 넘침 없이 자연스럽게 줄바꿈되어야 하는 아주 긴 시즌 직관 소개 문구입니다.'
+            : '올해 직관 기록을 요약했어요.',
+          totalCount: isEmpty ? 0 : 6,
+          totalWins: isEmpty ? 0 : 5,
+          totalLosses: isEmpty ? 0 : 1,
+          totalDraws: 0,
+          winRate: isEmpty ? 0 : 83.3,
+          yearlyCount: isEmpty ? 0 : 6,
+          yearlyWins: isEmpty ? 0 : 5,
+          yearlyWinRate: isEmpty ? 0 : 83.3,
+          longestWinStreak: isEmpty ? 0 : 4,
+          currentWinStreak: isEmpty ? 0 : 3,
+          mostVisitedStadium: isEmpty
+            ? null
+            : isLongKorean ? '이름이 아주 길어서 한 줄에 다 들어가지 않는 야구장' : '잠실 야구장',
+          mostVisitedCount: isEmpty ? 0 : 4,
+          bestOpponent: null,
+          luckyDay: null,
+          happiestMonth: null,
+          highlights: isEmpty ? [] : ['최장 직관 4연승 달성', '승률이 가장 높은 요일: 토요일'],
+          earnedBadges: [],
+          shareSummaryText: '[BEGA 2026 직관 리포트]',
+        },
+      },
+      captureSelector: '[data-testid="diary-season-report-card"]',
+      surfaceClassName: 'block min-h-0 w-full max-w-3xl overflow-visible bg-background p-2 shadow-none',
+      theme,
+    };
+  },
   'mypage.badge-showcase': (context) => {
     if (context.componentId !== 'src/components/mypage/BadgeShowcase.tsx#BadgeShowcase') {
       throw new Error('mypage.badge-showcase only supports BadgeShowcase');

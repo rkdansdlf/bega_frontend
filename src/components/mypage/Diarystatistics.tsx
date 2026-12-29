@@ -11,6 +11,7 @@ import type {
   OpponentStats,
 } from '../../types/diary';
 import BadgeShowcase from './BadgeShowcase';
+import DiarySeasonReportCard from './DiarySeasonReportCard';
 import {
   MyPageBarChartIcon,
   MyPageMapPinIcon,
@@ -292,6 +293,8 @@ export default function DiaryStatistics({
           <p>{seasonYear} 시즌 직관 데이터 분석</p>
         </div>
       </div>
+
+      {visualQaStateOverride === undefined && <DiarySeasonReportCard />}
 
       <div className="mypage-season-filters mypage-season-stat-scope">
         <div className="mypage-season-seg" role="tablist" aria-label="통계 범위">

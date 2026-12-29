@@ -103950,6 +103950,64 @@
       "constraints": []
     },
     {
+      "id": "src/components/mypage/DiarySeasonReportCard.tsx#DiarySeasonReportCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mypage.diary-season-report-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single",
+            "long-korean"
+          ],
+          "reason": "The card renders the waiting-for-first-game copy, a populated season, and long Korean text wrapping.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/mypage/DiarySeasonReportCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The mypage route controls access; the card does not branch on viewer permissions.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mypage/DiarySeasonReportCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "Share and copy call browser APIs; direct harness states render the resting view.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/mypage/DiarySeasonReportCard.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass initialReport and perform no network request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mypage/DiarySeasonReportCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card is shown inside both application themes.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mypage/DiarySeasonReportCard.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/mypage/Diarystatistics.tsx#DiaryStatistics",
       "status": "registered",
       "renderAccess": "module-export",
