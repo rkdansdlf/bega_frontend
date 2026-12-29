@@ -59,17 +59,17 @@ export default function DiarySeasonReportCard({ initialReport }: { initialReport
     <section
       data-testid="diary-season-report-card"
       aria-label="시즌 직관 승률 리포트 카드"
-      className="mb-5 overflow-hidden rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 p-5 text-white shadow-md dark:border-emerald-800/60"
+      className="mb-5 overflow-hidden rounded-xl border border-border bg-card p-5 text-card-foreground"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0 space-y-1">
-          <span className="inline-flex items-center rounded-full bg-emerald-400/20 px-2.5 py-0.5 text-xs font-semibold text-emerald-200">
+          <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary dark:bg-primary/25 dark:text-primary-light">
             {report.seasonYear} 시즌 직관 리포트
           </span>
-          <h2 className="text-xl font-bold tracking-tight text-white">
+          <h2 className="text-xl font-bold tracking-tight text-foreground">
             {report.personaTitle}
           </h2>
-          <p className="text-sm text-slate-200/90">
+          <p className="text-sm text-muted-foreground">
             {report.personaTagline}
           </p>
         </div>
@@ -78,14 +78,14 @@ export default function DiarySeasonReportCard({ initialReport }: { initialReport
           <button
             type="button"
             onClick={() => void handleShare()}
-            className="rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-emerald-400"
+            className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary/90"
           >
             리포트 공유
           </button>
           <button
             type="button"
             onClick={() => void handleCopySummary()}
-            className="rounded-lg border border-white/25 bg-white/10 px-3 py-1.5 text-xs font-semibold text-white hover:bg-white/20"
+            className="rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-foreground hover:bg-muted"
           >
             {copied ? '복사됨' : '요약 복사'}
           </button>
@@ -93,35 +93,35 @@ export default function DiarySeasonReportCard({ initialReport }: { initialReport
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-        <div className="rounded-xl bg-white/10 px-3 py-2.5">
-          <p className="text-xs text-slate-300">올해 직관</p>
+        <div className="rounded-xl bg-muted px-3 py-2.5">
+          <p className="text-xs text-muted-foreground">올해 직관</p>
           <p className="mt-0.5 text-lg font-bold tabular-nums">{report.totalCount}경기</p>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-muted-foreground">
             {report.totalWins}승 {report.totalDraws}무 {report.totalLosses}패
           </p>
         </div>
-        <div className="rounded-xl bg-white/10 px-3 py-2.5">
-          <p className="text-xs text-slate-300">직관 승률</p>
-          <p className="mt-0.5 text-lg font-bold tabular-nums text-emerald-300">
+        <div className="rounded-xl bg-muted px-3 py-2.5">
+          <p className="text-xs text-muted-foreground">직관 승률</p>
+          <p className="mt-0.5 text-lg font-bold tabular-nums text-primary dark:text-primary-light">
             {hasGames ? `${report.winRate.toFixed(1)}%` : '-'}
           </p>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-muted-foreground">
             {hasGames ? '올해 기준' : '기록 대기'}
           </p>
         </div>
-        <div className="rounded-xl bg-white/10 px-3 py-2.5">
-          <p className="text-xs text-slate-300">최장 연승</p>
+        <div className="rounded-xl bg-muted px-3 py-2.5">
+          <p className="text-xs text-muted-foreground">최장 연승</p>
           <p className="mt-0.5 text-lg font-bold tabular-nums">{report.longestWinStreak}연승</p>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-muted-foreground">
             현재 {report.currentWinStreak}연승
           </p>
         </div>
-        <div className="rounded-xl bg-white/10 px-3 py-2.5">
-          <p className="text-xs text-slate-300">최애 구장</p>
+        <div className="rounded-xl bg-muted px-3 py-2.5">
+          <p className="text-xs text-muted-foreground">최애 구장</p>
           <p className="mt-0.5 truncate text-base font-bold">
             {report.mostVisitedStadium || '집계 중'}
           </p>
-          <p className="text-xs text-slate-300">
+          <p className="text-xs text-muted-foreground">
             {report.mostVisitedCount > 0 ? `${report.mostVisitedCount}회 방문` : '기록 대기'}
           </p>
         </div>
@@ -132,7 +132,7 @@ export default function DiarySeasonReportCard({ initialReport }: { initialReport
           {report.highlights.map((item) => (
             <li
               key={item}
-              className="rounded-md bg-white/10 px-2.5 py-1 text-xs text-slate-100 ring-1 ring-white/15"
+              className="rounded-md bg-muted px-2.5 py-1 text-xs text-foreground"
             >
               {item}
             </li>
