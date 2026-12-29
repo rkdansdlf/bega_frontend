@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useRef, useState, type FormEvent, type Keybo
 import { useNavigate } from 'react-router-dom';
 
 import { ChatBotConversationSpinnerIcon as ChatBotSpinnerIcon } from './ChatBotConversationIcons';
-import type { ChatQueueStatus, Message } from '../../types/chatbot';
+import type { ChatQueueStatus, Message, ChatFeedbackRating } from '../../types/chatbot';
 
 const ChatBotConversationPanel = lazy(() => import('./ChatBotConversationPanel'));
 
@@ -39,6 +39,7 @@ interface ChatBotConversationRuntimeProps {
   handleRestorePendingMessage: () => void;
   handleCancelStream: () => void;
   handleToggleFavorite: (message: Message) => Promise<void> | void;
+  handleRateMessage?: (message: Message, rating: ChatFeedbackRating) => Promise<void> | void;
   onRequestClose: () => void;
 }
 
@@ -132,6 +133,7 @@ export default function ChatBotConversationRuntime({
   handleRestorePendingMessage,
   handleCancelStream,
   handleToggleFavorite,
+  handleRateMessage,
   onRequestClose,
 }: ChatBotConversationRuntimeProps) {
   const navigate = useNavigate();
@@ -341,6 +343,7 @@ export default function ChatBotConversationRuntime({
           onCopyMessage={handleCopyMessage}
           onToggleToolCalls={toggleToolCalls}
           onFavoriteToggle={handleFavoriteToggleClick}
+          onRateMessage={handleRateMessage}
           onCancelStream={handleCancelStream}
           onRetrySend={() => {
             void handleRetrySend();

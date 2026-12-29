@@ -9,6 +9,7 @@ import './Mate.css';
 
 const MateListControlsRuntime = lazy(() => import('./MateListControlsRuntime'));
 const MateResultsRuntime = lazy(() => import('./MateResultsRuntime'));
+const MatePendingReviewCard = lazy(() => import('./MatePendingReviewCard'));
 const MateFavoriteClosingSoonCard = lazy(() => import('./MateFavoriteClosingSoonCard'));
 
 function MateResultsFallback({ announce = true }: { announce?: boolean } = {}) {
@@ -121,6 +122,7 @@ export default function Mate({ visualQaStateOverride: visualQaStateOverrideProp 
       <div className="mate-list-page__content relative z-10 mx-auto max-w-7xl px-4 py-5 pb-8 sm:px-6 lg:px-8 2xl:max-w-[1440px]">
         {!visualQaStateOverride && controller.authUserId ? (
           <Suspense fallback={null}>
+            <MatePendingReviewCard authUserId={controller.authUserId} />
             <MateFavoriteClosingSoonCard refreshKey={favoriteRefreshKey} />
           </Suspense>
         ) : null}

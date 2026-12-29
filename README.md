@@ -78,7 +78,7 @@ Browser (React SPA via Cloudflare Workers)
 ```
 
 * **토큰 보안 브리지 (`worker/index.ts`)**: 비밀번호 재설정(`/password/reset/confirm`) 및 계정 복구(`/account/deletion/recovery`) 링크의 `?token=` 쿼리를 `Referrer-Policy: no-referrer`와 nonce-CSP 스크립트로 `#token=` 프래그먼트로 전환해 리퍼러 유출을 차단합니다.
-* **계약 동기화 (`contracts/`)**: `bega_backend`의 OpenAPI 스펙과 `bega_AI`의 `ai-stream-v2.openapi.json`(v2.1.0)을 동기화해 `src/api/generated/` 타입을 생성합니다.
+* **계약 동기화 (`contracts/`)**: `bega_backend`의 OpenAPI 스펙과 `bega_AI`의 `ai-stream-v2.openapi.json`(v2.2.0)을 동기화해 `src/api/generated/` 타입을 생성합니다.
 
 ## 📁 프로젝트 구조
 
@@ -192,6 +192,12 @@ GitHub Actions의 [.github/workflows/cloudflare-deploy.yml](.github/workflows/cl
 | :--- | :--- | :--- |
 | [bega_backend](https://github.com/rkdansdlf/bega_backend) | 코어 REST/STOMP API 및 AI BFF 프록시 | Java 21, Spring Boot 4.1, JPA/QueryDSL, PostgreSQL/Oracle, Redis |
 | [bega_AI](https://github.com/rkdansdlf/bega_AI) | KBO RAG 챗봇, AI 코치, STT, Vision 서버 | Python 3.14, FastAPI, pgvector/Oracle, OpenRouter/OpenAI/Gemini |
+
+## 📄 라이선스
+
+Copyright (c) 2026 BEGA. All Rights Reserved.
+
+본 저장소의 소스 코드 및 리소스는 별도 허가 없이 복제, 수정, 재배포 또는 상업적으로 이용할 수 없습니다.
 
 <div align="right">
 
