@@ -3,6 +3,7 @@ import RetroLeaderboard from './RetroLeaderboard';
 import { usePowerups, useUserLeaderboardStats } from '../../hooks/useLeaderboardPrivate';
 import type { PowerupInventory, UserLeaderboardStats } from '../../api/leaderboard';
 import LeaderboardRivalPromotionCard from './LeaderboardRivalPromotionCard';
+import LeaderboardWeeklyRecapCard from './LeaderboardWeeklyRecapCard';
 import PowerupGameSelector from './PowerupGameSelector';
 
 export interface AuthenticatedRetroLeaderboardStateOverride {
@@ -74,6 +75,7 @@ export default function AuthenticatedRetroLeaderboard(
         powerupsDisabled={stateOverride ? !stateOverride.onUsePowerup : isLoading || isUsingPowerup}
         onUsePowerup={handleUsePowerup}
       />
+      {!stateOverride && <LeaderboardWeeklyRecapCard />}
       {!stateOverride && <LeaderboardRivalPromotionCard />}
     </>
   );
