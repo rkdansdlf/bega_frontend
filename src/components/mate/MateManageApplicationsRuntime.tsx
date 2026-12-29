@@ -61,7 +61,7 @@ function EmptyState({
   description: string;
 }) {
   return (
-    <div className={`${mateSubtlePanelClass} flex min-h-[240px] flex-col items-center justify-center px-6 py-10 text-center`}>
+    <div className={`${mateSubtlePanelClass} flex min-h-[240px] flex-col items-center justify-center px-[min(1.5rem,2vw)] py-10 text-center`}>
       <div className="rounded-md border border-border bg-muted/40 p-3">
         <Icon className="h-8 w-8 text-gray-400 dark:text-white" />
       </div>
@@ -207,8 +207,8 @@ export default function MateManageApplicationsRuntime({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 px-[min(1.25rem,6.25vw)] py-5 xl:grid-cols-[minmax(0,1fr)_320px]">
-          <div className={`${mateInsetPanelClass} p-[min(1rem,5vw)]`}>
+        <div className="flex flex-wrap gap-4 px-[min(1.25rem,6.25vw)] py-5">
+          <div className={`${mateInsetPanelClass} min-w-0 flex-[1_1_100%] p-[min(1rem,5vw)] xl:flex-[1_1_18rem]`}>
             <p className={mateMetaLabelClass}>
               진행 안내
             </p>
@@ -217,7 +217,7 @@ export default function MateManageApplicationsRuntime({
             </div>
           </div>
 
-          <div className={`${mateInsetPanelClass} p-[min(1rem,5vw)]`}>
+          <div className={`${mateInsetPanelClass} min-w-0 flex-[1_1_100%] p-[min(1rem,5vw)] xl:flex-[0_1_20rem]`}>
             <p className={mateMetaLabelClass}>
               다음 단계
             </p>
@@ -244,7 +244,7 @@ export default function MateManageApplicationsRuntime({
                     : `승인하면 남은 자리가 ${remainingSlots}자리 → ${remainingSlots - 1}자리가 됩니다.`}
                 </p>
               )}
-              <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                 <Button
                   data-testid={`mate-manage-application-approve-${app.id}`}
                   onClick={() => onApprove(app.id)}
@@ -269,7 +269,7 @@ export default function MateManageApplicationsRuntime({
               </div>
               </>
             ) : tabKey === 'approved' ? (
-              <div className="mt-4 flex flex-col gap-2 sm:flex-row">
+              <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:flex-wrap">
                 <Button data-testid="mate-manage-application-chat" onClick={onOpenChat} style={{ minHeight: 44 }} className="flex-1 bg-primary text-white">
                   <MateMessageSquareIcon className="mr-2 h-4 w-4" />
                   채팅방 입장
@@ -286,7 +286,7 @@ export default function MateManageApplicationsRuntime({
                 </Button>
               </div>
             ) : (
-              <div className="mt-4 rounded-xl border border-dashed border-gray-200 bg-white/80 px-4 py-3 text-body text-gray-500 dark:border-border/70 dark:bg-card/60 dark:text-white">
+              <div className="mt-4 rounded-xl border border-dashed border-gray-200 bg-white/80 px-[min(1rem,3vw)] py-3 text-body text-gray-500 dark:border-border/70 dark:bg-card/60 dark:text-white">
                 거절한 신청은 기록으로만 남습니다.
               </div>
             )}
@@ -297,7 +297,7 @@ export default function MateManageApplicationsRuntime({
   };
 
   return (
-    <Card className={`p-[clamp(12px,4vw,24px)] sm:p-6 ${mateSectionCardClass}`} data-testid="mate-manage-applications-runtime">
+    <Card className={`break-keep p-[clamp(12px,4vw,24px)] sm:p-6 ${mateSectionCardClass}`} data-testid="mate-manage-applications-runtime">
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className={mateMetaLabelClass}>

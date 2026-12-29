@@ -452,6 +452,22 @@ export const usePredictionSchedule = ({
     }
   }, []);
 
+  const startPredictionDayRequest = useCallback((normalizedDate: string): Promise<MatchDayResult> => {
+    const newerRequest = dayRequestInFlightRef.current.get(normalizedDate);
+    if (newerRequest) {
+      return newerRequest;
+    }
+
+    const nextRequest = fetchMatchesByDay(normalizedDate).finally(() => {
+      if (dayRequestInFlightRef.current.get(normalizedDate) === nextRequest) {
+        dayRequestInFlightRef.current.delete(normalizedDate);
+      }
+    });
+
+    dayRequestInFlightRef.current.set(normalizedDate, nextRequest);
+    return nextRequest;
+  }, []);
+
   const requestPredictionDay = useCallback((targetDate: string): Promise<MatchDayResult> => {
     const normalizedDate = normalizePredictionDate(targetDate);
     if (!normalizedDate) {
@@ -467,18 +483,14 @@ export const usePredictionSchedule = ({
 
     const existingRequest = dayRequestInFlightRef.current.get(normalizedDate);
     if (existingRequest) {
-      return existingRequest;
+      // 미리 불러오던 요청에 올라탔는데 그 요청이 실패하면, 사용자는 한 번도 시도하지 않은 셈이라 직접 다시 부른다.
+      return existingRequest.then((result) => (
+        result.ok || isRangeResultCanceled(result.error) ? result : startPredictionDayRequest(normalizedDate)
+      ));
     }
 
-    const nextRequest = fetchMatchesByDay(normalizedDate).finally(() => {
-      if (dayRequestInFlightRef.current.get(normalizedDate) === nextRequest) {
-        dayRequestInFlightRef.current.delete(normalizedDate);
-      }
-    });
-
-    dayRequestInFlightRef.current.set(normalizedDate, nextRequest);
-    return nextRequest;
-  }, []);
+    return startPredictionDayRequest(normalizedDate);
+  }, [startPredictionDayRequest]);
 
   const fetchAndCacheInteractiveUserVotes = useCallback(async (
     games: Game[],
