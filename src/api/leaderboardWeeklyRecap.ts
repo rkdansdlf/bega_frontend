@@ -6,7 +6,6 @@ export interface WeeklyPredictionRecap {
   periodEnd: string;
   periodScore: number;
   currentTotalScore: number;
-  estimatedWeeklyRank: number;
   estimatedTotalRank: number;
   estimatedRankGain: number;
   correctPredictionCount: number;

@@ -21,7 +21,6 @@ describe('Leaderboard weekly prediction recap card', () => {
     periodEnd: '2026-04-14',
     periodScore: days === 14 ? 620 : 350,
     currentTotalScore: 12350,
-    estimatedWeeklyRank: 2,
     estimatedTotalRank: 4,
     estimatedRankGain: days === 14 ? 5 : 3,
     correctPredictionCount: days === 14 ? 11 : 6,

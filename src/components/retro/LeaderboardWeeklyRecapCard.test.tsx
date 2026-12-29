@@ -12,7 +12,6 @@ const recap: WeeklyPredictionRecap = {
   periodEnd: '2026-12-29',
   periodScore: 350,
   currentTotalScore: 1200,
-  estimatedWeeklyRank: 12,
   estimatedTotalRank: 40,
   estimatedRankGain: 15,
   correctPredictionCount: 3,
