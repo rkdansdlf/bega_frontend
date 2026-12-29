@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { PredictionDeadlineBannerState } from '../../utils/predictionDeadline';
 
 interface PredictionDeadlineLiveBannerProps {
@@ -6,21 +7,19 @@ interface PredictionDeadlineLiveBannerProps {
   onRefreshLive?: () => void;
 }
 
-const scrollToLiveRelayTimeline = () => {
-  if (typeof document === 'undefined') {
-    return;
-  }
-  const target = document.querySelector('[data-testid="prediction-live-relay-timeline"]');
-  if (target && typeof target.scrollIntoView === 'function') {
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-};
-
 export default function PredictionDeadlineLiveBanner({
   banner,
   isRefreshing = false,
   onRefreshLive,
 }: PredictionDeadlineLiveBannerProps) {
+  const [isRelayMissing, setIsRelayMissing] = useState(false);
+
+  const scrollToLiveRelayTimeline = () => {
+    const target = document.querySelector('[data-testid="prediction-live-relay-timeline"]');
+    setIsRelayMissing(!target);
+    target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   if (banner.mode === 'none') {
     return null;
   }
@@ -62,6 +61,9 @@ export default function PredictionDeadlineLiveBanner({
             </button>
           )}
         </div>
+        {isRelayMissing ? (
+          <p className="basis-full text-xs">아직 표시할 문자중계가 없습니다.</p>
+        ) : null}
       </div>
     );
   }
