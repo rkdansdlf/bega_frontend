@@ -193,6 +193,12 @@ GitHub Actions의 [.github/workflows/cloudflare-deploy.yml](.github/workflows/cl
 | [bega_backend](https://github.com/rkdansdlf/bega_backend) | 코어 REST/STOMP API 및 AI BFF 프록시 | Java 21, Spring Boot 4.1, JPA/QueryDSL, PostgreSQL/Oracle, Redis |
 | [bega_AI](https://github.com/rkdansdlf/bega_AI) | KBO RAG 챗봇, AI 코치, STT, Vision 서버 | Python 3.14, FastAPI, pgvector/Oracle, OpenRouter/OpenAI/Gemini |
 
+## 📄 라이선스
+
+Copyright © BEGA (BASEBALL GUIDE). All rights reserved.
+
+이 저장소는 비공개(`UNLICENSED`) 프로젝트입니다. 저작권자의 사전 서면 허가 없이 복제, 수정, 배포하거나 상업적으로 이용할 수 없습니다.
+
 <div align="right">
 
 <a href="#top">⬆️ 맨 위로</a>
