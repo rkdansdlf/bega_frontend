@@ -138,6 +138,8 @@ describe('Prediction ranking viewer-session isolation', () => {
     });
 
     cy.wait('@rankingInitRequests');
+    // 늦게 온 A의 응답을 화면이 처리할 틈을 준 뒤에 본다. 바로 보면 섞여 들어와도 통과한다.
+    cy.wait(500);
     cy.window().then(async (win) => {
       const predictionModule = await win.eval("import('/src/store/predictionStore.ts')") as {
         usePredictionStore: {

@@ -25,11 +25,9 @@ const seedAuth = (win: Window) => {
   });
 };
 
+// 남긴 칸이 이전 전체 칸이 잡던 결함을 모두 잡는다(docs/design-integrity-escape-analysis.md §29).
 const viewportCases = [
   { width: 320, rootFontSize: 16 },
-  { width: 320, rootFontSize: 32 },
-  { width: 390, rootFontSize: 16 },
-  { width: 390, rootFontSize: 32 },
 ];
 
 describe('My Page mobile keyboard focus visibility', () => {

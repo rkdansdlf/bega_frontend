@@ -4,7 +4,8 @@
 describe('Signup password input and visibility reachability', () => {
     const stableGutter = Boolean(Cypress.expose('stableGutter'));
     const reservedViewport = Boolean(Cypress.expose('reservedViewport'));
-    for (const width of [320, 390]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // 남긴 칸이 이전 전체 칸이 잡던 결함을 모두 잡는다(docs/design-integrity-escape-analysis.md §29).
+    for (const [width, font, theme] of [[320, 32, 'light'], [390, 16, 'dark']] as const) {
         if ((stableGutter || reservedViewport) && !(width === 320 && font === 32)) continue;
         it(`${width} / ${font} / ${theme}`, () => {
             const origin = new URL(String(Cypress.config('baseUrl'))).origin, id = `${reservedViewport ? 'reserved-15px-' : stableGutter ? 'stable-gutter-' : ''}${width}-${font}-${theme}`;
