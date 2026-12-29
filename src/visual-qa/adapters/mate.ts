@@ -1,4 +1,5 @@
 import { createElement } from 'react';
+import { deriveMateApplyPresentation } from '../../hooks/useMateApplyForm';
 import type { SeatViewPhoto } from '../../api/diary';
 import type { MateManageContentRuntimeProps } from '../../components/mate/MateManageContentRuntime';
 import type { MateManageEditFormState } from '../../components/mate/MateManageContentRuntime';
@@ -2115,7 +2116,45 @@ const resolveMateHostTrustSummaryCardAdapter = (
   };
 };
 
+const resolveMateApplySectionAdapter = (
+  context: ComponentStateAdapterContext,
+  section: 'amount-policy' | 'message' | 'party-summary',
+): ComponentStateAdapterResult => {
+  requireStateValueFromMap(context, 'data', { single: 'single' });
+  const status = section === 'message'
+    ? 'MATCHED'
+    : resolveDeclaredVariant<'MATCHED' | 'SELLING'>(context, 'flow', {
+      participation: 'MATCHED',
+      selling: 'SELLING',
+    });
+  const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+    dark: 'dark',
+    light: 'light',
+  });
+  const party: Party = { ...matePartyFixture('single', false, status), price: 35000 };
+  const message = '함께 즐겁고 안전하게 관람하고 싶어요!';
+  const presentation = deriveMateApplyPresentation({
+    party,
+    paymentCapabilityState: { isPending: false, isError: false, sellingPaymentRequired: false },
+    isSubmitting: false,
+    message,
+  });
+
+  return {
+    props: {
+      'amount-policy': { presentation, isSubmitting: false, onSubmit: () => undefined },
+      message: { message, onChange: () => undefined },
+      'party-summary': { party, presentation },
+    }[section],
+    surfaceClassName: 'block min-h-0 w-full max-w-3xl overflow-visible bg-background p-2 shadow-none',
+    theme,
+  };
+};
+
 export const mateStateAdapters: Record<string, ComponentStateAdapter> = {
+  'mate.apply-amount-policy': (context) => resolveMateApplySectionAdapter(context, 'amount-policy'),
+  'mate.apply-message': (context) => resolveMateApplySectionAdapter(context, 'message'),
+  'mate.apply-party-summary': (context) => resolveMateApplySectionAdapter(context, 'party-summary'),
   'mate.guide-panel': (context) => resolveMateGuidePanelAdapter(context),
   'mate.host-direct-message-card': (context) => resolveMateHostDirectMessageCardAdapter(context),
   'mate.host-trust-summary-card': (context) => resolveMateHostTrustSummaryCardAdapter(context),

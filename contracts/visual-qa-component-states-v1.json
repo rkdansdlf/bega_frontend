@@ -22552,7 +22552,192 @@
       "constraints": []
     },
     {
-      "id": "src/components/mate/MateApply.tsx#SectionDivider",
+      "id": "src/components/mate/MateApplySections.tsx#MateApplyAmountPolicyCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.apply-amount-policy"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single"
+          ],
+          "reason": "The route owns data pressure cases; the card is captured with ordinary content.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/mate/MateApplySections.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card does not inspect identity.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The card owns no interaction state; controls use shared primitives and route behavior stays on the mate.apply host.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The card performs no request; the host passes derived state in.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "flow",
+            "values": [
+              "participation",
+              "selling"
+            ],
+            "reason": "Card content differs between participation and ticket-selling applications.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          },
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "Card surface and text colors differ by theme.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/mate/MateApplySections.tsx#MateApplyMessageCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.apply-message"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single"
+          ],
+          "reason": "The route owns data pressure cases; the card is captured with ordinary content.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/mate/MateApplySections.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card does not inspect identity.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The card owns no interaction state; controls use shared primitives and route behavior stays on the mate.apply host.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The card performs no request; the host passes derived state in.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "Card surface and text colors differ by theme.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/mate/MateApplySections.tsx#MateApplyPartySummaryCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.apply-party-summary"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single"
+          ],
+          "reason": "The route owns data pressure cases; the card is captured with ordinary content.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/mate/MateApplySections.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card does not inspect identity.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The card owns no interaction state; controls use shared primitives and route behavior stays on the mate.apply host.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The card performs no request; the host passes derived state in.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "flow",
+            "values": [
+              "participation",
+              "selling"
+            ],
+            "reason": "Card content differs between participation and ticket-selling applications.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          },
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "Card surface and text colors differ by theme.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/mate/MateApplySections.tsx#SectionDivider",
       "status": "registered",
       "renderAccess": "hosted",
       "render": {
@@ -22569,27 +22754,27 @@
           ],
           "reason": "The divider has one content-independent visual inventory.",
           "owner": "frontend-platform",
-          "testEvidence": "src/components/mate/MateApply.tsx"
+          "testEvidence": "src/components/mate/MateApplySections.tsx"
         },
         "permissions": {
           "notApplicable": {
             "reason": "The divider does not inspect identity.",
             "owner": "frontend-platform",
-            "testEvidence": "src/components/mate/MateApply.tsx"
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
           }
         },
         "interactions": {
           "notApplicable": {
             "reason": "The divider is decorative and hidden from assistive technology.",
             "owner": "frontend-platform",
-            "testEvidence": "src/components/mate/MateApply.tsx"
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
           }
         },
         "system": {
           "notApplicable": {
             "reason": "The divider performs no request.",
             "owner": "frontend-platform",
-            "testEvidence": "src/components/mate/MateApply.tsx"
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
           }
         }
       },
@@ -22603,7 +22788,7 @@
             ],
             "reason": "The divider color differs by theme.",
             "owner": "frontend-platform",
-            "testEvidence": "src/components/mate/MateApply.tsx"
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
           }
         ]
       },
