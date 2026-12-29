@@ -55,3 +55,19 @@ describe('resolvePredictionDeadlineBanner', () => {
     assert.equal(completed.mode, 'none');
   });
 });
+
+describe('resolvePredictionDeadlineBanner without vote information', () => {
+  it('does not claim the user has not voted when the vote is unknown', () => {
+    const result = resolvePredictionDeadlineBanner({
+      gameDate: '2026-07-11',
+      startTime: '18:30',
+      statusCode: 'SCHEDULED',
+      isVoteOpen: true,
+      hasVoted: null,
+      now: new Date('2026-07-11T18:05:00+09:00'),
+    });
+
+    assert.equal(result.mode, 'closing-soon');
+    assert.equal(result.description, '경기 시작 전까지 승부예측에 참여할 수 있습니다.');
+  });
+});

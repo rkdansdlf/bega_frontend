@@ -2163,6 +2163,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'mate.party-card',
     'mate.party-compact',
     'mate.party-row',
+    'mate.pending-review-card',
     'mate.popular-searches-panel',
     'mate.recent-searches-panel',
     'mate.results',

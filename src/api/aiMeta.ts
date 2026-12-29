@@ -34,4 +34,6 @@ export const normalizeAiStreamMeta = (
   finish_reason: payload.finish_reason,
   cancelled: payload.cancelled,
   error: payload.error,
+  answerKey: payload.cache_key_prefix,
+  fingerprint: payload.fingerprint ?? undefined,
 });
