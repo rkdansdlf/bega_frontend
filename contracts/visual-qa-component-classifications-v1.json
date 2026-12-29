@@ -23,6 +23,15 @@
       "exportName": "default"
     },
     {
+      "id": "src/components/mate/Mate.tsx#MatePendingReviewCard",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/mate/MatePaymentSettlementTimeline.tsx#MatePaymentSettlementTimeline",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -31,6 +40,43 @@
       "owner": "frontend-platform",
       "renderAccess": "module-export",
       "exportName": "default"
+    },
+    {
+      "id": "src/components/mate/MatePendingReviewCard.tsx#CARD_CLASS",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/mate/MatePendingReviewCard.tsx#FOCUS_RING",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/mate/MatePendingReviewCard.tsx#MatePendingReviewCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/mate/MatePendingReviewCard.tsx#QUICK_REVIEW_TAGS",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable array-literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=array-literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
     },
     {
       "id": "src/components/mypage/AchievementCelebrationOverlay.tsx#AchievementCelebrationOverlay",
@@ -8346,6 +8392,28 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/chatbot/ChatBotConversationIcons.tsx#ChatBotConversationThumbsDownIcon",
+      "classification": "grouped-gallery",
+      "galleryId": "src/components/chatbot/ChatBotConversationIcons.tsx#icon-gallery",
+      "basis": "icon-symbol-or-module",
+      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
+      "owner": "frontend-platform",
+      "testEvidence": "visual-qa icon gallery exact symbol coverage",
+      "renderAccess": "module-export",
+      "exportName": "ChatBotConversationThumbsDownIcon"
+    },
+    {
+      "id": "src/components/chatbot/ChatBotConversationIcons.tsx#ChatBotConversationThumbsUpIcon",
+      "classification": "grouped-gallery",
+      "galleryId": "src/components/chatbot/ChatBotConversationIcons.tsx#icon-gallery",
+      "basis": "icon-symbol-or-module",
+      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
+      "owner": "frontend-platform",
+      "testEvidence": "visual-qa icon gallery exact symbol coverage",
+      "renderAccess": "module-export",
+      "exportName": "ChatBotConversationThumbsUpIcon"
+    },
+    {
       "id": "src/components/chatbot/ChatBotConversationIcons.tsx#ChatBotConversationZapIcon",
       "classification": "grouped-gallery",
       "galleryId": "src/components/chatbot/ChatBotConversationIcons.tsx#icon-gallery",
@@ -8372,6 +8440,15 @@
       "basis": "reviewed-react-wrapper",
       "reason": "The declaration is created with the React memo component wrapper.",
       "testEvidence": "visual-qa-component-inventory wrapper=memo",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/chatbot/ChatBotConversationPanel.tsx#FEEDBACK_OPTIONS",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable array-literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=array-literal",
       "owner": "frontend-platform",
       "renderAccess": "hosted"
     },

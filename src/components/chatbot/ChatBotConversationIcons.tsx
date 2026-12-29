@@ -116,3 +116,21 @@ export function ChatBotConversationZapIcon(props: ChatBotConversationIconProps) 
     </ChatBotConversationSvgIcon>
   );
 }
+
+export function ChatBotConversationThumbsUpIcon(props: ChatBotConversationIconProps) {
+  return (
+    <ChatBotConversationSvgIcon {...props}>
+      <path d="M7 10v11H4a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1h3Z" />
+      <path d="M7 10l4-7a2.5 2.5 0 0 1 3 2.5V9h4.5a2 2 0 0 1 2 2.3l-1.2 8a2 2 0 0 1-2 1.7H7" />
+    </ChatBotConversationSvgIcon>
+  );
+}
+
+export function ChatBotConversationThumbsDownIcon(props: ChatBotConversationIconProps) {
+  return (
+    <ChatBotConversationSvgIcon {...props}>
+      <path d="M17 14V3h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-3Z" />
+      <path d="M17 14l-4 7a2.5 2.5 0 0 1-3-2.5V15H5.5a2 2 0 0 1-2-2.3l1.2-8a2 2 0 0 1 2-1.7H17" />
+    </ChatBotConversationSvgIcon>
+  );
+}

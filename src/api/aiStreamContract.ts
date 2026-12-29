@@ -134,7 +134,7 @@ const CHAT_META_FIELDS = [
   'grounding_mode', 'source_tier', 'as_of_date', 'finish_reason', 'cancelled',
   'cache_key_prefix', 'cache_similarity', 'error', 'tool_calls', 'tool_results',
   'data_sources', 'answer_sources', 'visualizations', 'perf', 'model_usage',
-  'model_usage_complete',
+  'model_usage_complete', 'fingerprint',
 ] as const;
 
 const validateChatMeta = (data: Record<string, unknown>) => {
@@ -157,6 +157,9 @@ const validateChatMeta = (data: Record<string, unknown>) => {
     fail('data.model_usage must be an array');
   }
   if (data.perf !== undefined) requireRecord(data.perf, 'data.perf');
+  if (data.fingerprint !== undefined && data.fingerprint !== null) {
+    requireRecord(data.fingerprint, 'data.fingerprint');
+  }
 };
 
 const validateCoachRiskItems = (value: unknown, path: string) => {
