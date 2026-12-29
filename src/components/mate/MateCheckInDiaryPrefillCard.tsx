@@ -9,16 +9,21 @@ import { useDiaryStore } from '../../store/diaryStore';
 
 interface MateCheckInDiaryPrefillCardProps {
   partyId: number | string;
+  /** 주어지면 조회하지 않고 이 값으로 렌더링합니다 (Visual QA). */
+  initialPrefill?: CheckInDiaryPrefill;
 }
 
 export default function MateCheckInDiaryPrefillCard({
   partyId,
+  initialPrefill,
 }: MateCheckInDiaryPrefillCardProps) {
   const navigate = useNavigate();
-  const [prefill, setPrefill] = useState<CheckInDiaryPrefill | null>(null);
+  const [prefill, setPrefill] = useState<CheckInDiaryPrefill | null>(initialPrefill ?? null);
   const [isFailed, setIsFailed] = useState(false);
 
   useEffect(() => {
+    if (initialPrefill) return;
+
     const controller = new AbortController();
     setIsFailed(false);
 
@@ -36,7 +41,7 @@ export default function MateCheckInDiaryPrefillCard({
       });
 
     return () => controller.abort();
-  }, [partyId]);
+  }, [partyId, initialPrefill]);
 
   if (isFailed || !prefill || !prefill.eligible) {
     return null;
@@ -61,33 +66,35 @@ export default function MateCheckInDiaryPrefillCard({
     navigate(targetPath);
   };
 
+  const seat = [prefill.section, prefill.seatDetail].filter(Boolean).join(' ');
+  const summary = [prefill.stadium, seat, prefill.gameDate].filter(Boolean).join(' · ');
+
   return (
     <section
       data-testid="mate-checkin-diary-prefill-card"
       aria-label="직관 일기 원클릭 연동"
-      className="mt-4 rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/90 to-white p-4 shadow-sm dark:border-emerald-800/60 dark:from-emerald-950/30 dark:to-gray-900"
+      className="mt-4 rounded-xl border border-border bg-card p-4"
     >
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <div className="flex items-center gap-2">
-            <h3 className="text-sm font-semibold text-gray-900 dark:text-white">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="break-keep text-body font-bold text-foreground">
               체크인 완료! 직관 일기 바로 남기기
             </h3>
             {prefill.alreadyWritten ? (
               <span
                 data-testid="mate-checkin-diary-written-badge"
-                className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-medium text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200"
+                className="rounded-full border border-border bg-muted px-2.5 py-0.5 text-caption font-bold text-foreground"
               >
                 작성 완료
               </span>
             ) : null}
           </div>
-          <p className="mt-1 text-xs text-gray-600 dark:text-gray-300">
-            {prefill.stadium} · {prefill.section}
-            {prefill.seatDetail ? ` ${prefill.seatDetail}` : ''} ({prefill.gameDate})
+          <p className="mt-1 break-keep text-caption text-muted-foreground [overflow-wrap:anywhere]">
+            {summary}
           </p>
-          {prefill.suggestedMemo ? (
-            <p className="mt-1 truncate text-xs text-gray-500 dark:text-gray-400">
+          {!prefill.alreadyWritten && prefill.suggestedMemo ? (
+            <p className="mt-1 break-keep text-caption text-muted-foreground [overflow-wrap:anywhere]">
               “{prefill.suggestedMemo}”
             </p>
           ) : null}
@@ -97,7 +104,7 @@ export default function MateCheckInDiaryPrefillCard({
           type="button"
           data-testid="mate-checkin-diary-prefill-cta"
           onClick={handleOpenDiary}
-          className="shrink-0 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700"
+          className="min-h-11 shrink-0 rounded-lg bg-primary px-4 text-caption font-bold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           {prefill.alreadyWritten ? '작성한 일기 보기' : '직관 일기 자동 채우기'}
         </button>

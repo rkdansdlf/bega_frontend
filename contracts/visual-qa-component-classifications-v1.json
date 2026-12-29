@@ -3099,6 +3099,15 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/mate/MateCheckIn.tsx#MateCheckInDiaryPrefillCard",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/mate/MateCheckInActionRuntime.tsx#MateCheckInActionRuntime",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -3153,6 +3162,16 @@
       "testEvidence": "visual-qa-component-inventory wrapper=lazy",
       "owner": "frontend-platform",
       "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/mate/MateCheckInDiaryPrefillCard.tsx#MateCheckInDiaryPrefillCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
     },
     {
       "id": "src/components/mate/MateCheckInOverviewRuntime.tsx#MateCheckInOverviewRuntime",

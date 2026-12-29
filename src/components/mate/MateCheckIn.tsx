@@ -370,7 +370,9 @@ export default function MateCheckIn({ visualQaStateOverride: visualQaStateOverri
             onNavigateToChat={() => navigate(`/mate/${id}/chat`)}
           />
           {!visualQaStateOverride && isCheckedIn && party?.id ? (
-            <MateCheckInDiaryPrefillCard partyId={party.id} />
+            <Suspense fallback={<span role="status" className="sr-only">직관 일기 카드 준비 중</span>}>
+              <MateCheckInDiaryPrefillCard partyId={party.id} />
+            </Suspense>
           ) : null}
         </Suspense>
         )}
