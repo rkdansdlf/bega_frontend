@@ -734,6 +734,102 @@ export const retroStateAdapters: Record<string, ComponentStateAdapter> = {
       surfaceClassName: 'flex min-h-28 w-full max-w-[320px] items-center justify-center overflow-hidden bg-[#1a1a2e] p-4',
     };
   },
+  'retro.leaderboard-rival-promotion-card': (context) => {
+    const data = requireStateValueFromMap(context, 'data', {
+      empty: 'empty',
+      single: 'single',
+      'long-korean': 'long-korean',
+    });
+    const theme = resolveDeclaredVariant<'light' | 'dark'>(context, 'theme', {
+      light: 'light',
+      dark: 'dark',
+    });
+
+    const isChampion = data === 'empty';
+    const isLongKorean = data === 'long-korean';
+
+    return {
+      props: {
+        initialSummary: isChampion
+          ? {
+            scope: 'season',
+            myRank: 1,
+            totalRankedUsers: 50,
+            myScore: 9900,
+            myLevel: 65,
+            currentStreak: 4,
+            nextWinComboPoints: 500,
+            currentTierName: 'HALL_OF_FAME',
+            currentTierLabel: '명예의 전당',
+            nextTierName: null,
+            nextTierLabel: null,
+            pointsToNextTier: 0,
+            estimatedWinsToNextTier: 0,
+            pointsToOvertakeNextRival: 0,
+            estimatedWinsToOvertakeNextRival: 0,
+            rivalsAhead: [],
+            rivalsBehind: [],
+          }
+          : {
+            scope: 'season',
+            myRank: 3,
+            totalRankedUsers: 50,
+            myScore: 1300,
+            myLevel: 9,
+            currentStreak: 2,
+            nextWinComboPoints: 300,
+            currentTierName: 'ROOKIE',
+            currentTierLabel: '루키',
+            nextTierName: 'MINOR_LEAGUER',
+            nextTierLabel: '마이너리거',
+            pointsToNextTier: 3000,
+            estimatedWinsToNextTier: 30,
+            pointsToOvertakeNextRival: 251,
+            estimatedWinsToOvertakeNextRival: 1,
+            rivalsAhead: [
+              {
+                rank: 1,
+                handle: '@ace',
+                userName: isLongKorean
+                  ? '모바일 화면에서도 자연스럽게 줄바꿈되는 매우 긴 시즌 선두 닉네임'
+                  : '에이스',
+                score: 2000,
+                scoreGap: 700,
+                userLevel: 12,
+                tierLabel: '마이너리거',
+              },
+              {
+                rank: 2,
+                handle: '@closer',
+                userName: isLongKorean
+                  ? '좁은 화면에서도 가로 넘침 없이 표시되는 바로 위 라이벌 닉네임'
+                  : '마무리',
+                score: 1550,
+                scoreGap: 250,
+                userLevel: 10,
+                tierLabel: '루키',
+              },
+            ],
+            rivalsBehind: [
+              {
+                rank: 4,
+                handle: '@rookie4',
+                userName: isLongKorean
+                  ? '뒤에서 빠르게 추격하고 있는 매우 긴 라이벌 사용자 이름'
+                  : '추격자',
+                score: 1100,
+                scoreGap: 200,
+                userLevel: 8,
+                tierLabel: '루키',
+              },
+            ],
+          },
+      },
+      captureSelector: '[data-testid="leaderboard-rival-promotion-card"]',
+      surfaceClassName: 'block min-h-0 w-full max-w-3xl overflow-visible bg-background p-2 shadow-none',
+      theme,
+    };
+  },
   'retro.retro-card': (context) => ({
     props: {
       ...resolveDeclaredVariant(context, 'glow', {

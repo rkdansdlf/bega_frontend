@@ -2,6 +2,7 @@ import { useCallback, useState, type ComponentProps, type ReactNode } from 'reac
 import RetroLeaderboard from './RetroLeaderboard';
 import { usePowerups, useUserLeaderboardStats } from '../../hooks/useLeaderboardPrivate';
 import type { PowerupInventory, UserLeaderboardStats } from '../../api/leaderboard';
+import LeaderboardRivalPromotionCard from './LeaderboardRivalPromotionCard';
 import PowerupGameSelector from './PowerupGameSelector';
 
 export interface AuthenticatedRetroLeaderboardStateOverride {
@@ -62,15 +63,18 @@ export default function AuthenticatedRetroLeaderboard(
   );
 
   return (
-    <RetroLeaderboard
-      {...props}
-      userStats={stateOverride ? stateOverride.stats : myRank}
-      powerups={stateOverride ? stateOverride.powerups : powerups}
-      activePowerups={stateOverride ? stateOverride.activePowerups : activePowerups}
-      powerupGameId={selectedGameId}
-      powerupGameSelector={powerupGameSelector}
-      powerupsDisabled={stateOverride ? !stateOverride.onUsePowerup : isLoading || isUsingPowerup}
-      onUsePowerup={handleUsePowerup}
-    />
+    <>
+      <RetroLeaderboard
+        {...props}
+        userStats={stateOverride ? stateOverride.stats : myRank}
+        powerups={stateOverride ? stateOverride.powerups : powerups}
+        activePowerups={stateOverride ? stateOverride.activePowerups : activePowerups}
+        powerupGameId={selectedGameId}
+        powerupGameSelector={powerupGameSelector}
+        powerupsDisabled={stateOverride ? !stateOverride.onUsePowerup : isLoading || isUsingPowerup}
+        onUsePowerup={handleUsePowerup}
+      />
+      {!stateOverride && <LeaderboardRivalPromotionCard />}
+    </>
   );
 }

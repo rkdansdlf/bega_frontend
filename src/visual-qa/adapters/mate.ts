@@ -2044,9 +2044,81 @@ const resolveMateHostDirectMessageCardAdapter = (
   };
 };
 
+const resolveMateHostTrustSummaryCardAdapter = (
+  context: ComponentStateAdapterContext,
+): ComponentStateAdapterResult => {
+  const data = requireStateValueFromMap(context, 'data', {
+    empty: 'empty',
+    single: 'single',
+    'long-korean': 'long-korean',
+  });
+  const theme = resolveDeclaredVariant<'light' | 'dark'>(context, 'theme', {
+    light: 'light',
+    dark: 'dark',
+  });
+
+  const isEmpty = data === 'empty';
+  const isLongKorean = data === 'long-korean';
+
+  return {
+    props: {
+      hostHandle: isEmpty ? '@newhost' : '@jamsilhost',
+      hostName: isLongKorean
+        ? '모바일 화면에서도 자연스럽게 줄바꿈되어야 하는 매우 긴 메이트 호스트 이름'
+        : isEmpty
+          ? '뉴호스트'
+          : '잠실호스트',
+      onOpenHostReviews: () => {},
+      initialSummary: isEmpty
+        ? {
+          hostHandle: '@newhost',
+          hostName: '뉴호스트',
+          completedHostPartyCount: 0,
+          totalReviewCount: 0,
+          averageRating: 0,
+          positiveReviewRate: 0,
+          trustBadge: '신규 호스트',
+          recentHighlights: [],
+        }
+        : {
+          hostHandle: '@jamsilhost',
+          hostName: isLongKorean
+            ? '모바일 화면에서도 자연스럽게 줄바꿈되어야 하는 매우 긴 메이트 호스트 이름'
+            : '잠실호스트',
+          completedHostPartyCount: 4,
+          totalReviewCount: 5,
+          averageRating: 4.8,
+          positiveReviewRate: 100,
+          trustBadge: '베테랑 호스트',
+          recentHighlights: isLongKorean
+            ? [
+              {
+                rating: 5,
+                comment: '좁은 모바일 화면에서도 말줄임이나 가로 넘침 없이 깔끔하게 줄바꿈되는 매우 긴 동행 후기 하이라이트 코멘트입니다. 시간 약속과 자리 안내 모두 아주 만족스러웠습니다.',
+                createdAt: '2026-05-12T10:00:00Z',
+              },
+              {
+                rating: 4,
+                comment: '응원 분위기 안내와 경기 전 집합 안내가 정말 친절했고 다음에도 함께 직관 가고 싶습니다.',
+                createdAt: '2026-05-09T10:00:00Z',
+              },
+            ]
+            : [
+              { rating: 5, comment: '다음에도 같이 가고 싶어요', createdAt: '2026-05-12T10:00:00Z' },
+              { rating: 4, comment: '자리 안내가 친절해요', createdAt: '2026-05-09T10:00:00Z' },
+            ],
+        },
+    },
+    captureSelector: '[data-testid="mate-host-trust-summary-card"]',
+    surfaceClassName: 'block min-h-0 w-full max-w-sm overflow-visible bg-background p-2 shadow-none',
+    theme,
+  };
+};
+
 export const mateStateAdapters: Record<string, ComponentStateAdapter> = {
   'mate.guide-panel': (context) => resolveMateGuidePanelAdapter(context),
   'mate.host-direct-message-card': (context) => resolveMateHostDirectMessageCardAdapter(context),
+  'mate.host-trust-summary-card': (context) => resolveMateHostTrustSummaryCardAdapter(context),
   'mate.manage-applications': (context) => resolveMateManageApplicationsAdapter(context),
   'mate.manage': (context) => resolveMateManageAdapter(context),
   'mate.manage-content': (context) => resolveMateManageContentAdapter(context),

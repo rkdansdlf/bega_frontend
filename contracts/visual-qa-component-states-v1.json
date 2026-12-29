@@ -38743,6 +38743,60 @@
       ]
     },
     {
+      "id": "src/components/mate/MateDetailInfoSections.tsx#LazyMateHostTrustSummaryCard",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard:data=empty|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard:data=empty|interactions=default|variant.theme=light",
+          "state:src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard:data=long-korean|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard:data=long-korean|interactions=default|variant.theme=light",
+          "state:src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard:data=single|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard:data=single|interactions=default|variant.theme=light"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates payload coverage directly to src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostTrustSummaryCard.test.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The lazy declaration does not inspect viewer identity; parent visibility guards remain in MateDetailInfoSections.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateDetailInfoSections.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The lazy declaration adds no controls; interaction ownership remains with the direct child contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostTrustSummaryCard.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The lazy wrapper adds no independent transport state beyond the direct child contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostTrustSummaryCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme coverage is verified by the referenced direct MateHostTrustSummaryCard scenarios.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateHostTrustSummaryCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/mate/MateDetailInfoSections.tsx#MateDetailInfoSections",
       "status": "registered",
       "renderAccess": "module-export",
@@ -101071,6 +101125,64 @@
       "constraints": []
     },
     {
+      "id": "src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.host-trust-summary-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single",
+            "long-korean"
+          ],
+          "reason": "The card renders new host empty review guidance, veteran host metrics with highlights, and long Korean copy wrapping.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateHostTrustSummaryCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "Host trust summary cards are public and do not branch on viewer permissions.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostTrustSummaryCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The reviews button delegates to the parent modal handler; direct harness states render resting views.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateHostTrustSummaryCard.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass initialSummary and perform no network request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostTrustSummaryCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card metrics, badge, highlights, and button follow both application themes.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostTrustSummaryCard.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/moduleFederation/ModuleFederationDesignSystemProbe.tsx#ModuleFederationDesignSystemProbe",
       "status": "registered",
       "renderAccess": "module-export",
@@ -116700,6 +116812,64 @@
             "reason": "Zero omits bonus score copy, a positive score renders the normal suffix, and the maximum safe integer stresses mobile containment.",
             "owner": "frontend-platform",
             "testEvidence": "src/visual-qa/stateAdapters.test.ts#retro-combo-animation-adapter"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/retro/LeaderboardRivalPromotionCard.tsx#LeaderboardRivalPromotionCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "retro.leaderboard-rival-promotion-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single",
+            "long-korean"
+          ],
+          "reason": "The card renders #1 Hall of Fame copy, mid-rank rival overtake and promotion metrics, and long Korean nickname wrapping.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/retro/LeaderboardRivalPromotionCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "AuthenticatedRetroLeaderboard controls mounting; the card does not branch on viewer permissions.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/AuthenticatedRetroLeaderboard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The prediction CTA is a standard route link; direct harness states render resting views.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/retro/LeaderboardRivalPromotionCard.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass initialSummary and perform no network request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardRivalPromotionCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card metrics, badges, ladder rows, and CTA follow both application themes.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardRivalPromotionCard.tsx"
           }
         ]
       },
