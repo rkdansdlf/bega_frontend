@@ -14,6 +14,7 @@ import MateHostDirectMessageCard from './MateHostDirectMessageCard';
 
 const LazyMateDetailReviewsSection = lazy(() => import('./MateDetailReviewsSection'));
 const LazyMateHostReviewsModal = lazy(() => import('./MateHostReviewsModal'));
+const LazyMateHostTrustSummaryCard = lazy(() => import('./MateHostTrustSummaryCard'));
 
 export type MateDetailInfoSectionsVisualQaStateOverride = {
   hostReviews?: MateHostReviewsModalVisualQaStateOverride;
@@ -88,6 +89,15 @@ export default function MateDetailInfoSections({
         />
       ) : null}
       <MateDetailIntroBlock party={party} summaryPolicyText={summaryPolicyText} />
+      {party.hostHandle && !visualQaStateOverride ? (
+        <Suspense fallback={null}>
+          <LazyMateHostTrustSummaryCard
+            hostHandle={party.hostHandle}
+            hostName={party.hostName}
+            onOpenHostReviews={() => setShowHostReviews(true)}
+          />
+        </Suspense>
+      ) : null}
       <MateDetailReviewBlock
         party={party}
         onOpenHostReviews={party.hostHandle ? () => setShowHostReviews(true) : undefined}
