@@ -2144,8 +2144,47 @@ const resolveMateQuickCheckInCardAdapter = (
   };
 };
 
+const resolveMatePendingReviewCardAdapter = (
+  context: ComponentStateAdapterContext,
+): ComponentStateAdapterResult => {
+  const data = requireStateValueFromMap(context, 'data', {
+    single: 'single',
+    'long-korean': 'long-korean',
+  });
+  const theme = resolveDeclaredVariant<'light' | 'dark'>(context, 'theme', {
+    light: 'light',
+    dark: 'dark',
+  });
+  const isLongKorean = data === 'long-korean';
+
+  return {
+    props: {
+      authUserId: 10,
+      initialSummary: {
+        totalPendingCount: isLongKorean ? 12 : 1,
+        items: [{
+          partyId: 101,
+          stadium: '잠실야구장',
+          gameDate: '2026-08-15',
+          section: isLongKorean ? '1루 내야 지정석 응원단상 바로 앞 통로 쪽 구역' : '1루 응원석',
+          revieweeHandle: '@jamsilhost',
+          revieweeName: isLongKorean
+            ? '모바일 화면에서도 자연스럽게 줄바꿈되어야 하는 매우 긴 메이트 호스트 이름'
+            : '잠실호스트',
+          revieweeRole: 'HOST',
+          myRole: 'PARTICIPANT',
+        }],
+      },
+    },
+    captureSelector: '[data-testid="mate-pending-review-card"]',
+    surfaceClassName: 'block min-h-0 w-full max-w-sm overflow-visible bg-background p-2 shadow-none',
+    theme,
+  };
+};
+
 export const mateStateAdapters: Record<string, ComponentStateAdapter> = {
   'mate.quick-check-in-card': (context) => resolveMateQuickCheckInCardAdapter(context),
+  'mate.pending-review-card': (context) => resolveMatePendingReviewCardAdapter(context),
   'mate.guide-panel': (context) => resolveMateGuidePanelAdapter(context),
   'mate.host-direct-message-card': (context) => resolveMateHostDirectMessageCardAdapter(context),
   'mate.host-trust-summary-card': (context) => resolveMateHostTrustSummaryCardAdapter(context),

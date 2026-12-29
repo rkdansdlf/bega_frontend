@@ -2,6 +2,7 @@ import { privateDelete, privateGet, privatePost } from './privateClient';
 import {
   ChatFavoriteItem,
   ChatSessionSummary,
+  ChatFeedbackRequest,
   StoredChatMessage,
 } from '../types/chatbot';
 
@@ -53,6 +54,10 @@ export const saveAssistantChatMessage = async (
     payload,
   );
   return getData(response);
+};
+
+export const submitChatFeedback = async (payload: ChatFeedbackRequest): Promise<void> => {
+  await privatePost<unknown, ChatFeedbackRequest>('/ai/chat/feedback', payload);
 };
 
 export const deleteChatSession = async (sessionId: number): Promise<void> => {

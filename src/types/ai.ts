@@ -27,6 +27,8 @@ export interface AiStreamMetaPayload {
   finish_reason?: string;
   cancelled?: boolean;
   error?: string;
+  cache_key_prefix?: string;
+  fingerprint?: Record<string, unknown> | null;
 }
 
 export interface AiStreamMeta {
@@ -46,4 +48,6 @@ export interface AiStreamMeta {
   finish_reason?: string;
   cancelled?: boolean;
   error?: string;
+  answerKey?: string;
+  fingerprint?: Record<string, unknown>;
 }

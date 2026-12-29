@@ -338,6 +338,58 @@
       ]
     },
     {
+      "id": "src/components/mate/Mate.tsx#MatePendingReviewCard",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/mate/MatePendingReviewCard.tsx#MatePendingReviewCard:data=long-korean|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MatePendingReviewCard.tsx#MatePendingReviewCard:data=long-korean|interactions=default|variant.theme=light",
+          "state:src/components/mate/MatePendingReviewCard.tsx#MatePendingReviewCard:data=single|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MatePendingReviewCard.tsx#MatePendingReviewCard:data=single|interactions=default|variant.theme=light"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates data coverage to the direct MatePendingReviewCard contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/Mate.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates permissions coverage to the direct MatePendingReviewCard contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/Mate.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates interactions coverage to the direct MatePendingReviewCard contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/Mate.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates system coverage to the direct MatePendingReviewCard contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/Mate.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme coverage is verified by the referenced direct scenarios.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MatePendingReviewCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/mate/MatePaymentSettlementTimeline.tsx#MatePaymentSettlementTimeline",
       "status": "registered",
       "renderAccess": "module-export",
@@ -458,6 +510,63 @@
             "reason": "The card follows both application themes.",
             "owner": "frontend-mate",
             "testEvidence": "src/components/mate/MateQuickCheckInCard.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/mate/MatePendingReviewCard.tsx#MatePendingReviewCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.pending-review-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single",
+            "long-korean"
+          ],
+          "reason": "The card renders one pending review and long Korean names with a large pending count. Without pending reviews it renders nothing.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MatePendingReviewCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card mounts only for a signed-in viewer and has no role-specific branch.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/Mate.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "Submission behaviour is covered by the browser test; harness states render the resting view.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MatePendingReviewCard.test.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass initialSummary and perform no network request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MatePendingReviewCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card, rating control, tags and input follow both application themes.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MatePendingReviewCard.tsx"
           }
         ]
       },
@@ -7673,8 +7782,8 @@
         "data": {
           "values": [
             "mixed",
-          "populated",
-          "zero"
+            "populated",
+            "zero"
           ],
           "reason": "The card covers a leading team, a tied vote, and a game without votes through local fixtures without external requests. With no games it renders nothing, which the component unit test covers.",
           "owner": "frontend-cheer",
