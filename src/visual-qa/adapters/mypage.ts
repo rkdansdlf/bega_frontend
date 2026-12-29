@@ -30,6 +30,9 @@ import type { BrowserNotificationPermission } from '../../utils/browserNotificat
 import type { UserFollowSummary } from '../../api/followShared';
 import type { DiaryViewVisualQaStateOverride } from '../../hooks/useDiaryView';
 import type { MyCheerPostsVisualQaStateOverride } from '../../hooks/useMyCheerPosts';
+import { getViewerQueryScope } from '../../utils/viewerQueryScope';
+import { PRIVATE_QUERY_KEYS } from '../../utils/privateQueryKeys';
+import type { DiarySeasonReport } from '../../api/diarySeasonReport';
 import type { DiaryStatisticsVisualQaStateOverride } from '../../hooks/useDiaryStatistics';
 import type MyPageSeasonTimelineRuntimeComponent from '../../components/mypage/MyPageSeasonTimelineRuntime';
 import type { MyPageViewRuntimeProps } from '../../components/mypage/MyPageViewRuntime';
@@ -807,6 +810,40 @@ const achievementPresets = {
     name: `ACHIEVEMENT-${'X'.repeat(100)}`,
   },
 } as const;
+
+const buildVisualQaSeasonReport = (data: 'empty' | 'single' | 'long-korean'): DiarySeasonReport => {
+  const isEmpty = data === 'empty';
+  const isLong = data === 'long-korean';
+  return {
+    seasonYear: 2026,
+    personaTitle: isEmpty ? '시즌 첫 직관 대기 중' : '직관 불패 승리 요정',
+    personaTagline: isEmpty
+      ? '올해 첫 직관 일기를 남기면 시즌 리포트가 채워집니다.'
+      : '직관 승률 83.3%로 경기장에 갈 때마다 팀에 승리를 부르는 핵심 요정입니다.',
+    totalCount: isEmpty ? 0 : 6,
+    totalWins: isEmpty ? 0 : 5,
+    totalLosses: isEmpty ? 0 : 1,
+    totalDraws: 0,
+    winRate: isEmpty ? 0 : 83.3,
+    yearlyCount: isEmpty ? 0 : 6,
+    yearlyWins: isEmpty ? 0 : 5,
+    yearlyWinRate: isEmpty ? 0 : 83.3,
+    longestWinStreak: isEmpty ? 0 : 4,
+    currentWinStreak: isEmpty ? 0 : 3,
+    mostVisitedStadium: isEmpty ? null : isLong ? '아주 긴 이름을 가진 광주 기아 챔피언스 필드 야구장' : '잠실야구장',
+    mostVisitedCount: isEmpty ? 0 : 4,
+    bestOpponent: isEmpty ? null : 'LG',
+    luckyDay: isEmpty ? null : '일',
+    happiestMonth: isEmpty ? null : '5월',
+    highlights: isEmpty
+      ? ['첫 직관 일기를 작성하면 구장·상대팀·요일별 승률 분석이 시작됩니다.']
+      : ['최장 직관 4연승 달성', isLong
+        ? '모바일 화면에서도 자연스럽게 줄바꿈되어야 하는 매우 긴 시즌 직관 하이라이트 문장입니다.'
+        : '승률이 가장 높은 요일: 일요일'],
+    earnedBadges: [],
+    shareSummaryText: '[BEGA 2026 직관 리포트]',
+  };
+};
 
 export const mypageStateAdapters: Record<string, ComponentStateAdapter> = {
   'mypage.cheer-posts-section': (context) => {
@@ -2375,6 +2412,39 @@ export const mypageStateAdapters: Record<string, ComponentStateAdapter> = {
       captureSelector: '[data-testid="diary-read-mode"]',
       surfaceClassName: 'block min-h-0 w-full max-w-[720px] overflow-visible bg-background p-0 shadow-none',
       theme,
+    };
+  },
+  'mypage.diary-season-report-card': (context) => {
+    if (context.componentId !== 'src/components/mypage/DiarySeasonReportCard.tsx#DiarySeasonReportCard') {
+      throw new Error('mypage.diary-season-report-card only supports DiarySeasonReportCard');
+    }
+    const data = requireStateValueFromMap(context, 'data', { single: 'single' });
+    return {
+      props: {},
+      // 카드가 읽는 조회를 미리 채워 요청 없이 렌더링한다.
+      queryData: [{
+        queryKey: [...PRIVATE_QUERY_KEYS.diaryStatistics(getViewerQueryScope()), 'season-report'],
+        data: buildVisualQaSeasonReport(data as 'single'),
+      }],
+      captureSelector: '[data-testid="diary-season-report-card"]',
+      surfaceClassName: 'block min-h-0 w-full overflow-visible bg-background p-0 shadow-none',
+      theme: resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', { dark: 'dark', light: 'light' }),
+    };
+  },
+  'mypage.diary-season-report-view': (context) => {
+    if (context.componentId !== 'src/components/mypage/DiarySeasonReportCard.tsx#DiarySeasonReportView') {
+      throw new Error('mypage.diary-season-report-view only supports DiarySeasonReportView');
+    }
+    const data = requireStateValueFromMap(context, 'data', {
+      empty: 'empty',
+      single: 'single',
+      'long-korean': 'long-korean',
+    });
+    return {
+      props: { report: buildVisualQaSeasonReport(data as 'empty' | 'single' | 'long-korean') },
+      captureSelector: '[data-testid="diary-season-report-card"]',
+      surfaceClassName: 'block min-h-0 w-full overflow-visible bg-background p-0 shadow-none',
+      theme: resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', { dark: 'dark', light: 'light' }),
     };
   },
   'mypage.badge-showcase': (context) => {

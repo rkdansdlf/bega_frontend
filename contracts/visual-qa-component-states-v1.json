@@ -477,6 +477,120 @@
       "constraints": []
     },
     {
+      "id": "src/components/mypage/DiarySeasonReportCard.tsx#DiarySeasonReportCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mypage.diary-season-report-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single"
+          ],
+          "reason": "The container renders a resolved report seeded into its query.",
+          "owner": "frontend-mypage",
+          "testEvidence": "src/components/mypage/DiarySeasonReportCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The report card renders for the signed-in viewer and performs no permission check.",
+            "owner": "frontend-mypage",
+            "testEvidence": "src/components/mypage/DiarySeasonReportCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "Share and copy use the shared Button; direct states capture the resting view.",
+          "owner": "frontend-mypage",
+          "testEvidence": "src/components/mypage/DiarySeasonReportCard.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Scenarios supply a resolved report and make no request; the one-line loading and error states are not captured by this entry.",
+            "owner": "frontend-mypage",
+            "testEvidence": "src/components/mypage/DiarySeasonReportCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The panel is shown in both application themes.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mypage/DiarySeasonReportCard.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/mypage/DiarySeasonReportCard.tsx#DiarySeasonReportView",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mypage.diary-season-report-view"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single",
+            "long-korean"
+          ],
+          "reason": "The view covers a season without records, a populated season, and long Korean wrapping.",
+          "owner": "frontend-mypage",
+          "testEvidence": "src/components/mypage/DiarySeasonReportCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The report card renders for the signed-in viewer and performs no permission check.",
+            "owner": "frontend-mypage",
+            "testEvidence": "src/components/mypage/DiarySeasonReportCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "Share and copy use the shared Button; direct states capture the resting view.",
+          "owner": "frontend-mypage",
+          "testEvidence": "src/components/mypage/DiarySeasonReportCard.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Scenarios supply a resolved report and make no request; the one-line loading and error states are not captured by this entry.",
+            "owner": "frontend-mypage",
+            "testEvidence": "src/components/mypage/DiarySeasonReportCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The panel is shown in both application themes.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mypage/DiarySeasonReportCard.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/prediction/PredictionDeadlineLiveBanner.tsx#PredictionDeadlineLiveBanner",
       "status": "registered",
       "renderAccess": "module-export",
