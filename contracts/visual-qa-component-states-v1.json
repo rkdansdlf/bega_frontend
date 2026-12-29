@@ -62983,6 +62983,56 @@
       "constraints": []
     },
     {
+      "id": "src/components/stadium/StadiumGuideRuntime.tsx#StadiumTodayContextCard",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/stadium/StadiumGuideRuntime.tsx#StadiumGuideRuntime:data=single|interactions=default|system=idle|variant.theme=light",
+          "state:src/components/stadium/StadiumGuideRuntime.tsx#StadiumGuideRuntime:data=single|interactions=default|system=idle|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The lazy wrapper is mounted by the StadiumGuideRuntime idle scenarios; its content is owned by StadiumTodayContextCard.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper makes no authorization decision.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership stays with the component test or cypress spec named as evidence.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The lazy wrapper performs no transport request of its own.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct host scenarios.",
+          "owner": "frontend-stadium",
+          "testEvidence": "cypress/e2e/stadium.cy.ts"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/stadium/StadiumMapFallback.tsx#StadiumMapFallback",
       "status": "registered",
       "renderAccess": "module-export",
