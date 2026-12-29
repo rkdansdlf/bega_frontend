@@ -193,6 +193,12 @@ GitHub Actions의 [.github/workflows/cloudflare-deploy.yml](.github/workflows/cl
 | [bega_backend](https://github.com/rkdansdlf/bega_backend) | 코어 REST/STOMP API 및 AI BFF 프록시 | Java 21, Spring Boot 4.1, JPA/QueryDSL, PostgreSQL/Oracle, Redis |
 | [bega_AI](https://github.com/rkdansdlf/bega_AI) | KBO RAG 챗봇, AI 코치, STT, Vision 서버 | Python 3.14, FastAPI, pgvector/Oracle, OpenRouter/OpenAI/Gemini |
 
+## 📄 라이선스
+
+Copyright (c) 2026 BEGA. All Rights Reserved.
+
+본 저장소의 소스 코드 및 리소스는 별도 허가 없이 복제, 수정, 재배포 또는 상업적으로 이용할 수 없습니다.
+
 <div align="right">
 
 <a href="#top">⬆️ 맨 위로</a>
