@@ -41,27 +41,27 @@ export default function StadiumTodayContextCard({
     <section
       aria-label="오늘 경기와 모집 중인 메이트"
       data-testid="stadium-today-context-card"
-      className="stadium-guide-panel-strong mb-6 min-w-0 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm [overflow-wrap:anywhere] dark:border-white/15 dark:bg-card sm:p-6"
+      className="stadium-guide-panel-strong mb-6 min-w-0 rounded-xl border border-border bg-card p-4 [overflow-wrap:anywhere] sm:p-6"
     >
-      <h3 className="break-keep text-base font-extrabold text-gray-900 dark:text-white">오늘 경기</h3>
+      <h3 className="break-keep text-base font-extrabold text-foreground">오늘 경기</h3>
       {summary.games.length > 0 ? (
         <ul className="mt-2 space-y-1">
           {summary.games.map((game) => (
-            <li key={game.gameId} className="text-sm text-gray-700 dark:text-white/90">
+            <li key={game.gameId} className="text-sm text-foreground">
               <span className="font-bold tabular-nums">{formatTime(game.startTime)}</span>{' '}
               {getTeamKoreanName(game.awayTeam)} vs {getTeamKoreanName(game.homeTeam)}
             </li>
           ))}
         </ul>
       ) : (
-        <p className="mt-2 break-keep text-sm text-gray-500 dark:text-white/70">
+        <p className="mt-2 break-keep text-sm text-muted-foreground">
           {summary.manualDataRequest
             ? '경기 정보를 준비하고 있습니다.'
             : '오늘 이 구장에서 열리는 경기가 없습니다.'}
         </p>
       )}
 
-      <h3 className="mt-4 break-keep text-base font-extrabold text-gray-900 dark:text-white">
+      <h3 className="mt-4 break-keep text-base font-extrabold text-foreground">
         모집 중인 메이트 {summary.recruitingPartyCount}건
       </h3>
       {summary.parties.length > 0 ? (
@@ -70,7 +70,7 @@ export default function StadiumTodayContextCard({
             <li key={party.id}>
               <Link
                 to={`/mate/${party.id}`}
-                className="flex min-h-11 min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl bg-gray-50 px-3 py-2 text-sm text-gray-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:bg-secondary/60 dark:text-white"
+                className="flex min-h-11 min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl bg-muted px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <span className="min-w-0 break-keep">
                   {formatTime(party.gameTime)} · {party.section}
@@ -83,7 +83,7 @@ export default function StadiumTodayContextCard({
           ))}
         </ul>
       ) : (
-        <p className="mt-2 break-keep text-sm text-gray-500 dark:text-white/70">
+        <p className="mt-2 break-keep text-sm text-muted-foreground">
           지금 모집 중인 파티가 없습니다.
         </p>
       )}
