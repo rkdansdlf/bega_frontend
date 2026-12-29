@@ -2192,6 +2192,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'mypage.diary-charts-section',
     'mypage.diary-edit-mode',
     'mypage.diary-read-mode',
+    'mypage.diary-season-report-card',
     'mypage.diary-statistics',
     'mypage.diary-view-runtime',
     'mypage.diary-view-section',
