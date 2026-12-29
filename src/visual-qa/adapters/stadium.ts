@@ -747,6 +747,48 @@ const resolveSeatMapFilterBarAdapter = (
 };
 
 export const stadiumStateAdapters: Record<string, ComponentStateAdapter> = {
+  'stadium.today-context-card': (context) => {
+    const data = requireStateValueFromMap(context, 'data', {
+      empty: 'empty',
+      single: 'single',
+      'long-korean': 'long-korean',
+    });
+    const theme = resolveDeclaredVariant<'light' | 'dark'>(context, 'theme', {
+      light: 'light',
+      dark: 'dark',
+    });
+    const isEmpty = data === 'empty';
+
+    return {
+      props: {
+        stadiumId: 'JAMSIL',
+        initialSummary: {
+          stadiumId: 'JAMSIL',
+          date: '2026-05-01',
+          games: isEmpty
+            ? []
+            : [{ gameId: 'g1', homeTeam: 'LG', awayTeam: 'KT', startTime: '18:30:00' }],
+          recruitingPartyCount: isEmpty ? 0 : 1,
+          parties: isEmpty
+            ? []
+            : [{
+              id: 1,
+              homeTeam: 'LG',
+              awayTeam: 'KT',
+              gameTime: '18:30:00',
+              section: data === 'long-korean'
+                ? '모바일 화면에서도 자연스럽게 줄바꿈되어야 하는 매우 긴 1루 응원 지정석 구역 이름'
+                : '1루 응원석',
+              currentParticipants: 2,
+              maxParticipants: 4,
+            }],
+        },
+      },
+      captureSelector: '[data-testid="stadium-today-context-card"]',
+      surfaceClassName: 'block min-h-0 w-full max-w-sm overflow-visible bg-background p-2 shadow-none',
+      theme,
+    };
+  },
   'stadium-guide-places': (context) => {
     if (context.componentId !== 'src/components/stadium/StadiumGuidePlacesRuntime.tsx#StadiumGuidePlacesRuntime') {
       throw new Error('stadium-guide-places only supports StadiumGuidePlacesRuntime');

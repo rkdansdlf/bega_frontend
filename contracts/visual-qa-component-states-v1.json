@@ -397,6 +397,73 @@
       "constraints": []
     },
     {
+      "id": "src/components/mate/MateQuickCheckInCard.tsx#MateQuickCheckInCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.quick-check-in-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single"
+          ],
+          "reason": "One party check-in status is shown.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateQuickCheckInCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card does not branch on viewer role; the parent decides whether to mount it.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateQuickCheckInCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "Controls delegate to navigation; harness states render resting views.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateQuickCheckInCard.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass initial data and perform no network request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateQuickCheckInCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "phase",
+            "values": [
+              "upcoming",
+              "started",
+              "done"
+            ],
+            "reason": "The message and button differ before the game, after first pitch, and after check-in.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateQuickCheckInCard.tsx"
+          },
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card follows both application themes.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateQuickCheckInCard.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/mypage/AchievementCelebrationOverlay.tsx#AchievementCelebrationOverlay",
       "status": "registered",
       "renderAccess": "module-export",
@@ -654,6 +721,64 @@
             "reason": "The banner renders inside both application themes.",
             "owner": "frontend-prediction",
             "testEvidence": "src/visual-qa/stateAdapters.test.ts#prediction-streak-defense-banner-adapter"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/stadium/StadiumTodayContextCard.tsx#StadiumTodayContextCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "stadium.today-context-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single",
+            "long-korean"
+          ],
+          "reason": "No games and parties, one of each, and long Korean section names.",
+          "owner": "frontend-stadium",
+          "testEvidence": "src/components/stadium/StadiumTodayContextCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card does not branch on viewer role; the parent decides whether to mount it.",
+            "owner": "frontend-stadium",
+            "testEvidence": "src/components/stadium/StadiumTodayContextCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "Controls delegate to navigation; harness states render resting views.",
+          "owner": "frontend-stadium",
+          "testEvidence": "src/components/stadium/StadiumTodayContextCard.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass initial data and perform no network request.",
+            "owner": "frontend-stadium",
+            "testEvidence": "src/components/stadium/StadiumTodayContextCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card follows both application themes.",
+            "owner": "frontend-stadium",
+            "testEvidence": "src/components/stadium/StadiumTodayContextCard.tsx"
           }
         ]
       },
