@@ -790,6 +790,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/ai/chat/feedback/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["feedbackSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/ai/chat/sessions": {
         parameters: {
             query?: never;
@@ -3202,6 +3218,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["getMyStreakDefense"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/leaderboard/me/streak-milestones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMyStreakMilestones"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5711,6 +5743,15 @@ export interface components {
             message?: string;
             success?: boolean;
         };
+        ApiResponseStreakMilestoneDto: {
+            code?: string;
+            data?: components["schemas"]["StreakMilestoneDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
         ApiResponseTeamRecommendationFavoriteResponseDto: {
             code?: string;
             data?: components["schemas"]["TeamRecommendationFavoriteResponseDto"];
@@ -7512,6 +7553,12 @@ export interface components {
             /** Format: int32 */
             sampleLimit?: number;
         };
+        MilestoneBadge: {
+            achieved?: boolean;
+            nextTarget?: boolean;
+            /** Format: int32 */
+            targetStreak?: number;
+        };
         MovementHighlight: {
             contractValue?: string;
             counterpartyTeam?: string;
@@ -8604,6 +8651,20 @@ export interface components {
             scouterCount?: number;
             /** Format: int32 */
             winsToNextMilestone?: number;
+        };
+        StreakMilestoneDto: {
+            /** Format: int32 */
+            currentStreak?: number;
+            headline?: string;
+            /** Format: int32 */
+            maxStreak?: number;
+            milestones?: components["schemas"]["MilestoneBadge"][];
+            /** Format: int32 */
+            nextMilestoneTarget?: number;
+            /** Format: int32 */
+            progressPercent?: number;
+            /** Format: int32 */
+            remainingToNextMilestone?: number;
         };
         StreamingResponseBody: unknown;
         TargetUser: {
@@ -10285,6 +10346,29 @@ export interface operations {
                 "application/json": string;
             };
         };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    feedbackSummary: {
+        parameters: {
+            query?: {
+                days?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description OK */
             200: {
@@ -14100,6 +14184,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["StreakDefenseSummaryDto"];
+                };
+            };
+        };
+    };
+    getMyStreakMilestones: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseStreakMilestoneDto"];
                 };
             };
         };
