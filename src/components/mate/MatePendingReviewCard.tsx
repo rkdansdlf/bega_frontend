@@ -3,6 +3,7 @@ import {
   fetchPendingReviewReminders,
   submitQuickMateReview,
   type PendingReviewItem,
+  type PendingReviewReminderSummary,
 } from '../../api/matePendingReviews';
 
 const QUICK_REVIEW_TAGS = [
@@ -17,11 +18,16 @@ const CARD_CLASS = 'mb-5 rounded-xl border border-border bg-card p-4';
 
 interface MatePendingReviewCardProps {
   authUserId?: number | null;
+  /** 주어지면 조회하지 않고 이 값으로 렌더링합니다 (Visual QA). */
+  initialSummary?: PendingReviewReminderSummary;
 }
 
-export default function MatePendingReviewCard({ authUserId }: MatePendingReviewCardProps) {
-  const [items, setItems] = useState<PendingReviewItem[]>([]);
-  const [totalCount, setTotalCount] = useState(0);
+export default function MatePendingReviewCard({
+  authUserId,
+  initialSummary,
+}: MatePendingReviewCardProps) {
+  const [items, setItems] = useState<PendingReviewItem[]>(initialSummary?.items ?? []);
+  const [totalCount, setTotalCount] = useState(initialSummary?.totalPendingCount ?? 0);
   const [reloadKey, setReloadKey] = useState(0);
   const [dismissed, setDismissed] = useState(false);
   const [rating, setRating] = useState<number | null>(null);
@@ -31,6 +37,8 @@ export default function MatePendingReviewCard({ authUserId }: MatePendingReviewC
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   useEffect(() => {
+    if (initialSummary) return;
+
     if (!authUserId) {
       setItems([]);
       setTotalCount(0);
@@ -53,7 +61,7 @@ export default function MatePendingReviewCard({ authUserId }: MatePendingReviewC
       });
 
     return () => controller.abort();
-  }, [authUserId, reloadKey]);
+  }, [authUserId, reloadKey, initialSummary]);
 
   const current = items[0];
 
