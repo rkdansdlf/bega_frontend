@@ -2115,6 +2115,35 @@ const resolveMateHostTrustSummaryCardAdapter = (
   };
 };
 
+const resolveMateQuickCheckInCardAdapter = (
+  context: ComponentStateAdapterContext,
+): ComponentStateAdapterResult => {
+  requireStateValue(context, 'data', 'single');
+  const phase = resolveDeclaredVariant(context, 'phase', {
+    upcoming: { now: '2026-05-01T17:00:00+09:00', checkedIn: false },
+    started: { now: '2026-05-01T19:00:00+09:00', checkedIn: false },
+    done: { now: '2026-05-01T18:00:00+09:00', checkedIn: true },
+  });
+  const theme = resolveDeclaredVariant<'light' | 'dark'>(context, 'theme', {
+    light: 'light',
+    dark: 'dark',
+  });
+
+  return {
+    props: {
+      partyId: 1,
+      gameDate: '2026-05-01',
+      gameTime: '18:30:00',
+      onOpenCheckInPage: () => {},
+      initialNow: new Date(phase.now),
+      initialCheckedIn: phase.checkedIn,
+    },
+    captureSelector: '[data-testid="mate-quick-checkin-card"]',
+    surfaceClassName: 'block min-h-0 w-full max-w-sm overflow-visible bg-background p-2 shadow-none',
+    theme,
+  };
+};
+
 const resolveMatePendingReviewCardAdapter = (
   context: ComponentStateAdapterContext,
 ): ComponentStateAdapterResult => {
@@ -2154,6 +2183,7 @@ const resolveMatePendingReviewCardAdapter = (
 };
 
 export const mateStateAdapters: Record<string, ComponentStateAdapter> = {
+  'mate.quick-check-in-card': (context) => resolveMateQuickCheckInCardAdapter(context),
   'mate.pending-review-card': (context) => resolveMatePendingReviewCardAdapter(context),
   'mate.guide-panel': (context) => resolveMateGuidePanelAdapter(context),
   'mate.host-direct-message-card': (context) => resolveMateHostDirectMessageCardAdapter(context),
