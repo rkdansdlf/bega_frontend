@@ -5,7 +5,13 @@ import {
   type PartyFavoriteSummary,
 } from '../../api/mateFavoriteSummary';
 
-export default function MateFavoriteClosingSoonCard() {
+interface MateFavoriteClosingSoonCardProps {
+  refreshKey?: number;
+}
+
+export default function MateFavoriteClosingSoonCard({
+  refreshKey = 0,
+}: MateFavoriteClosingSoonCardProps = {}) {
   const [closingSoonOnly, setClosingSoonOnly] = useState(false);
   const [summary, setSummary] = useState<PartyFavoriteSummary | null>(null);
   const [isFailed, setIsFailed] = useState(false);
@@ -28,7 +34,7 @@ export default function MateFavoriteClosingSoonCard() {
       });
 
     return () => controller.abort();
-  }, [closingSoonOnly]);
+  }, [closingSoonOnly, refreshKey]);
 
   if (isFailed || !summary || summary.totalFavoriteCount === 0) {
     return null;

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useRef } from 'react';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 
 import {
   useMateListController,
@@ -101,6 +101,17 @@ export default function Mate({ visualQaStateOverride: visualQaStateOverrideProp 
     ? liveController
     : visualQaStateOverride?.controller ?? liveController;
   const effectiveViewMode = controller.isDesktopListLayout ? mateListViewMode : 'grid';
+  const [favoriteRefreshKey, setFavoriteRefreshKey] = useState(0);
+  const prevUpdatingPartyIdRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    const prev = prevUpdatingPartyIdRef.current;
+    const curr = controller.favoriteUpdatingPartyId ?? null;
+    if (prev !== null && curr === null) {
+      setFavoriteRefreshKey((count) => count + 1);
+    }
+    prevUpdatingPartyIdRef.current = curr;
+  }, [controller.favoriteUpdatingPartyId]);
 
   return (
     <div
@@ -110,7 +121,7 @@ export default function Mate({ visualQaStateOverride: visualQaStateOverrideProp 
       <div className="mate-list-page__content relative z-10 mx-auto max-w-7xl px-4 py-5 pb-8 sm:px-6 lg:px-8 2xl:max-w-[1440px]">
         {!visualQaStateOverride && controller.authUserId ? (
           <Suspense fallback={null}>
-            <MateFavoriteClosingSoonCard />
+            <MateFavoriteClosingSoonCard refreshKey={favoriteRefreshKey} />
           </Suspense>
         ) : null}
         {visualQaStateOverride?.phase === 'controls-fallback' ? (
