@@ -77,6 +77,22 @@ const raw = async (input) => {
   return { data, width: info.width, height: info.height };
 };
 
+/**
+ * Chrome caches scaled decodes per image file and may draw a small use of a file from the copy it already
+ * scaled for a larger use. A team logo shown at 32px and 16px on /mate then rasters in one of two ways
+ * (56px apart) depending on which was painted first, i.e. on machine speed; waiting or repainting does not
+ * undo it. Giving every <img> its own copy of the file removes that sharing without touching the layout.
+ */
+const separateImageCopies = (page) => page.evaluate(() => Promise.all([...document.images].map(async (img) => {
+  if (!img.currentSrc || !img.naturalWidth) return;
+  const copy = URL.createObjectURL(await (await fetch(img.currentSrc)).blob());
+  img.closest('picture')?.querySelectorAll('source').forEach((source) => source.remove());
+  img.removeAttribute('srcset');
+  img.src = copy;
+  await img.decode();
+})));
+
+/** Returns the screen as painted, and the same page painted again with no scaled image shared. */
 const capture = async (browser, baseUrl, screen) => {
   const context = await browser.newContext({
     viewport: { width: screen.width, height: screen.width > 600 ? 900 : 844 },
@@ -143,7 +159,10 @@ const capture = async (browser, baseUrl, screen) => {
     await page.evaluate(() => Promise.all([...document.images].map((img) => img.decode().catch(() => {}))));
     await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
     await page.waitForTimeout(300);
-    return await page.screenshot({ animations: 'disabled' });
+    const shot = await page.screenshot({ animations: 'disabled' });
+    await separateImageCopies(page);
+    await page.waitForTimeout(300);
+    return { shot, unsharedShot: await page.screenshot({ animations: 'disabled' }) };
   } finally {
     await context.close();
   }
@@ -165,7 +184,7 @@ const main = async () => {
   const failures = [];
   try {
     for (const screen of SCREENS.filter((s) => !only || only.includes(s.name))) {
-      const shot = await capture(browser, baseUrl, screen);
+      const { shot, unsharedShot } = await capture(browser, baseUrl, screen);
       const baselinePath = path.join(BASELINE_DIR, `${screen.name}.png`);
       writeFileSync(path.join(REPORT_DIR, `${screen.name}.actual.png`), shot);
       if (update) {
@@ -184,6 +203,12 @@ const main = async () => {
         failures.push(screen.name);
         console.log(`SIZE       ${screen.name}: ${expected.width}x${expected.height} -> ${actual.width}x${actual.height}`);
       } else if (result.changed > THRESHOLDS.maxPixels) {
+        // A real design change shows in both shots; only the image-cache difference disappears in the second.
+        const unshared = comparePixels(expected, await raw(unsharedShot));
+        if (!unshared.sizeMismatch && unshared.changed <= THRESHOLDS.maxPixels) {
+          console.log(`ok         ${screen.name}: ${unshared.changed} pixels changed (${result.changed} before separating shared image decodes)`);
+          continue;
+        }
         failures.push(screen.name);
         const diffPath = path.join(REPORT_DIR, `${screen.name}.diff.png`);
         await sharp(result.diff, { raw: { width: actual.width, height: actual.height, channels: 4 } }).png().toFile(diffPath);
