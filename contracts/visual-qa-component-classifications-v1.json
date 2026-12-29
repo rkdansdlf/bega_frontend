@@ -42,6 +42,16 @@
       "exportName": "default"
     },
     {
+      "id": "src/components/mate/MateQuickCheckInCard.tsx#MateQuickCheckInCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
       "id": "src/components/mate/MatePendingReviewCard.tsx#CARD_CLASS",
       "classification": "nonvisual",
       "basis": "static-non-callable-runtime-shape",
@@ -129,6 +139,16 @@
     },
     {
       "id": "src/components/prediction/PredictionStreakDefenseBanner.tsx#PredictionStreakDefenseBanner",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/stadium/StadiumTodayContextCard.tsx#StadiumTodayContextCard",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
       "reason": "The callable contains JSX and is included as a visual React render unit.",
@@ -16354,6 +16374,16 @@
     },
     {
       "id": "src/components/mypage/DiaryformRuntime.tsx#DiaryViewSection",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/mypage/DiarySeasonReportCard.tsx#DiarySeasonReportCard",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
       "reason": "The callable contains JSX and is included as a visual React render unit.",

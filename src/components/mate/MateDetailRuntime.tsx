@@ -236,7 +236,7 @@ export default function MateDetailRuntime({
               hostApplications={hostApplications}
               hostApplicationCounts={hostApplicationCounts}
               onApply={handleApply}
-              onOpenCheckInPage={handleCheckIn}
+              onOpenCheckInPage={() => handleCheckIn()}
               onManageParty={handleManageParty}
               onOpenChat={handleOpenChat}
               onBrowsePartyList={handleBrowsePartyList}
