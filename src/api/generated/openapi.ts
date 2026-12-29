@@ -3178,6 +3178,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/leaderboard/me/rival-promotion": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMyRivalPromotionSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/leaderboard/me/streak-defense": {
         parameters: {
             query?: never;
@@ -4109,6 +4125,22 @@ export interface paths {
         };
         /** List host reviews */
         get: operations["getReviewsByHost"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/reviews/host/{handle}/trust-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getHostTrustSummary"];
         put?: never;
         post?: never;
         delete?: never;
@@ -5180,6 +5212,15 @@ export interface components {
             message?: string;
             success?: boolean;
         };
+        ApiResponseHostTrustSummaryDto: {
+            code?: string;
+            data?: components["schemas"]["HostTrustSummaryDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
         ApiResponseInitMediaUploadResponse: {
             code?: string;
             data?: components["schemas"]["InitMediaUploadResponse"];
@@ -5193,6 +5234,15 @@ export interface components {
             code?: string;
             /** Format: int32 */
             data?: number;
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponseLeaderboardRivalPromotionDto: {
+            code?: string;
+            data?: components["schemas"]["LeaderboardRivalPromotionDto"];
             errors?: {
                 [key: string]: string;
             };
@@ -6617,6 +6667,20 @@ export interface components {
             hotCheerPosts?: components["schemas"]["PostSummaryRes"][];
             rankingSnapshot?: components["schemas"]["HomeRankingSnapshotDto"];
         };
+        HostTrustSummaryDto: {
+            /** Format: double */
+            averageRating?: number;
+            /** Format: int64 */
+            completedHostPartyCount?: number;
+            hostHandle?: string;
+            hostName?: string;
+            /** Format: int32 */
+            positiveReviewRate?: number;
+            recentHighlights?: components["schemas"]["RecentReviewHighlight"][];
+            /** Format: int32 */
+            totalReviewCount?: number;
+            trustBadge?: string;
+        };
         HotStreakDto: {
             handle?: string;
             /** Format: int32 */
@@ -6684,6 +6748,35 @@ export interface components {
             /** Format: int32 */
             streak?: number;
             userName?: string;
+        };
+        LeaderboardRivalPromotionDto: {
+            /** Format: int32 */
+            currentStreak?: number;
+            currentTierLabel?: string;
+            currentTierName?: string;
+            /** Format: int32 */
+            estimatedWinsToNextTier?: number;
+            /** Format: int32 */
+            estimatedWinsToOvertakeNextRival?: number;
+            /** Format: int32 */
+            myLevel?: number;
+            /** Format: int64 */
+            myRank?: number;
+            /** Format: int64 */
+            myScore?: number;
+            nextTierLabel?: string;
+            nextTierName?: string;
+            /** Format: int32 */
+            nextWinComboPoints?: number;
+            /** Format: int64 */
+            pointsToNextTier?: number;
+            /** Format: int64 */
+            pointsToOvertakeNextRival?: number;
+            rivalsAhead?: components["schemas"]["RivalEntry"][];
+            rivalsBehind?: components["schemas"]["RivalEntry"][];
+            scope?: string;
+            /** Format: int64 */
+            totalRankedUsers?: number;
         };
         LeagueStartDatesDto: {
             koreanSeriesStart?: string;
@@ -8087,6 +8180,13 @@ export interface components {
             teamDetails: components["schemas"]["TeamRankingDetail"][];
             teamIdsInOrder: string[];
         };
+        RecentReviewHighlight: {
+            comment?: string;
+            /** Format: date-time */
+            createdAt?: string;
+            /** Format: int32 */
+            rating?: number;
+        };
         RecentScoreDto: {
             /** Format: int32 */
             baseScore?: number;
@@ -8211,6 +8311,19 @@ export interface components {
             size?: number;
             /** Format: int64 */
             totalElements?: number;
+        };
+        RivalEntry: {
+            handle?: string;
+            /** Format: int64 */
+            rank?: number;
+            /** Format: int64 */
+            score?: number;
+            /** Format: int64 */
+            scoreGap?: number;
+            tierLabel?: string;
+            /** Format: int32 */
+            userLevel?: number;
+            userName?: string;
         };
         RoleChangeRequestDto: {
             reason?: string;
@@ -13854,6 +13967,26 @@ export interface operations {
             };
         };
     };
+    getMyRivalPromotionSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseLeaderboardRivalPromotionDto"];
+                };
+            };
+        };
+    };
     getMyStreakDefense: {
         parameters: {
             query?: {
@@ -15504,6 +15637,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["PagedModelMateReviewResponse"];
+                };
+            };
+        };
+    };
+    getHostTrustSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                handle: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseHostTrustSummaryDto"];
                 };
             };
         };
