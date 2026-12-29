@@ -1100,6 +1100,16 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/cheer/CheerBattleRecapCard.tsx#CheerBattleRecapCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
       "id": "src/components/cheer/CheerCommunityPulse.tsx#CheerCommunityPulse",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -1140,6 +1150,15 @@
     },
     {
       "id": "src/components/cheer/CheerComposerRuntime.tsx#LazyCheerWriteModal",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/cheer/CheerComposerRuntime.tsx#LazyCheerSafetyCheckBanner",
       "classification": "visual",
       "basis": "reviewed-react-wrapper",
       "reason": "The declaration is created with the React lazy component wrapper.",
@@ -3550,7 +3569,36 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/mate/MateDetailInfoSections.tsx#LazyMateHostTrustSummaryCard",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/mate/MateDetailInfoSections.tsx#MateDetailInfoSections",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/mate/MateHostDirectMessageCard.tsx#MateHostDirectMessageCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
       "reason": "The callable contains JSX and is included as a visual React render unit.",
@@ -4960,6 +5008,16 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/mate/MateTicketAutoFillSummary.tsx#MateTicketAutoFillSummary",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
       "id": "src/components/mate/MateTodayCountBadge.tsx#MateTodayCountBadge",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -5435,24 +5493,6 @@
       "exportName": "NotificationUserPlusIcon"
     },
     {
-      "id": "src/components/mypage/NotificationPanel.tsx#CHEER_NOTIFICATION_TYPES",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable array-literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=array-literal",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
-      "id": "src/components/mypage/NotificationPanel.tsx#MATE_NOTIFICATION_TYPES",
-      "classification": "nonvisual",
-      "basis": "static-non-callable-runtime-shape",
-      "reason": "The TSX runtime declaration is a non-callable array-literal, not a React component.",
-      "testEvidence": "visual-qa-component-inventory runtimeShape=array-literal",
-      "owner": "frontend-platform",
-      "renderAccess": "hosted"
-    },
-    {
       "id": "src/components/mypage/NotificationPanel.tsx#NotificationPanel",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -5588,6 +5628,16 @@
     },
     {
       "id": "src/components/offseason/OffSeasonHomePrimaryRuntime.tsx#OffSeasonHomePrimaryRuntime",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.tsx#OffseasonFavoriteTeamHighlightCard",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
       "reason": "The callable contains JSX and is included as a visual React render unit.",
@@ -6525,6 +6575,16 @@
     },
     {
       "id": "src/components/common/TeamLogo.tsx#TeamLogo",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/common/TeamRecommendationShareCard.tsx#TeamRecommendationShareCard",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
       "reason": "The callable contains JSX and is included as a visual React render unit.",
@@ -7979,6 +8039,25 @@
       "exportName": "UsersAdminPanel"
     },
     {
+      "id": "src/components/admin/AdminReportAiTriageCard.tsx#AdminReportAiTriageCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/admin/AdminReportAiTriageCard.tsx#BADGE_CLASS_MAP",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable object-literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=object-literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/ads/AdSlot.tsx#AdSlot",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -8786,6 +8865,25 @@
       "testEvidence": "visual-qa icon gallery exact symbol coverage",
       "renderAccess": "module-export",
       "exportName": "CommentTrashIcon"
+    },
+    {
+      "id": "src/components/cheer/CheerSafetyCheckBanner.tsx#CheerSafetyCheckBanner",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/cheer/CheerSafetyCheckBanner.tsx#TONE_CLASS_MAP",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable object-literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=object-literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
     },
     {
       "id": "src/components/common/CoachMarkdown.tsx#CoachMarkdown",
@@ -9782,6 +9880,43 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/home/HomeFavoriteTeamFocusCard.tsx#ACTION_LINK_CLASS",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/home/HomeFavoriteTeamFocusCard.tsx#HomeFavoriteTeamFocusCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/home/HomeFavoriteTeamFocusCard.tsx#LazyTeamLogo",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/home/HomeFavoriteTeamFocusCard.tsx#PRIMARY_ACTION_BUTTON_CLASS",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/home/HomeGameCard.tsx#HOME_GAME_ARROW_ICON_CLASS",
       "classification": "nonvisual",
       "basis": "static-non-callable-runtime-shape",
@@ -10044,6 +10179,15 @@
       "basis": "reviewed-jsx-callable",
       "reason": "The callable contains JSX and is included as a visual React render unit.",
       "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/home/HomeMatchPanel.tsx#LazyHomeFavoriteTeamFocusCard",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
       "owner": "frontend-platform",
       "renderAccess": "hosted"
     },
@@ -19446,6 +19590,15 @@
       "exportName": "default"
     },
     {
+      "id": "src/components/profile/UserProfile.tsx#UserProfileActivityStrip",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/profile/UserProfile.tsx#UserProfilePostsSection",
       "classification": "visual",
       "basis": "reviewed-react-wrapper",
@@ -19735,6 +19888,16 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/profile/UserProfileActivityStrip.tsx#UserProfileActivityStrip",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
       "id": "src/components/profile/UserProfilePostsSection.tsx#UserProfilePostsSection",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -19842,6 +20005,16 @@
       "exportName": "RankingRotateCcwIcon"
     },
     {
+      "id": "src/components/ranking/RankingPredictionAccuracyCard.tsx#RankingPredictionAccuracyCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
       "id": "src/components/ranking/RankingPredictionResultPanel.tsx#RankingPredictionResultPanel",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -19853,6 +20026,16 @@
     },
     {
       "id": "src/components/retro/AuthenticatedRetroLeaderboard.tsx#AuthenticatedRetroLeaderboard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "default"
+    },
+    {
+      "id": "src/components/retro/LeaderboardRivalPromotionCard.tsx#LeaderboardRivalPromotionCard",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
       "reason": "The callable contains JSX and is included as a visual React render unit.",

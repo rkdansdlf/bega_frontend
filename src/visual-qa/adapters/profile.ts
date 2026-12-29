@@ -80,6 +80,35 @@ export const profileStateAdapters: Record<string, ComponentStateAdapter> = {
     '사용자 프로필을 불러오는 중입니다.',
     'UserProfile 위임 경계가 준비되었습니다.',
   ),
+  'profile.user-profile-activity-strip': (context) => {
+    if (context.componentId !== 'src/components/profile/UserProfileActivityStrip.tsx#UserProfileActivityStrip') {
+      throw new Error('profile.user-profile-activity-strip only supports UserProfileActivityStrip');
+    }
+    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+      dark: 'dark',
+      light: 'light',
+    });
+    const isMax = context.states.data === 'maximum-supported';
+    return {
+      props: {
+        handle: '@visual-qa-fan',
+        initialSummary: {
+          activityTier: isMax ? '열혈 직관러' : '응원 루키',
+          cheerPostCount: isMax ? 142 : 1,
+          diaryCount: isMax ? 38 : 0,
+          favoriteTeamId: 'LG',
+          favoriteTeamName: 'LG 트윈스',
+          handle: '@visual-qa-fan',
+          mateHostedCount: isMax ? 12 : 0,
+          mateJoinedCount: isMax ? 18 : 0,
+          totalMateCount: isMax ? 30 : 0,
+        },
+      },
+      captureSelector: '[data-testid="user-profile-activity-strip"]',
+      surfaceClassName: 'block min-h-0 w-full max-w-none overflow-visible bg-transparent p-0 shadow-none',
+      theme,
+    };
+  },
   'profile.user-profile-posts-section': (context) => resolvePredictionRuntimeBoundary(
     context,
     'src/components/profile/UserProfilePostsSection.tsx#UserProfilePostsSection',

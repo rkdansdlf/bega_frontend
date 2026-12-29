@@ -5,6 +5,7 @@ import { fetchHotPosts, type CheerPost } from '../../api/cheerApi';
 import { fetchLeaderboard } from '../../api/leaderboardPublic';
 import type { LeaderboardEntry } from '../../api/leaderboard';
 import { extractPopularCheerTags } from '../../utils/cheerCommunityPulse';
+import CheerBattleRecapCard from './CheerBattleRecapCard';
 
 export type CheerCommunityPulseVisualQaStateOverride = {
   hotPosts?: Array<Pick<CheerPost, 'content'>>;
@@ -122,6 +123,10 @@ export default function CheerCommunityPulse({
           </p>
         )}
       </section>
+
+      {visualQaStateOverride === undefined ? (
+        <CheerBattleRecapCard onOpenComposer={() => goTo('/cheer/write')} />
+      ) : null}
     </div>
   );
 }

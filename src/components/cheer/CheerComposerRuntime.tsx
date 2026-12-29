@@ -27,6 +27,7 @@ import type { LinkedPostTarget } from './CheerPresentation';
 import type { LinkedComposerRouteLoader } from './CheerLinkedComposerRoute';
 
 const LazyCheerWriteModal = lazy(() => import('./CheerWriteModal'));
+const LazyCheerSafetyCheckBanner = lazy(() => import('./CheerSafetyCheckBanner'));
 
 type CheerInfiniteData = InfiniteData<PageResponse<CheerPost>>;
 type OrdinaryCheerPostType = Extract<CheerPost['postType'], 'NORMAL' | 'NOTICE'>;
@@ -708,6 +709,14 @@ export default function CheerComposerRuntime({
                                 {effectiveComposerSubmitting ? '등록 중...' : '게시하기'}
                             </button>
                         </div>
+                        {!visualQaStateOverride ? (
+                            <Suspense fallback={null}>
+                                <LazyCheerSafetyCheckBanner
+                                    content={composerContent}
+                                    disabled={effectiveComposerSubmitting}
+                                />
+                            </Suspense>
+                        ) : null}
                         {composerPreviews.length > 0 && (
                             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
                                 {composerPreviews.map((preview, index) => (

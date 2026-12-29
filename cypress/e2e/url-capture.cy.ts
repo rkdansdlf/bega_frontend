@@ -1,29 +1,15 @@
 /// <reference types="cypress" />
 
+// 화면이 어떤 API 주소를 부르는지 본다. 배포한 앱은 API를 자기 주소의 /api 로만 불러야 한다.
 describe('URL Capture Test', () => {
     const capturedUrls: string[] = [];
 
     beforeEach(() => {
-        // Clear previous captures
         capturedUrls.length = 0;
 
-        // Capture ALL API requests
-        cy.intercept('**/*', (req) => {
-            if (req.url.includes('/api/')) {
-                const urlInfo = `${req.method} ${req.url}`;
-                capturedUrls.push(urlInfo);
-
-                Cypress.log({
-                    name: 'API',
-                    message: urlInfo,
-                    consoleProps: () => ({
-                        'Full URL': req.url,
-                        'Method': req.method,
-                        'Relative?': req.url.startsWith('http') ? 'NO (Absolute)' : 'YES (Relative)'
-                    })
-                });
-            }
-            req.continue();
+        // middleware 라야 mockAPI 가 답하는 요청까지 모두 지나간다.
+        cy.intercept({ url: '**/*', middleware: true }, (req) => {
+            if (req.url.includes('/api/')) capturedUrls.push(`${req.method} ${req.url}`);
         });
 
         cy.login('user');
@@ -31,34 +17,29 @@ describe('URL Capture Test', () => {
     });
 
     afterEach(() => {
-        // Write captured URLs to console
-        cy.task('log', '='.repeat(80));
-        cy.task('log', 'CAPTURED API REQUESTS:');
-        cy.task('log', '='.repeat(80));
-        capturedUrls.forEach((url, index) => {
-            cy.task('log', `${index + 1}. ${url}`);
-        });
-        cy.task('log', '='.repeat(80));
+        cy.task('log', ['CAPTURED API REQUESTS:', ...capturedUrls].join('\n'));
     });
+
+    const assertApiRequests = (path: string) => {
+        cy.wrap(capturedUrls).should((urls) => {
+            expect(urls.map((entry) => new URL(entry.split(' ')[1]).pathname), 'page API request').to.include(path);
+        });
+        cy.then(() => {
+            const origin = new URL(String(Cypress.config('baseUrl'))).origin;
+            const outside = capturedUrls.filter((entry) => !entry.split(' ')[1].startsWith(`${origin}/api/`));
+            expect(outside, 'API requests outside the app origin').to.deep.equal([]);
+        });
+    };
 
     it('Prediction Page - Capture all API requests', () => {
         cy.visit('/prediction');
-        cy.wait(3000);
-
-        // Log summary
-        cy.then(() => {
-            const summary = capturedUrls.join('\n');
-            expect(capturedUrls.length).to.be.greaterThan(0);
-        });
+        cy.contains('전력분석실').should('be.visible');
+        assertApiRequests('/api/matches/day');
     });
 
     it('Diary Page - Capture all API requests', () => {
         cy.visit('/mypage');
         cy.contains('직관 기록').should('be.visible');
-        cy.wait(3000);
-
-        cy.then(() => {
-            expect(capturedUrls.length).to.be.greaterThan(0);
-        });
+        assertApiRequests('/api/diary/entries');
     });
 });

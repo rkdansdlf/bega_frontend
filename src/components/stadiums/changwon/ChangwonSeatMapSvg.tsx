@@ -28,6 +28,7 @@ import {
 
 type Props = SeatMapSvgBaseProps<ChangwonBlock> & {
   filterGroup?: ChangwonCategoryGroup | null;
+  showZoomControls?: boolean;
 };
 
 interface GeometryBounds {
@@ -105,7 +106,7 @@ export default function ChangwonSeatMapSvg({
   maxZoom,
   zoomStep,
   enableAutoCenter = true,
-  onFullscreen,
+  showZoomControls = true,
 }: Props) {
   const [imageFailed, setImageFailed] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -806,6 +807,7 @@ export default function ChangwonSeatMapSvg({
           )}
         </svg>
       </div>
+      {showZoomControls && (
       <div className="pointer-events-none absolute inset-x-0 top-2 z-10 flex items-start justify-end px-3">
         <div className="pointer-events-auto flex items-center gap-1 rounded-xl border border-slate-200/60 bg-white/90 p-1 shadow-sm backdrop-blur-sm dark:border-slate-700/60 dark:bg-slate-900/90">
           <button
@@ -831,21 +833,9 @@ export default function ChangwonSeatMapSvg({
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M5 12h14" /></svg>
           </button>
-          {onFullscreen && (
-            <button
-              type="button"
-              data-testid="changwon-seatmap-fullscreen-open"
-              className={zoomBtnCls}
-              onClick={onFullscreen}
-              aria-label="창원 좌석도 전체화면"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
-              </svg>
-            </button>
-          )}
         </div>
       </div>
+      )}
     </div>
     </div>
   );

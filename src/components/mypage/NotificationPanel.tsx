@@ -37,8 +37,16 @@ import {
 import { handleNotificationPanelClick } from './notificationPanelClick';
 import { runNotificationSessionAction } from './notificationSessionAction';
 import { reconcileSnapshotReads } from './notificationReadReconcile';
+import {
+  countUnreadByNotificationTab,
+  filterNotifications,
+  getNotificationTabLabel,
+  MATE_NOTIFICATION_TYPES,
+  NOTIFICATION_TAB_ORDER,
+  type NotificationCategoryTab,
+} from '../../utils/notificationFilter';
 
-export type TabType = 'ALL' | 'MATE' | 'CHEER';
+export type TabType = NotificationCategoryTab;
 
 export type NotificationPanelRuntime = {
   deleteNotification?: (notificationId: number) => Promise<void>;
@@ -58,28 +66,6 @@ export type NotificationPanelProps = {
   runtimeOverride?: NotificationPanelRuntime;
 };
 
-const MATE_NOTIFICATION_TYPES: NotificationType[] = [
-  'APPLICATION_RECEIVED',
-  'APPLICATION_APPROVED',
-  'APPLICATION_REJECTED',
-  'PARTY_EXPIRED',
-  'PARTY_AUTO_COMPLETED',
-  'PARTY_CANCELLED_HOST_DELETED',
-  'PARTY_PARTICIPANT_LEFT',
-  'GAME_TOMORROW_REMINDER',
-  'GAME_DAY_REMINDER',
-  'HOST_RESPONSE_NUDGE',
-  'REVIEW_REQUEST',
-];
-
-const CHEER_NOTIFICATION_TYPES: NotificationType[] = [
-  'POST_COMMENT',
-  'COMMENT_REPLY',
-  'POST_LIKE',
-  'POST_REPOST',
-  'NEW_FOLLOWER',
-  'FOLLOWING_NEW_POST',
-];
 
 export default function NotificationPanel({
   browserPermissionOverride,
@@ -111,6 +97,7 @@ export default function NotificationPanel({
     })),
   );
   const [activeTab, setActiveTab] = useState<TabType>(initialActiveTabOverride);
+  const [unreadOnly, setUnreadOnly] = useState(false);
   const [liveBrowserPermission, setLiveBrowserPermission] = useState<BrowserNotificationPermission>(
     () => browserPermissionOverride ?? getBrowserNotificationPermission(),
   );
@@ -332,12 +319,15 @@ export default function NotificationPanel({
     return groups;
   };
 
-  const filteredNotifications = useMemo(() => notifications.filter((notification) => {
-    if (activeTab === 'ALL') return true;
-    if (activeTab === 'MATE') return MATE_NOTIFICATION_TYPES.includes(notification.type);
-    if (activeTab === 'CHEER') return CHEER_NOTIFICATION_TYPES.includes(notification.type);
-    return true;
-  }), [notifications, activeTab]);
+  const unreadByTab = useMemo(
+    () => countUnreadByNotificationTab(notifications),
+    [notifications],
+  );
+
+  const filteredNotifications = useMemo(
+    () => filterNotifications(notifications, activeTab, unreadOnly),
+    [notifications, activeTab, unreadOnly],
+  );
 
   const groupedNotifications = groupNotifications(filteredNotifications);
 
@@ -361,8 +351,8 @@ export default function NotificationPanel({
 
       <div className="border-b border-gray-100 bg-white dark:border-border dark:bg-card">
         <div className="flex flex-col gap-1 px-[8px] py-[8px]">
-          <div data-testid="notification-tabs" className="grid w-full grid-cols-2 gap-1 min-[360px]:grid-cols-3" role="tablist" aria-label="알림 카테고리">
-            {(['ALL', 'MATE', 'CHEER'] as TabType[]).map((tab) => (
+          <div data-testid="notification-tabs" className="flex w-full flex-wrap gap-1" role="tablist" aria-label="알림 카테고리">
+            {NOTIFICATION_TAB_ORDER.map((tab) => (
               <button
                 type="button"
                 key={tab}
@@ -370,26 +360,45 @@ export default function NotificationPanel({
                 aria-selected={activeTab === tab}
                 data-testid={`notification-tab-${tab.toLowerCase()}`}
                 onClick={() => setActiveTab(tab)}
-                className={`min-h-11 last:col-span-2 min-[360px]:last:col-span-1 whitespace-nowrap rounded-md border-b-2 px-[8px] text-body font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${activeTab === tab
-                  ? 'border-primary text-primary'
+                className={`inline-flex min-h-11 min-w-11 flex-auto items-center justify-center gap-1 whitespace-nowrap rounded-md border-b-2 px-[8px] text-body font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${activeTab === tab
+                  ? 'border-primary text-primary dark:text-primary-light'
                   : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300 dark:hover:text-white'
                   }`}
               >
-                {tab === 'ALL' ? '전체' : tab === 'MATE' ? '메이트' : '응원석'}
+                <span>{getNotificationTabLabel(tab)}</span>
+                {unreadByTab[tab] > 0 && (
+                  <span className="rounded-full bg-primary/15 px-1.5 py-0.5 text-11 font-bold leading-none text-primary dark:text-primary-light">
+                    {unreadByTab[tab] > 99 ? '99+' : unreadByTab[tab]}
+                  </span>
+                )}
               </button>
             ))}
           </div>
-          {unreadCount > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
             <button
               type="button"
-              data-testid="notification-mark-all-read"
-              onClick={handleMarkAllRead}
-              className="flex min-h-11 shrink-0 items-center justify-center gap-1 self-end rounded-md px-[8px] text-body text-gray-500 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:text-gray-300"
+              data-testid="notification-unread-only-toggle"
+              aria-pressed={unreadOnly}
+              onClick={() => setUnreadOnly((prev) => !prev)}
+              className={`min-h-11 rounded-full border px-3 py-1 text-caption font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${unreadOnly
+                ? 'border-primary bg-primary/10 text-primary dark:text-primary-light'
+                : 'border-gray-200 text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-input/50'
+                }`}
             >
-              <NotificationCheckCheckIcon className="h-4 w-4" />
-              모두 읽음
+              안 읽음만 ({unreadCount})
             </button>
-          )}
+            {unreadCount > 0 && (
+              <button
+                type="button"
+                data-testid="notification-mark-all-read"
+                onClick={handleMarkAllRead}
+                className="flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-md px-[8px] text-body text-gray-500 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:text-gray-300"
+              >
+                <NotificationCheckCheckIcon className="h-4 w-4" />
+                모두 읽음
+              </button>
+            )}
+          </div>
         </div>
       </div>
 
@@ -429,7 +438,7 @@ export default function NotificationPanel({
               새로운 알림이 없습니다
             </p>
             <p className="break-words text-body text-gray-500 dark:text-gray-300">
-              {activeTab === 'ALL' ? '새 알림이 오면 여기에 표시됩니다.' : '해당 카테고리의 알림이 없습니다.'}
+              {unreadOnly ? '읽지 않은 알림이 없습니다.' : activeTab === 'ALL' ? '새 알림이 오면 여기에 표시됩니다.' : '해당 카테고리의 알림이 없습니다.'}
             </p>
           </div>
         ) : (

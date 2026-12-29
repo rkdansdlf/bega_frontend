@@ -182,6 +182,8 @@ const EMPTY_HOME_AUTH_SNAPSHOT: HomeAuthSnapshot = {
     userId: null,
     isLoggedIn: false,
     isAdmin: false,
+    favoriteTeam: null,
+    favoriteTeamColor: null,
 };
 
 type HomeLiveSummaryTimeoutWarningState = {
@@ -1469,6 +1471,9 @@ export default function HomeRuntime() {
                                 scheduledPrimaryGamesBySourceDate={scheduledPrimaryGamesBySourceDate}
                                 scheduledSecondaryGamesBySourceDate={scheduledSecondaryGamesBySourceDate}
                                 shouldMountTeamLogos={shouldMountHomeTeamLogos}
+                                selectedDateKey={selectedDateKey}
+                                favoriteTeam={isLoggedIn ? (homeAuthSnapshot.favoriteTeam ?? null) : null}
+                                favoriteTeamColor={isLoggedIn ? (homeAuthSnapshot.favoriteTeamColor ?? null) : null}
                                 LoadingCardComponent={HomeMatchPanelFallbackCard}
                                 onRetry={() => void loadHomeBootstrap(selectedDate, true)}
                                 onSelectPrediction={handleGameCardSelectPrediction}

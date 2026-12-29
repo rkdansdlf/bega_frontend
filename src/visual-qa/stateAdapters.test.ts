@@ -1925,6 +1925,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'admin.page-shell',
     'admin.place-dialog',
     'admin.posts-panel',
+    'admin.report-ai-triage-card',
     'admin.report-detail-drawer',
     'admin.reports-panel',
     'admin.role-change-dialog',
@@ -1974,6 +1975,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'cheer-feed.empty',
     'cheer-feed.error',
     'cheer-feed.login-required',
+    'cheer.battle-recap',
     'cheer.bookmarks',
     'cheer.bookmarks-page',
     'cheer.card',
@@ -2001,6 +2003,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'cheer.live-panel',
     'cheer.mobile-bottom-nav',
     'cheer.runtime',
+    'cheer.safety-check-banner',
     'cheer.sidebar-panels',
     'cheer.theme-control',
     'cheer.wrapper',
@@ -2045,6 +2048,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'gwangju.seat-map-editor',
     'gwangju.seat-map-svg',
     'home.deferred-surfaces',
+    'home.favorite-team-focus',
     'home.game-card',
     'home.match-error-state',
     'home.match-panel',
@@ -2139,7 +2143,9 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'mate.filter-bottom-sheet',
     'mate.guest-sample-list',
     'mate.guide-panel',
+    'mate.host-direct-message-card',
     'mate.host-reviews-modal',
+    'mate.host-trust-summary-card',
     'mate.list-controls-runtime',
     'mate.manage',
     'mate.manage-applications',
@@ -2161,6 +2167,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'mate.sort-dropdown',
     'mate.status-tabs',
     'mate.team-filter-button',
+    'mate.ticket-autofill-summary',
     'mate.ticket-verification',
     'mate.today-count-badge',
     'mate.view-toggle',
@@ -2220,6 +2227,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'offseason.list.content',
     'offseason.list.desktop-table',
     'offseason.list.detail',
+    'offseason.list.favorite-team-highlight',
     'offseason.list.insights',
     'offseason.list.mobile-cards',
     'offseason.list.page',
@@ -2280,6 +2288,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'profile.page',
     'profile.user-list-modal',
     'profile.user-profile',
+    'profile.user-profile-activity-strip',
     'profile.user-profile-modal',
     'profile.user-profile-posts-section',
     'public-navbar.desktop-auth-controls',
@@ -2287,6 +2296,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'public-navbar.menu-panel',
     'public-navbar.shell',
     'quote-repost.editor',
+    'ranking.accuracy-card',
     'ranking.completion-panel',
     'ranking.item',
     'ranking.prediction',
@@ -2305,6 +2315,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'retro.leaderboard',
     'retro.leaderboard-decorations',
     'retro.leaderboard-footer-panels',
+    'retro.leaderboard-rival-promotion-card',
     'retro.leaderboard-row',
     'retro.leaderboard-rules-overlay',
     'retro.level-badge',
@@ -2357,6 +2368,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'stadium.map-fallback',
     'suwon.seat-map',
     'suwon.seat-map-svg',
+    'team-recommendation.share-card',
     'team-recommendation.test',
     'team.logo',
     'terms-of-service.page',
@@ -4274,6 +4286,25 @@ test('cheer live panel adapter preserves loading, schedule, recovery, and live g
     variants: { team: 'green', theme: 'light' },
     interactionTargetId: 'schedule',
   }), /expected target/);
+});
+
+test('cheer battle recap adapter covers leading, tied, and voteless games', () => {
+  const componentId = 'src/components/cheer/CheerBattleRecapCard.tsx#CheerBattleRecapCard';
+  const resolve = (data: string) => resolveComponentStateAdapter('cheer.battle-recap', {
+    componentId,
+    states: { data, interactions: 'default', system: 'online' },
+    variants: { theme: 'light' },
+  }).props.initialRecap as { games: { totalVotes: number; battleWinnerTeam: string }[] };
+
+  assert.equal(resolve('populated').games[0].battleWinnerTeam, 'LG');
+  assert.equal(resolve('mixed').games[0].battleWinnerTeam, 'DRAW');
+  assert.equal(resolve('zero').games[0].totalVotes, 0);
+
+  assert.throws(() => resolveComponentStateAdapter('cheer.battle-recap', {
+    componentId,
+    states: { data: 'populated', interactions: 'click', system: 'online' },
+    variants: { theme: 'light' },
+  }), /expected write or share/);
 });
 
 test('cheer community pulse adapter preserves query branches, long copy, and tag navigation', () => {
@@ -16013,4 +16044,55 @@ test('PredictionStreakDefenseBanner seeds the summary query per status variant',
     assert.equal(resolve(status).queryData?.length, 1);
   }
   assert.throws(() => resolve('unknown'));
+});
+
+// team-recommendation-share-card-adapter
+test('TeamRecommendationShareCard adapter binds auth state per status variant', () => {
+  const componentId = 'src/components/common/TeamRecommendationShareCard.tsx#TeamRecommendationShareCard';
+  const resolve = (status: string) => resolveComponentStateAdapter(
+    'team-recommendation.share-card',
+    { componentId, states: {}, variants: { status, theme: 'light' } },
+  );
+
+  assert.ok(KNOWN_COMPONENT_STATE_ADAPTER_IDS.includes('team-recommendation.share-card'));
+  assert.equal(resolve('guest').harnessAuthState?.user, null);
+  assert.equal(resolve('can-apply').harnessAuthState?.user?.favoriteTeam, '없음');
+  assert.equal(resolve('already-favorite').harnessAuthState?.user?.favoriteTeam, 'LG');
+  assert.throws(() => resolve('unknown'));
+});
+
+test('ranking-accuracy-card: RankingPredictionAccuracyCard adapter resolves accuracy variants and rejects unknown components', () => {
+  const componentId = 'src/components/ranking/RankingPredictionAccuracyCard.tsx#RankingPredictionAccuracyCard';
+  const resolve = (accuracy: string, theme = 'light') => resolveComponentStateAdapter(
+    'ranking.accuracy-card',
+    {
+      componentId,
+      states: { data: 'populated', interactions: 'default' },
+      variants: { accuracy, theme },
+    },
+  );
+
+  const exact = resolve('exact');
+  const exactResult = exact.props.result as { teamDetails: Array<{ currentRank: number | null }> };
+  assert.equal(exact.captureSelector, '[data-testid="ranking-accuracy-summary-card"]');
+  assert.equal(exactResult.teamDetails.length, 5);
+  assert.ok(exactResult.teamDetails.every((detail, index) => detail.currentRank === index + 1));
+
+  const mismatch = resolve('mismatch', 'dark');
+  const mismatchResult = mismatch.props.result as { teamDetails: Array<{ currentRank: number | null }> };
+  assert.equal(mismatch.theme, 'dark');
+  assert.ok(mismatchResult.teamDetails.every((detail, index) => detail.currentRank !== index + 1));
+
+  const missing = resolve('missing-rank');
+  const missingResult = missing.props.result as { teamDetails: Array<{ currentRank: number | null }> };
+  assert.ok(missingResult.teamDetails.every((detail) => detail.currentRank === null));
+
+  assert.throws(
+    () => resolveComponentStateAdapter('ranking.accuracy-card', {
+      componentId: 'src/components/ranking/RankingPredictionResultPanel.tsx#RankingPredictionResultPanel',
+      states: { data: 'populated', interactions: 'default' },
+      variants: { accuracy: 'exact', theme: 'light' },
+    }),
+    /only supports RankingPredictionAccuracyCard/,
+  );
 });

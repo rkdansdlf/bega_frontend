@@ -1,19 +1,19 @@
 /// <reference types="cypress" />
 
 import { toAuthApiUser } from '../support/auth';
+import { lowContrastText, readabilityFindings, splitWords } from '../support/clippedControls';
 
 type ThemeMode = 'light' | 'dark';
 type BootstrapOutcome = 'authenticated' | 'failed';
 
-const cases = [320, 390, 1280].flatMap((width) => [16, 32].flatMap((fontSize) => (
-  (['light', 'dark'] as const).map((theme) => ({
-    id: `${width}-${fontSize}-${theme}`,
-    width,
-    height: width === 1280 ? 900 : 844,
-    fontSize,
-    theme,
-  }))
-)));
+// 화면 크기, 글자 크기, 테마의 모든 조합 대신 결함을 잡는 데 필요한 칸만 남겼다 (docs/design-integrity-escape-analysis.md §26-2).
+const cases = ([[320, 16, 'light'], [320, 32, 'dark'], [390, 16, 'dark'], [1280, 32, 'light']] as const).map(([width, fontSize, theme]) => ({
+  id: `${width}-${fontSize}-${theme}`,
+  width,
+  height: width === 1280 ? 900 : 844,
+  fontSize,
+  theme: theme as ThemeMode,
+}));
 
 const viewer = {
   id: 990782,
@@ -67,6 +67,17 @@ const runBootstrapCase = (scenario: (typeof cases)[number], outcome: BootstrapOu
     req.reply({ statusCode: 503, body: { message: 'UNMOCKED_SYNTHETIC_READ' } });
   });
   cy.mockAPI();
+  cy.intercept('GET', `${origin}/api/dm/unread-summary`, {
+    success: true,
+    data: {
+      unreadRoomCount: 0,
+      totalRoomCount: 0,
+      latestUnreadRoomId: null,
+      latestUnreadHandle: null,
+      latestUnreadSenderName: null,
+      latestUnreadPreview: null,
+    },
+  });
   cy.intercept('GET', `${origin}/api/auth/mypage`, (req) => {
     profileReads.push(req.url);
     req.alias = 'rootProfileBootstrap';
@@ -99,7 +110,10 @@ const runBootstrapCase = (scenario: (typeof cases)[number], outcome: BootstrapOu
 
   cy.get('[data-testid="root-entry-auth-loading"]', { timeout: 30000 })
     .should('be.visible')
-    .and('contain.text', '로그인 상태를 복구하는 중입니다.');
+    .and('contain.text', '로그인 상태를 복구하는 중입니다.')
+    .should(($loading) => {
+      expect([...readabilityFindings($loading[0]), ...lowContrastText($loading[0])], 'bootstrap screen').to.deep.equal([]);
+    });
   cy.get('[data-testid="root-entry-route-loading-fallback"]').should('not.exist');
   cy.document().should((document) => {
     expect(document.documentElement.style.fontSize).to.equal(`${scenario.fontSize}px`);
@@ -133,6 +147,7 @@ const runBootstrapCase = (scenario: (typeof cases)[number], outcome: BootstrapOu
       .to.be.at.most(scenario.width + 1);
     expect(document.body.scrollWidth, 'resolved body horizontal overflow')
       .to.be.at.most(scenario.width + 1);
+    expect(splitWords(document.querySelector('main')!), 'words split on the resolved screen').to.deep.equal([]);
   });
   cy.screenshot(`root-auth-bootstrap-${id}-resolved`, { capture: 'viewport' });
   cy.then(() => {

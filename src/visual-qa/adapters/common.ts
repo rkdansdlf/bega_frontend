@@ -1530,6 +1530,45 @@ export const commonStateAdapters: Record<string, ComponentStateAdapter> = {
       theme,
     };
   },
+  'team-recommendation.share-card': (context) => {
+    if (context.componentId !== 'src/components/common/TeamRecommendationShareCard.tsx#TeamRecommendationShareCard') {
+      throw new Error('team-recommendation.share-card only supports TeamRecommendationShareCard');
+    }
+    const status = resolveDeclaredVariant<'guest' | 'can-apply' | 'already-favorite'>(context, 'status', {
+      guest: 'guest',
+      'can-apply': 'can-apply',
+      'already-favorite': 'already-favorite',
+    });
+    const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+      dark: 'dark',
+      light: 'light',
+    });
+    const harnessAuthState = status === 'guest'
+      ? { user: null }
+      : {
+          user: {
+            id: status === 'can-apply' ? 101 : 102,
+            email: 'fan@bega.kr',
+            name: '비주얼 QA',
+            favoriteTeam: status === 'can-apply' ? '없음' : 'LG',
+          },
+        };
+    return {
+      props: {
+        recommendedTeam: 'LG',
+        recommendedTeamLabel: 'LG 트윈스',
+        matchScore: 85,
+        sortedTeamScores: [
+          ['LG', 85],
+          ['DB', 60],
+        ],
+      },
+      harnessAuthState,
+      captureSelector: '[data-testid="team-test-share-card"]',
+      surfaceClassName: 'block w-full max-w-xl overflow-visible bg-transparent p-0',
+      theme,
+    };
+  },
   'team-recommendation.test': (context) => {
     const data = requireStateValueFromMap(context, 'data', {
       'maximum-supported': 'maximum-supported',

@@ -934,6 +934,38 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/ai/moderation/safety-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["checkCheerSafety"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ai/moderation/triage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["triageReportSafety"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/ai/release-decision/artifacts": {
         parameters: {
             query?: never;
@@ -1914,6 +1946,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/cheer/battle/recap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getBattleRecap"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/cheer/battle/{gameId}/status": {
         parameters: {
             query?: never;
@@ -2554,6 +2602,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/dm/unread-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getUnreadSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/franchises": {
         parameters: {
             query?: never;
@@ -2730,6 +2794,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/home/favorite-team-focus": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getFavoriteTeamFocus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/home/navigation": {
         parameters: {
             query?: never;
@@ -2898,6 +2978,22 @@ export interface paths {
             cookie?: never;
         };
         get: operations["getMovements_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/kbo/offseason/team-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getTeamSummary"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3439,6 +3535,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/notifications/my/category-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMyCategorySummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/notifications/my/unread-count": {
         parameters: {
             query?: never;
@@ -3811,6 +3923,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/predictions/ranking/accuracy": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMyAccuracyComparison"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/predictions/ranking/current-season": {
         parameters: {
             query?: never;
@@ -3917,6 +4045,22 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["uploadProfileImage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/quiz/apply-favorite-team": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: operations["applyFavoriteTeam"];
         delete?: never;
         options?: never;
         head?: never;
@@ -4486,6 +4630,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/users/profile/{handle}/activity-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getPublicActivitySummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/users/profile/{handle}/block": {
         parameters: {
             query?: never;
@@ -4739,6 +4899,7 @@ export interface components {
             handledBy?: number;
             /** Format: int64 */
             id?: number;
+            postContent?: string;
             /** Format: int64 */
             postId?: number;
             postPreview?: string;
@@ -4808,6 +4969,9 @@ export interface components {
             /** Format: int64 */
             postCount?: number;
             role?: string;
+        };
+        AiModerationSafetyCheckRequest: {
+            content?: string;
         };
         ApiResponse: {
             code?: string;
@@ -4953,6 +5117,15 @@ export interface components {
             message?: string;
             success?: boolean;
         };
+        ApiResponseDmUnreadSummaryDto: {
+            code?: string;
+            data?: components["schemas"]["DmUnreadSummaryDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
         ApiResponseFinalizeMediaUploadResponse: {
             code?: string;
             data?: components["schemas"]["FinalizeMediaUploadResponse"];
@@ -4992,6 +5165,15 @@ export interface components {
         ApiResponseGameStatusRepairBatchResultDto: {
             code?: string;
             data?: components["schemas"]["GameStatusRepairBatchResultDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponseHomeFavoriteTeamFocusDto: {
+            code?: string;
+            data?: components["schemas"]["HomeFavoriteTeamFocusDto"];
             errors?: {
                 [key: string]: string;
             };
@@ -5365,9 +5547,27 @@ export interface components {
             message?: string;
             success?: boolean;
         };
+        ApiResponsePublicProfileActivitySummaryDto: {
+            code?: string;
+            data?: components["schemas"]["PublicProfileActivitySummaryDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
         ApiResponsePublicUserProfileDto: {
             code?: string;
             data?: components["schemas"]["PublicUserProfileDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponseRankingPredictionAccuracyDto: {
+            code?: string;
+            data?: components["schemas"]["RankingPredictionAccuracyDto"];
             errors?: {
                 [key: string]: string;
             };
@@ -5413,6 +5613,15 @@ export interface components {
         ApiResponseStoredChatMessage: {
             code?: string;
             data?: components["schemas"]["StoredChatMessage"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponseTeamRecommendationFavoriteResponseDto: {
+            code?: string;
+            data?: components["schemas"]["TeamRecommendationFavoriteResponseDto"];
             errors?: {
                 [key: string]: string;
             };
@@ -5532,6 +5741,13 @@ export interface components {
             homeTeam?: string;
             stadium?: string;
             verified?: boolean;
+        };
+        CheerBattleRecapDto: {
+            /** Format: date */
+            date?: string;
+            games?: components["schemas"]["GameBattleRecap"][];
+            /** Format: int32 */
+            totalVotesAcrossGames?: number;
         };
         CheerBattleStatusRes: {
             myVote?: string;
@@ -5921,6 +6137,17 @@ export interface components {
             /** Format: int64 */
             senderId?: number;
         };
+        DmUnreadSummaryDto: {
+            latestUnreadHandle?: string;
+            latestUnreadPreview?: string;
+            /** Format: int64 */
+            latestUnreadRoomId?: number;
+            latestUnreadSenderName?: string;
+            /** Format: int32 */
+            totalRoomCount?: number;
+            /** Format: int32 */
+            unreadRoomCount?: number;
+        };
         EmailVerificationConfirmDto: {
             token: string;
         };
@@ -6034,6 +6261,29 @@ export interface components {
             /** Format: int64 */
             followingCount?: number;
             notifyNewPosts?: boolean;
+        };
+        GameBattleRecap: {
+            /** Format: int32 */
+            awayScore?: number;
+            awayTeam?: string;
+            /** Format: double */
+            awayVoteRate?: number;
+            /** Format: int32 */
+            awayVotes?: number;
+            battleWinnerTeam?: string;
+            gameId?: string;
+            gameStatus?: string;
+            /** Format: int32 */
+            homeScore?: number;
+            homeTeam?: string;
+            /** Format: double */
+            homeVoteRate?: number;
+            /** Format: int32 */
+            homeVotes?: number;
+            shareText?: string;
+            stadium?: string;
+            /** Format: int32 */
+            totalVotes?: number;
         };
         GameDetailDto: {
             /** Format: int32 */
@@ -6271,6 +6521,19 @@ export interface components {
             navigation?: components["schemas"]["HomeScheduleNavigationDto"];
             scheduledGamesWindow?: components["schemas"]["HomePageScheduledGameDto"][];
             selectedDate?: string;
+        };
+        HomeFavoriteTeamFocusDto: {
+            focusDate?: string;
+            focusType?: string;
+            game?: components["schemas"]["HomePageGameDto"];
+            hasGameToday?: boolean;
+            headline?: string;
+            homeGame?: boolean;
+            opponentTeamId?: string;
+            opponentTeamName?: string;
+            teamColor?: string;
+            teamId?: string;
+            teamName?: string;
         };
         HomePageGameDto: {
             /** Format: int32 */
@@ -7108,6 +7371,17 @@ export interface components {
             /** Format: int32 */
             sampleLimit?: number;
         };
+        MovementHighlight: {
+            contractValue?: string;
+            counterpartyTeam?: string;
+            /** Format: int64 */
+            id?: number;
+            /** Format: date */
+            movementDate?: string;
+            playerName?: string;
+            section?: string;
+            summary?: string;
+        };
         NonCanonicalGameDto: {
             /** Format: int32 */
             awayScore?: number;
@@ -7121,6 +7395,18 @@ export interface components {
             rawStatus?: string;
             reasons?: string[];
             startTime?: string;
+        };
+        NotificationCategorySummaryDto: {
+            /** Format: int32 */
+            cheerUnread?: number;
+            /** Format: int32 */
+            mateUnread?: number;
+            /** Format: int32 */
+            predictionUnread?: number;
+            /** Format: int32 */
+            securityUnread?: number;
+            /** Format: int32 */
+            totalUnread?: number;
         };
         NotificationResponse: {
             /** Format: date-time */
@@ -7209,6 +7495,22 @@ export interface components {
             sourceUrl?: string;
             summary?: string;
             team?: string;
+        };
+        OffseasonTeamSummaryDto: {
+            /** Format: int32 */
+            faCount?: number;
+            /** Format: int32 */
+            foreignCount?: number;
+            /** Format: date */
+            latestMovementDate?: string;
+            /** Format: int32 */
+            otherCount?: number;
+            recentHighlights?: components["schemas"]["MovementHighlight"][];
+            teamCode?: string;
+            /** Format: int32 */
+            totalMovements?: number;
+            /** Format: int32 */
+            tradeCount?: number;
         };
         OpponentStats: {
             /** Format: int32 */
@@ -7704,6 +8006,22 @@ export interface components {
             /** Format: int64 */
             userId?: number;
         };
+        PublicProfileActivitySummaryDto: {
+            activityTier?: string;
+            /** Format: int32 */
+            cheerPostCount?: number;
+            /** Format: int32 */
+            diaryCount?: number;
+            favoriteTeamId?: string;
+            favoriteTeamName?: string;
+            handle?: string;
+            /** Format: int64 */
+            mateHostedCount?: number;
+            /** Format: int64 */
+            mateJoinedCount?: number;
+            /** Format: int64 */
+            totalMateCount?: number;
+        };
         PublicUserProfileDto: {
             bio?: string;
             /** Format: int32 */
@@ -7715,6 +8033,30 @@ export interface components {
         };
         QuoteRepostReq: {
             content: string;
+        };
+        RankingPredictionAccuracyDto: {
+            /** Format: int32 */
+            accuracyScore?: number;
+            /** Format: double */
+            averageRankError?: number;
+            comparisons?: components["schemas"]["TeamComparison"][];
+            /** Format: int32 */
+            exactMatchCount?: number;
+            gradeLabel?: string;
+            /** Format: int32 */
+            playoffMatchCount?: number;
+            /** Format: int32 */
+            rankedTeams?: number;
+            /** Format: int32 */
+            seasonYear?: number;
+            settled?: boolean;
+            shareSummary?: string;
+            /** Format: int32 */
+            totalAbsoluteError?: number;
+            /** Format: int32 */
+            totalTeams?: number;
+            /** Format: int32 */
+            withinOneRankCount?: number;
         };
         RankingPredictionCurrentSeasonDto: {
             /** Format: int32 */
@@ -8064,6 +8406,18 @@ export interface components {
             name?: string;
             profileImageUrl?: string;
         };
+        TeamComparison: {
+            /** Format: int32 */
+            actualRank?: number;
+            exactMatch?: boolean;
+            /** Format: int32 */
+            predictedRank?: number;
+            /** Format: int32 */
+            rankDiff?: number;
+            teamId?: string;
+            teamName?: string;
+            withinOneRank?: boolean;
+        };
         TeamEntity: {
             activeKboTeam?: boolean;
             aliases?: string;
@@ -8125,6 +8479,22 @@ export interface components {
             lastSeasonRank: number | null;
             teamId: string;
             teamName: string;
+        };
+        TeamRecommendationFavoriteRequestDto: {
+            /** Format: int32 */
+            matchScore?: number;
+            teamCode: string;
+        };
+        TeamRecommendationFavoriteResponseDto: {
+            changed?: boolean;
+            color?: string;
+            previousTeamId?: string;
+            shareHeadline?: string;
+            shareSummary?: string;
+            stadiumName?: string;
+            teamId?: string;
+            teamName?: string;
+            teamShortName?: string;
         };
         TeamResultDto: {
             color?: string;
@@ -9954,6 +10324,54 @@ export interface operations {
             };
         };
     };
+    checkCheerSafety: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AiModerationSafetyCheckRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    triageReportSafety: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["AiModerationSafetyCheckRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
     releaseDecisionArtifacts: {
         parameters: {
             query?: never;
@@ -11493,6 +11911,28 @@ export interface operations {
             };
         };
     };
+    getBattleRecap: {
+        parameters: {
+            query?: {
+                date?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CheerBattleRecapDto"];
+                };
+            };
+        };
+    };
     getBattleStatus: {
         parameters: {
             query?: never;
@@ -12615,6 +13055,26 @@ export interface operations {
             };
         };
     };
+    getUnreadSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseDmUnreadSummaryDto"];
+                };
+            };
+        };
+    };
     getAllFranchises: {
         parameters: {
             query?: never;
@@ -12856,6 +13316,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["HomeBootstrapResponseDto"];
+                };
+            };
+        };
+    };
+    getFavoriteTeamFocus: {
+        parameters: {
+            query?: {
+                date?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseHomeFavoriteTeamFocusDto"];
                 };
             };
         };
@@ -13103,6 +13585,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["OffseasonMovementDto"][];
+                };
+            };
+        };
+    };
+    getTeamSummary: {
+        parameters: {
+            query: {
+                team: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["OffseasonTeamSummaryDto"];
                 };
             };
         };
@@ -13880,6 +14384,26 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponse"];
+                };
+            };
+        };
+    };
+    getMyCategorySummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["NotificationCategorySummaryDto"];
                 };
             };
         };
@@ -14678,6 +15202,28 @@ export interface operations {
             };
         };
     };
+    getMyAccuracyComparison: {
+        parameters: {
+            query?: {
+                seasonYear?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseRankingPredictionAccuracyDto"];
+                };
+            };
+        };
+    };
     getCurrentSeason: {
         parameters: {
             query?: never;
@@ -14832,6 +15378,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponseProfileImageDto"];
+                };
+            };
+        };
+    };
+    applyFavoriteTeam: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["TeamRecommendationFavoriteRequestDto"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseTeamRecommendationFavoriteResponseDto"];
                 };
             };
         };
@@ -15690,6 +16260,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponsePublicUserProfileDto"];
+                };
+            };
+        };
+    };
+    getPublicActivitySummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                handle: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePublicProfileActivitySummaryDto"];
                 };
             };
         };

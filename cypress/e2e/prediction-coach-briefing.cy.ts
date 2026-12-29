@@ -9,6 +9,8 @@ import {
   visitPredictionPage,
   waitForPredictionVoteBootstrap,
 } from '../support/predictionPage';
+import { assertReadableAtLargeText } from '../support/clippedControls';
+
 describe('Prediction Coach Briefing Regression', () => {
   type ScheduleGameMock = {
     gameId: string;
@@ -608,6 +610,7 @@ describe('Prediction Coach Briefing Regression', () => {
     cy.get('@coachAnalyzeFailedLocked.all').its('length').should('be.gte', 1);
     getCoachBriefingCard()
       .should('contain.text', '지금은 브리핑을 볼 수 없습니다');
+    assertReadableAtLargeText('[data-testid="coach-briefing-card"]', 'coach-failed');
   });
 
 
@@ -834,6 +837,10 @@ describe('Prediction Coach Briefing Regression', () => {
       expect(coachAnalyzeHydrationCount).to.eq(1);
     });
     cy.get('@coachAnalyzeHydrationStable.all').should('have.length', 1);
+    // 날짜가 같은 상세가 도착했다고 순위를 다시 받으면 브리핑이 내려갔다 붙고, 첫 응답이 저장되기 전이면 AI 를 두 번 부른다.
+    cy.wait(1000);
+    cy.get('@getRankingsCoach.all').should('have.length', 1);
+    cy.get('@coachAnalyzeHydrationStable.all').should('have.length', 1);
     cy.contains('AI 분석을 가져오지 못했습니다. 잠시 후 다시 시도해 주세요.').should('not.exist');
   });
 
@@ -911,6 +918,7 @@ describe('Prediction Coach Briefing Regression', () => {
       const element = $card[0];
       expect(element.scrollWidth).to.be.lte(element.clientWidth + 1);
     });
+    assertReadableAtLargeText('[data-testid="coach-briefing-card"]', 'coach-guest');
   });
 
   it('reissues expired realtime auth before requesting coach briefing', () => {
@@ -1066,6 +1074,7 @@ describe('Prediction Coach Briefing Regression', () => {
     cy.contains('AI 분석을 가져오지 못했습니다. 잠시 후 다시 시도해 주세요.').should('not.exist');
     getCoachBriefingButton('다시 로그인하기')
       .should('exist');
+    assertReadableAtLargeText('[data-testid="coach-briefing-card"]', 'coach-relogin');
   });
 
   it('shows payload-limit guidance instead of generic fallback when coach analyze returns 413', () => {
@@ -1094,6 +1103,7 @@ describe('Prediction Coach Briefing Regression', () => {
     cy.contains('AI 분석을 가져오지 못했습니다. 잠시 후 다시 시도해 주세요.').should('not.exist');
     getCoachBriefingButton('다시 로그인하기')
       .should('not.exist');
+    assertReadableAtLargeText('[data-testid="coach-briefing-card"]', 'coach-too-large');
   });
 
   it('shows the blinking cursor only while coach briefing is loading', () => {
@@ -1375,6 +1385,7 @@ describe('Prediction Coach Briefing Regression', () => {
       const element = $card[0];
       expect(element.scrollWidth).to.be.lte(element.clientWidth + 1);
     });
+    assertReadableAtLargeText('[data-testid="coach-briefing-card"]', 'coach-partial');
   });
 
   it('shows detailed partial-quality warnings when clutch or focus evidence is limited', () => {
@@ -1485,6 +1496,7 @@ describe('Prediction Coach Briefing Regression', () => {
     // Auto-brief redesign: dialog auto-runs on open (no manual run button).
     // The mode-specific label now lives in the dialog header title.
     cy.get('[data-testid="coach-analysis-dialog"]').find('h2').should('contain', 'AI 코치 경기 예측');
+    assertReadableAtLargeText('[data-testid="coach-analysis-dialog"]', 'coach-scheduled-dialog');
   });
 
   it('renders mobile coach detail as a full-screen sheet with card metadata fallback', () => {
@@ -1620,6 +1632,7 @@ describe('Prediction Coach Briefing Regression', () => {
       expect(text.indexOf('코치 판단')).to.be.lessThan(text.indexOf('리스크 관리'));
       expect(text.indexOf('리스크 관리')).to.be.lessThan(text.indexOf('인사이트'));
     });
+    assertReadableAtLargeText('[data-testid="coach-analysis-dialog"]', 'coach-detail');
   });
 
   it('shows review labels for completed-game coach analysis entry', () => {

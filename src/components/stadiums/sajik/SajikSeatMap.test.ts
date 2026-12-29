@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import * as moduleApi from 'node:module';
 import test from 'node:test';
 
 import { createElement, type ComponentType } from 'react';
@@ -8,13 +9,24 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-import SajikSeatMap from './SajikSeatMap';
 import SajikSeatMapEditor, { PathValidationStatus } from './SajikSeatMapEditor';
 import SajikSeatMapSvg, { MissingOfficialSeatMap } from './SajikSeatMapSvg';
 import {
   SAJIK_CANONICAL_SEATMAP_SUMMARY,
   validateSajikCanonicalSeatMap,
 } from '../../../data/sajikCanonicalSeatMap';
+
+// 구역 상세는 CSS 파일을 불러오므로, 노드에서는 빈 모듈로 대신한다.
+type NextLoad = (url: string, context: unknown) => unknown;
+const { registerHooks } = moduleApi as unknown as {
+  registerHooks: (hooks: { load: (url: string, context: unknown, next: NextLoad) => unknown }) => void;
+};
+registerHooks({
+  load: (url, context, next) => (url.endsWith('.css')
+    ? { format: 'module', shortCircuit: true, source: 'export default {};' }
+    : next(url, context)),
+});
+const { default: SajikSeatMap } = await import('./SajikSeatMap');
 
 const svgBaseProps = {
   mode: 'light' as const,

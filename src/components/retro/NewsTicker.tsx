@@ -105,7 +105,7 @@ export default function NewsTicker({ messages, speed = 50, containerTestId }: Ne
           style={{
             fontFamily: retroText,
             fontSize: '12px',
-            color: '#6a6a8a',
+            color: '#a0a0c0',
             textAlign: 'center',
             padding: '0 20px',
             letterSpacing: '-0.3px',

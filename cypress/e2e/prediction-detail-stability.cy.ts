@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { assertReadableAtLargeText } from '../support/clippedControls';
+
 describe('Prediction detail stability', () => {
   const fakeToken = 'prediction-detail-stability-token';
   const targetDate = '2026-02-04';
@@ -137,5 +139,8 @@ describe('Prediction detail stability', () => {
     cy.contains(/KT(\s*위즈)?/).should('be.visible');
     cy.get('[data-testid="prediction-detail-error-banner"]').should('be.visible');
     cy.contains('예측으로 돌아가기').should('be.visible');
+    assertReadableAtLargeText('main', 'detail-error', [
+        '[data-testid="prediction-match-score-summary"]', '[data-testid="prediction-match-meta"]',
+    ]);
   });
 });

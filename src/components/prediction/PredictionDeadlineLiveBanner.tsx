@@ -35,7 +35,7 @@ export default function PredictionDeadlineLiveBanner({
       >
         <div className="min-w-0">
           <div className="flex items-center gap-2 font-semibold">
-            <span className="inline-flex h-2 w-2 rounded-full bg-rose-500 animate-pulse motion-reduce:animate-none" />
+            <span className="inline-flex h-2 w-2 shrink-0 rounded-full bg-rose-500 animate-pulse motion-reduce:animate-none" />
             <span>{banner.headline}</span>
           </div>
           <p className="mt-0.5 text-xs text-rose-800 dark:text-rose-200">
@@ -43,11 +43,11 @@ export default function PredictionDeadlineLiveBanner({
           </p>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={scrollToLiveRelayTimeline}
-            className="rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700"
+            className="min-h-11 rounded-lg bg-rose-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-rose-700"
           >
             문자중계 바로가기
           </button>
@@ -56,7 +56,7 @@ export default function PredictionDeadlineLiveBanner({
               type="button"
               onClick={onRefreshLive}
               disabled={isRefreshing}
-              className="rounded-lg border border-rose-300 bg-white/90 px-3 py-1.5 text-xs font-semibold text-rose-900 hover:bg-rose-100 disabled:opacity-60 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-100"
+              className="min-h-11 rounded-lg border border-rose-300 bg-white/90 px-3 py-1.5 text-xs font-semibold text-rose-900 hover:bg-rose-100 disabled:opacity-60 dark:border-rose-800 dark:bg-rose-950/60 dark:text-rose-100"
             >
               {isRefreshing ? '갱신 중...' : '중계 새로고침'}
             </button>

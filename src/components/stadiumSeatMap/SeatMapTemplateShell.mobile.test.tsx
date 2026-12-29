@@ -107,12 +107,12 @@ const createTemplateShellPlugin = (): Plugin => ({
     const mutations = [
       ['flex min-w-0 justify-between', 'flex justify-between'],
       [
-        'min-w-0 flex-1 line-clamp-3 break-words [overflow-wrap:anywhere]',
-        'min-w-0 flex-1 break-words [overflow-wrap:anywhere]',
+        'min-w-0 flex-auto line-clamp-3 break-words [overflow-wrap:anywhere]',
+        'flex-auto shrink-0 whitespace-nowrap',
       ],
       [
-        'min-w-0 max-w-[50%] line-clamp-3 break-words text-right [overflow-wrap:anywhere]',
-        'max-w-[50%] break-words text-right',
+        'min-w-0 max-w-full line-clamp-3 break-words text-right [overflow-wrap:anywhere]',
+        'shrink-0 whitespace-nowrap text-right',
       ],
       ['max-w-full line-clamp-3 break-words', 'max-w-full break-words'],
       ['min-w-0 flex-1', ''],

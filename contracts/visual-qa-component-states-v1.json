@@ -7537,6 +7537,101 @@
       "constraints": []
     },
     {
+      "id": "src/components/cheer/CheerBattleRecapCard.tsx#CheerBattleRecapCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "cheer.battle-recap"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "mixed",
+          "populated",
+          "zero"
+          ],
+          "reason": "The card covers a leading team, a tied vote, and a game without votes through local fixtures without external requests. With no games it renders nothing, which the component unit test covers.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#cheer-battle-recap"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The recap is public and does not branch on authorization.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerBattleRecapCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default",
+            "click",
+            "focus-visible"
+          ],
+          "reason": "The card directly owns the composer shortcut and the share-copy button.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#cheer-battle-recap"
+        },
+        "system": {
+          "values": [
+            "online"
+          ],
+          "reason": "Fixtures are passed as the initial recap, so no request is made.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/components/cheer/CheerBattleRecapCard.tsx"
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "dark",
+              "light"
+            ],
+            "reason": "The card has explicit light and dark treatments.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerBattleRecapCard.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {
+        "click": {
+          "action": "click",
+          "targets": [
+            {
+              "id": "write",
+              "selector": "[data-testid=\"cheer-battle-recap-write\"]"
+            },
+            {
+              "id": "share",
+              "selector": "[data-testid=\"cheer-battle-recap-share\"]"
+            }
+          ],
+          "reason": "Both buttons are present in every rendered data branch.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#cheer-battle-recap"
+        },
+        "focus-visible": {
+          "action": "focus-visible",
+          "targets": [
+            {
+              "id": "write",
+              "selector": "[data-testid=\"cheer-battle-recap-write\"]"
+            },
+            {
+              "id": "share",
+              "selector": "[data-testid=\"cheer-battle-recap-share\"]"
+            }
+          ],
+          "reason": "Both buttons are present in every rendered data branch.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#cheer-battle-recap"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/cheer/CheerCommunityPulse.tsx#CheerCommunityPulse",
       "status": "registered",
       "renderAccess": "module-export",
@@ -7907,6 +8002,116 @@
         "notApplicable": {
           "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
           "owner": "frontend-platform",
+          "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/cheer/CheerSafetyCheckBanner.tsx#CheerSafetyCheckBanner",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "cheer.safety-check-banner"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "populated",
+            "long-korean"
+          ],
+          "reason": "No input, an ordinary input, and a long Korean moderation reason.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/components/cheer/CheerSafetyCheckBanner.test.tsx"
+        },
+        "permissions": {
+          "values": [
+            "user"
+          ],
+          "reason": "The parent mounts this component only for this role.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/components/cheer/CheerSafetyCheckBanner.test.tsx"
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The only action calls the moderation API, so the harness captures the resting state.",
+          "owner": "frontend-cheer",
+          "testEvidence": "src/components/cheer/CheerSafetyCheckBanner.test.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Loading and error states start only after a live moderation request.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerSafetyCheckBanner.test.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "Themes supported by the owning surface.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerSafetyCheckBanner.test.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {},
+      "constraints": []
+    },
+    {
+      "id": "src/components/cheer/CheerComposerRuntime.tsx#LazyCheerSafetyCheckBanner",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/cheer/CheerSafetyCheckBanner.tsx#CheerSafetyCheckBanner:data=populated|permissions=user|interactions=default|variant.theme=light",
+          "state:src/components/cheer/CheerSafetyCheckBanner.tsx#CheerSafetyCheckBanner:data=populated|permissions=user|interactions=default|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The lazy wrapper adds no state; the banner contract owns it.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper adds no state; the banner contract owns it.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper adds no state; the banner contract owns it.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The lazy wrapper adds no state; the banner contract owns it.",
+            "owner": "frontend-cheer",
+            "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme coverage is in the referenced banner scenarios.",
+          "owner": "frontend-cheer",
           "testEvidence": "src/components/cheer/CheerComposerRuntime.tsx"
         }
       },
@@ -38538,6 +38743,60 @@
       ]
     },
     {
+      "id": "src/components/mate/MateDetailInfoSections.tsx#LazyMateHostTrustSummaryCard",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard:data=empty|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard:data=empty|interactions=default|variant.theme=light",
+          "state:src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard:data=long-korean|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard:data=long-korean|interactions=default|variant.theme=light",
+          "state:src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard:data=single|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard:data=single|interactions=default|variant.theme=light"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates payload coverage directly to src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostTrustSummaryCard.test.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The lazy declaration does not inspect viewer identity; parent visibility guards remain in MateDetailInfoSections.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateDetailInfoSections.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The lazy declaration adds no controls; interaction ownership remains with the direct child contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostTrustSummaryCard.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The lazy wrapper adds no independent transport state beyond the direct child contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostTrustSummaryCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme coverage is verified by the referenced direct MateHostTrustSummaryCard scenarios.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateHostTrustSummaryCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/mate/MateDetailInfoSections.tsx#MateDetailInfoSections",
       "status": "registered",
       "renderAccess": "module-export",
@@ -46883,6 +47142,104 @@
           "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
           "owner": "frontend-platform",
           "testEvidence": "src/components/mate/MateTeamFilterButton.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/mate/MateTicketAutoFillSummary.tsx#MateTicketAutoFillSummary",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.ticket-autofill-summary"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single",
+            "partial"
+          ],
+          "reason": "A complete OCR result and a partial result that shows the manual-entry callout.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateTicketAutoFillSummary.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The summary never inspects identity or authorization.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateTicketAutoFillSummary.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default",
+            "hover",
+            "focus-visible",
+            "pressed"
+          ],
+          "reason": "The dismiss button is the only control.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateTicketAutoFillSummary.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The summary renders resolved props and performs no request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateTicketAutoFillSummary.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The banner and callout are theme-aware.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateTicketAutoFillSummary.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {
+        "hover": {
+          "action": "hover",
+          "reason": "The dismiss button is the only interactive control.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateTicketAutoFillSummary.tsx",
+          "targets": [
+            {
+              "id": "dismiss",
+              "selector": "button[aria-label=\"자동 입력 요약 닫기\"]"
+            }
+          ]
+        },
+        "focus-visible": {
+          "action": "focus-visible",
+          "reason": "The dismiss button is the only interactive control.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateTicketAutoFillSummary.tsx",
+          "targets": [
+            {
+              "id": "dismiss",
+              "selector": "button[aria-label=\"자동 입력 요약 닫기\"]"
+            }
+          ]
+        },
+        "pressed": {
+          "action": "pressed",
+          "reason": "The dismiss button is the only interactive control.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateTicketAutoFillSummary.tsx",
+          "targets": [
+            {
+              "id": "dismiss",
+              "selector": "button[aria-label=\"자동 입력 요약 닫기\"]"
+            }
+          ]
         }
       },
       "constraints": []
@@ -63343,6 +63700,71 @@
       ]
     },
     {
+      "id": "src/components/common/TeamRecommendationShareCard.tsx#TeamRecommendationShareCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "team-recommendation.share-card"
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The share card receives a single static recommendation result; auth and favorite-team matching are modeled by the status variant.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#team-recommendation-share-card-adapter"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "Guest vs logged-in quick-apply visibility is modeled directly by the status variant.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/common/TeamRecommendationShareCard.test.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Copy, native share, and quick-apply actions trigger async side effects; their pure helper paths are covered by unit tests.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/common/TeamRecommendationShareCard.test.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The card makes no initial network request on mount; mutations occur only after user click.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/common/TeamRecommendationShareCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "status",
+            "values": [
+              "guest",
+              "can-apply",
+              "already-favorite"
+            ],
+            "reason": "Guest, eligible logged-in, and already-favorite states render distinct button and badge combinations.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#team-recommendation-share-card-adapter"
+          },
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The share card renders inside both application themes.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/visual-qa/stateAdapters.test.ts#team-recommendation-share-card-adapter"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/common/TeamRecommendationTest.tsx#TeamRecommendationTest",
       "status": "registered",
       "renderAccess": "module-export",
@@ -69878,6 +70300,65 @@
           "testEvidence": "src/components/admin/AdminPlaceDialogContent.tsx"
         }
       ]
+    },
+    {
+      "id": "src/components/admin/AdminReportAiTriageCard.tsx#AdminReportAiTriageCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "admin.report-ai-triage-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "populated",
+            "long-korean"
+          ],
+          "reason": "No input, an ordinary input, and a long Korean moderation reason.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/components/admin/AdminReportAiTriageCard.test.tsx"
+        },
+        "permissions": {
+          "values": [
+            "admin"
+          ],
+          "reason": "The parent mounts this component only for this role.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/components/admin/AdminReportAiTriageCard.test.tsx"
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The only action calls the moderation API, so the harness captures the resting state.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/components/admin/AdminReportAiTriageCard.test.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Loading and error states start only after a live moderation request.",
+            "owner": "frontend-admin",
+            "testEvidence": "src/components/admin/AdminReportAiTriageCard.test.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "dark"
+            ],
+            "reason": "Themes supported by the owning surface.",
+            "owner": "frontend-admin",
+            "testEvidence": "src/components/admin/AdminReportAiTriageCard.test.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {},
+      "constraints": []
     },
     {
       "id": "src/components/admin/AdminReportDetailDrawer.tsx#AdminReportDetailDrawer",
@@ -95255,6 +95736,164 @@
       "constraints": []
     },
     {
+      "id": "src/components/home/HomeFavoriteTeamFocusCard.tsx#HomeFavoriteTeamFocusCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "home.favorite-team-focus"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single",
+            "long-korean",
+            "unbroken-token"
+          ],
+          "reason": "The favorite team focus card owns empty/no-upcoming, populated, Korean copy-pressure, and unbroken-token states.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card renders when given a favoriteTeam prop and performs no permission check.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default",
+            "hover",
+            "focus-visible",
+            "pressed"
+          ]
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass games or initialFocus and perform no network request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The focus card exposes light and dark surfaces.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+          },
+          {
+            "name": "mode",
+            "values": [
+              "today-home",
+              "next-scheduled",
+              "no-upcoming"
+            ],
+            "reason": "The focus card renders today match, next scheduled fallback, and no-upcoming fallback modes.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.test.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {
+        "hover": {
+          "action": "hover",
+          "targets": [
+            {
+              "id": "cheer-link",
+              "selector": "[data-testid=\"home-favorite-focus-cheer\"]"
+            }
+          ],
+          "reason": "The cheer shortcut link is present in all rendered focus card states and exposes hover feedback.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+        },
+        "focus-visible": {
+          "action": "focus-visible",
+          "targets": [
+            {
+              "id": "cheer-link",
+              "selector": "[data-testid=\"home-favorite-focus-cheer\"]"
+            }
+          ],
+          "reason": "The cheer shortcut link is keyboard reachable with a visible focus ring.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+        },
+        "pressed": {
+          "action": "pressed",
+          "targets": [
+            {
+              "id": "cheer-link",
+              "selector": "[data-testid=\"home-favorite-focus-cheer\"]"
+            }
+          ],
+          "reason": "The cheer shortcut link remains measurable while pressed.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/home/HomeFavoriteTeamFocusCard.tsx#LazyTeamLogo",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/home/HomeFavoriteTeamFocusCard.tsx#HomeFavoriteTeamFocusCard:data=single|interactions=default|variant.theme=light|variant.mode=today-home",
+          "state:src/components/home/HomeFavoriteTeamFocusCard.tsx#HomeFavoriteTeamFocusCard:data=single|interactions=default|variant.theme=dark|variant.mode=today-home"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The hosted leaf is mounted by direct parent src/components/home/HomeFavoriteTeamFocusCard.tsx#HomeFavoriteTeamFocusCard; payload coverage remains with the parent contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted leaf does not make an independent authorization decision.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership remains with the direct parent or child contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted leaf performs no independent transport request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/home/HomeFavoriteTeamFocusCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/home/HomeGameCard.tsx#HomeGameCard",
       "status": "registered",
       "renderAccess": "module-export",
@@ -96146,6 +96785,56 @@
         "notApplicable": {
           "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
           "owner": "frontend-home",
+          "testEvidence": "src/components/home/HomeMatchPanel.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/home/HomeMatchPanel.tsx#LazyHomeFavoriteTeamFocusCard",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/home/HomeMatchPanel.tsx#HomeMatchPanel:data=populated|interactions=default|system=idle|variant.tab=regular|variant.theme=light",
+          "state:src/components/home/HomeMatchPanel.tsx#HomeMatchPanel:data=populated|interactions=default|system=idle|variant.tab=regular|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The hosted leaf is mounted by direct parent src/components/home/HomeMatchPanel.tsx#HomeMatchPanel; payload coverage remains with the parent contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeMatchPanel.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted leaf does not make an independent authorization decision.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeMatchPanel.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership remains with the direct parent or child contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeMatchPanel.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted leaf performs no independent transport request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/home/HomeMatchPanel.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
+          "owner": "frontend-platform",
           "testEvidence": "src/components/home/HomeMatchPanel.tsx"
         }
       },
@@ -100372,6 +101061,122 @@
             "reason": "Forecast cards and probability bars expose both supported themes.",
             "owner": "frontend-platform",
             "testEvidence": "src/components/landing/Landing.css"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/mate/MateHostDirectMessageCard.tsx#MateHostDirectMessageCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.host-direct-message-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single",
+            "long-korean",
+            "unbroken-token"
+          ],
+          "reason": "The host name is user-provided and must wrap without overflow.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateHostDirectMessageCard.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The parent decides visibility; the card does not branch on identity.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostDirectMessageCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The only control performs a live DM bootstrap request, so the harness renders its resting state.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateHostDirectMessageCard.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The request state is transient and starts only from the live control.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostDirectMessageCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card and button follow both application themes.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostDirectMessageCard.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/mate/MateHostTrustSummaryCard.tsx#MateHostTrustSummaryCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.host-trust-summary-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single",
+            "long-korean"
+          ],
+          "reason": "The card renders new host empty review guidance, veteran host metrics with highlights, and long Korean copy wrapping.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateHostTrustSummaryCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "Host trust summary cards are public and do not branch on viewer permissions.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostTrustSummaryCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The reviews button delegates to the parent modal handler; direct harness states render resting views.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateHostTrustSummaryCard.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass initialSummary and perform no network request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostTrustSummaryCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card metrics, badge, highlights, and button follow both application themes.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateHostTrustSummaryCard.tsx"
           }
         ]
       },
@@ -107971,6 +108776,114 @@
       "constraints": []
     },
     {
+      "id": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.tsx#OffseasonFavoriteTeamHighlightCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "offseason.list.favorite-team-highlight"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single",
+            "maximum-supported",
+            "long-korean",
+            "unbroken-token"
+          ],
+          "reason": "The summary card owns empty, populated, dense, Korean copy-pressure, and unbroken-token states.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card renders when given a favoriteTeamCode prop and performs no permission check.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default",
+            "hover",
+            "focus-visible",
+            "pressed"
+          ]
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass initialSummary and perform no network request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The summary card exposes light and dark surfaces.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.tsx"
+          },
+          {
+            "name": "filter",
+            "values": [
+              "inactive",
+              "active"
+            ],
+            "reason": "The 1-click favorite team filter CTA switches label and style between inactive and active states.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.test.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {
+        "hover": {
+          "action": "hover",
+          "targets": [
+            {
+              "id": "filter-toggle",
+              "selector": "[data-testid=\"offseason-favorite-team-filter-toggle\"]"
+            }
+          ],
+          "reason": "The favorite team filter toggle button exposes hover feedback.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.tsx"
+        },
+        "focus-visible": {
+          "action": "focus-visible",
+          "targets": [
+            {
+              "id": "filter-toggle",
+              "selector": "[data-testid=\"offseason-favorite-team-filter-toggle\"]"
+            }
+          ],
+          "reason": "The favorite team filter toggle button is keyboard reachable with visible focus.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.tsx"
+        },
+        "pressed": {
+          "action": "pressed",
+          "targets": [
+            {
+              "id": "filter-toggle",
+              "selector": "[data-testid=\"offseason-favorite-team-filter-toggle\"]"
+            }
+          ],
+          "reason": "The favorite team filter toggle button remains measurable while pressed.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/offseason/OffseasonFavoriteTeamHighlightCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/offseason/OffseasonMobileCards.tsx#OffseasonMobileCards",
       "status": "registered",
       "renderAccess": "module-export",
@@ -114622,6 +115535,56 @@
       "constraints": []
     },
     {
+      "id": "src/components/profile/UserProfile.tsx#UserProfileActivityStrip",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/profile/UserProfile.tsx#UserProfile:variant.phase=fallback|variant.theme=light",
+          "state:src/components/profile/UserProfile.tsx#UserProfile:variant.phase=fallback|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The hosted leaf is mounted by direct parent src/components/profile/UserProfile.tsx#UserProfile; payload coverage remains with the child contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/profile/UserProfile.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted leaf does not make an independent authorization decision.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/profile/UserProfile.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership remains with the direct parent or child contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/profile/UserProfile.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted leaf performs no independent transport request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/profile/UserProfile.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/profile/UserProfile.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/profile/UserProfile.tsx#UserProfilePostsSection",
       "status": "registered",
       "renderAccess": "hosted",
@@ -115047,6 +116010,62 @@
           "owner": "frontend-platform",
           "testEvidence": "src/components/profile/UserProfilePostsSection.tsx"
         }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/profile/UserProfileActivityStrip.tsx#UserProfileActivityStrip",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "profile.user-profile-activity-strip"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single",
+            "maximum-supported"
+          ],
+          "reason": "The strip renders rookie and high-count enthusiast activity summaries.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/profile/UserProfileActivityStrip.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "Public profile activity summaries do not inspect viewer permissions.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/profile/UserProfileActivityStrip.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The activity summary strip is read-only and has no interactive controls.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/profile/UserProfileActivityStrip.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass initialSummary and perform no network request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/profile/UserProfileActivityStrip.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The activity strip exposes light and dark surfaces.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/profile/UserProfileActivityStrip.tsx"
+          }
+        ]
       },
       "constraints": []
     },
@@ -115483,6 +116502,85 @@
       ]
     },
     {
+      "id": "src/components/ranking/RankingPredictionAccuracyCard.tsx#RankingPredictionAccuracyCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "ranking.accuracy-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "populated"
+          ],
+          "reason": "The accuracy card renders the computed summary for the provided saved prediction result; empty teamDetails returns null.",
+          "owner": "frontend-prediction",
+          "testEvidence": "src/visual-qa/stateAdapters.test.ts#ranking-accuracy-card"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "RankingPredictionAccuracyCard receives an already-authorized saved result and does not branch on identity or authorization.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/ranking/RankingPredictionAccuracyCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default",
+            "focus-visible"
+          ]
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Accuracy metrics are computed synchronously from the provided result without transport or loading states.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/ranking/RankingPredictionAccuracyCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "accuracy",
+            "values": [
+              "exact",
+              "mismatch",
+              "missing-rank"
+            ],
+            "reason": "Exact, mismatched, and missing current ranks exercise high-score, mid/low-score, and pending-standings layouts.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/ranking/RankingPredictionAccuracyCard.tsx"
+          },
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card styles both light and dark themes.",
+            "owner": "frontend-prediction",
+            "testEvidence": "src/components/ranking/RankingPredictionAccuracyCard.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {
+        "focus-visible": {
+          "action": "focus-visible",
+          "targets": [
+            {
+              "id": "copy-summary",
+              "selector": "[data-testid=\"ranking-accuracy-copy-button\"]"
+            }
+          ],
+          "reason": "The copy summary button is the keyboard-focusable control in the accuracy card.",
+          "owner": "frontend-prediction",
+          "testEvidence": "src/components/ranking/RankingPredictionAccuracyCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/ranking/RankingPredictionResultPanel.tsx#RankingPredictionResultPanel",
       "status": "registered",
       "renderAccess": "module-export",
@@ -115714,6 +116812,64 @@
             "reason": "Zero omits bonus score copy, a positive score renders the normal suffix, and the maximum safe integer stresses mobile containment.",
             "owner": "frontend-platform",
             "testEvidence": "src/visual-qa/stateAdapters.test.ts#retro-combo-animation-adapter"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/retro/LeaderboardRivalPromotionCard.tsx#LeaderboardRivalPromotionCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "retro.leaderboard-rival-promotion-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single",
+            "long-korean"
+          ],
+          "reason": "The card renders #1 Hall of Fame copy, mid-rank rival overtake and promotion metrics, and long Korean nickname wrapping.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/retro/LeaderboardRivalPromotionCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "AuthenticatedRetroLeaderboard controls mounting; the card does not branch on viewer permissions.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/AuthenticatedRetroLeaderboard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The prediction CTA is a standard route link; direct harness states render resting views.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/retro/LeaderboardRivalPromotionCard.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass initialSummary and perform no network request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardRivalPromotionCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card metrics, badges, ladder rows, and CTA follow both application themes.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardRivalPromotionCard.tsx"
           }
         ]
       },

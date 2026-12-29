@@ -14,6 +14,8 @@ import {
 } from '../icons/OffseasonIcons';
 import { useIsMobile } from '../../hooks/use-mobile';
 import { getTeamKoreanName } from '../../utils/teamNames';
+import { useAuthProfileSnapshot } from '../../store/authStore';
+import OffseasonFavoriteTeamHighlightCard from './OffseasonFavoriteTeamHighlightCard';
 import {
     OffseasonMovement,
     SectionFilter,
@@ -100,6 +102,9 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
     const [searchTerm, setSearchTerm] = useState(visualQaStateOverride?.searchTerm ?? '');
     const [sortOrder, setSortOrder] = useState<SortOrder>(visualQaStateOverride?.sortOrder ?? 'latest');
     const [selectedTeam, setSelectedTeam] = useState(visualQaStateOverride?.selectedTeam ?? TEAM_FILTER_ALL);
+    const { userFavoriteTeam } = useAuthProfileSnapshot();
+    const favoriteTeamKoreanName = userFavoriteTeam ? getTeamKoreanName(userFavoriteTeam) : '';
+    const isFavoriteTeamFilterActive = Boolean(favoriteTeamKoreanName) && selectedTeam === favoriteTeamKoreanName;
     const [selectedSection, setSelectedSection] = useState<SectionFilter>(visualQaStateOverride?.selectedSection ?? 'ALL');
     const [bigOnly, setBigOnly] = useState(visualQaStateOverride?.bigOnly ?? false);
     const deferredSearchTerm = useDeferredValue(searchTerm);
@@ -444,6 +449,16 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                         </div>
                     </div>
                 </Card>
+
+                {!visualQaStateOverride && userFavoriteTeam && favoriteTeamKoreanName ? (
+                    <OffseasonFavoriteTeamHighlightCard
+                        favoriteTeamCode={userFavoriteTeam}
+                        isTeamFilterActive={isFavoriteTeamFilterActive}
+                        onToggleTeamFilter={() => setSelectedTeam((prev) => (
+                            prev === favoriteTeamKoreanName ? TEAM_FILTER_ALL : favoriteTeamKoreanName
+                        ))}
+                    />
+                ) : null}
 
                 <Suspense fallback={<OffseasonListContentFallback />}>
                     <OffseasonListContentRuntime

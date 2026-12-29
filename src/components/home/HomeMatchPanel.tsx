@@ -5,6 +5,7 @@ import type { Game } from '../../types/home';
 import type { LeagueTab } from '../../utils/homeScheduleClassification';
 import type { HomeLoadFailureReason } from '../../api/home';
 
+const LazyHomeFavoriteTeamFocusCard = lazy(() => import('./HomeFavoriteTeamFocusCard'));
 const LazyHomeScheduledMatchPanel = lazy(() => import('./HomeScheduledMatchPanel'));
 const LazyHomeMatchPanelErrorState = lazy(() => import('./HomeMatchPanelErrorState'));
 
@@ -26,6 +27,9 @@ interface HomeMatchPanelProps {
   scheduledPrimaryGamesBySourceDate: Array<[string, Game[]]>;
   scheduledSecondaryGamesBySourceDate: Array<[string, Game[]]>;
   shouldMountTeamLogos: boolean;
+  selectedDateKey?: string;
+  favoriteTeam?: string | null;
+  favoriteTeamColor?: string | null;
   LoadingCardComponent: ComponentType;
   onRetry: () => void;
   onSelectPrediction: (game: Game) => void;
@@ -53,7 +57,7 @@ const HOME_MATCH_PANEL_COPY: Record<LeagueTab, HomeBoardCopy> = {
   },
 };
 
-const BOARD_SHELL_CLASS = 'rounded-3xl border border-primary/20 bg-white p-3 shadow-home-board ring-1 ring-primary/10 dark:border-primary/25 dark:bg-card sm:p-4';
+const BOARD_SHELL_CLASS = 'break-keep break-words rounded-3xl border border-primary/20 bg-white p-3 shadow-home-board ring-1 ring-primary/10 dark:border-primary/25 dark:bg-card sm:p-4';
 const BOARD_GRID_CLASS = 'grid grid-cols-1 items-stretch gap-2.5 lg:grid-cols-2';
 // An unpaired last card spans the row, so odd counts and single games leave no empty cell.
 const isUnpairedLastCard = (index: number, count: number) => count % 2 === 1 && index === count - 1;
@@ -103,12 +107,14 @@ function HomeScheduleEmptyState({
   copy,
   countLabel,
   detailLabel,
+  headerSupplement,
 }: {
   children: ReactNode;
   style: CSSProperties;
   copy?: HomeBoardCopy;
   countLabel?: string;
   detailLabel?: string;
+  headerSupplement?: ReactNode;
 }) {
   return (
     <div className={BOARD_SHELL_CLASS} style={style} {...MATCH_PRIORITY_REGION_PROPS}>
@@ -119,6 +125,7 @@ function HomeScheduleEmptyState({
           detailLabel={detailLabel}
         />
       ) : null}
+      {headerSupplement}
       <div className="flex min-h-[160px] items-center justify-center rounded-xl border border-dashed border-gray-200 bg-gray-50 px-4 py-10 text-center text-body font-bold text-gray-500 dark:border-white/12 dark:bg-white/[0.04] dark:text-white">
         {children}
       </div>
@@ -230,6 +237,9 @@ export default function HomeMatchPanel({
   scheduledPrimaryGamesBySourceDate,
   scheduledSecondaryGamesBySourceDate,
   shouldMountTeamLogos,
+  selectedDateKey,
+  favoriteTeam,
+  favoriteTeamColor,
   LoadingCardComponent,
   onRetry,
   onSelectPrediction,
@@ -238,6 +248,20 @@ export default function HomeMatchPanel({
   const activeTabIsScheduled = activeLeagueTab === 'scheduled';
   const isManualDataError = loadFailureReason === 'manual-data-required';
   const activePanelCopy = HOME_MATCH_PANEL_COPY[activeLeagueTab];
+  const trimmedFavoriteTeam = favoriteTeam?.trim() ?? '';
+  const hasFavoriteTeam = trimmedFavoriteTeam.length > 0 && trimmedFavoriteTeam !== '없음';
+  const favoriteTeamFocusNode = hasFavoriteTeam ? (
+    <Suspense fallback={null}>
+      <LazyHomeFavoriteTeamFocusCard
+        favoriteTeam={trimmedFavoriteTeam}
+        favoriteTeamColor={favoriteTeamColor}
+        selectedDateKey={selectedDateKey}
+        games={activeStandardGames}
+        shouldMountTeamLogos={shouldMountTeamLogos}
+        onSelectPrediction={onSelectPrediction}
+      />
+    </Suspense>
+  ) : null;
 
   if (isLoading) {
     return (
@@ -295,6 +319,7 @@ export default function HomeMatchPanel({
           scheduledPrimaryGamesBySourceDate={scheduledPrimaryGamesBySourceDate}
           scheduledSecondaryGamesBySourceDate={scheduledSecondaryGamesBySourceDate}
           shouldMountTeamLogos={shouldMountTeamLogos}
+          favoriteTeamFocusSlot={favoriteTeamFocusNode}
           onRetry={onRetry}
           onSelectPrediction={onSelectPrediction}
           onToggleSecondarySection={onToggleSecondarySection}
@@ -310,6 +335,7 @@ export default function HomeMatchPanel({
         copy={activePanelCopy}
         countLabel="0경기"
         detailLabel="선택 날짜"
+        headerSupplement={favoriteTeamFocusNode}
       >
         경기가 없는 날입니다.
       </HomeScheduleEmptyState>
@@ -323,6 +349,7 @@ export default function HomeMatchPanel({
         countLabel={`${activeStandardGames.length}경기`}
         detailLabel="승부예측 이동 가능"
       />
+      {favoriteTeamFocusNode}
       <HomeScheduleGameList
         games={activeStandardGames}
         shouldMountTeamLogos={shouldMountTeamLogos}

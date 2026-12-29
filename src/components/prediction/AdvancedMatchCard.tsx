@@ -32,6 +32,7 @@ import {
   PredictionClockIcon,
   PredictionLoaderIcon,
 } from './PredictionShellIcons';
+import './AdvancedMatchCard.css';
 
 const AdvancedMatchCardContentRuntime = lazy(() => import('./AdvancedMatchCardContentRuntime'));
 const PredictionVotePanel = lazy(() => import('./PredictionVotePanel'));
@@ -297,7 +298,7 @@ const AdvancedMatchCard = React.memo(function AdvancedMatchCard({
           style={surfaceTransitionStyle}
         >
           <div
-            className="relative overflow-hidden rounded-t-2xl px-3.5 pt-10 pb-8 text-white sm:px-4 sm:pt-12 sm:pb-10"
+            className="relative overflow-hidden rounded-t-2xl px-[min(0.875rem,4vw)] pt-10 pb-8 text-white sm:px-4 sm:pt-12 sm:pb-10"
             style={{
               background: `linear-gradient(110deg, ${awayColor} 50%, ${homeColor} 50%)`,
             }}
@@ -335,7 +336,7 @@ const AdvancedMatchCard = React.memo(function AdvancedMatchCard({
               )}
               <div
                 data-testid="prediction-match-meta"
-                className="max-w-full rounded-md bg-black/45 px-2.5 py-1 text-body font-bold leading-tight sm:px-3"
+                className="max-w-full rounded-md bg-black/45 px-[min(0.625rem,2vw)] py-1 text-body font-bold leading-tight sm:px-3"
                 style={surfaceTransitionStyle}
               >
                 <span className="flex flex-wrap items-center justify-center gap-x-1.5 gap-y-0.5">
@@ -348,72 +349,74 @@ const AdvancedMatchCard = React.memo(function AdvancedMatchCard({
                 </span>
               </div>
             </div>
-            <div className="relative mt-4 grid grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)] items-end gap-2.5 sm:mt-6 sm:gap-3">
-              <div className="flex min-w-0 flex-col items-center text-center">
-                <div
-                  className="flex h-12 w-12 items-center justify-center text-xl font-black drop-shadow-[0_6px_10px_rgba(0,0,0,0.25)] sm:h-14 sm:w-14"
-                  style={surfaceTransitionStyle}
-                >
-                  <TeamLogo team={game.awayTeam} size={40} className="h-10 w-10 sm:h-11 sm:w-11" />
-                </div>
-                <div className="mt-2 break-keep text-body leading-tight" style={awayTeamLabelTextStyle}>
-                  {awayTeamName}
-                </div>
-                <div className="text-body text-white/80">원정</div>
-              </div>
-              <div
-                ref={scoreBoxRef}
-                data-testid="prediction-match-score-summary"
-                className="relative min-w-0 rounded-xl border border-white/50 bg-white px-2 py-2.5 text-center text-gray-900 shadow-md dark:border-border dark:bg-card dark:text-white sm:px-3 sm:py-3"
-                style={{
-                  ...surfaceTransitionStyle,
-                  opacity: isVisible ? 1 : 0,
-                  transform: isVisible ? 'scale(1)' : 'scale(0.92)',
-                  transition: 'opacity 350ms ease-out, transform 350ms cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease',
-                  willChange: 'transform, opacity',
-                }}
-              >
-                {isScheduledLayout ? (
-                  <div className="flex flex-col items-center justify-center gap-1.5">
-                    <span className="inline-flex items-center gap-1.5 break-keep text-body font-bold text-foreground">
-                      <PredictionClockIcon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                      경기 시작 예정
-                    </span>
+            <div className="prediction-match-score-host relative mt-4 sm:mt-6">
+              <div className="prediction-match-score-grid grid grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)] items-end gap-2.5 sm:gap-3">
+                <div className="flex min-w-0 flex-col items-center text-center">
+                  <div
+                    className="flex h-12 w-12 items-center justify-center text-xl font-black drop-shadow-[0_6px_10px_rgba(0,0,0,0.25)] sm:h-14 sm:w-14"
+                    style={surfaceTransitionStyle}
+                  >
+                    <TeamLogo team={game.awayTeam} size={40} className="h-10 w-10 sm:h-11 sm:w-11" />
                   </div>
-                ) : (
-                  <>
-                    <div className="flex items-center justify-center gap-1.5 text-[1.8rem] font-extrabold sm:gap-2 sm:text-3xl">
-                      <span style={topAwayScoreStyle}>{hasGameScore ? countedScores.away : '-'}</span>
-                      <span className="text-gray-300 dark:text-white">:</span>
-                      <span style={topHomeScoreStyle}>{hasGameScore ? countedScores.home : '-'}</span>
-                    </div>
-                    <div className="mt-1 break-keep text-body font-bold text-gray-500 dark:text-white sm:text-body">{matchStatusLabel}</div>
-                    {winnerLabel ? (
-                      <div
-                        data-testid="prediction-result-label"
-                        className={`mt-1 text-body font-bold ${
-                          winnerLabel === '무승부'
-                            ? 'text-amber-600 dark:text-amber-300'
-                            : 'text-slate-600 dark:text-white'
-                        }`}
-                      >
-                        {winnerLabel}
-                      </div>
-                    ) : null}
-                  </>
-                )}
-              </div>
-              <div className="flex min-w-0 flex-col items-center text-center">
+                  <div className="mt-2 break-keep text-body leading-tight" style={awayTeamLabelTextStyle}>
+                    {awayTeamName}
+                  </div>
+                  <div className="text-body text-white/80">원정</div>
+                </div>
                 <div
-                  className="flex h-12 w-12 items-center justify-center text-xl font-black drop-shadow-[0_6px_10px_rgba(0,0,0,0.25)] sm:h-14 sm:w-14"
-                  style={surfaceTransitionStyle}
+                  ref={scoreBoxRef}
+                  data-testid="prediction-match-score-summary"
+                  className="prediction-match-score relative min-w-0 rounded-xl border border-white/50 bg-white px-2 py-2.5 text-center text-gray-900 shadow-md dark:border-border dark:bg-card dark:text-white sm:px-3 sm:py-3"
+                  style={{
+                    ...surfaceTransitionStyle,
+                    opacity: isVisible ? 1 : 0,
+                    transform: isVisible ? 'scale(1)' : 'scale(0.92)',
+                    transition: 'opacity 350ms ease-out, transform 350ms cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease',
+                    willChange: 'transform, opacity',
+                  }}
                 >
-                  <TeamLogo team={game.homeTeam} size={40} className="h-10 w-10 sm:h-11 sm:w-11" />
+                  {isScheduledLayout ? (
+                    <div className="flex flex-col items-center justify-center gap-1.5">
+                      <span className="inline-flex items-center gap-1.5 break-keep text-body font-bold text-foreground">
+                        <PredictionClockIcon className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                        경기 시작 예정
+                      </span>
+                    </div>
+                  ) : (
+                    <>
+                      <div className="flex items-center justify-center gap-1.5 text-[1.8rem] font-extrabold sm:gap-2 sm:text-3xl">
+                        <span style={topAwayScoreStyle}>{hasGameScore ? countedScores.away : '-'}</span>
+                        <span className="text-gray-300 dark:text-white">:</span>
+                        <span style={topHomeScoreStyle}>{hasGameScore ? countedScores.home : '-'}</span>
+                      </div>
+                      <div className="mt-1 break-keep text-body font-bold text-gray-500 dark:text-white sm:text-body">{matchStatusLabel}</div>
+                      {winnerLabel ? (
+                        <div
+                          data-testid="prediction-result-label"
+                          className={`mt-1 text-body font-bold ${
+                            winnerLabel === '무승부'
+                              ? 'text-amber-600 dark:text-amber-300'
+                              : 'text-slate-600 dark:text-white'
+                          }`}
+                        >
+                          {winnerLabel}
+                        </div>
+                      ) : null}
+                    </>
+                  )}
                 </div>
-                <div className="mt-2 break-keep text-body leading-tight" style={homeTeamLabelTextStyle}>
-                  {homeTeamName}
+                <div className="flex min-w-0 flex-col items-center text-center">
+                  <div
+                    className="flex h-12 w-12 items-center justify-center text-xl font-black drop-shadow-[0_6px_10px_rgba(0,0,0,0.25)] sm:h-14 sm:w-14"
+                    style={surfaceTransitionStyle}
+                  >
+                    <TeamLogo team={game.homeTeam} size={40} className="h-10 w-10 sm:h-11 sm:w-11" />
+                  </div>
+                  <div className="mt-2 break-keep text-body leading-tight" style={homeTeamLabelTextStyle}>
+                    {homeTeamName}
+                  </div>
+                  <div className="text-body text-white/80">홈</div>
                 </div>
-                <div className="text-body text-white/80">홈</div>
               </div>
             </div>
           </div>

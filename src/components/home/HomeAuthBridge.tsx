@@ -6,6 +6,8 @@ export type HomeAuthSnapshot = {
   userId: number | null;
   isLoggedIn: boolean;
   isAdmin: boolean;
+  favoriteTeam?: string | null;
+  favoriteTeamColor?: string | null;
 };
 
 interface HomeAuthBridgeProps {
@@ -13,7 +15,7 @@ interface HomeAuthBridgeProps {
 }
 
 export default function HomeAuthBridge({ onSnapshotChange }: HomeAuthBridgeProps) {
-  const { userId, userRole } = useAuthProfileSnapshot();
+  const { userId, userRole, userFavoriteTeam, userFavoriteTeamColor } = useAuthProfileSnapshot();
   const { isLoggedIn } = useAuthSession();
 
   useEffect(() => {
@@ -21,8 +23,10 @@ export default function HomeAuthBridge({ onSnapshotChange }: HomeAuthBridgeProps
       userId: userId ?? null,
       isLoggedIn,
       isAdmin: isAdminRole(userRole),
+      favoriteTeam: userFavoriteTeam ?? null,
+      favoriteTeamColor: userFavoriteTeamColor ?? null,
     });
-  }, [isLoggedIn, onSnapshotChange, userId, userRole]);
+  }, [isLoggedIn, onSnapshotChange, userFavoriteTeam, userFavoriteTeamColor, userId, userRole]);
 
   return null;
 }

@@ -3655,6 +3655,37 @@ export const adminStateAdapters: Record<string, ComponentStateAdapter> = {
       theme,
     };
   },
+  'admin.report-ai-triage-card': (context) => {
+    if (context.componentId !== 'src/components/admin/AdminReportAiTriageCard.tsx#AdminReportAiTriageCard') {
+      throw new Error('admin.report-ai-triage-card only supports AdminReportAiTriageCard');
+    }
+    requireStateValue(context, 'permissions', 'admin');
+    requireStateValue(context, 'interactions', 'default');
+    const props = requireStateValueFromMap(context, 'data', {
+      empty: { reportId: 1 },
+      populated: { reportId: 1, postPreview: 'MOCK 신고된 게시물', reportReason: 'ABUSIVE_LANGUAGE' },
+      'long-korean': {
+        reportId: 1,
+        postPreview: 'MOCK 신고된 게시물',
+        reportReason: 'ABUSIVE_LANGUAGE',
+        onApplyMemo: () => {},
+        initialResult: {
+          category: 'INAPPROPRIATE',
+          reason: 'MOCK 모욕적 표현이 포함되어 있습니다. '.repeat(8),
+          action: 'BLOCK' as const,
+          decisionSource: 'MODEL' as const,
+          riskLevel: 'HIGH' as const,
+        },
+      },
+    });
+    const theme = resolveDeclaredVariant<'dark'>(context, 'theme', { dark: 'dark' });
+    return {
+      props,
+      captureSelector: '[data-testid="admin-report-ai-triage-card"]',
+      surfaceClassName: 'block min-h-0 w-80 max-w-none overflow-visible bg-slate-950 p-3 text-slate-100 shadow-none',
+      theme,
+    };
+  },
   'admin.reports-panel': (context) => {
     const data = requireStateValueFromMap(context, 'data', {
       empty: 'empty',

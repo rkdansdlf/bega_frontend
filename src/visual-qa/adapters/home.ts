@@ -405,6 +405,138 @@ export const homeStateAdapters: Record<string, ComponentStateAdapter> = {
       theme,
     };
   },
+  'home.favorite-team-focus': (context) => {
+    if (context.componentId !== 'src/components/home/HomeFavoriteTeamFocusCard.tsx#HomeFavoriteTeamFocusCard'
+      || Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))
+      || Object.keys(context.variants).some((key) => !['mode', 'theme'].includes(key))) {
+      throw new Error('home.favorite-team-focus only supports its declared data, interaction, mode, and theme axes');
+    }
+    const data = requireStateValueFromMap(context, 'data', {
+      empty: 'empty',
+      'long-korean': 'long-korean',
+      single: 'single',
+      'unbroken-token': 'unbroken-token',
+    });
+    const interaction = requireStateValueFromMap(context, 'interactions', {
+      default: 'default',
+      'focus-visible': 'focus-visible',
+      hover: 'hover',
+      pressed: 'pressed',
+    });
+    const mode = resolveDeclaredVariant<'today-home' | 'next-scheduled' | 'no-upcoming'>(context, 'mode', {
+      'next-scheduled': 'next-scheduled',
+      'no-upcoming': 'no-upcoming',
+      'today-home': 'today-home',
+    });
+    const theme = resolveDeclaredVariant<'light' | 'dark'>(context, 'theme', {
+      dark: 'dark',
+      light: 'light',
+    });
+    const target = context.interactionTargetId;
+    if (interaction === 'default' && target !== undefined) {
+      throw new Error('home.favorite-team-focus default state does not accept interaction targets');
+    }
+    if (interaction !== 'default' && target !== 'cheer-link') {
+      throw new Error(`home.favorite-team-focus expected cheer-link target, received ${target ?? '<missing>'}`);
+    }
+
+    const baseGame: Game = {
+      ...createHomeGameFixture(data === 'empty' ? 'single' : data),
+      homeTeam: 'LG',
+      homeTeamFull: data === 'long-korean'
+        ? 'LG 트윈스 매우 긴 모바일 줄바꿈 검증용 홈팀 이름'
+        : data === 'unbroken-token'
+          ? `VISUAL-QA-${'LG'.repeat(18)}`
+          : 'LG 트윈스',
+      awayTeam: 'OB',
+      awayTeamFull: data === 'long-korean'
+        ? '두산 베어스 매우 긴 모바일 줄바꿈 검증용 원정팀 이름'
+        : data === 'unbroken-token'
+          ? `VISUAL-QA-${'OB'.repeat(18)}`
+          : '두산 베어스',
+      homeScore: 5,
+      awayScore: 2,
+      sourceDate: '2026-09-12',
+      gameDate: '2026-09-12',
+    };
+
+    const effectiveMode = data === 'empty' ? 'no-upcoming' : mode;
+    const noUpcomingHeadline = data === 'long-korean'
+      ? 'LG 트윈스의 향후 7일 내 예정된 경기가 없으며 모바일 좁은 폭에서도 문장이 안전하게 줄바꿈됩니다.'
+      : data === 'unbroken-token'
+        ? `VISUAL-QA-NO-UPCOMING-${'TOKEN'.repeat(16)}`
+        : 'LG 트윈스의 향후 7일 내 예정된 경기가 없습니다.';
+
+    if (effectiveMode === 'today-home') {
+      return {
+        props: {
+          favoriteTeam: 'LG',
+          favoriteTeamColor: '#C30452',
+          games: [baseGame],
+          selectedDateKey: '2026-09-12',
+          shouldMountTeamLogos: false,
+          onSelectPrediction: () => {},
+        },
+        captureSelector: '[data-testid="home-favorite-team-focus-card"]',
+        surfaceClassName: mobileViewportDirectSurface,
+        theme,
+      };
+    }
+
+    if (effectiveMode === 'next-scheduled') {
+      return {
+        props: {
+          favoriteTeam: 'LG',
+          favoriteTeamColor: '#C30452',
+          games: [],
+          selectedDateKey: '2026-09-11',
+          shouldMountTeamLogos: false,
+          onSelectPrediction: () => {},
+          initialFocus: {
+            teamId: 'LG',
+            teamName: 'LG 트윈스',
+            teamColor: '#C30452',
+            hasGameToday: false,
+            focusType: 'NEXT_SCHEDULED_GAME',
+            focusDate: '2026-09-12',
+            homeGame: true,
+            opponentTeamId: 'DB',
+            opponentTeamName: baseGame.awayTeamFull,
+            game: baseGame,
+            headline: `오늘은 LG 트윈스 휴식일 · 다음 경기 2026-09-12 vs ${baseGame.awayTeamFull}`,
+          },
+        },
+        captureSelector: '[data-testid="home-favorite-team-focus-card"]',
+        surfaceClassName: mobileViewportDirectSurface,
+        theme,
+      };
+    }
+
+    return {
+      props: {
+        favoriteTeam: 'LG',
+        favoriteTeamColor: '#C30452',
+        games: [],
+        selectedDateKey: '2026-09-11',
+        shouldMountTeamLogos: false,
+        onSelectPrediction: () => {},
+        initialFocus: {
+          teamId: 'LG',
+          teamName: 'LG 트윈스',
+          teamColor: '#C30452',
+          hasGameToday: false,
+          focusType: 'NO_UPCOMING_GAME',
+          focusDate: '2026-09-11',
+          homeGame: false,
+          game: null,
+          headline: noUpcomingHeadline,
+        },
+      },
+      captureSelector: '[data-testid="home-favorite-team-focus-card"]',
+      surfaceClassName: mobileViewportDirectSurface,
+      theme,
+    };
+  },
   'home.game-card': (context) => {
     if (context.componentId !== HOME_GAME_CARD_COMPONENT_ID
       || Object.keys(context.states).some((key) => !['data', 'interactions'].includes(key))
@@ -1682,6 +1814,43 @@ export const homeStateAdapters: Record<string, ComponentStateAdapter> = {
     return {
       props: { movements, onSelect: () => {} },
       captureSelector: '[data-testid="offseason-mobile-cards"]',
+      surfaceClassName: offseasonMobileSurface,
+      theme: resolveVisualQaOffseasonTheme(context),
+    };
+  },
+  'offseason.list.favorite-team-highlight': (context) => {
+    const movements = resolveVisualQaOffseasonMovements(context);
+    requireOffseasonInteraction(context, ['filter-toggle']);
+    const isTeamFilterActive = resolveDeclaredVariant<boolean>(context, 'filter', {
+      active: true,
+      inactive: false,
+    });
+    const recentHighlights = movements.slice(0, 4).map((movement) => ({
+      contractValue: movement.contractValue ?? null,
+      counterpartyTeam: movement.counterpartyTeam ?? null,
+      id: movement.id,
+      movementDate: movement.date,
+      playerName: movement.player,
+      section: movement.section,
+      summary: movement.summary ?? null,
+    }));
+    return {
+      props: {
+        favoriteTeamCode: 'LG',
+        initialSummary: {
+          faCount: movements.length > 0 ? 1 : 0,
+          foreignCount: movements.length > 2 ? 1 : 0,
+          latestMovementDate: movements[0]?.date ?? null,
+          otherCount: movements.length > 3 ? movements.length - 3 : 0,
+          recentHighlights,
+          teamCode: 'LG',
+          totalMovements: movements.length,
+          tradeCount: movements.length > 1 ? 1 : 0,
+        },
+        isTeamFilterActive,
+        onToggleTeamFilter: () => {},
+      },
+      captureSelector: '[data-testid="offseason-favorite-team-card"]',
       surfaceClassName: offseasonMobileSurface,
       theme: resolveVisualQaOffseasonTheme(context),
     };
