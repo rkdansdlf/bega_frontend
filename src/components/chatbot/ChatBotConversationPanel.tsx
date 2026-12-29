@@ -12,9 +12,11 @@ import {
   ChatBotConversationSpinnerIcon as ChatBotSpinnerIcon,
   ChatBotConversationSquareIcon as ChatBotSquareIcon,
   ChatBotConversationStarIcon as ChatBotStarIcon,
+  ChatBotConversationThumbsDownIcon as ChatBotThumbsDownIcon,
+  ChatBotConversationThumbsUpIcon as ChatBotThumbsUpIcon,
   ChatBotConversationZapIcon as ChatBotZapIcon,
 } from './ChatBotConversationIcons';
-import type { ChatQueueStatus, Message } from '../../types/chatbot';
+import type { ChatFeedbackRating, ChatQueueStatus, Message } from '../../types/chatbot';
 
 type RateLimitCopy = {
   main: string;
@@ -46,6 +48,11 @@ const TOOL_NAME_KO: Record<string, string | null> = {
   get_current_datetime: null,
 };
 
+const FEEDBACK_OPTIONS = [
+  { rating: 'UP', label: '도움이 됐어요', Icon: ChatBotThumbsUpIcon },
+  { rating: 'DOWN', label: '도움이 안 됐어요', Icon: ChatBotThumbsDownIcon },
+] as const;
+
 const formatToolParams = (params: Record<string, unknown>): string => {
   const parts: string[] = [];
   if (params.player_name) parts.push(String(params.player_name));
@@ -69,6 +76,7 @@ type ConversationMessageProps = {
   onCopyMessage: (text: string, index: number) => void;
   onToggleToolCalls: (index: number) => void;
   onFavoriteToggle: (message: Message, event: MouseEvent<HTMLButtonElement>) => void;
+  onRateMessage?: (message: Message, rating: ChatFeedbackRating) => void;
 };
 
 const ChatConversationMessage = memo(function ChatConversationMessage({
@@ -79,6 +87,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
   onCopyMessage,
   onToggleToolCalls,
   onFavoriteToggle,
+  onRateMessage,
 }: ConversationMessageProps) {
   if (message.sender === 'bot' && !message.text) return null;
 
@@ -195,6 +204,32 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
               </div>
             );
           })()}
+          {onRateMessage && isFavoritable && !isStreamError && (
+            <div className="mt-1.5 flex items-center gap-1" role="group" aria-label="답변 평가">
+              {FEEDBACK_OPTIONS.map(({ rating, label, Icon }) => {
+                const selected = message.feedbackRating === rating;
+                return (
+                  <button
+                    key={rating}
+                    type="button"
+                    onClick={() => onRateMessage(message, rating)}
+                    disabled={Boolean(message.feedbackRating)}
+                    data-testid={`chatbot-message-feedback-${rating.toLowerCase()}`}
+                    className={`flex min-h-11 min-w-11 items-center justify-center rounded-full border p-1 focus:outline-none focus:ring-2 focus:ring-primary/50 sm:min-h-10 sm:min-w-10 ${
+                      selected
+                        ? 'border-primary bg-primary text-white'
+                        : 'border-gray-200 bg-white text-gray-500 hover:text-gray-700 disabled:opacity-40 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                    }`}
+                    aria-pressed={selected}
+                    aria-label={label}
+                    title={label}
+                  >
+                    <Icon className="h-3.5 w-3.5" />
+                  </button>
+                );
+              })}
+            </div>
+          )}
           {!isStreamError && (
             <div className="mt-1.5 flex items-center justify-end gap-1 opacity-100 transition-opacity duration-150 sm:absolute sm:-right-2 sm:-top-2 sm:mt-0 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100">
               {isFavoritable && (
@@ -274,6 +309,7 @@ interface ChatBotConversationPanelProps {
   onCopyMessage: (text: string, index: number) => void;
   onToggleToolCalls: (index: number) => void;
   onFavoriteToggle: (message: Message, event: MouseEvent<HTMLButtonElement>) => void;
+  onRateMessage?: (message: Message, rating: ChatFeedbackRating) => void;
   onCancelStream: () => void;
   onRetrySend: () => void;
   onRestorePendingMessage: () => void;
@@ -305,6 +341,7 @@ export default function ChatBotConversationPanel({
   onCopyMessage,
   onToggleToolCalls,
   onFavoriteToggle,
+  onRateMessage,
   onCancelStream,
   onRetrySend,
   onRestorePendingMessage,
@@ -336,6 +373,7 @@ export default function ChatBotConversationPanel({
                 onCopyMessage={onCopyMessage}
                 onToggleToolCalls={onToggleToolCalls}
                 onFavoriteToggle={onFavoriteToggle}
+                onRateMessage={onRateMessage}
               />
             ))}
             {isTyping && (

@@ -208,6 +208,53 @@ describe('Stadium Guide Quality Flow', () => {
     cy.intercept('GET', 'https://dapi.kakao.com/**', { forceNetworkError: true }).as('kakaoSdkFail');
   });
 
+  const todaySummary = {
+    stadiumId: 'JAMSIL',
+    date: '2026-03-28',
+    games: [{ gameId: '20260328LGOB0', homeTeam: 'OB', awayTeam: 'LG', startTime: '18:30:00', gameStatus: 'SCHEDULED' }],
+    recruitingPartyCount: 4,
+    parties: [{
+      id: 901,
+      homeTeam: 'OB',
+      awayTeam: 'LG',
+      gameTime: '18:30:00',
+      section: '1루 응원석',
+      currentParticipants: 2,
+      maxParticipants: 4,
+    }],
+  };
+
+  it('오늘 경기와 모집 중인 메이트를 보여주고 파티 상세로 이동한다', () => {
+    interceptGuestSession();
+    interceptBaseStadiumApis();
+    cy.intercept('GET', '**/api/stadiums/JAMSIL/today', { statusCode: 200, body: todaySummary }).as('getToday');
+
+    cy.visit('/stadium');
+    cy.wait('@getToday');
+
+    cy.get('[data-testid="stadium-today-context-card"]')
+      .scrollIntoView()
+      .should('be.visible')
+      .and('contain', '18:30')
+      .and('contain', '모집 중인 메이트 4건')
+      .contains('a', '1루 응원석')
+      .should('have.attr', 'href', '/mate/901')
+      .click();
+    cy.location('pathname').should('eq', '/mate/901');
+  });
+
+  it('오늘 요약 조회가 실패하면 카드만 숨기고 구장 안내는 유지한다', () => {
+    interceptGuestSession();
+    interceptBaseStadiumApis();
+    cy.intercept('GET', '**/api/stadiums/JAMSIL/today', { statusCode: 500, body: {} }).as('getTodayFailure');
+
+    cy.visit('/stadium');
+    cy.wait('@getTodayFailure');
+
+    placesPanel().contains('통밥').should('be.visible');
+    cy.get('[data-testid="stadium-today-context-card"]').should('not.exist');
+  });
+
   it('로딩/실패/빈결과 상태 문구를 구분해 표시한다', () => {
     interceptGuestSession();
 

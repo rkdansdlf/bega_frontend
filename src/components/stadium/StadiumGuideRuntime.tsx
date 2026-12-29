@@ -29,6 +29,7 @@ import {
 } from '../../utils/stadiumGuideUtils';
 import { getStadiumDisplayName } from '../../utils/stadiumDisplay';
 import type { CategoryType } from '../../types/stadium';
+import StadiumTodayContextCard from './StadiumTodayContextCard';
 import './StadiumGuide.css';
 
 const AuthenticatedStadiumFavoriteToggle = lazy(() => import('./AuthenticatedStadiumFavoriteToggle'));
@@ -409,6 +410,10 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                     </Button>
                   </div>
                 </div>
+              )}
+
+              {selectedStadiumId && !routeStadiumNotFound && (
+                <StadiumTodayContextCard stadiumId={selectedStadiumId} />
               )}
 
               {canRenderMap ? (

@@ -1,6 +1,14 @@
 import { AiDataSource, AiStreamMeta, AiToolCall } from './ai';
 
 export type ChatMessageStatus = 'COMPLETED' | 'CANCELLED' | 'ERROR';
+export type ChatFeedbackRating = 'UP' | 'DOWN';
+
+export interface ChatFeedbackRequest {
+  question: string;
+  rating: ChatFeedbackRating;
+  answer_key?: string;
+  fingerprint?: Record<string, unknown>;
+}
 
 export interface Message {
   id?: string;
@@ -14,6 +22,10 @@ export interface Message {
   cancelled?: boolean;
   isSystem?: boolean;
   favorite?: boolean;
+  // Answer feedback. Kept in memory only: stored messages do not carry it.
+  feedbackRating?: ChatFeedbackRating;
+  answerKey?: string;
+  fingerprint?: Record<string, unknown>;
   // Metadata for enhanced UI
   verified?: boolean;
   cached?: boolean;

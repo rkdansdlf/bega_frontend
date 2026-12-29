@@ -69,6 +69,8 @@ export default function ChatBotSessionStateRuntime({
   const handleSelectSession = visualQaStateOverride?.handleSelectSession ?? liveSessionState.handleSelectSession;
   const handleDeleteSession = visualQaStateOverride?.handleDeleteSession ?? liveSessionState.handleDeleteSession;
   const handleToggleFavorite = visualQaStateOverride?.handleToggleFavorite ?? liveSessionState.handleToggleFavorite;
+  // Visual QA fixtures have no server to rate against, so they show no buttons.
+  const handleRateMessage = visualQaStateOverride ? undefined : liveSessionState.handleRateMessage;
   const handleUseFavoritePrompt = visualQaStateOverride?.handleUseFavoritePrompt ?? liveSessionState.handleUseFavoritePrompt;
 
   const [activeTab, setActiveTab] = useState<ChatbotTab>(visualQaStateOverride?.activeTab ?? 'conversation');
@@ -258,6 +260,7 @@ export default function ChatBotSessionStateRuntime({
               handleRestorePendingMessage={handleRestorePendingMessage}
               handleCancelStream={handleCancelStream}
               handleToggleFavorite={handleToggleFavorite}
+              handleRateMessage={handleRateMessage}
               onRequestClose={handleClose}
             />
           </Suspense>

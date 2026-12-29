@@ -665,4 +665,52 @@ describe('MateDetail state coverage', () => {
       expect(completed, 'completed detail requests').to.have.length(1);
     });
   });
+
+  describe('game day quick check-in card', () => {
+    // 90 minutes before baseParty starts (KST).
+    const gameDayAfternoon = new Date('2026-03-28T17:00:00+09:00').getTime();
+    const matchedParty = { ...baseParty, status: 'MATCHED' };
+    const card = () => cy.get('[data-testid="mate-quick-checkin-card"]');
+
+    const visitAsApprovedMember = (checkedIn: boolean, now = gameDayAfternoon) => {
+      setupDetailMocks({ party: matchedParty, myApplication: buildApplication({ isApproved: true }) });
+      cy.intercept('GET', '**/api/checkin/check*', { statusCode: 200, body: checkedIn }).as('getCheckInStatus');
+      cy.clock(now, ['Date']);
+      visitWithAuth(`/mate/${matchedParty.id}`);
+      cy.wait('@getPartyById');
+      cy.wait('@getMyApplicationByParty');
+    };
+
+    it('shows the time left and opens the check-in page', () => {
+      visitAsApprovedMember(false);
+      cy.wait('@getCheckInStatus').its('request.url').should('include', `partyId=${matchedParty.id}`);
+
+      card().scrollIntoView().should('be.visible').and('contain', '1시간 30분 남았습니다');
+      card().contains('button', '지금 체크인').click();
+      cy.location('pathname').should('eq', `/mate/${matchedParty.id}/checkin`);
+    });
+
+    it('opens the check-in page from the action rail button', () => {
+      visitAsApprovedMember(false);
+
+      getDesktopActionCard().scrollIntoView().contains('button', '체크인 페이지').click();
+      cy.location('pathname').should('eq', `/mate/${matchedParty.id}/checkin`);
+    });
+
+    it('confirms a finished check-in without offering the button', () => {
+      visitAsApprovedMember(true);
+      cy.wait('@getCheckInStatus');
+
+      card().scrollIntoView().should('be.visible').and('contain', '체크인을 완료했습니다.');
+      card().find('button').should('not.exist');
+    });
+
+    it('stays hidden and skips the status request before game day', () => {
+      visitAsApprovedMember(false, new Date('2026-03-27T17:00:00+09:00').getTime());
+
+      cy.get('[data-testid="mate-detail-host-block"]').should('be.visible');
+      card().should('not.exist');
+      cy.get('@getCheckInStatus.all').should('have.length', 0);
+    });
+  });
 });
