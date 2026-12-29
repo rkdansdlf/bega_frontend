@@ -28,7 +28,6 @@ import {
 } from '../../utils/stadiumGuideUtils';
 import { getStadiumDisplayName } from '../../utils/stadiumDisplay';
 import type { CategoryType } from '../../types/stadium';
-import StadiumTodayContextCard from './StadiumTodayContextCard';
 import './StadiumGuide.css';
 
 const AuthenticatedStadiumFavoriteToggle = lazy(() => import('./AuthenticatedStadiumFavoriteToggle'));
@@ -38,6 +37,7 @@ const StadiumMobileActions = lazy(() => import('./StadiumMobileActions'));
 const StadiumMapFallback = lazy(() => import('./StadiumMapFallback'));
 const AdSlot = lazy(() => import('../ads/AdSlot'));
 const NotFound = lazy(() => import('../../pages/NotFound'));
+const StadiumTodayContextCard = lazy(() => import('./StadiumTodayContextCard'));
 
 export type StadiumGuideRuntimeVisualQaStateOverride = Partial<ReturnType<typeof useStadiumGuide>>;
 
@@ -412,7 +412,9 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
               )}
 
               {selectedStadiumId && !routeStadiumNotFound && (
-                <StadiumTodayContextCard stadiumId={selectedStadiumId} />
+                <Suspense fallback={null}>
+                  <StadiumTodayContextCard stadiumId={selectedStadiumId} />
+                </Suspense>
               )}
 
               {canRenderMap ? (
