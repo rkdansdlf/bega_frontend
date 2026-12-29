@@ -245,6 +245,20 @@ describe('Home error UX', () => {
   });
 
   it('recovers public auth controls after home refresh when deferred bootstrap succeeds', () => {
+    cy.intercept('GET', '**/api/dm/unread-summary*', {
+      statusCode: 200,
+      body: {
+        success: true,
+        data: {
+          unreadRoomCount: 0,
+          totalRoomCount: 0,
+          latestUnreadRoomId: null,
+          latestUnreadHandle: null,
+          latestUnreadSenderName: null,
+          latestUnreadPreview: null,
+        },
+      },
+    });
     cy.intercept('GET', '**/api/dm/rooms/my*', {
       statusCode: 200,
       body: { success: true, data: [] },

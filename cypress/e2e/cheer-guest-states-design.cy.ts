@@ -24,6 +24,14 @@ describe('Clean guest Cheer feed state evidence', () => {
                 if (mutation) mutations.push({ method: req.method, path: url.pathname });
                 if (url.origin !== origin) { foreignBlocked++; return req.reply({ forceNetworkError: true, log: false }); }
                 if (mutation) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_MUTATION' });
+                const isViteModule = url.pathname === '/@vite/client'
+                    || url.pathname === '/@react-refresh'
+                    || /^\/@(?:id|fs)\//.test(url.pathname)
+                    || url.pathname.startsWith('/src/')
+                    || url.pathname.startsWith('/node_modules/.vite/')
+                    || url.pathname.startsWith('/node_modules/vite/dist/client/')
+                    || url.pathname === '/seo-routes.json';
+                if (isViteModule) return req.continue();
                 if (url.pathname !== '/cheer' && !url.pathname.startsWith('/api/') && !url.pathname.startsWith('/auth/')
                     && !/\.(?:js|css|svg|png|webp|jpe?g|ico|woff2?|ttf)$/.test(url.pathname)) return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_ROUTE' });
             });
