@@ -114,7 +114,7 @@ export function AdminCoachAutoBriefOpsPanel({
       data-testid="admin-coach-auto-brief-ops-panel"
       aria-busy={loading}
       onFocusCapture={handleHealthControlFocus}
-      className="admin-ai-health-window-panel min-w-0 overflow-hidden rounded-2xl border border-amber-500/20 bg-slate-900/90 px-[clamp(12px,4vw,20px)] py-5 shadow-sm"
+      className="admin-ai-health-window-panel min-w-0 overflow-hidden rounded-xl border border-amber-500/20 bg-slate-900/90 px-[clamp(12px,4vw,20px)] py-5"
     >
       <div className="flex min-w-0 items-start justify-between gap-3">
         <div className="min-w-0">

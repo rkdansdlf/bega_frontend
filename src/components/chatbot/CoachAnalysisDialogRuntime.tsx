@@ -533,7 +533,7 @@ export default function CoachAnalysisDialogRuntime({
             hideHeader
             className={isMobileSheet
                 ? "h-[100dvh] max-h-[100dvh] w-screen !max-w-none break-keep break-words overflow-hidden rounded-none border-0 bg-white p-0 shadow-none dark:bg-[#000000]"
-                : "max-h-[90vh] break-keep break-words overflow-hidden rounded-3xl border border-gray-200 bg-white p-0 shadow-2xl sm:max-w-[1080px] dark:border-slate-800 dark:bg-[#000000]"}
+                : "max-h-[90vh] break-keep break-words overflow-hidden rounded-xl border border-border bg-white p-0 shadow-dialog sm:max-w-[1080px] dark:bg-[#000000]"}
             bodyClassName={isMobileSheet
                 ? "flex h-[100dvh] max-h-[100dvh] flex-col overflow-hidden bg-white p-0 dark:bg-[#000000]"
                 : "flex max-h-[90vh] flex-col overflow-hidden bg-white p-0 dark:bg-[#000000]"}
@@ -557,7 +557,7 @@ export default function CoachAnalysisDialogRuntime({
                     type="button"
                     onClick={onRequestClose}
                     aria-label="닫기"
-                    className="col-start-3 row-start-1 ml-auto inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-transparent text-slate-500 transition-colors hover:bg-slate-50 hover:text-slate-700 dark:border-white/15 dark:text-white dark:hover:bg-white/5 sm:col-auto sm:row-auto"
+                    className="col-start-3 row-start-1 ml-auto inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-transparent text-muted-foreground transition-colors hover:bg-slate-50 hover:text-slate-700 dark:border-white/15 dark:hover:bg-white/5 sm:col-auto sm:row-auto"
                 >
                     <PredictionCloseIcon className="h-3.5 w-3.5" aria-hidden="true" />
                 </button>

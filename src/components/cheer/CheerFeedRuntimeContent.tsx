@@ -366,7 +366,7 @@ export default function CheerFeedRuntimeContent({
                         type="button"
                         data-testid="cheer-feed-new-posts"
                         onClick={handleNewPostsClick}
-                        className="sticky top-12 z-20 w-full backdrop-blur-sm min-h-11 text-body font-bold transition-colors flex items-center justify-center gap-2 border-b"
+                        className="sticky top-12 z-20 w-full min-h-11 text-body font-bold transition-colors flex items-center justify-center gap-2 border-b"
                         style={newPostBannerStyle}
                     >
                         <ArrowUpIcon className="w-4 h-4" />
@@ -378,9 +378,9 @@ export default function CheerFeedRuntimeContent({
             <section className="mt-3" data-testid="cheer-feed-section">
                 <div className="min-h-[88svh]">
                     {normalizedSearchQuery.length === 1 ? (
-                        <div className="mx-4 rounded-2xl border border-slate-200 bg-white px-5 py-8 text-center dark:border-border dark:bg-card">
-                            <p className="text-body font-black text-slate-900 dark:text-white">검색어를 두 글자 이상 입력해 주세요.</p>
-                            <p className="mt-2 text-caption font-semibold text-slate-500 dark:text-slate-300">본문과 해시태그를 검색할 수 있습니다.</p>
+                        <div className="mx-4 rounded-xl border border-border bg-card px-5 py-8 text-center">
+                            <p className="text-body font-black text-foreground">검색어를 두 글자 이상 입력해 주세요.</p>
+                            <p className="mt-2 text-caption font-semibold text-muted-foreground">본문과 해시태그를 검색할 수 있습니다.</p>
                         </div>
                     ) : effectiveIsLoading && currentPosts.length === 0 ? (
                         <CheerFeedLoadingSkeleton />
@@ -390,9 +390,9 @@ export default function CheerFeedRuntimeContent({
                         <CheerFeedLoginRequiredState teamColor={teamColor} onRequireLogin={onRequireLogin} />
                     ) : currentPosts.length === 0 ? (
                         isSearchMode ? (
-                            <div className="mx-4 rounded-2xl border border-slate-200 bg-white px-5 py-10 text-center dark:border-border dark:bg-card">
-                                <p className="text-lg font-black text-slate-900 dark:text-white">검색 결과가 없습니다.</p>
-                                <p className="mt-2 text-body font-semibold text-slate-500 dark:text-slate-300">다른 본문이나 해시태그로 검색해 보세요.</p>
+                            <div className="mx-4 rounded-xl border border-border bg-card px-5 py-10 text-center">
+                                <p className="text-lg font-black text-foreground">검색 결과가 없습니다.</p>
+                                <p className="mt-2 text-body font-semibold text-muted-foreground">다른 본문이나 해시태그로 검색해 보세요.</p>
                             </div>
                         ) : (
                             <CheerFeedEmptyState
@@ -436,7 +436,7 @@ export default function CheerFeedRuntimeContent({
                                         ) : (
                                             <ErrorBoundary
                                                 fallback={(
-                                                    <article className="rounded-2xl border border-amber-200 bg-amber-50 px-4 py-4 text-body font-semibold text-amber-800 dark:border-amber-900/40 dark:bg-amber-950/20 dark:text-amber-200">
+                                                    <article className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-4 text-body font-semibold text-amber-800 dark:border-amber-900/40 dark:bg-amber-950/20 dark:text-amber-200">
                                                         일부 게시글을 표시하는 중 오류가 발생했습니다. 다음 게시글부터 계속 볼 수 있습니다.
                                                     </article>
                                                 )}
@@ -452,7 +452,7 @@ export default function CheerFeedRuntimeContent({
                 </div>
                 <div ref={sentinelRef} className="relative flex min-h-[220px] items-center justify-center">
                     {showNextPageError ? (
-                        <div className="flex flex-col items-center gap-2 text-body font-semibold text-slate-500 dark:text-white">
+                        <div className="flex flex-col items-center gap-2 text-body font-semibold text-muted-foreground">
                             <span className="font-bold">데이터를 불러오지 못했습니다.</span>
                             <p className="text-body font-bold text-slate-400 dark:text-white">
                                 네트워크 상태를 확인하고 다시 시도해 주세요
@@ -461,7 +461,7 @@ export default function CheerFeedRuntimeContent({
                                 type="button"
                                 data-testid="cheer-feed-next-retry"
                                 onClick={requestNextPage}
-                                className="min-h-11 rounded-full border border-slate-200 px-4 py-2 text-body font-bold text-slate-600 hover:bg-slate-50 dark:border-border dark:text-white dark:hover:bg-input/50"
+                                className="min-h-11 rounded-full border border-border px-4 py-2 text-body font-bold text-muted-foreground hover:bg-slate-50 dark:hover:bg-input/50"
                             >
                                 다시 시도
                             </button>
@@ -473,7 +473,7 @@ export default function CheerFeedRuntimeContent({
                         data-testid="cheer-feed-next-loader"
                         className={`absolute inset-0 flex items-center justify-center transition-opacity duration-150 ${shouldShowNextPageLoader ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
                     >
-                        <div className="flex items-center gap-2 text-body font-semibold text-slate-500 dark:text-white">
+                        <div className="flex items-center gap-2 text-body font-semibold text-muted-foreground">
                             <div className="h-5 w-5 animate-spin rounded-full border-2 border-primary border-t-transparent" />
                             <span className="font-bold">불러오는 중...</span>
                         </div>

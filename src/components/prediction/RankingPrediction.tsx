@@ -141,7 +141,7 @@ export default function RankingPrediction({
   if (!isLoggedIn) {
     return (
       <Card
-        className={`${PREDICTION_SURFACE_CARD_CLASS} rounded-2xl p-8 text-center md:p-12`}
+        className={`${PREDICTION_SURFACE_CARD_CLASS} rounded-xl p-8 text-center md:p-12`}
         data-testid="ranking-root"
       >
         <RankingLogInIcon className="mx-auto mb-4 h-8 w-8 text-muted-foreground" />
@@ -165,7 +165,7 @@ export default function RankingPrediction({
   if (!isPredictionPeriod) {
     return (
       <Card
-        className={`${PREDICTION_SURFACE_CARD_CLASS} rounded-2xl px-5 py-10 text-center sm:px-8 sm:py-16`}
+        className={`${PREDICTION_SURFACE_CARD_CLASS} rounded-xl px-5 py-10 text-center sm:px-8 sm:py-16`}
         data-testid="ranking-root"
       >
         <h2 className={`${PREDICTION_BRAND_TEXT_CLASS} mb-3 text-2xl font-extrabold`}>
@@ -181,7 +181,7 @@ export default function RankingPrediction({
   if (initState === 'error') {
     return (
       <Card
-        className="rounded-2xl border border-amber-200/70 bg-white px-5 py-10 text-center shadow-sm dark:border-border dark:bg-card sm:px-8 sm:py-16"
+        className="rounded-xl bg-card px-5 py-10 text-center sm:px-8 sm:py-16"
         data-testid="ranking-root"
       >
         <h2 className={`${PREDICTION_BRAND_TEXT_CLASS} mb-3 text-2xl font-extrabold`} data-testid="ranking-error-state">
@@ -219,7 +219,7 @@ export default function RankingPrediction({
           <RankingPredictionResultPanel result={previousSeasonResult} />
         ) : null}
 
-        <div className={`${PREDICTION_SURFACE_CARD_CLASS} rounded-2xl p-4 lg:col-span-2`}>
+        <div className={`${PREDICTION_SURFACE_CARD_CLASS} rounded-xl p-4 lg:col-span-2`}>
           <div className="flex items-center justify-between mb-4">
             <h2 className={`${PREDICTION_BRAND_TEXT_CLASS} text-lg font-extrabold`}>예상 순위</h2>
             {!alreadySaved && (
@@ -265,7 +265,7 @@ export default function RankingPrediction({
           </div>
         </div>
 
-        <div className={`${PREDICTION_SURFACE_CARD_CLASS} rounded-2xl p-4`}>
+        <div className={`${PREDICTION_SURFACE_CARD_CLASS} rounded-xl p-4`}>
           {alreadySaved && (
             <div
               className={`${PREDICTION_SOFT_CHIP_CLASS} mb-4 animate-fade-in-up rounded-xl px-6 py-4 motion-reduce:animate-none`}
@@ -284,7 +284,7 @@ export default function RankingPrediction({
             </span>
           </h2>
 
-          <div className="overflow-hidden rounded-xl border border-border bg-white dark:bg-card">
+          <div className="overflow-hidden rounded-xl border border-border bg-card">
             {availableTeams.length > 0 ? (
               <div>
                 {availableTeams.map((team) => (
@@ -301,7 +301,7 @@ export default function RankingPrediction({
                       <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-slate-100 bg-slate-50 dark:border-border dark:bg-secondary/40">
                         <TeamLogo team={team.shortName} size={32} />
                       </div>
-                      <span className="font-bold text-slate-900 dark:text-white">{team.name}</span>
+                      <span className="font-bold text-foreground">{team.name}</span>
                     </div>
                   </button>
                 ))}

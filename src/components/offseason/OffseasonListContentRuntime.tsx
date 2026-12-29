@@ -28,13 +28,13 @@ const OffseasonMovementDetailPanel = lazy(() =>
 
 function OffseasonInsightsFallback() {
     return (
-        <Card className="rounded-3xl border border-zinc-200 bg-white/80 p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/80">
+        <Card className="rounded-xl border border-border bg-card p-5">
             <div className="space-y-3 animate-pulse">
                 <div className="h-4 w-32 max-w-full rounded-full bg-zinc-200 dark:bg-zinc-800" />
                 <div className="h-8 w-64 max-w-full rounded-full bg-zinc-200 dark:bg-zinc-800" />
                 <div className="grid gap-3 xl:grid-cols-3">
                     {Array.from({ length: 3 }, (_, index) => (
-                        <div key={index} className="h-44 rounded-3xl bg-zinc-100 dark:bg-zinc-950/70" />
+                        <div key={index} className="h-44 rounded-xl bg-muted" />
                     ))}
                 </div>
             </div>
@@ -45,14 +45,14 @@ function OffseasonInsightsFallback() {
 function OffseasonListLeafFallback() {
     return (
         <div className="space-y-3 px-4 pb-4 pt-2 md:px-5 md:pb-5">
-            <div className="animate-pulse rounded-28 border border-zinc-200 bg-zinc-50/80 px-5 py-4 dark:border-zinc-800 dark:bg-zinc-950/70">
+            <div className="animate-pulse rounded-28 border border-border bg-muted px-5 py-4">
                 <div className="h-4 w-40 max-w-full rounded-full bg-zinc-200 dark:bg-zinc-800" />
                 <div className="mt-3 h-3 w-28 max-w-full rounded-full bg-zinc-200 dark:bg-zinc-800" />
             </div>
             {Array.from({ length: 3 }, (_, index) => (
                 <div
                     key={index}
-                    className="animate-pulse rounded-26 border border-zinc-200 bg-white px-5 py-6 dark:border-zinc-800 dark:bg-zinc-950/90"
+                    className="animate-pulse rounded-26 border border-border bg-card px-5 py-6"
                 >
                     <div className="h-5 w-48 max-w-full rounded-full bg-zinc-200 dark:bg-zinc-800" />
                     <div className="mt-3 h-3 w-full rounded-full bg-zinc-200 dark:bg-zinc-800" />
@@ -121,8 +121,8 @@ export function OffseasonListContentRuntime({
             <section className="space-y-4">
                 <div className="flex flex-col items-start gap-3 px-1 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0">
-                        <h2 className="text-2xl font-black tracking-tight text-zinc-900 dark:text-white">이적 타임라인</h2>
-                        <p className="mt-1 text-15 font-semibold text-zinc-500 dark:text-white">
+                        <h2 className="text-2xl font-black tracking-tight text-foreground">이적 타임라인</h2>
+                        <p className="mt-1 text-15 font-semibold text-muted-foreground">
                             선택한 조건에 맞는 이적 소식입니다.
                         </p>
                     </div>
@@ -146,13 +146,13 @@ export function OffseasonListContentRuntime({
                         onReset={onReset}
                     />
                 ) : (
-                    <Card className="overflow-visible rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
-                        <div className="flex flex-col items-start gap-3 border-b border-zinc-100 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5 dark:border-zinc-800">
+                    <Card className="overflow-visible rounded-xl border border-border bg-card">
+                        <div className="flex flex-col items-start gap-3 border-b border-border px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-5">
                             <div className="min-w-0 space-y-1">
-                                <p className="text-15 font-black tracking-tight text-zinc-900 dark:text-white">
+                                <p className="text-15 font-black tracking-tight tabular-nums text-foreground">
                                     현재 조건에 맞는 이적 {filteredList.length}건
                                 </p>
-                                <p className="break-words text-caption font-semibold text-zinc-500 [overflow-wrap:anywhere] dark:text-white">
+                                <p className="break-words text-caption font-semibold text-muted-foreground [overflow-wrap:anywhere]">
                                     선수를 누르면 계약 내용과 출처를 볼 수 있습니다.
                                 </p>
                             </div>

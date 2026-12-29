@@ -11,7 +11,7 @@ import type {
   SeatMapSearchAction,
   SeatMapThemeMode,
 } from './seatMapCommonTypes';
-import { STADIUM_SEATMAP_DARK_COLORS, seatAccentFill, seatAccentInk } from './seatMapTheme';
+import { SEAT_MAP_NOTE_CLASS, STADIUM_SEATMAP_DARK_COLORS, seatAccentFill, seatAccentInk } from './seatMapTheme';
 import './SeatMapBlockDetail.css';
 
 type Snap = 'peek' | 'half' | 'full';
@@ -80,7 +80,7 @@ export function SeatMapBottomSheet<TSection>({
       <div
         data-testid={testId}
         data-snap="peek"
-        className="fixed bottom-0 left-0 right-0 z-50 flex items-center gap-2.5 border-t border-slate-200 bg-white px-5 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]"
+        className="fixed bottom-0 left-0 right-0 z-50 flex items-center gap-2.5 border-t border-slate-200 bg-white px-5 shadow-floating"
         style={{
           bottom: mobileSheetBottomOffset,
           height: 80,
@@ -256,7 +256,7 @@ export function SeatMapBottomSheet<TSection>({
             {adapter.getSourceNote(section)}
           </p>
           {accessibilityNote && (
-            <p className="mt-2 rounded-xl bg-cyan-50 px-3 py-2 text-12 font-semibold leading-relaxed text-cyan-800 dark:bg-cyan-950/40 dark:text-cyan-200">
+            <p className={`mt-2 rounded-xl px-3 py-2 text-12 font-semibold leading-relaxed ${SEAT_MAP_NOTE_CLASS}`}>
               {accessibilityNote}
             </p>
           )}

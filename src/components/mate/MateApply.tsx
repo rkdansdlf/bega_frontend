@@ -277,7 +277,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
   const reservationDepositAmount = party.reservationDepositAmount || 0;
   const ticketAmount = party.ticketPrice || 0;
   const sellingPrice = party.price || 0;
-  const sectionCardClass = 'border border-gray-200/80 bg-white shadow-md ring-1 ring-black/5 dark:border-border/80 dark:bg-card/90 dark:shadow-[0_18px_40px_rgba(0,0,0,0.45)] dark:ring-white/10';
+  const sectionCardClass = 'border border-gray-200/80 bg-white dark:border-border/80 dark:bg-card/90';
   const insetPanelClass = 'rounded-xl border border-gray-200/80 bg-gray-50/90 dark:border-border/70 dark:bg-secondary/70';
   const primaryAmount = isSelling ? sellingPrice : (reservationDepositAmount > 0 ? reservationDepositAmount : ticketAmount);
   const submitLabel = isSellingPaymentBlocked
@@ -444,7 +444,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
             <MatePill className="border-border bg-card text-foreground">
               {flowBadgeLabel}
             </MatePill>
-            <h1 className="mt-3 text-2xl font-black tracking-tight text-primary sm:text-3xl">
+            <h1 className="mt-3 text-2xl font-black tracking-tight text-primary dark:text-primary-light sm:text-3xl">
               {isSelling ? '티켓 구매' : '파티 참여 신청'}
             </h1>
             <p className="mt-2 max-w-2xl text-body text-gray-600 dark:text-white sm:text-base">
@@ -490,13 +490,13 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
                   <div className="h-10 w-10 shrink-0 sm:h-12 sm:w-12">
                     <TeamLogo teamId={party.homeTeam} size="full" />
                   </div>
-                  <span className="text-base font-black italic text-primary sm:text-lg">VS</span>
+                  <span className="text-base font-black italic text-primary dark:text-primary-light sm:text-lg">VS</span>
                   <div className="h-10 w-10 shrink-0 sm:h-12 sm:w-12">
                     <TeamLogo teamId={party.awayTeam} size="full" />
                   </div>
                 </div>
                 <div className="min-w-0">
-                  <h3 className="min-w-0 text-base font-black leading-tight text-primary [overflow-wrap:anywhere] sm:text-lg">
+                  <h3 className="min-w-0 text-base font-black leading-tight text-primary dark:text-primary-light [overflow-wrap:anywhere] sm:text-lg">
                     {stadiumDisplayName}
                   </h3>
                   <p className="mt-1 text-body text-gray-600 dark:text-white">
@@ -509,7 +509,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
                   <p className={mateMetaLabelClass}>
                     {summaryAmountLabel}
                   </p>
-                  <p className="min-w-0 break-all text-right text-xl font-black text-primary sm:mt-2 sm:text-2xl">
+                  <p className="min-w-0 break-all text-right text-xl font-black text-primary dark:text-primary-light sm:mt-2 sm:text-2xl">
                     {primaryAmount.toLocaleString()}원
                   </p>
                 </div>
@@ -519,20 +519,20 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
             <div className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(6.5rem,40%)),1fr))] gap-2.5 sm:gap-3 md:grid-cols-4">
               <div className={`${insetPanelClass} col-span-full p-3 md:col-span-1`}>
                 <p className={mateMetaLabelClass}>좌석</p>
-                <p className="mt-1 min-w-0 text-body font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white line-clamp-2">{party.section}</p>
+                <p className="mt-1 min-w-0 text-body font-semibold text-foreground [overflow-wrap:anywhere] line-clamp-2">{party.section}</p>
               </div>
               <div className={`${insetPanelClass} p-3`}>
                 <p className={mateMetaLabelClass}>호스트</p>
-                <p className="mt-1 min-w-0 break-keep text-body font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{party.hostName}</p>
+                <p className="mt-1 min-w-0 break-keep text-body font-semibold text-foreground [overflow-wrap:anywhere]">{party.hostName}</p>
               </div>
               {/* 모바일(2열)에서는 반쪽 타일(호스트·현재 상태)이 짝을 이루도록 전폭 타일을 맨 뒤로 보낸다. md 이상(4열)은 DOM 순서 그대로. */}
               <div className={`${insetPanelClass} order-last col-span-full p-3 md:order-none md:col-span-1`}>
                 <p className={mateMetaLabelClass}>인증 정보</p>
-                <p className="mt-1 min-w-0 break-keep text-body font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{summaryTrustLabel}</p>
+                <p className="mt-1 min-w-0 break-keep text-body font-semibold text-foreground [overflow-wrap:anywhere]">{summaryTrustLabel}</p>
               </div>
               <div className={`${insetPanelClass} p-3`}>
                 <p className={mateMetaLabelClass}>현재 상태</p>
-                <p className="mt-1 min-w-0 break-keep text-body font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{isSellingPaymentBlocked ? flowBadgeLabel : isSelling ? '구매 신청 가능' : '참여 신청 가능'}</p>
+                <p className="mt-1 min-w-0 break-keep text-body font-semibold text-foreground [overflow-wrap:anywhere]">{isSellingPaymentBlocked ? flowBadgeLabel : isSelling ? '구매 신청 가능' : '참여 신청 가능'}</p>
               </div>
             </div>
           </Card>
@@ -540,13 +540,13 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
           {!isSelling && (
             <Card className={`mb-6 p-5 sm:p-6 ${sectionCardClass}`}>
               <div className="flex items-center gap-2 mb-4">
-                <MateMessageSquareIcon className="w-5 h-5 text-primary" />
-                <h3 className="font-bold text-primary">소개 메시지</h3>
+                <MateMessageSquareIcon className="w-5 h-5 text-primary dark:text-primary-light" />
+                <h3 className="font-bold text-primary dark:text-primary-light">소개 메시지</h3>
               </div>
               <p className="mb-4 text-body text-gray-500 dark:text-white">
                 호스트가 승인할 때 참고합니다. 관람 스타일과 전달 방법을 간단히 적어주세요.
               </p>
-              <label htmlFor="message" className="mb-2 block text-body font-semibold text-gray-900 dark:text-white">
+              <label htmlFor="message" className="mb-2 block text-body font-semibold text-foreground">
                 호스트에게 전달할 메시지
               </label>
               <Textarea
@@ -554,7 +554,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="예: 3루에서 조용히 보는 편이고, 경기 30분 전에 도착해요."
-                className="min-h-[120px] mb-2 border-gray-200 bg-white dark:border-border dark:bg-card/70"
+                className="min-h-[120px] mb-2 border-border bg-white dark:bg-card/70"
                 maxLength={200}
               />
               <p className="text-body text-gray-500 dark:text-white">
@@ -589,8 +589,8 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
 
             <Card className={`mb-6 p-5 sm:p-6 ${sectionCardClass}`}>
             <div className="flex items-center gap-2 mb-4">
-              <MateWalletIcon className="w-5 h-5 text-primary" />
-              <h3 className="font-bold text-primary">거래 기준 금액</h3>
+              <MateWalletIcon className="w-5 h-5 text-primary dark:text-primary-light" />
+              <h3 className="font-bold text-primary dark:text-primary-light">거래 기준 금액</h3>
             </div>
 
             <div className={`${insetPanelClass} p-4 sm:p-5`}>
@@ -598,16 +598,16 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
                 <div className="space-y-3">
                   <div className="flex justify-between">
                     <span className="text-gray-700 dark:text-white">티켓 가격</span>
-                    <span className="min-w-0 break-all text-right text-gray-900 dark:text-white">
+                    <span className="min-w-0 break-all text-right text-foreground">
                       {ticketAmount.toLocaleString()}원
                     </span>
                   </div>
                   <SectionDivider />
                   <div className="flex justify-between items-center">
-                    <span className="font-bold text-gray-900 dark:text-white">
+                    <span className="font-bold text-foreground">
                       거래 기준 금액
                     </span>
-                    <span className="min-w-0 break-all text-right text-lg font-bold text-primary">
+                    <span className="min-w-0 break-all text-right text-lg font-bold text-primary dark:text-primary-light">
                       {ticketAmount.toLocaleString()}원
                     </span>
                   </div>
@@ -617,7 +617,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
               {isSelling && (
                 <div className="flex justify-between items-center">
                   <span className="font-semibold text-gray-700 dark:text-white">티켓 판매가</span>
-                  <span className="min-w-0 break-all text-right text-lg font-bold text-primary">
+                  <span className="min-w-0 break-all text-right text-lg font-bold text-primary dark:text-primary-light">
                     {sellingPrice.toLocaleString()}원
                   </span>
                 </div>
@@ -627,8 +627,8 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               <div className={`${insetPanelClass} p-4`}>
                 <div className="mb-3 flex items-center gap-2">
-                  <MateShieldIcon className="w-4 h-4 text-primary" />
-                  <h4 className="text-body font-bold text-gray-900 dark:text-white">정책 안내</h4>
+                  <MateShieldIcon className="w-4 h-4 text-primary dark:text-primary-light" />
+                  <h4 className="text-body font-bold text-foreground">정책 안내</h4>
                 </div>
                 <ul className="space-y-2 text-body text-gray-600 dark:text-white">
                   {policyHighlights.map((item) => (
@@ -642,8 +642,8 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
 
               <div className={`${insetPanelClass} p-4`}>
                 <div className="mb-3 flex items-center gap-2">
-                  <MateAlertTriangleIcon className="w-4 h-4 text-primary" />
-                  <h4 className="text-body font-bold text-gray-900 dark:text-white">다음 단계</h4>
+                  <MateAlertTriangleIcon className="w-4 h-4 text-primary dark:text-primary-light" />
+                  <h4 className="text-body font-bold text-foreground">다음 단계</h4>
                 </div>
                 <ul className="space-y-2 text-body text-gray-600 dark:text-white">
                   {nextSteps.map((item) => (

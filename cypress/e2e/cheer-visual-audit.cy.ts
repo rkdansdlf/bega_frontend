@@ -259,7 +259,7 @@ const openScenarioState = (scenario: CheerVisualScenario) => {
   }
 
   if (scenario.state === 'empty') {
-    cy.contains('아직 작성된 응원글이 없습니다.').should('be.visible');
+    cy.contains('응원글이 없습니다.').should('be.visible');
     return;
   }
 

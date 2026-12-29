@@ -912,8 +912,8 @@ const waitForVisibleAny = async (page, selectors, timeout = 8000) => {
       const node = document.querySelector(selector);
       if (!node) {
         const bodyText = document.body?.textContent || '';
-        return bodyText.includes('오늘은 예정된 경기가 없습니다.')
-          || bodyText.includes('예정된 경기 일정이 없습니다.');
+        return bodyText.includes('오늘은 경기가 없습니다')
+          || bodyText.includes('선택한 날짜에 경기가 없습니다');
       }
       const rect = node.getBoundingClientRect();
       const style = window.getComputedStyle(node);

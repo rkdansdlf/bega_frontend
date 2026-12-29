@@ -63,25 +63,25 @@ const fetchMovements = async (): Promise<OffseasonMovement[]> => {
 function OffseasonListContentFallback() {
     return (
         <div className="space-y-4">
-            <div className="rounded-3xl border border-zinc-200 bg-white/80 p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/80">
+            <div className="rounded-xl border border-border bg-card p-5">
                 <div className="space-y-3 animate-pulse">
                     <div className="h-4 w-32 max-w-full rounded-full bg-zinc-200 dark:bg-zinc-800" />
                     <div className="h-8 w-64 max-w-full rounded-full bg-zinc-200 dark:bg-zinc-800" />
                     <div className="grid gap-3 xl:grid-cols-3">
                         {Array.from({ length: 3 }, (_, index) => (
-                            <div key={`insight-${index}`} className="h-44 rounded-3xl bg-zinc-100 dark:bg-zinc-950/70" />
+                            <div key={`insight-${index}`} className="h-44 rounded-xl bg-muted" />
                         ))}
                     </div>
                 </div>
             </div>
-            <div className="animate-pulse rounded-28 border border-zinc-200 bg-zinc-50/80 px-5 py-4 dark:border-zinc-800 dark:bg-zinc-950/70">
+            <div className="animate-pulse rounded-28 border border-border bg-muted px-5 py-4">
                 <div className="h-4 w-40 max-w-full rounded-full bg-zinc-200 dark:bg-zinc-800" />
                 <div className="mt-3 h-3 w-28 max-w-full rounded-full bg-zinc-200 dark:bg-zinc-800" />
             </div>
             {Array.from({ length: 3 }, (_, index) => (
                 <div
                     key={index}
-                    className="animate-pulse rounded-26 border border-zinc-200 bg-white px-5 py-6 dark:border-zinc-800 dark:bg-zinc-950/90"
+                    className="animate-pulse rounded-26 border border-border bg-card px-5 py-6"
                 >
                     <div className="h-5 w-48 max-w-full rounded-full bg-zinc-200 dark:bg-zinc-800" />
                     <div className="mt-3 h-3 w-full rounded-full bg-zinc-200 dark:bg-zinc-800" />
@@ -273,17 +273,17 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                     <button
                       type="button"
                       onClick={() => navigate('/offseason')}
-                      className="group inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-2xl text-zinc-500 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-white dark:hover:text-primary"
+                      className="group inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-xl text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:hover:text-primary-light"
                       data-testid="offseason-list-back"
                     >
-                        <div className="rounded-2xl border border-zinc-200 bg-white p-2.5 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+                        <div className="rounded-xl border border-border bg-card p-2.5">
                             <ChevronLeftIcon className="h-5 w-5" />
                         </div>
                         <span className="font-bold tracking-tight">스토브리그 홈으로</span>
                     </button>
                 </div>
 
-                <section className="relative overflow-hidden break-keep rounded-32 border border-emerald-200/70 bg-[#173b34] shadow-sm dark:border-emerald-950/40 dark:bg-[#173b34]">
+                <section className="relative overflow-hidden break-keep rounded-32 border border-emerald-200/70 bg-[#173b34] dark:border-emerald-950/40 dark:bg-[#173b34]">
                     <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-[0.08]" />
                     <div className="relative grid gap-6 px-[16px] py-6 sm:px-6 md:px-8 md:py-8 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-end">
                         <div className="space-y-4">
@@ -322,7 +322,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                             ].map((stat) => (
                                 <div
                                     key={stat.label}
-                                    className="min-w-0 rounded-3xl border border-white/10 bg-white/[0.08] p-[12px] sm:p-4"
+                                    className="min-w-0 rounded-xl border border-white/10 bg-white/[0.08] p-[12px] sm:p-4"
                                 >
                                 <p className="break-keep text-caption font-black text-emerald-100/85 [overflow-wrap:anywhere]">{stat.label}</p>
                                     <p className={`mt-2 text-3xl font-black tracking-tight ${stat.accent}`}>{stat.value}</p>
@@ -332,9 +332,9 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                     </div>
                 </section>
 
-                <Card className="z-30 overflow-hidden rounded-3xl border border-zinc-200/80 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-900 lg:sticky lg:top-4">
+                <Card className="z-30 overflow-hidden rounded-xl border border-border bg-card lg:sticky lg:top-4">
                     <div className="space-y-4 p-4 md:p-5">
-                        <div className="flex items-center gap-2 text-caption font-bold text-zinc-500 dark:text-zinc-400">
+                        <div className="flex items-center gap-2 text-caption font-bold text-muted-foreground">
                             <FilterIcon className="h-4 w-4" />
                             탐색 도구
                         </div>
@@ -344,7 +344,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                                 <SearchIcon className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-zinc-400" />
                                 <Input
                                     placeholder="선수, 구단, 요약, 계약 내용 검색"
-                                    className="h-12 rounded-2xl border-zinc-200 bg-zinc-50 pl-12 text-base font-semibold shadow-none focus-visible:ring-primary/20 dark:border-zinc-800 dark:bg-zinc-950 sm:h-12"
+                                    className="h-12 rounded-xl border-border bg-muted pl-12 text-base font-semibold shadow-none focus-visible:ring-primary/20 sm:h-12"
                                     value={searchTerm}
                                     onChange={(event) => setSearchTerm(event.target.value)}
                                     data-testid="offseason-list-search"
@@ -353,7 +353,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
 
                             <select
                                 aria-label="팀 필터"
-                                className="h-12 rounded-2xl border border-zinc-200 bg-zinc-50 px-4 text-15 font-semibold shadow-none outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20 dark:border-zinc-800 dark:bg-zinc-950"
+                                className="h-12 rounded-xl border border-border bg-muted px-4 text-15 font-semibold shadow-none outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/20"
                                 value={selectedTeam}
                                 onChange={(event) => setSelectedTeam(event.target.value)}
                                 data-testid="offseason-list-team-filter"
@@ -373,9 +373,9 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                                         key={option.value}
                                         type="button"
                                         onClick={() => setSortOrder(option.value)}
-                                        className={`min-h-11 flex-1 whitespace-nowrap rounded-2xl px-2 py-3 text-15 font-bold transition-colors sm:px-3 ${sortOrder === option.value
-                                            ? 'bg-primary text-white shadow-sm'
-                                            : 'border border-zinc-200 bg-zinc-50 text-zinc-500 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-white dark:hover:text-zinc-100'
+                                        className={`min-h-11 flex-1 whitespace-nowrap rounded-xl px-2 py-3 text-15 font-bold transition-colors sm:px-3 ${sortOrder === option.value
+                                            ? 'bg-primary text-white'
+                                            : 'border border-border bg-muted text-muted-foreground hover:text-zinc-900 dark:hover:text-zinc-100'
                                             }`}
                                         aria-pressed={sortOrder === option.value}
                                         data-testid={`offseason-sort-${option.value}`}
@@ -395,7 +395,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                                         onClick={() => setSelectedSection(option.value)}
                                         className={`min-h-11 rounded-full px-4 py-2 text-15 font-bold transition-colors ${selectedSection === option.value
                                             ? 'bg-zinc-900 text-white dark:bg-primary/80'
-                                            : 'border border-zinc-200 bg-white text-zinc-500 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:hover:text-zinc-100'
+                                            : 'border border-border bg-card text-muted-foreground hover:text-zinc-900 dark:hover:text-zinc-100'
                                             }`}
                                         aria-pressed={selectedSection === option.value}
                                         data-testid={`offseason-section-${option.value}`}
@@ -411,7 +411,7 @@ export default function OffSeasonList(props: OffSeasonListProps = {}) {
                                     onClick={() => setBigOnly((prev) => !prev)}
                                     className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 py-2 text-15 font-bold transition-colors ${bigOnly
                                         ? 'bg-zinc-900 text-white dark:bg-primary/80'
-                                        : 'border border-zinc-200 bg-white text-zinc-500 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:hover:text-zinc-100'
+                                        : 'border border-border bg-card text-muted-foreground hover:text-zinc-900 dark:hover:text-zinc-100'
                                         }`}
                                     aria-pressed={bigOnly}
                                     data-testid="offseason-big-only"

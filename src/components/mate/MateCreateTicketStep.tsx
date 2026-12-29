@@ -60,7 +60,7 @@ export default function MateCreateTicketStep({
       data-testid="mate-create-ticket-step"
       className="min-w-0 space-y-6 [overflow-wrap:anywhere]"
     >
-      <h2 className="mb-4 text-lg font-bold text-primary sm:mb-6 sm:text-xl">
+      <h2 className="mb-4 text-lg font-bold text-primary dark:text-primary-light sm:mb-6 sm:text-xl">
         티켓 인증
       </h2>
 
@@ -108,8 +108,8 @@ export default function MateCreateTicketStep({
                 role="status"
                 aria-live="polite"
               >
-                <MateLoaderIcon className="h-10 w-10 animate-spin text-primary motion-reduce:animate-none sm:h-14 sm:w-14" />
-                <p className="text-base font-bold text-primary sm:text-lg">AI가 티켓을 분석 중...</p>
+                <MateLoaderIcon className="h-10 w-10 animate-spin text-primary dark:text-primary-light motion-reduce:animate-none sm:h-14 sm:w-14" />
+                <p className="text-base font-bold text-primary dark:text-primary-light sm:text-lg">AI가 티켓을 분석 중...</p>
                 <p className="text-body text-muted-foreground sm:text-base">경기 정보를 자동으로 추출합니다</p>
               </div>
             ) : isScanFailed ? (
@@ -124,7 +124,7 @@ export default function MateCreateTicketStep({
                 <p className="text-body font-semibold text-red-700 dark:text-red-400 sm:text-base">
                   파일 업로드 완료, AI 분석 실패
                 </p>
-                <p className="text-body text-gray-500 dark:text-gray-400">클릭 또는 Enter로 다른 파일 선택</p>
+                <p className="text-body text-muted-foreground">클릭 또는 Enter로 다른 파일 선택</p>
               </div>
             ) : ticketFile ? (
               <div className="flex min-w-0 flex-col items-center gap-3">
@@ -135,13 +135,13 @@ export default function MateCreateTicketStep({
                 >
                   {ticketFile.name}
                 </p>
-                <p className="text-body text-gray-500 dark:text-gray-400">클릭 또는 Enter로 다른 파일 선택</p>
+                <p className="text-body text-muted-foreground">클릭 또는 Enter로 다른 파일 선택</p>
               </div>
             ) : (
               <div className="flex min-w-0 flex-col items-center gap-3">
-                <MateTicketIcon className="h-10 w-10 text-primary sm:h-14 sm:w-14" />
-                <p className="text-base font-bold text-primary sm:text-lg">티켓 사진으로 자동 입력</p>
-                <p className="text-body text-gray-500 dark:text-gray-400">JPG, PNG, WEBP (최대 5MB)</p>
+                <MateTicketIcon className="h-10 w-10 text-primary dark:text-primary-light sm:h-14 sm:w-14" />
+                <p className="text-base font-bold text-primary dark:text-primary-light sm:text-lg">티켓 사진으로 자동 입력</p>
+                <p className="text-body text-muted-foreground">JPG, PNG, WEBP (최대 5MB)</p>
               </div>
             )}
           </label>
@@ -180,13 +180,13 @@ export default function MateCreateTicketStep({
             <li>티켓 사진을 올리면 AI가 경기 정보를 자동으로 입력합니다</li>
             <li>예매번호와 좌석 정보가 명확히 보여야 합니다</li>
             <li>개인정보는 가려서 업로드해주세요</li>
-            <li className="font-semibold text-primary">티켓 업로드는 파티 생성 필수 조건입니다</li>
+            <li className="font-semibold text-primary dark:text-primary-light">티켓 업로드는 파티 생성 필수 조건입니다</li>
           </ul>
         </AlertDescription>
       </Alert>
 
       <div className="mt-4 flex min-w-0 flex-col items-center gap-3 border-t border-dashed border-gray-200 pt-4">
-        <p className="text-center text-body text-gray-500 dark:text-gray-400 [overflow-wrap:anywhere]">티켓을 읽지 못하면 다시 시도하거나 다른 사진을 올려주세요.</p>
+        <p className="text-center text-body text-muted-foreground [overflow-wrap:anywhere]">티켓을 읽지 못하면 다시 시도하거나 다른 사진을 올려주세요.</p>
         {showDevelopmentFixture && (
           <button
             type="button"

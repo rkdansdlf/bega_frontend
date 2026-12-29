@@ -126,13 +126,13 @@ export default function ReviewDialog({
           tabIndex={-1}
           onClick={(event) => event.stopPropagation()}
           data-testid="review-dialog"
-          className="max-h-[calc(100dvh-2rem)] w-full overflow-y-auto overscroll-contain rounded-xl border bg-white shadow-dialog ring-1 ring-black/5 dark:border-border dark:bg-card sm:max-w-[400px]"
+          className="max-h-[calc(100dvh-2rem)] w-full overflow-y-auto overscroll-contain rounded-xl border bg-card shadow-dialog ring-1 ring-black/5 dark:border-border sm:max-w-[400px]"
         >
           <div className="border-b border-gray-100 px-5 py-4 dark:border-border">
             <h2
               id={titleId}
               title={`${reviewee.name}님에 대한 리뷰`}
-              className="line-clamp-3 text-lg font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white"
+              className="line-clamp-3 text-lg font-semibold text-foreground [overflow-wrap:anywhere]"
             >
               {reviewee.name}님에 대한 리뷰
             </h2>
@@ -182,7 +182,7 @@ export default function ReviewDialog({
                   placeholder="한줄 후기를 남겨주세요 (선택)"
                   className="min-h-[80px] w-full resize-none rounded-md border border-input bg-background px-3 py-2 text-base outline-none transition-[color,box-shadow] placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-input/30"
                 />
-                <span className="text-right text-body font-semibold text-gray-500 dark:text-gray-400">{comment.length}/200</span>
+                <span className="text-right text-body font-semibold text-muted-foreground">{comment.length}/200</span>
               </div>
             </div>
           </div>

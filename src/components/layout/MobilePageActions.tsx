@@ -31,7 +31,7 @@ export default function MobilePageActions({ label, children, testId, homeTestId,
       style={{ bottom: 'calc(var(--mobile-chrome-bottom-offset) + env(safe-area-inset-bottom))' }}
     >
       <div
-        className="mobile-bottom-bar mx-auto grid max-w-3xl items-stretch gap-0.5 rounded-3xl border border-border bg-card p-1.5 shadow-sm"
+        className="mobile-bottom-bar mx-auto grid max-w-3xl items-stretch gap-0.5 rounded-xl border border-border bg-card p-1.5"
         style={{
           gridTemplateColumns: 'minmax(0,1fr) minmax(0,2.5fr) minmax(0,1fr)',
           minHeight: 'var(--mobile-chrome-height)',

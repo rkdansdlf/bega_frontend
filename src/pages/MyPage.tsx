@@ -7,7 +7,7 @@ const MyPageFallback = () => (
     data-testid="mypage-route-loading"
   >
     <div className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border border-border bg-card px-6 py-10 text-center text-body text-muted-foreground font-bold leading-relaxed shadow-sm">
+      <div className="rounded-xl border border-border bg-card px-6 py-10 text-center text-body text-muted-foreground font-bold leading-relaxed">
         마이페이지를 준비하고 있습니다.
       </div>
     </div>

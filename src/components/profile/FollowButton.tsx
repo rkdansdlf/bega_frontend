@@ -234,7 +234,7 @@ export default function FollowButton({
             {isMenuOpen && (
                 <div
                     role="menu"
-                    className="absolute right-0 top-full z-[90] mt-2 w-48 rounded-md border border-gray-200 bg-white p-1 shadow-lg ring-1 ring-black/5 dark:border-border dark:bg-card"
+                    className="absolute right-0 top-full z-[90] mt-2 w-48 rounded-md border border-gray-200 bg-white p-1 shadow-floating ring-1 ring-black/5 dark:border-border dark:bg-card"
                 >
                     <button
                         type="button"

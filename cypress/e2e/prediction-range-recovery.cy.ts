@@ -273,7 +273,7 @@ describe('Prediction Range Recovery', () => {
 
         openPredictionPage();
         cy.get('@getUserVote.all').should('have.length', 0);
-        cy.contains(/예정된 경기 일정이 없습니다.|현재 표시할 예측 경기가 없습니다.|더 이상 (이전|예정) 경기가 없습니다\./, { timeout: 10000 }).should('be.visible');
+        cy.contains(/(오늘은|선택한 날짜에) 경기가 없습니다|현재 표시할 예측 경기가 없습니다.|더 이상 (이전|예정) 경기가 없습니다\./, { timeout: 10000 }).should('be.visible');
         cy.contains('조회 실패').should('not.exist');
     });
 

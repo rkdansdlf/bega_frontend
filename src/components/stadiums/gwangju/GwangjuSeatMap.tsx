@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from 'react';
-import { seatAccentInk } from '../../stadiumSeatMap/seatMapTheme';
+import { SEAT_MAP_NOTE_CLASS, seatAccentInk } from '../../stadiumSeatMap/seatMapTheme';
 import {
   GWANGJU_BLOCKS,
   GWANGJU_AWAY_CHEERING_BLOCK_IDS,
@@ -174,7 +174,7 @@ function DetailPanel({
 }) {
   if (!section) {
     return (
-      <div className="sticky top-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+      <div className="sticky top-4 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
         <div className="flex min-h-[220px] flex-col items-center justify-center p-6 text-center">
           <p className="text-sm font-bold text-slate-700 dark:text-white">구역을 선택하세요</p>
           <p className="mt-1 text-xs leading-relaxed text-slate-500 dark:text-white">
@@ -192,7 +192,7 @@ function DetailPanel({
   const derivedRanges = getGwangjuDerivedOperatorRangesForBlock(section.id);
 
   return (
-    <div className="sticky top-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
+    <div className="sticky top-4 overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900">
       <div className="relative px-5 pb-4 pt-5">
         <button
           type="button"
@@ -239,7 +239,7 @@ function DetailPanel({
         </div>
         <p className="mt-2 text-12 font-semibold leading-relaxed text-slate-500 dark:text-white">{section.sourceNote}</p>
         {section.accessibilityNote && (
-          <p className="mt-2 rounded-xl bg-cyan-50 px-3 py-2 text-12 font-semibold leading-relaxed text-cyan-800 dark:bg-cyan-950/40 dark:text-cyan-200">
+          <p className={`mt-2 rounded-xl px-3 py-2 text-12 font-semibold leading-relaxed ${SEAT_MAP_NOTE_CLASS}`}>
             {section.accessibilityNote}
           </p>
         )}

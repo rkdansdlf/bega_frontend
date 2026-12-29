@@ -18,7 +18,7 @@ export interface MatePopularSearchesPanelProps {
 }
 
 const cardClass =
-  'rounded-2xl border border-gray-200/80 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-[#000000]';
+  'rounded-xl border border-gray-200/80 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-[#000000]';
 
 export default function MatePopularSearchesPanel({
   limit = 5,
@@ -48,7 +48,7 @@ export default function MatePopularSearchesPanel({
 
   return (
     <section className={cardClass} data-testid="mate-popular-searches-panel">
-      <h2 className="mb-2.5 flex items-center gap-1.5 text-13 font-black text-gray-900 dark:text-white">
+      <h2 className="mb-2.5 flex items-center gap-1.5 text-13 font-black text-foreground">
         <FlameIcon className="h-3.5 w-3.5 text-red-600 dark:text-red-400" />
         인기 검색어
       </h2>

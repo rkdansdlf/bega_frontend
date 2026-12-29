@@ -26,7 +26,7 @@ type PredictionScoreboardSectionProps = {
   homeScoreForDisplay: number | string;
 };
 
-const inningTableClassName = 'min-w-[580px] w-full table-fixed border-collapse text-center text-body';
+const inningTableClassName = 'min-w-[580px] w-full table-fixed border-collapse text-center text-body tabular-nums';
 const inningTeamHeaderClassName = 'w-[112px] whitespace-nowrap px-2 py-2 text-left font-bold';
 const inningHeaderCellClassName = 'whitespace-nowrap px-2 py-2 border-l border-gray-200 dark:border-border/70';
 const inningRunHeaderClassName = 'whitespace-nowrap px-2 py-2 border-l border-gray-200 dark:border-border font-bold text-red-700';
@@ -94,13 +94,13 @@ export default function PredictionScoreboardSection({
   return (
     <section>
       <div
-        className="mb-3 flex items-center gap-2 text-body font-bold text-gray-900 dark:text-white"
+        className="mb-3 flex items-center gap-2 text-body font-bold text-foreground"
         style={headingTextStyle}
       >
         <span className="h-2 w-2 rounded-full bg-gray-900 dark:bg-foreground" />
         스코어보드
         {hasExtraInnings ? (
-          <span className="ml-auto text-body text-gray-500 dark:text-gray-400">
+          <span className="ml-auto text-body text-muted-foreground">
             {inningPage === 0 ? '연장이닝 보기 →' : '← 정규이닝 보기'}
           </span>
         ) : null}

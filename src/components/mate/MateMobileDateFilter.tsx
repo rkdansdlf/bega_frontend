@@ -30,13 +30,13 @@ export default function MateMobileDateFilter({
   return (
     <section
       data-testid="mate-mobile-date-filter"
-      className="mb-4 rounded-2xl border border-gray-200/80 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-[#000000] lg:hidden"
+      className="mb-4 rounded-xl border border-gray-200/80 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-[#000000] lg:hidden"
       aria-labelledby="mate-mobile-date-filter-heading"
     >
       <div className="mb-2 flex items-center justify-between gap-3">
         <h2
           id="mate-mobile-date-filter-heading"
-          className="text-13 font-black text-gray-900 dark:text-white"
+          className="text-13 font-black text-foreground"
         >
           경기 날짜
         </h2>

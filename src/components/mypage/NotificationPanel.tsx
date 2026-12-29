@@ -260,8 +260,8 @@ export default function NotificationPanel({
       case 'HOST_RESPONSE_NUDGE': return <NotificationClockIcon className="h-5 w-5 text-orange-500" />;
       case 'REVIEW_REQUEST': return <NotificationStarIcon className="h-5 w-5 text-yellow-500" />;
       case 'POST_COMMENT': return <NotificationMessageCircleIcon className="h-5 w-5 text-blue-500" />;
-      case 'COMMENT_REPLY': return <NotificationMessageSquareIcon className="h-5 w-5 text-purple-500" />;
-      case 'POST_LIKE': return <NotificationHeartIcon className="h-5 w-5 fill-pink-500 text-pink-500" />;
+      case 'COMMENT_REPLY': return <NotificationMessageSquareIcon className="h-5 w-5 text-primary dark:text-primary-light" />;
+      case 'POST_LIKE': return <NotificationHeartIcon className="h-5 w-5 fill-current text-destructive" />;
       case 'POST_REPOST': return <NotificationRepeatIcon className="h-5 w-5 text-emerald-500" />;
       case 'NEW_FOLLOWER': return <NotificationUserPlusIcon className="h-5 w-5 text-green-500" />;
       case 'FOLLOWING_NEW_POST': return <NotificationFileTextIcon className="h-5 w-5 text-blue-500" />;
@@ -287,7 +287,7 @@ export default function NotificationPanel({
     const parts = message.split(/([^\s]+님|'.*?')/g);
     return parts.map((part, index) => {
       if (part.match(/[^\s]+님|'.*?'/)) {
-        return <strong key={index} className="font-bold text-gray-900 dark:text-white">{part}</strong>;
+        return <strong key={index} className="font-bold text-foreground">{part}</strong>;
       }
       return part;
     });
@@ -349,7 +349,7 @@ export default function NotificationPanel({
         </div>
       )}
 
-      <div className="border-b border-gray-100 bg-white dark:border-border dark:bg-card">
+      <div className="border-b border-border bg-card">
         <div className="flex flex-col gap-1 px-[8px] py-[8px]">
           <div data-testid="notification-tabs" className="flex w-full flex-wrap gap-1" role="tablist" aria-label="알림 카테고리">
             {NOTIFICATION_TAB_ORDER.map((tab) => (
@@ -362,7 +362,7 @@ export default function NotificationPanel({
                 onClick={() => setActiveTab(tab)}
                 className={`inline-flex min-h-11 min-w-11 flex-auto items-center justify-center gap-1 whitespace-nowrap rounded-md border-b-2 px-[8px] text-body font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${activeTab === tab
                   ? 'border-primary text-primary dark:text-primary-light'
-                  : 'border-transparent text-gray-500 hover:text-gray-700 dark:text-gray-300 dark:hover:text-white'
+                  : 'border-transparent text-muted-foreground hover:text-gray-700 dark:hover:text-white'
                   }`}
               >
                 <span>{getNotificationTabLabel(tab)}</span>
@@ -382,7 +382,7 @@ export default function NotificationPanel({
               onClick={() => setUnreadOnly((prev) => !prev)}
               className={`min-h-11 rounded-full border px-3 py-1 text-caption font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${unreadOnly
                 ? 'border-primary bg-primary/10 text-primary dark:text-primary-light'
-                : 'border-gray-200 text-gray-600 hover:bg-gray-50 dark:border-gray-700 dark:text-gray-300 dark:hover:bg-input/50'
+                : 'border-border text-muted-foreground hover:bg-gray-50 dark:hover:bg-input/50'
                 }`}
             >
               안 읽음만 ({unreadCount})
@@ -392,7 +392,7 @@ export default function NotificationPanel({
                 type="button"
                 data-testid="notification-mark-all-read"
                 onClick={handleMarkAllRead}
-                className="flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-md px-[8px] text-body text-gray-500 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:text-gray-300"
+                className="flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-md px-[8px] text-body text-muted-foreground transition-colors hover:text-primary dark:hover:text-primary-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
               >
                 <NotificationCheckCheckIcon className="h-4 w-4" />
                 모두 읽음
@@ -407,7 +407,7 @@ export default function NotificationPanel({
           <div
             data-testid="notification-loading"
             role="status"
-            className="flex min-h-[300px] items-center justify-center px-[12px] py-16 text-center text-body text-gray-500 dark:text-gray-300"
+            className="flex min-h-[300px] items-center justify-center px-[12px] py-16 text-center text-body text-muted-foreground"
           >
             알림을 불러오는 중입니다.
           </div>
@@ -424,7 +424,7 @@ export default function NotificationPanel({
               type="button"
               data-testid="notification-retry"
               onClick={() => void loadNotifications()}
-              className="min-h-11 rounded-lg border border-gray-300 px-[12px] text-body font-bold text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:border-gray-600 dark:text-gray-100"
+              className="min-h-11 rounded-lg border border-gray-300 px-[12px] text-body font-bold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:border-gray-600"
             >
               다시 시도
             </button>
@@ -434,10 +434,10 @@ export default function NotificationPanel({
             <div className="mb-4 rounded-full bg-gray-100 p-6 dark:bg-secondary">
               <NotificationBellIcon className="h-8 w-8 text-gray-400 dark:text-white" />
             </div>
-            <p className="mb-1 break-words font-bold text-gray-900 dark:text-white">
+            <p className="mb-1 break-words font-bold text-foreground">
               새로운 알림이 없습니다
             </p>
-            <p className="break-words text-body text-gray-500 dark:text-gray-300">
+            <p className="break-words text-body text-muted-foreground">
               {unreadOnly ? '읽지 않은 알림이 없습니다.' : activeTab === 'ALL' ? '새 알림이 오면 여기에 표시됩니다.' : '해당 카테고리의 알림이 없습니다.'}
             </p>
           </div>
@@ -448,7 +448,7 @@ export default function NotificationPanel({
                 <section key={groupName} aria-labelledby={`notification-group-${groupName}`}>
                   <h3
                     id={`notification-group-${groupName}`}
-                    className="bg-gray-50/50 px-[12px] py-2 text-body font-bold uppercase tracking-wider text-gray-500 dark:bg-card/50 dark:text-gray-300"
+                    className="bg-gray-50/50 px-[12px] py-2 text-body font-bold text-muted-foreground dark:bg-card/50"
                   >
                     {groupName}
                   </h3>
@@ -456,7 +456,7 @@ export default function NotificationPanel({
                     <div
                       key={notification.id}
                       className={`group relative min-w-0 transition-colors duration-500 ${notification.isRead
-                        ? 'bg-white hover:bg-gray-50 dark:bg-card dark:hover:bg-gray-700/50'
+                        ? 'bg-card hover:bg-gray-50 dark:hover:bg-gray-700/50'
                         : 'bg-blue-50/50 hover:bg-blue-50 dark:bg-blue-900/10 dark:hover:bg-blue-900/20'
                         }`}
                     >
@@ -470,7 +470,7 @@ export default function NotificationPanel({
                           <span className="mt-0.5 flex-shrink-0">
                             <span className={`flex h-10 w-10 items-center justify-center rounded-full shadow-sm ${notification.isRead
                               ? 'bg-gray-100 dark:bg-secondary'
-                              : 'border-2 border-blue-100 bg-white dark:border-blue-900 dark:bg-card'
+                              : 'border-2 border-blue-100 bg-card dark:border-blue-900'
                               }`}
                             >
                               {getNotificationIcon(notification.type)}
@@ -479,10 +479,10 @@ export default function NotificationPanel({
 
                           <span className="min-w-0 flex-1 basis-[7rem]">
                             <span className="mb-1 flex min-w-0 flex-col gap-0.5">
-                              <span className="min-w-0 text-[length:min(var(--font-body-size),7vw)] font-bold text-gray-900 dark:text-white">
+                              <span className="min-w-0 text-[length:min(var(--font-body-size),7vw)] font-bold text-foreground">
                                 {notification.title}
                               </span>
-                              <span className="min-w-0 text-[length:min(var(--font-body-size),7vw)] text-gray-500 dark:text-gray-300">
+                              <span className="min-w-0 text-[length:min(var(--font-body-size),7vw)] text-muted-foreground">
                                 {formatTime(notification.createdAt)}
                               </span>
                             </span>
@@ -501,7 +501,7 @@ export default function NotificationPanel({
                         type="button"
                         data-testid={`notification-delete-${notification.id}`}
                         onClick={() => handleDelete(notification.id)}
-                        className="absolute bottom-2 right-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-gray-500 opacity-100 sm:opacity-0 transition-all duration-200 hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 dark:text-gray-300 dark:hover:bg-red-900/20 dark:hover:text-red-300"
+                        className="absolute bottom-2 right-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-muted-foreground opacity-100 sm:opacity-0 transition-all duration-200 hover:bg-red-50 hover:text-red-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 dark:hover:bg-red-900/20 dark:hover:text-red-300"
                         aria-label={`${notification.title} 알림 삭제`}
                         title="알림 삭제"
                       >

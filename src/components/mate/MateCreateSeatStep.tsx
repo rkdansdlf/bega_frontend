@@ -31,7 +31,7 @@ function SeatStepFallback({ kind }: { kind: keyof typeof seatStepFallbackLabels 
       data-testid={`mate-create-seat-${kind}-fallback`}
       role="status"
       aria-busy="true"
-      className="min-w-0 rounded-2xl border border-border/70 bg-card/70 p-4 [overflow-wrap:anywhere]"
+      className="min-w-0 rounded-xl border border-border/70 bg-card/70 p-4 [overflow-wrap:anywhere]"
     >
       <p className="mb-4 text-15 font-semibold text-gray-700 dark:text-white">
         {seatStepFallbackLabels[kind]}

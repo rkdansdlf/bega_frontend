@@ -2,6 +2,7 @@ import { lazy, Suspense, startTransition, useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 
+import { CameraIcon } from '../icons/StadiumGuideIcons';
 import { Card } from '../ui/card';
 import { Toaster } from '../ui/sonner';
 import { useAuthProfileSnapshot, useAuthSession } from '../../store/authStore';
@@ -69,7 +70,7 @@ export function getPredictionOtherGamesLinkState(dateParam: string | null) {
 
 export function PredictionSectionLoading({ ranking = false }: { ranking?: boolean } = {}) {
   return (
-    <Card data-testid="prediction-section-loading" className={`rounded-2xl border border-border bg-card text-center shadow-sm dark:shadow-md ${ranking ? 'p-6' : 'relative mb-4 p-4'}`}>
+    <Card data-testid="prediction-section-loading" className={`rounded-xl bg-card text-center ${ranking ? 'p-6' : 'relative mb-4 p-4'}`}>
       <div className="inline-flex items-center gap-2 text-body font-bold text-muted-foreground">
         <PredictionLoaderIcon className="h-4 w-4 animate-spin" />
         {ranking ? '순위 예측 화면을 준비하고 있습니다.' : '경기 화면을 준비하고 있습니다.'}
@@ -180,7 +181,7 @@ export default function PredictionRuntime({
         />
       </Suspense>
       <div className="mx-auto max-w-7xl px-[16px] pb-5 pt-4 sm:px-6 sm:pt-5 lg:px-8">
-        <div className="mb-4 overflow-hidden rounded-2xl border border-border/80 bg-card px-[min(1rem,5vw)] pb-4 pt-5 shadow-sm sm:px-5">
+        <div className="mb-4 overflow-hidden rounded-xl bg-card px-[min(1rem,5vw)] pb-4 pt-5 sm:px-5">
           <div className="flex flex-wrap items-center justify-between gap-3 animate-in fade-in slide-in-from-bottom-2 duration-500">
             <div className="flex min-w-0 flex-wrap items-center gap-3">
               <PredictionLineChartIcon className="h-6 w-6 shrink-0 text-foreground" />
@@ -216,7 +217,7 @@ export default function PredictionRuntime({
                 to="/mypage"
                 className="inline-flex min-h-11 min-w-0 flex-1 items-center break-keep rounded-lg text-12 font-bold leading-relaxed text-primary underline-offset-4 hover:underline dark:text-primary-light sm:text-13"
               >
-                📸 다이어리 시야 사진 공유 → 리더보드 +50P
+                <CameraIcon className="mr-1 inline h-4 w-4" /> 다이어리 시야 사진 공유 → 리더보드 +50P
               </Link>
             </div>
           ) : null}

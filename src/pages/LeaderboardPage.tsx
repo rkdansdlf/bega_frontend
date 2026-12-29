@@ -21,7 +21,7 @@ export default function LeaderboardPage({ runtimeLoader }: LeaderboardPageProps 
           data-testid="leaderboard-page-loading-fallback"
         >
           <div className="mx-auto max-w-6xl">
-            <div className="rounded-2xl border border-[#d4b98f] bg-[#f4e3b5] px-6 py-10 text-center text-body font-semibold shadow-[0_6px_0_#b08b57]">
+            <div className="rounded-2xl border border-[#d4b98f] bg-[#f4e3b5] px-6 py-10 text-center text-body font-semibold">
               리더보드를 준비하고 있습니다.
             </div>
           </div>

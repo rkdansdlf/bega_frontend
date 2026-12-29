@@ -85,3 +85,12 @@ export function SeatZapIcon(props: SeatCategoryIconProps) {
     </SeatCategorySvgIcon>
   );
 }
+
+export function SeatBaseballIcon(props: SeatCategoryIconProps) {
+  return (
+    <SeatCategorySvgIcon {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M7 4.5a10 10 0 0 1 0 15m10-15a10 10 0 0 0 0 15" />
+    </SeatCategorySvgIcon>
+  );
+}

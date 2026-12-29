@@ -281,7 +281,7 @@ function TeamResultBadge({
         className={`inline-flex h-10 min-w-[3rem] items-center justify-center rounded-md border px-2.5 ${tone.frame}`}
         aria-label={`${score}점${outcomeText}`}
       >
-        <span className={`text-22 font-black tabular-nums leading-none tracking-tight ${tone.score}`}>
+        <span className={`text-22 font-scoreboard font-black tabular-nums leading-none tracking-tight ${tone.score}`}>
           {score}
         </span>
       </div>
@@ -329,7 +329,7 @@ function HomeTeamLogoFallback({
 }) {
   return (
     <div
-      className={`flex items-center justify-center rounded-full border border-gray-200 bg-white text-11 font-black text-primary dark:border-white/10 dark:bg-white/[0.08] ${className}`}
+      className={`flex items-center justify-center rounded-full border border-gray-200 bg-white text-11 font-black text-foreground dark:border-white/10 dark:bg-white/[0.08] ${className}`}
       aria-label={`${label || team} 로고`}
     >
       {resolveTeamLogoFallbackText(team, label)}
@@ -449,7 +449,7 @@ function ScoreboardRow({
         <HomeDeferredTeamLogo team={team} label={name} className={`h-9 w-9 shrink-0 ${isLoser ? 'opacity-60 grayscale' : ''}`} shouldMount={shouldMountTeamLogo} />
         <div className="min-w-[min(100%,4rem)] flex-1">
           <p className={`break-words text-15 leading-tight ${nameClass}`}>{name}</p>
-          <p className={`mt-0.5 text-12 font-medium ${isLoser ? 'text-slate-600 dark:text-slate-400' : 'text-gray-600 dark:text-gray-300'}`}>{side}</p>
+          <p className={`mt-0.5 text-12 font-medium ${isLoser ? 'text-slate-600 dark:text-slate-400' : 'text-muted-foreground'}`}>{side}</p>
         </div>
       </div>
       {score !== undefined ? (
@@ -460,7 +460,7 @@ function ScoreboardRow({
             </span>
           ) : null}
           <span
-            className={`min-w-11 text-right text-3xl leading-none tracking-tight tabular-nums lg:text-4xl ${scoreClass}`}
+            className={`min-w-11 text-right text-3xl font-scoreboard leading-none tracking-tight tabular-nums lg:text-4xl ${scoreClass}`}
             aria-label={outcome ? `${score}점, ${outcome}` : `${score}점`}
           >
             {score}
@@ -747,7 +747,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
               <div className="min-w-0 space-y-0.5">
                 <div className="flex min-w-0 items-baseline gap-1.5">
                   <p className="truncate text-17 font-black leading-tight text-gray-950 dark:text-white">{awayDisplayName}</p>
-                  <span className="shrink-0 text-11 text-gray-600 dark:text-gray-300">원정</span>
+                  <span className="shrink-0 text-11 text-muted-foreground">원정</span>
                 </div>
                 <p className="truncate text-12 font-bold leading-tight text-gray-500 dark:text-white">{awayTeamName}</p>
                 {awayPitcherName ? (
@@ -786,7 +786,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
             <div className="flex min-w-0 flex-1 items-center justify-end gap-4">
               <div className="min-w-0 space-y-0.5">
                 <div className="flex min-w-0 items-baseline justify-end gap-1.5">
-                  <span className="shrink-0 text-11 text-gray-600 dark:text-gray-300">홈</span>
+                  <span className="shrink-0 text-11 text-muted-foreground">홈</span>
                   <p className="truncate text-17 font-black leading-tight text-gray-950 dark:text-white">{homeDisplayName}</p>
                 </div>
                 <p className="truncate text-12 font-bold leading-tight text-gray-500 dark:text-white">{homeTeamName}</p>
@@ -844,7 +844,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
           {finalScores && isTie ? '무승부' : [homeStatusText, outcomeSummary].filter(Boolean).join(' · ')}
         </span>
         <span className={finalScores
-          ? 'text-12 font-medium text-gray-600 dark:text-gray-300'
+          ? 'text-12 font-medium tabular-nums text-muted-foreground'
           : 'text-caption font-bold tabular-nums text-gray-950 dark:text-white'}
         >
           {[displayTime, leagueLabel].filter(Boolean).join(' · ')}
@@ -855,7 +855,7 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
         <ScoreboardRow team={game.homeTeam} name={homeTeamName} side="홈" score={showTeamScores ? resultScores?.home : undefined} outcome={finalScores ? homeOutcomeLabel : ''} shouldMountTeamLogo={shouldMountTeamLogo} />
       </div>
       <div className="mt-auto flex items-start justify-between gap-2 border-t border-gray-100 pt-2 dark:border-white/10">
-        <div className="min-w-0 break-words text-12 font-medium text-gray-600 dark:text-gray-300">
+        <div className="min-w-0 break-words text-12 font-medium tabular-nums text-muted-foreground">
           <span className="block">{displayStadium}</span>
           {pitcherMatchupLabel || meaningfulGameInfo ? (
             <p className="hidden lg:block">{pitcherMatchupLabel || meaningfulGameInfo}</p>
@@ -873,8 +873,8 @@ export default function HomeGameCard({ game, onSelectPrediction, shouldMountTeam
 
   return (
     <div
-      className={`group flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white text-card-foreground shadow-sm transition-all duration-200 dark:border-white/10 dark:bg-card lg:min-h-[104px]
-        ${isCardSelectable ? 'cursor-pointer hover:border-gray-300 hover:bg-gray-50/60 hover:shadow-md dark:hover:border-white/20 dark:hover:bg-white/[0.04]' : ''}`}
+      className={`group flex h-full flex-col overflow-hidden rounded-xl border border-gray-200 bg-white text-card-foreground transition-colors duration-200 dark:border-white/10 dark:bg-card lg:min-h-[104px]
+        ${isCardSelectable ? 'cursor-pointer hover:border-gray-300 hover:bg-gray-50/60 dark:hover:border-white/20 dark:hover:bg-white/[0.04]' : ''}`}
       role={isCardSelectable ? 'button' : undefined}
       tabIndex={isCardSelectable ? 0 : undefined}
       onClick={isCardSelectable ? onSelectPrediction : undefined}

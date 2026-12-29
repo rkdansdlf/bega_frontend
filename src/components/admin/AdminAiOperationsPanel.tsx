@@ -39,7 +39,7 @@ const AutoBriefFallback = () => (
     role="status"
     aria-live="polite"
     aria-busy="true"
-    className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-12 text-center text-caption text-slate-400 [overflow-wrap:anywhere]"
+    className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-12 text-center text-caption text-slate-400 [overflow-wrap:anywhere]"
   >
     Coach auto brief ops 패널 로딩 중...
   </div>
@@ -56,7 +56,7 @@ const ReleaseDecisionFallback = ({ autoBriefPanel }: { autoBriefPanel: ReactNode
       role="status"
       aria-live="polite"
       aria-busy="true"
-      className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400 [overflow-wrap:anywhere]"
+      className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400 [overflow-wrap:anywhere]"
     >
       AI 릴리즈 결정 패널 로딩 중...
     </div>
@@ -76,7 +76,7 @@ export function AdminAiOperationsPanel({
       : (
         <section
           data-testid="admin-ai-operations-auto-brief-resolved"
-          className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 text-caption text-slate-300 [overflow-wrap:anywhere]"
+          className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 p-4 text-caption text-slate-300 [overflow-wrap:anywhere]"
         >
           {visualQaStateOverride.copy}
         </section>
@@ -98,7 +98,7 @@ export function AdminAiOperationsPanel({
           {autoBriefPanel}
           <section
             data-testid="admin-ai-operations-release-resolved"
-            className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 text-caption text-slate-300 [overflow-wrap:anywhere]"
+            className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 p-4 text-caption text-slate-300 [overflow-wrap:anywhere]"
           >
             {visualQaStateOverride.copy}
           </section>

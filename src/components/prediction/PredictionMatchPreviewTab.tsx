@@ -31,7 +31,7 @@ import {
   PredictionTrendingUpIcon,
 } from './PredictionShellIcons';
 import {
-  PREDICTION_BRAND_GRADIENT_CLASS,
+  PREDICTION_BRAND_SURFACE_CLASS,
   PREDICTION_SOFT_CHIP_CLASS,
   PREDICTION_SURFACE_CARD_CLASS,
 } from './predictionUiTokens';
@@ -181,7 +181,7 @@ export default function PredictionMatchPreviewTab({
     <div className="w-full font-sans" data-testid="prediction-schedule-preview">
       <div
         data-testid="prediction-schedule-toolbar"
-        className="mb-4 text-slate-900 dark:text-white"
+        className="mb-4 text-foreground"
       >
         <p className="font-bold text-slate-950 dark:text-white md:hidden">
           {getCompactDateLabel(currentDateKey)}
@@ -278,7 +278,7 @@ export default function PredictionMatchPreviewTab({
       </div>
 
       <Card
-        className={`${PREDICTION_SURFACE_CARD_CLASS} gap-0 overflow-hidden rounded-2xl text-slate-900 dark:text-white sm:gap-0`}
+        className={`${PREDICTION_SURFACE_CARD_CLASS} gap-0 overflow-hidden rounded-xl text-slate-900 dark:text-white sm:gap-0`}
         data-testid="prediction-match-preview-root"
       >
         <div className="flex min-h-[4.5rem] flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b border-slate-100 px-4 dark:border-border sm:px-7">
@@ -336,11 +336,11 @@ export default function PredictionMatchPreviewTab({
                         className="prediction-schedule-row grid min-h-28 animate-fade-in-up transition-colors grid-cols-[44px_minmax(0,1fr)_44px] items-center gap-x-1 gap-y-2.5 px-2 py-3 motion-reduce:animate-none sm:grid-cols-[4.25rem_minmax(0,1fr)_4.25rem] sm:gap-3 sm:px-4 lg:grid-cols-[5rem_minmax(8rem,10rem)_minmax(28rem,1fr)_11rem] lg:gap-4 lg:px-6 lg:py-4 lg:hover:bg-muted/40 dark:lg:hover:bg-input/20"
                       >
                         <div className="prediction-schedule-time min-w-0 lg:hidden">
-                          <p className="text-center text-13 font-black leading-tight tabular-nums text-slate-900 dark:text-white sm:text-15">
+                          <p className="text-center text-13 font-black leading-tight tabular-nums text-foreground sm:text-15">
                             {viewModel.startTimeLabel}
                           </p>
                         </div>
-                        <div className="hidden text-lg font-black tabular-nums text-slate-900 dark:text-white lg:block">
+                        <div className="hidden text-lg font-black tabular-nums text-foreground lg:block">
                           {viewModel.startTimeLabel}
                         </div>
                         <div className="hidden min-w-0 whitespace-normal break-keep text-body font-bold leading-snug text-slate-500 dark:text-white lg:block">
@@ -355,7 +355,7 @@ export default function PredictionMatchPreviewTab({
                             {renderScheduleTeamLogo(viewModel.awayTeam.rawName, 'away', viewModel.winnerSide)}
                             <div className="w-full min-w-0 text-center sm:w-auto sm:text-right">
                               <p
-                                className="truncate text-15 font-black leading-tight text-slate-900 dark:text-white lg:text-xl"
+                                className="truncate text-15 font-black leading-tight text-foreground lg:text-xl"
                                 aria-label={viewModel.awayTeam.fullName}
                               >
                                 {viewModel.awayTeam.shortName}
@@ -384,7 +384,7 @@ export default function PredictionMatchPreviewTab({
                             {renderScheduleTeamLogo(viewModel.homeTeam.rawName, 'home', viewModel.winnerSide)}
                             <div className="w-full min-w-0 text-center sm:w-auto sm:text-left">
                               <p
-                                className="flex min-w-0 items-center justify-center text-15 font-black leading-tight text-slate-900 dark:text-white sm:justify-start lg:text-xl"
+                                className="flex min-w-0 items-center justify-center text-15 font-black leading-tight text-foreground sm:justify-start lg:text-xl"
                                 aria-label={viewModel.homeTeam.fullName}
                               >
                                 <span className="prediction-schedule-home-name relative inline-flex min-w-0 max-w-full items-center sm:gap-1.5">
@@ -465,7 +465,7 @@ export default function PredictionMatchPreviewTab({
             </div>
           </div>
         ) : (
-          <div className={`${PREDICTION_BRAND_GRADIENT_CLASS} relative flex min-h-[15rem] flex-col items-center justify-start overflow-hidden px-5 py-7 text-center sm:min-h-[18rem] sm:justify-center sm:py-10`}>
+          <div className={`${PREDICTION_BRAND_SURFACE_CLASS} relative flex min-h-[15rem] flex-col items-center justify-start overflow-hidden px-5 py-7 text-center sm:min-h-[18rem] sm:justify-center sm:py-10`}>
             <svg viewBox="0 0 400 220" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
               <path d="M200 210 L80 120 L200 30 L320 120 Z" fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="1.5" />
               <path d="M30 230 A200 200 0 0 1 370 230" fill="none" stroke="rgba(255,255,255,.06)" strokeWidth="1.5" />
@@ -475,13 +475,13 @@ export default function PredictionMatchPreviewTab({
               {formatDate(currentDate)}
             </p>
             <h3 className="relative mb-2 break-keep text-20 font-black tracking-normal text-white">
-              {isToday ? '오늘은 그라운드가 쉬는 날이에요' : '예정된 경기 일정이 없습니다'}
+              {isToday ? '오늘은 경기가 없습니다' : '선택한 날짜에 경기가 없습니다'}
             </h3>
-            <p className="relative max-w-md text-13 font-medium leading-relaxed text-white/75 sm:text-body">
-              {nearestNavigationDate
-                ? `가장 가까운 경기일은 ${formatDate(nearestNavigationDate.date)}입니다. ${nearestNavigationDate.isPast ? '이전' : '다음'} 날짜로 이동해 확인해보세요.`
-                : '다른 날짜를 확인해보세요.'}
-            </p>
+            {nearestNavigationDate && (
+              <p className="relative text-13 font-medium tabular-nums text-white/80 sm:text-body">
+                {nearestNavigationDate.isPast ? '이전 경기' : '다음 경기'} · {formatDate(nearestNavigationDate.date)}
+              </p>
+            )}
             {nearestNavigationDate ? (
               <Button
                 type="button"

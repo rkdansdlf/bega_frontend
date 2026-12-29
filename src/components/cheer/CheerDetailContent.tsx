@@ -156,7 +156,7 @@ export default function CheerDetailContent({
                 {[1, 2].map((item) => (
                     <div
                         key={item}
-                        className="flex animate-skeleton-pulse gap-2.5 rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] p-2.5"
+                        className="flex animate-skeleton-pulse gap-2.5 rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] p-2.5"
                     >
                         <div className="h-8 w-8 rounded-full bg-[var(--cheer-chip-bg)]" />
                         <div className="flex-1 space-y-1.5">
@@ -171,7 +171,7 @@ export default function CheerDetailContent({
     );
     const articleFallback = (
         <article
-            className="relative mt-4 overflow-hidden rounded-3xl border bg-[var(--cheer-card-bg)] font-sans shadow-lg"
+            className="relative mt-4 overflow-hidden rounded-xl border bg-[var(--cheer-card-bg)] font-sans"
             style={primaryBorderStyle}
             aria-busy="true"
             aria-label="응원 상세 불러오는 중"
@@ -196,7 +196,7 @@ export default function CheerDetailContent({
                     <div className="h-9 w-9 rounded-full bg-[var(--cheer-chip-bg)]" />
                 </div>
                 <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_196px]">
-                    <div className="rounded-22 border bg-[var(--cheer-sub-card)] px-[16px] py-4 shadow-sm sm:p-5" style={primaryBorderStyle}>
+                    <div className="rounded-xl border bg-[var(--cheer-sub-card)] px-[16px] py-4 sm:p-5" style={primaryBorderStyle}>
                         <div className="animate-skeleton-pulse space-y-3">
                             <div className="h-4 w-5/6 rounded bg-[var(--cheer-chip-bg)]" />
                             <div className="h-4 w-full rounded bg-[var(--cheer-chip-bg)]" />
@@ -208,7 +208,7 @@ export default function CheerDetailContent({
                             </div>
                         </div>
                     </div>
-                    <div className="rounded-2xl border bg-[var(--cheer-sub-card)] p-2.5 shadow-sm" style={primaryBorderStyle}>
+                    <div className="rounded-xl border bg-[var(--cheer-sub-card)] p-2.5" style={primaryBorderStyle}>
                         <div className="animate-skeleton-pulse space-y-2">
                             <div className="h-4 w-24 rounded bg-[var(--cheer-chip-bg)]" />
                             {[1, 2, 3].map((item) => (

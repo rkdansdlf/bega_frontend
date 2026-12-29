@@ -97,7 +97,7 @@ export function SajikFirstVisitGuide({
   return (
     <section
       data-testid="sajik-first-visit-guide"
-      className="mb-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-4"
+      className="mb-3 rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900 sm:p-4"
     >
       <div className="mb-3 flex flex-col gap-2">
         <div>
@@ -153,7 +153,7 @@ export function SajikFirstVisitGuide({
                 type="button"
                 data-testid={`sajik-guide-result-${block.id}`}
                 onClick={() => onSelectBlock(block)}
-                className="min-h-11 max-w-[calc(100vw-2rem)] shrink-0 cursor-pointer overflow-hidden rounded-xl border px-3 py-2 text-left transition-all hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700 sm:max-w-72"
+                className="min-h-11 max-w-[calc(100vw-2rem)] shrink-0 cursor-pointer overflow-hidden rounded-xl border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700 sm:max-w-72"
                 style={{
                   borderColor: accent ? `${accent}66` : undefined,
                   background: isDark ? '#000000' : '#f8fafc',

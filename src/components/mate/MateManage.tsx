@@ -102,7 +102,7 @@ function EmptyState({
       <div className="rounded-md border border-border bg-muted/40 p-3">
         <Icon className="h-8 w-8 text-gray-400 dark:text-white" />
       </div>
-      <p className="mt-4 text-base font-semibold text-gray-900 dark:text-white">{title}</p>
+      <p className="mt-4 text-base font-semibold text-foreground">{title}</p>
       <p className="mt-2 max-w-sm text-body leading-6 text-gray-500 dark:text-white">{description}</p>
     </div>
   );
@@ -521,7 +521,7 @@ export default function MateManage({ visualQaStateOverride: requestedVisualQaSta
         />
         <div className="relative z-10 mx-auto max-w-4xl px-4 py-10 sm:px-6 lg:px-8">
           <Card className={`p-6 ${mateSectionCardClass}`}>
-            <h1 className="text-2xl font-black text-gray-900 dark:text-white">호스트 전용 관리 화면</h1>
+            <h1 className="text-2xl font-black text-foreground">호스트 전용 관리 화면</h1>
             <p className="mt-3 text-body leading-6 text-gray-600 dark:text-white">
               신청 검토, 승인, 후속 진행은 호스트만 처리할 수 있습니다. 상세페이지로 돌아가 현재 파티 상태를 확인하세요.
             </p>

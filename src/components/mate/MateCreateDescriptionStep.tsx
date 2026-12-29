@@ -46,7 +46,7 @@ export default function MateCreateDescriptionStep({
             return (
               <button
                 type="button"
-                key={tag}
+                key={tag.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '')}
                 data-testid={`mate-create-description-tag-${index}`}
                 aria-pressed={isSelected}
                 className={`inline-flex min-h-11 max-w-full items-center justify-center whitespace-normal rounded-md px-[min(0.75rem,2.5vw)] py-2 text-body transition-colors [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
@@ -60,7 +60,7 @@ export default function MateCreateDescriptionStep({
                   }
                 }}
               >
-                {tag}
+                {tag.replace(/[\p{Extended_Pictographic}\uFE0F]/gu, '')}
               </button>
             );
           })}

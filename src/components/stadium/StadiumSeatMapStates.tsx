@@ -11,7 +11,7 @@ export function StadiumSeatMapLoadingSkeleton({ label, stadiumName }: StadiumSea
   return (
     <div
       data-testid="stadium-seatmap-loading"
-      className="stadium-seatmap-state-card overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-5"
+      className="stadium-seatmap-state-card overflow-hidden rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900 sm:p-5"
       role="status"
       aria-live="polite"
     >
@@ -51,7 +51,7 @@ export function StadiumSeatMapManualRequired({ stadiumName }: StadiumSeatMapStat
     <div
       data-testid="stadium-seatmap-manual-required"
       data-error-code="MANUAL_BASEBALL_DATA_REQUIRED"
-      className="stadium-seatmap-state-card flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-card px-5 py-10 text-center shadow-sm"
+      className="stadium-seatmap-state-card flex min-h-[360px] flex-col items-center justify-center rounded-xl border border-dashed border-border bg-card px-5 py-10 text-center"
       role="status"
       aria-live="polite"
     >
@@ -79,7 +79,7 @@ export function StadiumSeatMapErrorFallback({
   return (
     <div
       data-testid="stadium-seatmap-error"
-      className="stadium-seatmap-state-card flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-border bg-card px-5 py-10 text-center shadow-sm"
+      className="stadium-seatmap-state-card flex min-h-[360px] flex-col items-center justify-center rounded-xl border border-border bg-card px-5 py-10 text-center"
       role="alert"
     >
       <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-md border border-border bg-muted/40 text-red-600 dark:text-red-400">

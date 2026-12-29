@@ -72,7 +72,7 @@ test('MateResultsRuntime empty state shows product copy and create CTA', () => {
 
   assert.match(html, /data-testid="mate-empty-state"/);
   assert.match(html, /아직 개설된 파티가 없습니다/);
-  assert.match(html, /원하는 경기와 좌석 조건으로 첫 번째 직관 메이트를 모집해보세요/);
+  assert.doesNotMatch(html, /첫 번째 직관 메이트를 모집해보세요/);
   assert.match(html, /data-testid="mate-empty-create-cta"/);
   assert.match(html, /파티 만들기/);
 });

@@ -157,8 +157,8 @@ function MonitoringCard({
   }[tone];
 
   return (
-    <div className={`min-w-0 rounded-2xl border p-4 sm:p-5 ${toneClass}`}>
-      <p className="min-w-0 text-caption uppercase tracking-[0.2em] text-slate-400 [overflow-wrap:anywhere]">{label}</p>
+    <div className={`min-w-0 rounded-xl border p-4 sm:p-5 ${toneClass}`}>
+      <p className="min-w-0 text-caption text-slate-400 [overflow-wrap:anywhere]">{label}</p>
       <p className="mt-3 min-w-0 text-3xl font-black [overflow-wrap:anywhere] sm:text-4xl">{value.toLocaleString()}</p>
     </div>
   );
@@ -176,14 +176,14 @@ function ClientErrorInsightsSkeleton({ compact = false }: { compact?: boolean })
       className="grid min-w-0 gap-6 xl:grid-cols-2"
     >
       {[1, 2].map((item) => (
-        <section key={item} className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
+        <section key={item} className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
           <div className="min-w-0 animate-pulse space-y-3">
             <div className="h-5 w-32 max-w-full rounded bg-slate-800" />
             <div className="h-4 w-56 max-w-full rounded bg-slate-800" />
             {!compact ? (
               <div className="min-w-0 space-y-3 pt-2">
                 {[1, 2].map((card) => (
-                  <div key={card} className="min-w-0 rounded-2xl border border-slate-800 bg-slate-950/60 p-4">
+                  <div key={card} className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/60 p-4">
                     <div className="h-4 w-24 max-w-full rounded bg-slate-800" />
                     <div className="mt-3 h-4 w-full rounded bg-slate-800" />
                     <div className="mt-2 h-4 w-5/6 rounded bg-slate-800" />
@@ -546,7 +546,7 @@ export function ClientErrorAdminPanel({
       <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
         <div className="min-w-0">
           <div className="flex min-w-0 items-start gap-2 sm:gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-rose-500/30 bg-rose-500/10 text-rose-300">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-300">
               <AdminBugIcon className="h-5 w-5" />
             </div>
             <div className="min-w-0">
@@ -592,7 +592,7 @@ export function ClientErrorAdminPanel({
       {panelError ? (
         <div
           role="alert"
-          className="min-w-0 rounded-2xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-caption text-red-200 [overflow-wrap:anywhere]"
+          className="min-w-0 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-caption text-red-200 [overflow-wrap:anywhere]"
         >
           {panelError}
         </div>
@@ -605,7 +605,7 @@ export function ClientErrorAdminPanel({
       </div>
 
       <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(320px,1fr)]">
-        <section className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
+        <section className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
           <div className="mb-4 flex min-w-0 flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
               <h3 className="min-w-0 break-words text-lg font-bold text-white">Bucket별 발생 추이</h3>
@@ -624,7 +624,7 @@ export function ClientErrorAdminPanel({
           </div>
         </section>
 
-        <section className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
+        <section className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
           <h3 className="min-w-0 break-words text-lg font-bold text-white">상위 Fingerprints</h3>
           <p className="mb-4 text-caption text-slate-400 [overflow-wrap:anywhere]">
             동일 오류를 hash fingerprint로 묶어 상위 재발 패턴을 확인합니다.
@@ -648,7 +648,7 @@ export function ClientErrorAdminPanel({
                   }));
                   setCurrentPage(0);
                 }}
-                className="min-h-11 w-full min-w-0 rounded-2xl border border-slate-800 bg-slate-950/60 p-4 text-left transition [overflow-wrap:anywhere] hover:border-rose-500/30 hover:bg-slate-950"
+                className="min-h-11 w-full min-w-0 rounded-xl border border-slate-800 bg-slate-950/60 p-4 text-left transition [overflow-wrap:anywhere] hover:border-rose-500/30 hover:bg-slate-950"
               >
                 <div className="mb-2 flex flex-wrap items-center gap-2">
                   <AdminBadge className={bucketBadgeClass[item.bucket]}>{item.bucket.toUpperCase()}</AdminBadge>
@@ -669,7 +669,7 @@ export function ClientErrorAdminPanel({
                 </div>
               </button>
             )) : (
-              <div role="status" aria-live="polite" className="rounded-2xl border border-dashed border-slate-800 px-4 py-10 text-center text-caption text-slate-400">
+              <div role="status" aria-live="polite" className="rounded-xl border border-dashed border-slate-800 px-4 py-10 text-center text-caption text-slate-400">
                 {dashboardFailed ? '집계를 불러오지 못했습니다.' : '집계할 fingerprint가 없습니다.'}
               </div>
             )}
@@ -677,7 +677,7 @@ export function ClientErrorAdminPanel({
         </section>
       </div>
 
-      <section className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
+      <section className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
         <div className="mb-4 flex min-w-0 items-start gap-3">
           <AdminFilterIcon className="h-5 w-5 text-slate-400" />
           <div className="min-w-0">
@@ -760,7 +760,7 @@ export function ClientErrorAdminPanel({
 
         <div
           data-testid="admin-client-error-events-scroll"
-          className="mt-5 min-w-0 overflow-x-auto overflow-y-hidden rounded-2xl border border-slate-800 [container-type:inline-size]"
+          className="mt-5 min-w-0 overflow-x-auto overflow-y-hidden rounded-xl border border-slate-800 [container-type:inline-size]"
         >
           <table className="min-w-[760px] w-full caption-bottom text-15">
             <thead className="[&_tr]:border-b">

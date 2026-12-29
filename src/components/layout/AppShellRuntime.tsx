@@ -36,7 +36,7 @@ const appRoutesFallback = (
   <main className="min-h-screen bg-background text-foreground">
     <div className="mx-auto flex min-h-screen max-w-6xl items-center justify-center px-4">
       <div
-        className="min-w-0 max-w-full break-words rounded-2xl border border-border bg-card px-6 py-5 text-center text-base text-muted-foreground shadow-sm"
+        className="min-w-0 max-w-full break-words rounded-xl border border-border bg-card px-6 py-5 text-center text-base text-muted-foreground"
       >
         페이지를 준비하고 있습니다.
       </div>

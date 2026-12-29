@@ -42,7 +42,7 @@ export default function MateDetailQrPanel({
       )}
     >
       <div className="flex flex-col items-center gap-4 py-2" data-testid="mate-qr-panel">
-        <div className="w-48 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm dark:border-border/70 dark:bg-secondary/80 dark:shadow-[0_10px_24px_rgba(0,0,0,0.35)]">
+        <div className="w-48 rounded-xl border border-gray-200 bg-white p-4 dark:border-border/70 dark:bg-secondary/80">
           <QrCodeSvg
             value={qrCodeValue}
             size={160}
@@ -64,8 +64,8 @@ export default function MateDetailQrPanel({
           </p>
         ) : null}
         {manualCode ? (
-          <div className="w-full rounded-2xl border border-dashed border-border bg-muted/40 px-4 py-3 text-center">
-            <p className="text-body font-semibold text-gray-900 dark:text-white">수동 체크인 코드</p>
+          <div className="w-full rounded-xl border border-dashed border-border bg-muted/40 px-4 py-3 text-center">
+            <p className="text-body font-semibold text-foreground">수동 체크인 코드</p>
             <p className="mt-2 text-2xl font-black tracking-[0.4em] text-primary">{manualCode}</p>
             <p className="mt-2 text-body text-gray-500 dark:text-white/60">
               세션이 끊겨도 체크인 페이지에서 이 코드를 입력하면 계속 진행할 수 있습니다.

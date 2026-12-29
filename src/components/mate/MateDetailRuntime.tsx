@@ -108,8 +108,8 @@ export default function MateDetailRuntime({
           <div className="grid gap-4 md:gap-5 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-6">
             <div className="space-y-4 md:space-y-5 lg:space-y-4">
               <Skeleton className="h-48 rounded-18" />
-              <Skeleton className="h-40 rounded-2xl" />
-              <Skeleton className="h-44 rounded-2xl" />
+              <Skeleton className="h-40 rounded-xl" />
+              <Skeleton className="h-44 rounded-xl" />
             </div>
             <Card className="hidden h-80 p-5 lg:block">
               <Skeleton className="mb-4 h-6 w-28" />
@@ -135,7 +135,7 @@ export default function MateDetailRuntime({
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-md border border-border bg-muted/40">
             <MateAlertTriangleIcon className="h-8 w-8 text-red-600 dark:text-red-500" />
           </div>
-          <h2 className="mb-2 text-lg font-bold text-gray-900 dark:text-white">파티를 불러오지 못했습니다</h2>
+          <h2 className="mb-2 text-lg font-bold text-foreground">파티를 불러오지 못했습니다</h2>
           <p className="mb-4 text-body text-gray-500 dark:text-white/60">
             {partyError || '파티 정보를 찾을 수 없습니다.'}
           </p>

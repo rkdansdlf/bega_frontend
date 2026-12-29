@@ -98,8 +98,8 @@ export default function OffSeasonHomePrimaryRuntime({
           ))}
         </div>
       </div>
-      <Card className="h-96 animate-pulse border border-gray-200 bg-white dark:border-border dark:bg-card" />
-      <Card className="h-72 animate-pulse border border-gray-200 bg-white dark:border-border dark:bg-card" />
+      <Card className="h-96 animate-pulse border border-border bg-card" />
+      <Card className="h-72 animate-pulse border border-border bg-card" />
     </div>
   );
 
@@ -109,7 +109,7 @@ export default function OffSeasonHomePrimaryRuntime({
         <div className="rounded-lg bg-primary p-1.5 md:rounded-xl md:p-2">
           <div className="h-5 w-5 rounded bg-white/30 md:h-6 md:w-6" />
         </div>
-        <div className="h-8 w-56 animate-pulse rounded bg-white/60 dark:bg-card" />
+        <div className="h-8 w-56 animate-pulse rounded bg-card" />
       </div>
       <div className="grid grid-cols-1 gap-4 md:gap-6 md:grid-cols-2">
         {[1, 2, 3, 4].map((index) => (
@@ -137,7 +137,7 @@ export default function OffSeasonHomePrimaryRuntime({
         <span className="min-w-0 break-keep">메인페이지로 돌아가기</span>
       </button>
 
-      <section className="relative overflow-hidden rounded-2xl bg-primary shadow-sm dark:bg-[#133329]">
+      <section className="relative overflow-hidden rounded-xl bg-primary dark:bg-[#133329]">
         <div className="pointer-events-none absolute inset-0 bg-[url('/grid-pattern.svg')] bg-center opacity-20" />
         <div className="relative z-10 grid gap-5 px-[16px] py-[16px] sm:px-6 sm:py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,20rem)] md:items-center md:gap-8 md:px-8 md:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
           <div className="min-w-0">

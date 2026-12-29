@@ -416,14 +416,14 @@ export default function CheerDetailCommentsPanel({
       <div className="mb-2">
         <div>
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-18 font-bold text-slate-900 dark:text-white sm:text-19">댓글 {commentsTotal}개</h3>
+            <h3 className="text-18 font-bold text-foreground sm:text-19">댓글 {commentsTotal}개</h3>
           </div>
         </div>
       </div>
 
       {isLoggedIn ? (
         <div
-          className="mb-2 rounded-18 border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] p-2.5 shadow-sm sm:p-3"
+          className="mb-2 rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] p-2.5 sm:p-3"
           style={primaryBorderStyle}
         >
           <div className="flex gap-3">
@@ -443,7 +443,7 @@ export default function CheerDetailCommentsPanel({
                   placeholder="오늘의 응원 한마디를 남겨보세요."
                   disabled={sendingComment}
                   aria-label="댓글 입력"
-                  className="min-h-[54px] rounded-2xl border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-3 py-2 text-body font-semibold leading-5"
+                  className="min-h-[54px] rounded-xl border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-3 py-2 text-body font-semibold leading-5"
                 />
                 <div className="mt-1.5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-body font-bold text-slate-600 dark:text-white">
@@ -465,7 +465,7 @@ export default function CheerDetailCommentsPanel({
         </div>
       ) : (
         <div
-          className="mb-2 rounded-18 border p-2.5 text-center shadow-sm dark:border-white/10 dark:bg-slate-900/80"
+          className="mb-2 rounded-xl border p-2.5 text-center dark:border-white/10 dark:bg-slate-900/80"
           style={{
             ...primaryBorderStyle,
             ...surfaceTintStyle,
@@ -486,7 +486,7 @@ export default function CheerDetailCommentsPanel({
       )}
 
       {commentsError ? (
-        <div className="rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] p-3 text-body font-semibold text-slate-600 dark:text-white">
+        <div className="rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] p-3 text-body font-semibold text-slate-600 dark:text-white">
             <p className="font-bold">{commentsError}</p>
           <Button
             variant="outline"
@@ -508,7 +508,7 @@ export default function CheerDetailCommentsPanel({
             {[1, 2].map((item) => (
               <div
                 key={item}
-                className="flex animate-skeleton-pulse gap-2 rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] p-2"
+                className="flex animate-skeleton-pulse gap-2 rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] p-2"
               >
               <div className="h-7 w-7 rounded-full bg-[var(--cheer-chip-bg)]" />
               <div className="flex-1 space-y-1.5">
@@ -534,7 +534,7 @@ export default function CheerDetailCommentsPanel({
             className="mb-3"
           />
             <div
-            className="rounded-18 border p-3 text-center text-body font-bold text-slate-600 dark:text-white"
+            className="rounded-xl border p-3 text-center text-body font-bold text-slate-600 dark:text-white"
             style={{
               ...primaryBorderStyle,
               ...surfaceTintStyle,
@@ -568,7 +568,7 @@ export default function CheerDetailCommentsPanel({
               <div
                 key={comment.id}
                 role="listitem"
-                className="rounded-18 border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] px-3 py-2.5 shadow-sm"
+                className="rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] px-3 py-2.5"
               >
                 <CommentItem
                   comment={comment}

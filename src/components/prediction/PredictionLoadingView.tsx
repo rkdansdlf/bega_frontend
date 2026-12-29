@@ -16,7 +16,7 @@ export default function PredictionLoadingView({ topNotice }: PredictionLoadingVi
         </div>
       )}
 
-      <Card className={`${PREDICTION_SURFACE_CARD_CLASS} mb-4 overflow-hidden rounded-2xl p-5`}>
+      <Card className={`${PREDICTION_SURFACE_CARD_CLASS} mb-4 overflow-hidden rounded-xl p-5`}>
         <div className="flex flex-col items-center text-center">
           <div className="relative flex h-20 w-20 items-center justify-center">
             <span className="absolute inset-0 animate-spin rounded-full border-2 border-dashed border-emerald-200 motion-reduce:animate-none" />
@@ -31,7 +31,7 @@ export default function PredictionLoadingView({ topNotice }: PredictionLoadingVi
         </div>
       </Card>
 
-      <Card className={`${PREDICTION_SURFACE_CARD_CLASS} animate-pulse overflow-hidden rounded-2xl motion-reduce:animate-none`}>
+      <Card className={`${PREDICTION_SURFACE_CARD_CLASS} animate-pulse overflow-hidden rounded-xl motion-reduce:animate-none`}>
         <div className="h-12 bg-slate-100 dark:bg-secondary/50" />
         <div className="space-y-4 p-5">
           <div className="flex justify-between">

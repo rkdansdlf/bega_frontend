@@ -253,7 +253,7 @@ function IncheonCompareTray({
   return (
     <section
       data-testid="incheon-compare-tray"
-      className="mb-3 rounded-2xl border bg-white p-3 shadow-sm dark:bg-slate-900"
+      className="mb-3 rounded-xl border bg-white p-3 dark:bg-slate-900"
       style={{ borderColor }}
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
@@ -434,7 +434,7 @@ function IncheonFirstVisitGuide({
   return (
     <section
       data-testid="incheon-first-visit-guide"
-      className="mb-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-4"
+      className="mb-3 rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900 sm:p-4"
     >
       <div className="mb-3 flex flex-col gap-2">
         <div>
@@ -490,7 +490,7 @@ function IncheonFirstVisitGuide({
                 type="button"
                 data-testid={`incheon-guide-result-${block.id}`}
                 onClick={() => onSelectBlock(block)}
-                className="shrink-0 cursor-pointer rounded-xl border px-3 py-2 text-left transition-all hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700"
+                className="shrink-0 cursor-pointer rounded-xl border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700"
                 style={{
                   borderColor: accent ? `${accent}66` : undefined,
                   background: isDark ? '#000000' : '#f8fafc',
@@ -611,7 +611,7 @@ function IncheonMobileSecondaryPanel({
       <div
         role="tablist"
         aria-label="인천 모바일 좌석도 도구"
-        className="grid grid-cols-2 rounded-xl border bg-white p-1 shadow-sm dark:bg-slate-900"
+        className="grid grid-cols-2 rounded-xl border bg-white p-1 dark:bg-slate-900"
         style={{ borderColor }}
       >
         {tabs.map((tab) => {
@@ -1020,7 +1020,7 @@ export default function IncheonSeatMap({ stateOverride }: IncheonSeatMapProps = 
           <div className="relative">
             {renderMapSvg(!isFullscreenOpen)}
             {hasOfficialBlocks && (
-              <div className="absolute right-3 top-3 z-20 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-sm dark:border-slate-700 dark:bg-slate-900/95">
+              <div className="absolute right-3 top-3 z-20 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-floating dark:border-slate-700 dark:bg-slate-900/95">
                 <ZoomControls
                   zoom={zoom}
                   onZoomIn={handleZoomIn}
@@ -1074,7 +1074,7 @@ export default function IncheonSeatMap({ stateOverride }: IncheonSeatMapProps = 
           <div className="w-full">
             <div className="mx-auto h-full w-full" style={{ maxWidth: fullscreenMapMaxWidth }}>
               <div className="relative">
-                <div className="absolute right-3 top-3 z-20 rounded-xl border border-slate-700 bg-slate-950/80 p-1 shadow-sm">
+                <div className="absolute right-3 top-3 z-20 rounded-xl border border-slate-700 bg-slate-950/80 p-1 shadow-floating">
                   <ZoomControls
                     zoom={zoom}
                     onZoomIn={handleZoomIn}

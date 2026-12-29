@@ -45,7 +45,7 @@ export default function OpponentWinRateChart({ opponentStats = {} }: OpponentWin
                             <div key={entry.team} className="space-y-1.5">
                                 <div className="flex items-center justify-between gap-3">
                                     <span className="truncate text-body font-semibold text-foreground">{entry.team}</span>
-                                    <span className="shrink-0 text-body font-bold" style={{ color: barColor }}>
+                                    <span className="shrink-0 text-body font-bold tabular-nums" style={{ color: barColor }}>
                                         {entry.winRate}%
                                     </span>
                                 </div>
@@ -56,7 +56,7 @@ export default function OpponentWinRateChart({ opponentStats = {} }: OpponentWin
                                         title={`${entry.team} ${entry.winRate}% (${entry.wins}승 / ${entry.games}경기)`}
                                     />
                                 </div>
-                                <p className="text-body text-muted-foreground">
+                                <p className="text-body tabular-nums text-muted-foreground">
                                     {entry.wins}승 / {entry.games}경기
                                 </p>
                             </div>

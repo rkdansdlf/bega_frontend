@@ -25,7 +25,7 @@ const DirectMessageFallback = () => (
   >
     <div className="mx-auto max-w-4xl space-y-4">
       <div className="h-6 w-24 rounded bg-gray-200 dark:bg-secondary" />
-      <div className="rounded-2xl border border-gray-100 bg-white p-6 shadow-sm dark:border-border dark:bg-card">
+      <div className="rounded-xl border border-gray-100 bg-white p-6 dark:border-border dark:bg-card">
         <div className="mb-6 flex items-center gap-3">
           <div className="h-12 w-12 rounded-full bg-gray-200 dark:bg-secondary" />
           <div className="space-y-2">
@@ -34,9 +34,9 @@ const DirectMessageFallback = () => (
           </div>
         </div>
         <div className="space-y-3">
-          <div className="h-14 w-3/4 rounded-2xl bg-gray-100 dark:bg-secondary/60" />
-          <div className="ml-auto h-14 w-2/3 rounded-2xl bg-gray-100 dark:bg-secondary/60" />
-          <div className="h-14 w-1/2 rounded-2xl bg-gray-100 dark:bg-secondary/60" />
+          <div className="h-14 w-3/4 rounded-xl bg-gray-100 dark:bg-secondary/60" />
+          <div className="ml-auto h-14 w-2/3 rounded-xl bg-gray-100 dark:bg-secondary/60" />
+          <div className="h-14 w-1/2 rounded-xl bg-gray-100 dark:bg-secondary/60" />
         </div>
       </div>
     </div>

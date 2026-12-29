@@ -81,7 +81,7 @@ export default function PredictionMatchTab({
         >
           <PredictionChevronLeftIcon size={24} className="text-emerald-600 dark:text-emerald-300" />
         </button>
-        <span className="font-bold text-slate-900 dark:text-white">
+        <span className="font-bold text-foreground">
           {formatDate(currentDate)}
         </span>
         <button
@@ -101,7 +101,7 @@ export default function PredictionMatchTab({
             {shouldRenderMatchCard && currentGame && currentGameId ? (
               <Suspense
                 fallback={(
-                  <div className="relative p-4 mb-4 text-center bg-white/90 border border-slate-200/70 shadow-sm dark:bg-card dark:border-border dark:shadow-md rounded-2xl">
+                  <div className="relative p-4 mb-4 text-center bg-card rounded-xl">
                     <div className="inline-flex items-center gap-2 text-body text-slate-500 dark:text-white">
                       <span className="h-4 w-4 animate-spin rounded-full border-2 border-emerald-500 border-t-transparent" />
                       경기 카드를 준비하고 있습니다.
@@ -141,7 +141,7 @@ export default function PredictionMatchTab({
         ) : (
           <Suspense
             fallback={(
-              <div className="relative flex min-h-[170px] flex-col items-center justify-center rounded-2xl border border-slate-200/70 bg-white/90 p-4 text-center shadow-sm dark:border-border dark:bg-card dark:shadow-md sm:min-h-[210px] md:min-h-[250px]">
+              <div className="relative flex min-h-[170px] flex-col items-center justify-center rounded-xl bg-card p-4 text-center sm:min-h-[210px] md:min-h-[250px]">
                 <div className="h-10 w-10 animate-pulse rounded-full bg-slate-100 dark:bg-white/10" />
               </div>
             )}

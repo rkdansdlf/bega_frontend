@@ -29,7 +29,7 @@ export const getSectionAccent = (section: string): string | null => {
         return 'bg-orange-500';
     }
     if (normalized.includes('외국인') || normalized.includes('용병')) {
-        return 'bg-violet-500';
+        return 'bg-primary';
     }
     if (normalized.includes('군') || normalized.includes('상무') || normalized.includes('입대') || normalized.includes('전역')) {
         return 'bg-emerald-600';

@@ -34,10 +34,10 @@ export default function MateCreateMatchStep({
 
   return (
     <div className="min-w-0 space-y-6" data-testid="mate-create-match-step">
-      <h2 className="mb-2 text-xl text-primary sm:text-2xl">
+      <h2 className="mb-2 text-xl text-primary dark:text-primary-light sm:text-2xl">
         경기 선택
       </h2>
-      <p className="text-body text-gray-500 dark:text-gray-400 mb-6">
+      <p className="text-body text-muted-foreground mb-6">
         관람하실 경기를 선택해주세요
       </p>
 
@@ -78,7 +78,7 @@ export default function MateCreateMatchStep({
                 role="status"
                 aria-busy="true"
               >
-                <MateLoaderIcon className="w-8 h-8 animate-spin mx-auto text-primary mb-2" />
+                <MateLoaderIcon className="w-8 h-8 animate-spin mx-auto text-primary dark:text-primary-light mb-2" />
                 <p className="text-body text-gray-500">경기를 불러오는 중입니다...</p>
               </div>
             ) : availableMatches.length > 0 ? (
@@ -110,14 +110,14 @@ export default function MateCreateMatchStep({
                             <TeamLogo teamId={match.awayTeam} size="sm" />
                             <span>{TEAMS.find((team) => team.id === match.awayTeam)?.name}</span>
                           </span>
-                          <span className="text-gray-500 dark:text-gray-400 text-body">VS</span>
+                          <span className="text-muted-foreground text-body">VS</span>
                           <span className="flex flex-1 basis-16 items-center justify-end gap-2 text-body font-bold dark:text-white sm:text-base">
                             <span>{TEAMS.find((team) => team.id === match.homeTeam)?.name}</span>
                             <TeamLogo teamId={match.homeTeam} size="sm" />
                           </span>
                         </div>
                       </div>
-                      <div className="min-w-0 text-left text-body text-gray-500 dark:text-gray-400 [overflow-wrap:anywhere] sm:ml-4 sm:min-w-[60px] sm:text-right">
+                      <div className="min-w-0 text-left text-body text-muted-foreground [overflow-wrap:anywhere] sm:ml-4 sm:min-w-[60px] sm:text-right">
                         {formatStadiumDisplayName(match.stadium)}
                       </div>
                     </div>

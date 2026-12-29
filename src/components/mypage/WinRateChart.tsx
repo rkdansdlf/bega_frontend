@@ -55,7 +55,7 @@ export default function WinRateChart({ wins, draws, losses, winRate }: WinRateCh
                         style={{ background: `conic-gradient(${conicStops.join(', ')})` }}
                     >
                         <div className="flex h-24 w-24 flex-col items-center justify-center rounded-full bg-card shadow-inner">
-                            <div className="text-3xl font-black text-primary">{winRate.toFixed(0)}%</div>
+                            <div className="text-3xl font-black tabular-nums text-primary dark:text-primary-light">{winRate.toFixed(0)}%</div>
                             <div className="text-body font-semibold text-muted-foreground">승률</div>
                         </div>
                     </div>
@@ -70,7 +70,7 @@ export default function WinRateChart({ wins, draws, losses, winRate }: WinRateCh
                                     />
                                     <span className="text-body font-semibold text-foreground">{entry.name}</span>
                                 </div>
-                                <span className="text-body font-semibold text-muted-foreground">
+                                <span className="text-body font-semibold tabular-nums text-muted-foreground">
                                     {entry.value}경기
                                 </span>
                             </div>

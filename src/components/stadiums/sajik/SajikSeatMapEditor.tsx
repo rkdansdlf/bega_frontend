@@ -556,7 +556,7 @@ export default function SajikSeatMapEditor({ stateOverride }: SajikSeatMapEditor
 
         <section className="grid min-h-[calc(100vh-110px)] gap-4 xl:grid-cols-[minmax(0,1fr)_420px]">
           <div className="min-w-0">
-            <div className="overflow-hidden border border-zinc-200 bg-white shadow-sm">
+            <div className="overflow-hidden border border-zinc-200 bg-white">
               <svg
                 data-testid="sajik-editor-svg"
                 viewBox={dataset.image.viewBox}
@@ -688,7 +688,7 @@ export default function SajikSeatMapEditor({ stateOverride }: SajikSeatMapEditor
           </div>
 
           <aside className="flex min-h-0 flex-col gap-3">
-            <section className="border border-zinc-200 bg-white p-3 shadow-sm">
+            <section className="border border-zinc-200 bg-white p-3">
               <div className="relative">
                 <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-zinc-500" aria-hidden="true" />
                 <input
@@ -719,7 +719,7 @@ export default function SajikSeatMapEditor({ stateOverride }: SajikSeatMapEditor
               </div>
             </section>
 
-            <section className="max-h-52 overflow-auto border border-zinc-200 bg-white shadow-sm" data-testid="sajik-editor-section-list">
+            <section className="max-h-52 overflow-auto border border-zinc-200 bg-white" data-testid="sajik-editor-section-list">
               {filteredSections.map((section) => (
                 <button
                   key={section.blockId}
@@ -757,7 +757,7 @@ export default function SajikSeatMapEditor({ stateOverride }: SajikSeatMapEditor
               ))}
             </section>
 
-            <section className="border border-zinc-200 bg-white p-3 shadow-sm" data-testid="sajik-editor-selected-section">
+            <section className="border border-zinc-200 bg-white p-3" data-testid="sajik-editor-selected-section">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <div className="text-11 font-black uppercase text-zinc-500">selected section</div>
@@ -787,7 +787,7 @@ export default function SajikSeatMapEditor({ stateOverride }: SajikSeatMapEditor
               </dl>
             </section>
 
-            <section className="border border-zinc-200 bg-white p-3 shadow-sm" data-testid="sajik-editor-draft-controls">
+            <section className="border border-zinc-200 bg-white p-3" data-testid="sajik-editor-draft-controls">
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <div className="text-11 font-black uppercase text-zinc-500">draft geometry</div>
@@ -978,7 +978,7 @@ export default function SajikSeatMapEditor({ stateOverride }: SajikSeatMapEditor
               </div>
             </section>
 
-            <section className="border border-zinc-200 bg-white p-3 shadow-sm">
+            <section className="border border-zinc-200 bg-white p-3">
               <div
                 data-testid={datasetIssues.length === 0 ? 'sajik-editor-validator-pass' : 'sajik-editor-validator-fail'}
                 className={`flex items-center gap-2 text-sm font-black ${datasetIssues.length === 0 ? 'text-emerald-700' : 'text-amber-700'}`}
@@ -1004,7 +1004,7 @@ export default function SajikSeatMapEditor({ stateOverride }: SajikSeatMapEditor
               )}
             </section>
 
-            <section className="grid min-h-0 flex-1 gap-2 border border-zinc-200 bg-white p-3 shadow-sm xl:grid-rows-[auto_auto_minmax(90px,0.75fr)_minmax(90px,0.75fr)_minmax(110px,1fr)_minmax(110px,1fr)]">
+            <section className="grid min-h-0 flex-1 gap-2 border border-zinc-200 bg-white p-3 xl:grid-rows-[auto_auto_minmax(90px,0.75fr)_minmax(90px,0.75fr)_minmax(110px,1fr)_minmax(110px,1fr)]">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <div className="text-11 font-black uppercase text-zinc-500">export preview</div>

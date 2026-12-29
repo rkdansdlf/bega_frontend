@@ -169,7 +169,7 @@ export default function MateCheckIn({ visualQaStateOverride: visualQaStateOverri
       >
         <Card className={`mx-auto w-full max-w-lg px-[min(1.25rem,6.25vw)] py-6 sm:px-6 ${mateSectionCardClass}`}>
           <p className={mateMetaLabelClass}>체크인 인증</p>
-          <h1 className="mt-2 text-xl font-black text-gray-900 dark:text-white">로그인이 필요합니다</h1>
+          <h1 className="mt-2 text-xl font-black text-foreground">로그인이 필요합니다</h1>
           <p className="mt-3 text-body leading-6 text-gray-600 dark:text-white">
             로그인한 참여자와 호스트만 체크인 현황을 확인하고 인증을 진행할 수 있습니다.
           </p>
@@ -305,7 +305,7 @@ export default function MateCheckIn({ visualQaStateOverride: visualQaStateOverri
                 <p className={mateMetaLabelClass}>
                   체크인 인증
                 </p>
-                <h2 className="mt-2 text-xl font-black text-gray-900 dark:text-white">
+                <h2 className="mt-2 text-xl font-black text-foreground">
                   {qrSessionId ? 'QR 코드로 체크인' : '수동 체크인 코드 입력'}
                 </h2>
                 <p className="mt-2 text-body leading-6 text-gray-600 dark:text-white">
@@ -315,7 +315,7 @@ export default function MateCheckIn({ visualQaStateOverride: visualQaStateOverri
                 </p>
               </div>
               <div className="w-full max-w-sm">
-                <label htmlFor="manualCode" className="mb-2 block text-body font-semibold text-gray-900 dark:text-white">
+                <label htmlFor="manualCode" className="mb-2 block text-body font-semibold text-foreground">
                   수동 체크인 코드
                 </label>
                 <Input

@@ -170,7 +170,7 @@ describe('Offseason list synthetic guest state matrix', () => {
                     snapshot('loading');
                     cy.then(() => release());
                     cy.wait('@movements');
-                    cy.contains('h3', '조건에 맞는 이동이 없습니다.').should('be.visible');
+                    cy.contains('h3', '등록된 이적이 없습니다.').should('be.visible');
                     snapshot('empty');
                     cy.then(() => { mode = 'data'; });
                     visit();
@@ -182,7 +182,7 @@ describe('Offseason list synthetic guest state matrix', () => {
                     cy.press(Cypress.Keyboard.Keys.TAB);
                     cy.focused().should('have.attr', 'data-testid', 'offseason-list-search');
                     cy.get(search).type('일치없음').should('have.value', '일치없음');
-                    cy.contains('h3', '조건에 맞는 이동이 없습니다.').should('be.visible');
+                    cy.contains('h3', '조건에 맞는 이적이 없습니다.').should('be.visible');
                     snapshot('filtered-empty');
                     const emptyReset = '[data-testid="offseason-list-content-runtime"] button:contains("필터 초기화")';
                     control(emptyReset, 'empty-reset');

@@ -261,7 +261,7 @@ export default function TeamRecommendationShareCard({
     <section
       aria-label="추천 결과 공유 및 응원팀 원클릭 설정"
       data-testid="team-test-share-card"
-      className="mb-4 overflow-hidden rounded-2xl border-2 border-gray-200 bg-white text-left shadow-sm dark:border-border dark:bg-card/80"
+      className="mb-4 overflow-hidden rounded-xl border-2 border-border bg-white text-left dark:bg-card/80"
     >
       <div
         className="h-1.5 w-full"
@@ -278,7 +278,7 @@ export default function TeamRecommendationShareCard({
               <p className="text-xs font-semibold uppercase tracking-wide text-primary">
                 결과 공유 카드
               </p>
-              <p className="truncate text-sm font-bold text-gray-900 dark:text-white">
+              <p className="truncate text-sm font-bold text-foreground">
                 {recommendedTeamLabel}
                 {typeof matchScore === 'number' && matchScore > 0 ? ` · ${matchScore}점` : ''}
               </p>

@@ -711,11 +711,11 @@ describe('Landing hero and ticker foundation', () => {
     cy.getBySel('landing-closing').scrollIntoView().within(() => {
       cy.get('img[alt="BEGA 마스코트"]').should('be.visible');
       cy.get('h2').should(($heading) => {
-        expect(normalizedText($heading[0])).to.equal('야구팬의 하루가 전부 BEGA 안에 있습니다');
+        expect(normalizedText($heading[0])).to.equal('직관의 순간을 기록하세요');
       });
       cy.get('h2 + p').should(($description) => {
         expect(normalizedText($description[0])).to.equal(
-          '실시간 경기 정보부터 함께 갈 메이트까지, 시즌의 모든 순간을 함께하세요.',
+          '다녀온 경기와 좌석 사진을 직관일기에 남길 수 있습니다.',
         );
       });
       cy.getBySel('landing-closing-logo-chip').should(($chip) => {

@@ -281,16 +281,6 @@ export function PredictionPencilIcon(props: IconProps) {
   );
 }
 
-export function PredictionSparklesIcon(props: IconProps) {
-  return (
-    <BaseIcon {...props}>
-      <path d="m12 3 1.1 3.4L16.5 7.5l-3.4 1.1L12 12l-1.1-3.4L7.5 7.5l3.4-1.1L12 3Z" />
-      <path d="m18.5 12 0.7 2.3 2.3 0.7-2.3 0.7-0.7 2.3-0.7-2.3-2.3-0.7 2.3-0.7 0.7-2.3Z" />
-      <path d="m6 14 0.8 2.5L9.3 17l-2.5 0.8L6 20.3l-0.8-2.5L2.7 17l2.5-0.8L6 14Z" />
-    </BaseIcon>
-  );
-}
-
 export function PredictionUsersIcon(props: IconProps) {
   return (
     <BaseIcon {...props}>

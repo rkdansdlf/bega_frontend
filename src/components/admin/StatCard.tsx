@@ -51,8 +51,8 @@ export function StatCard({
       className={`
         relative overflow-hidden rounded-xl border ${classes.border}
         ${classes.surface}
-        p-3 shadow-lg sm:p-6
-        transition-[border-color,box-shadow] duration-150 hover:shadow-xl
+        p-3 sm:p-6
+        transition-[border-color,box-shadow] duration-150
       `}
     >
       <div className="relative flex min-w-0 flex-col-reverse items-start justify-between gap-3 sm:flex-row">

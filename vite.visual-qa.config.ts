@@ -9,7 +9,15 @@ const rootDir = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   appType: 'mpa',
   cacheDir: path.resolve(rootDir, '.visual-qa-cache'),
-  plugins: [react()],
+  plugins: [react(), {
+    name: 'visual-qa-favicon',
+    configureServer(server) {
+      server.middlewares.use((request, _response, next) => {
+        if (request.url === '/favicon.ico') request.url = '/favicon.png';
+        next();
+      });
+    },
+  }],
   resolve: {
     alias: {
       '@': path.resolve(rootDir, 'src'),

@@ -109,7 +109,7 @@ export default function HomeFavoriteTeamFocusCard({
       <section
         aria-label="내 응원팀 경기 포커스"
         data-testid="home-favorite-team-focus-card"
-        className="mb-3 overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 dark:border-border dark:bg-secondary/25"
+        className="mb-3 overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-border dark:bg-secondary/25"
       >
         <div className="h-1 w-full" style={{ backgroundColor: teamColor }} aria-hidden="true" />
         <div className="flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-3">
@@ -160,7 +160,7 @@ export default function HomeFavoriteTeamFocusCard({
     <section
       aria-label="내 응원팀 경기 포커스"
       data-testid="home-favorite-team-focus-card"
-      className="mb-3 overflow-hidden rounded-2xl border border-primary/25 bg-emerald-50/60 shadow-sm dark:border-primary/35 dark:bg-card"
+      className="mb-3 overflow-hidden rounded-xl border border-primary/25 bg-emerald-50/60 dark:border-primary/35 dark:bg-card"
     >
       <div className="h-1 w-full" style={{ backgroundColor: teamColor }} aria-hidden="true" />
       <div className="flex flex-col gap-2.5 p-3.5 sm:flex-row sm:items-center sm:justify-between">
@@ -183,7 +183,7 @@ export default function HomeFavoriteTeamFocusCard({
                 </span>
               )}
             </div>
-            <p className="mt-1 break-words break-keep text-sm font-extrabold text-slate-900 dark:text-white">
+            <p className="mt-1 break-words break-keep text-sm font-extrabold text-foreground">
               {teamLabel} vs {opponentLabel}
               {scoreText && (
                 <span className="ml-2 whitespace-nowrap tabular-nums text-primary dark:text-emerald-300">

@@ -276,14 +276,18 @@ export const JOURNEYS = [
     ],
   },
   {
-    // Depth-2 sweep after PR 147 (docs §12-19): the diary editor's result chips. Its dark win chip is a
-    // reviewed status-colour exception; this journey keeps that screen measured.
+    // Depth-2 sweep after PR 147 (docs §12-19): keep measuring the diary editor's result chips.
     name: 'mypage diary new entry',
     width: 390,
     start: '/mypage',
     steps: [
       { label: 'win filter', run: (page) => page.locator('button').filter({ hasText: /^승$/ }).locator('visible=true').first().click() },
       { label: 'new entry', run: (page) => page.locator('button').filter({ hasText: '새 기록 남기기' }).locator('visible=true').first().click() },
+      { label: 'select win result', run: async (page) => {
+        const win = page.getByTestId('diary-edit-runtime-ready').getByRole('button', { name: '승', exact: true });
+        await win.click();
+        await win.and(page.locator('[aria-pressed="true"]')).waitFor();
+      } },
     ],
   },
   {

@@ -33,7 +33,7 @@ import { useSeatViewPhotos } from '../../hooks/useSeatViewPhotos';
 
 const joinClassNames = (...classes: Array<string | false | null | undefined>) => classes.filter(Boolean).join(' ');
 
-const referenceCardClass = 'min-w-0 rounded-xl border border-gray-200/90 bg-white p-4 text-foreground [overflow-wrap:anywhere] shadow-[0_2px_8px_rgba(15,23,42,0.04)] dark:border-white/10 dark:bg-card dark:shadow-[0_12px_32px_rgba(0,0,0,0.28)] sm:p-5';
+const referenceCardClass = 'min-w-0 rounded-xl border border-gray-200/90 bg-white p-4 text-foreground [overflow-wrap:anywhere] dark:border-white/10 dark:bg-card sm:p-5';
 
 const badgeToneClasses = {
   neutral: 'border-border bg-card text-muted-foreground',
@@ -211,7 +211,7 @@ function ReferenceBadge({ className, children }: { className?: string; children:
 function SectionTitle({ icon, extra, children }: { icon: ReactNode; extra?: ReactNode; children: ReactNode }) {
   return (
     <div data-testid="mate-detail-section-title" className="mb-3.5 flex min-w-0 flex-wrap items-center justify-between gap-3 sm:mb-4">
-      <h3 className="flex min-w-0 flex-1 items-center gap-2 text-body font-black text-gray-900 [overflow-wrap:anywhere] dark:text-white sm:text-17">
+      <h3 className="flex min-w-0 flex-1 items-center gap-2 text-body font-black text-foreground [overflow-wrap:anywhere] sm:text-17">
         <span className="shrink-0 text-primary">{icon}</span>
         {children}
       </h3>
@@ -225,7 +225,7 @@ export function MateDetailHeroBlock({ party, compact = false, favorited = false,
   const logoSize = compact ? 44 : 50;
 
   return (
-    <div data-testid="mate-detail-hero-block" className="min-w-0 overflow-hidden rounded-18 border border-gray-200/90 shadow-[0_8px_24px_rgba(15,23,42,0.06)] dark:border-white/10 dark:shadow-[0_12px_32px_rgba(0,0,0,0.30)]">
+    <div data-testid="mate-detail-hero-block" className="min-w-0 overflow-hidden rounded-xl border border-gray-200/90 dark:border-white/10">
       <div
         className={joinClassNames('relative text-white', compact ? 'p-[18px]' : 'px-5 py-5 sm:px-6 sm:py-[22px]')}
         style={{ background: `linear-gradient(120deg, ${view.homeColor} 0%, ${view.homeColor}d9 50%, #1f2937 100%)` }}
@@ -255,14 +255,14 @@ export function MateDetailHeroBlock({ party, compact = false, favorited = false,
         </div>
         <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2.5 sm:gap-3.5">
           <div className="flex min-w-0 flex-col items-center gap-2 text-center">
-            <div className="rounded-full bg-white p-[9px] shadow-[0_6px_14px_rgba(0,0,0,0.18)] dark:bg-white">
+            <div className="rounded-full bg-white p-[9px] dark:bg-white">
               <TeamLogo teamId={party.homeTeam} size={logoSize} />
             </div>
             <span data-testid="mate-detail-hero-team" title={view.homeTeamLabel} className="min-w-0 max-w-full line-clamp-2 text-caption font-black [overflow-wrap:anywhere] drop-shadow sm:text-body">{view.homeTeamLabel}</span>
           </div>
           <span className="text-18 font-black italic text-white/85 sm:text-22">VS</span>
           <div className="flex min-w-0 flex-col items-center gap-2 text-center">
-            <div className="rounded-full bg-white p-[9px] shadow-[0_6px_14px_rgba(0,0,0,0.18)] dark:bg-white">
+            <div className="rounded-full bg-white p-[9px] dark:bg-white">
               <TeamLogo teamId={party.awayTeam} size={logoSize} />
             </div>
             <span data-testid="mate-detail-hero-team" title={view.awayTeamLabel} className="min-w-0 max-w-full line-clamp-2 text-caption font-black [overflow-wrap:anywhere] drop-shadow sm:text-body">{view.awayTeamLabel}</span>
@@ -312,7 +312,7 @@ export function MateDetailSeatViewBlock({
             <span className="text-11 font-bold">구장 배치도</span>
           </div>
           <div className="min-w-0 flex-1">
-            <p className="mb-1 min-w-0 text-15 font-black text-gray-900 [overflow-wrap:anywhere] dark:text-white">{view.sectionLabel}</p>
+            <p className="mb-1 min-w-0 text-15 font-black text-foreground [overflow-wrap:anywhere]">{view.sectionLabel}</p>
             <p className="mb-2.5 min-w-0 text-13 text-gray-500 [overflow-wrap:anywhere] dark:text-white/60">{view.seatDetailLabel}</p>
             <p className="mb-3 min-w-0 text-13 leading-[1.55] text-gray-600 [overflow-wrap:anywhere] dark:text-white/70">{view.seatDescription}</p>
             <div className="flex min-w-0 flex-col gap-2 sm:flex-row sm:flex-wrap">
@@ -360,7 +360,7 @@ export function MateDetailHostBlock({ party, onOpenHostProfile, onOpenChat }: { 
             width={56}
             height={56}
             showRing
-            ringClassName="p-0.5 bg-white border border-white shadow-[0_4px_12px_rgba(0,0,0,0.10)] dark:border-white/15 dark:bg-[#000000]"
+            ringClassName="p-0.5 bg-white border border-white dark:border-white/15 dark:bg-[#000000]"
           />
           <span className="absolute -bottom-0.5 -right-0.5 flex h-[21px] w-[21px] items-center justify-center rounded-full border-[2.5px] border-white bg-green-600 text-white dark:border-[#000000]">
             <MateCheckCircleIcon className="h-3 w-3" />
@@ -368,8 +368,8 @@ export function MateDetailHostBlock({ party, onOpenHostProfile, onOpenChat }: { 
         </div>
         <div className="min-w-0 flex-1">
           <div className="mb-1 flex flex-wrap items-center gap-2">
-            <span data-testid="mate-detail-host-name" title={party.hostName} className="min-w-0 max-w-full line-clamp-3 text-17 font-black text-gray-900 [overflow-wrap:anywhere] dark:text-white sm:line-clamp-none">{party.hostName}</span>
-            <span className="inline-flex items-center gap-1 text-caption font-black text-gray-900 dark:text-white">
+            <span data-testid="mate-detail-host-name" title={party.hostName} className="min-w-0 max-w-full line-clamp-3 text-17 font-black text-foreground [overflow-wrap:anywhere] sm:line-clamp-none">{party.hostName}</span>
+            <span className="inline-flex items-center gap-1 text-caption font-black text-foreground">
               <MateStarIcon className="h-3.5 w-3.5 fill-yellow-500 text-yellow-500" /> {rating === null ? '신규' : view.hostRatingLabel}
             </span>
             <span data-testid="mate-detail-host-metrics" className="min-w-0 text-13 font-semibold text-gray-500 [overflow-wrap:anywhere] dark:text-white/55">· 후기 {view.hostReviewCount} · 성사 {view.hostCompletedCount}회</span>
@@ -475,7 +475,7 @@ export function MateDetailReviewBlock({ party, onOpenHostReviews }: { party: Par
         {view.recentReviews.length > 0 ? view.recentReviews.map((review) => (
           <div data-testid="mate-detail-review-row" key={`${review.reviewerHandle ?? 'review'}-${review.createdAt}`} className="min-w-0 rounded-13 border border-gray-200/80 bg-gray-50 px-4 py-3 dark:border-white/10 dark:bg-white/5">
             <div className="mb-1 flex min-w-0 flex-wrap items-center gap-2">
-              <span data-testid="mate-detail-reviewer" title={review.reviewerHandle ?? undefined} className="min-w-0 max-w-full line-clamp-2 text-caption font-bold text-gray-900 [overflow-wrap:anywhere] dark:text-white sm:line-clamp-none">{review.reviewerHandle ? `@${review.reviewerHandle}` : '익명 메이트'}</span>
+              <span data-testid="mate-detail-reviewer" title={review.reviewerHandle ?? undefined} className="min-w-0 max-w-full line-clamp-2 text-caption font-bold text-foreground [overflow-wrap:anywhere] sm:line-clamp-none">{review.reviewerHandle ? `@${review.reviewerHandle}` : '익명 메이트'}</span>
               <span className="inline-flex shrink-0 items-center gap-0.5 text-yellow-500" aria-label={`별점 ${Math.max(1, Math.min(5, review.rating || 0))}점`}>
                 {Array.from({ length: Math.max(1, Math.min(5, review.rating || 0)) }).map((_, starIndex) => (
                   <MateStarIcon key={starIndex} className="h-3 w-3 fill-yellow-500" />
@@ -519,7 +519,7 @@ export function MateDetailParticipationBlock({ party }: { party: Party }) {
   return (
     <div data-testid="mate-detail-participation-block" className="min-w-0">
       <div className="mb-2.5 flex min-w-0 flex-wrap items-center justify-between gap-2">
-        <span className="inline-flex min-w-0 items-center gap-1.5 text-caption font-black text-gray-900 dark:text-white"><MateUsersIcon className="h-4 w-4 shrink-0 text-primary" /> 참여 현황</span>
+        <span className="inline-flex min-w-0 items-center gap-1.5 text-caption font-black text-foreground"><MateUsersIcon className="h-4 w-4 shrink-0 text-primary" /> 참여 현황</span>
         <ReferenceBadge className={statusBadgeClass}>{statusMeta.tone === 'success' ? <MateCheckCircleIcon className="mr-0.5 inline-block h-3 w-3 align-[-0.125em]" /> : null}{statusMeta.tone === 'success' ? ' ' : ''}{statusMeta.label}</ReferenceBadge>
       </div>
       {members.length > 0 ? (

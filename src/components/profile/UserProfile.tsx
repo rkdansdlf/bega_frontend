@@ -173,12 +173,12 @@ export default function UserProfile({
                     <Skeleton className="h-5 w-16" />
                 </div>
                 {/* 프로필 카드 스켈레톤 */}
-                <div className="bg-[var(--cheer-card-bg)] shadow-sm border border-[var(--cheer-line-10)] overflow-hidden">
+                <div className="bg-[var(--cheer-card-bg)] border border-[var(--cheer-line-10)] overflow-hidden">
                     {/* 배너 */}
                     <Skeleton className="h-[150px] w-full" />
                     {/* 아바타 */}
                     <div className="px-6 -mt-[50px] relative z-10">
-                        <div className="w-20 h-20 sm:w-[100px] sm:h-[100px] rounded-full p-1 bg-white dark:bg-border shadow-sm">
+                        <div className="w-20 h-20 sm:w-[100px] sm:h-[100px] rounded-full p-1 bg-white dark:bg-border">
                             <Skeleton className="h-full w-full rounded-full" />
                         </div>
                     </div>
@@ -311,7 +311,7 @@ export default function UserProfile({
             </button>
 
             {/* Profile Card */}
-            <div className="bg-[var(--cheer-card-bg)] shadow-sm border border-[var(--cheer-line-10)] overflow-hidden">
+            <div className="bg-[var(--cheer-card-bg)] border border-[var(--cheer-line-10)] overflow-hidden">
                 {/* Banner */}
                 <div className="h-[150px] relative" style={{ background: theme.gradient }}>
                     {/* Optional: subtle pattern or team logo watermark */}
@@ -326,7 +326,7 @@ export default function UserProfile({
                         width={96}
                         height={96}
                         showRing
-                        ringClassName="p-1 bg-white/95 dark:bg-border shadow-sm"
+                        ringClassName="p-1 bg-white/95 dark:bg-border"
                         className="shadow-sm"
                     />
                 </div>

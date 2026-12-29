@@ -210,14 +210,10 @@ export default function DiaryStatistics({
   };
   const emptyTitle =
     statsScope === 'home'
-      ? '홈 직관 기록이 아직 없어요'
+      ? '홈 직관 기록이 없습니다'
       : statsScope === 'away'
-        ? '원정 직관 기록이 아직 없어요'
-        : '아직 분석할 기록이 없어요';
-  const emptyDescription =
-    statsScope === 'all'
-      ? '직관을 기록하면 승률, 월별 추이, 상대팀 전적이 쌓여요.'
-      : '해당 범위의 직관 기록을 남기면 이곳에 분석 데이터가 채워져요.';
+        ? '원정 직관 기록이 없습니다'
+        : '직관 기록이 없습니다';
 
   if (isLoading) {
     return <DiaryStatisticsSkeleton />;
@@ -229,7 +225,7 @@ export default function DiaryStatistics({
         <div className="mypage-season-head">
           <div>
             <h1>나의 기록</h1>
-            <p>{seasonYear} 시즌 직관 데이터 분석</p>
+            <p>{seasonYear} 시즌 직관 통계</p>
           </div>
         </div>
 
@@ -251,7 +247,7 @@ export default function DiaryStatistics({
         <div className="mypage-season-head">
           <div>
             <h1>나의 기록</h1>
-            <p>{seasonYear} 시즌 직관 데이터 분석</p>
+            <p>{seasonYear} 시즌 직관 통계</p>
           </div>
         </div>
 
@@ -276,7 +272,6 @@ export default function DiaryStatistics({
         <MyPageSeasonEmptyState
           icon={<MyPageBarChartIcon />}
           title={emptyTitle}
-          description={emptyDescription}
           actionLabel={onOpenDiaryEditor ? '직관 기록하기' : undefined}
           onAction={onOpenDiaryEditor}
         />
@@ -289,7 +284,7 @@ export default function DiaryStatistics({
       <div className="mypage-season-head">
         <div>
           <h1>나의 기록</h1>
-          <p>{seasonYear} 시즌 직관 데이터 분석</p>
+          <p>{seasonYear} 시즌 직관 통계</p>
         </div>
       </div>
 
@@ -343,7 +338,6 @@ export default function DiaryStatistics({
             {cheerPoints.toLocaleString()}
             <small className="text-sm text-foreground">P</small>
           </div>
-          <div className="mypage-season-stat-sub">응원 활동 누적 포인트</div>
         </div>
       </div>
 
@@ -433,7 +427,7 @@ export default function DiaryStatistics({
           <MyPageSeasonEmptyState
             className="is-compact"
             icon={<MyPageBarChartIcon />}
-            title="상대팀 전적 데이터가 아직 없습니다"
+            title="상대팀 전적이 없습니다"
             description="응원 구단이 포함된 직관 기록을 남기면 상대팀별 전적이 표시돼요."
           />
         ) : (
@@ -462,8 +456,7 @@ export default function DiaryStatistics({
             <MyPageSeasonEmptyState
               className="is-compact"
               icon={<MyPageMapPinIcon />}
-              title="구장 방문 데이터가 아직 없습니다"
-              description="직관 기록을 남기면 자주 찾은 구장이 집계돼요."
+              title="구장 방문 기록이 없습니다"
             />
           ) : (
             stadiumRows.map(([stadium, count], index) => (
@@ -482,7 +475,7 @@ export default function DiaryStatistics({
             <MyPageSeasonEmptyState
               className="is-compact"
               icon={<MyPageEditIcon />}
-              title="기분 분석 데이터가 아직 없습니다"
+              title="기분을 남긴 직관 기록이 없습니다"
               description="일지에 기분을 남기면 시즌 감정 흐름이 표시돼요."
             />
           ) : (

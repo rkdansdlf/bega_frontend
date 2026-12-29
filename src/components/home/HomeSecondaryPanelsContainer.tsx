@@ -75,19 +75,19 @@ export default function HomeSecondaryPanelsContainer({
         <div className="flex flex-col gap-4 lg:col-span-8">
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <section className="space-y-3">
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white">실시간 인기 응원글</h3>
-              <div className={`min-h-[238px] rounded-2xl border border-zinc-200 bg-white/80 dark:border-zinc-800 dark:bg-card/70 ${HOME_DASHBOARD_DESKTOP_CARD_HEIGHT_CLASS}`} />
+              <h3 className="text-lg font-bold text-foreground">실시간 인기 응원글</h3>
+              <div className={`min-h-[238px] rounded-xl border border-zinc-200 bg-white/80 dark:border-zinc-800 dark:bg-card/70 ${HOME_DASHBOARD_DESKTOP_CARD_HEIGHT_CLASS}`} />
             </section>
             <section className="space-y-3">
-              <h3 className="text-lg font-bold text-gray-900 dark:text-white">직관 메이트 찾기</h3>
-              <div className={`min-h-[238px] rounded-2xl border border-zinc-200 bg-white/80 dark:border-zinc-800 dark:bg-card/70 ${HOME_DASHBOARD_DESKTOP_CARD_HEIGHT_CLASS}`} />
+              <h3 className="text-lg font-bold text-foreground">직관 메이트 찾기</h3>
+              <div className={`min-h-[238px] rounded-xl border border-zinc-200 bg-white/80 dark:border-zinc-800 dark:bg-card/70 ${HOME_DASHBOARD_DESKTOP_CARD_HEIGHT_CLASS}`} />
             </section>
           </div>
         </div>
         <div className="flex flex-col gap-4 lg:col-span-4">
           <section className="space-y-3">
-            <h2 className="text-lg font-bold text-gray-900 dark:text-white tracking-tight">팀 순위</h2>
-            <div className={`min-h-[320px] rounded-2xl border border-zinc-200 bg-white/80 dark:border-zinc-800 dark:bg-card/70 ${HOME_DASHBOARD_DESKTOP_CARD_HEIGHT_CLASS}`} />
+            <h2 className="text-lg font-bold text-foreground tracking-tight">팀 순위</h2>
+            <div className={`min-h-[320px] rounded-xl border border-zinc-200 bg-white/80 dark:border-zinc-800 dark:bg-card/70 ${HOME_DASHBOARD_DESKTOP_CARD_HEIGHT_CLASS}`} />
           </section>
         </div>
       </div>

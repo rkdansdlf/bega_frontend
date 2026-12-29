@@ -23,7 +23,7 @@ export default function MateStatusTabs({
       role="group"
       aria-label="파티 상태 필터"
       data-testid="mate-status-tabs"
-      className="relative inline-flex w-full justify-start gap-1 rounded-xl border border-gray-200/80 bg-white p-1 dark:border-white/15 dark:bg-card md:w-fit"
+      className="relative inline-flex w-full justify-start gap-1 rounded-xl border border-gray-200/80 bg-card p-1 dark:border-white/15 md:w-fit"
     >
       {MATE_TABS.map((tab) => {
         const isActive = activeTab === tab.key;

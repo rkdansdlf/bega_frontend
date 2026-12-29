@@ -17,7 +17,7 @@ const MateFallback = () => (
     data-testid="mate-page-route-loading"
   >
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-      <div className="rounded-xl border border-border bg-card px-6 py-10 text-center text-body text-muted-foreground shadow-surface">
+      <div className="rounded-xl border border-border bg-card px-6 py-10 text-center text-body text-muted-foreground">
         메이트 목록을 준비하고 있습니다.
       </div>
     </div>

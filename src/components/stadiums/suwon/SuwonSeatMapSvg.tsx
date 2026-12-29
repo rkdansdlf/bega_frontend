@@ -604,7 +604,7 @@ export default function SuwonSeatMapSvg({
   }, [updateZoomFromControls]);
 
   const zoomControls = (
-    <div className="absolute right-3 top-3 z-10 flex flex-wrap items-center justify-end gap-1 rounded-xl border border-neutral-200 bg-white/95 p-1 shadow-sm dark:border-neutral-700 dark:bg-neutral-900/95">
+    <div className="absolute right-3 top-3 z-10 flex flex-wrap items-center justify-end gap-1 rounded-xl border border-neutral-200 bg-white/95 p-1 shadow-floating dark:border-neutral-700 dark:bg-neutral-900/95">
       <button
         type="button"
         data-testid="suwon-seatmap-zoom-in"
@@ -655,7 +655,7 @@ export default function SuwonSeatMapSvg({
     return (
       <div
         data-testid="suwon-official-seatmap-required"
-        className="rounded-2xl border border-amber-300 bg-amber-50 p-6 text-sm font-semibold text-amber-800 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-200"
+        className="rounded-xl border border-amber-300 bg-amber-50 p-6 text-sm font-semibold text-amber-800 dark:border-amber-700 dark:bg-amber-950/30 dark:text-amber-200"
       >
         수원 kt 위즈 파크 공식 좌석도 asset을 불러오지 못했습니다.
       </div>
@@ -663,7 +663,7 @@ export default function SuwonSeatMapSvg({
   }
 
   return (
-    <div className="relative w-full overflow-hidden rounded-2xl border border-neutral-200 bg-black shadow-inner dark:border-neutral-800">
+    <div className="relative w-full overflow-hidden rounded-xl border border-neutral-200 bg-black dark:border-neutral-800">
       <div
         ref={viewportRef}
         data-testid="suwon-seatmap-viewport"

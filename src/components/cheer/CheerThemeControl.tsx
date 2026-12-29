@@ -45,13 +45,13 @@ export default function CheerThemeControl({
   return (
     <section
       className={cn(
-        'rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)]',
+        'rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)]',
         compact ? 'p-3' : 'p-4',
       )}
       aria-labelledby="cheer-theme-heading"
     >
       <div className="flex items-center justify-between gap-3">
-        <h2 id="cheer-theme-heading" className="text-body font-black text-slate-900 dark:text-white">
+        <h2 id="cheer-theme-heading" className="text-body font-black text-foreground">
           화면 테마
         </h2>
         <span className="text-caption font-bold text-slate-500 dark:text-slate-300">

@@ -24,7 +24,7 @@ function MateResultsFallback({ announce = true }: { announce?: boolean } = {}) {
           <div
             key={index}
             aria-hidden="true"
-            className="min-w-0 h-[304px] rounded-22 border border-gray-200/80 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-[hsl(var(--surface-raised))]"
+            className="min-w-0 h-[304px] rounded-xl border border-gray-200/80 bg-white p-5 dark:border-white/10 dark:bg-[hsl(var(--surface-raised))]"
           >
             <div className="flex h-full animate-pulse flex-col justify-between">
               <div className="space-y-4">
@@ -36,7 +36,7 @@ function MateResultsFallback({ announce = true }: { announce?: boolean } = {}) {
                 <div className="h-4 w-1/2 rounded bg-muted/70 dark:bg-white/10" />
               </div>
               <div className="space-y-3">
-                <div className="h-14 rounded-2xl bg-muted/60 dark:bg-white/10" />
+                <div className="h-14 rounded-xl bg-muted/60 dark:bg-white/10" />
                 <div className="h-10 rounded-full bg-muted dark:bg-white/15" />
               </div>
             </div>
@@ -57,19 +57,19 @@ function MateControlsFallback() {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="text-2xl font-black tracking-tight text-gray-900 dark:text-white sm:text-3xl">
+          <h1 className="text-2xl font-black tracking-tight text-foreground sm:text-3xl">
             직관 메이트 찾기
           </h1>
         </div>
         <div className="h-11 w-20 shrink-0 animate-pulse rounded-full bg-muted/70 dark:bg-white/10" />
       </div>
       <div className="grid gap-[22px] lg:grid-cols-[264px_minmax(0,1fr)]">
-        <div className="hidden h-[420px] rounded-2xl border border-border/70 bg-card p-5 lg:block">
+        <div className="hidden h-[420px] rounded-xl border border-border/70 bg-card p-5 lg:block">
           <div className="space-y-4 animate-pulse">
             <div className="h-5 w-28 rounded bg-muted dark:bg-white/15" />
             <div className="h-11 rounded-full bg-muted/70 dark:bg-white/10" />
             <div className="h-11 rounded-full bg-muted/70 dark:bg-white/10" />
-            <div className="h-28 rounded-2xl bg-muted/60 dark:bg-white/10" />
+            <div className="h-28 rounded-xl bg-muted/60 dark:bg-white/10" />
           </div>
         </div>
         <MateResultsFallback announce={false} />

@@ -19,9 +19,9 @@ const offseasonHomeFallback = (
   >
     <div className="space-y-6 md:space-y-8">
       <div className="h-11 w-44 rounded-lg bg-white dark:bg-card" />
-      <div className="rounded-2xl bg-primary px-6 py-6 shadow-sm">
+      <div className="rounded-xl bg-primary px-6 py-6 shadow-sm">
         <div className="h-5 w-36 rounded-full bg-white/20" />
-        <div className="mt-3 h-8 max-w-md rounded-2xl bg-white/15" />
+        <div className="mt-3 h-8 max-w-md rounded-xl bg-white/15" />
         <div className="mt-3 h-6 max-w-sm rounded-xl bg-white/10" />
         <div className="mt-5 h-36 rounded-xl bg-white/10" />
       </div>
@@ -29,7 +29,7 @@ const offseasonHomeFallback = (
         {[0, 1].map((index) => (
           <div
             key={index}
-            className="h-44 animate-pulse rounded-3xl border border-gray-200 bg-white dark:border-border dark:bg-card"
+            className="h-44 animate-pulse rounded-xl border border-gray-200 bg-white dark:border-border dark:bg-card"
           />
         ))}
       </div>

@@ -119,7 +119,7 @@ export default function MateCreateSeatSelectionFields({
             aria-pressed={effectiveFormData.cheeringSide === 'HOME'}
             onClick={() => effectiveUpdateFormData({ cheeringSide: 'HOME' })}
             className={`relative flex min-w-0 flex-col items-center justify-center rounded-xl border-2 px-[min(0.25rem,2vw)] py-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] sm:px-3 ${effectiveFormData.cheeringSide === 'HOME'
-              ? 'border-transparent text-white ring-2 ring-inset ring-white/70 shadow-md'
+              ? 'border-transparent text-white ring-2 ring-inset ring-white/70'
               : 'border-gray-300 text-gray-700 opacity-80 hover:bg-gray-50 hover:opacity-100 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800'
               }`}
             style={effectiveFormData.cheeringSide === 'HOME' ? { backgroundColor: homeTeamColor } : undefined}
@@ -139,11 +139,10 @@ export default function MateCreateSeatSelectionFields({
             aria-pressed={effectiveFormData.cheeringSide === 'NEUTRAL'}
             onClick={() => effectiveUpdateFormData({ cheeringSide: 'NEUTRAL' })}
             className={`flex min-w-0 flex-col items-center justify-center rounded-xl border-2 px-[min(0.25rem,2vw)] py-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] sm:px-3 ${effectiveFormData.cheeringSide === 'NEUTRAL'
-              ? 'border-transparent bg-gray-600 text-white ring-2 ring-inset ring-white/70 shadow-md'
+              ? 'border-transparent bg-gray-600 text-white ring-2 ring-inset ring-white/70'
               : 'border-gray-300 text-gray-600 hover:bg-gray-100 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800'
               }`}
           >
-            <span className="mb-1 text-2xl sm:text-3xl">😐</span>
             <span className="min-w-0 text-body font-bold [overflow-wrap:anywhere] sm:text-lg">상관없음</span>
             <span className="mt-1 text-caption font-semibold opacity-80 sm:text-body">중립</span>
           </button>
@@ -154,7 +153,7 @@ export default function MateCreateSeatSelectionFields({
             aria-pressed={effectiveFormData.cheeringSide === 'AWAY'}
             onClick={() => effectiveUpdateFormData({ cheeringSide: 'AWAY' })}
             className={`relative flex min-w-0 flex-col items-center justify-center rounded-xl border-2 px-[min(0.25rem,2vw)] py-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] sm:px-3 ${effectiveFormData.cheeringSide === 'AWAY'
-              ? 'border-transparent text-white ring-2 ring-inset ring-white/70 shadow-md'
+              ? 'border-transparent text-white ring-2 ring-inset ring-white/70'
               : 'border-gray-300 text-gray-700 opacity-80 hover:bg-gray-50 hover:opacity-100 dark:border-gray-600 dark:text-white dark:hover:bg-gray-800'
               }`}
             style={effectiveFormData.cheeringSide === 'AWAY' ? { backgroundColor: awayTeamColor } : undefined}
@@ -185,16 +184,16 @@ export default function MateCreateSeatSelectionFields({
                   data-testid={`mate-create-seat-category-${key}`}
                   aria-pressed={isSelected}
                   onClick={() => effectiveUpdateFormData({ seatCategory: isSelected ? '' : value.label })}
-                  className={`flex min-h-11 w-full min-w-0 flex-wrap items-start gap-3 rounded-xl border-2 p-3 text-left transition-all duration-200 hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] sm:p-4 ${isSelected
+                  className={`flex min-h-11 w-full min-w-0 flex-wrap items-start gap-3 rounded-xl border-2 p-3 text-left transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] sm:p-4 ${isSelected
                     ? 'border-primary bg-primary/5 ring-1 ring-primary'
-                    : 'border-gray-100 bg-white hover:border-primary/50 dark:border-border dark:bg-card'
+                    : 'border-gray-100 bg-card hover:border-primary/50 dark:border-border'
                     }`}
                 >
                   <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full p-2 text-xl sm:h-12 sm:w-12 sm:text-2xl ${isSelected ? 'bg-white' : 'bg-gray-50 dark:bg-secondary'}`}>
                     {SEAT_ICONS[key as SeatCategory]}
                   </div>
                   <div className="min-w-0 flex-1 basis-32">
-                    <div className={`font-bold ${isSelected ? 'text-primary' : 'text-gray-900 dark:text-white'}`}>
+                    <div className={`font-bold ${isSelected ? 'text-primary' : 'text-foreground'}`}>
                       {value.label}
                     </div>
                     <div className="mt-1 min-w-0 text-body leading-snug text-gray-500 [overflow-wrap:anywhere] dark:text-gray-300">
@@ -211,7 +210,7 @@ export default function MateCreateSeatSelectionFields({
         <FieldLabel id="mate-create-seat-detail-label" className="text-base font-bold sm:text-lg">좌석 상세 <span aria-hidden="true" className="text-red-600 dark:text-red-500 ml-0.5">*</span></FieldLabel>
         <div role="group" aria-labelledby="mate-create-seat-detail-label" aria-required="true" className="grid min-w-0 gap-3 sm:grid-cols-3">
           <div className="min-w-0">
-            <label htmlFor="seatDetailBlock" className="mb-1 block text-body text-gray-600 dark:text-gray-300">구역/블록</label>
+            <label htmlFor="seatDetailBlock" className="mb-1 block text-body text-muted-foreground">구역/블록</label>
             <div className="relative min-w-0">
               <Input
                 id="seatDetailBlock"
@@ -229,7 +228,7 @@ export default function MateCreateSeatSelectionFields({
             </div>
           </div>
           <div className="min-w-0">
-            <label htmlFor="seatDetailRow" className="mb-1 block text-body text-gray-600 dark:text-gray-300">열</label>
+            <label htmlFor="seatDetailRow" className="mb-1 block text-body text-muted-foreground">열</label>
             <div className="relative min-w-0">
               <Input
                 id="seatDetailRow"
@@ -247,7 +246,7 @@ export default function MateCreateSeatSelectionFields({
             </div>
           </div>
           <div className="min-w-0">
-            <label htmlFor="seatDetailSeat" className="mb-1 block text-body text-gray-600 dark:text-gray-300">번 (선택)</label>
+            <label htmlFor="seatDetailSeat" className="mb-1 block text-body text-muted-foreground">번 (선택)</label>
             <div className="relative min-w-0">
               <Input
                 id="seatDetailSeat"

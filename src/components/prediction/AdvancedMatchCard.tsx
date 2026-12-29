@@ -61,7 +61,7 @@ interface AdvancedMatchCardProps {
 }
 
 const surfaceTransitionStyle = {
-  transition: 'background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease',
+  transition: 'background-color 300ms ease, color 300ms ease',
 };
 
 const AdvancedMatchCard = React.memo(function AdvancedMatchCard({
@@ -238,7 +238,7 @@ const AdvancedMatchCard = React.memo(function AdvancedMatchCard({
   const votePanel = (isVoteOpen || isPostponedOrCancelled) ? (
     <Suspense
       fallback={(
-        <div className="mt-4 rounded-2xl border border-slate-200/80 bg-slate-50/90 px-4 py-5 text-center text-body text-slate-500 shadow-sm dark:border-border dark:bg-secondary/30 dark:text-white">
+        <div className="mt-4 rounded-xl bg-muted px-4 py-5 text-center text-body text-muted-foreground">
           <span className="inline-flex items-center gap-2">
             <PredictionLoaderIcon className="h-4 w-4 animate-spin" />
             투표 영역을 준비하고 있습니다.
@@ -289,16 +289,16 @@ const AdvancedMatchCard = React.memo(function AdvancedMatchCard({
 
   return (
     <Card
-      className="overflow-hidden border border-slate-200/70 shadow-sm bg-white dark:border-border dark:bg-card transition-colors duration-300 mb-6 rounded-2xl"
+      className="mb-6 overflow-hidden transition-colors duration-300"
       data-vote-resolution={userVoteResolutionState}
     >
       <div className="px-[16px] py-4 md:p-6">
         <div
-          className="overflow-hidden rounded-2xl border border-slate-200/70 bg-white/90 shadow-sm dark:border-border dark:bg-card dark:shadow-md"
+          className="overflow-hidden rounded-xl bg-muted"
           style={surfaceTransitionStyle}
         >
           <div
-            className="relative overflow-hidden rounded-t-2xl px-[min(0.875rem,4vw)] pt-10 pb-8 text-white sm:px-4 sm:pt-12 sm:pb-10"
+            className="relative overflow-hidden px-[min(0.875rem,4vw)] pt-10 pb-8 text-white sm:px-4 sm:pt-12 sm:pb-10"
             style={{
               background: `linear-gradient(110deg, ${awayColor} 50%, ${homeColor} 50%)`,
             }}
@@ -366,12 +366,12 @@ const AdvancedMatchCard = React.memo(function AdvancedMatchCard({
                 <div
                   ref={scoreBoxRef}
                   data-testid="prediction-match-score-summary"
-                  className="prediction-match-score relative min-w-0 rounded-xl border border-white/50 bg-white px-2 py-2.5 text-center text-gray-900 shadow-md dark:border-border dark:bg-card dark:text-white sm:px-3 sm:py-3"
+                  className="prediction-match-score relative min-w-0 rounded-xl bg-card px-2 py-2.5 text-center text-card-foreground sm:px-3 sm:py-3"
                   style={{
                     ...surfaceTransitionStyle,
                     opacity: isVisible ? 1 : 0,
                     transform: isVisible ? 'scale(1)' : 'scale(0.92)',
-                    transition: 'opacity 350ms ease-out, transform 350ms cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease',
+                    transition: 'opacity 350ms ease-out, transform 350ms cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 300ms ease, color 300ms ease',
                     willChange: 'transform, opacity',
                   }}
                 >

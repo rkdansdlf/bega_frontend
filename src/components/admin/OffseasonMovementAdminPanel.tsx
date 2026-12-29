@@ -799,7 +799,7 @@ export function OffseasonMovementAdminPanel({
           aria-live="polite"
           data-testid="admin-offseason-content-fallback"
           role="status"
-          className="rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400"
+          className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400"
         >
           스토브리그 관리 패널 로딩 중...
         </div>
@@ -808,7 +808,7 @@ export function OffseasonMovementAdminPanel({
     : (
       <Suspense
         fallback={(
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400">
+          <div className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400">
             스토브리그 관리 패널 로딩 중...
           </div>
         )}

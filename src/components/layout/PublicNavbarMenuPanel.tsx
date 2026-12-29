@@ -16,7 +16,7 @@ import { Button } from '../ui/button';
 import { ProfileAvatar } from '../ui/ProfileAvatar';
 import { publicNavbarNavItems, type PublicNavbarNavItemId } from './publicNavbarNavItems';
 
-const navIconToggleClass = 'relative h-11 w-11 p-2.5 rounded-full transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 text-gray-600 hover:text-gray-900 dark:text-white dark:hover:text-white hover:bg-gray-100 dark:hover:bg-input/50';
+const navIconToggleClass = 'relative h-11 w-11 p-2.5 rounded-full transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/50 text-muted-foreground hover:text-gray-900 dark:hover:text-white hover:bg-gray-100 dark:hover:bg-input/50';
 const navIconSizeClass = 'h-6 w-6';
 const menuActionFocusClass = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background';
 
@@ -78,7 +78,7 @@ export default function PublicNavbarMenuPanel({
         <div className="mb-4 flex items-center justify-between gap-2 px-4">
           <p
             id="mobile-menu-title"
-            className="text-body font-semibold text-gray-500 dark:text-white uppercase tracking-wider"
+            className="text-body font-semibold text-muted-foreground"
           >
             메뉴
           </p>
@@ -123,7 +123,7 @@ export default function PublicNavbarMenuPanel({
       </div>
 
       <div className="px-6 pb-6" data-mobile-menu-section="account">
-        <p className="text-body font-semibold text-gray-500 dark:text-white uppercase tracking-wider mb-3 px-4">
+        <p className="text-body font-semibold text-muted-foreground mb-3 px-4">
           계정
         </p>
         {isLoggedIn ? (
@@ -155,7 +155,7 @@ export default function PublicNavbarMenuPanel({
                 >
                   {displayName} 님
                 </p>
-                <p className="text-body text-gray-500 dark:text-white">
+                <p className="text-body text-muted-foreground">
                   마이페이지 보기 →
                 </p>
               </div>

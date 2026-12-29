@@ -12,7 +12,7 @@ export const sourceBadgeClass: Record<'api' | 'runtime' | 'unhandled_rejection' 
 };
 
 export const channelBadgeClass: Record<'telegram' | 'slack', string> = {
-  telegram: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+  telegram: 'bg-primary/10 text-primary dark:text-primary-light border-border',
   slack: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
 };
 

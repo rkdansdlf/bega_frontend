@@ -16,6 +16,8 @@ import { Card } from '../ui/card';
 import {
   ArrowUpDownIcon,
   ChevronDownIcon,
+  MapPinIcon,
+  PhoneIcon,
   RefreshIcon,
   SearchIcon,
   WarningTriangleIcon,
@@ -148,7 +150,7 @@ export default function StadiumGuidePlacesRuntime({
 
       {listStatus === 'loading' ? (
         <div
-          className="stadium-guide-list-shell rounded-2xl border-2 overflow-hidden p-4 space-y-3"
+          className="stadium-guide-list-shell rounded-xl border-2 overflow-hidden p-4 space-y-3"
           style={listShellStyle}
         >
           {[1, 2, 3, 4, 5].map((i) => (
@@ -179,7 +181,7 @@ export default function StadiumGuidePlacesRuntime({
         </div>
       ) : (
         <div
-          className="stadium-guide-list-shell rounded-2xl border-2 overflow-hidden"
+          className="stadium-guide-list-shell rounded-xl border-2 overflow-hidden"
           style={listShellStyle}
         >
           <div className="h-full p-4 overflow-y-auto stadium-guide-scroll-area">
@@ -226,7 +228,7 @@ export default function StadiumGuidePlacesRuntime({
                       id={`place-${place.id}`}
                       data-testid={testId ? `${testId}-card-${place.id}` : undefined}
                       data-expanded={isExpanded}
-                      className="p-3 sm:p-4 hover:shadow-lg transition-shadow cursor-pointer border-2"
+                      className="p-3 sm:p-4 transition-colors cursor-pointer border-2"
                       style={{
                         backgroundColor: isSelected
                           ? (isDark ? `${placeAccent}1f` : THEME_COLORS.primaryLight)
@@ -257,14 +259,14 @@ export default function StadiumGuidePlacesRuntime({
                             </p>
                           ) : null}
                           {placeAddress ? (
-                            <p className={`text-sm text-gray-600 dark:text-white ${isExpanded ? 'block' : 'hidden sm:block'}`} style={{ color: mutedColor }}>📍 {placeAddress}</p>
+                            <p className={`text-sm text-gray-600 dark:text-white ${isExpanded ? 'block' : 'hidden sm:block'}`} style={{ color: mutedColor }}><MapPinIcon className="mr-1 inline h-4 w-4" /> {placeAddress}</p>
                           ) : null}
                           {placePhone ? (
-                            <p className={`text-sm text-gray-600 dark:text-white ${isExpanded ? 'block' : 'hidden sm:block'}`} style={{ color: mutedColor }}>📞 {placePhone}</p>
+                            <p className={`text-sm text-gray-600 dark:text-white ${isExpanded ? 'block' : 'hidden sm:block'}`} style={{ color: mutedColor }}><PhoneIcon className="mr-1 inline h-4 w-4" /> {placePhone}</p>
                           ) : null}
                           {placeOpenTime || placeCloseTime ? (
                             <p className={`text-sm text-gray-600 dark:text-white ${isExpanded ? 'block' : 'hidden sm:block'}`} style={{ color: mutedColor }}>
-                              ⏰ {formatOptionalText(placeOpenTime)} - {formatOptionalText(placeCloseTime)}
+                              운영 시간 {formatOptionalText(placeOpenTime)} - {formatOptionalText(placeCloseTime)}
                             </p>
                           ) : null}
                           {!hasPlaceCoordinates ? (

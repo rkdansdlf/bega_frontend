@@ -219,7 +219,7 @@ function SuwonFirstVisitGuide({
   return (
     <section
       data-testid="suwon-first-visit-guide"
-      className="mb-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm dark:border-slate-700 dark:bg-slate-900 sm:p-4"
+      className="mb-3 rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-900 sm:p-4"
     >
       <div className="mb-3 flex items-center justify-between gap-3">
         <div>
@@ -268,7 +268,7 @@ function SuwonFirstVisitGuide({
                 type="button"
                 data-testid={`suwon-guide-result-${block.id}`}
                 onClick={() => onSelectBlock(block)}
-                className="min-h-11 shrink-0 cursor-pointer rounded-xl border px-3 py-2 text-left transition-all hover:shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700 sm:min-h-0"
+                className="min-h-11 shrink-0 cursor-pointer rounded-xl border px-3 py-2 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 dark:border-slate-700 sm:min-h-0"
                 style={{
                   borderColor: accent ? `${accent}66` : undefined,
                   background: isDark ? '#000000' : '#f8fafc',
@@ -320,7 +320,7 @@ function SuwonMobileSecondaryPanel({
       <div
         role="tablist"
         aria-label="수원 모바일 좌석도 도구"
-        className="grid grid-cols-2 rounded-xl border bg-white p-1 shadow-sm dark:bg-slate-900"
+        className="grid grid-cols-2 rounded-xl border bg-white p-1 dark:bg-slate-900"
         style={{ borderColor }}
       >
         {tabs.map((tab) => {
@@ -421,7 +421,7 @@ function SuwonCompareTray({
   return (
     <section
       data-testid="suwon-compare-tray"
-      className="mb-3 rounded-2xl border bg-white p-3 shadow-sm dark:bg-slate-900"
+      className="mb-3 rounded-xl border bg-white p-3 dark:bg-slate-900"
       style={{ borderColor }}
     >
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">

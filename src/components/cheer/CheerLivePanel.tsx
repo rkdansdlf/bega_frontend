@@ -103,7 +103,7 @@ export default function CheerLivePanel({
   const teamAccentText = getAccessibleCheerTextColor(teamAccent);
   if (resolvedIsLoading) {
     return (
-      <section data-testid="cheer-live-panel" className="mx-4 mt-4 animate-skeleton-pulse rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] p-5">
+      <section data-testid="cheer-live-panel" className="mx-4 mt-4 animate-skeleton-pulse rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] p-5">
         <div className="h-5 w-32 max-w-full rounded bg-[var(--cheer-chip-bg)]" />
         <div className="mt-5 h-24 rounded-xl bg-[var(--cheer-chip-bg)]" />
         <div className="mt-4 h-11 rounded-full bg-[var(--cheer-chip-bg)]" />
@@ -115,7 +115,7 @@ export default function CheerLivePanel({
     return (
       <section
         data-testid="cheer-live-panel"
-        className="mx-4 mt-4 rounded-2xl border border-red-200 bg-red-50 p-5 dark:border-red-900/40 dark:bg-red-950/20"
+        className="mx-4 mt-4 rounded-xl border border-red-200 bg-red-50 p-5 dark:border-red-900/40 dark:bg-red-950/20"
         data-error-code={parsedGamesError?.responseCode || undefined}
       >
         <h2 className="font-black text-red-700 dark:text-red-200">
@@ -146,8 +146,8 @@ export default function CheerLivePanel({
 
   if (!featuredGame) {
     return (
-      <section data-testid="cheer-live-panel" className="mx-4 mt-4 rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] p-6 text-center">
-        <h2 className="text-lg font-black text-slate-900 dark:text-white">오늘 진행 중인 경기가 없습니다.</h2>
+      <section data-testid="cheer-live-panel" className="mx-4 mt-4 rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] p-6 text-center">
+        <h2 className="text-lg font-black text-foreground">오늘 진행 중인 경기가 없습니다.</h2>
         <p className="mt-2 text-body font-semibold text-slate-500 dark:text-slate-300">
           예정 경기와 분석은 전력분석실에서 확인할 수 있습니다.
         </p>
@@ -170,10 +170,10 @@ export default function CheerLivePanel({
   const hasScore = homeScore != null && awayScore != null;
 
   return (
-    <section data-testid="cheer-live-panel" className="mx-4 mt-4 overflow-hidden rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
+    <section data-testid="cheer-live-panel" className="mx-4 mt-4 overflow-hidden rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)]">
       <div className="flex items-center justify-between gap-3 border-b border-[var(--cheer-line-10)] px-5 py-4">
         <div>
-          <h2 className="text-lg font-black text-slate-900 dark:text-white">오늘 경기</h2>
+          <h2 className="text-lg font-black text-foreground">오늘 경기</h2>
           <p className="mt-1 text-caption font-bold text-slate-500 dark:text-slate-300">
             {formatStadiumDisplayName(featuredGame.stadium)} {featuredGame.time ? `/ ${featuredGame.time}` : ''}
           </p>
@@ -189,11 +189,11 @@ export default function CheerLivePanel({
       <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-4 px-5 py-7">
         <div className="flex min-w-0 flex-col items-center gap-2 text-center">
           <TeamLogo team={featuredGame.awayTeam} size={48} />
-          <span className="truncate text-body font-black text-slate-900 dark:text-white">{featuredGame.awayTeamFull || featuredGame.awayTeam}</span>
+          <span className="truncate text-body font-black text-foreground">{featuredGame.awayTeamFull || featuredGame.awayTeam}</span>
         </div>
         <div className="min-w-[88px] text-center">
           {hasScore ? (
-            <p className="text-2xl font-black tabular-nums text-slate-900 dark:text-white">
+            <p className="text-2xl font-black tabular-nums text-foreground">
               {awayScore} <span className="text-slate-300 dark:text-slate-600">:</span> {homeScore}
             </p>
           ) : (
@@ -205,7 +205,7 @@ export default function CheerLivePanel({
         </div>
         <div className="flex min-w-0 flex-col items-center gap-2 text-center">
           <TeamLogo team={featuredGame.homeTeam} size={48} />
-          <span className="truncate text-body font-black text-slate-900 dark:text-white">{featuredGame.homeTeamFull || featuredGame.homeTeam}</span>
+          <span className="truncate text-body font-black text-foreground">{featuredGame.homeTeamFull || featuredGame.homeTeam}</span>
         </div>
       </div>
       <CheerLiveEventSummary

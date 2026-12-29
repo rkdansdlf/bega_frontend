@@ -1,7 +1,7 @@
 import { type ReactNode } from 'react';
 
 import { XIcon } from '../icons/StadiumGuideIcons';
-import { STADIUM_SEATMAP_DARK_COLORS } from './seatMapTheme';
+import { SEAT_MAP_BRAND_ACCENT, STADIUM_SEATMAP_DARK_COLORS, seatAccentInk } from './seatMapTheme';
 import { getDarkModeAccentText, getLightModeAccentText } from '../../utils/teamColors';
 
 interface SeatMapTemplateShellProps {
@@ -66,9 +66,11 @@ export function SeatMapTemplateShell({
   const isDark = mode === 'dark';
   // Team colours are brand hues, not text colours: Jamsil green was 2.29:1 on the dark panel and
   // Daejeon orange 2.88:1 on white. Keep the hue, but reach 4.5:1 against the panel in each theme.
-  const subtitleColor = isDark
-    ? getDarkModeAccentText(titleAccentColor, '#0D1A14')
-    : getLightModeAccentText(titleAccentColor, '#FFFFFF');
+  const subtitleColor = titleAccentColor === SEAT_MAP_BRAND_ACCENT
+    ? seatAccentInk(titleAccentColor, mode)
+    : isDark
+      ? getDarkModeAccentText(titleAccentColor, '#0D1A14')
+      : getLightModeAccentText(titleAccentColor, '#FFFFFF');
   const resolvedMobileSecondaryPanel = mobileSecondaryPanel ?? mobileSidePanel;
   const resolvedDesktopPanel = (desktopSecondaryPanel || desktopSidePanel) ? (
     <div className="space-y-3">
@@ -95,7 +97,7 @@ export function SeatMapTemplateShell({
   const mapFrame = (
     <div
       data-testid={seatMapTestId}
-      className={`bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden ${isMobile ? 'p-2' : 'p-3.5'}`}
+      className={`bg-white border border-slate-200 rounded-xl overflow-hidden ${isMobile ? 'p-2' : 'p-3.5'}`}
       style={{
         backgroundColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.raised : undefined,
         borderColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.borderStrong : undefined,
@@ -170,7 +172,7 @@ export function SeatMapTemplateShell({
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[200] max-w-full line-clamp-3 break-words px-4 py-2.5 rounded-2xl text-center text-sm font-bold shadow-xl [overflow-wrap:anywhere]"
+          className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[200] max-w-full line-clamp-3 break-words px-4 py-2.5 rounded-xl text-center text-sm font-bold shadow-floating [overflow-wrap:anywhere]"
           style={{
             background: isDark ? STADIUM_SEATMAP_DARK_COLORS.accent : '#0f172a',
             color: isDark ? '#03100b' : '#f8fafc',
@@ -192,7 +194,7 @@ export function SeatMapTemplateShell({
           style={{ backgroundColor: isDark ? 'rgba(2, 4, 3, 0.97)' : undefined }}
         >
           <div
-            className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-950 shadow-2xl"
+            className="flex h-full min-h-0 flex-col overflow-hidden rounded-xl border border-white/10 bg-slate-950 shadow-dialog"
             style={{
               backgroundColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.raised : undefined,
               borderColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.borderStrong : undefined,

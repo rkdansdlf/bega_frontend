@@ -33,8 +33,7 @@ export default function LandingHero() {
         </h1>
 
         <p className="landing-hero-copy">
-          점수 · 예측 · 응원 · 메이트 · 구장 · 일기 —<br />
-          야구팬의 하루가 전부 BEGA 안에 있습니다.
+          KBO 경기 일정과 스코어, 구장별 좌석 정보를 확인하세요.
         </p>
 
         <button

@@ -600,7 +600,7 @@ export default function CheerComposerRuntime({
         <>
             <section
                 data-testid="cheer-composer-runtime"
-                className={`relative mx-4 mt-4 rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] px-4 py-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] transition-all duration-200 ${composerDragging ? 'border-2 border-dashed border-sky-300 bg-sky-50/50 dark:border-sky-500 dark:bg-sky-900/30' : ''}`}
+                className={`relative mx-4 mt-4 rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] px-4 py-4 transition-all duration-200 ${composerDragging ? 'border-2 border-dashed border-sky-300 bg-sky-50/50 dark:border-sky-500 dark:bg-sky-900/30' : ''}`}
                 onDragOver={handleComposerDragOver}
                 onDragLeave={handleComposerDragLeave}
                 onDrop={handleComposerDrop}
@@ -614,7 +614,7 @@ export default function CheerComposerRuntime({
                 ) : (
                     <>
                         {composerDragging && (
-                            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-lg bg-sky-50/30 backdrop-blur-sm dark:bg-sky-900/30">
+                            <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-lg bg-primary/10 dark:bg-primary/15 dark:bg-sky-900/30">
                                 <CheerComposerImagePlusIcon className="h-8 w-8 text-sky-500 dark:text-sky-400" />
                                 <span className="text-body font-bold text-sky-700 dark:text-sky-300">이미지를 놓으세요</span>
                             </div>
@@ -640,7 +640,7 @@ export default function CheerComposerRuntime({
                                     teamId={teamLogoId}
                                     team={teamLabel}
                                     size="full"
-                                    className="avatar-edge-smooth h-full w-full border border-slate-200 dark:border-slate-700"
+                                    className="avatar-edge-smooth h-full w-full border border-border"
                                 />
                             </span>
                         ) : (
@@ -678,7 +678,7 @@ export default function CheerComposerRuntime({
                                     disabled={composerFiles.length >= 10}
                                 >
                                     <CheerComposerImagePlusIcon className="h-5 w-5" />
-                                    <span className="absolute bottom-full left-0 mb-1 hidden w-max max-w-full whitespace-normal break-keep rounded bg-slate-800 px-2 py-1 text-left text-body text-white shadow-lg group-hover:block dark:bg-secondary">
+                                    <span className="absolute bottom-full left-0 mb-1 hidden w-max max-w-full whitespace-normal break-keep rounded bg-slate-800 px-2 py-1 text-left text-body text-white shadow-floating group-hover:block dark:bg-secondary">
                                         최대 10장, 각 5MB 이하
                                     </span>
                                 </button>

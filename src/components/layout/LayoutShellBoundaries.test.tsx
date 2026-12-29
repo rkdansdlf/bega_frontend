@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const source = readFileSync(new URL('./Layout.tsx', import.meta.url), 'utf8');
+const footerSource = readFileSync(new URL('./Footer.tsx', import.meta.url), 'utf8');
 
 type HostedEntry = {
   id: string;
@@ -38,7 +39,7 @@ test('layout preserves every production shell binding and fallback', () => {
   assert.match(source, /<AuthenticatedLayoutChromeComponent enableAuthenticatedServices=\{authenticated\} \/>/);
   assert.match(source, /<PublicNavbarFallback \/>/);
   assert.match(source, /const authenticatedNavbarFallback = <PublicNavbarFallback \/>/);
-  assert.match(source, /border-t border-zinc-200/);
+  assert.match(footerSource, /border-t border-zinc-200/);
 });
 
 test('layout footer and public fallback bindings reuse executable direct hosts', () => {

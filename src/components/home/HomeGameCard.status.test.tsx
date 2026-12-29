@@ -46,6 +46,20 @@ const render = (game: HomeGameCardGame) => renderToStaticMarkup(
   createElement(HomeGameCard, { game, onSelectPrediction: () => undefined }),
 );
 
+test('home team logo placeholders use the theme foreground for readable text', () => {
+  const markup = renderToStaticMarkup(createElement(HomeGameCard, {
+    game: createGame(),
+    shouldMountTeamLogo: false,
+  }));
+  const placeholders = [...markup.matchAll(/<div class="([^"]*)" aria-label="[^"]* 로고"/g)];
+
+  assert.ok(placeholders.length >= 2);
+  for (const [, classes] of placeholders) {
+    assert.match(classes, /(?:^|\s)text-foreground(?:\s|$)/);
+    assert.doesNotMatch(classes, /(?:^|\s)text-primary(?:\s|$)/);
+  }
+});
+
 const ariaLabelOf = (markup: string) => markup.match(/aria-label="([^"]*)"/)?.[1] ?? '';
 const WINNER_PATTERN = / (승|패|무)(,|$| ·)/;
 

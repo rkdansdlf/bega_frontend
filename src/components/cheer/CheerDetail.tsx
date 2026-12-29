@@ -238,7 +238,7 @@ export default function CheerDetail({
     if (loading && !selectedPost) {
         return (
             <div data-testid="cheer-detail-route" className="min-h-screen bg-[var(--cheer-page-bg)] font-sans pb-20">
-                <div className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)]/80 px-4 backdrop-blur-md">
+                <div className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] px-4">
                     <div className="h-8 w-8 animate-skeleton-pulse rounded-full bg-[var(--cheer-chip-bg)]" />
                     <div className="h-4 w-40 animate-skeleton-pulse rounded bg-[var(--cheer-chip-bg)]" />
                     <div className="w-9" />
@@ -257,7 +257,7 @@ export default function CheerDetail({
                         <div className="h-4 w-5/6 animate-skeleton-pulse rounded bg-[var(--cheer-chip-bg)]" />
                         <div className="h-4 w-4/6 animate-skeleton-pulse rounded bg-[var(--cheer-chip-bg)]" />
                     </div>
-                    <div className="h-40 animate-skeleton-pulse rounded-2xl bg-[var(--cheer-chip-bg)]" />
+                    <div className="h-40 animate-skeleton-pulse rounded-xl bg-[var(--cheer-chip-bg)]" />
                 </div>
             </div>
         );
@@ -271,11 +271,11 @@ export default function CheerDetail({
         return (
             <div data-testid="cheer-detail-route" className="min-h-screen bg-[var(--cheer-page-bg)] font-sans px-4 py-12">
                 <div className="mx-auto flex max-w-xl justify-center">
-                    <div className="w-full rounded-3xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] p-6 text-center shadow-sm">
-                        <p className="text-base font-bold text-slate-900 dark:text-white">
+                    <div className="w-full rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] p-6 text-center">
+                        <p className="text-base font-bold text-foreground">
                             게시글을 불러오지 못했습니다.
                         </p>
-                        <p className="mt-2 text-body font-bold text-slate-600 dark:text-white">
+                        <p className="mt-2 text-body font-bold text-muted-foreground">
                             {detailErrorMessage}
                         </p>
                         <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
@@ -295,11 +295,11 @@ export default function CheerDetail({
     return (
         <div data-testid="cheer-detail-route" className="min-h-screen bg-[var(--cheer-page-bg)] font-sans pb-24 sm:pb-20">
             <div
-                className={`mx-auto w-full max-w-[980px] px-4 sm:px-6 lg:px-8 ${isHighlighted ? 'rounded-3xl animate-cheer-highlight-flash' : ''}`}
+                className={`mx-auto w-full max-w-[980px] px-4 sm:px-6 lg:px-8 ${isHighlighted ? 'rounded-xl animate-cheer-highlight-flash' : ''}`}
             >
                 <Suspense
                     fallback={(
-                        <div className="mt-4 overflow-hidden rounded-3xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] p-5 shadow-sm">
+                        <div className="mt-4 overflow-hidden rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] p-5">
                             <div className="mb-4 h-1.5 animate-skeleton-pulse rounded-full bg-[var(--cheer-chip-bg)]" />
                             <div className="space-y-4">
                                 <div className="flex items-start gap-3">

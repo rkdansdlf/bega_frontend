@@ -20,7 +20,7 @@ export interface MyPageRuntimeProps {
 
 const myPageRuntimeFallback = (
   <div
-    className="min-w-0 max-w-full break-words rounded-2xl border border-border bg-card p-5 text-center text-foreground [overflow-wrap:anywhere]"
+    className="min-w-0 max-w-full break-words rounded-xl border border-border bg-card p-5 text-center text-foreground [overflow-wrap:anywhere]"
     data-testid="mypage-runtime-fallback"
   >
     마이페이지를 불러오는 중입니다.

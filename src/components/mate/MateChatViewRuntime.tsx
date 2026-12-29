@@ -90,15 +90,15 @@ function SummaryItem({ icon: Icon, label, value, detail }: SummaryItemProps) {
   return (
     <div className={`${mateInsetPanelClass} min-w-0 p-[12px] sm:p-4`}>
       <div className="flex min-w-0 items-start gap-[8px] sm:gap-3">
-        <div className="shrink-0 rounded-xl border border-gray-200/80 bg-white p-[6px] shadow-sm dark:border-border/70 dark:bg-card/80">
+        <div className="shrink-0 rounded-xl border border-gray-200/80 bg-card p-[6px] dark:border-border/70">
           <Icon className="h-4 w-4 text-primary" />
         </div>
         <div className="min-w-0 flex-1">
           <p className={`${mateMetaLabelClass} [overflow-wrap:anywhere]`}>
             {label}
           </p>
-          <p className="mt-2 break-keep text-base font-bold text-gray-900 dark:text-white [overflow-wrap:anywhere]">{value}</p>
-          <p className="mt-1 text-body text-gray-500 dark:text-white [overflow-wrap:anywhere]">{detail}</p>
+          <p className="mt-2 break-keep text-base font-bold text-foreground [overflow-wrap:anywhere]">{value}</p>
+          <p className="mt-1 text-body text-muted-foreground [overflow-wrap:anywhere]">{detail}</p>
         </div>
       </div>
     </div>
@@ -165,7 +165,7 @@ export default function MateChatViewRuntime({
       aria-label="대화 기록 준비 중"
       className={`mt-4 p-4 ${mateSectionCardClass}`}
     >
-      <p className="text-center text-body text-gray-500 dark:text-white" aria-hidden="true">
+      <p className="text-center text-body text-muted-foreground" aria-hidden="true">
         대화 기록을 준비하고 있습니다.
       </p>
     </Card>
@@ -215,7 +215,7 @@ export default function MateChatViewRuntime({
             variant="ghost"
             size="touch"
             onClick={onNavigateBack}
-            className="mb-2 -ml-[8px] text-gray-700 hover:text-gray-900 dark:text-white dark:hover:text-white"
+            className="mb-2 -ml-[8px] text-foreground hover:bg-muted"
           >
             <MateChevronLeftIcon className="mr-2 h-4 w-4" />
             뒤로
@@ -225,17 +225,17 @@ export default function MateChatViewRuntime({
             <div className="min-w-0 border-b border-gray-200/70 bg-muted/40 px-[12px] py-5 dark:border-border/70 sm:px-6 sm:py-6">
               <div className="flex min-w-0 flex-col gap-[12px] lg:flex-row lg:items-start lg:justify-between lg:gap-5">
                 <div className="flex min-w-0 flex-wrap gap-[12px] sm:gap-4">
-                  <div className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-2xl border border-white/70 bg-white/90 shadow-sm dark:border-white/10 dark:bg-white/10 sm:h-16 sm:w-16">
+                  <div className="flex h-[56px] w-[56px] shrink-0 items-center justify-center rounded-xl border border-white/70 bg-white/90 dark:border-white/10 dark:bg-white/10 sm:h-16 sm:w-16">
                     <TeamLogo teamId={getMatePartyDisplayTeamId(party)} size="md" />
                   </div>
                   <div className="min-w-0 flex-1 basis-full lg:basis-0">
                     <p className="text-13 font-semibold text-primary/80 dark:text-emerald-300 [overflow-wrap:anywhere]">
                       {headerTitle}
                     </p>
-                    <h1 className="mt-2 min-w-0 break-keep text-2xl font-black tracking-tight text-gray-900 dark:text-white [overflow-wrap:anywhere] sm:text-3xl">
+                    <h1 className="mt-2 min-w-0 break-keep text-2xl font-black tracking-tight text-foreground [overflow-wrap:anywhere] sm:text-3xl">
                       {heroHeading}
                     </h1>
-                    <p className="mt-3 min-w-0 max-w-2xl break-keep text-body leading-6 text-gray-600 dark:text-white [overflow-wrap:anywhere]">
+                    <p className="mt-3 min-w-0 max-w-2xl break-keep text-body leading-6 text-muted-foreground [overflow-wrap:anywhere]">
                       {headerDescription}
                     </p>
                     <div className="mt-4 flex min-w-0 flex-wrap gap-[8px] sm:gap-2">
@@ -259,12 +259,12 @@ export default function MateChatViewRuntime({
                 </div>
 
                 <div className={`${mateInsetPanelClass} min-w-0 w-full p-[12px] sm:min-w-[280px] sm:p-4 lg:max-w-[320px]`}>
-                  <div className="grid min-w-0 gap-3 text-body text-gray-600 dark:text-white">
+                  <div className="grid min-w-0 gap-3 text-body text-muted-foreground">
                     <div className="flex min-w-0 items-start gap-[8px] sm:gap-3">
                       <MateCalendarIcon className="mt-0.5 h-4 w-4 text-primary" />
                       <div className="min-w-0 flex-1">
                         <p className={mateMetaLabelClass}>일정</p>
-                        <p className="mt-1 font-semibold text-gray-900 dark:text-white [overflow-wrap:anywhere]">
+                        <p className="mt-1 font-semibold text-foreground [overflow-wrap:anywhere]">
                           {formatGameDate(party.gameDate)} {party.gameTime}
                         </p>
                       </div>
@@ -273,8 +273,8 @@ export default function MateChatViewRuntime({
                       <MateMapPinIcon className="mt-0.5 h-4 w-4 text-primary" />
                       <div className="min-w-0 flex-1">
                         <p className={mateMetaLabelClass}>경기장 / 좌석</p>
-                        <p className="mt-1 font-semibold text-gray-900 dark:text-white [overflow-wrap:anywhere]">{stadiumDisplayName}</p>
-                        <p className="text-body text-gray-500 dark:text-white [overflow-wrap:anywhere]">{party.section}</p>
+                        <p className="mt-1 font-semibold text-foreground [overflow-wrap:anywhere]">{stadiumDisplayName}</p>
+                        <p className="text-body text-muted-foreground [overflow-wrap:anywhere]">{party.section}</p>
                       </div>
                     </div>
                     <div className="flex min-w-0 items-start gap-[8px] sm:gap-3">
@@ -285,10 +285,10 @@ export default function MateChatViewRuntime({
                       )}
                       <div className="min-w-0 flex-1">
                         <p className={mateMetaLabelClass}>실시간 상태</p>
-                        <p className="mt-1 font-semibold text-gray-900 dark:text-white [overflow-wrap:anywhere]">
+                        <p className="mt-1 font-semibold text-foreground [overflow-wrap:anywhere]">
                           {isConnected ? '실시간 연결됨' : '재연결 중'}
                         </p>
-                        <p className="text-body text-gray-500 dark:text-white [overflow-wrap:anywhere]">
+                        <p className="text-body text-muted-foreground [overflow-wrap:anywhere]">
                           {isConnected ? '새 메시지가 바로 표시됩니다.' : '메시지는 계속 보낼 수 있고, 다시 연결되면 새 메시지가 표시됩니다.'}
                         </p>
                       </div>
@@ -310,7 +310,7 @@ export default function MateChatViewRuntime({
                         data-testid="mate-chat-view-manage"
                         variant="outline"
                         size="touch"
-                        className="w-full justify-center border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-border dark:text-white dark:hover:bg-input/50 sm:w-auto"
+                        className="w-full justify-center border-border text-foreground hover:bg-gray-50 dark:hover:bg-input/50 sm:w-auto"
                         onClick={onNavigateManage}
                       >
                         신청 관리

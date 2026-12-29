@@ -99,7 +99,7 @@ export default function WelcomeGuide({ logoSrc = baseballLogo }: WelcomeGuidePro
       aria-describedby={descriptionId}
       data-testid="home-onboarding-inline"
       data-variant="dismissible-banner"
-      className="mb-4 overflow-hidden rounded-2xl border border-border/80 bg-card shadow-sm"
+      className="mb-4 overflow-hidden rounded-xl border border-border/80 bg-card"
     >
       {/* The logo and the close button float so that the text moves below them when it has too little room beside them. */}
       <div className="flow-root border-b border-border/70 px-3 py-3 sm:px-4">

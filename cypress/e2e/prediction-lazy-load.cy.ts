@@ -28,7 +28,7 @@ describe('Prediction Lazy Load', () => {
     const today = '2026-02-03';
     const previousDate = '2026-02-02';
     const nextDate = '2026-02-06';
-    const emptyStateText = /오늘은 예정된 경기가 없습니다\.|예정된 경기 일정이 없습니다\./;
+    const emptyStateText = /(오늘은|선택한 날짜에) 경기가 없습니다/;
     const displayDatePattern = (date: string) => {
         const [year, month, day] = date.split('-').map((value) => Number(value));
         return new RegExp(`${year}년\\s*${month}월\\s*${day}일`);

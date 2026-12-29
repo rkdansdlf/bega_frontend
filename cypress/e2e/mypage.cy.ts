@@ -603,17 +603,17 @@ describe('My Page (User Profile)', () => {
                 cy.contains('button[role="tab"]', '전체')
                     .should('be.visible')
                     .and('have.attr', 'aria-selected', 'true');
-                cy.contains('아직 분석할 기록이 없어요').should('be.visible');
+                cy.contains('직관 기록이 없습니다').should('be.visible');
                 cy.contains('button', '직관 기록하기').should('be.visible');
 
                 cy.contains('button[role="tab"]', '홈').click();
                 cy.contains('button[role="tab"]', '홈').should('have.attr', 'aria-selected', 'true');
-                cy.contains('홈 직관 기록이 아직 없어요').should('be.visible');
-                cy.contains('해당 범위의 직관 기록을 남기면 이곳에 분석 데이터가 채워져요.').should('be.visible');
+                cy.contains('홈 직관 기록이 없습니다').should('be.visible');
+                cy.contains('button', '직관 기록하기').should('be.visible');
 
                 cy.contains('button[role="tab"]', '원정').click();
                 cy.contains('button[role="tab"]', '원정').should('have.attr', 'aria-selected', 'true');
-                cy.contains('원정 직관 기록이 아직 없어요').should('be.visible');
+                cy.contains('원정 직관 기록이 없습니다').should('be.visible');
                 cy.contains('button', '직관 기록하기').should('be.visible');
             });
             cy.get('[data-testid="mypage-toggle-stats"]').should('contain', '나의 기록');
@@ -1133,7 +1133,7 @@ describe('My Page (User Profile)', () => {
                 onBeforeLoad: (win) => bootstrapAuthenticatedWindow(win),
             });
             cy.get('section[data-screen-label="나의 기록"]', { timeout: 20000 }).should('be.visible');
-            cy.contains('아직 분석할 기록이 없어요').should('be.visible');
+            cy.contains('직관 기록이 없습니다').should('be.visible');
             cy.contains('button', '직관 기록하기').should('be.visible');
             cy.get('.mypage-season-stat-grid').should('not.exist');
             expectNoPageHorizontalOverflow();

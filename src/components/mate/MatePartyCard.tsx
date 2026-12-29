@@ -114,7 +114,7 @@ function FavoriteToggleButton({
       // 스캐너는 가상 요소를 측정하지 못해 32px로 읽으므로, 실제 히트 영역이 넓다는 뜻으로 compact를 명시한다.
       data-vqa-touch-target="compact"
       className={cn(
-        'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gray-200/90 bg-white text-gray-500 shadow-sm transition-colors before:absolute before:-inset-2 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 disabled:pointer-events-none disabled:opacity-60 dark:border-white/15 dark:bg-[#111111] dark:text-white dark:hover:bg-rose-950/35 dark:hover:text-rose-200',
+        'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gray-200/90 bg-white text-gray-500 transition-colors before:absolute before:-inset-2 hover:border-rose-200 hover:bg-rose-50 hover:text-rose-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300 disabled:pointer-events-none disabled:opacity-60 dark:border-white/15 dark:bg-[#111111] dark:text-white dark:hover:bg-rose-950/35 dark:hover:text-rose-200',
         mobileTouchTarget && 'h-[44px] w-[44px] md:h-8 md:w-8',
         favorited && 'border-rose-200 bg-rose-50 text-rose-500 dark:border-rose-400/30 dark:bg-rose-950/40 dark:text-rose-200',
         className,
@@ -154,8 +154,8 @@ function MatePartyCard({
     <div
       data-testid="mate-party-card"
       className={cn(
-        'status-badge-hover-scope group relative flex w-full cursor-pointer flex-col gap-[10px] break-keep rounded-18 border border-gray-200/90 bg-white p-[14px] text-left transition-[border-color,box-shadow] duration-150 ease-out',
-        'hover:border-primary hover:shadow-[0_12px_28px_rgba(15,23,42,0.08),0_0_0_3px_rgba(45,95,79,0.08)]',
+        'status-badge-hover-scope group relative flex w-full cursor-pointer flex-col gap-[10px] break-keep rounded-xl border border-gray-200/90 bg-white p-[14px] text-left transition-colors duration-150 ease-out',
+        'hover:border-primary',
         'dark:border-white/15 dark:bg-card dark:hover:border-primary',
         className,
       )}
@@ -185,7 +185,7 @@ function MatePartyCard({
             <span className="mate-party-card__date-divider h-[3px] w-[3px] shrink-0 rounded-full bg-slate-300 dark:bg-slate-600" />
           </div>
           <StatusBadge {...statusMeta} size="xs" className="mate-party-card__status col-start-2 row-start-1 shrink-0 sm:order-3" />
-          <span className="mate-party-card__date-time col-span-2 row-start-2 min-w-0 break-words text-13 font-bold text-gray-900 dark:text-white sm:order-2 sm:min-w-0 sm:flex-1 sm:truncate sm:whitespace-nowrap">
+          <span className="mate-party-card__date-time col-span-2 row-start-2 min-w-0 break-words text-13 font-bold text-foreground sm:order-2 sm:min-w-0 sm:flex-1 sm:truncate sm:whitespace-nowrap">
             {compactDate}({dow}) {party.gameTime}
           </span>
         </div>
@@ -198,7 +198,7 @@ function MatePartyCard({
             <TeamLogo teamId={party.homeTeam} size={32} className="shrink-0" />
           </div>
           <div className="mate-party-card__venue-details ml-0 w-full min-w-0 sm:ml-1 sm:flex-1">
-            <p className="flex items-center gap-1 text-13 font-bold text-gray-900 dark:text-white">
+            <p className="flex items-center gap-1 text-13 font-bold text-foreground">
               {party.ticketVerified ? (
                 <MateShieldIcon className="mate-party-card__ticket-verified-mark h-3.5 w-3.5 shrink-0 text-primary" />
               ) : null}
@@ -225,7 +225,7 @@ function MatePartyCard({
                   className="h-full w-full"
                 />
               </span>
-              <span className="mate-party-card__host-name min-w-0 flex-1 break-words text-13 font-bold text-gray-900 [overflow-wrap:anywhere] dark:text-white sm:truncate">
+              <span className="mate-party-card__host-name min-w-0 flex-1 break-words text-13 font-bold text-foreground [overflow-wrap:anywhere] sm:truncate">
                 {party.hostName}
               </span>
             </div>
@@ -302,7 +302,7 @@ const buildPartyAriaLabel = (party: Party, statusMeta: StatusBadgeMeta) =>
   `${getZoneName(party.stadium, party.section)} ${formatStadiumDisplayName(party.stadium)} ${formatGameDate(party.gameDate)} ${statusMeta.accessibleLabel} 파티 상세 보기`;
 
 const rowSurfaceClass =
-  'status-badge-hover-scope group w-full cursor-pointer rounded-14 border border-gray-200/80 bg-white text-left transition-shadow duration-150 hover:shadow-[0_4px_14px_rgba(15,23,42,0.07)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 dark:border-white/15 dark:bg-card';
+  'status-badge-hover-scope group w-full cursor-pointer rounded-xl border border-gray-200/80 bg-white text-left hover:border-primary transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/70 dark:border-white/15 dark:bg-card';
 
 // List (row) view — table-density horizontal layout. Desktop-oriented.
 function PartyRowBase({
@@ -330,7 +330,7 @@ function PartyRowBase({
         data-testid="mate-party-row"
         aria-label={buildPartyAriaLabel(party, statusMeta)}
         onClick={() => onClick(party)}
-        className={cn(rowSurfaceClass, 'grid grid-cols-[68px_minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,0.9fr)_auto] items-center gap-3 p-3 pr-12')}
+        className={cn(rowSurfaceClass, 'rounded-none border-0 bg-transparent hover:bg-muted/70 focus-visible:ring-inset dark:bg-transparent grid grid-cols-[68px_minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,0.9fr)_auto] items-center gap-3 p-3 pr-12')}
       >
         <div className="min-w-0">
           <div className="text-caption font-black tracking-tight text-primary dark:text-primary-light">{dDayLabel || compactDate}</div>
@@ -341,7 +341,7 @@ function PartyRowBase({
           <span className="shrink-0 text-10 font-extrabold text-slate-500 dark:text-white">VS</span>
           <TeamLogo teamId={party.homeTeam} size={24} className="shrink-0" />
           <div className="ml-1 min-w-0">
-            <div className="flex items-center gap-1 truncate text-13 font-bold text-gray-900 dark:text-white">
+            <div className="flex items-center gap-1 truncate text-13 font-bold text-foreground">
               {party.ticketVerified ? <MateShieldIcon className="h-3 w-3 shrink-0 text-primary" /> : null}
               <span className="truncate">{stadiumDisplayName}</span>
             </div>
@@ -404,7 +404,7 @@ function PartyCompactBase({
         <TeamLogo teamId={party.awayTeam} size={24} className="shrink-0" />
         <span className="shrink-0 text-10 font-extrabold text-slate-500 dark:text-white">VS</span>
         <TeamLogo teamId={party.homeTeam} size={24} className="shrink-0" />
-        <span className="min-w-0 flex-1 truncate text-12 font-bold text-gray-900 dark:text-white">{stadiumDisplayName}</span>
+        <span className="min-w-0 flex-1 truncate text-12 font-bold text-foreground">{stadiumDisplayName}</span>
         <StatusBadge {...statusMeta} size="xs" />
         <span className="shrink-0 text-12 font-extrabold text-primary [font-variant-numeric:tabular-nums] dark:text-primary-light">
           {party.currentParticipants}/{party.maxParticipants}

@@ -26,6 +26,7 @@ export default {
       fontFamily: {
         sans: ['"Pretendard Variable"', 'Pretendard', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
         native: ['system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+        scoreboard: ['ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
         retro: ['"Press Start 2P"', 'monospace'],
       },
       // Font-size tokens — plain strings = font-size ONLY (no paired line-height),
@@ -34,6 +35,7 @@ export default {
       fontSize: {
         body: 'var(--font-body-size)',        // 16px
         caption: 'var(--font-caption-size)',  // 14px
+        // Legacy pixel steps. Use the heading, body and caption roles in DESIGN.md.
         '8': '8px', '9': '9px', '10': '10px', '10.5': '0.65625rem', '11': '11px', '12': '12px',
         '13': '13px', '15': '15px', '17': '17px', '18': '18px', '19': '19px',
         '20': '20px', '22': '22px', '24': '24px', '30': '30px', '32': '32px', '38': '38px',
@@ -42,6 +44,7 @@ export default {
       // Radius tokens for sizes without an exact Tailwind default (8/12/16/24
       // reuse rounded-lg/xl/2xl/3xl). Replaces arbitrary `rounded-[NNpx]`.
       borderRadius: {
+        // Legacy compatibility. Migrate controls to rounded-lg, panels to rounded-xl, and chips to rounded-full.
         '7': '7px', '9': '9px', '10': '10px', '11': '11px', '13': '13px',
         '14': '14px', '18': '18px', '20': '20px', '22': '22px', '26': '26px',
         '28': '28px', '30': '30px', '32': '32px', '40': '40px', '56': '56px',

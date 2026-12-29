@@ -1537,7 +1537,7 @@
 .landing-vignette-card {
   margin: 0;
   border: 1px solid #e5e7eb;
-  border-radius: 20px;
+  border-radius: var(--radius-base);
   background: #fff;
   box-shadow: 0 1px 2px rgb(0 0 0 / 4%);
   color: #0f1419;
@@ -1815,7 +1815,7 @@
 
 .landing-prediction-track i {
   width: 12%;
-  background: linear-gradient(90deg, #2d5f4f, #3d7e6d);
+  background: rgb(var(--brand-primary-panel));
   transition: width 1.2s ease-out 180ms;
 }
 
@@ -2372,7 +2372,7 @@
   min-width: 0;
   overflow: hidden;
   padding: 36px 36px 40px;
-  border-radius: 28px;
+  border-radius: var(--radius-base);
   color: #fff;
 }
 
@@ -2381,14 +2381,7 @@
 }
 
 .landing-offseason-insight {
-  background: linear-gradient(135deg, #1a3c34 0%, #2d5f4f 100%);
-}
-
-.landing-offseason-card-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(420px 200px at 80% 0%, rgb(99 179 155 / 25%), transparent);
-  pointer-events: none;
+  background: hsl(var(--primary));
 }
 
 .landing-offseason-card .landing-offseason-card-label,
@@ -2507,7 +2500,7 @@
 .landing-start-grid article {
   padding: 30px 30px 34px;
   border: 1px solid #eff3f4;
-  border-radius: 20px;
+  border-radius: var(--radius-base);
   background: #f9fafb;
 }
 
@@ -2547,16 +2540,9 @@
   position: relative;
   overflow: hidden;
   padding: clamp(80px, 11vw, 140px) 24px;
-  background: linear-gradient(135deg, #1a3c34 0%, #2d5f4f 100%);
+  background: hsl(var(--primary));
   color: #fff;
   text-align: center;
-}
-
-.landing-closing-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(640px 320px at 50% 0%, rgb(99 179 155 / 22%), transparent);
-  pointer-events: none;
 }
 
 .landing-closing-inner {

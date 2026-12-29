@@ -70,7 +70,7 @@ export function LiveRelayTimeline({
 
   return (
     <section data-testid="prediction-live-relay-timeline">
-      <div className="mb-3 flex items-center gap-2 text-base font-bold text-gray-900 dark:text-white">
+      <div className="mb-3 flex items-center gap-2 text-base font-bold text-foreground">
         <PredictionZapIcon className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400" />
         문자중계
         {displayEvents.length > 0 ? (
@@ -117,7 +117,7 @@ export function LiveRelayTimeline({
               return (
                 <div key={`${event.relayId ?? 'relay'}-${index}`} className="relative">
                   <span className="absolute left-3 top-4 z-10 h-2.5 w-2.5 -translate-x-1/2 rounded-full border border-rose-500 bg-white dark:bg-background" />
-                  <div className="ml-6 rounded-lg border border-gray-100 bg-white px-3 py-2.5 shadow-sm dark:border-border dark:bg-secondary/40">
+                  <div className="ml-6 rounded-lg bg-muted px-3 py-2.5">
                     <div className="flex flex-wrap items-center gap-2 text-caption font-bold text-gray-500 dark:text-white">
                       <span className="rounded bg-gray-100 px-2 py-0.5 text-gray-700 dark:bg-border/60 dark:text-white">
                         {formatInningLabel(event)}
@@ -125,7 +125,7 @@ export function LiveRelayTimeline({
                       {resultLabel ? <span>{resultLabel}</span> : null}
                       {updatedAt ? <span className="ml-auto font-mono">{updatedAt}</span> : null}
                     </div>
-                    <p className="mt-2 text-body font-semibold leading-relaxed text-gray-900 dark:text-white">
+                    <p className="mt-2 text-body font-semibold leading-relaxed text-foreground">
                       {event.playDescription || '문자중계 내용이 비어 있습니다.'}
                     </p>
                     {metaItems.length > 0 ? (

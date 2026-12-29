@@ -8,7 +8,6 @@ export default function LandingClosing() {
       data-fixed-theme
       data-testid="landing-closing"
     >
-      <div className="landing-closing-glow" aria-hidden="true" />
       <div className="landing-closing-inner" data-reveal="0">
         <img
           className="landing-closing-mascot"

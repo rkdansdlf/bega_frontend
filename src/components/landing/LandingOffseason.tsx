@@ -37,7 +37,6 @@ export default function LandingOffseason() {
             data-fixed-theme
             data-reveal="0"
           >
-            <div className="landing-offseason-card-glow" aria-hidden="true" />
             <div className="landing-offseason-card-content">
               <p className="landing-offseason-card-label">{insight.label}</p>
               <h3>{insight.title}</h3>

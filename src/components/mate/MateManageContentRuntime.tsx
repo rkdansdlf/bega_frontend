@@ -202,7 +202,7 @@ export default function MateManageContentRuntime({
             <p className={mateMetaLabelClass}>
               우선 작업
             </p>
-            <h3 className="mt-2 text-lg font-black text-gray-900 dark:text-white">지금 먼저 할 일</h3>
+            <h3 className="mt-2 text-lg font-black text-foreground">지금 먼저 할 일</h3>
             <p className="mt-2 text-body leading-6 text-gray-600 dark:text-white">
               {applicationCounts.pending > 0
                 ? `응답을 기다리는 신청이 ${applicationCounts.pending}건 있습니다. 승인 여부를 정해주세요.`
@@ -243,7 +243,7 @@ export default function MateManageContentRuntime({
             </div>
 
             <div className={`${mateInsetPanelClass} mt-4 p-4`}>
-              <p className="text-body font-semibold text-gray-900 dark:text-white">승인 전 확인하세요</p>
+              <p className="text-body font-semibold text-foreground">승인 전 확인하세요</p>
               <ul className="mt-3 space-y-2 text-body text-gray-600 dark:text-white">
                 <li className="flex gap-2">
                   <span className="mt-2 h-1.5 w-1.5 rounded-full bg-primary" />
@@ -267,7 +267,7 @@ export default function MateManageContentRuntime({
             <p className={mateMetaLabelClass}>
               보조 관리
             </p>
-            <h3 className="mt-2 text-lg font-black text-gray-900 dark:text-white">파티 수정·삭제</h3>
+            <h3 className="mt-2 text-lg font-black text-foreground">파티 수정·삭제</h3>
             <p className="mt-2 text-body leading-6 text-gray-600 dark:text-white">
               파티 정보를 고치거나 파티를 삭제할 수 있습니다.
             </p>
@@ -309,7 +309,7 @@ export default function MateManageContentRuntime({
               <p className={mateMetaLabelClass}>
                 관리 요약
               </p>
-              <p className="mt-1 text-body font-semibold text-gray-900 dark:text-white">
+              <p className="mt-1 text-body font-semibold text-foreground">
                 {applicationCounts.pending > 0
                   ? `응답 필요 ${applicationCounts.pending}건`
                   : `다음 단계: ${nextStepSummary}`}

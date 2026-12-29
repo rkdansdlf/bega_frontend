@@ -75,7 +75,7 @@ export default function MateCreateConfirmDialog({
                   {TEAMS.find((team) => team.id === formData.awayTeam)?.name}
                 </span>
               </div>
-              <span className="text-center text-gray-500 dark:text-gray-400 text-body font-bold">VS</span>
+              <span className="text-center text-muted-foreground text-body font-bold">VS</span>
               <div className="flex min-w-0 items-center justify-center gap-2">
                 <span className="min-w-0 text-body font-bold text-foreground">
                   {TEAMS.find((team) => team.id === formData.homeTeam)?.name}

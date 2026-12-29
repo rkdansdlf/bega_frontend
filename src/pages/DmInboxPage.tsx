@@ -10,7 +10,7 @@ const DmInboxFallback = () => (
     <div className="mx-auto max-w-2xl space-y-4">
       <div className="h-7 w-32 rounded bg-gray-200 dark:bg-secondary" />
       {[0, 1, 2].map((i) => (
-        <div key={i} className="flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm dark:border-border dark:bg-card">
+        <div key={i} className="flex items-center gap-3 rounded-xl border border-gray-100 bg-white p-4 dark:border-border dark:bg-card">
           <div className="h-12 w-12 flex-shrink-0 rounded-full bg-gray-200 dark:bg-secondary" />
           <div className="min-w-0 flex-1 space-y-2">
             <div className="h-4 w-24 max-w-full rounded bg-gray-200 dark:bg-secondary" />

@@ -250,7 +250,7 @@ function SummaryCard({
   accentClassName: string;
 }) {
   return (
-    <div className={`rounded-2xl border p-5 ${accentClassName}`}>
+    <div className={`rounded-xl border p-5 ${accentClassName}`}>
       <p className={adminFieldLabelClassName}>{label}</p>
       <p className="mt-2 text-2xl font-black text-slate-50">{value}</p>
     </div>
@@ -372,7 +372,7 @@ function MismatchDateSuggestionCard({
       data-testid={`admin-game-status-suggestion-${recommendation.gameDate}`}
       onClick={() => onSelect(recommendation.gameDate)}
       className={cn(
-        'min-w-[180px] rounded-2xl border px-4 py-3 text-left transition-colors',
+        'min-w-[180px] rounded-xl border px-4 py-3 text-left transition-colors',
         active
           ? 'border-amber-400/50 bg-amber-500/15 text-amber-100'
           : 'border-slate-800 bg-slate-900/70 text-slate-100 hover:border-slate-700 hover:bg-slate-900',
@@ -442,7 +442,7 @@ function CleanupArtifactPaths({
   }
 
   return (
-    <div className="space-y-2 rounded-2xl border border-slate-800 bg-slate-950/60 px-3 py-3">
+    <div className="space-y-2 rounded-xl bg-muted px-3 py-3">
       <p className={adminFieldLabelClassName}>자동 산출물</p>
       {artifacts.summaryJson && (
         <div className="space-y-1">
@@ -552,7 +552,7 @@ function CleanupClosureStatus({
   }
 
   return (
-    <div className="space-y-2 rounded-2xl border border-slate-800 bg-slate-950/60 px-3 py-3">
+    <div className="space-y-2 rounded-xl bg-muted px-3 py-3">
       <div className="flex flex-wrap items-center gap-2">
         <p className={adminFieldLabelClassName}>최신 closure</p>
         <AdminStatusBadge
@@ -1114,7 +1114,7 @@ export function AdminGameStatusRepairPanel({
 
   return (
     <div data-testid="admin-game-status-panel" className="min-w-0 space-y-6 overflow-hidden pb-[calc(var(--mobile-chrome-height)+var(--mobile-chrome-bottom-offset)+env(safe-area-inset-bottom)+128px)] lg:pb-0 [overflow-wrap:anywhere]">
-      <section className="rounded-3xl border border-slate-800 bg-slate-950/70 p-3 shadow-2xl sm:p-6">
+      <section className="rounded-xl border border-border bg-card p-3 sm:p-6">
         <div className="flex flex-col gap-6 xl:flex-row xl:items-end xl:justify-between">
           <div className="min-w-0 space-y-3">
             <div className="inline-flex max-w-full min-w-0 flex-wrap items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1 text-caption font-semibold text-emerald-300 [overflow-wrap:anywhere]">
@@ -1246,26 +1246,26 @@ export function AdminGameStatusRepairPanel({
         </div>
 
         {lastActionMessage && (
-          <div className="mt-5 rounded-2xl border border-emerald-500/25 bg-emerald-500/10 px-4 py-3 text-caption text-emerald-200">
+          <div className="mt-5 rounded-xl border border-emerald-500/25 bg-emerald-500/10 px-4 py-3 text-caption text-emerald-200">
             {lastActionMessage}
           </div>
         )}
 
         {panelError && (
-          <div className="mt-5 flex items-start gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-caption text-rose-200">
+          <div className="mt-5 flex items-start gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-caption text-rose-200">
             <AdminAlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{panelError}</span>
           </div>
         )}
 
         {cleanupTrackersError && (
-          <div data-testid="admin-game-status-trackers-error" className="mt-5 flex items-start gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-caption text-rose-200">
+          <div data-testid="admin-game-status-trackers-error" className="mt-5 flex items-start gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-caption text-rose-200">
             <AdminAlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
             <span>정제 티켓 추적 이력: {cleanupTrackersError}</span>
           </div>
         )}
 
-        <div className="mt-5 rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+        <div className="mt-5 rounded-xl bg-muted p-4">
           <div className="flex items-center gap-2 text-slate-100">
             <AdminShieldAlertIcon className="h-4 w-4 text-amber-300" />
             <h3 className="text-15 font-semibold">운영 메모</h3>
@@ -1293,7 +1293,7 @@ export function AdminGameStatusRepairPanel({
         </div>
 
         {(nonCanonicalList.length > 0 || cleanupSavedAt || cleanupTicketUrl || cleanupAssignee || cleanupNote) && (
-          <div className="mt-5 rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+          <div className="mt-5 rounded-xl bg-muted p-4">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <h3 className="text-15 font-semibold text-slate-100">정제 티켓 추적</h3>
@@ -1445,7 +1445,7 @@ export function AdminGameStatusRepairPanel({
             {cleanupTrackerMessage && (
               <div
                 data-testid="admin-game-status-ticket-message"
-                className="mt-4 rounded-2xl border border-sky-500/20 bg-sky-500/10 px-4 py-3 text-caption text-sky-200"
+                className="mt-4 rounded-xl border border-sky-500/20 bg-sky-500/10 px-4 py-3 text-caption text-sky-200"
               >
                 {cleanupTrackerMessage}
               </div>
@@ -1454,7 +1454,7 @@ export function AdminGameStatusRepairPanel({
         )}
       </section>
 
-      <section className="rounded-3xl border border-slate-800 bg-slate-950/70 p-4 shadow-2xl sm:p-6">
+      <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
           <div>
             <h3 className="text-lg font-bold text-white">최근 이슈 날짜 추천</h3>
@@ -1477,18 +1477,18 @@ export function AdminGameStatusRepairPanel({
         </div>
 
         {suggestionsError && (
-          <div className="mt-5 flex items-start gap-3 rounded-2xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-caption text-rose-200">
+          <div className="mt-5 flex items-start gap-3 rounded-xl border border-rose-500/30 bg-rose-500/10 px-4 py-3 text-caption text-rose-200">
             <AdminAlertTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{suggestionsError}</span>
           </div>
         )}
 
         {loadingSuggestions ? (
-          <div className="mt-5 rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-10 text-center text-caption text-slate-400">
+          <div className="mt-5 rounded-xl bg-muted px-4 py-10 text-center text-caption text-slate-400">
             최근 이슈 날짜를 확인 중입니다.
           </div>
         ) : suggestionsError && recentRecommendations.length === 0 ? null : recentRecommendations.length === 0 ? (
-          <div className="mt-5 rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-10 text-center text-caption text-slate-400">
+          <div className="mt-5 rounded-xl bg-muted px-4 py-10 text-center text-caption text-slate-400">
             최근 14일 범위에서 추천할 이상 날짜가 없습니다.
           </div>
         ) : (
@@ -1510,7 +1510,7 @@ export function AdminGameStatusRepairPanel({
       </section>
 
       {savedCleanupTrackers.length > 0 && (
-        <section className="rounded-3xl border border-slate-800 bg-slate-950/70 p-4 shadow-2xl sm:p-6">
+        <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
             <div>
               <h3 className="text-lg font-bold text-white">저장된 정제 이력</h3>
@@ -1538,7 +1538,7 @@ export function AdminGameStatusRepairPanel({
                   key={key}
                   data-testid={`admin-game-status-history-${trackerTestId}`}
                   className={cn(
-                    'rounded-2xl border px-4 py-4',
+                    'rounded-xl border px-4 py-4',
                     isCurrentRange
                       ? 'border-amber-500/30 bg-amber-500/10'
                       : 'border-slate-800 bg-slate-900/60',
@@ -1637,7 +1637,7 @@ export function AdminGameStatusRepairPanel({
         />
       </section>
 
-      <section className="rounded-3xl border border-slate-800 bg-slate-950/70 p-4 shadow-2xl sm:p-6">
+      <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-lg font-bold text-white">진단 결과</h3>
@@ -1653,11 +1653,11 @@ export function AdminGameStatusRepairPanel({
         </div>
 
         {!mismatchResult ? (
-          <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-10 text-center text-caption text-slate-400">
+          <div className="mt-6 rounded-xl bg-muted px-4 py-10 text-center text-caption text-slate-400">
             날짜 범위를 선택한 뒤 진단을 실행하세요.
           </div>
         ) : mismatchList.length === 0 && nonCanonicalList.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-10 text-center text-caption text-slate-400">
+          <div className="mt-6 rounded-xl bg-muted px-4 py-10 text-center text-caption text-slate-400">
             선택한 날짜 범위에서 경기 상태 불일치나 비정상 팀 코드 경기가 없습니다.
           </div>
         ) : (
@@ -1675,7 +1675,7 @@ export function AdminGameStatusRepairPanel({
                     {mismatchList.length}건
                   </AdminBadge>
                 </div>
-                <div className="max-h-[60dvh] overflow-auto overscroll-contain rounded-2xl border border-slate-800">
+                <div className="max-h-[60dvh] overflow-auto overscroll-contain rounded-xl border border-slate-800">
                   <Table className="min-w-[860px]">
                     <TableHeader className="bg-slate-900/90">
                       <TableRow className="border-slate-800/80">
@@ -1719,7 +1719,7 @@ export function AdminGameStatusRepairPanel({
                 </div>
               </div>
             ) : (
-              <div className="rounded-2xl border border-slate-800 bg-slate-900/60 px-4 py-4 text-caption text-slate-400">
+              <div className="rounded-xl bg-muted px-4 py-4 text-caption text-slate-400">
                 상태 mismatch는 없고 비정상 팀 코드 row만 존재합니다.
               </div>
             )}
@@ -1737,7 +1737,7 @@ export function AdminGameStatusRepairPanel({
                     {nonCanonicalList.length}건
                   </AdminBadge>
                 </div>
-                <div className="max-h-[60dvh] overflow-auto overscroll-contain rounded-2xl border border-slate-800">
+                <div className="max-h-[60dvh] overflow-auto overscroll-contain rounded-xl border border-slate-800">
                   <Table className="min-w-[860px]">
                     <TableHeader className="bg-slate-900/90">
                       <TableRow className="border-slate-800/80">
@@ -1764,7 +1764,7 @@ export function AdminGameStatusRepairPanel({
       </section>
 
       {repairResult && repairResult.repairedGames.length > 0 && (
-        <section className="rounded-3xl border border-slate-800 bg-slate-950/70 p-4 shadow-2xl sm:p-6">
+        <section className="rounded-xl border border-border bg-card p-4 sm:p-6">
           <div className="flex items-center justify-between gap-3">
             <div>
               <h3 className="text-lg font-bold text-white">복구 반영 목록</h3>
@@ -1777,7 +1777,7 @@ export function AdminGameStatusRepairPanel({
             </AdminBadge>
           </div>
 
-          <div className="mt-6 max-h-[60dvh] overflow-auto overscroll-contain rounded-2xl border border-slate-800">
+          <div className="mt-6 max-h-[60dvh] overflow-auto overscroll-contain rounded-xl border border-slate-800">
             <Table className="min-w-[860px]">
               <TableHeader className="bg-slate-900/90">
                 <TableRow className="border-slate-800/80">

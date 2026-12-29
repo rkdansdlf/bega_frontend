@@ -5,7 +5,7 @@ import BadgeShowcase from './BadgeShowcase';
 import {
   MyPageCrownIcon,
   MyPageMapPinIcon,
-  MyPageSparklesIcon,
+  MyPageCheckCircleIcon,
   MyPageTicketIcon,
 } from './MyPageFlowIcons';
 
@@ -87,7 +87,7 @@ export default function BadgesSection({
             <small className="text-sm text-foreground">%</small>
           </div>
           <div className="mypage-season-stat-sub">
-            <MyPageSparklesIcon className="mr-1 inline h-3.5 w-3.5" />
+            <MyPageCheckCircleIcon className="mr-1 inline h-3.5 w-3.5" />
             승리요정 기준 10경기 이상 60%
           </div>
         </div>

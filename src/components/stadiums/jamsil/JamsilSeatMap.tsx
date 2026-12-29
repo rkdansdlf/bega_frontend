@@ -24,6 +24,7 @@ import { SeatMapAttribution } from '../../stadiumSeatMap/SeatMapAttribution';
 import { SeatMapBottomSheet } from '../../stadiumSeatMap/SeatMapBottomSheet';
 import { SeatMapDetailPanel } from '../../stadiumSeatMap/SeatMapDetailPanel';
 import { SeatMapFilterBar } from '../../stadiumSeatMap/SeatMapFilterBar';
+import { SEAT_MAP_BRAND_ACCENT } from '../../stadiumSeatMap/seatMapTheme';
 import { SeatMapLegend } from '../../stadiumSeatMap/SeatMapLegend';
 import { SeatMapSectionFinder } from '../../stadiumSeatMap/SeatMapSectionFinder';
 import { SeatMapTemplateShell } from '../../stadiumSeatMap/SeatMapTemplateShell';
@@ -312,7 +313,7 @@ export default function JamsilSeatMap({ stateOverride }: JamsilSeatMapProps = {}
     : selected;
   const hoveredSection = isDoosanGuideActive ? null : activeHoveredSection;
   const hoveredCategory = hoveredSection ? JAMSIL_CATEGORIES[hoveredSection.category] : null;
-  const hoveredAccent = hoveredCategory ? (mode === 'dark' ? hoveredCategory.dark : hoveredCategory.light) : '#1F5C4A';
+  const hoveredAccent = hoveredCategory ? (mode === 'dark' ? hoveredCategory.dark : hoveredCategory.light) : SEAT_MAP_BRAND_ACCENT;
   const doosanReference = JAMSIL_OFFICIAL_REFERENCES.find((reference) => reference.id === 'DOOSAN');
 
   const renderMapSvg = (enableAutoCenter = true, allowFullscreen = true) => (
@@ -367,7 +368,7 @@ export default function JamsilSeatMap({ stateOverride }: JamsilSeatMapProps = {}
       selectedId={filterId}
       onChange={setFilterId}
       mode={mode}
-      accentColor="#1F5C4A"
+      accentColor={SEAT_MAP_BRAND_ACCENT}
       testIdPrefix="jamsil"
     />
   );
@@ -440,7 +441,7 @@ export default function JamsilSeatMap({ stateOverride }: JamsilSeatMapProps = {}
       onHoverChange={setHover}
       mode={mode}
       testIdPrefix="jamsil"
-      accentColor="#1F5C4A"
+      accentColor={SEAT_MAP_BRAND_ACCENT}
       stadiumShortLabel="잠실"
       autoFocusInput={sectionFinderAutoFocus}
       reserveMobileDockSpace
@@ -453,7 +454,7 @@ export default function JamsilSeatMap({ stateOverride }: JamsilSeatMapProps = {}
         mode={mode}
         title="서울잠실야구장"
         subtitle={isDoosanGuideActive ? '두산 공식 구장 안내' : '잠실 블록 단위 안내도'}
-        titleAccentColor="#1F5C4A"
+        titleAccentColor={SEAT_MAP_BRAND_ACCENT}
         isMobile={isMobile}
         isAuxiliaryGuideActive={isDoosanGuideActive}
         filterBar={filterBar}

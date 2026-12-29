@@ -81,7 +81,7 @@ export default function PredictionVotePanel({
 
   return (
     <section
-      className={`${PREDICTION_SURFACE_CARD_CLASS} mt-4 rounded-2xl p-3 sm:p-4`}
+      className={`${PREDICTION_SURFACE_CARD_CLASS} mt-4 rounded-xl p-3 sm:p-4`}
       data-testid="prediction-vote-panel"
       aria-labelledby={votePanelTitleId}
       aria-describedby={`${votePanelHelperId} ${votePanelParticipantsId}`}
@@ -141,7 +141,7 @@ export default function PredictionVotePanel({
                   aria-label={`${teamName} 승리 예측 불가`}
                   data-testid={team === 'away' ? 'vote-disabled-away-btn' : 'vote-disabled-home-btn'}
                   variant="outline"
-                  className="h-auto min-h-[104px] w-full items-center justify-between gap-3 whitespace-normal rounded-2xl border border-slate-200 bg-slate-100 px-4 py-3.5 text-left text-slate-500 dark:border-slate-700 dark:bg-slate-950/70 dark:text-white"
+                  className="h-auto min-h-[104px] w-full items-center justify-between gap-3 whitespace-normal rounded-xl border border-slate-200 bg-slate-100 px-4 py-3.5 text-left text-slate-500 dark:border-slate-700 dark:bg-slate-950/70 dark:text-white"
                 >
                   <span className="flex min-w-0 flex-1 items-center gap-3">
                     <TeamLogo team={teamCode} size={36} className="h-9 w-9 shrink-0" />
@@ -167,9 +167,9 @@ export default function PredictionVotePanel({
                   title={voteButtonTitle}
                   data-testid={team === 'away' ? 'prediction-vote-away-btn' : 'vote-home-btn'}
                   className={[
-                    'h-auto min-h-[104px] w-full items-center justify-between gap-3 whitespace-normal rounded-2xl border bg-white/95 px-4 py-3.5 text-left shadow-sm transition-[background-color,border-color,box-shadow,transform]',
+                    'h-auto min-h-[104px] w-full items-center justify-between gap-3 whitespace-normal rounded-xl border bg-white/95 px-4 py-3.5 text-left transition-[background-color,border-color,transform]',
                     'duration-200 ease-out motion-reduce:transition-none',
-                    isSelected ? 'scale-[1.01] text-white shadow-md motion-reduce:scale-100' : 'hover:bg-slate-50',
+                    isSelected ? 'scale-[1.01] text-white motion-reduce:scale-100' : 'hover:bg-slate-50',
                     'active:scale-[0.99] dark:bg-slate-950/70 dark:hover:bg-slate-900/80',
                     'disabled:cursor-not-allowed disabled:active:scale-100 disabled:opacity-80',
                   ].join(' ')}

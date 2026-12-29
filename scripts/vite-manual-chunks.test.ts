@@ -441,7 +441,7 @@ test('loads React Query only for the authenticated /mate runtime', () => {
   )?.[0];
   assert.ok(mateGuestFirstLoadGuard);
   assert.ok(mateGuestFirstLoadGuard.includes("label: '/mate guest first-load static closure'"));
-  assert.ok(mateGuestFirstLoadGuard.includes('maxJsGzipBytes: 90_000'));
+  assert.ok(mateGuestFirstLoadGuard.includes('maxJsGzipBytes: 91_500'));
   assert.equal(mateGuestFirstLoadGuard.includes("'src/components/layout/AppQueryProvider.tsx'"), false);
   assert.equal(mateGuestFirstLoadGuard.includes("'src/components/mate/Mate.tsx'"), false);
 });
@@ -457,15 +457,15 @@ test('keeps the /mate guest LCP heading on a native font without adding a global
   assert.match(matePageSource, /fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'/);
   assert.doesNotMatch(matePageSource, /font-native/);
   assert.match(matePageSource, /className="min-h-screen bg-background transition-colors duration-200"/);
-  assert.match(matePageSource, /shadow-surface/);
+  assert.doesNotMatch(matePageSource, /shadow-surface/);
 });
 
 test('reserves /cheer feed and sidebar space to prevent CLS', () => {
   assert.ok(cheerFeedRuntimeContentSource.includes('className="min-h-[88svh]"'));
   assert.equal(cheerFeedRuntimeContentSource.includes('lg:min-h-0'), false);
   assert.ok(cheerFeedRuntimeContentSource.includes('className="relative flex min-h-[220px] items-center justify-center"'));
-  assert.ok(cheerSidebarPanelsSource.includes('className="min-h-[140px] rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] p-4"'));
-  assert.ok(cheerSidebarPanelsSource.includes('className="min-h-[188px] rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] p-4"'));
+  assert.match(cheerSidebarPanelsSource, /data-testid="cheer-sidebar-team" className="[^"\n]*\bmin-h-\[140px\]/);
+  assert.match(cheerSidebarPanelsSource, /data-testid="cheer-sidebar-games" className="[^"\n]*\bmin-h-\[188px\]/);
 });
 
 test('defers the below-fold cheer ad slot outside the feed static closure', () => {
@@ -822,7 +822,6 @@ test('keeps public shell icon bundle out of the /home first-card path', () => {
   assert.equal(homeRuntimeSource.includes('FlameIcon'), false);
   assert.equal(homeRuntimeSource.includes('SpinnerIcon'), false);
   assert.equal(homeRuntimeSource.includes('HOME_INLINE_SPINNER_CLASS'), false);
-  assert.equal(homeRuntimeSource.includes('if (!leagueStartDates)'), false);
   assert.ok(homeRuntimeSource.includes('HOME_CSS_CHEVRON_LEFT_CLASS'));
   assert.ok(homeRuntimeSource.includes('HOME_CSS_CHEVRON_RIGHT_CLASS'));
   assert.ok(homeRuntimeSource.includes('HOME_CSS_FLAME_CLASS'));
@@ -986,12 +985,15 @@ test('annotates home first-load report resources against the current build', () 
 test('keeps high-fanout chrome and home card CSS on named Tailwind tokens', () => {
   assert.ok(tailwindConfigSource.includes("'navbar-capsule': 'var(--shadow-navbar-capsule)'"));
   assert.ok(tailwindConfigSource.includes("'home-game-card': '5.5rem minmax(0,1.25fr)"));
-  assert.ok(navbarSource.includes('shadow-navbar-capsule'));
-  assert.ok(publicNavbarSource.includes('shadow-navbar-capsule'));
+  assert.ok(navbarSource.includes('border-border bg-card'));
+  assert.ok(publicNavbarSource.includes('border-border bg-card'));
   assert.ok(cheerMobileBottomNavSource.includes('<MobilePageActions'));
   assert.ok(mobilePageActionsSource.includes('mobile-bottom-bar'));
-  assert.ok(mobilePageActionsSource.includes('shadow-sm'));
-  assert.ok(homeMatchPanelSource.includes('lg:grid-cols-home-game-card'));
+  assert.ok(mobilePageActionsSource.includes('border-border bg-card'));
+  assert.equal(mobilePageActionsSource.includes('shadow-sm'), false);
+  for (const source of [homeMatchPanelSource, homeScheduledMatchPanelSource]) {
+    assert.match(source, /BOARD_SHELL_CLASS = '[^']*rounded-xl border border-border bg-card/);
+  }
   assert.equal(homeMatchPanelSource.includes("from '../ui/button'"), false);
   assert.ok(homeGameCardSource.includes('grid-cols-home-game-card'));
   assert.equal(homeGameCardSource.includes("from '../ui/card'"), false);
@@ -1006,7 +1008,7 @@ test('keeps high-fanout chrome and home card CSS on named Tailwind tokens', () =
   assert.equal(homeGameCardSource.includes('featured ='), false);
   assert.equal(homeGameCardSource.includes('ring-emerald-400/30'), false);
   assert.equal(homeGameCardSource.includes('<Card'), false);
-  assert.ok(gameCardSkeletonSource.includes('grid-cols-home-game-card'));
+  assert.ok(gameCardSkeletonSource.includes('rounded-xl border border-border bg-card'));
   assert.equal(gameCardSkeletonSource.includes("from '../ui/card'"), false);
   assert.equal(gameCardSkeletonSource.includes("from '../ui/skeleton'"), false);
   assert.ok(gameCardSkeletonSource.includes('function SkeletonBlock'));

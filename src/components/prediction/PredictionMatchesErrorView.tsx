@@ -34,7 +34,7 @@ export default function PredictionMatchesErrorView({
   return (
     <Card
       data-testid="prediction-empty-state"
-      className={`rounded-2xl p-5 text-center sm:p-8 ${PREDICTION_SURFACE_CARD_CLASS}`}
+      className={`rounded-xl p-5 text-center sm:p-8 ${PREDICTION_SURFACE_CARD_CLASS}`}
     >
       <EmptyState
         testId="prediction-empty-state-content"

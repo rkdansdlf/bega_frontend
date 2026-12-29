@@ -15,7 +15,7 @@ import type {
   SeatMapSearchAction,
   SeatMapThemeMode,
 } from './seatMapCommonTypes';
-import { STADIUM_SEATMAP_DARK_COLORS, seatAccentInk } from './seatMapTheme';
+import { SEAT_MAP_NOTE_CLASS, STADIUM_SEATMAP_DARK_COLORS, seatAccentInk } from './seatMapTheme';
 import './SeatMapBlockDetail.css';
 
 interface SeatMapDetailPanelProps<TSection> {
@@ -102,7 +102,7 @@ export function SeatMapDetailPanel<TSection>({
     return (
       <div
         data-testid={testId}
-        className="seatmap-block-detail sticky top-4 overflow-y-auto overflow-x-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+        className="seatmap-block-detail sticky top-4 overflow-y-auto overflow-x-hidden rounded-xl border border-slate-200 bg-white"
         style={{ ...panelStyle, maxHeight: 'calc(100vh - 32px)', minHeight: 220 }}
       >
         <EmptyState copy={copy} mode={mode} />
@@ -126,7 +126,7 @@ export function SeatMapDetailPanel<TSection>({
   return (
     <div
       data-testid={testId}
-      className="seatmap-block-detail sticky top-4 overflow-y-auto overflow-x-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+      className="seatmap-block-detail sticky top-4 overflow-y-auto overflow-x-hidden rounded-xl border border-slate-200 bg-white"
       style={{ ...panelStyle, maxHeight: 'calc(100vh - 32px)' }}
     >
       <div className="relative seatmap-detail-section pb-4 pt-5">
@@ -209,7 +209,7 @@ export function SeatMapDetailPanel<TSection>({
           {adapter.getSourceNote(section)}
         </p>
         {accessibilityNote && (
-          <p className="mt-2 rounded-xl bg-cyan-50 px-3 py-2 text-12 font-semibold leading-relaxed text-cyan-800 dark:bg-cyan-950/40 dark:text-cyan-200">
+          <p className={`mt-2 rounded-xl px-3 py-2 text-12 font-semibold leading-relaxed ${SEAT_MAP_NOTE_CLASS}`}>
             {accessibilityNote}
           </p>
         )}

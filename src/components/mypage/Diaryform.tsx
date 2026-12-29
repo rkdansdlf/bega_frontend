@@ -3,7 +3,7 @@ import { lazy, Suspense, type ReactNode } from 'react';
 const DiaryformRuntime = lazy(() => import('./DiaryformRuntime'));
 
 const diaryViewFallback = (
-  <div className="rounded-2xl border border-border bg-card p-6 text-center text-body text-muted-foreground md:p-8">
+  <div className="rounded-xl border border-border bg-card p-6 text-center text-body text-muted-foreground md:p-8">
     직관 기록을 불러오는 중입니다.
   </div>
 );

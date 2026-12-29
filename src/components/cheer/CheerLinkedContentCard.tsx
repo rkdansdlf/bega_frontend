@@ -59,8 +59,8 @@ export default function CheerLinkedContentCard({
         aria-label={`${linkedContent.kind === 'CHECKIN' ? '직관 인증' : '동행 모집'} 원본 없음`}
         data-testid="cheer-linked-unavailable"
       >
-        <p className="text-body font-bold text-slate-700 dark:text-white">원본을 확인할 수 없음</p>
-        <p className="mt-1 text-body font-semibold text-slate-500 dark:text-slate-300">
+        <p className="text-body font-bold text-foreground">원본을 확인할 수 없음</p>
+        <p className="mt-1 text-body font-semibold text-muted-foreground">
           연결된 원본 정보가 삭제되었거나 현재 제공되지 않습니다.
         </p>
       </section>
@@ -81,11 +81,11 @@ export default function CheerLinkedContentCard({
           </span>
         </div>
         {(checkin.homeTeam || checkin.awayTeam) && (
-          <p className="mt-2 text-body font-bold text-slate-900 dark:text-white">
+          <p className="mt-2 text-body font-bold text-foreground">
             {checkin.homeTeam || '홈팀'} <span className="text-slate-400">vs</span> {checkin.awayTeam || '원정팀'}
           </p>
         )}
-        <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-body font-semibold text-slate-600 dark:text-slate-300">
+        <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-body font-semibold text-muted-foreground">
           {checkin.gameDate && <span>{checkin.gameDate}</span>}
           {checkin.stadium && <span>{checkin.stadium}</span>}
           {checkin.cheeringTeam && <span>응원팀 {checkin.cheeringTeam}</span>}
@@ -109,17 +109,17 @@ export default function CheerLinkedContentCard({
       aria-label="동행 모집 정보"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-body font-bold text-violet-700 dark:text-violet-200">동행 모집</span>
-        <span className="rounded-full bg-[var(--cheer-chip-bg)] px-2 py-1 text-body font-bold text-violet-700 dark:text-violet-200">
+        <span className="text-body font-bold text-primary dark:text-primary-light">동행 모집</span>
+        <span className="rounded-full bg-[var(--cheer-chip-bg)] px-2 py-1 text-body font-bold text-primary dark:text-primary-light">
           {isRecruiting ? '모집 중' : '모집 마감'}
         </span>
       </div>
       {(recruitment.homeTeam || recruitment.awayTeam) && (
-        <p className="mt-2 text-body font-bold text-slate-900 dark:text-white">
+        <p className="mt-2 text-body font-bold text-foreground">
           {recruitment.homeTeam || '홈팀'} <span className="text-slate-400">vs</span> {recruitment.awayTeam || '원정팀'}
         </p>
       )}
-      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-body font-semibold text-slate-600 dark:text-slate-300">
+      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-body font-semibold text-muted-foreground">
         {recruitment.gameDate && <span>{recruitment.gameDate}</span>}
         {gameTime && <span>{gameTime}</span>}
         {recruitment.stadium && <span>{recruitment.stadium}</span>}
@@ -130,16 +130,16 @@ export default function CheerLinkedContentCard({
         {recruitment.status && <span>{recruitment.status}</span>}
       </div>
       {recruitment.description && (
-        <p className={`mt-2 text-body font-semibold text-slate-700 dark:text-slate-200 ${variant === 'compact' ? 'line-clamp-2' : ''}`}>
+        <p className={`mt-2 text-body font-semibold text-foreground ${variant === 'compact' ? 'line-clamp-2' : ''}`}>
           {recruitment.description}
         </p>
       )}
       {prices.length > 0 && (
-        <dl className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-body font-semibold text-slate-600 dark:text-slate-300">
+        <dl className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-body font-semibold text-muted-foreground">
           {prices.map(([label, value]) => (
             <div key={label} className="flex gap-1">
               <dt>{label}</dt>
-              <dd className="font-bold text-slate-800 dark:text-white">{value}</dd>
+              <dd className="font-bold text-foreground">{value}</dd>
             </div>
           ))}
         </dl>
@@ -149,7 +149,7 @@ export default function CheerLinkedContentCard({
           href={`/mate/${recruitment.partyId}`}
           data-testid="cheer-linked-party-link"
           data-skip-cheer-card-nav
-          className="mt-3 inline-flex min-h-11 items-center rounded-full bg-violet-600 px-4 text-body font-bold text-white transition-colors hover:bg-violet-700"
+          className="mt-3 inline-flex min-h-11 items-center rounded-full bg-primary px-4 text-body font-bold text-white transition-colors hover:bg-primary-hover"
         >
           파티 보기
         </a>

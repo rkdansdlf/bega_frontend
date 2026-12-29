@@ -61,11 +61,11 @@ export default function CheerBattleRecapCard({
   return (
     <section
       data-testid="cheer-battle-recap-card"
-      className="rounded-2xl border border-border/70 bg-white p-4 dark:border-border dark:bg-card"
+      className="rounded-xl border border-border/70 bg-card p-4 dark:border-border"
     >
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h2 className="text-body font-black text-slate-900 dark:text-white">오늘의 응원 배틀 리캡</h2>
+          <h2 className="text-body font-black text-foreground">오늘의 응원 배틀 리캡</h2>
           <p className="mt-1 text-caption font-semibold text-slate-500 dark:text-slate-300">
             누적 {recap.totalVotesAcrossGames.toLocaleString()}표 · {recap.date}
           </p>
@@ -96,7 +96,7 @@ export default function CheerBattleRecapCard({
               key={game.gameId}
               className="rounded-xl border border-slate-200/80 bg-slate-50/80 p-3 dark:border-slate-800 dark:bg-secondary/60"
             >
-              <div className="flex items-center justify-between gap-2 text-caption font-black text-slate-900 dark:text-white">
+              <div className="flex items-center justify-between gap-2 text-caption font-black text-foreground">
                 <span>
                   {game.awayTeam} vs {game.homeTeam}
                   {game.awayScore != null && game.homeScore != null

@@ -1725,7 +1725,7 @@ describe('Game Prediction', CI_FLAKE_RETRIES, () => {
 
         openPredictionPage();
 
-        cy.contains('오늘은 그라운드가 쉬는 날이에요').should('be.visible');
+        cy.contains('오늘은 경기가 없습니다').should('be.visible');
     });
 
     it('should recover when initial range is empty but future range has matches', () => {
@@ -1739,7 +1739,7 @@ describe('Game Prediction', CI_FLAKE_RETRIES, () => {
 
         cy.get('@getScheduleRange.all').should('have.length.gte', 1);
         cy.get('[data-testid="prediction-empty-nearest-date-btn"]').should('be.visible');
-        cy.contains(/가장 가까운 경기일은/).should('be.visible');
+        cy.contains(/다음 경기 · /).should('be.visible');
         cy.get('[data-testid="vote-home-btn"]').should('not.exist');
     });
 

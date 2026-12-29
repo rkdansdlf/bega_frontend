@@ -18,7 +18,7 @@ export default function CheerDetailStatsBody({
       <div className="rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-2 py-2">
         <div className="flex min-w-0 flex-wrap items-center gap-x-2">
           <p className="break-keep text-body text-slate-600 dark:text-white">응원 구단</p>
-          <p className="min-w-0 break-keep text-body font-bold text-slate-900 dark:text-white">{teamName}</p>
+          <p className="min-w-0 break-keep text-body font-bold text-foreground">{teamName}</p>
         </div>
       </div>
       <div className="rounded-xl bg-[var(--cheer-chip-bg)] px-2 py-2">

@@ -172,9 +172,9 @@ describe('Screen type-fix behavior regressions', () => {
                             cy.get('[role="alert"]').should('be.visible')
                                 .and('contain.text', '통계를 불러오지 못했어요')
                                 .and('contain.text', '잠시 후 다시 방문하면 통계를 확인할 수 있어요.');
-                            cy.contains('아직 분석할 기록이 없어요').should('not.exist');
+                            cy.contains('직관 기록이 없습니다').should('not.exist');
                         } else {
-                            cy.contains('아직 분석할 기록이 없어요').should('be.visible');
+                            cy.contains('직관 기록이 없습니다').should('be.visible');
                             cy.contains('통계를 불러오지 못했어요').should('not.exist');
                         }
                     });

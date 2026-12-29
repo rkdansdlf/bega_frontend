@@ -9,7 +9,7 @@ const renderStadiumGuideFallback = () => (
     data-testid="stadium-guide-route-fallback"
   >
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="stadium-guide-panel min-w-0 rounded-2xl border border-slate-200/70 bg-white/90 px-6 py-10 text-center text-body text-slate-500 [overflow-wrap:anywhere] shadow-sm dark:text-white dark:shadow-md">
+      <div className="stadium-guide-panel min-w-0 rounded-xl border border-slate-200/70 bg-white/90 px-6 py-10 text-center text-body text-slate-500 [overflow-wrap:anywhere] dark:text-white">
         구장 가이드를 준비하고 있습니다.
       </div>
     </div>

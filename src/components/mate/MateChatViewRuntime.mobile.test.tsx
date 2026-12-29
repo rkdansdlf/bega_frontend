@@ -20,8 +20,8 @@ test('mate chat view contains unbroken summary and party metadata', async () => 
   const source = await readFile(sourceUrl, 'utf8');
 
   assert.match(source, /text-base font-bold[^"\n]*\[overflow-wrap:anywhere\]/);
-  assert.match(source, /text-body text-gray-500[^"\n]*\[overflow-wrap:anywhere\]/);
-  assert.match(source, /font-semibold text-gray-900[^"\n]*\[overflow-wrap:anywhere\]/);
+  assert.match(source, /text-body text-muted-foreground[^"\n]*\[overflow-wrap:anywhere\]/);
+  assert.match(source, /font-semibold text-foreground[^"\n]*\[overflow-wrap:anywhere\]/);
 });
 
 test('mate chat view replaces the null conversation fallback outside production only', async () => {

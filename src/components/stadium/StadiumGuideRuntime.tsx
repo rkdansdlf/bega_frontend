@@ -11,6 +11,7 @@ import { openKakaoMapRoute, type KakaoMapLoadFailureReason } from '../../utils/k
 import {
   CaretDownIcon,
   MapPinIcon,
+  PhoneIcon,
   RefreshIcon,
   WarningTriangleIcon,
 } from '../icons/StadiumGuideIcons';
@@ -74,8 +75,8 @@ function StadiumGuideCategorySelector({
     ? 'grid grid-cols-2 gap-2 sm:grid-cols-4'
     : `grid grid-cols-2 gap-3 sm:gap-4 ${columns === 'four' ? 'lg:grid-cols-4' : ''}`;
   const buttonClass = compact
-    ? 'stadium-guide-category-button flex h-auto min-h-21.5 flex-col items-center justify-center gap-2.5 rounded-xl border px-2 py-3 shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:hover:translate-y-0'
-    : 'stadium-guide-category-button flex min-h-[108px] flex-col items-center justify-center gap-2.5 rounded-2xl border-2 px-3 py-5 shadow-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:hover:translate-y-0 sm:min-h-[132px] sm:gap-3 sm:py-8';
+    ? 'stadium-guide-category-button flex h-auto min-h-21.5 flex-col items-center justify-center gap-2.5 rounded-xl border px-2 py-3 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed'
+    : 'stadium-guide-category-button flex min-h-[108px] flex-col items-center justify-center gap-2.5 rounded-xl border-2 px-3 py-5 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed sm:min-h-[132px] sm:gap-3 sm:py-8';
   const iconWrapClass = compact
     ? 'rounded-full p-2.5'
     : 'rounded-full p-2.5 sm:p-3';
@@ -265,7 +266,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
       <div className="stadium-guide-content-shell max-w-7xl mx-auto py-8">
         {/* Premium Hero Section */}
         <section
-          className="stadium-hero-container rounded-2xl border border-primary/30 py-5 sm:py-6"
+          className="stadium-hero-container rounded-xl border border-primary/30 py-5 sm:py-6"
           style={{
             backgroundColor: isDark ? undefined : THEME_COLORS.primaryBg,
           }}
@@ -326,7 +327,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                   disabled={stadiumControlsDisabled}
                   aria-label="구장 선택"
                   aria-busy={stadiumsStatus === 'loading'}
-                  className="stadium-guide-select stadium-guide-control w-full rounded-2xl border-2 bg-white pl-[min(1rem,4vw)] py-4 pr-[min(2.75rem,15vw)] text-[length:min(1rem,5.5vw)] font-bold shadow-sm transition-all cursor-pointer focus:ring-2 focus:ring-primary/20 dark:text-white sm:pl-6 sm:py-6 sm:pr-12 sm:text-lg"
+                  className="stadium-guide-select stadium-guide-control w-full rounded-xl border-2 bg-white pl-[min(1rem,4vw)] py-4 pr-[min(2.75rem,15vw)] text-[length:min(1rem,5.5vw)] font-bold transition-all cursor-pointer focus:ring-2 focus:ring-primary/20 dark:text-white sm:pl-6 sm:py-6 sm:pr-12 sm:text-lg"
                   style={{
                     borderColor: isDark ? STADIUM_DARK_COLORS.borderStrong : THEME_COLORS.primary,
                   }}
@@ -365,7 +366,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
 
               {selectedStadium && (
                 <div
-                  className="stadium-guide-panel-strong mb-6 rounded-2xl border-2 p-4 shadow-sm sm:p-6"
+                  className="stadium-guide-panel-strong mb-6 rounded-xl border-2 p-4 sm:p-6"
                   style={{
                     backgroundColor: isDark ? undefined : THEME_COLORS.primaryBg,
                     borderColor: isDark ? undefined : THEME_COLORS.primary,
@@ -388,12 +389,12 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                       </div>
                       {selectedStadiumAddress && (
                         <p className="stadium-guide-muted mb-2 flex items-center gap-2 text-sm text-gray-600 dark:text-white sm:text-17">
-                          <span className="opacity-60">📍</span> {selectedStadiumAddress}
+                          <MapPinIcon className="h-4 w-4 shrink-0" /> {selectedStadiumAddress}
                         </p>
                       )}
                       {selectedStadiumPhone && (
                         <p className="stadium-guide-muted flex items-center gap-2 text-sm text-gray-600 dark:text-white sm:text-17">
-                          <span className="opacity-60">📞</span> {selectedStadiumPhone}
+                          <PhoneIcon className="h-4 w-4 shrink-0" /> {selectedStadiumPhone}
                         </p>
                       )}
                     </div>
@@ -401,7 +402,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
                       size="touch"
                       onClick={() => openKakaoMapRoute(selectedStadium.stadiumName, selectedStadium.lat, selectedStadium.lng)}
                       disabled={!hasStadiumCoordinates}
-                      className="w-full rounded-xl px-6 text-base font-bold text-white shadow-lg transition-all active:scale-[0.98] disabled:opacity-50 md:w-auto sm:px-8 sm:text-lg"
+                      className="w-full rounded-xl px-6 text-base font-bold text-white transition-all active:scale-[0.98] disabled:opacity-50 md:w-auto sm:px-8 sm:text-lg"
                       style={stadiumActionStyle}
                     >
                       카카오맵 길찾기
@@ -412,7 +413,7 @@ export default function StadiumGuideRuntime({ visualQaStateOverride }: StadiumGu
 
               {canRenderMap ? (
                 <div
-                  className="stadium-guide-panel-strong rounded-[1.75rem] border-2 p-2 shadow-inner sm:rounded-[2.5rem] sm:p-3"
+                  className="stadium-guide-panel-strong rounded-xl border-2 p-2 sm:p-3"
                   role="region"
                   aria-label={`${selectedStadiumDisplayName || '선택한 구장'} 주변 지도`}
                   style={{

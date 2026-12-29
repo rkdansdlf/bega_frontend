@@ -17,6 +17,8 @@ KBO Platform 프론트엔드의 브랜드 색상은 **[src/index.css](../src/ind
 
 `--brand-primary-*`는 **공백 구분 RGB 채널**(`27 67 56` …)로 정의되어 Tailwind `<alpha-value>` 투명도 모디파이어를 지원합니다 (예: `bg-primary-dark/80`).
 
+다크 모드의 앱 배경(`--background`)은 초기 테마 스크립트와 같은 검정이다. 보조 패널(`--muted`)과 카드(`--card`)는 HSL 명도 6%, 9.5%로 구분한다. 본문은 96%, 보조 텍스트는 72%, 메타는 58%를 사용하며 버튼의 흰색 라벨은 별도 유지한다.
+
 ### 핵심 뉘앙스: 모드 인식 vs 모드 불변
 - `bg-primary` / `text-primary`는 HSL 토큰이라 **다크모드에서 자동으로 더 밝은 그린**으로 전환됩니다.
 - `bg-primary-dark` / `bg-primary-hover` / `text-primary-light`는 `:root`에만 정의되어 **light/dark에서 값이 동일**합니다.
@@ -44,7 +46,7 @@ KBO Platform 프론트엔드의 브랜드 색상은 **[src/index.css](../src/ind
 
 | 상수 | 용도 |
 |---|---|
-| `PREDICTION_BRAND_GRADIENT_CLASS` | 딥그린 헤더/empty state 배경 |
+| `PREDICTION_BRAND_SURFACE_CLASS` | 딥그린 헤더/empty state 배경 |
 | `PREDICTION_BRAND_BUTTON_CLASS` | primary CTA 버튼 |
 | `PREDICTION_BRAND_TEXT_CLASS` | 흰 카드 위 브랜드 텍스트 |
 | `PREDICTION_SURFACE_CARD_CLASS` | 흰 카드형 prediction panel |
@@ -59,11 +61,11 @@ KBO Platform 프론트엔드의 브랜드 색상은 **[src/index.css](../src/ind
 ### 타이포 ([tailwind.config.js](../tailwind.config.js) `theme.extend.fontSize`)
 - **font-size 전용**(line-height 미지정)으로 정의 → cascade line-height를 보존. Tailwind 기본 `text-base/sm/xs`(line-height 동반)로 매핑하지 **않습니다**.
 - 시맨틱: `text-body`(=`var(--font-body-size)`, 1rem) · `text-caption`(=`var(--font-caption-size)`, 0.875rem). 16px·14px는 루트 글자 16px일 때 값이다.
-- 숫자: `text-8 … text-160` (`text-11`, `text-13`, `text-15`, `text-17` 등 — px 그대로).
+- 숫자 크기 토큰 `text-8 … text-160`은 기존 화면 호환용이다. 새 UI는 시맨틱 텍스트 역할을 사용하고, 대표 스코어는 `font-scoreboard tabular-nums`로 정렬한다.
 
 ### 반경 ([tailwind.config.js](../tailwind.config.js) `theme.extend.borderRadius`)
 - Tailwind 기본값 재사용: 8px→`rounded-lg`, 12px→`rounded-xl`, 16px→`rounded-2xl`, 24px→`rounded-3xl`. 이 넷은 rem이라 루트 글자 16px에서만 정확히 같다.
-- 그 외: `rounded-7 … rounded-56` (방향 변형 `rounded-t-20` 등 동일 토큰 사용).
+- 기존 `rounded-7 … rounded-56`은 호환용이다. 정리할 때 입력과 버튼은 `rounded-lg`, 패널은 `rounded-xl`, 칩은 `rounded-full`을 사용한다. 200% 확대에서 reflow를 확인한다.
 
 ### codemod
 - 임의값 치환은 [scripts/codemod-arbitrary-classes.mjs](../scripts/codemod-arbitrary-classes.mjs)(매핑 테이블 + `--dry-run`/`--dir`/`--kind`)로 수행. 새 크기 추가 시 이 매핑과 위 토큰을 함께 갱신. 매핑의 rem 토큰은 아래 "고정 px와 rem 토큰" 조건을 따른다.
@@ -74,6 +76,8 @@ KBO Platform 프론트엔드의 브랜드 색상은 **[src/index.css](../src/ind
 - [opacity-scale.test.ts](../src/components/ui/opacity-scale.test.ts)가 소스의 모든 `색상/NN` 유틸리티가 실제 CSS를 만드는지 검사합니다.
 
 ## 6. 드리프트 검사와 잔여 정리
+
+JSX의 기존 라이트·다크 뉴트럴 조합은 `npm run uiux:neutrals -- --dir src/components/home --dry-run`으로 미리 본다. 같은 명령에서 `--dry-run`을 빼면 승인된 배경·경계선·보조 텍스트 조합만 치환한다. 각 영역의 변경을 검증한 뒤 `npm run uiux:slop:baseline`으로 상한을 낮춘다.
 
 - `npm run uiux:policy:check`가 기존 UI UX 정책과 함께 source style drift를 검사합니다. `npm run uiux:policy:test`가 정책·드리프트 mutation 테스트를 실행합니다. Visual QA 계약과 실행 증거는 기존 체계를 그대로 사용합니다.
 - TypeScript AST의 스타일 문자열·템플릿·인라인 값과 CSS 선언을 검사합니다. 신규 브랜드 hex/RGB, 미등록 의미 색상 유틸리티, 단순 px/rem 타이포·반경·크기·간격, 선언되지 않은 `var(--token)`이 기준선 횟수를 넘으면 실패합니다.
@@ -92,6 +96,7 @@ KBO Platform 프론트엔드의 브랜드 색상은 **[src/index.css](../src/ind
 - `ui/button-styles.ts`를 Button과 PlainButton의 공통 variant·size 스타일 기준으로 사용합니다. PlainButton은 경량 class joining과 렌더러를 유지하며 공개 variant/size 범위를 확대하지 않습니다. `.bf`의 wrapping·disabled·SVG·모바일 44px 및 데스크톱 밀도 계약을 유지합니다.
 - Input·Textarea·ReviewDialog의 입력 표면은 지원되는 `bg-background`와 기존 `dark:bg-input/30`을 사용합니다. `bg-input-background`는 정의되지 않은 유틸리티이므로 사용하지 않습니다.
 - 기본 Skeleton은 라이트 `bg-gray-200`을 유지하고 다크에서는 `bg-input` 중립 톤으로 검정 카드와 구분합니다. 사용자 className override와 크기·motion 계약은 유지합니다.
+- Card는 `default`에서 라이트 모드용 경계선을 유지하고 다크 모드의 기본 경계선을 낮춘다. 보조 블록은 `subtle`, 행 구분선 중심 목록은 `flat`에 `divide-y divide-border`를 적용한다.
 - Card의 `px-4` / `sm:px-6`, page-primitives의 Stack gap과 Section 간격을 먼저 재사용합니다. Prediction 헤더, Cheer feed, Admin 콘솔과 구장 레이아웃의 의도된 차이는 별도로 유지합니다.
 
 ## 8. Tone Baseline 감사 통합 기록 (2026-09-08)

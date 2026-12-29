@@ -141,7 +141,7 @@ export default function ChatBotRuntime({ autoOpen = false, onClosed, returnFocus
     bg-white dark:bg-black border border-gray-200 dark:border-white/10
     ${isMobile
       ? 'inset-0 rounded-none max-h-[100dvh] max-w-full'
-      : 'bottom-[calc(1rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))] sm:bottom-[calc(1.125rem+env(safe-area-inset-bottom))] sm:right-[calc(1.125rem+env(safe-area-inset-right))] lg:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] lg:right-[calc(1.5rem+env(safe-area-inset-right))] w-[min(400px,calc(100vw-2rem))] sm:w-[min(420px,calc(100vw-2.25rem))] h-[600px] rounded-3xl shadow-2xl'
+      : 'bottom-[calc(1rem+env(safe-area-inset-bottom))] right-[calc(1rem+env(safe-area-inset-right))] sm:bottom-[calc(1.125rem+env(safe-area-inset-bottom))] sm:right-[calc(1.125rem+env(safe-area-inset-right))] lg:bottom-[calc(1.5rem+env(safe-area-inset-bottom))] lg:right-[calc(1.5rem+env(safe-area-inset-right))] w-[min(400px,calc(100vw-2rem))] sm:w-[min(420px,calc(100vw-2.25rem))] h-[600px] rounded-xl shadow-dialog'
     }
   `;
 
@@ -236,13 +236,13 @@ export default function ChatBotRuntime({ autoOpen = false, onClosed, returnFocus
           <div className="flex h-full flex-col">
             <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3 scrollbar-hide">
               <div className="flex items-center justify-center h-full">
-                <div className="text-center p-6 rounded-2xl bg-gray-100 dark:bg-card/50 border border-gray-300 dark:border-white/10">
-                  <h3 className="text-gray-900 dark:text-white font-bold mb-2">로그인이 필요합니다</h3>
-                  <p className="text-gray-600 dark:text-white text-body font-semibold mb-4">야구 가이드 챗봇은 로그인 후 이용하실 수 있습니다.</p>
+                <div className="text-center p-6 rounded-xl bg-gray-100 dark:bg-card/50 border border-gray-300 dark:border-white/10">
+                  <h3 className="text-foreground font-bold mb-2">로그인이 필요합니다</h3>
+                  <p className="text-muted-foreground text-body font-semibold mb-4">야구 가이드 챗봇은 로그인 후 이용하실 수 있습니다.</p>
                   <button
                     type="button"
                     onClick={handleNavigateToLogin}
-                    className="inline-flex min-h-11 items-center justify-center rounded-xl border border-gray-300 bg-gray-200 px-6 py-2.5 font-semibold text-gray-900 no-underline transition-colors hover:bg-gray-300 dark:border-white/20 dark:bg-white/10 dark:text-white dark:hover:bg-white/20"
+                    className="inline-flex min-h-11 items-center justify-center rounded-xl border border-gray-300 bg-gray-200 px-6 py-2.5 font-semibold text-foreground no-underline transition-colors hover:bg-gray-300 dark:border-white/20 dark:bg-white/10 dark:hover:bg-white/20"
                   >
                     로그인하러 가기
                   </button>
@@ -254,7 +254,7 @@ export default function ChatBotRuntime({ autoOpen = false, onClosed, returnFocus
                 type="button"
                 data-testid="chatbot-login-cta-footer"
                 onClick={handleNavigateToLogin}
-                className="flex min-h-11 w-full items-center justify-center rounded-2xl bg-primary px-4 py-3 text-body font-semibold text-white transition-colors hover:bg-[#3d7f6f]"
+                className="flex min-h-11 w-full items-center justify-center rounded-xl bg-primary px-4 py-3 text-body font-semibold text-white transition-colors hover:bg-[#3d7f6f]"
               >
                 로그인 후 질문하기
               </button>

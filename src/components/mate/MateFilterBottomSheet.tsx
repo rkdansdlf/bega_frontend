@@ -94,7 +94,7 @@ export default function MateFilterBottomSheet({
       )}
     >
       <div className="space-y-5">
-        <div className="rounded-2xl border border-gray-200/80 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-[#000000]">
+        <div className="rounded-xl border border-gray-200/80 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-[#000000]">
           <p className="text-13 font-black text-primary dark:text-primary-light">
             {draftActiveFilterCount > 0 ? `${draftActiveFilterCount}개 조건 적용 중` : '적용된 조건 없음'}
           </p>
@@ -103,8 +103,8 @@ export default function MateFilterBottomSheet({
           </p>
         </div>
 
-        <section className="space-y-3 rounded-2xl border border-gray-200/80 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-[#000000]">
-          <p className="text-13 font-black text-gray-900 dark:text-white">팀</p>
+        <section className="space-y-3 rounded-xl border border-gray-200/80 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-[#000000]">
+          <p className="text-13 font-black text-foreground">팀</p>
           {favoriteTeamId ? (
             <button
               type="button"
@@ -135,8 +135,8 @@ export default function MateFilterBottomSheet({
           )}
         </section>
 
-        <section className="space-y-3 rounded-2xl border border-gray-200/80 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-[#000000]">
-          <p className="text-13 font-black text-gray-900 dark:text-white">좌석</p>
+        <section className="space-y-3 rounded-xl border border-gray-200/80 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-[#000000]">
+          <p className="text-13 font-black text-foreground">좌석</p>
           <div className="flex flex-wrap gap-1.5">
             {seatOptions.map((option) => {
               const isActive = draftInputValue.includes(option.label);

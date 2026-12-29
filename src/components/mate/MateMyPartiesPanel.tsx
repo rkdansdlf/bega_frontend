@@ -59,10 +59,10 @@ export default function MateMyPartiesPanel({
   return (
     <section
       data-testid="mate-my-parties-panel"
-      className="space-y-3 rounded-2xl border border-gray-200/80 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-[#000000]"
+      className="space-y-3 rounded-xl border border-gray-200/80 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-[#000000]"
     >
       <div className="flex items-center justify-between">
-        <h2 className="text-13 font-black text-gray-900 dark:text-white">내가 만든 파티</h2>
+        <h2 className="text-13 font-black text-foreground">내가 만든 파티</h2>
         <span className="text-12 font-semibold tabular-nums text-muted-foreground">
           {hostedParties.length}건
         </span>
@@ -94,7 +94,7 @@ export default function MateMyPartiesPanel({
                   </span>
                   <StatusBadge {...meta} size="xs" />
                 </div>
-                <div className="truncate text-12 font-bold text-gray-900 dark:text-white">
+                <div className="truncate text-12 font-bold text-foreground">
                   {party.homeTeam} vs {party.awayTeam}
                 </div>
                 <div className="mt-0.5 flex items-center justify-between text-11 font-semibold text-gray-500 dark:text-white">

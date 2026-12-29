@@ -65,7 +65,7 @@ function EmptyState({
       <div className="rounded-md border border-border bg-muted/40 p-3">
         <Icon className="h-8 w-8 text-gray-400 dark:text-white" />
       </div>
-      <p className="mt-4 text-base font-semibold text-gray-900 dark:text-white">{title}</p>
+      <p className="mt-4 text-base font-semibold text-foreground">{title}</p>
       <p className="mt-2 max-w-sm text-body leading-6 text-gray-500 dark:text-white">{description}</p>
     </div>
   );
@@ -157,7 +157,7 @@ export default function MateManageApplicationsRuntime({
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <p className="min-w-0 break-keep break-words text-lg font-bold text-gray-900 dark:text-white">{app.applicantName}</p>
+                <p className="min-w-0 break-keep break-words text-lg font-bold text-foreground">{app.applicantName}</p>
                 {badgeMeta && (
                   <InlineBadge className={cn(badgeMeta.className)}>
                     <span className="flex items-center gap-1">
@@ -303,13 +303,13 @@ export default function MateManageApplicationsRuntime({
           <p className={mateMetaLabelClass}>
             신청 검토
           </p>
-          <h2 className="mt-2 text-xl font-black text-gray-900 dark:text-white">신청 목록</h2>
+          <h2 className="mt-2 text-xl font-black text-foreground">신청 목록</h2>
           <p className="mt-2 text-body text-gray-600 dark:text-white">
             인증 배지, 금액, 응답 기한을 확인하고 승인하거나 거절하세요.
           </p>
         </div>
         <div className={`${mateInsetPanelClass} p-4 text-body text-gray-600 dark:text-white`}>
-          <p className="font-semibold text-gray-900 dark:text-white">지금 우선순위</p>
+          <p className="font-semibold text-foreground">지금 우선순위</p>
           <p className="mt-1">
             {applicationCounts.pending > 0
               ? `대기 신청 ${applicationCounts.pending}건을 먼저 처리하세요.`
@@ -321,7 +321,7 @@ export default function MateManageApplicationsRuntime({
       </div>
 
       <div className="mt-6">
-        <div className="grid h-auto w-full grid-cols-[repeat(auto-fit,minmax(min(100%,4.5rem),1fr))] gap-1 rounded-xl border border-gray-200/70 bg-white p-1.5 dark:border-white/5 dark:bg-card">
+        <div className="grid h-auto w-full grid-cols-[repeat(auto-fit,minmax(min(100%,4.5rem),1fr))] gap-1 rounded-xl border border-gray-200/70 bg-card p-1.5 dark:border-white/5">
           {APPLICATION_TABS.map((tab) => {
             const count = tab.key === 'pending'
               ? applicationCounts.pending
