@@ -11,6 +11,7 @@ import type {
   OpponentStats,
 } from '../../types/diary';
 import BadgeShowcase from './BadgeShowcase';
+import DiarySeasonReportCard from './DiarySeasonReportCard';
 import {
   MyPageBarChartIcon,
   MyPageMapPinIcon,
@@ -310,6 +311,10 @@ export default function DiaryStatistics({
           ))}
         </div>
       </div>
+
+      {visualQaStateOverride === undefined && statsScope === 'all' && (
+        <DiarySeasonReportCard />
+      )}
 
       <div key={`${scopeTransitionKey}-summary`} className="mypage-season-stat-grid mypage-season-scope-transition">
         <div className="mypage-season-stat-card">

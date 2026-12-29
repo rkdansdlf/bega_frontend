@@ -4,6 +4,7 @@
 // ***********************************************************
 
 import './commands';
+import { interceptDiarySeasonReport } from './diarySeasonReport';
 
 // The Vite dev server serves source modules by path, and this app keeps API clients
 // under src/api/. A spec stub such as cy.intercept('**/api/**', 503) then also
@@ -36,6 +37,9 @@ beforeEach(() => {
         }, { forceNetworkError: true });
     });
 });
+
+// 개별 스펙이 나중에 등록한 가로채기가 이 기본값보다 우선한다.
+beforeEach(interceptDiarySeasonReport);
 
 // Hide fetch/XHR requests from command log
 const app = window.top;

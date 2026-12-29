@@ -17,6 +17,7 @@ type QueryClientRuntime = {
 };
 
 import { seedCypressAuthState } from '../support/auth';
+import { interceptDiarySeasonReport } from '../support/diarySeasonReport';
 
 type AuthStoreModule = {
   useAuthStore: {
@@ -1038,6 +1039,7 @@ describe('Viewer-scoped QueryClient screen regressions', () => {
     cy.clearLocalStorage();
     cy.viewport(390, 844);
     installNetworkGuards();
+    interceptDiarySeasonReport();
     cy.intercept('GET', '**/auth/mypage*', (request) => {
       request.reply({ success: true, data: activeViewerId === viewerA.id ? viewerA : viewerB });
     });
