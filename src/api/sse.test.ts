@@ -158,3 +158,45 @@ test('consumeSseStream preserves the timeout error when upstream cancellation fa
 
   assert.equal(cancelled, true);
 });
+
+test('consumeSseStream releases its reader when upstream cancellation never settles', async () => {
+  for (const terminal of [false, true]) {
+    let cancelled = false;
+    const body = new ReadableStream<Uint8Array>({
+      start(controller) {
+        if (terminal) {
+          controller.enqueue(new TextEncoder().encode('data: [DONE]\n\n'));
+        }
+      },
+      cancel() {
+        cancelled = true;
+        return new Promise(() => undefined);
+      },
+    });
+    let deadline: ReturnType<typeof setTimeout> | undefined;
+    try {
+      const result = await Promise.race([
+        consumeSseStream(body, {
+          timeoutMs: 20,
+          acceptDoneSentinel: true,
+          onEvent() {},
+        }).then(
+          (value) => ({ value }),
+          (error: unknown) => ({ error }),
+        ),
+        new Promise<never>((_, reject) => {
+          deadline = setTimeout(() => reject(new Error('consumer did not finish')), 500);
+        }),
+      ]);
+      if (terminal) {
+        assert.deepEqual(result, { value: { sawDone: true } });
+      } else {
+        assert.ok('error' in result && isStreamReadTimeoutError(result.error));
+      }
+      assert.equal(cancelled, true);
+      assert.equal(body.locked, false);
+    } finally {
+      if (deadline) clearTimeout(deadline);
+    }
+  }
+});
