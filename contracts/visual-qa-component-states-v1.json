@@ -65153,6 +65153,213 @@
       "constraints": []
     },
     {
+      "id": "src/components/admin/AdminAiFeedbackQualityPanel.tsx#AdminAiFeedbackQualityPanel",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/admin/AdminAiFeedbackQualityPanel.tsx#AdminAiFeedbackQualityView:data=empty|interactions=default|system=loading|variant.theme=dark",
+          "state:src/components/admin/AdminAiFeedbackQualityPanel.tsx#AdminAiFeedbackQualityView:data=single|interactions=default|system=ready|variant.theme=dark",
+          "state:src/components/admin/AdminAiFeedbackQualityPanel.tsx#AdminAiFeedbackQualityView:data=empty|interactions=default|system=request-failed|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The data container only feeds AdminAiFeedbackQualityView; state coverage is owned by the view scenarios.",
+            "owner": "frontend-admin",
+            "testEvidence": "src/components/admin/AdminAiFeedbackQualityPanel.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The data container only feeds AdminAiFeedbackQualityView; state coverage is owned by the view scenarios.",
+            "owner": "frontend-admin",
+            "testEvidence": "src/components/admin/AdminAiFeedbackQualityPanel.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The data container only feeds AdminAiFeedbackQualityView; state coverage is owned by the view scenarios.",
+            "owner": "frontend-admin",
+            "testEvidence": "src/components/admin/AdminAiFeedbackQualityPanel.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The data container only feeds AdminAiFeedbackQualityView; state coverage is owned by the view scenarios.",
+            "owner": "frontend-admin",
+            "testEvidence": "src/components/admin/AdminAiFeedbackQualityPanel.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Visual variants are covered by the view scenarios.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/components/admin/AdminAiFeedbackQualityPanel.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/admin/AdminAiFeedbackQualityPanel.tsx#AdminAiFeedbackQualityView",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "admin.ai-feedback-quality-view"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single",
+            "long-korean",
+            "unbroken-token"
+          ],
+          "reason": "Empty, populated, and long operational copy change the metric and list layout.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/visual-qa/adapters/admin.ts"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "Route authorization is owned by the upstream AdminRoute contract.",
+            "owner": "frontend-admin",
+            "testEvidence": "src/pages/AdminRoute.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default",
+            "hover",
+            "focus-visible"
+          ]
+        },
+        "system": {
+          "values": [
+            "loading",
+            "ready",
+            "request-failed"
+          ],
+          "reason": "The view renders distinct loading, resolved, and failed request surfaces.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/components/admin/AdminAiFeedbackQualityPanel.tsx"
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "dark"
+            ],
+            "reason": "The operations console is a fixed dark administrator surface.",
+            "owner": "frontend-admin",
+            "testEvidence": "src/components/admin/AdminAiFeedbackQualityPanel.tsx"
+          }
+        ]
+      },
+      "interactionPlans": {
+        "hover": {
+          "action": "hover",
+          "selector": "[data-testid=\"admin-ai-feedback-refresh\"]",
+          "reason": "The refresh control stays reachable and visibly focused on the narrow admin surface.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/components/admin/AdminAiFeedbackQualityPanel.tsx"
+        },
+        "focus-visible": {
+          "action": "focus-visible",
+          "selector": "[data-testid=\"admin-ai-feedback-refresh\"]",
+          "reason": "The refresh control stays reachable and visibly focused on the narrow admin surface.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/components/admin/AdminAiFeedbackQualityPanel.tsx"
+        }
+      },
+      "constraints": [
+        {
+          "excludeWhen": {
+            "system": [
+              "loading",
+              "request-failed"
+            ],
+            "data": [
+              "single",
+              "long-korean",
+              "unbroken-token"
+            ]
+          },
+          "reason": "Loading and failed surfaces render no summary payload.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/components/admin/AdminAiFeedbackQualityPanel.tsx"
+        },
+        {
+          "excludeWhen": {
+            "system": "loading",
+            "interactions": [
+              "hover",
+              "focus-visible"
+            ]
+          },
+          "reason": "The refresh control is disabled while loading.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/components/admin/AdminAiFeedbackQualityPanel.tsx"
+        }
+      ]
+    },
+    {
+      "id": "src/components/admin/AdminAiOperationsPanel.tsx#AdminAiFeedbackQualityPanel",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/admin/AdminAiFeedbackQualityPanel.tsx#AdminAiFeedbackQualityView:data=empty|interactions=default|system=loading|variant.theme=dark",
+          "state:src/components/admin/AdminAiFeedbackQualityPanel.tsx#AdminAiFeedbackQualityView:data=single|interactions=default|system=ready|variant.theme=dark",
+          "state:src/components/admin/AdminAiFeedbackQualityPanel.tsx#AdminAiFeedbackQualityView:data=empty|interactions=default|system=request-failed|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The lazy wrapper only feeds AdminAiFeedbackQualityView; state coverage is owned by the view scenarios.",
+            "owner": "frontend-admin",
+            "testEvidence": "src/components/admin/AdminAiFeedbackQualityPanel.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper only feeds AdminAiFeedbackQualityView; state coverage is owned by the view scenarios.",
+            "owner": "frontend-admin",
+            "testEvidence": "src/components/admin/AdminAiFeedbackQualityPanel.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper only feeds AdminAiFeedbackQualityView; state coverage is owned by the view scenarios.",
+            "owner": "frontend-admin",
+            "testEvidence": "src/components/admin/AdminAiFeedbackQualityPanel.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The lazy wrapper only feeds AdminAiFeedbackQualityView; state coverage is owned by the view scenarios.",
+            "owner": "frontend-admin",
+            "testEvidence": "src/components/admin/AdminAiFeedbackQualityPanel.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Visual variants are covered by the view scenarios.",
+          "owner": "frontend-admin",
+          "testEvidence": "src/components/admin/AdminAiFeedbackQualityPanel.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/admin/AdminAiOperationsPanel.tsx#AdminAiOperationsPanel",
       "status": "registered",
       "renderAccess": "module-export",
