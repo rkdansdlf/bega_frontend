@@ -87,7 +87,7 @@ export function OffseasonMovementDetailPanel({
             </div>
 
             <div className="border-t border-border py-5">
-                <p className="text-caption font-bold text-zinc-400">요약</p>
+                <p className="text-caption font-bold text-muted-foreground">요약</p>
                 <div className="mt-3 text-15 font-semibold leading-7 text-foreground">
                     {formatRemarks(summary)}
                 </div>
@@ -122,7 +122,7 @@ export function OffseasonMovementDetailPanel({
 
             {showRawRemarks && (
                 <div className="border-t border-border py-5">
-                <p className="text-caption font-bold text-zinc-400">원문 메모</p>
+                <p className="text-caption font-bold text-muted-foreground">원문 메모</p>
                 <div className="mt-3 text-15 font-semibold leading-7 text-foreground">
                     {formatRemarks(remarks)}
                 </div>
@@ -145,7 +145,7 @@ export function OffseasonMovementDetailPanel({
                     <div className="mt-4 space-y-3">
                         {sourceFacts.map((item) => (
                             <div key={item.label} className="rounded-xl bg-muted p-4">
-                                <p className="text-caption font-bold text-zinc-400">{item.label}</p>
+                                <p className="text-caption font-bold text-muted-foreground">{item.label}</p>
                                 <p className="mt-2 break-words text-15 font-bold leading-relaxed text-foreground [overflow-wrap:anywhere]">{item.value}</p>
                             </div>
                         ))}
@@ -154,7 +154,7 @@ export function OffseasonMovementDetailPanel({
                                 href={sourceUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex min-h-11 max-w-full break-words rounded-full border border-border bg-card px-4 py-2 text-15 font-bold text-foreground [overflow-wrap:anywhere] transition-colors hover:border-zinc-400 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:hover:border-zinc-500 dark:hover:text-white"
+                                className="inline-flex min-h-11 max-w-full break-words rounded-full border border-border bg-card px-4 py-2 text-15 font-bold text-foreground [overflow-wrap:anywhere] transition-colors hover:border-primary/50 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring dark:hover:border-primary-light/60 dark:hover:text-primary-light"
                             >
                                 원문 출처 열기
                             </a>

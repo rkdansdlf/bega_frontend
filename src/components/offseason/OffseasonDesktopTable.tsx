@@ -147,7 +147,7 @@ export function OffseasonDesktopTable({
                                         </div>
                                         <div className="space-y-0.5">
                                             <p className="break-words text-15 font-extrabold tracking-tight text-foreground [overflow-wrap:anywhere]">{teamName}</p>
-                                            <p className="break-words text-caption font-semibold text-zinc-400 [overflow-wrap:anywhere] dark:text-white">{item.team}</p>
+                                            <p className="break-words text-caption font-semibold text-muted-foreground [overflow-wrap:anywhere]">{item.team}</p>
                                         </div>
                                     </div>
                                 </TableCell>
@@ -185,7 +185,7 @@ export function OffseasonDesktopTable({
                                             }`}>
                                             {amountLabel || '비공개'}
                                         </div>
-                                        <p className="text-caption font-semibold text-zinc-400 dark:text-white">
+                                        <p className="text-caption font-semibold text-muted-foreground">
                                             {item.team}
                                         </p>
                                     </div>
