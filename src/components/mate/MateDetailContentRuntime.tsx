@@ -22,6 +22,7 @@ import { useCurrentTime } from '../../hooks/useCurrentTime';
 import { getRefundPolicyMessage } from '../../utils/paymentStatus';
 import { hasApplicationPayment } from '../../utils/mateSettlementTimeline';
 import MatePaymentSettlementTimeline from './MatePaymentSettlementTimeline';
+import MateQuickCheckInCard from './MateQuickCheckInCard';
 import { getDayDifference } from '../../utils/currentDate';
 import { isMateGameSoon } from '../../utils/mateDateLabels';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
@@ -478,6 +479,14 @@ export default function MateDetailContentRuntime({
           />
           {paidApplication ? (
             <MatePaymentSettlementTimeline application={paidApplication} partyStatus={party.status} />
+          ) : null}
+          {canAccessCheckIn && (!isHost || approvedApplicationCount > 0) ? (
+            <MateQuickCheckInCard
+              partyId={party.id}
+              gameDate={party.gameDate}
+              gameTime={party.gameTime}
+              onOpenCheckInPage={onOpenCheckInPage}
+            />
           ) : null}
           <Suspense fallback={null}>
             <LazyMateDetailInfoSections
