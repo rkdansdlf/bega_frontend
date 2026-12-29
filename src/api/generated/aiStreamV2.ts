@@ -132,6 +132,13 @@ export interface components {
              */
             fallback_triggered?: boolean | null;
             /**
+             * Fingerprint
+             * @default null
+             */
+            fingerprint?: {
+                [key: string]: components["schemas"]["JsonValue"];
+            } | null;
+            /**
              * Finish Reason
              * @default null
              */

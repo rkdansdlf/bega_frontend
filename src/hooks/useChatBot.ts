@@ -24,6 +24,7 @@ import {
   ChatSessionSummary,
   Message,
   StoredChatMessage,
+  ChatFeedbackRating,
 } from '../types/chatbot';
 import { appendTextToBotMessage, buildHistoryPayload } from '../utils/chatbot';
 
@@ -302,6 +303,9 @@ export const resolveChatBotFailureText = (error: unknown): string => {
   return '응답 중 오류가 발생했습니다. 다시 시도해주세요.';
 };
 
+// Matches the question length the AI feedback endpoint accepts.
+const CHAT_FEEDBACK_QUESTION_LIMIT = 2000;
+
 export const useChatBot = (initialOpen = false) => {
   const { isLoggedIn, userId, sessionEpoch } = useAuthSession();
   const viewerScope: ViewerQueryScope = { viewerId: userId, sessionEpoch };
@@ -326,6 +330,10 @@ export const useChatBot = (initialOpen = false) => {
   const [sessionListVersion, setSessionListVersion] = useState(0);
   const [favoritesVersion, setFavoritesVersion] = useState(0);
   const isViewerStateReady = sessionViewerId === userId;
+
+  // Message rows are memoized, so their handlers must read the latest list here.
+  const messagesRef = useRef<Message[]>(messages);
+  messagesRef.current = messages;
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const messagesContainerRef = useRef<HTMLDivElement>(null);
@@ -575,7 +583,11 @@ export const useChatBot = (initialOpen = false) => {
       const replacedIndex = prev.findIndex((message) => message.id === placeholderId);
       if (replacedIndex >= 0) {
         const next = prev.slice();
-        next[replacedIndex] = normalized;
+        next[replacedIndex] = {
+          ...normalized,
+          answerKey: prev[replacedIndex].answerKey,
+          fingerprint: prev[replacedIndex].fingerprint,
+        };
         activeBotMessageIndexRef.current = replacedIndex;
         return next;
       }
@@ -747,6 +759,8 @@ export const useChatBot = (initialOpen = false) => {
             cancelled: meta.cancelled ?? false,
             isError: meta.error === 'temporary_generation_issue' || meta.finish_reason === 'error',
             metadata: meta.perf ?? null,
+            answerKey: meta.answerKey,
+            fingerprint: meta.fingerprint,
           }));
         },
         {
@@ -1143,6 +1157,39 @@ export const useChatBot = (initialOpen = false) => {
     }
   };
 
+  const handleRateMessage = async (message: Message, rating: ChatFeedbackRating) => {
+    const scope = viewerScope;
+    if (!isViewerStateReady || scope.viewerId === null) return;
+
+    const current = messagesRef.current;
+    const index = current.findIndex((item) => item.id === message.id);
+    const target = current[index];
+    if (!target || target.sender !== 'bot' || target.status !== 'COMPLETED' || target.feedbackRating) return;
+
+    const question = current.slice(0, index).reverse().find((item) => item.sender === 'user')?.text.trim();
+    if (!question) return;
+
+    const setRating = (next: ChatFeedbackRating | undefined) => setMessages((prev) => prev.map((item) => (
+      item.id === target.id ? { ...item, feedbackRating: next } : item
+    )));
+
+    setRating(rating);
+    try {
+      const { submitChatFeedback } = await loadChatSessionsModule();
+      if (!isViewerQueryScopeCurrent(scope)) return;
+      await submitChatFeedback({
+        question: question.slice(0, CHAT_FEEDBACK_QUESTION_LIMIT),
+        rating,
+        answer_key: target.answerKey,
+        fingerprint: target.fingerprint,
+      });
+    } catch {
+      if (!isViewerQueryScopeCurrent(scope)) return;
+      setRating(undefined);
+      toast.error('평가를 보내지 못했습니다.');
+    }
+  };
+
   const handleUseFavoritePrompt = (favorite: ChatFavoriteItem) => {
     if (!isViewerStateReady || !favorite.prompt) return;
     setInputMessage(favorite.prompt);
@@ -1186,6 +1233,7 @@ export const useChatBot = (initialOpen = false) => {
     handleSelectSession,
     handleDeleteSession,
     handleToggleFavorite,
+    handleRateMessage,
     handleUseFavoritePrompt,
   };
 };

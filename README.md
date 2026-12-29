@@ -78,7 +78,7 @@ Browser (React SPA via Cloudflare Workers)
 ```
 
 * **토큰 보안 브리지 (`worker/index.ts`)**: 비밀번호 재설정(`/password/reset/confirm`) 및 계정 복구(`/account/deletion/recovery`) 링크의 `?token=` 쿼리를 `Referrer-Policy: no-referrer`와 nonce-CSP 스크립트로 `#token=` 프래그먼트로 전환해 리퍼러 유출을 차단합니다.
-* **계약 동기화 (`contracts/`)**: `bega_backend`의 OpenAPI 스펙과 `bega_AI`의 `ai-stream-v2.openapi.json`(v2.1.0)을 동기화해 `src/api/generated/` 타입을 생성합니다.
+* **계약 동기화 (`contracts/`)**: `bega_backend`의 OpenAPI 스펙과 `bega_AI`의 `ai-stream-v2.openapi.json`(v2.2.0)을 동기화해 `src/api/generated/` 타입을 생성합니다.
 
 ## 📁 프로젝트 구조
 
