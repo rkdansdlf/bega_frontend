@@ -120,12 +120,6 @@ export default function Mate({ visualQaStateOverride: visualQaStateOverrideProp 
       className="mate-list-page relative min-h-screen min-w-0 overflow-x-clip bg-gray-50 transition-colors duration-200 dark:bg-background"
     >
       <div className="mate-list-page__content relative z-10 mx-auto max-w-7xl px-4 py-5 pb-8 sm:px-6 lg:px-8 2xl:max-w-[1440px]">
-        {!visualQaStateOverride && controller.authUserId ? (
-          <Suspense fallback={null}>
-            <MatePendingReviewCard authUserId={controller.authUserId} />
-            <MateFavoriteClosingSoonCard refreshKey={favoriteRefreshKey} />
-          </Suspense>
-        ) : null}
         {visualQaStateOverride?.phase === 'controls-fallback' ? (
           <MateControlsFallback />
         ) : (
@@ -133,6 +127,12 @@ export default function Mate({ visualQaStateOverride: visualQaStateOverrideProp 
             <MateListControlsRuntime
               controller={controller}
               recordedSearchTermsRef={recordedSearchTermsRef}
+              belowHeading={!visualQaStateOverride && controller.authUserId ? (
+                <Suspense fallback={null}>
+                  <MatePendingReviewCard authUserId={controller.authUserId} />
+                  <MateFavoriteClosingSoonCard refreshKey={favoriteRefreshKey} />
+                </Suspense>
+              ) : null}
             >
               {visualQaStateOverride?.phase === 'results-fallback' ? (
                 <MateResultsFallback />
