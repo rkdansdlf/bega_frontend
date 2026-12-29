@@ -12,7 +12,8 @@ export interface PredictionDeadlineInput {
   startTime?: string | null;
   statusCode: string;
   isVoteOpen: boolean;
-  hasVoted: boolean;
+  /** null: 로그인·투표 여부를 아직 알 수 없음 */
+  hasVoted: boolean | null;
   now: Date;
   closingWindowMinutes?: number;
 }
@@ -87,8 +88,10 @@ export const resolvePredictionDeadlineBanner = ({
     mode: 'closing-soon',
     minutesUntilStart,
     headline: `승부예측 마감까지 ${minutesUntilStart}분`,
-    description: hasVoted
-      ? '투표가 완료되었습니다. 경기 시작 전까지 선택을 변경할 수 있습니다.'
-      : '아직 투표 전입니다. 경기 시작 전 승리 팀을 선택해보세요.',
+    description: hasVoted === null
+      ? '경기 시작 전까지 승부예측에 참여할 수 있습니다.'
+      : hasVoted
+        ? '투표가 완료되었습니다. 경기 시작 전까지 선택을 변경할 수 있습니다.'
+        : '아직 투표 전입니다. 경기 시작 전 승리 팀을 선택해보세요.',
   };
 };
