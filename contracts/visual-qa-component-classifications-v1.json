@@ -7108,17 +7108,6 @@
       "exportName": "AdminSirenIcon"
     },
     {
-      "id": "src/components/admin/AdminDetailIcons.tsx#AdminSparklesIcon",
-      "classification": "grouped-gallery",
-      "galleryId": "src/components/admin/AdminDetailIcons.tsx#icon-gallery",
-      "basis": "icon-symbol-or-module",
-      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
-      "owner": "frontend-platform",
-      "testEvidence": "visual-qa icon gallery exact symbol coverage",
-      "renderAccess": "module-export",
-      "exportName": "AdminSparklesIcon"
-    },
-    {
       "id": "src/components/admin/AdminDetailIcons.tsx#AdminUploadIcon",
       "classification": "grouped-gallery",
       "galleryId": "src/components/admin/AdminDetailIcons.tsx#icon-gallery",
@@ -13653,17 +13642,6 @@
       "exportName": "SearchIcon"
     },
     {
-      "id": "src/components/icons/OffseasonIcons.tsx#SparklesIcon",
-      "classification": "grouped-gallery",
-      "galleryId": "src/components/icons/OffseasonIcons.tsx#icon-gallery",
-      "basis": "icon-symbol-or-module",
-      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
-      "owner": "frontend-platform",
-      "testEvidence": "visual-qa icon gallery exact symbol coverage",
-      "renderAccess": "module-export",
-      "exportName": "SparklesIcon"
-    },
-    {
       "id": "src/components/icons/OffseasonIcons.tsx#TrendingUpIcon",
       "classification": "grouped-gallery",
       "galleryId": "src/components/icons/OffseasonIcons.tsx#icon-gallery",
@@ -13947,17 +13925,6 @@
       "testEvidence": "visual-qa icon gallery exact symbol coverage",
       "renderAccess": "module-export",
       "exportName": "SearchIcon"
-    },
-    {
-      "id": "src/components/icons/PublicFeatureIcons.tsx#SparklesIcon",
-      "classification": "grouped-gallery",
-      "galleryId": "src/components/icons/PublicFeatureIcons.tsx#icon-gallery",
-      "basis": "icon-symbol-or-module",
-      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
-      "owner": "frontend-platform",
-      "testEvidence": "visual-qa icon gallery exact symbol coverage",
-      "renderAccess": "module-export",
-      "exportName": "SparklesIcon"
     },
     {
       "id": "src/components/icons/PublicFeatureIcons.tsx#TrendingUpIcon",
@@ -14586,6 +14553,17 @@
       "exportName": "SeatDiamondIcon"
     },
     {
+      "id": "src/components/icons/SeatCategoryIcons.tsx#SeatBaseballIcon",
+      "classification": "grouped-gallery",
+      "galleryId": "src/components/icons/SeatCategoryIcons.tsx#icon-gallery",
+      "basis": "icon-symbol-or-module",
+      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
+      "owner": "frontend-platform",
+      "testEvidence": "visual-qa icon gallery exact symbol coverage",
+      "renderAccess": "module-export",
+      "exportName": "SeatBaseballIcon"
+    },
+    {
       "id": "src/components/icons/SeatCategoryIcons.tsx#SeatEyeIcon",
       "classification": "grouped-gallery",
       "galleryId": "src/components/icons/SeatCategoryIcons.tsx#icon-gallery",
@@ -14914,6 +14892,17 @@
       "testEvidence": "visual-qa icon gallery exact symbol coverage",
       "renderAccess": "module-export",
       "exportName": "MapPinIcon"
+    },
+    {
+      "id": "src/components/icons/StadiumGuideIcons.tsx#PhoneIcon",
+      "classification": "grouped-gallery",
+      "galleryId": "src/components/icons/StadiumGuideIcons.tsx#icon-gallery",
+      "basis": "icon-symbol-or-module",
+      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
+      "owner": "frontend-platform",
+      "testEvidence": "visual-qa icon gallery exact symbol coverage",
+      "renderAccess": "module-export",
+      "exportName": "PhoneIcon"
     },
     {
       "id": "src/components/icons/StadiumGuideIcons.tsx#MinusIcon",
@@ -16692,17 +16681,6 @@
       "exportName": "MyPageSmartphoneIcon"
     },
     {
-      "id": "src/components/mypage/MyPageFlowIcons.tsx#MyPageSparklesIcon",
-      "classification": "grouped-gallery",
-      "galleryId": "src/components/mypage/MyPageFlowIcons.tsx#icon-gallery",
-      "basis": "icon-symbol-or-module",
-      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
-      "owner": "frontend-platform",
-      "testEvidence": "visual-qa icon gallery exact symbol coverage",
-      "renderAccess": "module-export",
-      "exportName": "MyPageSparklesIcon"
-    },
-    {
       "id": "src/components/mypage/MyPageFlowIcons.tsx#MyPageTicketIcon",
       "classification": "grouped-gallery",
       "galleryId": "src/components/mypage/MyPageFlowIcons.tsx#icon-gallery",
@@ -17097,17 +17075,6 @@
       "testEvidence": "visual-qa icon gallery exact symbol coverage",
       "renderAccess": "module-export",
       "exportName": "MyPageSmartphoneIcon"
-    },
-    {
-      "id": "src/components/mypage/MyPageIcons.tsx#MyPageSparklesIcon",
-      "classification": "grouped-gallery",
-      "galleryId": "src/components/mypage/MyPageIcons.tsx#icon-gallery",
-      "basis": "icon-symbol-or-module",
-      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
-      "owner": "frontend-platform",
-      "testEvidence": "visual-qa icon gallery exact symbol coverage",
-      "renderAccess": "module-export",
-      "exportName": "MyPageSparklesIcon"
     },
     {
       "id": "src/components/mypage/MyPageIcons.tsx#MyPageStarIcon",
@@ -19193,17 +19160,6 @@
       "testEvidence": "visual-qa icon gallery exact symbol coverage",
       "renderAccess": "module-export",
       "exportName": "PredictionShieldIcon"
-    },
-    {
-      "id": "src/components/prediction/PredictionShellIcons.tsx#PredictionSparklesIcon",
-      "classification": "grouped-gallery",
-      "galleryId": "src/components/prediction/PredictionShellIcons.tsx#icon-gallery",
-      "basis": "icon-symbol-or-module",
-      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
-      "owner": "frontend-platform",
-      "testEvidence": "visual-qa icon gallery exact symbol coverage",
-      "renderAccess": "module-export",
-      "exportName": "PredictionSparklesIcon"
     },
     {
       "id": "src/components/prediction/PredictionShellIcons.tsx#PredictionTargetIcon",

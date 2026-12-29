@@ -79,9 +79,9 @@ describe('Admin route dark-only theme boundary', () => {
         const bounds = scope.getBoundingClientRect();
 
         expect(scope.classList.contains('dark'), 'Admin theme boundary is always dark').to.eq(true);
-        expect(view.getComputedStyle(scope).backgroundColor).to.eq('rgb(2, 6, 23)');
-        expect(view.getComputedStyle(document.documentElement).backgroundColor, 'document canvas is dark').to.eq('rgb(2, 6, 23)');
-        expect(view.getComputedStyle(document.body).backgroundColor, 'body canvas is dark').to.eq('rgb(2, 6, 23)');
+        expect(view.getComputedStyle(scope).backgroundColor).to.eq('rgb(0, 0, 0)');
+        expect(view.getComputedStyle(document.documentElement).backgroundColor, 'document canvas is dark').to.eq('rgb(0, 0, 0)');
+        expect(view.getComputedStyle(document.body).backgroundColor, 'body canvas is dark').to.eq('rgb(0, 0, 0)');
         expect(view.getComputedStyle(document.body).colorScheme, 'native controls use dark scheme').to.eq('dark');
         expect(main && view.getComputedStyle(main).backgroundColor).to.eq('rgb(2, 6, 23)');
         expect(main && scope.contains(main), 'Admin main is inside the dark boundary').to.eq(true);
@@ -93,7 +93,7 @@ describe('Admin route dark-only theme boundary', () => {
         const footer = $footer[0] as HTMLElement;
         const view = footer.ownerDocument.defaultView!;
         expect(footer.closest('[data-testid="admin-route-theme"]')).not.to.eq(null);
-        expect(view.getComputedStyle(footer).backgroundColor).to.eq('rgb(17, 24, 39)');
+        expect(view.getComputedStyle(footer).backgroundColor).to.eq('rgb(14, 17, 16)');
       });
       cy.document().should((document) => {
         expect(document.defaultView?.localStorage.getItem('kbo-theme')).to.eq(scenario.theme);
