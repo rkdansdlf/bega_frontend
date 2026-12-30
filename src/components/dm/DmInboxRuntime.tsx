@@ -16,6 +16,7 @@ import {
 export type DmInboxRuntimeVisualQaStateOverride = {
   rooms: DmInboxRoom[];
   isLoading: boolean;
+  hasLoadError?: boolean;
   onRoomClick?: (room: DmInboxRoom) => void;
 };
 
@@ -154,7 +155,7 @@ export default function DmInboxRuntime({
   });
   const rooms = visualQaStateOverride?.rooms ?? inboxQuery.data ?? [];
   const isLoading = visualQaStateOverride?.isLoading ?? inboxQuery.isLoading;
-  const hasLoadError = visualQaStateOverride === undefined && inboxQuery.isLoadingError;
+  const hasLoadError = visualQaStateOverride?.hasLoadError ?? inboxQuery.isLoadingError;
 
   const handleRoomClick = (room: DmInboxRoom) => {
     visualQaStateOverride?.onRoomClick?.(room);
