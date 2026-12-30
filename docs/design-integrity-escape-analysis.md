@@ -2175,7 +2175,7 @@ CI가 잡아 준 것도 있다. 채팅·체크인·신청 관리가 함께 쓰�
 
 | 스펙 | A | B | C | D | E | K(대조군) |
 |---|---|---|---|---|---|---|
-| bookmarks-image-focus-design | @bA | @bB | @bC | @bD | - | 0/2 |
+| bookmarks-image-focus-design | 2/2 | 1/2 | 1/2 | 2/2 | - | 0/2 |
 | chatbot-saved-lists-design | 2/2 | 1/2 | 1/2 | 1/2 | 1/2 | 0/2 |
 | cheer-card-mobile-boundaries | 4/8 | 4/8 | 3/8 | 1/8 | - | 0/8 |
 | cheer-defect-fix-regression | - | 1/20 | - | 1/20 | 1/20 | 0/20 |
