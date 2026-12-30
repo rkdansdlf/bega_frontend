@@ -240,15 +240,15 @@ export default function CheerDetail({
             <div data-testid="cheer-detail-route" className="min-h-screen bg-[var(--cheer-page-bg)] font-sans pb-20">
                 <div className="sticky top-0 z-10 flex h-14 items-center justify-between border-b border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)]/80 px-4 backdrop-blur-md">
                     <div className="h-8 w-8 animate-skeleton-pulse rounded-full bg-[var(--cheer-chip-bg)]" />
-                    <div className="h-4 w-40 animate-skeleton-pulse rounded bg-[var(--cheer-chip-bg)]" />
+                    <div className="mx-2 h-4 w-40 min-w-0 animate-skeleton-pulse rounded bg-[var(--cheer-chip-bg)]" />
                     <div className="w-9" />
                 </div>
                 <div className="mx-auto max-w-3xl space-y-6 p-5">
                     <div className="flex items-center gap-3">
-                        <div className="h-10 w-10 animate-skeleton-pulse rounded-full bg-[var(--cheer-chip-bg)]" />
-                        <div className="space-y-2">
-                            <div className="h-3 w-24 animate-skeleton-pulse rounded bg-[var(--cheer-chip-bg)]" />
-                            <div className="h-3 w-32 animate-skeleton-pulse rounded bg-[var(--cheer-chip-bg)]" />
+                        <div className="h-10 w-10 shrink-0 animate-skeleton-pulse rounded-full bg-[var(--cheer-chip-bg)]" />
+                        <div className="min-w-0 flex-1 space-y-2">
+                            <div className="h-3 w-24 max-w-full animate-skeleton-pulse rounded bg-[var(--cheer-chip-bg)]" />
+                            <div className="h-3 w-32 max-w-full animate-skeleton-pulse rounded bg-[var(--cheer-chip-bg)]" />
                         </div>
                     </div>
                     <div className="space-y-3">
@@ -271,7 +271,7 @@ export default function CheerDetail({
         return (
             <div data-testid="cheer-detail-route" className="min-h-screen bg-[var(--cheer-page-bg)] font-sans px-4 py-12">
                 <div className="mx-auto flex max-w-xl justify-center">
-                    <div className="w-full rounded-3xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] p-6 text-center shadow-sm">
+                    <div className="w-full rounded-3xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] p-[min(1.5rem,5vw)] text-center shadow-sm break-keep [overflow-wrap:anywhere]">
                         <p className="text-base font-bold text-slate-900 dark:text-white">
                             게시글을 불러오지 못했습니다.
                         </p>
@@ -279,10 +279,10 @@ export default function CheerDetail({
                             {detailErrorMessage}
                         </p>
                         <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:justify-center">
-                            <Button onClick={() => void refetchPost()}>
+                            <Button size="touch" onClick={() => void refetchPost()}>
                                 다시 시도
                             </Button>
-                            <Button variant="outline" onClick={() => navigate('/cheer')}>
+                            <Button size="touch" variant="outline" onClick={() => navigate('/cheer')}>
                                 목록으로 돌아가기
                             </Button>
                         </div>
@@ -303,10 +303,10 @@ export default function CheerDetail({
                             <div className="mb-4 h-1.5 animate-skeleton-pulse rounded-full bg-[var(--cheer-chip-bg)]" />
                             <div className="space-y-4">
                                 <div className="flex items-start gap-3">
-                                    <div className="h-10 w-10 animate-skeleton-pulse rounded-full bg-[var(--cheer-chip-bg)]" />
-                                    <div className="flex-1 space-y-2">
-                                        <div className="h-4 w-40 animate-skeleton-pulse rounded bg-[var(--cheer-chip-bg)]" />
-                                        <div className="h-3 w-56 animate-skeleton-pulse rounded bg-[var(--cheer-chip-bg)]" />
+                                    <div className="h-10 w-10 shrink-0 animate-skeleton-pulse rounded-full bg-[var(--cheer-chip-bg)]" />
+                                    <div className="min-w-0 flex-1 space-y-2">
+                                        <div className="h-4 w-40 max-w-full animate-skeleton-pulse rounded bg-[var(--cheer-chip-bg)]" />
+                                        <div className="h-3 w-56 max-w-full animate-skeleton-pulse rounded bg-[var(--cheer-chip-bg)]" />
                                     </div>
                                 </div>
                                 <div className="h-32 animate-skeleton-pulse rounded-22 bg-[var(--cheer-chip-bg)]" />

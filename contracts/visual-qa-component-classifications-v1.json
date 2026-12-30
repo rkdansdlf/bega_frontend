@@ -9621,6 +9621,15 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/dm/DmInboxRuntime.tsx#ErrorState",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/dm/DmInboxRuntime.tsx#RoomRow",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",

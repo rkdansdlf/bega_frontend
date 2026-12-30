@@ -1115,6 +1115,13 @@ test('DmInboxRuntime adapter binds local room, auth, loading, and navigation sta
   assert.equal((loading.props.visualQaStateOverride as { isLoading: boolean }).isLoading, true);
   assert.equal(loading.harnessAuthState?.user?.handle, 'visual-qa-dm-inbox');
 
+  const loadError = resolveComponentStateAdapter('dm.inbox-runtime', {
+    componentId,
+    states: { data: 'empty', permissions: 'user', interactions: 'default', system: 'error-recoverable' },
+    variants: { theme: 'light' },
+  });
+  assert.equal((loadError.props.visualQaStateOverride as { hasLoadError?: boolean }).hasLoadError, true);
+
   const click = resolveComponentStateAdapter('dm.inbox-runtime', {
     componentId,
     states: { data: 'long-korean', permissions: 'user', interactions: 'click', system: 'idle' },

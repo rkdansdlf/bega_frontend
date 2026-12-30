@@ -123,6 +123,7 @@ const resolveDmInboxRuntimeAdapter = (
   const system = requireStateValueFromMap(context, 'system', {
     idle: 'idle',
     loading: 'loading',
+    'error-recoverable': 'error-recoverable',
   });
   const theme = resolveDeclaredVariant<'light' | 'dark'>(context, 'theme', {
     light: 'light',
@@ -141,6 +142,7 @@ const resolveDmInboxRuntimeAdapter = (
   const visualQaStateOverride: DmInboxRuntimeVisualQaStateOverride = {
     rooms,
     isLoading: system === 'loading',
+    hasLoadError: system === 'error-recoverable',
     onRoomClick: (room) => emitVisualQaInteraction(DM_INBOX_RUNTIME_INTERACTION_EVENT, {
       roomId: room.roomId,
       value: 'room',

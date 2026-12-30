@@ -94497,9 +94497,10 @@
         "system": {
           "values": [
             "idle",
-            "loading"
+            "loading",
+            "error-recoverable"
           ],
-          "reason": "The runtime exposes the production loading skeleton and resolved local room surface without external transport.",
+          "reason": "The runtime exposes the production loading skeleton, load-failure alert, and resolved local room surface without external transport.",
           "owner": "frontend-messaging",
           "testEvidence": "src/components/dm/DmInboxRuntime.tsx"
         }
@@ -94555,6 +94556,56 @@
         "hostScenarioIds": [
           "state:src/components/dm/DmInboxRuntime.tsx#DmInboxRuntime:data=empty|permissions=anonymous|interactions=default|system=idle|variant.theme=light",
           "state:src/components/dm/DmInboxRuntime.tsx#DmInboxRuntime:data=empty|permissions=anonymous|interactions=default|system=idle|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The hosted leaf is mounted by direct parent src/components/dm/DmInboxRuntime.tsx#DmInboxRuntime; payload coverage remains with the parent contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/dm/DmInboxRuntime.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted leaf does not make an independent authorization decision.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/dm/DmInboxRuntime.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership remains with the direct parent or child contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/dm/DmInboxRuntime.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The hosted leaf performs no independent transport request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/dm/DmInboxRuntime.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct parent scenarios.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/dm/DmInboxRuntime.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/dm/DmInboxRuntime.tsx#ErrorState",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/dm/DmInboxRuntime.tsx#DmInboxRuntime:data=empty|permissions=user|interactions=default|system=error-recoverable|variant.theme=light",
+          "state:src/components/dm/DmInboxRuntime.tsx#DmInboxRuntime:data=empty|permissions=user|interactions=default|system=error-recoverable|variant.theme=dark"
         ]
       },
       "axes": {
