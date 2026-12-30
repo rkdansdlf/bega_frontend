@@ -2,6 +2,7 @@
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 import { readabilityFindings } from '../support/clippedControls';
+import { EXCEPT_LOCAL_STATIC_FILES } from '../support/requestIsolation';
 
 describe('Inbox local-only request lifecycle and row presentation', () => {
     // Reduced by detection (docs/design-integrity-escape-analysis.md §30-2).
@@ -21,7 +22,7 @@ describe('Inbox local-only request lifecycle and row presentation', () => {
             const gate = new Cypress.Promise<void>((resolve) => { release = resolve; });
             const mutations: Array<{ method: string; path: string }> = [], requests: Array<Record<string, unknown>> = [], observations: Array<Record<string, unknown>> = [], findings: string[] = [];
             const persist = () => cy.writeFile(`${Cypress.config('screenshotsFolder')}/inbox-${id}.json`, { width, font, theme, phase, foreignBlocked, mutations, requests, observations, findings });
-            cy.intercept({ url: '**', middleware: true }, (req) => {
+            cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
                 const url = new URL(req.url), mutation = !['GET', 'HEAD', 'OPTIONS'].includes(req.method);
                 if (mutation) mutations.push({ method: req.method, path: url.pathname });
                 if (url.origin !== origin) { foreignBlocked++; return req.reply({ forceNetworkError: true, log: false }); }

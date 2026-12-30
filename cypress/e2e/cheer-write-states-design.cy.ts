@@ -4,6 +4,7 @@ const noScrollSelectOptions: Partial<Cypress.SelectOptions> & { scrollBehavior: 
 
 import { seedCypressAuthState } from '../support/auth';
 import { readabilityFindings } from '../support/clippedControls';
+import { EXCEPT_LOCAL_STATIC_FILES } from '../support/requestIsolation';
 
 describe('Cheer write pre-publication synthetic design baseline', () => {
     // Reduced by detection (docs/design-integrity-escape-analysis.md §30-2).
@@ -21,7 +22,7 @@ describe('Cheer write pre-publication synthetic design baseline', () => {
             const blockedMutations: Array<{ method: string; path: string; origin: 'local' | 'foreign' }> = [];
             const findings: string[] = [], observations: Array<Record<string, unknown>> = [];
             const persist = () => cy.writeFile(`${Cypress.config('screenshotsFolder')}/cheer-write-${id}.json`, { width, font, theme, writes, blockedMutations, foreignRequestsBlocked, findings, observations });
-            cy.intercept({ url: '**', middleware: true }, (req) => {
+            cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
                 const url = new URL(req.url);
                 if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
                     blockedMutations.push({ method: req.method, path: url.pathname, origin: url.origin === origin.origin ? 'local' : 'foreign' });

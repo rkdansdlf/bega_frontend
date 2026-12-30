@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { EXCEPT_LOCAL_STATIC_FILES } from '../support/requestIsolation';
 
 let unexpectedNetworkRequests: string[] = [];
 let isolatedWebSocketUrls: string[] = [];
@@ -214,7 +215,7 @@ const installNetworkIsolation = () => {
   isolatedWebSocketUrls = [];
   const appOrigin = new URL(Cypress.config('baseUrl') ?? 'http://127.0.0.1:4173').origin;
 
-  cy.intercept('**', (request) => {
+  cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES }, (request) => {
     const url = new URL(request.url);
     if (url.origin !== appOrigin) {
       unexpectedNetworkRequests.push(`${request.method} ${request.url}`);

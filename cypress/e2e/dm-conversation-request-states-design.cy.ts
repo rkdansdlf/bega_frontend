@@ -2,6 +2,7 @@
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 import { readabilityFindings } from '../support/clippedControls';
+import { EXCEPT_LOCAL_STATIC_FILES } from '../support/requestIsolation';
 
 // Bootstrap POST is intercepted locally; never send, delete or mark real messages read.
 describe('DM conversation request-state design', () => {
@@ -23,7 +24,7 @@ describe('DM conversation request-state design', () => {
       const persist = () => cy.then(() => cy.writeFile(`${Cypress.config('screenshotsFolder')}/dm-request-${id}.json`, {
         width, font, theme, recovery, bootstrapCount, historyCount, socketFactories, foreignBlocked, mutations, unexpected, findings, observations, finished,
       }));
-      cy.intercept({ url: '**', middleware: true }, (req) => {
+      cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
         const url = new URL(req.url);
         const bootstrap = req.method === 'POST' && url.origin === origin && url.pathname === '/api/dm/rooms' && url.search === '';
         if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && !bootstrap) {

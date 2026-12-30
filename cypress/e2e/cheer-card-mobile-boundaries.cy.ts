@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { EXCEPT_LOCAL_STATIC_FILES } from '../support/requestIsolation';
 
 const viewer = {
   id: 970201, email: 'synthetic@example.invalid', name: '합성 작성자', handle: 'synthetic_author',
@@ -41,7 +42,7 @@ describe('shared Cheer card responsive boundaries', () => {
         ...(view === 'feed' ? { shareMode: 'EXTERNAL_LINK', sourceInfo: { url: 'https://example.invalid/synthetic' } } : {}),
         ...(view === 'profile' ? { author: 'syntheticauthor'.repeat(4), repostType: 'SIMPLE', originalPost: { id: 970102, author: '합성 원작성자', authorHandle: 'synthetic_original', teamId: 'LG', content: '합성 원문', likeCount: 1234, commentCount: 1234, repostCount: 1234, imageUrls: [`${origin.origin}/synthetic-cheer-good.svg`, `${origin.origin}/synthetic-cheer-missing.svg`] } } : {}),
       };
-      cy.intercept({ url: '**', middleware: true }, (req) => {
+      cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
         const url = new URL(req.url);
         if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
           writes.push(`${req.method} ${url.pathname}`); return req.reply({ statusCode: 503, body: {} });

@@ -2,6 +2,7 @@
 
 import { seedCypressAuthState } from '../support/auth';
 import { readabilityFindings } from '../support/clippedControls';
+import { EXCEPT_LOCAL_STATIC_FILES } from '../support/requestIsolation';
 
 // Complements, not repeats, the existing loading/error/empty/populated matrix.
 describe('Bookmarks image and closed-swipe keyboard evidence', () => {
@@ -16,7 +17,7 @@ describe('Bookmarks image and closed-swipe keyboard evidence', () => {
             let mutationsBlocked = 0, foreignBlocked = 0;
             const observations: Array<Record<string, unknown>> = [], findings: string[] = [];
             const persist = () => cy.writeFile(`${Cypress.config('screenshotsFolder')}/bookmarks-${id}.json`, { width, font, theme, mutationsBlocked, foreignBlocked, findings, observations });
-            cy.intercept({ url: '**', middleware: true }, (req) => {
+            cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
                 const url = new URL(req.url);
                 if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) mutationsBlocked++;
                 if (url.origin !== origin.origin) { foreignBlocked++; return req.reply({ forceNetworkError: true, log: false }); }

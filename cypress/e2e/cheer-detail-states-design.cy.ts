@@ -2,6 +2,7 @@
 
 import { seedCypressAuthState } from '../support/auth';
 import { readabilityFindings } from '../support/clippedControls';
+import { EXCEPT_LOCAL_STATIC_FILES } from '../support/requestIsolation';
 
 describe('Cheer detail synthetic state design baseline', () => {
     // Reduced by detection (docs/design-integrity-escape-analysis.md §30-2).
@@ -20,7 +21,7 @@ describe('Cheer detail synthetic state design baseline', () => {
             const commentsGate = new Cypress.Promise<void>((resolve) => { releaseComments = resolve; });
             const findings: string[] = [], observations: Array<Record<string, unknown>> = [], responses: Array<Record<string, unknown>> = [];
             const persist = () => cy.writeFile(`${Cypress.config('screenshotsFolder')}/cheer-detail-${id}.json`, { width, font, theme, writes, findings, observations, responses });
-            cy.intercept({ url: '**', middleware: true }, (req) => {
+            cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
                 const url = new URL(req.url);
                 if (url.origin !== origin.origin) return req.reply({ forceNetworkError: true, log: false });
                 if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {

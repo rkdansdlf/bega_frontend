@@ -3,6 +3,7 @@
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 import { readabilityFindings } from '../support/clippedControls';
 import type { ChatFavoriteItem, ChatSessionSummary } from '../../src/types/chatbot';
+import { EXCEPT_LOCAL_STATIC_FILES } from '../support/requestIsolation';
 
 describe('Saved chatbot lists from My Page without conversation mutations', () => {
   // Reduced by detection (docs/design-integrity-escape-analysis.md §30-2).
@@ -34,7 +35,7 @@ describe('Saved chatbot lists from My Page without conversation mutations', () =
           rejections.push(error.message); findings.push('synthetic saved-list503 caused uncaught rejection'); return false;
         }
       });
-      cy.intercept({ url: '**', middleware: true }, (req) => {
+      cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
         const url = new URL(req.url);
         if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
           mutations.push(`${req.method} ${url.href}`); return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_MUTATION' });
