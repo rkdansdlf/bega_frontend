@@ -787,6 +787,38 @@ describe('Prediction Lazy Load', () => {
         });
     });
 
+    it('loads the target day itself when it is clicked while the failing prefetch is still in flight', () => {
+        let nextDateRequestCount = 0;
+
+        cy.intercept('GET', '**/api/matches/day*', (req) => {
+            const date = new URL(req.url).searchParams.get('date') || '';
+            if (date !== nextDate) {
+                req.reply({ statusCode: 200, body: buildDayResponse(today, [], null, nextDate) });
+                return;
+            }
+
+            nextDateRequestCount += 1;
+            if (nextDateRequestCount === 1) {
+                req.reply({ statusCode: 500, delay: 2500, body: { message: 'prefetch failed' } });
+                return;
+            }
+            req.reply({ statusCode: 200, body: buildDayResponse(nextDate, [], today, null) });
+        }).as('getMatchDay');
+
+        openPredictionPage('/prediction', 'getMatchDay', installDeferredIdleControl);
+        flushPredictionAdjacentPrefetchWork(today);
+        cy.wrap(null).should(() => {
+            expect(nextDateRequestCount, 'prefetch is on its way').to.eq(1);
+        });
+        cy.get(`[data-testid="prediction-schedule-date-button"][data-date="${nextDate}"]`).click({ force: true });
+        cy.wrap(null).should(() => {
+            expect(nextDateRequestCount, 'click asks again after the prefetch fails').to.eq(2);
+        });
+        cy.get(`[data-testid="prediction-schedule-date-button"][data-date="${nextDate}"]`, { timeout: 15000 })
+            .should('have.attr', 'aria-pressed', 'true');
+        cy.contains('미래 구간 조회 실패').should('not.exist');
+    });
+
     it('loads AdvancedMatchCard first and defers coaching enhancements until requested', () => {
         const detailGameId = '20260203HHSS1';
 
@@ -996,7 +1028,9 @@ describe('Prediction Lazy Load', () => {
             win.dispatchEvent(new Event('focus'));
             (win as PredictionDeferredIdleWindow).__flushPredictionDeferredWork?.();
         });
-        cy.wait(100);
+        // 다음 주기가 실제로 돌 때까지 기다린다. 시간만 재면 주기가 늦을 때 아무것도 확인하지 않고 통과한다.
+        cy.wait('@getManualRelayLiveSnapshotLazy');
+        cy.wait(500);
         // Only /live-relay polling is suppressed by manual-data-required — the
         // /live score snapshot is independent and keeps polling normally on
         // every tick (including this focus-triggered one).
@@ -1191,7 +1225,8 @@ describe('Prediction Lazy Load', () => {
         installMatchDayResponse(deepLinkDate, nextDate, deepLinkGameId);
         openPredictionPage(
             `/prediction?gameId=${deepLinkGameId}&date=${deepLinkDate}`,
-            'getPredictionBootstrapLazy'
+            'getPredictionBootstrapLazy',
+            installDeferredIdleControl
         );
 
         cy.get('[data-testid="prediction-match-detail-root"]').should('be.visible');

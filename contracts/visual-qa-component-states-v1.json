@@ -28330,6 +28330,60 @@
       "constraints": []
     },
     {
+      "id": "src/components/mate/MateCheckIn.tsx#MateCheckInDiaryPrefillCard",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/mate/MateCheckInDiaryPrefillCard.tsx#MateCheckInDiaryPrefillCard:data=long-korean|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MateCheckInDiaryPrefillCard.tsx#MateCheckInDiaryPrefillCard:data=long-korean|interactions=default|variant.theme=light",
+          "state:src/components/mate/MateCheckInDiaryPrefillCard.tsx#MateCheckInDiaryPrefillCard:data=single|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MateCheckInDiaryPrefillCard.tsx#MateCheckInDiaryPrefillCard:data=single|interactions=default|variant.theme=light",
+          "state:src/components/mate/MateCheckInDiaryPrefillCard.tsx#MateCheckInDiaryPrefillCard:data=populated|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MateCheckInDiaryPrefillCard.tsx#MateCheckInDiaryPrefillCard:data=populated|interactions=default|variant.theme=light"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates data coverage to the direct MateCheckInDiaryPrefillCard contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateCheckIn.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates permissions coverage to the direct MateCheckInDiaryPrefillCard contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateCheckIn.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates interactions coverage to the direct MateCheckInDiaryPrefillCard contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateCheckIn.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates system coverage to the direct MateCheckInDiaryPrefillCard contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateCheckIn.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme coverage is verified by the referenced direct scenarios.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateCheckInDiaryPrefillCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/mate/MateCheckInActionRuntime.tsx#MateCheckInActionRuntime",
       "status": "registered",
       "renderAccess": "module-export",
@@ -29992,6 +30046,64 @@
             "reason": "The pending and resolved status surfaces are theme-aware.",
             "owner": "frontend-mate",
             "testEvidence": "src/components/mate/MateCheckInContentRuntime.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/mate/MateCheckInDiaryPrefillCard.tsx#MateCheckInDiaryPrefillCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.checkin-diary-prefill-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single",
+            "populated",
+            "long-korean"
+          ],
+          "reason": "single is an unwritten check-in, populated is an already written diary, and long-korean covers long Korean seat and memo copy. Ineligible or failed lookups render nothing.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateCheckInDiaryPrefillCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card mounts only after the viewer has checked in and has no role-specific branch.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateCheckIn.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "Draft hand-off and navigation are covered by the browser test; harness states render the resting view.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateCheckInDiaryPrefillCard.test.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass initialPrefill and perform no network request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateCheckInDiaryPrefillCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card, badge and action follow both application themes.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateCheckInDiaryPrefillCard.tsx"
           }
         ]
       },
@@ -63153,6 +63265,56 @@
         "system": {
           "notApplicable": {
             "reason": "The hosted action bar performs no independent transport request.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme and state dimensions are covered by the referenced direct host scenarios.",
+          "owner": "frontend-stadium",
+          "testEvidence": "cypress/e2e/stadium.cy.ts"
+        }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/stadium/StadiumGuideRuntime.tsx#StadiumTodayContextCard",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/stadium/StadiumGuideRuntime.tsx#StadiumGuideRuntime:data=single|interactions=default|system=idle|variant.theme=light",
+          "state:src/components/stadium/StadiumGuideRuntime.tsx#StadiumGuideRuntime:data=single|interactions=default|system=idle|variant.theme=dark"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The lazy wrapper is mounted by the StadiumGuideRuntime idle scenarios; its content is owned by StadiumTodayContextCard.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The hosted card does not make an authorization decision.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "Interaction ownership stays with the component test or cypress spec named as evidence.",
+            "owner": "frontend-stadium",
+            "testEvidence": "cypress/e2e/stadium.cy.ts"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The request is owned by StadiumTodayContextCard, not by the lazy wrapper.",
             "owner": "frontend-stadium",
             "testEvidence": "cypress/e2e/stadium.cy.ts"
           }

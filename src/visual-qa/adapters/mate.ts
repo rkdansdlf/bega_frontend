@@ -2218,10 +2218,47 @@ const resolveMatePendingReviewCardAdapter = (
   };
 };
 
+const resolveMateCheckInDiaryPrefillCardAdapter = (
+  context: ComponentStateAdapterContext,
+): ComponentStateAdapterResult => {
+  const data = requireStateValueFromMap(context, 'data', {
+    single: 'single',
+    populated: 'populated',
+    'long-korean': 'long-korean',
+  });
+  const theme = resolveDeclaredVariant<'light' | 'dark'>(context, 'theme', {
+    light: 'light',
+    dark: 'dark',
+  });
+  const isLongKorean = data === 'long-korean';
+  const section = isLongKorean ? '1루 내야 지정석 응원단상 바로 앞 통로 쪽 구역' : '레드석';
+
+  return {
+    props: {
+      partyId: 101,
+      initialPrefill: {
+        eligible: true,
+        partyId: 101,
+        gameDate: '2026-08-15',
+        stadium: '잠실야구장',
+        section,
+        seatDetail: '105블록',
+        alreadyWritten: data === 'populated',
+        existingDiaryId: data === 'populated' ? 555 : null,
+        suggestedMemo: `잠실야구장 ${section} 105블록에서 OB vs LG 메이트 직관!`,
+      },
+    },
+    captureSelector: '[data-testid="mate-checkin-diary-prefill-card"]',
+    surfaceClassName: 'block min-h-0 w-full max-w-sm overflow-visible bg-background p-2 shadow-none',
+    theme,
+  };
+};
+
 export const mateStateAdapters: Record<string, ComponentStateAdapter> = {
   'mate.apply-amount-policy': (context) => resolveMateApplySectionAdapter(context, 'amount-policy'),
   'mate.apply-message': (context) => resolveMateApplySectionAdapter(context, 'message'),
   'mate.apply-party-summary': (context) => resolveMateApplySectionAdapter(context, 'party-summary'),
+  'mate.checkin-diary-prefill-card': (context) => resolveMateCheckInDiaryPrefillCardAdapter(context),
   'mate.quick-check-in-card': (context) => resolveMateQuickCheckInCardAdapter(context),
   'mate.pending-review-card': (context) => resolveMatePendingReviewCardAdapter(context),
   'mate.guide-panel': (context) => resolveMateGuidePanelAdapter(context),

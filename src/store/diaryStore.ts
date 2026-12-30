@@ -12,6 +12,7 @@ export interface PendingDiaryDraft {
   block?: string;
   seatRow?: string;
   seatNumber?: string;
+  memo?: string;
 }
 
 interface DiaryState {

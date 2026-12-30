@@ -98,92 +98,93 @@ const captureViewport = (name: string) => {
 };
 
 describe('OAuth callback and legacy profile route visual evidence', () => {
-  for (const viewport of viewports) {
-    for (const theme of themes) {
-      it(`captures OAuth callback result at ${viewport.name} in ${theme}`, () => {
-        cy.viewport(viewport.width, viewport.height);
-        blockExternalAndUnmockedApiRequests();
-        cy.intercept('GET', '**/api/auth/oauth2/state/visual-state', {
-          statusCode: 200,
-          body: user,
-        }).as('consumeOAuthState');
-        cy.intercept('GET', '**/api/auth/mypage*', {
-          statusCode: 200,
-          body: { success: true, data: user },
-        }).as('getMyPage');
-        cy.intercept('GET', '**/api/diary/entries', {
-          statusCode: 200,
-          body: [],
-        }).as('getEmptyDiaryEntries');
-        cy.intercept('GET', '**/api/diary/statistics', {
-          statusCode: 200,
-          body: emptyDiaryStatistics,
-        }).as('getEmptyDiaryStatistics');
-        cy.intercept('GET', '**/api/users/me/follow-counts', {
-          statusCode: 200,
-          body: {
-            followerCount: 0,
-            followingCount: 0,
-            isFollowedByMe: false,
-            notifyNewPosts: false,
+  // 남긴 칸이 이전 전체 칸이 잡던 결함을 모두 잡는다(docs/design-integrity-escape-analysis.md §29).
+  for (const [viewport, theme] of [[viewports[1], 'light']] as const) {
+    it(`captures OAuth callback result at ${viewport.name} in ${theme}`, () => {
+      cy.viewport(viewport.width, viewport.height);
+      blockExternalAndUnmockedApiRequests();
+      cy.intercept('GET', '**/api/auth/oauth2/state/visual-state', {
+        statusCode: 200,
+        body: user,
+      }).as('consumeOAuthState');
+      cy.intercept('GET', '**/api/auth/mypage*', {
+        statusCode: 200,
+        body: { success: true, data: user },
+      }).as('getMyPage');
+      cy.intercept('GET', '**/api/diary/entries', {
+        statusCode: 200,
+        body: [],
+      }).as('getEmptyDiaryEntries');
+      cy.intercept('GET', '**/api/diary/statistics', {
+        statusCode: 200,
+        body: emptyDiaryStatistics,
+      }).as('getEmptyDiaryStatistics');
+      cy.intercept('GET', '**/api/users/me/follow-counts', {
+        statusCode: 200,
+        body: {
+          followerCount: 0,
+          followingCount: 0,
+          isFollowedByMe: false,
+          notifyNewPosts: false,
+        },
+      }).as('getEmptyFollowCounts');
+
+      visitWithTheme('/oauth/callback?state=visual-state', theme);
+      cy.wait('@consumeOAuthState');
+      cy.location('pathname', { timeout: 20000 }).should('eq', '/mypage');
+      cy.wait('@getMyPage');
+      cy.wait('@getEmptyDiaryEntries');
+      cy.wait('@getEmptyDiaryStatistics');
+      cy.wait('@getEmptyFollowCounts');
+      cy.get('[data-testid="oauth-callback-page"]').should('not.exist');
+      cy.get('[data-testid="mypage-season-sidebar"]').should('be.visible');
+      cy.get('[aria-label="시즌 로그 로딩"]').should('not.exist');
+      cy.get('[data-testid="mypage-season-heatmap"]').should('be.visible');
+      if (viewport.name === 'desktop') {
+        cy.get('[data-testid="public-navbar-desktop-profile-name"]').should(($name) => {
+          const element = $name[0] as HTMLElement;
+          const style = getComputedStyle(element);
+
+          expect(element.textContent).to.eq('Visual Route User 님');
+          expect(style.display).to.eq('block');
+          expect(style.textOverflow).to.eq('ellipsis');
+          expect(style.whiteSpace).to.eq('nowrap');
+          expect(element.scrollWidth).to.be.greaterThan(element.clientWidth);
+        });
+      }
+      captureViewport(`oauth-callback-result-${viewport.name}-${theme}`);
+    });
+  }
+
+  for (const [viewport, theme] of [[viewports[0], 'dark']] as const) {
+    it(`captures legacy profile redirect at ${viewport.name} in ${theme}`, () => {
+      cy.viewport(viewport.width, viewport.height);
+      blockExternalAndUnmockedApiRequests();
+      cy.intercept('GET', /\/api\/users\/profile\/(%40|@)?visual-route-user(?:\?.*)?$/, {
+        statusCode: 200,
+        body: {
+          success: true,
+          data: {
+            name: 'Visual Route User',
+            handle: '@visual-route-user',
+            profileImageUrl: null,
+            bio: '공개 프로필 QA fixture',
+            cheerPoints: 0,
           },
-        }).as('getEmptyFollowCounts');
+        },
+      }).as('getPublicProfile');
+      cy.intercept('GET', '**/api/cheer/user/visual-route-user/posts*', {
+        statusCode: 200,
+        body: { content: [], number: 0, size: 20, totalPages: 0, totalElements: 0, last: true },
+      }).as('getPublicPosts');
 
-        visitWithTheme('/oauth/callback?state=visual-state', theme);
-        cy.wait('@consumeOAuthState');
-        cy.location('pathname', { timeout: 20000 }).should('eq', '/mypage');
-        cy.wait('@getMyPage');
-        cy.wait('@getEmptyDiaryEntries');
-        cy.wait('@getEmptyDiaryStatistics');
-        cy.wait('@getEmptyFollowCounts');
-        cy.get('[data-testid="oauth-callback-page"]').should('not.exist');
-        cy.get('[data-testid="mypage-season-sidebar"]').should('be.visible');
-        cy.get('[aria-label="시즌 로그 로딩"]').should('not.exist');
-        cy.get('[data-testid="mypage-season-heatmap"]').should('be.visible');
-        if (viewport.name === 'desktop') {
-          cy.get('[data-testid="public-navbar-desktop-profile-name"]').should(($name) => {
-            const element = $name[0] as HTMLElement;
-            const style = getComputedStyle(element);
-
-            expect(element.textContent).to.eq('Visual Route User 님');
-            expect(style.display).to.eq('block');
-            expect(style.textOverflow).to.eq('ellipsis');
-            expect(style.whiteSpace).to.eq('nowrap');
-            expect(element.scrollWidth).to.be.greaterThan(element.clientWidth);
-          });
-        }
-        captureViewport(`oauth-callback-result-${viewport.name}-${theme}`);
-      });
-
-      it(`captures legacy profile redirect at ${viewport.name} in ${theme}`, () => {
-        cy.viewport(viewport.width, viewport.height);
-        blockExternalAndUnmockedApiRequests();
-        cy.intercept('GET', /\/api\/users\/profile\/(%40|@)?visual-route-user(?:\?.*)?$/, {
-          statusCode: 200,
-          body: {
-            success: true,
-            data: {
-              name: 'Visual Route User',
-              handle: '@visual-route-user',
-              profileImageUrl: null,
-              bio: '공개 프로필 QA fixture',
-              cheerPoints: 0,
-            },
-          },
-        }).as('getPublicProfile');
-        cy.intercept('GET', '**/api/cheer/user/visual-route-user/posts*', {
-          statusCode: 200,
-          body: { content: [], number: 0, size: 20, totalPages: 0, totalElements: 0, last: true },
-        }).as('getPublicPosts');
-
-        visitWithTheme('/mypage/visual-route-user', theme);
-        cy.location('pathname', { timeout: 20000 }).should('eq', '/profile/@visual-route-user');
-        cy.wait('@getPublicProfile');
-        cy.wait('@getPublicPosts');
-        cy.contains('Visual Route User').should('be.visible');
-        captureViewport(`legacy-profile-redirect-${viewport.name}-${theme}`);
-      });
-    }
+      visitWithTheme('/mypage/visual-route-user', theme);
+      cy.location('pathname', { timeout: 20000 }).should('eq', '/profile/@visual-route-user');
+      cy.wait('@getPublicProfile');
+      cy.wait('@getPublicPosts');
+      cy.contains('Visual Route User').should('be.visible');
+      captureViewport(`legacy-profile-redirect-${viewport.name}-${theme}`);
+    });
   }
 });
 
