@@ -6518,6 +6518,15 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/stadium/StadiumGuideRuntime.tsx#StadiumTodayContextCard",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/stadium/StadiumMapFallback.tsx#ACTION_BASE_CLASS",
       "classification": "nonvisual",
       "basis": "static-non-callable-runtime-shape",
@@ -6810,6 +6819,43 @@
       "owner": "frontend-platform",
       "renderAccess": "module-export",
       "exportName": "default"
+    },
+    {
+      "id": "src/components/admin/AdminAiFeedbackQualityPanel.tsx#AdminAiFeedbackQualityPanel",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/admin/AdminAiFeedbackQualityPanel.tsx#AdminAiFeedbackQualityView",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "AdminAiFeedbackQualityView"
+    },
+    {
+      "id": "src/components/admin/AdminAiFeedbackQualityPanel.tsx#PERIOD_OPTIONS",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=array-literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/admin/AdminAiOperationsPanel.tsx#AdminAiFeedbackQualityPanel",
+      "classification": "visual",
+      "basis": "reviewed-react-wrapper",
+      "reason": "The declaration is created with the React lazy component wrapper.",
+      "testEvidence": "visual-qa-component-inventory wrapper=lazy",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
     },
     {
       "id": "src/components/admin/AdminAiOperationsPanel.tsx#AdminAiOperationsPanel",

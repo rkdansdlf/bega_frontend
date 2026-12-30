@@ -1901,6 +1901,7 @@ type VisualQaReleaseDecisionState = {
 test('loading state adapters are explicit and unknown adapters fail closed', () => {
   assert.deepEqual(KNOWN_COMPONENT_STATE_ADAPTER_IDS, [
     'achievement.celebration-overlay',
+    'admin.ai-feedback-quality-view',
     'admin.ai-operations-panel',
     'admin.ai-operations-runtime',
     'admin.ai-release-decision-runtime',
