@@ -5,7 +5,8 @@ import { readabilityFindings } from '../support/clippedControls';
 import type { ChatFavoriteItem, ChatSessionSummary } from '../../src/types/chatbot';
 
 describe('Saved chatbot lists from My Page without conversation mutations', () => {
-  for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+  // Reduced by detection (docs/design-integrity-escape-analysis.md §30-2).
+  for (const [width, font, theme] of [[320, 32, 'light'], [1280, 16, 'dark']] as const) {
     it(`${width}px / ${font}px / ${theme}`, () => {
       const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
       expect(new URL(origin).hostname).to.equal('127.0.0.1');

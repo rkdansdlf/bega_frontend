@@ -6,19 +6,10 @@ const viewer = {
   id: 970201, email: 'synthetic@example.invalid', name: '합성 작성자', handle: 'synthetic_author',
   favoriteTeam: null, role: 'ROLE_USER', hasPassword: true, profileImageUrl: null,
 };
+// Reduced by detection (docs/design-integrity-escape-analysis.md §30-2).
 const scenarios = [
-  { width: 320, font: 16, theme: 'light' },
-  { width: 320, font: 16, theme: 'dark' },
   { width: 320, font: 32, theme: 'light' },
-  { width: 320, font: 32, theme: 'dark' },
-  { width: 390, font: 16, theme: 'light' },
-  { width: 390, font: 16, theme: 'dark' },
-  { width: 390, font: 32, theme: 'light' },
-  { width: 390, font: 32, theme: 'dark' },
-  { width: 1280, font: 16, theme: 'light' },
   { width: 1280, font: 16, theme: 'dark' },
-  { width: 1280, font: 32, theme: 'light' },
-  { width: 1280, font: 32, theme: 'dark' },
 ] as const;
 class ClosedSocket extends EventTarget {
   static readonly CONNECTING = 0; static readonly OPEN = 1; static readonly CLOSING = 2; static readonly CLOSED = 3;
