@@ -7,6 +7,7 @@ import type {
 
 const AdminCoachAutoBriefOpsPanelRuntime = lazy(() => import('./AdminCoachAutoBriefOpsPanelRuntime'));
 const AdminAiReleaseDecisionRuntime = lazy(() => import('./AdminAiReleaseDecisionRuntime'));
+const AdminAiFeedbackQualityPanel = lazy(() => import('./AdminAiFeedbackQualityPanel'));
 
 export interface AdminAiOperationsPanelVisualQaState {
   releaseDecisionPhase: 'fallback' | 'resolved';
@@ -120,6 +121,13 @@ export function AdminAiOperationsPanel({
       className="min-w-0 overflow-hidden"
     >
       {content}
+      {visualQaStateOverride ? null : (
+        <div className="mt-6 min-w-0">
+          <Suspense fallback={<p role="status" className="text-caption text-slate-400">챗봇 답변 평가 패널 로딩 중...</p>}>
+            <AdminAiFeedbackQualityPanel />
+          </Suspense>
+        </div>
+      )}
     </section>
   );
 }
