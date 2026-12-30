@@ -331,6 +331,7 @@
   align-items: center;
   color: hsl(var(--primary));
   font-weight: 500;
+  word-break: keep-all;
 }
 
 .auth-link:hover {

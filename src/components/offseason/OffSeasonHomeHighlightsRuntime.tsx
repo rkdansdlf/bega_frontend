@@ -63,7 +63,7 @@ export default function OffSeasonHomeHighlightsRuntime({
           <div className="bg-primary p-1.5 md:p-2 rounded-lg md:rounded-xl">
             <AwardIcon className="w-5 h-5 md:w-6 md:h-6 text-white" />
           </div>
-          <h2 className="text-xl md:text-2xl font-black text-primary">시상식 결과</h2>
+          <h2 className="min-w-0 break-keep text-[length:min(1.25rem,8vw)] md:text-2xl font-black text-primary">시상식 결과</h2>
         </div>
 
         {featuredAward ? (
@@ -120,7 +120,7 @@ export default function OffSeasonHomeHighlightsRuntime({
           <div className="bg-primary p-1.5 md:p-2 rounded-lg md:rounded-xl">
             <TrophyIcon className="w-5 h-5 md:w-6 md:h-6 text-white" />
           </div>
-          <h2 className="text-xl md:text-2xl font-black text-primary">{completedSeasonYear ? `${completedSeasonYear} ` : ''}포스트시즌 결과</h2>
+          <h2 className="min-w-0 break-keep text-[length:min(1.25rem,8vw)] md:text-2xl font-black text-primary">{completedSeasonYear ? `${completedSeasonYear} ` : ''}포스트시즌 결과</h2>
         </div>
 
         <Card className="p-4 md:p-10 overflow-x-auto bg-white dark:bg-card border border-gray-200 dark:border-border shadow-sm rounded-2xl md:rounded-3xl">
@@ -139,15 +139,15 @@ export default function OffSeasonHomeHighlightsRuntime({
                 <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-gray-300 dark:bg-border"></div>
                 <span className="text-15 font-bold text-gray-500 dark:text-white mb-2 block">와일드카드</span>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-3 px-3 py-2 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border">
-                    <span className="text-caption font-bold text-gray-500 dark:text-white w-6">5위</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border">
+                    <span className="text-caption font-bold text-gray-500 dark:text-white min-w-6 shrink-0 whitespace-nowrap">5위</span>
                     <TeamLogo team="NC" size={20} />
-                    <span className="font-bold text-gray-900 dark:text-white text-15">NC</span>
+                    <span className="whitespace-nowrap font-bold text-gray-900 dark:text-white text-15">NC</span>
                   </div>
-                  <div className="flex items-center gap-3 px-3 py-2 bg-card rounded-lg border-2 border-primary">
-                    <span className="text-caption font-bold text-primary w-6">4위</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 bg-card rounded-lg border-2 border-primary">
+                    <span className="text-caption font-bold text-primary min-w-6 shrink-0 whitespace-nowrap">4위</span>
                     <TeamLogo team="삼성" size={20} />
-                    <span className="font-bold text-gray-900 dark:text-white text-15">삼성</span>
+                    <span className="whitespace-nowrap font-bold text-gray-900 dark:text-white text-15">삼성</span>
                     <OffseasonPill className="ml-auto border-none bg-primary px-2 py-0.5 text-caption text-white">승</OffseasonPill>
                   </div>
                 </div>
@@ -157,15 +157,15 @@ export default function OffSeasonHomeHighlightsRuntime({
                 <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-primary"></div>
                 <span className="text-15 font-bold text-gray-500 dark:text-white mb-2 block">준플레이오프</span>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-3 px-3 py-2 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border">
-                    <span className="text-caption font-bold text-gray-500 dark:text-white w-6">3위</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border">
+                    <span className="text-caption font-bold text-gray-500 dark:text-white min-w-6 shrink-0 whitespace-nowrap">3위</span>
                     <TeamLogo team="SSG" size={20} />
-                    <span className="font-bold text-gray-900 dark:text-white text-15">SSG</span>
+                    <span className="whitespace-nowrap font-bold text-gray-900 dark:text-white text-15">SSG</span>
                   </div>
-                  <div className="flex items-center gap-3 px-3 py-2 bg-card rounded-lg border-2 border-primary">
-                    <span className="text-caption font-bold text-primary w-6">WC</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 bg-card rounded-lg border-2 border-primary">
+                    <span className="text-caption font-bold text-primary min-w-6 shrink-0 whitespace-nowrap">WC</span>
                     <TeamLogo team="삼성" size={20} />
-                    <span className="font-bold text-gray-900 dark:text-white text-15">삼성</span>
+                    <span className="whitespace-nowrap font-bold text-gray-900 dark:text-white text-15">삼성</span>
                     <OffseasonPill className="ml-auto border-none bg-primary px-2 py-0.5 text-caption text-white">승</OffseasonPill>
                   </div>
                 </div>
@@ -175,36 +175,36 @@ export default function OffSeasonHomeHighlightsRuntime({
                 <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-primary"></div>
                 <span className="text-15 font-bold text-gray-500 dark:text-white mb-2 block">플레이오프</span>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-3 px-3 py-2 bg-card rounded-lg border-2 border-primary">
-                    <span className="text-caption font-bold text-primary w-6">2위</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 bg-card rounded-lg border-2 border-primary">
+                    <span className="text-caption font-bold text-primary min-w-6 shrink-0 whitespace-nowrap">2위</span>
                     <TeamLogo team="한화" size={20} />
-                    <span className="font-bold text-gray-900 dark:text-white text-15">한화</span>
+                    <span className="whitespace-nowrap font-bold text-gray-900 dark:text-white text-15">한화</span>
                     <OffseasonPill className="ml-auto border-none bg-primary px-2 py-0.5 text-caption text-white">승</OffseasonPill>
                   </div>
-                  <div className="flex items-center gap-3 px-3 py-2 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border">
-                    <span className="text-caption font-bold text-gray-500 dark:text-white w-6">준PO</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border">
+                    <span className="text-caption font-bold text-gray-500 dark:text-white min-w-6 shrink-0 whitespace-nowrap">준PO</span>
                     <TeamLogo team="삼성" size={20} />
-                    <span className="font-bold text-gray-900 dark:text-white text-15">삼성</span>
+                    <span className="whitespace-nowrap font-bold text-gray-900 dark:text-white text-15">삼성</span>
                   </div>
                 </div>
               </div>
 
               <div className="relative pl-8">
                 <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-yellow-500"></div>
-                <div className="flex items-center gap-2 mb-2">
+                <div className="flex flex-wrap items-center gap-2 mb-2">
                   <CrownIcon className="w-4 h-4 text-yellow-500" />
-                  <span className="text-caption font-bold text-yellow-600 dark:text-yellow-400">한국시리즈</span>
+                  <span className="break-keep text-caption font-bold text-yellow-600 dark:text-yellow-400">한국시리즈</span>
                 </div>
                 <div className="space-y-2">
-                  <div className="flex items-center gap-3 px-4 py-3 bg-primary-deep rounded-xl">
-                    <span className="text-caption font-bold text-emerald-200 w-6">1위</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 bg-primary-deep rounded-xl">
+                    <span className="text-caption font-bold text-emerald-200 min-w-6 shrink-0 whitespace-nowrap">1위</span>
                     <TeamLogo team="LG" size={24} />
-                    <span className="font-bold text-white">LG</span>
+                    <span className="whitespace-nowrap font-bold text-white">LG</span>
                   </div>
-                  <div className="flex items-center gap-3 px-3 py-2 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border opacity-70">
-                    <span className="text-caption font-bold text-gray-500 dark:text-white w-6">PO</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border opacity-70">
+                    <span className="text-caption font-bold text-gray-500 dark:text-white min-w-6 shrink-0 whitespace-nowrap">PO</span>
                     <TeamLogo team="한화" size={20} />
-                    <span className="font-bold text-gray-900 dark:text-white text-15">한화</span>
+                    <span className="whitespace-nowrap font-bold text-gray-900 dark:text-white text-15">한화</span>
                   </div>
                 </div>
               </div>
@@ -218,15 +218,15 @@ export default function OffSeasonHomeHighlightsRuntime({
                     <div className="absolute right-[-48px] top-1/2 -translate-y-[1px] w-[48px] h-[2px] bg-gray-300 dark:bg-border"></div>
                     <div className="absolute right-[-48px] top-[-46px] bottom-[50%] w-[2px] bg-gray-300 dark:bg-border"></div>
 
-                    <div className="flex items-center gap-3 px-4 py-2 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border w-44">
-                      <span className="text-15 font-bold text-gray-500 dark:text-white w-8">5위</span>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border w-44">
+                      <span className="text-15 font-bold text-gray-500 dark:text-white min-w-8 shrink-0 whitespace-nowrap">5위</span>
                       <TeamLogo team="NC" size={24} />
-                      <span className="font-bold text-gray-900 dark:text-white">NC</span>
+                      <span className="whitespace-nowrap font-bold text-gray-900 dark:text-white">NC</span>
                     </div>
-                    <div className="flex items-center gap-3 px-4 py-2 bg-card rounded-lg border-2 border-primary w-44 relative z-10">
-                    <span className="text-15 font-bold text-primary w-8">4위</span>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 bg-card rounded-lg border-2 border-primary w-44 relative z-10">
+                    <span className="text-15 font-bold text-primary min-w-8 shrink-0 whitespace-nowrap">4위</span>
                       <TeamLogo team="삼성" size={24} />
-                      <span className="font-bold text-gray-900 dark:text-white">삼성</span>
+                      <span className="whitespace-nowrap font-bold text-gray-900 dark:text-white">삼성</span>
                       <OffseasonPill className="ml-auto border-none bg-primary px-2 py-0.5 text-caption text-white">승</OffseasonPill>
                     </div>
                   </div>
@@ -240,16 +240,16 @@ export default function OffSeasonHomeHighlightsRuntime({
                   <div className="absolute right-[-48px] top-1/2 -translate-y-[1px] w-[48px] h-[2px] bg-gray-300 dark:bg-border"></div>
                   <div className="absolute right-[-48px] top-[-46px] bottom-[50%] w-[2px] bg-gray-300 dark:bg-border"></div>
 
-                  <div className="flex items-center gap-3 px-4 py-3 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border w-48">
-                    <span className="text-15 font-bold text-gray-500 dark:text-white w-8">3위</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border w-48">
+                    <span className="text-15 font-bold text-gray-500 dark:text-white min-w-8 shrink-0 whitespace-nowrap">3위</span>
                     <TeamLogo team="SSG" size={24} />
-                    <span className="font-bold text-gray-900 dark:text-white">SSG</span>
+                    <span className="whitespace-nowrap font-bold text-gray-900 dark:text-white">SSG</span>
                   </div>
 
-                  <div className="flex items-center gap-3 px-4 py-3 bg-card rounded-lg border-2 border-primary w-48">
-                    <span className="text-15 font-bold text-primary w-8">WC</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 bg-card rounded-lg border-2 border-primary w-48">
+                    <span className="text-15 font-bold text-primary min-w-8 shrink-0 whitespace-nowrap">WC</span>
                     <TeamLogo team="삼성" size={24} />
-                    <span className="font-bold text-gray-900 dark:text-white">삼성</span>
+                    <span className="whitespace-nowrap font-bold text-gray-900 dark:text-white">삼성</span>
                     <OffseasonPill className="ml-auto border-none bg-primary px-2 py-0.5 text-caption text-white">승</OffseasonPill>
                   </div>
                 </div>
@@ -262,16 +262,16 @@ export default function OffSeasonHomeHighlightsRuntime({
                   <div className="absolute right-[-48px] top-1/2 -translate-y-[1px] w-[48px] h-[2px] bg-gray-300 dark:bg-border"></div>
                   <div className="absolute right-[-48px] top-[-46px] bottom-[50%] w-[2px] bg-gray-300 dark:bg-border"></div>
 
-                  <div className="flex items-center gap-3 px-4 py-3 bg-card rounded-lg border-2 border-primary w-52">
-                    <span className="text-15 font-bold text-primary w-8">2위</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 bg-card rounded-lg border-2 border-primary w-52">
+                    <span className="text-15 font-bold text-primary min-w-8 shrink-0 whitespace-nowrap">2위</span>
                     <TeamLogo team="한화" size={24} />
-                    <span className="font-bold text-gray-900 dark:text-white">한화</span>
+                    <span className="whitespace-nowrap font-bold text-gray-900 dark:text-white">한화</span>
                     <OffseasonPill className="ml-auto border-none bg-primary px-2 py-0.5 text-caption text-white">승</OffseasonPill>
                   </div>
-                  <div className="flex items-center gap-3 px-4 py-3 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border w-52">
-                    <span className="text-15 font-bold text-gray-500 dark:text-white w-8">준PO</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border w-52">
+                    <span className="text-15 font-bold text-gray-500 dark:text-white min-w-8 shrink-0 whitespace-nowrap">준PO</span>
                     <TeamLogo team="삼성" size={24} />
-                    <span className="font-bold text-gray-900 dark:text-white">삼성</span>
+                    <span className="whitespace-nowrap font-bold text-gray-900 dark:text-white">삼성</span>
                   </div>
                 </div>
               </div>
@@ -285,15 +285,15 @@ export default function OffSeasonHomeHighlightsRuntime({
                 <div className="flex flex-col gap-8 relative">
                   <div className="absolute left-[-48px] bottom-[30px] w-[48px] h-[2px] bg-primary"></div>
 
-                  <div className="flex items-center gap-3 px-5 py-4 bg-primary-deep rounded-xl border-none w-60 sm:scale-110">
-                    <span className="text-15 font-bold text-emerald-200 w-8">1위</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 py-4 bg-primary-deep rounded-xl border-none w-60 sm:scale-110">
+                    <span className="text-15 font-bold text-emerald-200 min-w-8 shrink-0 whitespace-nowrap">1위</span>
                     <TeamLogo team="LG" size={32} />
-                    <span className="font-bold text-white text-lg">LG</span>
+                    <span className="whitespace-nowrap font-bold text-white text-lg">LG</span>
                   </div>
-                  <div className="flex items-center gap-3 px-4 py-3 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border w-60 opacity-70">
-                    <span className="text-15 font-bold text-gray-500 dark:text-white w-8">PO</span>
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 bg-gray-50 dark:bg-card rounded-lg border border-gray-200 dark:border-border w-60 opacity-70">
+                    <span className="text-15 font-bold text-gray-500 dark:text-white min-w-8 shrink-0 whitespace-nowrap">PO</span>
                     <TeamLogo team="한화" size={24} />
-                    <span className="font-bold text-gray-900 dark:text-white">한화</span>
+                    <span className="whitespace-nowrap font-bold text-gray-900 dark:text-white">한화</span>
                   </div>
                 </div>
               </div>
@@ -307,7 +307,7 @@ export default function OffSeasonHomeHighlightsRuntime({
           <div className="bg-primary p-1.5 md:p-2 rounded-lg md:rounded-xl">
             <TrendingUpIcon className="w-5 h-5 md:w-6 md:h-6 text-white" />
           </div>
-          <h2 className="text-xl md:text-2xl font-black text-primary">최종 순위</h2>
+          <h2 className="min-w-0 break-keep text-[length:min(1.25rem,8vw)] md:text-2xl font-black text-primary">최종 순위</h2>
         </div>
 
         <Card className="overflow-hidden shadow-sm border border-gray-200 dark:border-border bg-white dark:bg-card rounded-2xl md:rounded-3xl">
@@ -315,11 +315,11 @@ export default function OffSeasonHomeHighlightsRuntime({
             <table className="w-full text-left">
               <thead className="bg-gray-100 dark:bg-secondary text-gray-600 dark:text-white border-b border-gray-200 dark:border-border">
                 <tr>
-                  <th className="py-4 px-4 md:px-6 font-bold text-15">순위</th>
-                  <th className="py-4 px-4 md:px-6 font-bold text-15">팀명</th>
-                  <th className="py-4 px-4 md:px-6 font-bold text-15 text-center hidden sm:table-cell">경기</th>
-                  <th className="py-4 px-4 md:px-6 font-bold text-15 text-center">승/패</th>
-                  <th className="py-4 px-4 md:px-6 font-bold text-15 text-center">승률</th>
+                  <th className="whitespace-nowrap py-4 px-4 md:px-6 font-bold text-15">순위</th>
+                  <th className="whitespace-nowrap py-4 px-4 md:px-6 font-bold text-15">팀명</th>
+                  <th className="whitespace-nowrap py-4 px-4 md:px-6 font-bold text-15 text-center hidden sm:table-cell">경기</th>
+                  <th className="whitespace-nowrap py-4 px-4 md:px-6 font-bold text-15 text-center">승/패</th>
+                  <th className="whitespace-nowrap py-4 px-4 md:px-6 font-bold text-15 text-center">승률</th>
                 </tr>
               </thead>
               <tbody>
