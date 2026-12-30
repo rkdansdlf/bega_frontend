@@ -4,9 +4,11 @@ const noScrollSelectOptions: Partial<Cypress.SelectOptions> & { scrollBehavior: 
 
 import { seedCypressAuthState } from '../support/auth';
 import { readabilityFindings } from '../support/clippedControls';
-import { EXCEPT_LOCAL_STATIC_FILES } from '../support/requestIsolation';
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
 
 describe('Cheer write pre-publication synthetic design baseline', () => {
+    withoutServiceWorker();
+
     // Reduced by detection (docs/design-integrity-escape-analysis.md §30-2).
     for (const [width, font, theme] of [[320, 32, 'light'], [1280, 16, 'dark']] as const) {
         it(`${width}px / ${font}px / ${theme}`, () => {

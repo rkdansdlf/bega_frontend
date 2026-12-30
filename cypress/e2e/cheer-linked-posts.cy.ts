@@ -1,7 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
-import { EXCEPT_LOCAL_STATIC_FILES } from '../support/requestIsolation';
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
 
 let unexpectedNetworkRequests: string[] = [];
 let isolatedWebSocketUrls: string[] = [];
@@ -359,6 +359,8 @@ const postLinkedCheer = (postId: number, postType: 'CHECKIN' | 'RECRUITMENT') =>
 };
 
 describe('linked cheer posts in the production application', () => {
+  withoutServiceWorker();
+
   beforeEach(() => {
     cy.clearCookies();
     cy.clearLocalStorage();

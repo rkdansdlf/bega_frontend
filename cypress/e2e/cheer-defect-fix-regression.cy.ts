@@ -1,6 +1,10 @@
 /// <reference types="cypress" />
 
+import { withoutServiceWorker } from '../support/requestIsolation';
+
 describe('Cheer 커뮤니티 결함 해결 검증', () => {
+    withoutServiceWorker();
+
     const authToken =
         'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlRlc3RVc2VyIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
     const actualAvatarUrl = 'https://avatars.test/cheer-user.svg';
