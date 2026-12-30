@@ -302,6 +302,8 @@ export default function CheerRuntime({
 
     useEffect(() => {
         const committedQuery = debouncedSearchQuery.length >= 2 ? debouncedSearchQuery : '';
+        // 바뀐 것이 없는데 이동하면, 그 사이 누른 탭의 주소를 이전 주소로 덮어쓴다.
+        if (searchParams.get('q') === (committedQuery || null)) return;
         setSearchParams((currentParams) => {
             const nextSearchParams = new URLSearchParams(currentParams);
             if (committedQuery) {
@@ -314,7 +316,7 @@ export default function CheerRuntime({
             committedUrlSearchQueryRef.current = committedQuery;
             return nextSearchParams;
         }, { replace: true });
-    }, [debouncedSearchQuery, setSearchParams]);
+    }, [debouncedSearchQuery, searchParams, setSearchParams]);
 
     useEffect(() => {
         if (visualQaStateOverride) return;
