@@ -11,7 +11,7 @@ import CoachAnalysisDialogLauncher from './CoachAnalysisDialogLauncher';
 import {
   PredictionCheckCircleIcon,
   PredictionLockIcon,
-  PredictionSparklesIcon,
+  PredictionLineChartIcon,
   PredictionWarningTriangleIcon,
   PredictionZapIcon,
 } from '../prediction/PredictionShellIcons';
@@ -64,12 +64,12 @@ const getCoachBriefingBadgeClassName = (dataQuality?: string): string => {
     return 'bg-card text-emerald-700 border-border dark:text-emerald-200';
   }
   if (dataQuality === 'partial') {
-    return 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-white/[0.04] dark:text-white dark:border-white/10';
+    return 'bg-slate-50 text-foreground border-slate-200 dark:bg-white/[0.04] dark:border-white/10';
   }
   if (dataQuality === 'insufficient') {
     return 'bg-card text-rose-700 border-border dark:text-rose-200';
   }
-  return 'bg-gray-100 text-gray-600 border-gray-200 dark:bg-secondary dark:text-white dark:border-border';
+  return 'bg-gray-100 text-muted-foreground border-border dark:bg-secondary';
 };
 
 const getCoachDataQualityLabel = (value?: string): string => {
@@ -92,7 +92,7 @@ const getCoachBriefingStatusClassName = (tone: CoachBriefingContentRuntimeProps[
     case 'info':
       return 'border-border bg-card text-foreground';
     default:
-      return 'border-slate-200 bg-slate-50 text-slate-700 dark:border-border dark:bg-secondary/40 dark:text-white';
+      return 'border-border bg-slate-50 text-foreground dark:bg-secondary/40';
   }
 };
 
@@ -163,19 +163,19 @@ function WinProbabilityGauge({
         }}
       >
         <span
+          className="tabular-nums"
           style={{
             fontSize: 34,
             fontWeight: 900,
             letterSpacing: '-0.04em',
             lineHeight: 1,
             color,
-            fontFeatureSettings: '"tnum"',
           }}
         >
           {pct}%
         </span>
         <span
-          className="text-gray-500 dark:text-white"
+          className="text-muted-foreground"
           style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.02em', textTransform: 'uppercase' }}
         >
           {teamName}
@@ -231,7 +231,7 @@ function NeutralGauge() {
           justifyContent: 'center',
         }}
       >
-        <PredictionSparklesIcon className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
+        <PredictionLineChartIcon className="h-7 w-7 text-emerald-600 dark:text-emerald-400" />
       </div>
     </div>
   );
@@ -297,9 +297,9 @@ function TeamMatchRow({
   const awayName = getTeamShortName(awayTeamId);
 
   return (
-    <span className="ml-auto flex items-center gap-1.5 text-[12.5px] font-bold text-gray-500 dark:text-white">
+    <span className="ml-auto flex items-center gap-1.5 text-[12.5px] font-bold text-muted-foreground">
       <span>{awayName}</span>
-      <span className="font-serif italic text-gray-500 dark:text-white text-12">vs</span>
+      <span className="font-serif italic text-muted-foreground text-12">vs</span>
       <span>{homeName}</span>
     </span>
   );
@@ -419,14 +419,14 @@ export default function CoachBriefingContentCardRuntime({
 
       <Card
         data-testid="coach-briefing-card"
-        className="relative mb-6 overflow-hidden rounded-20 border border-gray-200 bg-white text-gray-900 shadow-sm dark:border-border dark:bg-card dark:text-white"
+        className="relative mb-6 overflow-hidden rounded-20 border border-border bg-card text-foreground"
       >
         {/* ── HEAD BAR ─────────────────────────────────────────── */}
-        <div className="flex flex-wrap items-center gap-2.5 border-b border-gray-100 px-4 py-3 sm:flex-nowrap sm:px-5 dark:border-border">
+        <div className="flex flex-wrap items-center gap-2.5 border-b border-border px-4 py-3 sm:flex-nowrap sm:px-5">
           <div className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-10 bg-[#2d5f4f]">
             <PredictionZapIcon aria-hidden="true" className="h-[14px] w-[14px] text-emerald-100" />
           </div>
-          <span className="min-w-0 break-words text-15 font-bold tracking-tight text-gray-800 dark:text-white">
+          <span className="min-w-0 break-words text-15 font-bold tracking-tight text-foreground">
             AI 코치 경기 예측
           </span>
           {(homeTeamId || awayTeamId) ? (
@@ -475,10 +475,10 @@ export default function CoachBriefingContentCardRuntime({
             ) : showLoginAction ? (
               /* Guest / auth-expired state — use activeTitle + activeMessage from parent */
               <>
-                <h4 className="mb-2 break-keep text-17 font-bold leading-snug text-gray-900 dark:text-white">
+                <h4 className="mb-2 break-keep text-17 font-bold leading-snug text-foreground">
                   {activeTitle}
                 </h4>
-                <p className="text-[length:min(var(--font-caption-size),7vw)] font-semibold leading-relaxed text-gray-500 dark:text-white">
+                <p className="text-[length:min(var(--font-caption-size),7vw)] font-semibold leading-relaxed text-muted-foreground">
                   {activeMessage}
                 </p>
               </>
@@ -487,7 +487,7 @@ export default function CoachBriefingContentCardRuntime({
               <>
                 {/* Season summary line */}
                 {seasonSummary ? (
-                  <p className="mb-1.5 text-13 font-semibold text-gray-500 dark:text-white">
+                  <p className="mb-1.5 text-13 font-semibold text-muted-foreground">
                     {seasonSummary}
                   </p>
                 ) : null}
@@ -506,14 +506,14 @@ export default function CoachBriefingContentCardRuntime({
                     >
                       {favoredName} 우세
                     </span>
-                    <span className="text-12 font-bold text-gray-500 dark:text-white">
+                    <span className="text-12 font-bold tabular-nums text-muted-foreground">
                       차이 {Math.abs(homePct - awayPct)}%p
                     </span>
                   </div>
                 ) : null}
 
                 {/* Headline */}
-                <h4 className="mb-3 break-keep text-17 font-bold leading-snug tracking-tight text-gray-900 dark:text-white">
+                <h4 className="mb-3 break-keep text-17 font-bold leading-snug tracking-tight text-foreground">
                   {activeTitle}
                 </h4>
 
@@ -522,7 +522,7 @@ export default function CoachBriefingContentCardRuntime({
                   {showSummaryPoints ? (
                     <ul
                       aria-label={activeMessage}
-                      className="space-y-2 text-[14.5px] font-semibold leading-relaxed text-gray-700 dark:text-white"
+                      className="space-y-2 text-[14.5px] font-semibold leading-relaxed text-foreground"
                     >
                       {summaryPoints.map((point) => (
                         <li key={point} className="flex items-start gap-2 break-keep">
@@ -532,7 +532,7 @@ export default function CoachBriefingContentCardRuntime({
                       ))}
                     </ul>
                   ) : (
-                    <p className="text-[14.5px] font-semibold leading-relaxed text-gray-700 dark:text-white">
+                    <p className="text-[14.5px] font-semibold leading-relaxed text-foreground">
                       <span>{displayedMessage}</span>
                       {aiLoading ? (
                         <span className="ml-1 inline-block h-3 w-1 animate-pulse align-middle bg-emerald-200/80" />
@@ -544,7 +544,7 @@ export default function CoachBriefingContentCardRuntime({
                       <div className={`flex items-start gap-2 text-13 font-semibold ${
                         inlineDataQualityNoteTone === 'neutral'
                           ? 'text-slate-500 dark:text-white/80'
-                          : 'text-gray-500 dark:text-white'
+                          : 'text-muted-foreground'
                       }`}>
                         {inlineDataQualityNoteTone === 'neutral' ? (
                           <PredictionCheckCircleIcon className="mt-0.5 h-3.5 w-3.5 flex-none text-slate-400 dark:text-white/70" />
@@ -568,7 +568,7 @@ export default function CoachBriefingContentCardRuntime({
               <span style={{ flex: awayPct, background: awayColor }} />
               <span style={{ flex: homePct, background: homeColor }} />
             </div>
-            <div className="flex justify-between px-6 pt-1 pb-0.5 text-[11.5px] font-bold text-gray-500 dark:text-white">
+            <div className="flex justify-between px-6 pt-1 pb-0.5 text-[11.5px] font-bold tabular-nums text-muted-foreground">
               <span>{awayShortName} {awayPct}%</span>
               <span>{homeShortName} {homePct}%</span>
             </div>
@@ -604,7 +604,7 @@ export default function CoachBriefingContentCardRuntime({
           {showLoginAction ? (
             <Button
               type="button"
-              className="min-h-12 h-auto w-full rounded-xl border border-emerald-700/60 bg-emerald-950 py-3 text-emerald-50 shadow-sm hover:bg-emerald-900 dark:border-emerald-700/40 dark:bg-emerald-950/80"
+              className="min-h-12 h-auto w-full rounded-xl border border-emerald-700/60 bg-emerald-950 py-3 text-emerald-50 hover:bg-emerald-900 dark:border-emerald-700/40 dark:bg-emerald-950/80"
               onClick={onLoginAction}
             >
               <PredictionZapIcon className="h-4 w-4 flex-shrink-0 text-emerald-50" />
@@ -614,7 +614,7 @@ export default function CoachBriefingContentCardRuntime({
             <Button
               type="button"
               disabled
-              className="min-h-12 h-auto w-full rounded-xl border border-emerald-700/40 bg-emerald-950/70 py-3 text-emerald-50 shadow-sm disabled:opacity-100"
+              className="min-h-12 h-auto w-full rounded-xl border border-emerald-700/40 bg-emerald-950/70 py-3 text-emerald-50 disabled:opacity-100"
             >
               <PredictionZapIcon className="h-4 w-4 flex-shrink-0 text-emerald-50" />
               <span className="min-w-0 flex-1 break-words text-15 font-bold">로그인 확인 중...</span>
@@ -623,13 +623,13 @@ export default function CoachBriefingContentCardRuntime({
             <Button
               type="button"
               disabled
-              className="min-h-12 h-auto w-full rounded-xl bg-[#2d5f4f] py-3 text-white shadow-sm disabled:opacity-80"
+              className="min-h-12 h-auto w-full rounded-xl bg-[#2d5f4f] py-3 text-white disabled:opacity-80"
             >
               <span className="flex items-center gap-1">
                 {[0, 150, 300].map((delay) => (
                   <span
                     key={delay}
-                    className="inline-block h-1.5 w-1.5 rounded-full bg-white animate-bounce motion-reduce:animate-none"
+                    className="inline-block h-1.5 w-1.5 rounded-full bg-white "
                     style={{ animationDelay: `${delay}ms` }}
                   />
                 ))}

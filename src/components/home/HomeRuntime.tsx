@@ -95,7 +95,7 @@ const EMPTY_SCHEDULED_GAME_PARTITIONS: ScheduledGamePartitions = {
 
 function HomeMatchPanelFallbackCard() {
     return (
-        <div className="min-h-[168px] animate-pulse rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-card">
+        <div className="min-h-[168px] animate-pulse rounded-xl border border-gray-200 bg-card p-4 dark:border-white/10">
             <div className="flex items-center justify-between gap-4">
                 <div className="h-5 w-20 max-w-full rounded-full bg-gray-200 dark:bg-white/10" />
                 <div className="h-6 w-24 max-w-full rounded-full bg-gray-200 dark:bg-white/10" />
@@ -118,7 +118,7 @@ function HomeMatchPanelSuspenseFallback({
 }: HomeMatchPanelSuspenseFallbackProps) {
     return (
         <div
-            className="rounded-2xl border border-gray-100 dark:border-white/15 bg-white/70 dark:bg-card/45 p-3 sm:p-4 shadow-sm"
+            className="rounded-xl border border-gray-100 dark:border-white/15 bg-white/70 dark:bg-card/45 p-3 sm:p-4"
             style={matchSectionMinHeightStyle}
         >
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-2.5 min-h-0 items-stretch">
@@ -1359,7 +1359,7 @@ export default function HomeRuntime() {
                     {/* The date control comes before the league tabs: at 320px with 200% text the tabs
                         stack one per row and pushed "날짜 변경" under the fixed mobile dock on the first
                         screen. On desktop both share one row and wrap when large text needs the room. */}
-                    <div className="flex flex-col items-stretch rounded-xl border border-border bg-card px-[min(1rem,16px)] py-1 shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-700 delay-100 sm:flex-row sm:items-center sm:justify-center sm:px-1">
+                    <div className="flex flex-col items-stretch rounded-xl border border-border bg-card px-[min(1rem,16px)] py-1 animate-in fade-in slide-in-from-bottom-2 duration-700 delay-100 sm:flex-row sm:items-center sm:justify-center sm:px-1">
                         <div className="flex items-center justify-center gap-[min(1rem,12px)] sm:gap-2">
                             <button
                                 type="button"

@@ -18,7 +18,7 @@ const noticePageFallback = (
     data-testid="notice-page-fallback"
   >
     <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-      <div className="min-w-0 break-words rounded-2xl border border-slate-200/70 bg-white/90 px-4 py-10 text-center text-body text-slate-500 shadow-sm [overflow-wrap:anywhere] sm:px-6 dark:border-border dark:bg-card dark:text-white dark:shadow-md">
+      <div className="min-w-0 break-words rounded-xl border border-slate-200/70 bg-white/90 px-4 py-10 text-center text-body text-slate-500 [overflow-wrap:anywhere] sm:px-6 dark:border-border dark:bg-card dark:text-white">
         공지사항을 준비하고 있습니다.
       </div>
     </div>

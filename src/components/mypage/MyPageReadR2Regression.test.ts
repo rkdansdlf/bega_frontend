@@ -15,5 +15,5 @@ test('마이페이지 통계 오류는 정상적인 기록 없음 상태와 별�
   assert.match(statistics, /role="alert"/);
   assert.match(statistics, /통계를 불러오지 못했어요/);
   assert.match(statistics, /잠시 후 다시 방문하면 통계를 확인할 수 있어요\./);
-  assert.match(statistics, /아직 분석할 기록이 없어요/);
+  assert.match(statistics, /직관 기록이 없습니다/);
 });

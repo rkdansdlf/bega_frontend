@@ -178,13 +178,13 @@ export default function OffSeasonHome(props: OffSeasonHomeProps = {}) {
 
   const primaryFallback = (
     <div className="min-h-screen space-y-6 bg-gray-50 px-4 py-6 transition-colors sm:px-6 md:px-6 md:py-8 dark:bg-background">
-      <div className="h-11 w-48 animate-pulse rounded-lg bg-white ring-1 ring-black/5 dark:bg-card dark:ring-white/10" />
-      <div className="h-80 animate-pulse rounded-2xl bg-primary/20 md:h-60" />
+      <div className="h-11 w-48 animate-pulse rounded-lg bg-card ring-1 ring-black/5 dark:ring-white/10" />
+      <div className="h-80 animate-pulse rounded-xl bg-primary/20 md:h-60" />
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
         {[0, 1].map((index) => (
           <div
             key={`offseason-home-primary-fallback-${index}`}
-            className="h-36 animate-pulse rounded-2xl bg-white ring-1 ring-black/5 dark:bg-card dark:ring-white/10"
+            className="h-36 animate-pulse rounded-xl bg-card ring-1 ring-black/5 dark:ring-white/10"
           />
         ))}
       </div>

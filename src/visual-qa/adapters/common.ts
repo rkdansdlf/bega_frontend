@@ -1662,7 +1662,7 @@ export const commonStateAdapters: Record<string, ComponentStateAdapter> = {
         iconClassName: 'h-6 w-6',
       },
       'private-navbar': {
-        className: 'relative inline-flex h-10 w-10 shrink-0 transform-gpu items-center justify-center rounded-full p-2 transition-all duration-[220ms] ease-out motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 motion-reduce:transform-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 text-gray-500 hover:text-gray-900 dark:text-white dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/8',
+        className: 'relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full p-2 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 text-muted-foreground hover:text-foreground hover:bg-muted',
         iconClassName: 'h-5 w-5',
       },
       'public-navbar': {

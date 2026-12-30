@@ -36,28 +36,24 @@ interface HomeMatchPanelProps {
   onToggleSecondarySection: () => void;
 }
 
-type HomeBoardCopy = { title: string; description: string };
+type HomeBoardCopy = { title: string };
 
 const HOME_MATCH_PANEL_COPY: Record<LeagueTab, HomeBoardCopy> = {
   regular: {
     title: '오늘의 매치업',
-    description: '경기 시간, 구장, 상태를 빠르게 확인하세요.',
   },
   postseason: {
     title: '포스트시즌 매치업',
-    description: '포스트시즌 일정과 결과를 확인하세요.',
   },
   koreanseries: {
     title: '한국시리즈 매치업',
-    description: '챔피언 결정전의 경기 흐름을 확인하세요.',
   },
   scheduled: {
     title: '다가오는 경기',
-    description: '예정 경기와 일정 변동을 날짜별로 확인하세요.',
   },
 };
 
-const BOARD_SHELL_CLASS = 'break-keep break-words rounded-3xl border border-primary/20 bg-white p-3 shadow-home-board ring-1 ring-primary/10 dark:border-primary/25 dark:bg-card sm:p-4';
+const BOARD_SHELL_CLASS = 'break-keep break-words rounded-xl border border-border bg-card p-3 sm:p-4';
 const BOARD_GRID_CLASS = 'grid grid-cols-1 items-stretch gap-2.5 lg:grid-cols-2';
 // An unpaired last card spans the row, so odd counts and single games leave no empty cell.
 const isUnpairedLastCard = (index: number, count: number) => count % 2 === 1 && index === count - 1;
@@ -82,9 +78,6 @@ function HomeScheduleBoardHeader({
         <h3 className="truncate text-20 font-black tracking-tight text-gray-950 dark:text-white sm:text-2xl">
           {copy.title}
         </h3>
-        <p className="mt-0.5 text-caption font-bold leading-relaxed text-gray-500 dark:text-white sm:text-15">
-          {copy.description}
-        </p>
       </div>
 
       <div className="flex shrink-0 flex-wrap items-center gap-2">

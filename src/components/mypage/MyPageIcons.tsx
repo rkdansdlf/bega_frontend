@@ -27,7 +27,6 @@ import {
   PencilSimpleIcon as PhosphorPencilSimpleIcon,
   ProhibitIcon as PhosphorProhibitIcon,
   ShieldWarningIcon as PhosphorShieldWarningIcon,
-  SparkleIcon as PhosphorSparkleIcon,
   SpinnerGapIcon as PhosphorSpinnerGapIcon,
   StarIcon as PhosphorStarIcon,
   TicketIcon as PhosphorTicketIcon,
@@ -82,6 +81,5 @@ export const MyPageTrashIcon = createAppIcon(PhosphorTrashIcon, 'MyPageTrashIcon
 export const MyPageArrowLeftIcon = createAppIcon(PhosphorArrowLeftIcon, 'MyPageArrowLeftIcon');
 export const MyPageCameraIcon = createAppIcon(PhosphorCameraIcon, 'MyPageCameraIcon');
 export const MyPageSettingsIcon = createAppIcon(PhosphorGearIcon, 'MyPageSettingsIcon');
-export const MyPageSparklesIcon = createAppIcon(PhosphorSparkleIcon, 'MyPageSparklesIcon');
 export const MyPageUserRoundIcon = createAppIcon(PhosphorUserCircleIcon, 'MyPageUserRoundIcon');
 export const MyPageUnlinkIcon = createAppIcon(PhosphorLinkBreakIcon, 'MyPageUnlinkIcon');

@@ -37,7 +37,7 @@ export default function MateCreateSeatPricingFields({
           value={effectiveFormData.maxParticipants.toString()}
           onChange={(event) => effectiveUpdateFormData({ maxParticipants: parseInt(event.target.value, 10) })}
           required
-          className="h-12 min-w-0 w-full rounded-md border border-gray-300 bg-white px-3 text-body text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-border dark:bg-input/30 dark:text-white"
+          className="h-12 min-w-0 w-full rounded-md border border-gray-300 bg-white px-3 text-body text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 dark:border-border dark:bg-input/30"
         >
           <option value="2">2명 (본인 포함)</option>
           <option value="3">3명 (본인 포함)</option>

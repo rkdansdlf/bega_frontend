@@ -200,7 +200,7 @@ export default function SeatViewDirectUploadModal({
   return (
     <div
       data-testid="seat-view-direct-upload-modal"
-      className="fixed inset-0 z-[80] flex items-end justify-center overflow-hidden bg-slate-950/55 px-3 pt-4 backdrop-blur-sm sm:items-center sm:py-4"
+      className="fixed inset-0 z-[80] flex items-end justify-center overflow-hidden bg-black/60 px-3 pt-4 sm:items-center sm:py-4"
       style={{ paddingBottom: 'max(1rem, env(safe-area-inset-bottom))' }}
     >
       <div
@@ -210,7 +210,7 @@ export default function SeatViewDirectUploadModal({
         aria-labelledby={titleId}
         aria-describedby={errorMessage ? `${descriptionId} ${errorId}` : descriptionId}
         tabIndex={-1}
-        className="flex min-w-0 w-full max-w-lg flex-col overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-950"
+        className="flex min-w-0 w-full max-w-lg flex-col overflow-hidden rounded-xl bg-white shadow-dialog dark:bg-slate-950"
         style={{ maxHeight: 'calc(100dvh - 2rem)' }}
       >
         <div className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-100 px-4 py-3 sm:px-5 sm:py-4 dark:border-slate-800">

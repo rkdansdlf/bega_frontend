@@ -2,6 +2,7 @@ import { lazy, memo, Suspense } from 'react';
 
 import AdSlot from '../ads/AdSlot';
 import { Button } from '../ui/button';
+import { Card } from '../ui/card';
 import {
   MateAlertCircleIcon,
   MateChevronLeftIcon,
@@ -89,20 +90,21 @@ function MateResultsRuntime({
     const messages = EMPTY_MESSAGES_BY_TAB[tabKey];
 
     return (
-      <div
+      <Card
+        variant="subtle"
         data-testid="mate-empty-state"
-        className="rounded-3xl border border-gray-200/80 bg-white px-5 py-16 text-center shadow-sm dark:border-white/15 dark:bg-[hsl(var(--surface-raised))]"
+        className="block px-5 py-16 text-center"
       >
         <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-md border border-border bg-muted/40 text-foreground">
           <MateUsersIcon className="h-7 w-7" />
         </div>
-        <p className="mb-2 text-xl font-black tracking-tight text-gray-950 dark:text-white">
+        <p className="mb-2 text-xl font-black tracking-tight text-foreground">
           {hasActiveFilters ? messages.withFilter : messages.withoutFilter}
         </p>
         {hasActiveFilters ? (
           <>
-            <p className="mx-auto mb-6 max-w-md text-body font-bold leading-6 text-gray-600 dark:text-white">
-              검색어를 줄이거나 날짜, 팀, 좌석 조건을 초기화하면 더 많은 파티를 볼 수 있습니다.
+            <p className="mx-auto mb-6 max-w-md text-body font-bold leading-6 text-muted-foreground">
+              검색어를 줄이거나 경기 날짜·구단·좌석 조건을 바꿔 보세요.
             </p>
             <Button
               variant="outline"
@@ -116,10 +118,7 @@ function MateResultsRuntime({
           </>
         ) : (
           <>
-            <p className="mx-auto mb-6 max-w-md text-body font-bold leading-6 text-gray-600 dark:text-white">
-              원하는 경기와 좌석 조건으로 첫 번째 직관 메이트를 모집해보세요.
-            </p>
-            <div className="flex flex-col items-center justify-center gap-2 sm:flex-row">
+            <div className="mt-6 flex flex-col items-center justify-center gap-2 sm:flex-row">
               {activeTab !== 'all' && (
                 <Button
                   variant="outline"
@@ -143,7 +142,7 @@ function MateResultsRuntime({
             </div>
           </>
         )}
-      </div>
+      </Card>
     );
   };
 
@@ -178,7 +177,7 @@ function MateResultsRuntime({
 
   const renderPartyList = (items: Party[]) => (
     <Suspense fallback={renderSkeletonGrid()}>
-      <div className="flex flex-col gap-2">
+      <Card variant="flat" className="gap-0 divide-y divide-border border border-border sm:gap-0">
         {items.map((party) => (
           <PartyRow
             key={party.id}
@@ -189,7 +188,7 @@ function MateResultsRuntime({
             favoriteUpdating={favoriteUpdatingPartyId === party.id}
           />
         ))}
-      </div>
+      </Card>
     </Suspense>
   );
 
@@ -221,7 +220,7 @@ function MateResultsRuntime({
       <Button
         variant="outline"
         data-testid="mate-results-previous"
-        className="border-gray-200/80 bg-white text-gray-700 hover:bg-primary/10 hover:text-primary dark:border-white/15 dark:bg-[#000000] dark:text-white dark:hover:bg-primary/20 dark:hover:text-primary"
+        className="border-gray-200/80 bg-white text-foreground hover:bg-primary/10 hover:text-primary dark:border-white/15 dark:bg-[#000000] dark:hover:bg-primary/20 dark:hover:text-primary"
         onClick={() => onPageChange(Math.max(0, queryPage - 1))}
         disabled={queryPage === 0}
         size="touch"
@@ -229,13 +228,13 @@ function MateResultsRuntime({
         <MateChevronLeftIcon className="mr-1 h-4 w-4" />
         이전
       </Button>
-      <span className="px-3 py-2 text-body font-bold tabular-nums text-gray-600 dark:text-white">
+      <span className="px-3 py-2 text-body font-bold tabular-nums text-muted-foreground">
         {`${queryPage + 1} / ${totalPages}`}
       </span>
       <Button
         variant="outline"
         data-testid="mate-results-next"
-        className="border-gray-200/80 bg-white text-gray-700 hover:bg-primary/10 hover:text-primary dark:border-white/15 dark:bg-[#000000] dark:text-white dark:hover:bg-primary/20 dark:hover:text-primary"
+        className="border-gray-200/80 bg-white text-foreground hover:bg-primary/10 hover:text-primary dark:border-white/15 dark:bg-[#000000] dark:hover:bg-primary/20 dark:hover:text-primary"
         onClick={() => onPageChange(Math.min(totalPages - 1, queryPage + 1))}
         disabled={queryPage >= totalPages - 1}
         size="touch"
@@ -264,7 +263,7 @@ function MateResultsRuntime({
       <div
         data-testid="mate-results-runtime"
         role="alert"
-        className="rounded-3xl border border-border bg-card px-5 py-14 text-center shadow-sm"
+        className="rounded-xl border border-border bg-card px-5 py-14 text-center"
       >
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-md border border-border bg-muted/40 text-red-600 dark:text-red-300">
           <MateAlertCircleIcon className="h-7 w-7" />

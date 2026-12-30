@@ -1,5 +1,6 @@
 import { memo, type FormEvent, type KeyboardEvent, type MouseEvent, type RefObject } from 'react';
 
+import { SeatBaseballIcon } from '../icons/SeatCategoryIcons';
 import DeferredMarkdown from '../common/DeferredMarkdown';
 import {
   ChatBotConversationBrainCircuitIcon as ChatBotBrainCircuitIcon,
@@ -104,13 +105,13 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
         <div className="group relative max-w-[85%]">
           <div
             className={`
-              rounded-2xl border py-2.5 px-[min(1rem,5vw)]
+              rounded-xl border py-2.5 px-[min(1rem,5vw)]
               ${
                 isStreamError
                   ? 'border-red-200 bg-red-50 text-red-700 dark:border-red-700/40 dark:bg-red-900/20 dark:text-red-300'
                   : isCancelled
                     ? 'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-700/40 dark:bg-amber-900/20 dark:text-amber-200'
-                    : 'border-gray-300 bg-gray-100 text-gray-900 dark:border-white/10 dark:bg-secondary/80 dark:text-white'
+                    : 'border-gray-300 bg-gray-100 text-foreground dark:border-white/10 dark:bg-secondary/80'
               }
             `}
           >
@@ -217,7 +218,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
                     className={`flex min-h-11 min-w-11 items-center justify-center rounded-full border p-1 focus:outline-none focus:ring-2 focus:ring-primary/50 sm:min-h-10 sm:min-w-10 ${
                       selected
                         ? 'border-primary bg-primary text-white'
-                        : 'border-gray-200 bg-white text-gray-500 hover:text-gray-700 disabled:opacity-40 dark:border-gray-600 dark:bg-gray-700 dark:text-white'
+                        : 'border-border bg-card text-muted-foreground hover:text-foreground disabled:opacity-40'
                     }`}
                     aria-pressed={selected}
                     aria-label={label}
@@ -239,7 +240,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
                   }}
                   data-testid="chatbot-message-favorite-toggle"
                   data-message-server-id={message.serverId ?? ''}
-                  className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-gray-200 bg-white p-1 text-gray-400 shadow-sm hover:text-amber-500 focus:outline-none focus:ring-2 focus:ring-primary/50 sm:min-h-10 sm:min-w-10 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:hover:text-amber-300"
+                  className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-gray-200 bg-white p-1 text-gray-400 hover:text-amber-500 focus:outline-none focus:ring-2 focus:ring-primary/50 sm:min-h-10 sm:min-w-10 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:hover:text-amber-300"
                   aria-label={message.favorite ? '즐겨찾기 해제' : '즐겨찾기'}
                   title={message.favorite ? '즐겨찾기 해제' : '즐겨찾기'}
                 >
@@ -251,7 +252,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
               <button
                 type="button"
                 onClick={() => onCopyMessage(message.text, index)}
-                className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-gray-200 bg-white p-1 text-gray-400 shadow-sm hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary/50 sm:min-h-10 sm:min-w-10 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:hover:text-white"
+                className="flex min-h-11 min-w-11 items-center justify-center rounded-full border border-gray-200 bg-white p-1 text-gray-400 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary/50 sm:min-h-10 sm:min-w-10 dark:border-gray-600 dark:bg-gray-700 dark:text-white dark:hover:text-white"
                 aria-label="메시지 복사"
                 title="복사"
               >
@@ -265,7 +266,7 @@ const ChatConversationMessage = memo(function ChatConversationMessage({
           )}
         </div>
       ) : (
-        <div className="max-w-[85%] rounded-2xl bg-primary py-2.5 px-4 text-white">
+        <div className="max-w-[85%] rounded-xl bg-primary py-2.5 px-4 text-white">
           <p className="m-0 text-body">{message.text}</p>
           <p className="mt-1 text-body text-white/70">
             {message.timestamp.toLocaleTimeString('ko-KR', {
@@ -381,9 +382,7 @@ export default function ChatBotConversationPanel({
                   className="chatbot-typing-text text-body leading-6 text-zinc-500 dark:text-white"
                   aria-live="polite"
                 >
-                  <span className="chatbot-baseball mr-1 inline-flex h-4 w-4 items-center justify-center align-top text-body">
-                    ⚾
-                  </span>
+                  <SeatBaseballIcon className="chatbot-baseball mr-1 inline-block h-4 w-4 align-top" />
                   <span>{typingText}</span>
                   <span aria-hidden="true" className="chatbot-typing-cursor">
                     |
@@ -415,7 +414,7 @@ export default function ChatBotConversationPanel({
       >
         <div
           className={`
-            flex items-center gap-2 rounded-2xl border border-gray-300 bg-gray-100 p-2
+            flex items-center gap-2 rounded-xl border border-gray-300 bg-gray-100 p-2
             transition-colors duration-200 dark:border-white/10 dark:bg-background
             ${
               isProcessing

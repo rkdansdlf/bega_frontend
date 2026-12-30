@@ -258,16 +258,6 @@ export function MyPageSmartphoneIcon(props: MyPageFlowIconProps) {
   );
 }
 
-export function MyPageSparklesIcon(props: MyPageFlowIconProps) {
-  return (
-    <MyPageFlowSvgIcon {...props}>
-      <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3Z" />
-      <path d="M5 14l.9 2.1L8 17l-2.1.9L5 20l-.9-2.1L2 17l2.1-.9L5 14Z" />
-      <path d="M19 13l.8 1.8L22 16l-2.2 1.2L19 19l-.8-1.8L16 16l2.2-1.2L19 13Z" />
-    </MyPageFlowSvgIcon>
-  );
-}
-
 export function MyPageTicketIcon(props: MyPageFlowIconProps) {
   return (
     <MyPageFlowSvgIcon {...props}>

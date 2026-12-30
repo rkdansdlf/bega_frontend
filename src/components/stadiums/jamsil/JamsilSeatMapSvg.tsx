@@ -11,6 +11,7 @@ import {
   type ViewportPoint,
   type TrackedPointer,
 } from '../../stadiumSeatMap/seatMapInteractionUtils';
+import { SEAT_MAP_BRAND_ACCENT } from '../../stadiumSeatMap/seatMapTheme';
 import lgSeatMapImage from '../../../assets/stadiums/lg/jamsil-lg-seatmap-default-2026.webp';
 import doosanOverviewImage from '../../../assets/stadiums/doosan/jamsil-doosan-stadium-overview.webp';
 import doosanFloor1Image from '../../../assets/stadiums/doosan/jamsil-doosan-floor-1f.webp';
@@ -76,7 +77,7 @@ function MissingOfficialSeatMap({ mode }: { mode: 'light' | 'dark' }) {
       className="flex min-h-[360px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-slate-50 px-6 py-10 text-center dark:border-slate-700 dark:bg-slate-950"
     >
       <div
-        className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl"
+        className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl"
         style={{
           background: mode === 'dark' ? '#1e293b' : '#e2e8f0',
           color: mode === 'dark' ? '#cbd5e1' : '#475569',
@@ -110,7 +111,7 @@ function SourceTabs({
   mode: 'light' | 'dark';
 }) {
   return (
-    <div className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl bg-white/92 p-1 shadow-sm ring-1 ring-slate-200 backdrop-blur dark:bg-slate-950/88 dark:ring-slate-700">
+    <div className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl bg-white/92 p-1 ring-1 ring-slate-200 dark:bg-slate-950/88 dark:ring-slate-700">
       {OFFICIAL_SOURCE_OPTIONS.map((option) => {
         const active = value === option.id;
         return (
@@ -121,7 +122,7 @@ function SourceTabs({
             onClick={() => onChange(option.id)}
             className="min-h-11 rounded-lg border-0 px-2.5 py-2 text-11 font-black transition-colors whitespace-nowrap text-center shrink-0"
             style={{
-              background: active ? '#1F5C4A' : 'transparent',
+              background: active ? SEAT_MAP_BRAND_ACCENT : 'transparent',
               color: active ? '#ffffff' : (mode === 'dark' ? '#cbd5e1' : '#475569'),
             }}
           >
@@ -157,7 +158,7 @@ function DoosanInfoList({ items }: { items: string[] }) {
     <ul className="space-y-1.5">
       {items.map((item) => (
         <li key={item} className="flex gap-2 text-12 font-semibold leading-relaxed text-slate-600 dark:text-white">
-          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1F5C4A]" />
+          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-dark" />
           <span>{item}</span>
         </li>
       ))}
@@ -201,16 +202,16 @@ function DoosanFloorImageDialog({
       aria-modal="true"
       aria-label={`${image.label} 확대 보기`}
       data-testid="doosan-floor-image-dialog"
-      className="fixed inset-0 z-[120] bg-black/90 p-3 backdrop-blur-sm"
+      className="fixed inset-0 z-[120] bg-black/85 p-3"
       onClick={onClose}
     >
       <div
-        className="absolute left-3 right-3 top-3 z-10 flex flex-col gap-2 rounded-xl bg-slate-950/90 p-2 text-white shadow-xl ring-1 ring-white/10 backdrop-blur sm:flex-row sm:items-center sm:justify-between"
+        className="absolute left-3 right-3 top-3 z-10 flex flex-col gap-2 rounded-xl bg-card p-2 text-foreground shadow-dialog sm:flex-row sm:items-center sm:justify-between"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="min-w-0 px-1">
           <div className="truncate text-sm font-black">{image.label}</div>
-          <div className="text-11 font-semibold text-white/55">두산 베어스 공식 층별 안내</div>
+          <div className="text-11 font-semibold text-muted-foreground">두산 베어스 공식 층별 안내</div>
         </div>
         <div className="flex shrink-0 items-center gap-1">
           <button
@@ -218,7 +219,7 @@ function DoosanFloorImageDialog({
             aria-label="층별 안내 이미지 축소"
             onClick={() => updateZoom(zoom - 0.25)}
             disabled={zoom <= 1}
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-white/10 text-lg font-black text-white transition disabled:cursor-not-allowed disabled:opacity-35 hover:bg-white/15 sm:h-9 sm:w-8"
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-muted text-lg font-black text-foreground transition disabled:cursor-not-allowed disabled:opacity-35 hover:border-primary/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring sm:h-9 sm:w-8"
           >
             -
           </button>
@@ -226,7 +227,7 @@ function DoosanFloorImageDialog({
             type="button"
             aria-label="층별 안내 이미지 원래 크기"
             onClick={() => updateZoom(1)}
-            className="h-11 min-w-14 rounded-lg border border-white/10 bg-white/10 px-2 text-12 font-black text-white transition hover:bg-white/15 sm:h-9"
+            className="h-11 min-w-14 rounded-lg border border-border bg-muted px-2 text-12 font-black tabular-nums text-foreground transition hover:border-primary/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring sm:h-9"
           >
             {Math.round(zoom * 100)}%
           </button>
@@ -235,7 +236,7 @@ function DoosanFloorImageDialog({
             aria-label="층별 안내 이미지 확대"
             onClick={() => updateZoom(zoom + 0.25)}
             disabled={zoom >= 3}
-            className="flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-white/10 text-lg font-black text-white transition disabled:cursor-not-allowed disabled:opacity-35 hover:bg-white/15 sm:h-9 sm:w-8"
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-muted text-lg font-black text-foreground transition disabled:cursor-not-allowed disabled:opacity-35 hover:border-primary/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring sm:h-9 sm:w-8"
           >
             +
           </button>
@@ -243,7 +244,7 @@ function DoosanFloorImageDialog({
             type="button"
             aria-label="확대 보기 닫기"
             onClick={onClose}
-            className="ml-1 flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-white/10 text-white transition hover:bg-white/15 sm:h-9 sm:w-8"
+            className="ml-1 flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-muted text-foreground transition hover:border-primary/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring sm:h-9 sm:w-8"
           >
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
               <path d="M18 6 6 18M6 6l12 12" />
@@ -260,7 +261,7 @@ function DoosanFloorImageDialog({
           <img
             src={image.src}
             alt={`두산 베어스 공식 ${image.label}`}
-            className="h-auto max-w-none select-none rounded-lg bg-white shadow-2xl"
+            className="h-auto max-w-none select-none rounded-lg bg-white"
             style={{ width: `${Math.round(100 * zoom)}%` }}
             width={image.width}
             height={image.height}
@@ -321,7 +322,7 @@ function DoosanOfficialGuide({ mode }: { mode: 'light' | 'dark' }) {
                 onClick={() => setActiveTab(tab.id)}
                 className="min-h-11 shrink-0 rounded-lg border-0 px-3 py-2 text-11 font-black transition-colors"
                 style={{
-                  background: active ? '#1F5C4A' : 'transparent',
+                  background: active ? SEAT_MAP_BRAND_ACCENT : 'transparent',
                   color: active ? '#ffffff' : (mode === 'dark' ? '#cbd5e1' : '#475569'),
                 }}
               >
@@ -391,13 +392,13 @@ function DoosanOfficialGuide({ mode }: { mode: 'light' | 'dark' }) {
                     loading="lazy"
                     decoding="async"
                   />
-                  <span className="absolute right-2 top-2 rounded-lg bg-slate-950/78 px-2.5 py-1.5 text-11 font-black text-white opacity-95 shadow-sm transition group-hover:bg-[#1F5C4A]">
+                  <span className="absolute right-2 top-2 rounded-lg bg-slate-950/78 px-2.5 py-1.5 text-11 font-black text-white opacity-95 transition group-hover:bg-primary-dark">
                     확대 보기
                   </span>
                 </button>
                 <figcaption className="flex items-center justify-between gap-2 border-t border-slate-100 px-3 py-2 text-11 font-bold text-slate-500 dark:border-slate-800 dark:text-white">
                   <span>{image.label}</span>
-                  <span className="font-black text-[#1F5C4A]">클릭해서 확대</span>
+                  <span className="font-black text-primary dark:text-primary-light">클릭해서 확대</span>
                 </figcaption>
               </figure>
             ))}
@@ -916,7 +917,7 @@ export default function JamsilSeatMapSvg({
   }, [maxZoom, minZoom, onPanChange, onZoom]);
 
   const zoomControls = (
-    <div className="absolute right-3 top-3 z-20 flex shrink-0 flex-col items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-sm dark:border-slate-700 dark:bg-slate-900">
+    <div className="absolute right-3 top-3 z-20 flex shrink-0 flex-col items-center gap-1 rounded-xl border border-slate-200 bg-white p-1 shadow-floating dark:border-slate-700 dark:bg-slate-900">
       <button
         data-testid="jamsil-seatmap-zoom-in"
         className={zoomBtnCls}

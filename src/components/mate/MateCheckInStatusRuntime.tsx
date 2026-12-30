@@ -84,7 +84,7 @@ export default function MateCheckInStatusRuntime({
               <p className={mateMetaLabelClass}>
                 내 체크인
               </p>
-              <h2 className="mt-2 text-xl font-black text-gray-900 [overflow-wrap:anywhere] dark:text-white">도착 인증이 아직 필요합니다</h2>
+              <h2 className="mt-2 text-xl font-black text-foreground [overflow-wrap:anywhere]">도착 인증이 아직 필요합니다</h2>
               <p className="mt-2 text-body leading-6 text-gray-600 [overflow-wrap:anywhere] dark:text-white">
                 경기장에 도착했다면 아래 버튼으로 체크인을 완료하세요. 기록은 노쇼 판단과 분쟁 처리 기준으로 사용됩니다.
               </p>
@@ -108,7 +108,7 @@ export default function MateCheckInStatusRuntime({
               <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-md border border-border bg-muted/40">
                 <MateMapPinIcon className="h-7 w-7 text-foreground" />
               </div>
-              <p className="mt-4 text-lg font-bold text-gray-900 dark:text-white">체크인 준비 완료</p>
+              <p className="mt-4 text-lg font-bold text-foreground">체크인 준비 완료</p>
               <p className="mt-2 text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white">
                 경기장에 도착하셨다면 지금 바로 체크인을 진행하세요.
               </p>
@@ -138,7 +138,7 @@ export default function MateCheckInStatusRuntime({
         <Card className={`min-w-0 px-[min(1.25rem,6.25vw)] py-5 sm:p-6 ${mateSectionCardClass}`}>
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
             <div className="min-w-0">
-              <h2 className="text-xl font-black text-gray-900 dark:text-white">체크인 완료</h2>
+              <h2 className="text-xl font-black text-foreground">체크인 완료</h2>
               <p className="mt-2 text-body leading-6 text-gray-600 [overflow-wrap:anywhere] dark:text-white">
                 체크인 시간이 기록되었습니다.
               </p>
@@ -176,7 +176,7 @@ export default function MateCheckInStatusRuntime({
       <Card className={`min-w-0 px-[min(1.25rem,6.25vw)] py-5 sm:p-6 ${mateSectionCardClass}`} data-testid="checkin-progress-card">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0">
-            <h2 className="text-xl font-black text-gray-900 dark:text-white">전체 체크인 진행률</h2>
+            <h2 className="text-xl font-black text-foreground">전체 체크인 진행률</h2>
             <p className="mt-2 text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white">
               지금까지 도착한 인원입니다.
             </p>
@@ -192,21 +192,21 @@ export default function MateCheckInStatusRuntime({
         <div className="mt-6 space-y-4">
           <div className="flex items-center justify-between text-body text-gray-600 dark:text-white">
             <span>진행률</span>
-            <span className="font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{safeProgressValue}%</span>
+            <span className="font-semibold text-foreground [overflow-wrap:anywhere]">{safeProgressValue}%</span>
           </div>
           <ProgressBar value={safeProgressValue} className="h-3" />
           <div className="grid gap-3 sm:grid-cols-[0.9fr_0.9fr_1.2fr]">
             <div className={`${mateInsetPanelClass} px-[min(1rem,5vw)] py-4`}>
               <p className={mateMetaLabelClass}>완료</p>
-              <p className="mt-2 text-lg font-bold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{safeCheckedInCount}명</p>
+              <p className="mt-2 text-lg font-bold text-foreground [overflow-wrap:anywhere]">{safeCheckedInCount}명</p>
             </div>
             <div className={`${mateInsetPanelClass} px-[min(1rem,5vw)] py-4`}>
               <p className={mateMetaLabelClass}>대기</p>
-              <p className="mt-2 text-lg font-bold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{safeRemainingCount}명</p>
+              <p className="mt-2 text-lg font-bold text-foreground [overflow-wrap:anywhere]">{safeRemainingCount}명</p>
             </div>
             <div className={`${mateInsetPanelClass} px-[min(1rem,5vw)] py-4`}>
               <p className={mateMetaLabelClass}>접속 방법</p>
-              <p className="mt-2 text-lg font-bold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{sessionLabel}</p>
+              <p className="mt-2 text-lg font-bold text-foreground [overflow-wrap:anywhere]">{sessionLabel}</p>
             </div>
           </div>
         </div>

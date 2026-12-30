@@ -571,8 +571,8 @@ describe('Mate Visual QA', () => {
           const hostColor = hostName!.ownerDocument.defaultView?.getComputedStyle(hostName!).color;
           if (theme === 'dark') {
             expect(cardBackground, `${position} card has a dark-theme background`).not.to.eq('rgb(255, 255, 255)');
-            expect(stadiumColor, `${position} stadium text uses the dark-theme foreground`).to.eq('rgb(255, 255, 255)');
-            expect(hostColor, `${position} host text uses the dark-theme foreground`).to.eq('rgb(255, 255, 255)');
+            expect(stadiumColor, `${position} stadium text uses the dark-theme foreground`).to.eq('rgb(245, 245, 245)');
+            expect(hostColor, `${position} host text uses the dark-theme foreground`).to.eq('rgb(245, 245, 245)');
           } else {
             expect(cardBackground, `${position} card keeps its light-theme background`).to.eq('rgb(255, 255, 255)');
             expect(stadiumColor, `${position} stadium text uses the light-theme foreground`).not.to.eq('rgb(255, 255, 255)');

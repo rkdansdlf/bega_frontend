@@ -70,7 +70,7 @@ export default function PredictionStreakDefenseBanner({
   return (
     <div
       data-testid="prediction-streak-defense-banner"
-      className={`mb-3 rounded-xl border px-3.5 py-3 text-xs shadow-sm ${containerClass}`}
+      className={`mb-3 rounded-xl border px-3.5 py-3 text-xs ${containerClass}`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2 font-bold">

@@ -62,11 +62,11 @@ export default function MateQuickCheckInCard({
       aria-label="경기 당일 체크인"
       data-testid="mate-quick-checkin-card"
       data-phase={checkedIn ? 'done' : window.phase}
-      className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-2xl border border-primary/40 bg-white p-4 shadow-sm [overflow-wrap:anywhere] dark:bg-card"
+      className="flex min-w-0 flex-wrap items-center justify-between gap-3 rounded-xl border border-primary/40 bg-card p-4 [overflow-wrap:anywhere]"
     >
       <div className="min-w-0 flex-1 basis-48">
-        <h3 className="break-keep text-sm font-extrabold text-gray-900 dark:text-white">오늘 직관 체크인</h3>
-        <p className="mt-1 break-keep text-sm text-gray-600 dark:text-white/80">{message}</p>
+        <h3 className="break-keep text-sm font-extrabold text-foreground">오늘 직관 체크인</h3>
+        <p className="mt-1 break-keep text-sm text-muted-foreground">{message}</p>
       </div>
       {!checkedIn && (
         <Button type="button" size="touch" onClick={onOpenCheckInPage} className="w-full font-bold sm:w-auto">

@@ -147,7 +147,7 @@ function CoachEvidenceDisclosure({
             <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2.5 text-12 font-extrabold text-slate-700 dark:text-white">
                 <PredictionCheckCircleIcon aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-slate-400 dark:text-white" />
                 <span className="min-w-0 flex-1">분석에 반영한 정보</span>
-                <span data-testid="coach-evidence-count" className="shrink-0 text-slate-900 dark:text-white">
+                <span data-testid="coach-evidence-count" className="shrink-0 text-foreground">
                     {evidenceCount > 0 ? `${evidenceCount}건` : '확인 중'}
                 </span>
                 <span className="text-11 font-bold text-slate-400 group-open:hidden">보기</span>
@@ -165,14 +165,14 @@ function CoachEvidenceDisclosure({
                     ) : null}
                     <div className="flex items-center justify-between gap-3 text-12">
                         <span className="font-bold text-slate-500 dark:text-white">사용한 경기 정보</span>
-                        <span className="font-extrabold text-slate-900 dark:text-white">
+                        <span className="font-extrabold text-foreground">
                             {evidenceCount > 0 ? `${evidenceCount}건` : '확인 중'}
                         </span>
                     </div>
                     {freshnessLabel ? (
                         <div className="flex items-center justify-between gap-3 text-12">
                             <span className="font-bold text-slate-500 dark:text-white">갱신</span>
-                            <span className="font-extrabold text-slate-900 dark:text-white">
+                            <span className="font-extrabold text-foreground">
                                 {freshnessLabel}
                             </span>
                         </div>
@@ -497,7 +497,7 @@ function C1SummaryRail({
             <div className="mt-5 space-y-2">
                 <div className="flex items-center justify-between text-13">
                     <span className="font-bold text-slate-500 dark:text-white">리스크</span>
-                    <span className="font-extrabold text-slate-900 dark:text-white">
+                    <span className="font-extrabold text-foreground">
                         {analysisData.risks.length > 0 ? `${analysisData.risks.length}건` : '없음'}
                     </span>
                 </div>
@@ -517,13 +517,13 @@ function C1SummaryRail({
                         {hasHomeRank && (
                             <div className="flex items-center justify-between text-13">
                                 <span className="font-bold text-slate-500 dark:text-white">{homeName} 순위</span>
-                                <span className="font-extrabold text-slate-900 dark:text-white">{homeRank}위</span>
+                                <span className="font-extrabold text-foreground">{homeRank}위</span>
                             </div>
                         )}
                         {hasAwayRank && (
                             <div className="flex items-center justify-between text-13">
                                 <span className="font-bold text-slate-500 dark:text-white">{awayName} 순위</span>
-                                <span className="font-extrabold text-slate-900 dark:text-white">{awayRank}위</span>
+                                <span className="font-extrabold text-foreground">{awayRank}위</span>
                             </div>
                         )}
                     </div>
@@ -644,14 +644,14 @@ function C1VersusHero({
                     <span className="min-w-0 break-keep leading-tight" style={{ overflowWrap: 'anywhere' }}>{name}</span>
                 </div>
                 <div
-                    className="text-38 font-black leading-none"
+                    className="text-38 font-black leading-none tabular-nums"
                     style={{ color: outcome ? outcomeColor : (isWinner ? IMPACT.away : IMPACT.home) }}
                 >
                     {outcome ? getCoachReviewOutcomeLabel(outcome) : (pct === null ? '--' : pct)}
                     {!outcome && pct !== null && <span className="ml-0.5 text-18">%</span>}
                 </div>
                 {outcome && pct !== null && (
-                    <div className="text-[12.5px] font-extrabold leading-tight" style={{ color: t.c1TextSub }}>
+                    <div className="text-[12.5px] font-extrabold leading-tight tabular-nums" style={{ color: t.c1TextSub }}>
                         예측 승률 {pct}%
                     </div>
                 )}
@@ -1033,7 +1033,7 @@ export default function CoachAnalysisResultView({
                                                 <CoachMarkdown>{analysisData.detailed_analysis}</CoachMarkdown>
                                             )}
                                             {analysisData.coach_note && (
-                                                <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900">
+                                                <div className="rounded-lg border border-slate-200 bg-muted p-4 dark:border-slate-700">
                                                     <div className="mb-3 flex items-center gap-2 text-15 font-extrabold text-slate-950 dark:text-white">
                                                         <PredictionCheckCircleIcon aria-hidden="true" className="h-4 w-4 text-emerald-600 dark:text-emerald-300" />
                                                         코치의 한마디

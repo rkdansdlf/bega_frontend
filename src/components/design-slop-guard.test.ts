@@ -425,14 +425,14 @@ test('admin operational surfaces avoid AI-purple and decorative glass tokens', (
   }
 });
 
-test('glass chrome stays limited to the top navigation capsule', () => {
+test('private and public navigation use solid surfaces', () => {
   for (const relativePath of navGlassChromeFiles) {
     const source = readComponent(relativePath);
     const blurCount = source.match(/backdrop-blur/g)?.length ?? 0;
     assert.equal(
       blurCount,
-      1,
-      `${relativePath} should keep glass only on the top navigation capsule`,
+      0,
+      `${relativePath} should keep the top navigation capsule opaque`,
     );
     assert.ok(
       !source.includes('backdrop-saturate'),

@@ -8769,7 +8769,7 @@ test('theme toggle adapter reproduces every production placement and resolved th
   assert.equal(privateNavbar.theme, 'dark');
   assert.equal(privateNavbar.captureSelector, 'button[aria-label]');
   assert.equal(privateNavbar.props.iconClassName, 'h-5 w-5');
-  assert.match(String(privateNavbar.props.className), /motion-safe:hover:-translate-y-0\.5/);
+  assert.match(String(privateNavbar.props.className), /hover:bg-muted/);
   assert.match(String(privateNavbar.surfaceClassName), /bg-white dark:bg-slate-950/);
 
   const menu = resolveComponentStateAdapter('theme-toggle.button', {

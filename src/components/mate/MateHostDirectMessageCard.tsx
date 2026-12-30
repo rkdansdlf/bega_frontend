@@ -59,11 +59,11 @@ export default function MateHostDirectMessageCard({
     <section
       data-testid="mate-host-dm-card"
       aria-label="호스트 1:1 DM 문의"
-      className="rounded-2xl border border-slate-200/90 bg-slate-50/90 p-4 dark:border-white/15 dark:bg-secondary/60"
+      className="rounded-xl border border-slate-200/90 bg-slate-50/90 p-4 dark:border-white/15 dark:bg-secondary/60"
     >
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0">
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+          <h3 className="text-sm font-bold text-foreground">
             참여 전 궁금한 점이 있나요?
           </h3>
           <p role="status" className="mt-1 text-xs leading-relaxed text-slate-600 [overflow-wrap:anywhere] dark:text-slate-300">
@@ -77,7 +77,7 @@ export default function MateHostDirectMessageCard({
           data-testid="mate-host-dm-cta"
           disabled={opening}
           onClick={handleOpenHostDm}
-          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-900 shadow-sm transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/20 dark:bg-slate-900 dark:text-white dark:hover:bg-slate-800"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-foreground transition-colors hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-white/20 dark:bg-slate-900 dark:hover:bg-slate-800"
         >
           {opening ? '대화방 여는 중...' : buttonLabel}
         </button>

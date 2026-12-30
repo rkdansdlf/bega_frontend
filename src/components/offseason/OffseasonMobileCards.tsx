@@ -22,7 +22,7 @@ export function OffseasonMobileCards({
                 return (
                     <article
                         key={item.id}
-                        className="min-w-0 cursor-pointer space-y-4 bg-white p-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99] dark:bg-zinc-900 sm:p-5"
+                        className="min-w-0 cursor-pointer space-y-4 bg-card p-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.99] sm:p-5"
                         role="button"
                         tabIndex={0}
                         aria-label={`${item.player} ${teamName} 이적 상세 보기`}
@@ -37,7 +37,7 @@ export function OffseasonMobileCards({
                     >
                         <div className="flex flex-wrap items-start justify-between gap-3">
                             <div className="flex min-w-0 items-center gap-3">
-                                <div className="rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm dark:border-zinc-700 dark:bg-zinc-800">
+                                <div className="rounded-xl border border-border bg-card p-2">
                                     <TeamLogo team={teamName} size={32} />
                                 </div>
                                 <div className="min-w-0 space-y-1">
@@ -49,7 +49,7 @@ export function OffseasonMobileCards({
                                             </OffseasonPill>
                                         )}
                                     </div>
-                                    <h3 className="min-w-0 break-words text-xl font-black tracking-tight text-zinc-900 [overflow-wrap:anywhere] dark:text-white">{item.player}</h3>
+                                    <h3 className="min-w-0 break-words text-xl font-black tracking-tight text-foreground [overflow-wrap:anywhere]">{item.player}</h3>
                                 </div>
                             </div>
                             <OffseasonSectionPill section={item.section} className="shrink-0" />
@@ -68,8 +68,8 @@ export function OffseasonMobileCards({
                             )}
                         </div>
 
-                        <div className="rounded-2xl border border-zinc-200/80 bg-zinc-50/80 p-3 dark:border-zinc-800 dark:bg-zinc-950/60">
-                            <p className="min-w-0 break-words text-15 font-semibold leading-relaxed text-zinc-700 [overflow-wrap:anywhere] dark:text-white">
+                        <div className="rounded-xl border border-border bg-muted p-3">
+                            <p className="min-w-0 break-words text-15 font-semibold leading-relaxed text-foreground [overflow-wrap:anywhere]">
                                 {formatRemarks(summary)}
                             </p>
                         </div>

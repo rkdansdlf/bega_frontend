@@ -151,7 +151,7 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
   const isDarkMode = /^\/admin\/?$/.test(location.pathname) || (resolvedTheme || theme) === 'dark';
   const navIconButtonClass = 'relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full p-2 transition-all duration-200 focus:outline-none';
   const menuToggleButtonClass = 'relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full p-0 transition-all duration-200 focus:outline-none';
-  const navIconToggleClass = `${navIconButtonClass} focus:ring-2 focus:ring-primary/50 text-gray-500 hover:text-gray-900 dark:text-white dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/8`;
+  const navIconToggleClass = `${navIconButtonClass} focus:ring-2 focus:ring-primary/50 text-muted-foreground hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/8`;
   const navIconSizeClass = 'h-5 w-5';
   const navIconButtonStyle: CSSProperties = { height: 44, width: 44, minHeight: 44, minWidth: 44, padding: 10, flexShrink: 0 };
   const menuToggleButtonStyle: CSSProperties = { height: 44, width: 44, minHeight: 44, minWidth: 44, flexShrink: 0 };
@@ -372,8 +372,8 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
   };
 
   const capsuleGlass = shouldRenderMobileMenu
-    ? 'bg-background border-gray-200/80 dark:border-gray-800'
-    : 'bg-white/72 dark:bg-black/65 backdrop-blur-xl border-white/80 dark:border-white/8 shadow-navbar-capsule dark:shadow-navbar-capsule-dark';
+    ? 'bg-background border-border'
+    : 'border-border bg-card';
 
   return (
     <>
@@ -443,7 +443,7 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
                 <span
                   aria-hidden="true"
                   data-testid="navbar-active-pill"
-                  className="pointer-events-none absolute z-0 rounded-full bg-white shadow-navbar-pill transition-all duration-[260ms] ease-[var(--navbar-motion-ease)] dark:bg-primary/70 dark:shadow-navbar-pill-dark motion-reduce:transition-opacity"
+                  className="pointer-events-none absolute z-0 rounded-full bg-white transition-all duration-[260ms] ease-[var(--navbar-motion-ease)] dark:bg-primary/90 motion-reduce:transition-opacity"
                   style={activeNavPillStyle}
                 />
               )}
@@ -462,10 +462,10 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
                     onFocus={item.id === 'prediction' ? prefetchPredictionPage : undefined}
                     onTouchStart={item.id === 'prediction' ? prefetchPredictionPage : undefined}
                     className={cn(
-                      'relative z-10 inline-flex transform-gpu items-center justify-center rounded-full font-bold transition-all duration-[220ms] ease-out whitespace-nowrap motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45',
+                      'relative z-10 inline-flex transform-gpu items-center justify-center rounded-full font-bold transition-all duration-[220ms] ease-out whitespace-nowrap motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45',
                       isActive
                         ? 'text-primary dark:text-white'
-                        : 'text-slate-600 hover:text-foreground hover:shadow-navbar-pill-hover dark:text-white dark:hover:text-gray-100',
+                        : 'text-muted-foreground hover:text-foreground',
                     )}
                     style={navItemStyle}
                   >
@@ -573,8 +573,8 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
                   menuToggleButtonClass,
                   'focus:ring-2 focus:ring-primary/50',
                   isMenuOpen
-                    ? 'text-gray-900 dark:text-white'
-                    : 'text-gray-500 hover:text-gray-900 dark:text-white dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/8',
+                    ? 'text-foreground'
+                    : 'text-muted-foreground hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/8',
                 )}
                 style={menuToggleButtonStyle}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -605,9 +605,9 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
               aria-modal="true"
               aria-labelledby="mobile-menu-title"
               tabIndex={-1}
-              className="mobile-menu-popup bg-white dark:bg-background"
+              className="mobile-menu-popup"
             >
-              <Suspense fallback={<div className="px-6 py-6"><div className="h-28 rounded-2xl bg-gray-100 dark:bg-white/10 animate-pulse" /></div>}>
+              <Suspense fallback={<div className="px-6 py-6"><div className="h-28 rounded-xl bg-gray-100 dark:bg-white/10 animate-pulse" /></div>}>
                 <PublicNavbarMenuPanel
                   isAuthBootstrapPending={isAuthBootstrapPending}
                   onClose={() => setIsMenuOpen(false)}
@@ -641,7 +641,7 @@ export default function PublicNavbar(props: PublicNavbarProps = {}) {
       >
         <div
           className={cn(
-            'mobile-bottom-bar grid h-[var(--mobile-chrome-height)] gap-0.5 rounded-3xl border border-border bg-card p-1.5 shadow-sm',
+            'mobile-bottom-bar grid h-[var(--mobile-chrome-height)] gap-0.5 rounded-xl border border-border bg-card p-1.5',
             shouldShowMobileChatbotTab ? 'grid-cols-5' : 'grid-cols-4',
           )}
           style={{ columnGap: 2, paddingInline: 4 }}

@@ -63,7 +63,7 @@ const offseasonMovementAdminFallback = ({ kind }: { kind: 'dialogs' | 'results' 
       aria-live="polite"
       data-testid="admin-offseason-dialogs-fallback"
       role="status"
-      className="rounded-2xl border border-slate-800 bg-slate-950 px-4 py-16 text-center text-slate-400"
+      className="rounded-xl border border-slate-800 bg-slate-950 px-4 py-16 text-center text-slate-400"
     >
       스토브리그 입력 창을 불러오는 중...
     </div>
@@ -442,7 +442,7 @@ export default function OffseasonMovementAdminPanelContent({
       )}
 
       <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(320px,0.9fr)]">
-        <div className="min-w-0 rounded-2xl border border-emerald-500/20 bg-slate-900/90 p-2 shadow-sm sm:p-5">
+        <div className="min-w-0 rounded-xl border border-emerald-500/20 bg-slate-900/90 p-2 sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="min-w-0">
               <h3 className="flex min-w-0 flex-wrap items-center gap-2 text-lg font-semibold text-white [overflow-wrap:anywhere]">
@@ -466,17 +466,17 @@ export default function OffseasonMovementAdminPanelContent({
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+            <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
               <p className={adminFieldLabelClassName}>노출 행</p>
               <p className="mt-2 text-2xl font-black tracking-tight text-white">{filteredMovements.length}</p>
               <p className="mt-1 text-caption text-slate-400">원본 조회 결과 {movements.length}건</p>
             </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+            <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
               <p className={adminFieldLabelClassName}>요약 입력</p>
               <p className="mt-2 text-2xl font-black tracking-tight text-emerald-300">{summaryCount}</p>
               <p className="mt-1 text-caption text-slate-400">미입력 {qualityCounts.MISSING_SUMMARY}건</p>
             </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+            <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
               <p className={adminFieldLabelClassName}>출처 연결</p>
               <p className="mt-2 text-2xl font-black tracking-tight text-sky-300">{sourcedCount}</p>
               <p className="mt-1 text-caption text-slate-400">미입력 {qualityCounts.MISSING_SOURCE}건</p>
@@ -484,15 +484,15 @@ export default function OffseasonMovementAdminPanelContent({
           </div>
         </div>
 
-        <div className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/80 p-3 sm:p-5">
+        <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/80 p-3 sm:p-5">
           <p className={adminFieldLabelClassName}>구조화 입력률</p>
           <div className="mt-4 space-y-3">
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
+            <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
               <p className="text-caption font-semibold text-slate-200">구조화 상세 입력</p>
               <p className="mt-2 text-2xl font-black text-amber-300">{structuredCount}</p>
               <p className="mt-1 text-caption text-slate-400">계약 기간, 금액, 옵션, 상대 구단, 반대급부 중 1개 이상</p>
             </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-950/80 p-4">
+            <div className="rounded-xl border border-slate-800 bg-slate-950/80 p-4">
               <p className="text-caption font-semibold text-slate-200">운영 메모</p>
               <p className="mt-2 text-caption leading-relaxed text-slate-400">
                 `summary`는 표와 카드에 노출되고, `details`는 상세 패널 원문 메모로 사용됩니다.
@@ -503,7 +503,7 @@ export default function OffseasonMovementAdminPanelContent({
         </div>
       </div>
 
-      <div className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/80 p-1 sm:p-5">
+      <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/80 p-1 sm:p-5">
         <div
           data-testid="admin-offseason-filter-grid"
           className="grid min-w-0 grid-cols-1 gap-3 xl:grid-cols-[repeat(auto-fit,minmax(min(100%,20rem),1fr))]"
@@ -616,7 +616,7 @@ export default function OffseasonMovementAdminPanelContent({
           </div>
         </div>
 
-        <div className="mt-4 min-w-0 rounded-2xl border border-slate-800 bg-slate-950/80 p-2 sm:p-4">
+        <div className="mt-4 min-w-0 rounded-xl border border-slate-800 bg-slate-950/80 p-2 sm:p-4">
           <div className="flex flex-wrap items-center gap-2">
             {qualityOptions.map((option) => (
               <Button

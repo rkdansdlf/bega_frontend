@@ -164,7 +164,7 @@ export default function NoticePageRuntime(props: NoticePageRuntimeProps = {}) {
                 key={post.id}
                 type="button"
                 onClick={() => handlePostClick(post.id)}
-                className="w-full min-w-0 rounded-xl border border-border/80 bg-white p-4 text-left transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] dark:border-border dark:bg-card"
+                className="w-full min-w-0 rounded-xl border border-border/80 bg-white p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] dark:border-border dark:bg-card"
                 data-testid={`notice-post-${post.id}`}
               >
                 <div className="flex flex-col items-start gap-3 sm:flex-row sm:gap-4">

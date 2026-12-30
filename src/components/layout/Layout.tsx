@@ -56,7 +56,7 @@ function PublicNavbarFallback() {
       className="sticky top-0 z-[60] px-3 py-2 lg:px-4 lg:py-1.5 relative overflow-x-clip"
     >
       <div className="pointer-events-none absolute inset-0 bg-gray-50 dark:bg-background" />
-      <div className="relative flex h-12 items-center gap-2 rounded-full border border-white/80 bg-white/72 px-3 shadow-navbar-capsule backdrop-blur-xl lg:left-1/2 lg:h-16 lg:w-full lg:max-w-5xl lg:-translate-x-1/2 lg:px-4 dark:border-white/8 dark:bg-black/65 dark:shadow-navbar-capsule-dark">
+      <div className="relative flex h-12 items-center gap-2 rounded-full border border-border bg-card px-3 lg:left-1/2 lg:h-16 lg:w-full lg:max-w-5xl lg:-translate-x-1/2 lg:px-4 dark:border-white/8 dark:bg-black/65">
         <div className="flex min-h-11 shrink-0 items-center gap-2 rounded-full px-1">
           <img
             src={baseballLogo}
@@ -322,7 +322,7 @@ export default function Layout(props: LayoutProps) {
   }, [isPublicHomeRoute, location.pathname, visualQaStateOverride]);
 
   const authenticatedNavbarFallback = <PublicNavbarFallback />;
-  const footerFallback = <div className="border-t border-zinc-200 dark:border-gray-800" />;
+  const footerFallback = <div className="border-t border-border" />;
 
   const layoutContent = (
     <>
@@ -365,7 +365,7 @@ export default function Layout(props: LayoutProps) {
   );
 
   return isAdminRoute ? (
-    <div className="dark min-h-screen bg-slate-950 text-slate-100" data-admin-route-theme="dark" data-testid="admin-route-theme">
+    <div className="dark min-h-screen bg-background text-foreground" data-admin-route-theme="dark" data-testid="admin-route-theme">
       {layoutContent}
     </div>
   ) : layoutContent;

@@ -23,9 +23,9 @@ export function OffseasonDesktopTable({
 
     return (
         <div className="space-y-4 px-4 pb-4 pt-2 md:px-5 md:pb-5" data-testid="offseason-desktop-table">
-            <div className="flex min-w-0 items-center justify-between gap-3 rounded-28 border border-zinc-200/80 bg-white px-5 py-4 shadow-sm dark:border-zinc-800 dark:bg-zinc-950">
+            <div className="flex min-w-0 items-center justify-between gap-3 rounded-28 border border-border bg-card px-5 py-4">
                 <div className="min-w-0 space-y-1">
-                    <p className="text-15 font-semibold text-zinc-600 dark:text-white">
+                    <p className="text-15 font-semibold text-muted-foreground">
                         주요 이적 {headlineCount}건, 금액 표기 {amountVisibleCount}건 포함
                     </p>
                 </div>
@@ -46,9 +46,9 @@ export function OffseasonDesktopTable({
                             <button
                                 type="button"
                                 onClick={() => onSortChange('latest')}
-                                className={`flex h-11 w-full items-center justify-between rounded-2xl border px-4 text-left transition-colors ${sortOrder === 'latest'
-                                    ? 'border-zinc-900 bg-white text-zinc-900 dark:border-zinc-300 dark:bg-zinc-900 dark:text-white'
-                                    : 'border-zinc-200 bg-white text-zinc-500 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:hover:text-zinc-100'
+                                className={`flex h-11 w-full items-center justify-between rounded-xl border px-4 text-left transition-colors ${sortOrder === 'latest'
+                                    ? 'border-zinc-900 bg-card text-foreground dark:border-zinc-300'
+                                    : 'border-border bg-card text-muted-foreground hover:text-zinc-900 dark:hover:text-zinc-100'
                                     }`}
                                 aria-pressed={sortOrder === 'latest'}
                                 data-testid="offseason-table-sort-latest"
@@ -58,32 +58,32 @@ export function OffseasonDesktopTable({
                             </button>
                         </TableHead>
                         <TableHead className="h-auto w-[130px] px-2 py-0">
-                            <div className="flex h-11 items-center rounded-2xl border border-zinc-200 bg-white px-4 text-left dark:border-zinc-800 dark:bg-zinc-900">
-                                <span className="text-15 font-bold text-zinc-700 dark:text-white">구분</span>
+                            <div className="flex h-11 items-center rounded-xl border border-border bg-card px-4 text-left">
+                                <span className="text-15 font-bold text-foreground">구분</span>
                             </div>
                         </TableHead>
                         <TableHead className="h-auto w-[220px] px-2 py-0">
-                            <div className="flex h-11 items-center rounded-2xl border border-zinc-200 bg-white px-4 text-left dark:border-zinc-800 dark:bg-zinc-900">
-                                <span className="text-15 font-bold text-zinc-700 dark:text-white">팀</span>
+                            <div className="flex h-11 items-center rounded-xl border border-border bg-card px-4 text-left">
+                                <span className="text-15 font-bold text-foreground">팀</span>
                             </div>
                         </TableHead>
                         <TableHead className="h-auto w-[220px] px-2 py-0">
-                            <div className="flex h-11 items-center rounded-2xl border border-zinc-200 bg-white px-4 text-left dark:border-zinc-800 dark:bg-zinc-900">
-                                <span className="text-15 font-bold text-zinc-700 dark:text-white">선수</span>
+                            <div className="flex h-11 items-center rounded-xl border border-border bg-card px-4 text-left">
+                                <span className="text-15 font-bold text-foreground">선수</span>
                             </div>
                         </TableHead>
                         <TableHead className="h-auto min-w-[340px] px-2 py-0">
-                            <div className="flex h-11 items-center rounded-2xl border border-zinc-200 bg-white px-4 text-left dark:border-zinc-800 dark:bg-zinc-900">
-                                <span className="text-15 font-bold text-zinc-700 dark:text-white">계약 내용</span>
+                            <div className="flex h-11 items-center rounded-xl border border-border bg-card px-4 text-left">
+                                <span className="text-15 font-bold text-foreground">계약 내용</span>
                             </div>
                         </TableHead>
                         <TableHead className="h-auto w-[170px] px-2 py-0">
                             <button
                                 type="button"
                                 onClick={() => onSortChange('amount')}
-                                className={`ml-auto flex h-11 w-full items-center justify-between rounded-2xl border px-4 text-right transition-colors ${sortOrder === 'amount'
-                                    ? 'border-zinc-900 bg-white text-zinc-900 dark:border-zinc-300 dark:bg-zinc-900 dark:text-white'
-                                    : 'border-zinc-200 bg-white text-zinc-500 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-white dark:hover:text-zinc-100'
+                                className={`ml-auto flex h-11 w-full items-center justify-between rounded-xl border px-4 text-right transition-colors ${sortOrder === 'amount'
+                                    ? 'border-zinc-900 bg-card text-foreground dark:border-zinc-300'
+                                    : 'border-border bg-card text-muted-foreground hover:text-zinc-900 dark:hover:text-zinc-100'
                                     }`}
                                 aria-pressed={sortOrder === 'amount'}
                                 data-testid="offseason-table-sort-amount"
@@ -117,47 +117,47 @@ export function OffseasonDesktopTable({
                                 }}
                             >
                                 <TableCell className={`rounded-l-26 border-y border-l px-5 py-4 align-top ${item.isBigEvent
-                                    ? 'border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900'
-                                    : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/90'
+                                    ? 'border-zinc-300 bg-card dark:border-zinc-600'
+                                    : 'border-border bg-card'
                                     }`}>
                                     <div className="relative pl-4">
                                         <span className={`absolute left-0 top-0 h-full w-1 rounded-full ${item.isBigEvent ? 'bg-primary' : 'bg-zinc-200 dark:bg-zinc-700'}`} />
                                         <div className="space-y-2">
-                                            <p className="text-15 font-black tabular-nums tracking-tight text-zinc-900 dark:text-white">
+                                            <p className="text-15 font-black tabular-nums tracking-tight text-foreground">
                                                 {formatDateLabel(item.date)}
                                             </p>
                                         </div>
                                     </div>
                                 </TableCell>
                                 <TableCell className={`border-y px-3 py-4 align-top ${item.isBigEvent
-                                    ? 'border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900'
-                                    : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/90'
+                                    ? 'border-zinc-300 bg-card dark:border-zinc-600'
+                                    : 'border-border bg-card'
                                     }`}>
                                     {/* The table scrolls sideways, so keep the label whole: [overflow-wrap:anywhere] made its
                                         minimum width one letter, and at 200% text "TRADE" stacked a letter per line. */}
                                     <OffseasonSectionPill section={item.section} className="![overflow-wrap:normal]" />
                                 </TableCell>
                                 <TableCell className={`border-y px-3 py-4 align-top ${item.isBigEvent
-                                    ? 'border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900'
-                                    : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/90'
+                                    ? 'border-zinc-300 bg-card dark:border-zinc-600'
+                                    : 'border-border bg-card'
                                     }`}>
                                     <div className="flex items-center gap-3">
-                                        <div className="rounded-2xl border border-zinc-200 bg-white p-2 shadow-sm dark:border-zinc-700 dark:bg-zinc-800">
+                                        <div className="rounded-xl border border-border bg-card p-2">
                                             <TeamLogo team={teamName} size={28} />
                                         </div>
                                         <div className="space-y-0.5">
-                                            <p className="break-words text-15 font-extrabold tracking-tight text-zinc-800 [overflow-wrap:anywhere] dark:text-white">{teamName}</p>
+                                            <p className="break-words text-15 font-extrabold tracking-tight text-foreground [overflow-wrap:anywhere]">{teamName}</p>
                                             <p className="break-words text-caption font-semibold text-zinc-400 [overflow-wrap:anywhere] dark:text-white">{item.team}</p>
                                         </div>
                                     </div>
                                 </TableCell>
                                 <TableCell className={`border-y px-3 py-4 align-top ${item.isBigEvent
-                                    ? 'border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900'
-                                    : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/90'
+                                    ? 'border-zinc-300 bg-card dark:border-zinc-600'
+                                    : 'border-border bg-card'
                                     }`}>
                                     <div className="space-y-2">
                                         <div className="flex items-center gap-2">
-                                            <span className="break-words text-base font-black tracking-tight text-zinc-900 [overflow-wrap:anywhere] dark:text-white">{item.player}</span>
+                                            <span className="break-words text-base font-black tracking-tight text-foreground [overflow-wrap:anywhere]">{item.player}</span>
                                         </div>
                                         {item.isBigEvent && (
                                                 <OffseasonPill className="shrink-0 border border-foreground/25 px-1.5 py-0.5 text-caption font-bold text-foreground">
@@ -167,16 +167,16 @@ export function OffseasonDesktopTable({
                                     </div>
                                 </TableCell>
                                 <TableCell className={`border-y px-3 py-4 align-top text-15 font-semibold leading-relaxed ${item.isBigEvent
-                                    ? 'border-zinc-300 bg-white text-zinc-700 dark:border-zinc-600 dark:bg-zinc-900 dark:text-white'
-                                    : 'border-zinc-200 bg-white text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950/90 dark:text-white'
+                                    ? 'border-zinc-300 bg-card text-foreground dark:border-zinc-600'
+                                    : 'border-border bg-card text-muted-foreground'
                                     }`}>
                                     <div className="space-y-2">
                                         <div className="line-clamp-2 break-words [overflow-wrap:anywhere]">{formatRemarks(summary)}</div>
                                     </div>
                                 </TableCell>
                                 <TableCell className={`rounded-r-26 border-y border-r px-5 py-4 align-top text-right ${item.isBigEvent
-                                    ? 'border-zinc-300 bg-white dark:border-zinc-600 dark:bg-zinc-900'
-                                    : 'border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950/90'
+                                    ? 'border-zinc-300 bg-card dark:border-zinc-600'
+                                    : 'border-border bg-card'
                                     }`}>
                                     <div className="space-y-2">
                                         <div className={`text-15 font-black tabular-nums tracking-tight ${amountLabel

@@ -2,12 +2,30 @@ import * as React from "react";
 
 import { cn } from "../../lib/utils";
 
-function Card({ className, ...props }: React.ComponentProps<"div">) {
+const cardVariantClasses = {
+  default: "bg-card border border-border dark:border-border/60",
+  subtle: "bg-muted/70",
+  flat: "bg-card",
+} as const;
+
+export type CardVariant = keyof typeof cardVariantClasses;
+
+type CardProps = React.ComponentProps<"div"> & { variant?: CardVariant };
+
+function Card({ className, variant = "default", ...props }: CardProps) {
+  // An explicit base border color also takes precedence in dark mode.
+  const variantClasses = variant === "default" && className
+    && !cn("border-border", className).split(" ").includes("border-border")
+    ? cardVariantClasses.default.replace(" dark:border-border/60", "")
+    : cardVariantClasses[variant];
+
   return (
     <div
       data-slot="card"
+      data-variant={variant}
       className={cn(
-        "bg-card text-card-foreground flex flex-col min-w-0 gap-4 overflow-hidden rounded-xl border sm:gap-6",
+        "text-card-foreground flex flex-col min-w-0 gap-4 overflow-hidden rounded-xl sm:gap-6",
+        variantClasses,
         className,
       )}
       {...props}
@@ -95,6 +113,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<"div">) {
 
 export {
   Card,
+  cardVariantClasses,
   CardHeader,
   CardFooter,
   CardTitle,

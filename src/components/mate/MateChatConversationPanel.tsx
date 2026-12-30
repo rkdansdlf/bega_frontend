@@ -61,8 +61,8 @@ function ChatEmptyState({
       <div className="rounded-md border border-border bg-muted/40 p-3">
         <MateUsersIcon className="h-8 w-8 text-gray-400 dark:text-white" />
       </div>
-      <p className="mt-4 text-base font-semibold text-gray-900 dark:text-white">{title}</p>
-      <p className="mt-2 max-w-md text-body leading-6 text-gray-500 dark:text-white">{description}</p>
+      <p className="mt-4 text-base font-semibold text-foreground">{title}</p>
+      <p className="mt-2 max-w-md text-body leading-6 text-muted-foreground">{description}</p>
     </div>
   );
 }
@@ -157,11 +157,11 @@ export default function MateChatConversationPanel({
       <Card className={`mt-4 min-w-0 max-w-full flex-1 mate-dock-anchor overflow-hidden p-[12px] sm:p-4 ${mateSectionCardClass}`} data-testid="mate-chat-shell">
         <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-[12px] sm:gap-3">
           <div className="min-w-0 flex-1">
-            <p className="break-words text-body font-semibold text-gray-500 [overflow-wrap:anywhere] dark:text-white">
+            <p className="break-words text-body font-semibold text-muted-foreground [overflow-wrap:anywhere]">
               대화
             </p>
-            <h2 className="mt-2 min-w-0 break-keep text-lg font-black text-gray-900 [overflow-wrap:anywhere] dark:text-white">대화 기록</h2>
-            <p className="mt-1 min-w-0 break-keep text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white">
+            <h2 className="mt-2 min-w-0 break-keep text-lg font-black text-foreground [overflow-wrap:anywhere]">대화 기록</h2>
+            <p className="mt-1 min-w-0 break-keep text-body text-muted-foreground [overflow-wrap:anywhere]">
               만날 시간과 장소, 티켓 전달 방법을 정해보세요.
             </p>
           </div>
@@ -192,7 +192,7 @@ export default function MateChatConversationPanel({
                 size="sm"
                 disabled={isLoadingOlderMessages}
                 onClick={onLoadOlderMessages}
-                className="border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-border dark:text-white dark:hover:bg-input/50"
+                className="border-border text-foreground hover:bg-gray-50 dark:hover:bg-input/50"
                 data-testid="mate-chat-load-older"
               >
                 {isLoadingOlderMessages ? '이전 메시지 불러오는 중…' : '이전 메시지 불러오기'}
@@ -235,20 +235,20 @@ export default function MateChatConversationPanel({
                             )}
                           >
                             {!isMyMessage && (
-                              <span className="mb-1 text-body text-gray-600 dark:text-white">
+                              <span className="mb-1 text-body text-muted-foreground">
                                 {message.senderName}
                               </span>
                             )}
                             <div
                               className={cn(
-                                'min-w-0 max-w-full rounded-3xl px-4 py-3 shadow-sm',
+                                'min-w-0 max-w-full rounded-xl px-4 py-3',
                                 isMyMessage
                                   ? 'bg-primary text-white'
-                                  : 'border border-gray-200/80 bg-gray-100 text-gray-900 dark:border-border/70 dark:bg-secondary/80 dark:text-white',
+                                  : 'border border-gray-200/80 bg-gray-100 text-foreground dark:border-border/70 dark:bg-secondary/80',
                               )}
                             >
                               {message.imageUrl && (
-                                <div className="mb-2 -mx-1 -mt-1 overflow-hidden rounded-2xl border border-black/5 bg-white/20 dark:border-white/10">
+                                <div className="mb-2 -mx-1 -mt-1 overflow-hidden rounded-xl border border-black/5 bg-white/20 dark:border-white/10">
                                   <img
                                     src={message.imageUrl}
                                     alt="채팅 첨부 이미지"
@@ -272,7 +272,7 @@ export default function MateChatConversationPanel({
                                 {message.message}
                               </p>
                             </div>
-                            <span className="mt-1 text-body text-gray-500 dark:text-white">
+                            <span className="mt-1 text-body text-muted-foreground">
                               {formatMessageTime(message.createdAt)}
                             </span>
                           </div>

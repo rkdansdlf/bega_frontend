@@ -127,7 +127,7 @@ export default function OffseasonMovementAdminResultsRuntime({
     >
       <style>{adminOffseasonResultsInteractionStyle}</style>
       {csvReport && (
-        <div className="rounded-2xl border border-sky-500/20 bg-sky-500/5 p-4">
+        <div className="rounded-xl border border-sky-500/20 bg-sky-500/5 p-4">
           <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
             <div>
               <p title={csvReport.fileName} className="max-w-full truncate text-caption font-semibold text-sky-200">{csvReport.fileName} 업로드 결과</p>
@@ -161,14 +161,14 @@ export default function OffseasonMovementAdminResultsRuntime({
         </div>
       ) : filteredMovements.length === 0 ? (listError ? (
         <div data-testid="admin-offseason-results-error" role="status" aria-live="polite"
-          className="min-w-0 rounded-2xl border border-red-500/30 px-2 py-16 text-center text-red-300 break-keep [overflow-wrap:anywhere]">
+          className="min-w-0 rounded-xl border border-red-500/30 px-2 py-16 text-center text-red-300 break-keep [overflow-wrap:anywhere]">
           목록을 불러오지 못했습니다. 새로고침으로 다시 시도해 주세요.
         </div>
       ) : (
         <div
           data-testid="admin-offseason-empty-results"
           role="status"
-          className="max-w-full rounded-2xl border border-slate-800 px-4 py-16 text-center text-slate-400 [overflow-wrap:anywhere]"
+          className="max-w-full rounded-xl border border-slate-800 px-4 py-16 text-center text-slate-400 [overflow-wrap:anywhere]"
         >
           <AdminCalendarIcon className="mx-auto mb-3 h-12 w-12 opacity-30" />
           {movements.length === 0
@@ -176,7 +176,7 @@ export default function OffseasonMovementAdminResultsRuntime({
             : `${activeQualityOption.label} 조건에 맞는 누락 건이 없습니다.`}
         </div>
       )) : (
-        <div data-testid="admin-offseason-results-scroll" className="max-w-full overflow-x-auto overscroll-x-contain rounded-2xl border border-slate-800">
+        <div data-testid="admin-offseason-results-scroll" className="max-w-full overflow-x-auto overscroll-x-contain rounded-xl border border-slate-800">
           <Table aria-label="스토브리그 이동 관리 결과" className="min-w-[1120px]">
             <TableHeader>
               <TableRow className="bg-slate-800/50 border-slate-700 hover:bg-slate-800/50">

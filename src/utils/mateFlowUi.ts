@@ -5,7 +5,7 @@ export const matePageShellClass =
   'relative min-h-screen overflow-x-clip break-keep bg-gray-50 [overflow-wrap:break-word] dark:bg-background transition-colors duration-200';
 
 export const mateHeroCardClass =
-  'overflow-hidden rounded-xl border border-gray-200/90 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.06)] dark:border-white/15 dark:bg-card dark:shadow-[0_10px_28px_rgba(0,0,0,0.35)]';
+  'overflow-hidden rounded-xl border border-gray-200/90 bg-white dark:border-white/15 dark:bg-card';
 
 export const mateSectionCardClass =
   'border border-gray-200/90 bg-white dark:border-white/15 dark:bg-card';
@@ -24,7 +24,7 @@ export const mateSubtlePanelClass =
 
 // 모바일 하단 탭바(Navbar) 바로 위에 도킹한다. 화면 높이가 낮을 때(가로 모드 등)는 도킹을 풀어 콘텐츠를 가리지 않게 한다.
 export const mateMobileBarClass =
-  'mate-dock z-20 mt-4 min-h-[74px] rounded-xl border border-gray-200/90 bg-white px-4 pb-3 pt-3 shadow-[0_8px_24px_rgba(15,23,42,0.08)] dark:border-border dark:bg-card';
+  'mate-dock z-20 mt-4 min-h-[74px] rounded-xl border border-gray-200/90 bg-white px-4 pb-3 pt-3 dark:border-border dark:bg-card';
 
 export const getPartyStatusMeta = (status: PartyStatus): { label: string; className: string } => {
   const meta = getMateStatusBadgeMeta(status);

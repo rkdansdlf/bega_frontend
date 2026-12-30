@@ -164,7 +164,7 @@ export default function DiaryViewSection({
           <span className="text-sm font-bold text-foreground">직관 기록</span>
         </div>
       )}
-      <div className="diary-green-surface rounded-2xl md:rounded-3xl p-3 md:p-8 bg-card text-card-foreground transition-colors duration-200">
+      <div className="diary-green-surface rounded-xl p-3 md:p-8 bg-card text-card-foreground transition-colors duration-200">
       {isDesktop ? (
         // 데스크톱: 기존 월간 뷰
         <div className="diary-editor-grid grid grid-cols-1 gap-6 lg:grid-cols-10">
@@ -509,7 +509,7 @@ export function DiaryReadMode({
 
       {/* 오늘의 기분 */}
       <div
-        className="diary-read-summary flex items-center gap-6 p-6 rounded-2xl"
+        className="diary-read-summary flex items-center gap-6 p-6 rounded-xl"
         style={{ backgroundColor: 'var(--mp-win-bg)' }}
       >
         <img

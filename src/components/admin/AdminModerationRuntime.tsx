@@ -407,7 +407,7 @@ export default function AdminModerationRuntime({
     <>
       {activeTab === 'reports' && (
         <div className="p-6">
-          <Suspense fallback={<div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400">신고 관리 로딩 중...</div>}>
+          <Suspense fallback={<div className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400">신고 관리 로딩 중...</div>}>
             <AdminReportsPanel
               reportFilters={reportFilters}
               reportsLoading={reportsLoading}
@@ -424,7 +424,7 @@ export default function AdminModerationRuntime({
 
       {hasMountedGameStatusRuntime && (
         <div className={activeTab === 'gameStatus' ? 'px-3 py-4 sm:p-6' : 'hidden'}>
-          <Suspense fallback={<div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400">경기 복구 패널 로딩 중...</div>}>
+          <Suspense fallback={<div className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400">경기 복구 패널 로딩 중...</div>}>
             <AdminGameStatusRepairPanel active={activeTab === 'gameStatus'} />
           </Suspense>
         </div>
@@ -432,7 +432,7 @@ export default function AdminModerationRuntime({
 
       {activeTab === 'clientErrors' && (
         <div className="px-3 py-4 sm:p-6">
-          <Suspense fallback={<div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400">클라이언트 에러 관제 로딩 중...</div>}>
+          <Suspense fallback={<div className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400">클라이언트 에러 관제 로딩 중...</div>}>
             <ClientErrorAdminPanel active />
           </Suspense>
         </div>
@@ -440,7 +440,7 @@ export default function AdminModerationRuntime({
 
       {activeTab === 'seatViews' && (
         <div className="p-6">
-          <Suspense fallback={<div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400">시야뷰 관리 로딩 중...</div>}>
+          <Suspense fallback={<div className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400">시야뷰 관리 로딩 중...</div>}>
             <AdminSeatViewsPanel
               seatViewFilters={seatViewFilters}
               seatViewsLoading={seatViewsLoading}
@@ -459,7 +459,7 @@ export default function AdminModerationRuntime({
 
       {activeTab === 'offseason' && (
         <div className="px-0 py-4 sm:p-6">
-          <Suspense fallback={<div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400">스토브리그 관리 로딩 중...</div>}>
+          <Suspense fallback={<div className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400">스토브리그 관리 로딩 중...</div>}>
             <OffseasonMovementAdminPanel active />
           </Suspense>
         </div>

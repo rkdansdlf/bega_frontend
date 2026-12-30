@@ -66,7 +66,7 @@ export default function DayOfWeekChart({ dayOfWeekStats }: DayOfWeekChartProps) 
 
                                 return (
                                     <div key={entry.day} className="flex min-w-0 flex-1 flex-col items-center justify-end gap-2">
-                                        <span className="text-body font-semibold text-muted-foreground">
+                                        <span className="text-body font-semibold tabular-nums text-muted-foreground">
                                             {entry.winRate}%
                                         </span>
                                         <div className="flex h-[150px] w-full items-end justify-center">
@@ -78,7 +78,7 @@ export default function DayOfWeekChart({ dayOfWeekStats }: DayOfWeekChartProps) 
                                         </div>
                                         <div className="text-center">
                                             <p className="text-body font-semibold text-foreground">{entry.day}</p>
-                                            <p className="text-body text-muted-foreground">{entry.count}경기</p>
+                                            <p className="text-body tabular-nums text-muted-foreground">{entry.count}경기</p>
                                         </div>
                                     </div>
                                 );

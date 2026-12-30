@@ -30,9 +30,9 @@ export default function MatePaymentSettlementTimeline({
     <section
       data-testid="mate-detail-settlement-timeline"
       aria-label="결제·정산 진행 상황"
-      className="min-w-0 rounded-xl border border-gray-200 bg-white p-3 dark:border-zinc-700 dark:bg-zinc-900"
+      className="min-w-0 rounded-xl border border-gray-200 bg-card p-3 dark:border-zinc-700"
     >
-      <h2 className="mb-2 text-body font-semibold text-gray-900 dark:text-white">결제·정산 진행 상황</h2>
+      <h2 className="mb-2 text-body font-semibold text-foreground">결제·정산 진행 상황</h2>
       <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {steps.map((step) => (
           <li

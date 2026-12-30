@@ -1,5 +1,6 @@
 import { getTeamKoreanName } from '../../utils/teamNames';
 import { Button } from '../ui/button';
+import { Card } from '../ui/card';
 import PlainDialog from '../ui/plain-dialog';
 import TeamLogo from '../common/TeamLogo';
 import { OffseasonMovement } from './offseasonListTypes';
@@ -49,10 +50,10 @@ export function OffseasonMovementDetailPanel({
     const showRawRemarks = remarks && remarks !== summary;
     const body = (
         <div className="min-w-0 space-y-5 [overflow-wrap:anywhere]">
-            <div className="rounded-28 border border-emerald-200/80 bg-[#173b34] p-[20px] text-white shadow-sm sm:p-5 dark:border-emerald-950/40 dark:bg-[#173b34]">
+            <div className="rounded-xl bg-primary-deep p-[20px] text-white sm:p-5">
                 <div className="flex min-w-0 flex-col items-stretch gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="flex min-w-0 items-center gap-[12px] sm:gap-4">
-                        <div className="rounded-3xl border border-white/10 bg-white/[0.08] p-[12px] sm:p-3">
+                        <div className="rounded-xl border border-white/10 bg-white/[0.08] p-[12px] sm:p-3">
                             <TeamLogo team={teamName} size={40} />
                         </div>
                         <div className="min-w-0 space-y-2">
@@ -78,27 +79,24 @@ export function OffseasonMovementDetailPanel({
                     { label: '계약 금액', value: amountLabel || '정보 없음' },
                     { label: '분류 상태', value: statusLabel },
                 ].map((item) => (
-                    <div
-                        key={item.label}
-                        className="rounded-3xl border border-zinc-200 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-950/70"
-                    >
-                        <p className="text-caption font-bold text-zinc-400">{item.label}</p>
-                        <p className="mt-2 break-words text-15 font-bold leading-relaxed text-zinc-900 [overflow-wrap:anywhere] dark:text-white">{item.value}</p>
-                    </div>
+                    <Card variant="subtle" key={item.label} className="gap-2 p-4 sm:gap-2">
+                        <p className="text-caption font-bold text-muted-foreground">{item.label}</p>
+                        <p className="break-words text-15 font-bold leading-relaxed text-foreground [overflow-wrap:anywhere]">{item.value}</p>
+                    </Card>
                 ))}
             </div>
 
-            <div className="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/80">
+            <div className="border-t border-border py-5">
                 <p className="text-caption font-bold text-zinc-400">요약</p>
-                <div className="mt-3 text-15 font-semibold leading-7 text-zinc-700 dark:text-white">
+                <div className="mt-3 text-15 font-semibold leading-7 text-foreground">
                     {formatRemarks(summary)}
                 </div>
             </div>
 
-            <div className="rounded-3xl border border-zinc-200 bg-zinc-50/80 p-5 dark:border-zinc-800 dark:bg-zinc-950/70">
+            <div className="rounded-xl bg-muted p-5">
                 <div className="flex items-center justify-between gap-3">
                     <div>
-                        <p className="text-15 font-bold text-zinc-900 dark:text-white">계약 세부 내용</p>
+                        <p className="text-15 font-bold text-foreground">계약 세부 내용</p>
                     </div>
                     {hasStructuredFacts && (
                         <OffseasonPill className="text-caption font-semibold tabular-nums text-muted-foreground">
@@ -107,37 +105,34 @@ export function OffseasonMovementDetailPanel({
                     )}
                 </div>
                 {hasStructuredFacts ? (
-                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                    <Card variant="flat" className="mt-4 gap-0 divide-y divide-border sm:gap-0">
                         {detailFacts.map((item) => (
-                            <div
-                                key={item.label}
-                                className="rounded-3xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-950/80"
-                            >
-                                <p className="text-caption font-bold text-zinc-400">{item.label}</p>
-                                <p className="mt-2 break-words text-15 font-bold leading-relaxed text-zinc-900 [overflow-wrap:anywhere] dark:text-white">{item.value}</p>
+                            <div key={item.label} className="px-4 py-3">
+                                <p className="text-caption font-bold text-muted-foreground">{item.label}</p>
+                                <p className="mt-2 break-words text-15 font-bold leading-relaxed text-foreground [overflow-wrap:anywhere]">{item.value}</p>
                             </div>
                         ))}
-                    </div>
+                    </Card>
                 ) : (
-                    <p className="mt-4 text-15 font-semibold leading-relaxed text-zinc-500 dark:text-white">
+                    <p className="mt-4 text-15 font-semibold leading-relaxed text-muted-foreground">
                         계약 조건, 상대 구단, 반대급부 정보가 아직 없습니다.
                     </p>
                 )}
             </div>
 
             {showRawRemarks && (
-                <div className="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/80">
+                <div className="border-t border-border py-5">
                 <p className="text-caption font-bold text-zinc-400">원문 메모</p>
-                <div className="mt-3 text-15 font-semibold leading-7 text-zinc-700 dark:text-white">
+                <div className="mt-3 text-15 font-semibold leading-7 text-foreground">
                     {formatRemarks(remarks)}
                 </div>
                 </div>
             )}
 
-            <div className="rounded-3xl border border-zinc-200 bg-white p-5 shadow-sm dark:border-zinc-800 dark:bg-zinc-950/80">
+            <div className="border-t border-border py-5">
                 <div className="flex items-center justify-between gap-3">
                     <div>
-                        <p className="text-15 font-bold text-zinc-900 dark:text-white">출처 정보</p>
+                        <p className="text-15 font-bold text-foreground">출처 정보</p>
                     </div>
                     {hasSourceFacts && (
                         <OffseasonPill className="gap-1.5 border border-border bg-card px-2 py-0.5 text-caption font-semibold text-foreground">
@@ -149,9 +144,9 @@ export function OffseasonMovementDetailPanel({
                 {hasSourceFacts ? (
                     <div className="mt-4 space-y-3">
                         {sourceFacts.map((item) => (
-                            <div key={item.label} className="rounded-3xl border border-zinc-200 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-950/70">
+                            <div key={item.label} className="rounded-xl bg-muted p-4">
                                 <p className="text-caption font-bold text-zinc-400">{item.label}</p>
-                                <p className="mt-2 break-words text-15 font-bold leading-relaxed text-zinc-900 [overflow-wrap:anywhere] dark:text-white">{item.value}</p>
+                                <p className="mt-2 break-words text-15 font-bold leading-relaxed text-foreground [overflow-wrap:anywhere]">{item.value}</p>
                             </div>
                         ))}
                         {sourceUrl && (
@@ -159,14 +154,14 @@ export function OffseasonMovementDetailPanel({
                                 href={sourceUrl}
                                 target="_blank"
                                 rel="noreferrer"
-                                className="inline-flex min-h-11 max-w-full break-words rounded-full border border-zinc-200 bg-white px-4 py-2 text-15 font-bold text-zinc-700 [overflow-wrap:anywhere] transition-colors hover:border-zinc-400 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:border-zinc-700 dark:bg-zinc-900 dark:text-white dark:hover:border-zinc-500 dark:hover:text-white"
+                                className="inline-flex min-h-11 max-w-full break-words rounded-full border border-border bg-card px-4 py-2 text-15 font-bold text-foreground [overflow-wrap:anywhere] transition-colors hover:border-zinc-400 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:hover:border-zinc-500 dark:hover:text-white"
                             >
                                 원문 출처 열기
                             </a>
                         )}
                     </div>
                 ) : (
-                    <p className="mt-4 text-15 font-semibold leading-relaxed text-zinc-500 dark:text-white">
+                    <p className="mt-4 text-15 font-semibold leading-relaxed text-muted-foreground">
                         출처 정보가 아직 없습니다.
                     </p>
                 )}
@@ -188,15 +183,15 @@ export function OffseasonMovementDetailPanel({
             contentTestId="offseason-movement-detail"
             placement={isMobile ? 'bottom' : 'center'}
             className={isMobile
-                ? 'break-keep max-h-[90vh] max-w-none !rounded-b-none !rounded-t-32 border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950'
-                : 'break-keep max-h-[88vh] max-w-3xl !rounded-32 border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950'
+                ? 'break-keep max-h-[90vh] max-w-none !rounded-b-none !rounded-t-2xl border-border bg-card'
+                : 'break-keep max-h-[88vh] max-w-3xl !rounded-xl border-border bg-card'
             }
             bodyClassName={isMobile
                 ? '!max-h-[calc(90vh-4.5rem)] !overflow-y-auto !px-[16px] !pb-6 !pt-2'
                 : '!max-h-[calc(88vh-4.5rem)] !overflow-y-auto !p-6'
             }
         >
-            <p className="text-15 font-semibold text-zinc-500 dark:text-white">
+            <p className="text-15 font-semibold text-muted-foreground">
                 계약 내용과 출처를 확인하세요.
             </p>
             {body}

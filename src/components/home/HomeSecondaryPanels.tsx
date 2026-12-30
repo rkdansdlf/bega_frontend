@@ -102,7 +102,7 @@ function PanelHeader({
 }: PanelHeaderProps) {
   return (
     <div className="flex min-h-11 flex-wrap items-center justify-between gap-2 sm:gap-x-3">
-      <h3 className="flex min-w-0 items-center gap-2 text-lg font-bold text-gray-900 dark:text-white">
+      <h3 className="flex min-w-0 items-center gap-2 text-lg font-bold text-foreground">
         {icon}
         <span className="min-w-0 break-keep">{title}</span>
       </h3>
@@ -244,8 +244,8 @@ export default function HomeSecondaryPanels({
     el.scrollTo({ left: target, behavior: 'smooth' });
   };
 
-  const panelCardClassName = `rounded-2xl border border-zinc-200/80 bg-white/88 shadow-sm dark:border-zinc-800 dark:bg-card/82 ${homeDashboardCardHeightClass} max-h-[320px] overflow-y-auto p-3 lg:max-h-none lg:p-4`;
-  const rankingCardClassName = `overflow-hidden rounded-2xl border border-zinc-200/80 bg-white/88 dark:border-zinc-800 dark:bg-card/82 ${teamRankingCardHeightClass} lg:max-h-none lg:overflow-y-auto`;
+  const panelCardClassName = `rounded-xl border border-zinc-200/80 bg-white/88 dark:border-zinc-800 dark:bg-card/82 ${homeDashboardCardHeightClass} max-h-[320px] overflow-y-auto p-3 lg:max-h-none lg:p-4`;
+  const rankingCardClassName = `overflow-hidden rounded-xl border border-zinc-200/80 bg-white/88 dark:border-zinc-800 dark:bg-card/82 ${teamRankingCardHeightClass} lg:max-h-none lg:overflow-y-auto`;
   const compactRankingRows = [
     ...displayedRankings.map((team) => ({
       key: team.teamId,
@@ -329,7 +329,7 @@ export default function HomeSecondaryPanels({
                             {formatTimeAgo(post.createdAt)}
                           </span>
                         </div>
-                        <p className="line-clamp-2 text-15 font-black leading-snug text-gray-900 dark:text-white">
+                        <p className="line-clamp-2 text-15 font-black leading-snug text-foreground">
                           {post.content}
                         </p>
                         <div className="mt-2 flex gap-3">
@@ -372,7 +372,7 @@ export default function HomeSecondaryPanels({
                       </div>
                     )}
                     <div className="px-1">
-                      <p className="line-clamp-2 text-15 font-black leading-snug text-gray-900 dark:text-white">
+                      <p className="line-clamp-2 text-15 font-black leading-snug text-foreground">
                         {hero.content}
                       </p>
                       <div className="mt-2 flex items-center justify-between gap-2">
@@ -417,7 +417,7 @@ export default function HomeSecondaryPanels({
                             <TeamLogo team={post.team} size={24} />
                           </div>
                         )}
-                        <p className="min-w-[min(100%,8rem)] flex-1 truncate text-caption font-bold text-gray-900 dark:text-white">
+                        <p className="min-w-[min(100%,8rem)] flex-1 truncate text-caption font-bold text-foreground">
                           {post.content}
                         </p>
                         <div className="flex shrink-0 gap-2">
@@ -551,7 +551,7 @@ export default function HomeSecondaryPanels({
         title="팀 순위"
         icon={<TrophyIcon className="h-5 w-5 text-primary-panel dark:text-emerald-200" />}
       >
-        <div className="flex items-center rounded-full border border-zinc-200 bg-slate-100 p-0.5 shadow-sm dark:border-zinc-800 dark:bg-card">
+        <div className="flex items-center rounded-full border border-border bg-slate-100 p-0.5 dark:bg-card">
           <Button
             aria-label={`${rankingSeasonYear - 1}시즌 팀 순위 보기`}
             variant="ghost"
@@ -613,7 +613,7 @@ export default function HomeSecondaryPanels({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex min-w-0 items-center gap-1.5">
-                    <span className="truncate text-15 font-black text-gray-900 dark:text-white">
+                    <span className="truncate text-15 font-black text-foreground">
                       {myTeamRanking.displayName}
                     </span>
                     <span className="shrink-0 rounded-md bg-primary-panel px-1.5 py-0.5 text-11 font-bold text-white dark:bg-emerald-800">
@@ -681,7 +681,7 @@ export default function HomeSecondaryPanels({
 
       <div
         aria-label="홈 보조 패널"
-        className="space-y-4 rounded-3xl border border-zinc-200/70 bg-white/55 p-3 shadow-sm dark:border-zinc-800 dark:bg-card/35 sm:p-4"
+        className="space-y-4 rounded-xl border border-zinc-200/70 bg-white/55 p-3 dark:border-zinc-800 dark:bg-card/35 sm:p-4"
         data-priority="secondary"
         data-testid="home-secondary-panels"
       >
@@ -738,7 +738,7 @@ export default function HomeSecondaryPanels({
               role="dialog"
               aria-modal="true"
               aria-labelledby={calendarDialogTitleId}
-              className="grid max-h-[calc(100dvh-1rem)] w-full max-w-lg gap-4 overflow-y-auto rounded-xl border border-zinc-200/90 bg-white p-0 text-foreground shadow-dialog ring-1 ring-black/5 dark:border-zinc-700/70 dark:bg-zinc-900 dark:ring-white/10 sm:p-6"
+              className="grid max-h-[calc(100dvh-1rem)] w-full max-w-lg gap-4 overflow-y-auto rounded-xl border border-zinc-200/90 bg-card p-0 text-foreground shadow-dialog ring-1 ring-black/5 dark:border-zinc-700/70 dark:ring-white/10 sm:p-6"
               onClick={(event) => event.stopPropagation()}
             >
               <div className="flex items-center justify-between gap-3 px-4 pt-4 sm:p-0">

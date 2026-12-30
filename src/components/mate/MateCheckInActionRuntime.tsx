@@ -68,7 +68,7 @@ export default function MateCheckInActionRuntime({
           <p className={mateMetaLabelClass}>
             우선 작업
           </p>
-          <h3 className="mt-2 text-lg font-black text-gray-900 dark:text-white">지금 해야 할 일</h3>
+          <h3 className="mt-2 text-lg font-black text-foreground">지금 해야 할 일</h3>
           <p className="mt-2 text-body leading-6 text-gray-600 dark:text-white">
             {!isCheckedIn
               ? '먼저 본인 체크인을 완료하세요. 그 다음 그룹 진행률을 확인하면 됩니다.'
@@ -124,7 +124,7 @@ export default function MateCheckInActionRuntime({
           </div>
 
           <div className={`${mateInsetPanelClass} mt-4 p-4`}>
-            <p className="text-body font-semibold text-gray-900 dark:text-white">체크인 기준</p>
+            <p className="text-body font-semibold text-foreground">체크인 기준</p>
             <ul className="mt-3 space-y-2 text-body text-gray-600 dark:text-white">
               <li className="flex gap-2">
                 <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
@@ -153,7 +153,7 @@ export default function MateCheckInActionRuntime({
             <p className={mateMetaLabelClass}>
               체크인 요약
             </p>
-            <p className="mt-1 max-w-full text-body font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">
+            <p className="mt-1 max-w-full text-body font-semibold text-foreground [overflow-wrap:anywhere]">
               {mobileSummary}
             </p>
           </div>

@@ -145,7 +145,7 @@ export default function MateChatAccessStateRuntime(props: MateChatAccessStateRun
         <p className="text-body font-semibold tracking-[0.04em] text-gray-500 dark:text-white">
           채팅 이용 안내
         </p>
-        <h1 className="mt-2 min-w-0 text-2xl font-black text-gray-900 [overflow-wrap:anywhere] dark:text-white">{accessTitle}</h1>
+        <h1 className="mt-2 min-w-0 text-2xl font-black text-foreground [overflow-wrap:anywhere]">{accessTitle}</h1>
         <p className="mt-3 min-w-0 text-body leading-6 text-gray-600 [overflow-wrap:anywhere] dark:text-white">
           {accessDescription}
         </p>

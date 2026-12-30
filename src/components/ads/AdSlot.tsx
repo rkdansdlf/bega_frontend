@@ -53,9 +53,9 @@ const VIEWABLE_THRESHOLD = 0.5;
 const VIEWABLE_DELAY_MS = 1000;
 
 const CREATIVE_STYLES: Record<AdCreativeType, string> = {
-  native_card: 'rounded-20 border border-slate-200/80 bg-white px-4 py-3 shadow-sm dark:border-white/10 dark:bg-[#000000]',
-  sponsor_card: 'rounded-20 border border-slate-200/80 bg-white px-4 py-3 shadow-sm dark:border-white/10 dark:bg-[#000000]',
-  banner: 'rounded-20 border border-slate-200/80 bg-white px-4 py-3 shadow-sm dark:border-white/10 dark:bg-[#000000]',
+  native_card: 'rounded-20 border border-slate-200/80 bg-white px-4 py-3 dark:border-white/10 dark:bg-[#000000]',
+  sponsor_card: 'rounded-20 border border-slate-200/80 bg-white px-4 py-3 dark:border-white/10 dark:bg-[#000000]',
+  banner: 'rounded-20 border border-slate-200/80 bg-white px-4 py-3 dark:border-white/10 dark:bg-[#000000]',
 };
 
 const joinClassNames = (...values: Array<string | undefined | false>): string => {

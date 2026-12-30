@@ -117,7 +117,7 @@ export default function ChatBotHistoryTab({
             히스토리를 불러오는 중입니다.
           </div>
         ) : renderedSessions.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-gray-300 bg-gray-50 px-4 py-6 text-center text-body text-muted-foreground dark:border-white/10 dark:bg-white/5">
+          <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-4 py-6 text-center text-body text-muted-foreground dark:border-white/10 dark:bg-white/5">
             아직 저장된 대화가 없습니다.
           </div>
         ) : (
@@ -126,7 +126,7 @@ export default function ChatBotHistoryTab({
               key={session.sessionId}
               data-testid="chatbot-history-session"
               data-session-id={session.sessionId}
-              className={`w-full rounded-2xl border px-4 py-3 text-left transition-colors ${
+              className={`w-full rounded-xl border px-4 py-3 text-left transition-colors ${
                 session.sessionId === currentSessionId
                   ? 'border-primary bg-primary/5'
                   : 'border-gray-200 bg-white hover:bg-gray-50 dark:border-white/10 dark:bg-white/5 dark:hover:bg-white/10'
@@ -142,7 +142,7 @@ export default function ChatBotHistoryTab({
                 >
                   <div className="flex items-center gap-2">
                     <ChatBotHistoryIcon className="h-4 w-4 text-primary" />
-                    <p className="m-0 truncate text-body font-semibold text-gray-900 dark:text-white">{session.title}</p>
+                    <p className="m-0 truncate text-body font-semibold text-foreground">{session.title}</p>
                   </div>
                   <p className="mt-1 line-clamp-2 text-body text-muted-foreground">
                     {session.latestMessagePreview || '아직 메시지가 없습니다.'}

@@ -1,8 +1,7 @@
 import { useMemo, useState } from 'react';
 import { SearchIcon } from '../icons/StadiumGuideIcons';
 import type { SeatMapSectionAdapter, SeatMapCategoryMeta } from './seatMapCommonTypes';
-import { STADIUM_SEATMAP_DARK_COLORS } from './seatMapTheme';
-import { getLightModeAccentText } from '../../utils/teamColors';
+import { STADIUM_SEATMAP_DARK_COLORS, seatAccentFill, seatAccentInk, seatAccentTint } from './seatMapTheme';
 
 function normalizeSearchText(value: string): string {
   return value.replace(/\s+/g, '').toLowerCase();
@@ -75,7 +74,7 @@ export function SeatMapSectionFinder<TSection>({
 
   return (
     <aside
-      className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
+      className="overflow-hidden rounded-xl border border-slate-200 bg-white"
       data-testid={`${testIdPrefix}-section-finder`}
       style={{
         backgroundColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.raised : undefined,
@@ -96,7 +95,7 @@ export function SeatMapSectionFinder<TSection>({
           <span
             className="min-w-0 max-w-[50%] shrink-0 [overflow-wrap:anywhere] rounded-full px-2.5 py-1 text-11 font-black"
             // The brand green is the light-mode accent; on the dark finder it was 2.15:1.
-            style={{ background: `${accentColor}1a`, color: isDark ? STADIUM_SEATMAP_DARK_COLORS.accent : accentColor }}
+            style={{ background: seatAccentTint(accentColor, 0.10), color: isDark ? STADIUM_SEATMAP_DARK_COLORS.accent : accentColor }}
             title={stadiumShortLabel}
           >
             {stadiumShortLabel}
@@ -114,10 +113,10 @@ export function SeatMapSectionFinder<TSection>({
             onBlur={() => setInputFocused(false)}
             autoFocus={autoFocusInput}
             placeholder="블록, 구역명 검색"
-            className="h-11 w-full rounded-xl border bg-slate-50 pl-9 pr-3 text-sm font-semibold text-slate-700 outline-none placeholder:text-[length:min(1em,4.4vw)] transition focus:bg-white dark:text-white"
+            className="h-11 w-full rounded-xl border bg-slate-50 pl-9 pr-3 text-sm font-semibold text-slate-700 outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring placeholder:text-[length:min(1em,4.4vw)] transition focus:bg-white dark:text-white"
             style={{
               backgroundColor: isDark ? STADIUM_SEATMAP_DARK_COLORS.surface : undefined,
-              borderColor: inputFocused ? accentColor : borderColor,
+              borderColor: inputFocused ? seatAccentInk(accentColor, mode) : borderColor,
               color: isDark ? STADIUM_SEATMAP_DARK_COLORS.text : undefined,
             }}
           />
@@ -159,7 +158,7 @@ export function SeatMapSectionFinder<TSection>({
                   className="min-h-11 w-full cursor-pointer rounded-xl border px-3 py-3 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800"
                   style={{
                     borderColor: isActive ? accent : 'transparent',
-                    background: isActive ? `${accent}14` : 'transparent',
+                    background: isActive ? seatAccentTint(accent, 0.08) : 'transparent',
                     scrollMarginBottom: reserveMobileDockSpace
                       ? 'calc(var(--mobile-content-safe-bottom) + 2rem)'
                       : undefined,
@@ -172,7 +171,7 @@ export function SeatMapSectionFinder<TSection>({
                           className="max-w-[max(50%,min(100%,7.5rem))] truncate whitespace-nowrap rounded-full px-2 py-0.5 text-10 font-black text-white"
                           // Zone fills stay as the map's colors; the chip darkens the same hue until white text reaches 4.5:1
                           // (raw red was 3.76:1 light, 4.05:1 dark).
-                          style={{ background: getLightModeAccentText(accent, '#FFFFFF') }}
+                          style={{ background: seatAccentFill(accent) }}
                           title={adapter.getBlock(block)}
                         >
                           {adapter.getBlock(block)}

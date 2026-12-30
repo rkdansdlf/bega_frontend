@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "patterns": {
+    "decorative-gradient": 3,
+    "css-decorative-gradient": 3,
+    "css-backdrop-blur": 0,
+    "backdrop-blur": 2,
+    "glow-blur": 0,
+    "hover-motion": 2,
+    "sparkles-icon": 0,
+    "emoji": 30,
+    "uppercase-tracking": 7,
+    "heavy-shadow": 0,
+    "oversized-radius": 0,
+    "large-card-radius": 15,
+    "off-palette-hue": 15,
+    "raw-neutral": 4238,
+    "border-plus-shadow": 34,
+    "colored-shadow": 2,
+    "attention-motion": 0
+  },
+  "areas": {
+    "decorative-gradient": {
+      "mate-chat": 2,
+      "prediction": 1
+    },
+    "css-decorative-gradient": {
+      "landing": 1,
+      "mypage": 2
+    },
+    "css-backdrop-blur": {},
+    "backdrop-blur": {
+      "other": 1,
+      "stadium": 1
+    },
+    "glow-blur": {},
+    "hover-motion": {
+      "other": 1,
+      "stadium": 1
+    },
+    "sparkles-icon": {},
+    "emoji": {
+      "admin": 1,
+      "ai-chatbot-coach": 2,
+      "landing": 1,
+      "mate-chat": 6,
+      "mypage": 2,
+      "other": 6,
+      "prediction": 1,
+      "shell": 4,
+      "stadium": 7
+    },
+    "uppercase-tracking": {
+      "internal-qa": 1,
+      "other": 2,
+      "stadium": 4
+    },
+    "heavy-shadow": {},
+    "oversized-radius": {},
+    "large-card-radius": {
+      "mypage": 2,
+      "other": 8,
+      "prediction": 1,
+      "ranking": 1,
+      "stadium": 3
+    },
+    "off-palette-hue": {
+      "emoji-picker": 2,
+      "mypage": 3,
+      "stadium": 10
+    },
+    "raw-neutral": {
+      "admin": 715,
+      "ai-chatbot-coach": 270,
+      "auth": 1,
+      "cheer": 284,
+      "emoji-picker": 20,
+      "home": 247,
+      "internal-qa": 11,
+      "mate-chat": 523,
+      "mypage": 118,
+      "offseason": 301,
+      "other": 186,
+      "prediction": 223,
+      "ranking": 13,
+      "retro": 6,
+      "shell": 48,
+      "stadium": 1272
+    },
+    "border-plus-shadow": {
+      "ai-chatbot-coach": 1,
+      "cheer": 1,
+      "emoji-picker": 1,
+      "home": 1,
+      "mate-chat": 5,
+      "mypage": 1,
+      "other": 6,
+      "shell": 6,
+      "stadium": 12
+    },
+    "colored-shadow": {
+      "offseason": 1,
+      "stadium": 1
+    },
+    "attention-motion": {}
+  }
+}

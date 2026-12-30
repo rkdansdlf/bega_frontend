@@ -20,7 +20,7 @@ export function GameSummaryTimeline({
 }: GameSummaryTimelineProps) {
   return (
     <section>
-      <div className="mb-3 flex items-center gap-2 text-base font-bold text-gray-900 dark:text-white">
+      <div className="mb-3 flex items-center gap-2 text-base font-bold text-foreground">
         <span className="h-2 w-2 rounded-full bg-gray-900 dark:bg-foreground" />
         경기 주요 기록
       </div>
@@ -33,7 +33,7 @@ export function GameSummaryTimeline({
             return (
               <div key={`${item.type}-${index}`} className="relative">
                 <div
-                  className="ml-6 rounded-lg border border-gray-100 dark:border-border bg-white dark:bg-secondary/40 px-3 py-2 shadow-sm"
+                  className="ml-6 rounded-lg bg-muted px-3 py-2"
                   style={{ transition: 'background-color 300ms ease, color 300ms ease, border-color 300ms ease, box-shadow 300ms ease' }}
                 >
                   <span
@@ -54,7 +54,7 @@ export function GameSummaryTimeline({
                     >
                       {item.type}
                     </span>
-                    <p className="text-body font-bold text-gray-900 dark:text-white">
+                    <p className="text-body font-bold text-foreground">
                       {item.playerName || '기록'}
                     </p>
                   </div>

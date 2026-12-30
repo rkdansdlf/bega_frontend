@@ -21,7 +21,7 @@ export default function AdminPageRuntimeContent({
 
   return (
     <div className="min-w-0" data-testid="admin-runtime-content">
-      <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/80 shadow-xl">
+      <div className="overflow-hidden rounded-xl border border-slate-800 bg-slate-900/80">
         <div className="border-b border-slate-800 px-[12px] pt-3 sm:px-6 sm:pt-6">
           {/* Side spacing in px: rem doubles at 200% text and splits a five-letter menu name on a 320px screen. */}
           <div

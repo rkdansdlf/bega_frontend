@@ -155,7 +155,7 @@ export default function MateDetailReviewsSection({
       data-testid="mate-detail-reviews-section"
       aria-busy={isLoading}
     >
-      <h3 className="mb-3 flex min-w-0 items-center gap-1.5 text-body font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">
+      <h3 className="mb-3 flex min-w-0 items-center gap-1.5 text-body font-semibold text-foreground [overflow-wrap:anywhere]">
         <MateStarIcon className="w-4 h-4 text-yellow-500 fill-yellow-500" />
         리뷰
       </h3>
@@ -191,7 +191,7 @@ export default function MateDetailReviewsSection({
           className="max-h-[60dvh] min-w-0 space-y-2 overflow-y-auto overscroll-contain"
         >
           {targets.length === 0 ? (
-            <p data-testid="mate-detail-reviews-empty" className="m-0 min-w-0 text-body text-gray-500 dark:text-gray-400 [overflow-wrap:anywhere]">
+            <p data-testid="mate-detail-reviews-empty" className="m-0 min-w-0 text-body text-muted-foreground [overflow-wrap:anywhere]">
               리뷰 대상이 없습니다.
             </p>
         ) : targets.map((target, targetIndex) => {
@@ -213,7 +213,7 @@ export default function MateDetailReviewsSection({
             >
               <div className="flex min-w-0 flex-1 flex-col gap-1">
                 <div className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between">
-                  <span className="min-w-0 flex-1 text-body font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">
+                  <span className="min-w-0 flex-1 text-body font-semibold text-foreground [overflow-wrap:anywhere]">
                     {target.name}
                   </span>
                   {myReview && (

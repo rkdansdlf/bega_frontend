@@ -107,7 +107,7 @@ export default function MateChat({ visualQaStateOverride: visualQaStateOverrideP
             <Skeleton className="mb-2 h-9 w-16 dark:bg-white/10" />
             <Card className={`p-4 ${mateSectionCardClass}`}>
               <div className="flex items-center gap-3">
-                <Skeleton className="h-12 w-12 rounded-2xl dark:bg-white/10" />
+                <Skeleton className="h-12 w-12 rounded-xl dark:bg-white/10" />
                 <div className="min-w-0 flex-1 space-y-2">
                   <Skeleton className="h-4 w-36 max-w-full dark:bg-white/10" />
                   <div className="flex gap-3">
@@ -125,7 +125,7 @@ export default function MateChat({ visualQaStateOverride: visualQaStateOverrideP
                 <div key={`recv-${item}`} className="flex justify-start">
                   <div className="flex max-w-[60%] flex-col items-start space-y-1">
                     <Skeleton className="h-3 w-16 dark:bg-white/10" />
-                    <Skeleton className="h-10 w-40 max-w-full rounded-2xl dark:bg-white/10" />
+                    <Skeleton className="h-10 w-40 max-w-full rounded-xl dark:bg-white/10" />
                     <Skeleton className="h-3 w-10 dark:bg-white/10" />
                   </div>
                 </div>
@@ -133,7 +133,7 @@ export default function MateChat({ visualQaStateOverride: visualQaStateOverrideP
               {[1, 2].map((item) => (
                 <div key={`send-${item}`} className="flex justify-end">
                   <div className="flex max-w-[60%] flex-col items-end space-y-1">
-                    <Skeleton className="h-10 w-48 max-w-full rounded-2xl dark:bg-white/10" />
+                    <Skeleton className="h-10 w-48 max-w-full rounded-xl dark:bg-white/10" />
                     <Skeleton className="h-3 w-10 dark:bg-white/10" />
                   </div>
                 </div>
@@ -182,7 +182,7 @@ export default function MateChat({ visualQaStateOverride: visualQaStateOverrideP
       >
         <div className="min-w-0 text-center">
           <div className="mb-3 inline-block h-8 w-8 animate-spin rounded-full border-b-2 border-primary" aria-hidden="true" />
-          <p className="text-body text-gray-500 dark:text-white">채팅 접근 상태를 확인하는 중...</p>
+          <p className="text-body text-muted-foreground">채팅 접근 상태를 확인하는 중...</p>
         </div>
       </div>
     );
@@ -231,7 +231,7 @@ export default function MateChat({ visualQaStateOverride: visualQaStateOverrideP
         <Card className={`min-w-0 p-0 ${mateSectionCardClass}`}>
           <div className="p-5 sm:p-6">
             <div className="flex items-center gap-3">
-              <Skeleton className="h-14 w-14 shrink-0 rounded-3xl dark:bg-white/10" />
+              <Skeleton className="h-14 w-14 shrink-0 rounded-xl dark:bg-white/10" />
               <div className="min-w-0 flex-1 space-y-2">
                 <Skeleton className="h-4 w-24 max-w-full dark:bg-white/10" />
                 <Skeleton className="h-7 w-40 max-w-full dark:bg-white/10" />
@@ -257,7 +257,7 @@ export default function MateChat({ visualQaStateOverride: visualQaStateOverrideP
               <div key={`mate-chat-thread-fallback-${index}`} className="flex justify-start">
                 <div className="max-w-[70%] space-y-2">
                   <Skeleton className="h-4 w-20 dark:bg-white/10" />
-                  <Skeleton className="h-12 w-48 max-w-full rounded-3xl dark:bg-white/10" />
+                  <Skeleton className="h-12 w-48 max-w-full rounded-xl dark:bg-white/10" />
                 </div>
               </div>
             ))}

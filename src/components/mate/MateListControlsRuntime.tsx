@@ -43,7 +43,7 @@ export interface MateListControlsRuntimeProps {
 
 const GUIDE_BUTTON_CLASS = 'rounded-full px-4 font-bold text-gray-700 hover:bg-primary/10 hover:text-primary dark:text-white dark:hover:bg-primary/20 dark:hover:text-primary-light';
 const CREATE_BUTTON_CLASS = 'rounded-full bg-primary px-5 font-bold text-primary-foreground shadow-sm hover:bg-primary-hover';
-const SIDEBAR_CARD_CLASS = 'rounded-2xl border border-gray-200/80 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-card';
+const SIDEBAR_CARD_CLASS = 'rounded-xl border border-gray-200/80 bg-white px-4 py-3.5 dark:border-white/10 dark:bg-card';
 
 export default function MateListControlsRuntime({
   controller,
@@ -173,7 +173,7 @@ export default function MateListControlsRuntime({
       <div className="mate-list-controls-heading mb-5 flex flex-wrap items-start justify-between gap-3 md:mb-6 md:items-end">
         <div className="min-w-0 w-full sm:w-auto">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h1 className="text-2xl font-black tracking-tight text-gray-900 dark:text-white sm:text-3xl">
+            <h1 className="text-2xl font-black tracking-tight text-foreground sm:text-3xl">
               직관 메이트 찾기
             </h1>
             {visualQaStateOverride?.suppressNetworkChildren ? null : (
@@ -231,12 +231,12 @@ export default function MateListControlsRuntime({
               </Suspense>
             )}
             <section className={`${SIDEBAR_CARD_CLASS} space-y-3`}>
-              <h2 className="text-13 font-black text-gray-900 dark:text-white">경기 날짜</h2>
+              <h2 className="text-13 font-black text-foreground">경기 날짜</h2>
               {renderDateFilter('rail')}
             </section>
 
             <section className={`${SIDEBAR_CARD_CLASS} space-y-3`}>
-              <h2 className="text-13 font-black text-gray-900 dark:text-white">팀</h2>
+              <h2 className="text-13 font-black text-foreground">팀</h2>
               {renderTeamFilterButton('rail') ?? (
                 <div className="rounded-10 border border-dashed border-gray-200 bg-gray-50 px-3 py-2.5 text-12 font-bold text-gray-500 dark:border-white/10 dark:bg-white/5 dark:text-white">
                   관심 구단 설정 후 사용할 수 있습니다.
@@ -245,7 +245,7 @@ export default function MateListControlsRuntime({
             </section>
 
             <section className={`${SIDEBAR_CARD_CLASS} space-y-3`}>
-              <h2 className="text-13 font-black text-gray-900 dark:text-white">좌석</h2>
+              <h2 className="text-13 font-black text-foreground">좌석</h2>
               <Suspense fallback={null}>
                 <MateSeatFilterButtons
                   layout="rail"
@@ -293,7 +293,7 @@ export default function MateListControlsRuntime({
                             commitSearchTerm(inputValue);
                           }
                         }}
-                        className="min-h-11 h-[46px] rounded-14 border-gray-200/80 bg-white pl-11 pr-4 text-13 font-medium text-gray-900 shadow-none placeholder:text-slate-400 transition-colors focus:border-primary/50 focus:ring-2 focus:ring-primary/10 dark:border-white/10 dark:bg-card dark:text-white dark:placeholder-zinc-500"
+                        className="min-h-11 h-[46px] rounded-14 border-gray-200/80 bg-card pl-11 pr-4 text-13 font-medium text-gray-900 shadow-none placeholder:text-slate-400 transition-colors focus:border-primary/50 focus:ring-2 focus:ring-primary/10 dark:border-white/10 dark:text-white dark:placeholder-zinc-500"
                       />
                     </div>
                   </div>

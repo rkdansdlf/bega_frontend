@@ -4,7 +4,7 @@ import { normalizeMateSearchText } from '../../utils/mateSearchTerms';
 import { MateCloseIcon, MateSearchIcon } from '../icons/MateFlowIcons';
 
 const cardClass =
-  'rounded-xl border border-gray-200/80 bg-white p-4 shadow-sm dark:border-white/10 dark:bg-card';
+  'rounded-xl border border-gray-200/80 bg-white p-4 dark:border-white/10 dark:bg-card';
 
 export interface MateRecentSearchesPanelVisualQaStateOverride {
   recentSearches: string[];
@@ -47,7 +47,7 @@ export default function MateRecentSearchesPanel({
   return (
     <section className={cardClass} data-testid="mate-recent-searches-panel">
       <div className="mb-3 flex items-center justify-between gap-2">
-        <h2 className="flex items-center gap-1.5 text-15 font-black text-gray-900 dark:text-white">
+        <h2 className="flex items-center gap-1.5 text-15 font-black text-foreground">
           <MateSearchIcon className="h-3.5 w-3.5 text-primary" />
           최근 검색어
         </h2>

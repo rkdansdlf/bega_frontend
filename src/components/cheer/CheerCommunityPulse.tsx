@@ -56,10 +56,10 @@ export default function CheerCommunityPulse({
 
   return (
     <div data-testid="cheer-community-pulse" className="space-y-4">
-      <section className="rounded-2xl border border-border/70 bg-white p-4 dark:border-border dark:bg-card">
+      <section className="rounded-xl border border-border/70 bg-card p-4 dark:border-border">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 className="text-body font-black text-slate-900 dark:text-white">인기 피드 태그</h2>
+            <h2 className="text-body font-black text-foreground">인기 피드 태그</h2>
             <p className="mt-1 text-caption font-semibold text-slate-500 dark:text-slate-300">현재 인기 피드 5개 기준</p>
           </div>
           <span className="text-lg font-black text-slate-300 dark:text-slate-600">#</span>
@@ -89,9 +89,9 @@ export default function CheerCommunityPulse({
         )}
       </section>
 
-      <section className="rounded-2xl border border-border/70 bg-white p-4 dark:border-border dark:bg-card">
+      <section className="rounded-xl border border-border/70 bg-card p-4 dark:border-border">
         <div>
-          <h2 className="text-body font-black text-slate-900 dark:text-white">주간 포인트 리더</h2>
+          <h2 className="text-body font-black text-foreground">주간 포인트 리더</h2>
           <p className="mt-1 text-caption font-semibold text-slate-500 dark:text-slate-300">이번 주 리더보드 점수 기준</p>
         </div>
         {weeklyLeaderboardState === 'loading' ? (
@@ -111,7 +111,7 @@ export default function CheerCommunityPulse({
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-slate-100 text-caption font-black text-slate-700 dark:bg-secondary dark:text-white">
                     {leader.rank}
                   </span>
-                  <span className="min-w-0 flex-1 truncate text-body font-black text-slate-900 dark:text-white">{leader.userName}</span>
+                  <span className="min-w-0 flex-1 truncate text-body font-black text-foreground">{leader.userName}</span>
                   <span className="shrink-0 text-caption font-black tabular-nums text-slate-500 dark:text-slate-300">{leader.score.toLocaleString()} P</span>
                 </button>
               </li>

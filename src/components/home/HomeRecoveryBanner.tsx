@@ -29,7 +29,7 @@ export default function HomeRecoveryBanner({
       <div
         data-testid="home-global-recovery"
         role="status"
-        className="flex flex-col gap-4 rounded-2xl border border-border bg-card px-4 py-4 shadow-sm sm:flex-row sm:items-center"
+        className="flex flex-col gap-4 rounded-xl border border-border bg-card px-4 py-4 sm:flex-row sm:items-center"
       >
         <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row">
           <div data-testid="home-recovery-icon-frame" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-border bg-muted/40">

@@ -221,6 +221,12 @@
   height: 18px !important;
 }
 
+.dark .diary-winning-row {
+  --diary-win-selected: rgb(var(--brand-primary-deep));
+  --diary-win-selected-text: var(--mp-win);
+  --diary-win-idle: hsl(var(--muted));
+}
+
 .mypage-season-root .diary-green-surface .diary-choice-row,
 .mypage-season-root .diary-green-surface .diary-winning-row,
 .mypage-season-root .diary-green-surface .diary-form-actions {
@@ -235,6 +241,10 @@
   border-radius: 10px !important;
   padding: 10px 12px !important;
   box-shadow: none !important;
+}
+
+.mypage-season-root .diary-green-surface .diary-winning-row button[aria-pressed="true"] {
+  border-color: currentColor !important;
 }
 
 .mypage-season-root .diary-green-surface .diary-choice-row button > div,

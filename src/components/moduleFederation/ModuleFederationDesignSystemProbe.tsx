@@ -52,7 +52,7 @@ export default function ModuleFederationDesignSystemProbe({
           </p>
         </header>
 
-        <section className="rounded-xl border border-slate-800 bg-slate-900/80 p-5 shadow-sm">
+        <section className="rounded-xl border border-slate-800 bg-slate-900/80 p-5">
           <Suspense fallback={<ModuleFederationProbeFallback />}>
             <RemoteThemeProvider defaultTheme="system">
               <div className="flex flex-col gap-4">

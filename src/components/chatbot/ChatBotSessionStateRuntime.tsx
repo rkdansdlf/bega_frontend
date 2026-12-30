@@ -208,7 +208,7 @@ export default function ChatBotSessionStateRuntime({
       <div className="flex h-full flex-col gap-0 break-keep [overflow-wrap:break-word]">
         <div className="border-b border-gray-200 px-4 py-3 dark:border-white/10">
           <div
-            className="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,4.75rem),1fr))] rounded-2xl border border-gray-200 bg-gray-100 p-1 dark:border-white/10 dark:bg-white/5"
+            className="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,4.75rem),1fr))] rounded-xl border border-gray-200 bg-gray-100 p-1 dark:border-white/10 dark:bg-white/5"
             role="tablist"
             aria-label="챗봇 보기"
           >
@@ -226,7 +226,7 @@ export default function ChatBotSessionStateRuntime({
                   onKeyDown={(event) => handleTabKeyDown(event, index)}
                   className={`flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-xl px-0 py-2 text-body font-semibold transition-colors ${
                     isActive
-                      ? 'bg-white text-gray-900 shadow-sm dark:bg-white/15 dark:text-white'
+                      ? 'bg-white text-foreground shadow-sm dark:bg-white/15'
                       : 'text-gray-600 hover:bg-white/70 dark:text-white dark:hover:bg-white/10'
                   }`}
                 >

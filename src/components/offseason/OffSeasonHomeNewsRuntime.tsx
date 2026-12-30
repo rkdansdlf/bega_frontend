@@ -77,7 +77,7 @@ export default function OffSeasonHomeNewsRuntime({
             ))}
           </div>
         ) : bigEvents.length === 0 ? (
-          <Card className="flex-col items-start gap-3 rounded-2xl border-border/80 p-4 shadow-sm sm:flex-row sm:items-center sm:gap-4 sm:p-5">
+          <Card className="flex-col items-start gap-3 rounded-xl border-border/80 p-4 sm:flex-row sm:items-center sm:gap-4 sm:p-5">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-muted text-muted-foreground">
               <TrendingUpIcon className="h-5 w-5" />
             </div>
@@ -91,7 +91,7 @@ export default function OffSeasonHomeNewsRuntime({
             {bigEvents.map((news) => (
               <Card
                 key={news.id}
-                className="gap-0 rounded-2xl border-border/80 p-[16px] shadow-sm ring-1 ring-transparent transition-[border-color,box-shadow] hover:border-primary/30 hover:shadow-md hover:ring-primary/10 sm:gap-0 md:p-5"
+                className="gap-0 rounded-xl border-border/80 p-[16px] ring-1 ring-transparent transition-[border-color,box-shadow] hover:border-primary/30 hover:ring-primary/10 sm:gap-0 md:p-5"
               >
                 <div className="mb-3 flex min-w-0 flex-wrap items-center justify-between gap-2">
                   <OffseasonSectionPill section={news.section} />
@@ -133,7 +133,7 @@ export default function OffSeasonHomeNewsRuntime({
           // The important modifier is required: plain `whitespace-normal` is the
           // same specificity as the base's `whitespace-nowrap`, so the winner is
           // decided by Tailwind's output order, not by class-attribute order.
-          className="h-auto min-h-11 max-w-full break-words !whitespace-normal rounded-lg border border-border bg-white px-6 py-4 text-base font-bold text-primary shadow-sm [overflow-wrap:anywhere] transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary sm:px-8 dark:bg-card dark:text-primary-light"
+          className="h-auto min-h-11 max-w-full break-words !whitespace-normal rounded-lg border border-border bg-card px-6 py-4 text-base font-bold text-primary [overflow-wrap:anywhere] transition-colors hover:bg-muted focus-visible:ring-2 focus-visible:ring-primary sm:px-8 dark:text-primary-light"
           data-testid="offseason-home-news-footer-list-link"
         >
           전체 이적 현황 보러가기 ({movementsCount}건)

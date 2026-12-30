@@ -165,14 +165,6 @@ export function AdminSaveIcon(props: AdminDetailIconProps) {
   );
 }
 
-export function AdminSparklesIcon(props: AdminDetailIconProps) {
-  return (
-    <AdminDetailSvgIcon {...props}>
-      <path d="m12 3-1.2 3.8L7 8l3.8 1.2L12 13l1.2-3.8L17 8l-3.8-1.2ZM5 14l-.8 2.2L2 17l2.2.8L5 20l.8-2.2L8 17l-2.2-.8ZM19 13l-.7 1.8-1.8.7 1.8.7L19 18l.7-1.8 1.8-.7-1.8-.7Z" />
-    </AdminDetailSvgIcon>
-  );
-}
-
 export function AdminSirenIcon(props: AdminDetailIconProps) {
   return (
     <AdminDetailSvgIcon {...props}>

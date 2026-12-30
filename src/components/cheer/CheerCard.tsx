@@ -212,7 +212,7 @@ function CheerCardComponent({ post, isHotItem = false, teamColor }: CheerCardPro
                             e.stopPropagation();
                             setIsExpanded(!isExpanded);
                         }}
-                        className="mb-3 inline-flex min-h-11 items-center rounded-full pr-3 text-body font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+                        className="mb-3 inline-flex min-h-11 items-center rounded-full pr-3 text-body font-bold text-primary hover:underline dark:text-primary-light"
                         aria-expanded={isExpanded}
                     >
                         {isExpanded ? '접기' : '더보기'}
@@ -241,12 +241,12 @@ function CheerCardComponent({ post, isHotItem = false, teamColor }: CheerCardPro
     // Main Feed Tweet Style
     return (
         <div
-            className="cheer-card-mobile group rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] px-4 py-3 shadow-sm transition-all duration-200 hover:border-[#cbd5e1] hover:shadow-lg dark:hover:border-[#64748b]"
+            className="cheer-card-mobile group rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] px-4 py-3 transition-all duration-200 hover:border-[#cbd5e1] dark:hover:border-[#64748b]"
             data-testid="cheer-post-card"
         >
             {/* 리포스트 표시 */}
             {post.repostType && (
-                <div className="cheer-card-mobile-label flex min-w-0 items-center gap-1.5 text-body font-semibold text-gray-500 dark:text-white mb-2 ml-14">
+                <div className="cheer-card-mobile-label flex min-w-0 items-center gap-1.5 text-body font-semibold text-muted-foreground mb-2 ml-14">
                     <RepeatIcon className="w-3.5 h-3.5 shrink-0" />
                     <span className="min-w-0 break-words">
                         {(post.authorHandle === post.originalPost?.authorHandle || post.author === post.originalPost?.author)
@@ -377,7 +377,7 @@ function CheerCardComponent({ post, isHotItem = false, teamColor }: CheerCardPro
                                         setIsOwnerMenuOpen(false);
                                         handleEdit(event);
                                     }}
-                                    className="flex min-h-11 w-full items-center rounded-lg px-3 py-2 text-body font-bold text-gray-700 transition-colors hover:bg-gray-100 dark:text-white dark:hover:bg-input/50"
+                                    className="flex min-h-11 w-full items-center rounded-lg px-3 py-2 text-body font-bold text-foreground transition-colors hover:bg-gray-100 dark:hover:bg-input/50"
                                 >
                                     <EditIcon className="mr-2 h-4 w-4" />
                                     수정하기
@@ -415,7 +415,7 @@ function CheerCardComponent({ post, isHotItem = false, teamColor }: CheerCardPro
                                 e.stopPropagation();
                                 setIsExpanded(!isExpanded);
                             }}
-                            className="mt-0.5 inline-flex min-h-11 items-center rounded-full pr-3 text-body font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+                            className="mt-0.5 inline-flex min-h-11 items-center rounded-full pr-3 text-body font-bold text-primary hover:underline dark:text-primary-light"
                             aria-expanded={isExpanded}
                         >
                             {isExpanded ? '접기' : '더보기'}

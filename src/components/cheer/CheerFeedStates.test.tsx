@@ -23,10 +23,10 @@ test('CheerFeedEmptyState는 빈 전체 피드에서 작성 CTA를 렌더링한�
   }));
 
   assert.match(html, /data-testid="cheer-feed-empty-state"/);
-  assert.match(html, /아직 작성된 응원글이 없습니다/);
-  assert.match(html, /첫 번째 응원글을 남겨보세요/);
+  assert.match(html, /응원글이 없습니다/);
+  assert.doesNotMatch(html, /첫 번째 응원글을 남겨보세요/);
   assert.match(html, /data-testid="cheer-feed-empty-write"/);
-  assert.match(html, /첫 글 작성하기/);
+  assert.match(html, /응원글 작성/);
 });
 
 test('CheerFeedEmptyState는 팔로잉 빈 상태에서 작성 CTA를 숨긴다', () => {
@@ -37,7 +37,7 @@ test('CheerFeedEmptyState는 팔로잉 빈 상태에서 작성 CTA를 숨긴다'
   }));
 
   assert.match(html, /data-testid="cheer-feed-empty-state"/);
-  assert.match(html, /팔로우한 유저가 없습니다/);
-  assert.match(html, /다른 유저를 팔로우하면 여기에 글이 표시됩니다/);
+  assert.match(html, /팔로우한 팬이 없습니다/);
+  assert.match(html, /팔로우한 팬의 응원글이 여기에 표시됩니다/);
   assert.doesNotMatch(html, /cheer-feed-empty-write/);
 });

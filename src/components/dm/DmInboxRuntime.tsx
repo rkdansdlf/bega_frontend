@@ -55,7 +55,7 @@ const RoomRow = ({ room, onClick }: { room: DmInboxRoom; onClick: () => void }) 
           }
         });
       }}
-      className="flex w-full flex-wrap items-center gap-2 rounded-2xl border border-gray-100 bg-white p-4 px-3 shadow-sm transition-colors hover:bg-gray-50 dark:border-border dark:bg-card dark:hover:bg-input/50 sm:flex-nowrap sm:gap-3 sm:p-4"
+      className="flex w-full flex-wrap items-center gap-2 rounded-xl border border-border bg-card p-4 px-3 transition-colors hover:bg-muted dark:hover:bg-input/50 sm:flex-nowrap sm:gap-3 sm:p-4"
       data-testid="dm-inbox-room-row"
     >
       <div className="relative flex-shrink-0">
@@ -73,25 +73,25 @@ const RoomRow = ({ room, onClick }: { room: DmInboxRoom; onClick: () => void }) 
 
       <div className="min-w-0 flex-1 text-left">
         <div className="flex min-w-0 flex-col items-start gap-1 sm:flex-row sm:items-center">
-          <span className={`w-full min-w-0 truncate text-sm sm:w-auto sm:flex-1 ${hasUnread ? 'font-bold text-gray-900 dark:text-white' : 'font-medium text-gray-800 dark:text-gray-200'}`}>
+          <span className={`w-full min-w-0 truncate text-sm sm:w-auto sm:flex-1 ${hasUnread ? 'font-bold text-foreground' : 'font-medium text-gray-800 dark:text-gray-200'}`}>
             {targetUser?.name ?? '알 수 없는 사용자'}
           </span>
-          <span className="min-w-0 max-w-[48px] shrink truncate text-xs text-gray-500 dark:text-gray-400 sm:max-w-none">
+          <span className="min-w-0 max-w-[48px] shrink truncate text-xs text-muted-foreground sm:max-w-none">
             {targetUser?.handle ? `@${targetUser.handle.replace(/^@/, '')}` : ''}
           </span>
         </div>
         {lastMessage ? (
-          <p className={`truncate text-sm ${hasUnread ? 'font-semibold text-gray-700 dark:text-gray-300' : 'text-gray-500 dark:text-gray-400'}`}>
+          <p className={`truncate text-sm ${hasUnread ? 'font-semibold text-gray-700 dark:text-gray-300' : 'text-muted-foreground'}`}>
             {lastMessage.content}
           </p>
         ) : (
-          <p className="truncate text-sm text-gray-500 dark:text-gray-400">대화를 시작해보세요.</p>
+          <p className="truncate text-sm text-muted-foreground">대화를 시작해보세요.</p>
         )}
       </div>
 
       <div className="flex w-full shrink-0 items-center justify-end gap-2 text-right sm:w-auto">
         {lastMessage && (
-          <span className="block text-xs text-gray-500 dark:text-gray-400">
+          <span className="block text-xs text-muted-foreground">
             {formatRelativeTime(lastMessage.createdAt)}
           </span>
         )}
@@ -108,8 +108,8 @@ const EmptyState = () => (
     <div className="mb-4 rounded-full bg-gray-100 p-6 dark:bg-secondary">
       <MessageCircleIcon className="h-8 w-8 text-gray-400 dark:text-gray-500" />
     </div>
-    <p className="mb-1 font-bold text-gray-900 dark:text-white">아직 대화가 없습니다</p>
-    <p className="text-sm text-gray-500 dark:text-gray-400">
+    <p className="mb-1 font-bold text-foreground">아직 대화가 없습니다</p>
+    <p className="text-sm text-muted-foreground">
       팔로우한 사용자의 프로필에서 메시지를 보내보세요.
     </p>
   </div>
@@ -148,14 +148,14 @@ export default function DmInboxRuntime({
       data-testid="dm-inbox-runtime"
     >
       <div className="mx-auto max-w-2xl space-y-3">
-        <h1 className="text-xl font-bold text-gray-900 dark:text-white" data-testid="dm-inbox-title">
+        <h1 className="text-xl font-bold text-foreground" data-testid="dm-inbox-title">
           메시지
         </h1>
 
         {isLoading ? (
           <div className="space-y-3">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="flex items-center gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm dark:border-border dark:bg-card">
+              <div key={i} className="flex items-center gap-3 rounded-xl border border-border bg-card p-4">
                 <div className="h-12 w-12 flex-shrink-0 rounded-full bg-gray-200 dark:bg-secondary" />
                 <div className="min-w-0 flex-1 space-y-2">
                   <div className="h-4 w-24 max-w-full rounded bg-gray-200 dark:bg-secondary" />

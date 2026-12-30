@@ -4,7 +4,7 @@ import { useKstTodayKey } from '../../hooks/useKstTodayKey';
 import { Card } from '../ui/card';
 import { PredictionLoaderIcon } from './PredictionShellIcons';
 import {
-  PREDICTION_BRAND_GRADIENT_CLASS,
+  PREDICTION_BRAND_SURFACE_CLASS,
   PREDICTION_SURFACE_CARD_CLASS,
 } from './predictionUiTokens';
 
@@ -35,8 +35,8 @@ export default function PredictionRankingTab({
 
   return (
     <>
-      <Card className={`${PREDICTION_SURFACE_CARD_CLASS} mb-4 overflow-hidden rounded-2xl text-center`}>
-        <div className={`${PREDICTION_BRAND_GRADIENT_CLASS} px-5 py-5 text-white`}>
+      <Card className={`${PREDICTION_SURFACE_CARD_CLASS} mb-4 overflow-hidden rounded-xl text-center`}>
+        <div className={`${PREDICTION_BRAND_SURFACE_CLASS} px-5 py-5 text-white`}>
           <h3 className="text-xl font-extrabold tracking-normal sm:text-2xl">
             {seasonYear} 시즌 최종 순위 예측
           </h3>
@@ -47,7 +47,7 @@ export default function PredictionRankingTab({
       </Card>
       <Suspense
         fallback={(
-          <Card className={`${PREDICTION_SURFACE_CARD_CLASS} rounded-2xl p-6 text-center`}>
+          <Card className={`${PREDICTION_SURFACE_CARD_CLASS} rounded-xl p-6 text-center`}>
             <div className="inline-flex items-center gap-2 text-body font-bold text-slate-500 dark:text-white">
               <PredictionLoaderIcon className="h-4 w-4 animate-spin" />
               순위 예측 화면을 준비하고 있습니다.

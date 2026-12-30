@@ -553,7 +553,7 @@ export default function MateChatApprovedRuntime({
         <Card className={`min-w-0 p-0 ${mateSectionCardClass}`}>
           <div className="p-5 sm:p-6">
             <div className="flex min-w-0 items-center gap-3">
-              <Skeleton className="h-14 w-14 shrink-0 rounded-3xl dark:bg-white/10" />
+              <Skeleton className="h-14 w-14 shrink-0 rounded-xl dark:bg-white/10" />
               <div className="min-w-0 flex-1 space-y-2">
                 <Skeleton className="h-4 w-24 max-w-full dark:bg-white/10" />
                 <Skeleton className="h-7 w-40 max-w-full dark:bg-white/10" />
@@ -582,7 +582,7 @@ export default function MateChatApprovedRuntime({
               <div key={`mate-chat-thread-fallback-${index}`} className="flex min-w-0 justify-start">
                 <div className="min-w-0 max-w-[70%] space-y-2">
                   <Skeleton className="h-4 w-20 max-w-full dark:bg-white/10" />
-                  <Skeleton className="h-12 w-48 max-w-full rounded-3xl dark:bg-white/10" />
+                  <Skeleton className="h-12 w-48 max-w-full rounded-xl dark:bg-white/10" />
                 </div>
               </div>
             ))}

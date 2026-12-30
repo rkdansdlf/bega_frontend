@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
 import baseballLogo from '../../assets/d8ca714d95aedcc16fe63c80cbc299c6e3858c70.png';
 
-const footerLinkClass = 'inline-flex min-h-11 min-w-11 items-center break-keep py-2 hover:text-primary dark:hover:text-white';
+const footerLinkClass = 'inline-flex min-h-11 min-w-11 items-center break-keep py-2 hover:text-primary dark:hover:text-primary-light';
 
 export default function Footer() {
   return (
-    <footer data-testid="site-footer" className="bg-gray-100 dark:bg-gray-900 text-zinc-900 dark:text-white border-t border-zinc-200 dark:border-gray-800 pt-8 pb-[var(--mobile-footer-safe-bottom)] lg:py-8">
+    <footer data-testid="site-footer" className="border-t border-border bg-muted text-foreground pt-8 pb-[var(--mobile-footer-safe-bottom)] lg:py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-row items-center gap-3 mb-4">
           <img
@@ -17,7 +17,6 @@ export default function Footer() {
             <h3 className="tracking-wider text-lg" style={{ fontWeight: 900 }}>
               BEGA
             </h3>
-            <p className="text-body text-gray-600 dark:text-gray-400 uppercase">BASEBALL GUIDE</p>
           </div>
         </div>
 
@@ -85,7 +84,7 @@ export default function Footer() {
                 <a
                   href="mailto:baseballguide251021@gmail.com"
                   data-testid="site-footer-email"
-                  className="inline-flex min-h-11 min-w-0 items-center py-2 text-sm sm:text-body [overflow-wrap:anywhere] hover:text-primary dark:hover:text-white underline-offset-2 hover:underline"
+                  className="inline-flex min-h-11 min-w-0 items-center py-2 text-sm sm:text-body [overflow-wrap:anywhere] hover:text-primary dark:hover:text-primary-light underline-offset-2 hover:underline"
                 >
                   baseballguide251021@gmail.com
                 </a>

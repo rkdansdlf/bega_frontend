@@ -94,7 +94,7 @@ export default function AdvancedMatchCardSupplementaryRuntime({
       {shouldShowManualTimelineState ? (
         <section data-testid="prediction-game-timeline-manual-required">
           <div
-            className="mb-3 flex items-center gap-2 text-base font-bold text-gray-900 dark:text-white"
+            className="mb-3 flex items-center gap-2 text-base font-bold text-foreground"
             style={headingTextStyle}
           >
             <span className="h-2 w-2 rounded-full bg-gray-900 dark:bg-foreground" />
@@ -124,7 +124,7 @@ export default function AdvancedMatchCardSupplementaryRuntime({
       {shouldShowMatchEnvironment ? (
         <section>
           <div
-            className="mb-3 flex items-center gap-2 text-body font-bold text-gray-900 dark:text-white"
+            className="mb-3 flex items-center gap-2 text-body font-bold text-foreground"
             style={headingTextStyle}
           >
             <span className="h-2 w-2 rounded-full bg-gray-900 dark:bg-foreground" />

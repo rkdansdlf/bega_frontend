@@ -272,7 +272,7 @@ export default function OffseasonMovementAdminDialogs({
                 placeholder="계약 조건이나 공시 문구를 조금 더 길게 입력"
               />
             </div>
-            <div className="space-y-4 rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+            <div className="space-y-4 rounded-xl border border-slate-800 bg-slate-900/80 p-4">
               <div className="space-y-2">
                 <p className={adminFieldLabelClassName}>계약 기간</p>
                 <Input
@@ -376,7 +376,7 @@ export default function OffseasonMovementAdminDialogs({
                 placeholder="https://..."
               />
             </div>
-            <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4">
+            <div className="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
               <p className={adminFieldLabelClassName}>미리보기</p>
                 <div className="mt-3 space-y-2">
                 <div className="flex min-w-0 items-center gap-2">

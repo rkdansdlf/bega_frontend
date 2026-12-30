@@ -25,13 +25,12 @@ import {
   confidenceBadgeClass,
 } from './AdminPanelPrimitives';
 import {
-  AdminClipboardIcon,
   AdminDownloadIcon,
   AdminFileSearchIcon,
   AdminFolderOpenIcon,
   AdminRefreshIcon,
   AdminSaveIcon,
-  AdminSparklesIcon,
+  AdminClipboardIcon,
 } from './AdminDetailIcons';
 import {
   AdminActivityIcon,
@@ -479,12 +478,12 @@ export default function AdminAiReleaseDecisionRuntime({
         <div
           data-testid="admin-ai-release-composer-card"
           onFocusCapture={handleCardFocus}
-          className="admin-ai-preset-card min-w-0 overflow-hidden rounded-2xl border border-amber-500/20 bg-slate-900/90 p-5 shadow-sm"
+          className="admin-ai-preset-card min-w-0 overflow-hidden rounded-xl border border-amber-500/20 bg-slate-900/90 p-5"
         >
           <div className="admin-ai-preset-header flex min-w-0 items-start justify-between gap-3">
             <div className="min-w-0">
               <h3 className="flex items-center gap-2 text-lg font-semibold text-white">
-                <AdminSparklesIcon className="h-5 w-5 text-amber-300" />
+                <AdminClipboardIcon className="h-5 w-5 text-amber-300" />
                 릴리즈 결정 초안 생성
               </h3>
               <p className="mt-1 text-caption text-slate-400">
@@ -575,14 +574,14 @@ export default function AdminAiReleaseDecisionRuntime({
               onClick={handleReleaseDraftGenerate}
               data-testid="admin-ai-generate-draft"
               disabled={releaseDraftLoading || releasePresetsLoading || !releaseSelectedScenario}
-              className="w-full bg-amber-500 text-slate-950 shadow-sm hover:bg-amber-400 disabled:bg-slate-700 disabled:text-slate-500"
+              className="w-full bg-amber-500 text-slate-950 hover:bg-amber-400 disabled:bg-slate-700 disabled:text-slate-500"
             >
               {releaseDraftLoading ? '초안 생성 중...' : 'AI 초안 생성'}
             </Button>
           </div>
         </div>
 
-        <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+        <div className="min-w-0 overflow-hidden rounded-xl bg-card p-5">
           <div className="flex items-center gap-2 text-white">
             <AdminFileSearchIcon className="h-4 w-4 text-amber-300" />
             <h4 className="font-semibold">현재 프리셋 문서 범위</h4>
@@ -631,7 +630,7 @@ export default function AdminAiReleaseDecisionRuntime({
           )}
         </div>
 
-        <div className="admin-ai-eval-card min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+        <div className="admin-ai-eval-card min-w-0 overflow-hidden rounded-xl bg-card p-5">
           <div className="admin-ai-eval-header flex min-w-0 items-start justify-between gap-3">
             <div className="admin-ai-eval-copy min-w-0">
               <h4 className="admin-ai-eval-title flex min-w-0 items-center gap-2 font-semibold text-white">
@@ -687,7 +686,7 @@ export default function AdminAiReleaseDecisionRuntime({
             </div>
 
             {selectedEvalCase && (
-              <div className="admin-ai-eval-case-summary min-w-0 overflow-hidden rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+              <div className="admin-ai-eval-case-summary min-w-0 overflow-hidden rounded-xl bg-muted p-4">
                 <p className="admin-ai-eval-case-label text-caption uppercase tracking-wide text-slate-400">
                   Expected Decision
                 </p>
@@ -719,14 +718,14 @@ export default function AdminAiReleaseDecisionRuntime({
               onClick={handleReleaseEvaluate}
               data-testid="admin-ai-run-eval"
               disabled={releaseEvaluationLoading || !releaseDraftResult || !releaseSelectedCaseId}
-              className="admin-ai-eval-control w-full bg-emerald-500 text-slate-950 shadow-sm hover:bg-emerald-400 disabled:bg-slate-700 disabled:text-slate-500"
+              className="admin-ai-eval-control w-full bg-emerald-500 text-slate-950 hover:bg-emerald-400 disabled:bg-slate-700 disabled:text-slate-500"
             >
               {releaseEvaluationLoading ? '평가 실행 중...' : '현재 초안 평가'}
             </Button>
           </div>
         </div>
 
-        <div onFocusCapture={handleCardFocus} className="admin-ai-artifact-card min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+        <div onFocusCapture={handleCardFocus} className="admin-ai-artifact-card min-w-0 overflow-hidden rounded-xl bg-card p-5">
           <div className="admin-ai-artifact-header flex min-w-0 items-start justify-between gap-3">
             <div className="min-w-0">
               <h4 className="flex items-center gap-2 font-semibold text-white">
@@ -851,7 +850,7 @@ export default function AdminAiReleaseDecisionRuntime({
           <div
             data-testid="admin-ai-draft-error"
             role="alert"
-            className="min-w-0 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-caption text-red-300 [overflow-wrap:anywhere]"
+            className="min-w-0 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-caption text-red-300 [overflow-wrap:anywhere]"
           >
             {releaseDraftError}
           </div>
@@ -860,7 +859,7 @@ export default function AdminAiReleaseDecisionRuntime({
           <div
             data-testid="admin-ai-evaluation-error"
             role="alert"
-            className="min-w-0 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-caption text-red-300 [overflow-wrap:anywhere]"
+            className="min-w-0 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-caption text-red-300 [overflow-wrap:anywhere]"
           >
             {releaseEvaluationError}
           </div>
@@ -869,7 +868,7 @@ export default function AdminAiReleaseDecisionRuntime({
           <div
             data-testid="admin-ai-save-error"
             role="alert"
-            className="min-w-0 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-caption text-red-300 [overflow-wrap:anywhere]"
+            className="min-w-0 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-caption text-red-300 [overflow-wrap:anywhere]"
           >
             {releaseSaveError}
           </div>
@@ -878,7 +877,7 @@ export default function AdminAiReleaseDecisionRuntime({
           <div
             data-testid="admin-ai-artifacts-error"
             role="alert"
-            className="min-w-0 rounded-2xl border border-red-500/30 bg-red-500/10 p-4 text-caption text-red-300 [overflow-wrap:anywhere]"
+            className="min-w-0 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-caption text-red-300 [overflow-wrap:anywhere]"
           >
             {releaseArtifactsError}
           </div>
@@ -887,7 +886,7 @@ export default function AdminAiReleaseDecisionRuntime({
           <div
             data-testid="admin-ai-save-message"
             role="status"
-            className="min-w-0 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-caption text-emerald-300 [overflow-wrap:anywhere]"
+            className="min-w-0 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-caption text-emerald-300 [overflow-wrap:anywhere]"
           >
             {releaseSaveMessage}
           </div>
@@ -896,7 +895,7 @@ export default function AdminAiReleaseDecisionRuntime({
         {releaseDraftResult ? (
           <>
             <div className="grid min-w-0 gap-4 md:grid-cols-3">
-              <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+              <div className="min-w-0 overflow-hidden rounded-xl bg-card p-5">
                 <p className="text-caption uppercase tracking-wide text-slate-400">Decision</p>
                 <div className="mt-3 flex items-center gap-2">
                   <AdminStatusBadge status={releaseDraftResult.result.draft.decision} />
@@ -909,7 +908,7 @@ export default function AdminAiReleaseDecisionRuntime({
                 </p>
               </div>
 
-              <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+              <div className="min-w-0 overflow-hidden rounded-xl bg-card p-5">
                 <p className="text-caption uppercase tracking-wide text-slate-400">Scenario</p>
                 <p className="mt-3 text-caption font-semibold text-white [overflow-wrap:anywhere]">
                   {releaseDraftResult.result.scenario}
@@ -919,7 +918,7 @@ export default function AdminAiReleaseDecisionRuntime({
                 </p>
               </div>
 
-              <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+              <div className="min-w-0 overflow-hidden rounded-xl bg-card p-5">
                 <p className="text-caption uppercase tracking-wide text-slate-400">Evidence</p>
                 <p className="mt-3 text-2xl font-semibold text-amber-200">
                   {releaseDraftResult.result.draft.evidence.length}
@@ -938,7 +937,7 @@ export default function AdminAiReleaseDecisionRuntime({
 
             {releaseEvaluationResult && (
               <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-                <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+                <div className="min-w-0 overflow-hidden rounded-xl bg-card p-5">
                   <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0">
                       <h4 className="text-base font-semibold text-white">Eval Result</h4>
@@ -961,7 +960,7 @@ export default function AdminAiReleaseDecisionRuntime({
                 </div>
 
                 <div className="grid min-w-0 gap-4 md:grid-cols-2">
-                  <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+                  <div className="min-w-0 overflow-hidden rounded-xl bg-card p-5">
                     <h4 className="text-base font-semibold text-white">Missing Keywords</h4>
                     <div
                       data-testid="admin-ai-missing-keyword-list"
@@ -985,7 +984,7 @@ export default function AdminAiReleaseDecisionRuntime({
                     </div>
                   </div>
 
-                  <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+                  <div className="min-w-0 overflow-hidden rounded-xl bg-card p-5">
                     <h4 className="text-base font-semibold text-white">Missing Sources</h4>
                     <div
                       data-testid="admin-ai-missing-source-list"
@@ -1013,7 +1012,7 @@ export default function AdminAiReleaseDecisionRuntime({
             )}
 
             <div className="grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
-              <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+              <div className="min-w-0 overflow-hidden rounded-xl bg-card p-5">
                 <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
                   <div className="min-w-0">
                     <h4 className="text-base font-semibold text-white">Markdown Draft</h4>
@@ -1041,7 +1040,7 @@ export default function AdminAiReleaseDecisionRuntime({
                       onClick={handleReleaseSave}
                       data-testid="admin-ai-save-artifact"
                       disabled={releaseSaveLoading}
-                      className="bg-amber-500 text-slate-950 shadow-sm hover:bg-amber-400 disabled:bg-slate-700 disabled:text-slate-500"
+                      className="bg-amber-500 text-slate-950 hover:bg-amber-400 disabled:bg-slate-700 disabled:text-slate-500"
                     >
                       <AdminSaveIcon className="mr-2 h-4 w-4" />
                       {releaseSaveLoading ? '저장 중...' : '저장'}
@@ -1057,14 +1056,14 @@ export default function AdminAiReleaseDecisionRuntime({
               </div>
 
               <div className="min-w-0 space-y-4">
-                <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+                <div className="min-w-0 overflow-hidden rounded-xl bg-card p-5">
                   <h4 className="text-base font-semibold text-white">Summary</h4>
                   <p className="mt-3 text-caption leading-6 text-slate-300 [overflow-wrap:anywhere]">
                     {releaseDraftResult.result.draft.summary}
                   </p>
                 </div>
 
-                <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+                <div className="min-w-0 overflow-hidden rounded-xl bg-card p-5">
                   <h4 className="text-base font-semibold text-white">Blockers</h4>
                   <div
                     data-testid="admin-ai-blocker-list"
@@ -1084,7 +1083,7 @@ export default function AdminAiReleaseDecisionRuntime({
                   </div>
                 </div>
 
-                <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+                <div className="min-w-0 overflow-hidden rounded-xl bg-card p-5">
                   <h4 className="text-base font-semibold text-white">Next Actions</h4>
                   <div
                     data-testid="admin-ai-next-action-list"
@@ -1106,7 +1105,7 @@ export default function AdminAiReleaseDecisionRuntime({
               </div>
             </div>
 
-            <div className="min-w-0 overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/90 p-5">
+            <div className="min-w-0 overflow-hidden rounded-xl bg-card p-5">
               <h4 className="text-base font-semibold text-white">Evidence</h4>
               <div
                 data-testid="admin-ai-evidence-list"
@@ -1117,7 +1116,7 @@ export default function AdminAiReleaseDecisionRuntime({
                   <div
                     key={`${item.source}-${index}`}
                     data-testid={`admin-ai-evidence-item-${index}`}
-                    className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/70 p-4 [overflow-wrap:anywhere]"
+                    className="min-w-0 rounded-xl bg-muted p-4 [overflow-wrap:anywhere]"
                   >
                     <div className="flex flex-wrap items-center gap-2">
                       <AdminBadge className="border-slate-700 bg-slate-800 text-slate-300">
@@ -1132,7 +1131,7 @@ export default function AdminAiReleaseDecisionRuntime({
             </div>
           </>
         ) : (
-          <div className="flex min-h-[420px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-800 bg-slate-900/60 p-10 text-center">
+          <div className="flex min-h-[420px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-800 bg-slate-900/60 p-10 text-center">
             <AdminBotIcon className="h-12 w-12 text-amber-300" />
             <h3 className="mt-4 text-lg font-semibold text-white">
               AI 운영 초안 대기 중

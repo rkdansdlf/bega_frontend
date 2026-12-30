@@ -393,7 +393,7 @@ export default function CoachBriefing({
           />
         </Suspense>
       ) : null}
-      <Suspense fallback={<div className="mb-6 min-h-[240px] rounded-xl border border-gray-200 bg-white/70 dark:border-border dark:bg-card/70" />}>
+      <Suspense fallback={<div className="mb-6 min-h-[240px] rounded-xl border border-border bg-white/70 dark:bg-card/70" />}>
         <CoachBriefingContentRuntime
           dataQuality={briefingMeta?.dataQuality}
           totalEvidenceCount={totalEvidenceCount}

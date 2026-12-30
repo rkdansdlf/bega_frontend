@@ -53,12 +53,12 @@ export default function TeamRankRow({
           <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 p-1 shadow-sm dark:bg-white lg:h-10 lg:w-10">
             <TeamLogo team={team.displayName} teamId={team.teamId} size={28} className="object-contain" />
           </div>
-          <span className="min-w-0 truncate text-15 font-black text-gray-900 dark:text-white lg:text-17">
+          <span className="min-w-0 truncate text-15 font-black text-foreground lg:text-17">
             {team.displayName}
           </span>
         </div>
         <div className="text-right">
-          <p className="text-15 font-black tabular-nums text-gray-900 dark:text-white lg:text-17">{team.winRate}</p>
+          <p className="text-15 font-black tabular-nums text-foreground lg:text-17">{team.winRate}</p>
           <p className="text-12 font-bold tabular-nums text-zinc-500 dark:text-white lg:text-13">
             {team.wins}승 {team.losses}패
           </p>
@@ -79,7 +79,7 @@ export default function TeamRankRow({
             <TeamLogo team={team.displayName} teamId={team.teamId} size={32} className="object-contain" />
           </div>
           <div className="min-w-0 flex-[1_1_4.5rem]">
-            <p className="break-keep text-body font-black leading-5 text-gray-900 dark:text-white">
+            <p className="break-keep text-body font-black leading-5 text-foreground">
               {team.displayName}
             </p>
             <p className="truncate whitespace-nowrap text-12 font-bold leading-4 text-zinc-500 dark:text-white">
@@ -102,7 +102,7 @@ export default function TeamRankRow({
         </div>
       </div>
       <div className="ml-auto shrink-0 text-right">
-        <p className="text-17 font-black leading-6 tabular-nums text-gray-900 dark:text-white">{team.winRate}</p>
+        <p className="text-17 font-black leading-6 tabular-nums text-foreground">{team.winRate}</p>
         <p className="mt-0.5 whitespace-nowrap text-12 font-bold leading-4 tabular-nums text-zinc-600 dark:text-white">
           {team.wins}승 · {team.draws}무 · {team.losses}패
         </p>

@@ -36,7 +36,7 @@ function EmptyState({
       <div className="rounded-md border border-border bg-muted/40 p-3">
         <Icon className="h-8 w-8 text-gray-400 dark:text-white" />
       </div>
-      <p className="mt-4 max-w-full text-base font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{title}</p>
+      <p className="mt-4 max-w-full text-base font-semibold text-foreground [overflow-wrap:anywhere]">{title}</p>
       <p className="mt-2 max-w-full text-body leading-6 text-gray-500 [overflow-wrap:anywhere] dark:text-white sm:max-w-sm">{description}</p>
     </div>
   );
@@ -72,7 +72,7 @@ export default function MateCheckInRosterRuntime({
     >
       <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="min-w-0">
-          <h2 className="text-xl font-black text-gray-900 dark:text-white">체크인 현황</h2>
+          <h2 className="text-xl font-black text-foreground">체크인 현황</h2>
           <p className="mt-2 text-body text-gray-600 [overflow-wrap:anywhere] dark:text-white">
             호스트와 참여자의 도착 여부를 확인하세요.
           </p>
@@ -92,7 +92,7 @@ export default function MateCheckInRosterRuntime({
       <div className="mt-6 space-y-3">
         <div
           className={cn(
-            'flex flex-col items-start gap-3 rounded-2xl border px-[min(1rem,5vw)] py-4 sm:flex-row sm:items-center sm:justify-between',
+            'flex flex-col items-start gap-3 rounded-xl border px-[min(1rem,5vw)] py-4 sm:flex-row sm:items-center sm:justify-between',
             hostCheckedIn
               ? 'border-border bg-card'
               : 'border-gray-200 bg-white/80 dark:border-border/70 dark:bg-card/70',
@@ -105,7 +105,7 @@ export default function MateCheckInRosterRuntime({
                 <div className="h-5 w-5 shrink-0 rounded-full border-2 border-gray-300 dark:border-gray-600" />
               )}
             <div className="min-w-0 flex-1 basis-32">
-              <p className="font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{party.hostName} (호스트)</p>
+              <p className="font-semibold text-foreground [overflow-wrap:anywhere]">{party.hostName} (호스트)</p>
               <p className="text-body text-gray-500 [overflow-wrap:anywhere] dark:text-white">
                 {hostCheckedIn ? '도착 인증 완료' : '아직 도착 확인 전'}
               </p>
@@ -123,7 +123,7 @@ export default function MateCheckInRosterRuntime({
         {!isHost ? (
           <div
             className={cn(
-              'flex flex-col items-start gap-3 rounded-2xl border px-[min(1rem,5vw)] py-4 sm:flex-row sm:items-center sm:justify-between',
+              'flex flex-col items-start gap-3 rounded-xl border px-[min(1rem,5vw)] py-4 sm:flex-row sm:items-center sm:justify-between',
               isCheckedIn
                 ? 'border-border bg-card'
                 : 'border-gray-200 bg-white/80 dark:border-border/70 dark:bg-card/70',
@@ -136,7 +136,7 @@ export default function MateCheckInRosterRuntime({
                 <div className="h-5 w-5 shrink-0 rounded-full border-2 border-gray-300 dark:border-gray-600" />
               )}
               <div className="min-w-0 flex-1 basis-32">
-                <p className="font-semibold text-gray-900 dark:text-white">나 (본인)</p>
+                <p className="font-semibold text-foreground">나 (본인)</p>
                 <p className="text-body text-gray-500 [overflow-wrap:anywhere] dark:text-white">
                   {isCheckedIn ? '도착 인증 완료' : '아직 도착 확인 전'}
                 </p>
@@ -155,12 +155,12 @@ export default function MateCheckInRosterRuntime({
         {otherCheckIns.map((checkIn) => (
           <div
             key={checkIn.id}
-            className="flex flex-col items-start gap-3 rounded-2xl border border-border bg-card px-[min(1rem,5vw)] py-4 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col items-start gap-3 rounded-xl border border-border bg-card px-[min(1rem,5vw)] py-4 sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="flex w-full min-w-0 flex-wrap items-center gap-3 sm:w-auto sm:flex-1">
               <MateCheckCircleIcon className="h-5 w-5 shrink-0 text-emerald-600 dark:text-emerald-400" />
               <div className="min-w-0 flex-1 basis-32">
-                <p className="font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">{checkIn.userName}</p>
+                <p className="font-semibold text-foreground [overflow-wrap:anywhere]">{checkIn.userName}</p>
                 <p className="text-body text-gray-500 [overflow-wrap:anywhere] dark:text-white">
                   {new Date(checkIn.checkedInAt).toLocaleString('ko-KR')} 체크인
                 </p>
@@ -172,7 +172,7 @@ export default function MateCheckInRosterRuntime({
 
         {safeRemainingCount > 0 ? (
           <div className={`${mateSubtlePanelClass} min-w-0 overflow-hidden px-[min(1rem,5vw)] py-4`}>
-            <p className="font-semibold text-gray-900 [overflow-wrap:anywhere] dark:text-white">대기 중인 참여자 {safeRemainingCount}명</p>
+            <p className="font-semibold text-foreground [overflow-wrap:anywhere]">대기 중인 참여자 {safeRemainingCount}명</p>
             <p className="mt-1 text-body text-gray-500 [overflow-wrap:anywhere] dark:text-white">
               이름이 아직 확인되지 않은 참여자는 도착 후 체크인 기록으로 반영됩니다.
             </p>

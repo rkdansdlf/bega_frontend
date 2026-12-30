@@ -53,7 +53,7 @@ export function MissingOfficialSeatMap({ mode }: { mode: 'light' | 'dark' }) {
       data-testid="sajik-official-seatmap-required"
       className="flex min-h-[360px] flex-col items-center justify-center rounded-xl border border-dashed border-amber-300 bg-amber-50 px-5 py-10 text-center dark:border-amber-700 dark:bg-amber-950/25"
     >
-      <div className="mb-3 rounded-full bg-white px-3 py-1 text-11 font-black text-amber-700 shadow-sm dark:bg-slate-900 dark:text-amber-300">
+      <div className="mb-3 rounded-full bg-white px-3 py-1 text-11 font-black text-amber-700 dark:bg-slate-900 dark:text-amber-300">
         공식 좌석도 준비 중
       </div>
       <h4 className="text-lg font-black text-slate-900 dark:text-white">
@@ -62,7 +62,7 @@ export function MissingOfficialSeatMap({ mode }: { mode: 'light' | 'dark' }) {
       <p className="mt-2 max-w-md text-sm font-semibold leading-relaxed text-slate-600 dark:text-white">
         operator-reference 기준 이미지 파일이 제공되면 canonical polygon 위에서 블록 단위 선택을 활성화합니다.
       </p>
-      <div className="mt-4 max-w-full rounded-xl bg-white/80 px-4 py-3 text-left text-xs font-semibold text-slate-600 shadow-sm [overflow-wrap:anywhere] dark:bg-slate-900/70 dark:text-white">
+      <div className="mt-4 max-w-full rounded-xl bg-white/80 px-4 py-3 text-left text-xs font-semibold text-slate-600 [overflow-wrap:anywhere] dark:bg-slate-900/70 dark:text-white">
         <div>필요 파일: {SAJIK_CANONICAL_SEATMAP_IMAGE.requiredAssetFileName}</div>
         <div>저장 위치: {SAJIK_CANONICAL_SEATMAP_IMAGE.imagePath}</div>
         <div>참고: {SAJIK_CANONICAL_SEATMAP_IMAGE.sourceLabel}</div>
@@ -556,7 +556,7 @@ export default function SajikSeatMapSvg({
   }, [maxZoom, minZoom, onPanChange, onZoom]);
 
   const zoomControls = (
-    <div className="pointer-events-auto relative z-10 mb-2 ml-auto grid w-fit shrink-0 grid-cols-2 items-center gap-1 rounded-xl border border-slate-200 bg-white/95 p-1 shadow-sm dark:border-slate-700 dark:bg-slate-900/95 sm:pointer-events-none sm:absolute sm:right-3 sm:top-3 sm:mb-0 sm:flex">
+    <div className="pointer-events-auto relative z-10 mb-2 ml-auto grid w-fit shrink-0 grid-cols-2 items-center gap-1 rounded-xl border border-slate-200 bg-white/95 p-1 dark:border-slate-700 dark:bg-slate-900/95 sm:pointer-events-none sm:absolute sm:right-3 sm:top-3 sm:mb-0 sm:flex">
       <button
         type="button"
         data-testid="sajik-seatmap-zoom-in"
@@ -939,7 +939,7 @@ export default function SajikSeatMapSvg({
         </div>
       </div>
       {showDebug && (
-        <div className="pointer-events-none absolute left-3 top-3 rounded-lg border border-slate-900/10 bg-white/90 px-3 py-2 text-11 font-bold text-slate-800 shadow-lg dark:border-white/10 dark:bg-slate-950/90 dark:text-white">
+        <div className="pointer-events-none absolute left-3 top-3 rounded-lg border border-slate-900/10 bg-white/90 px-3 py-2 text-11 font-bold text-slate-800 dark:border-white/10 dark:bg-slate-950/90 dark:text-white">
           <div className="text-10 uppercase tracking-widest text-slate-500 dark:text-white">Sajik canonical debug</div>
           <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
             <span>blocks {SAJIK_CANONICAL_SEATMAP_SUMMARY.activeBlocks}</span>

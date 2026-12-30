@@ -7,6 +7,8 @@ on:
       - "src/**"
       - "scripts/**"
       - "contracts/ui-ux-*.json"
+      - "contracts/ui-slop-baseline-v1.json"
+      - "tailwind.config.js"
       - "contracts/ai-stream-v2.*"
       - "design-system/bega/**"
       - ".agents/skills/ui-ux-pro-max/**"
@@ -91,6 +93,35 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  ui-slop-ratchet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Test and enforce UI slop ratchet
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          node --test scripts/ui-slop-report.test.mjs
+          npm run uiux:slop:report -- --check
+          baseline=contracts/ui-slop-baseline-v1.json
+          if [ -n "$BASE_SHA" ]; then
+            report="$PWD/scripts/ui-slop-report.mjs"
+            base_sources=$(mktemp -d "$RUNNER_TEMP/ui-slop-base.XXXXXX")
+            git archive "$BASE_SHA" src | tar -x -C "$base_sources"
+            (cd "$base_sources" && node "$report" --write-baseline --baseline="$RUNNER_TEMP/ui-slop-base.json")
+            npm run uiux:slop:report -- --check --baseline="$RUNNER_TEMP/ui-slop-base.json"
+          fi
+          if [ -n "$BASE_SHA" ] && ! git diff --quiet "$BASE_SHA" HEAD -- "$baseline"; then
+            npm run uiux:slop:baseline -- --baseline="$RUNNER_TEMP/ui-slop-current.json"
+            diff -u "$baseline" "$RUNNER_TEMP/ui-slop-current.json"
+          fi
+
   detect-changes:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -191,6 +222,7 @@ jobs:
         npm run visual-qa:states:test
         npm run visual-qa:states
         npm run visual-qa:harness:test
+        npm run uiux:neutrals:test
         npm run uiux:policy:test
         npm run uiux:policy:check
         npm run uiux:recommend:test

@@ -16,6 +16,6 @@ export const CHEER_POST_TYPE_BADGES = {
     },
     RECRUITMENT: {
         label: '동행 모집',
-        className: 'bg-violet-100 text-violet-800 dark:bg-violet-950/60 dark:text-violet-200',
+        className: 'bg-primary/10 text-primary dark:text-primary-light',
     },
 } as const;

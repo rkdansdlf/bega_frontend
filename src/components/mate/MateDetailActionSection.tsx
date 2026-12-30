@@ -211,7 +211,7 @@ export default function MateDetailActionSection({
           {getActionLabel(action)}
         </Button>
       )) : (
-        <div className="rounded-13 border border-gray-200 bg-gray-50 p-4 text-13 text-gray-600 dark:border-border dark:bg-secondary/70 dark:text-white">
+        <div className="rounded-13 border border-border bg-gray-50 p-4 text-13 text-gray-600 dark:bg-secondary/70 dark:text-white">
           지금 할 수 있는 작업이 없습니다.
         </div>
       )}
@@ -227,7 +227,7 @@ export default function MateDetailActionSection({
           ? 'flex min-w-0 flex-col gap-3.5 overflow-x-hidden'
           : 'hidden flex-col gap-3.5 lg:sticky lg:top-24 lg:flex lg:max-h-[calc(100dvh_-_7rem)] lg:overflow-y-auto lg:pr-1'}
       >
-        <MateDetailReferenceCard className="p-5 shadow-[0_8px_24px_rgba(15,23,42,0.07)]">
+        <MateDetailReferenceCard className="p-5">
           <MateDetailParticipationBlock party={party} />
           <div className="my-3.5">
             <MateDetailPriceBox party={party} />
@@ -248,7 +248,7 @@ export default function MateDetailActionSection({
           <button
             type="button"
             data-testid="mate-share-to-cheer"
-            className="inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-11 border border-primary bg-white p-3 text-13 font-bold text-primary [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transform-none dark:bg-card dark:text-emerald-300 dark:focus-visible:ring-offset-[#000000]"
+            className="inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-11 border border-primary bg-card p-3 text-13 font-bold text-primary [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 motion-reduce:transform-none dark:text-emerald-300 dark:focus-visible:ring-offset-[#000000]"
             onClick={shareActions.cheer.onClick}
             disabled={isShareToCheerPending}
             aria-busy={isShareToCheerPending}
@@ -261,7 +261,7 @@ export default function MateDetailActionSection({
         <button
           type="button"
           data-testid="mate-detail-desktop-share-friend"
-          className="inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-11 border border-gray-200 bg-white p-3 text-13 font-bold text-gray-600 [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transform-none dark:border-border dark:bg-card dark:text-white dark:focus-visible:ring-offset-[#000000]"
+          className="inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-11 border border-border bg-card p-3 text-13 font-bold text-gray-600 [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 active:scale-[0.98] motion-reduce:transform-none dark:text-white dark:focus-visible:ring-offset-[#000000]"
           onClick={shareActions.friend.onClick}
         >
           <MateShareIcon className="h-4 w-4" /> 친구에게 공유
@@ -283,8 +283,8 @@ export default function MateDetailActionSection({
               aria-controls="mate-detail-action-sheet"
               className="mb-2 flex min-h-11 min-w-0 w-full items-center justify-between gap-3 rounded-lg bg-transparent px-2 py-1 text-left [overflow-wrap:anywhere] hover:bg-gray-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98] motion-reduce:transform-none dark:hover:bg-white/5"
             >
-              <span className="inline-flex min-w-0 flex-1 items-center gap-1.5 text-12 font-bold text-gray-900 dark:text-white sm:gap-2 sm:text-13">
-                <span className="min-w-0 truncate text-primary">{compactAmountLabel}</span>
+              <span className="inline-flex min-w-0 flex-1 items-center gap-1.5 text-12 font-bold text-foreground sm:gap-2 sm:text-13">
+                <span className="min-w-0 truncate text-primary dark:text-primary-light">{compactAmountLabel}</span>
                 <span className="h-[3px] w-[3px] shrink-0 rounded-full bg-gray-300 dark:bg-white/30" />
                 <span className="shrink-0 text-red-600 dark:text-red-400">{view.remainingSeats}자리 남음</span>
               </span>
@@ -337,7 +337,7 @@ export default function MateDetailActionSection({
             role="dialog"
             aria-modal="true"
             aria-labelledby="mate-detail-action-sheet-title"
-            className="max-h-[calc(100dvh_-_1.5rem_-_env(safe-area-inset-bottom))] min-w-0 w-full overflow-x-hidden overflow-y-auto rounded-t-20 bg-white px-[18px] pb-[calc(1.25rem_+_env(safe-area-inset-bottom))] pt-2.5 shadow-[0_-18px_44px_rgba(15,23,42,0.18)] [overflow-wrap:anywhere] dark:bg-[#000000] dark:shadow-[0_-18px_44px_rgba(0,0,0,0.45)]"
+            className="max-h-[calc(100dvh_-_1.5rem_-_env(safe-area-inset-bottom))] min-w-0 w-full overflow-x-hidden overflow-y-auto rounded-t-2xl bg-white px-[18px] pb-[calc(1.25rem_+_env(safe-area-inset-bottom))] pt-2.5 shadow-dialog [overflow-wrap:anywhere] dark:bg-[#000000]"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="mb-3 flex min-h-11 items-center justify-between gap-3">
@@ -354,7 +354,7 @@ export default function MateDetailActionSection({
               </button>
             </div>
             <p className="m-0 text-12 font-black text-primary dark:text-emerald-300">{actionContext.eyebrow}</p>
-            <h3 id="mate-detail-action-sheet-title" className="m-0 mt-1 text-18 font-black text-gray-900 [overflow-wrap:anywhere] dark:text-white">{actionContext.title}</h3>
+            <h3 id="mate-detail-action-sheet-title" className="m-0 mt-1 text-18 font-black text-foreground [overflow-wrap:anywhere]">{actionContext.title}</h3>
             <p className="m-0 mt-1 text-13 leading-[1.5] text-gray-600 [overflow-wrap:anywhere] dark:text-white/70">{actionContext.detail}</p>
             <p className="mb-4 mt-2 text-13 text-gray-500 [overflow-wrap:anywhere] dark:text-white/60">{party.section} · {view.seatDetailLabel}</p>
             <div className="mb-3.5"><MateDetailParticipationBlock party={party} /></div>

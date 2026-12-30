@@ -103,11 +103,11 @@ function CoachAnalysisDialogFallback({
         ? `${getInitialTeamName(homeTeamId)} vs ${getInitialTeamName(awayTeamId)} ${presentation.descriptionWithMatchup}`
         : `${selectedTeam} ${presentation.descriptionWithTeam}`}
       contentTestId="coach-analysis-dialog-loading"
-      className="sm:max-w-[700px] max-h-[90vh] overflow-hidden border-none bg-white p-0 shadow-2xl dark:bg-secondary"
+      className="sm:max-w-[700px] max-h-[90vh] overflow-hidden border-none bg-white p-0 shadow-dialog dark:bg-secondary"
       bodyClassName="flex max-h-[calc(90vh-81px)] flex-col overflow-hidden bg-white p-0 dark:bg-secondary"
     >
       <div className="flex min-h-[18rem] items-center justify-center bg-gray-50/60 dark:bg-black/40">
-        <div className="inline-flex items-center gap-2 text-body font-semibold text-gray-600 dark:text-white">
+        <div className="inline-flex items-center gap-2 text-body font-semibold text-muted-foreground">
           <CoachDialogLoaderIcon className="h-4 w-4 animate-spin" aria-hidden="true" />
           AI 코치 분석 도구를 불러오는 중입니다.
         </div>

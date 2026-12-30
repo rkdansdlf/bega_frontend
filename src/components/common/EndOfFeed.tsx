@@ -7,7 +7,7 @@ export default function EndOfFeed() {
         <EndOfFeedCheckIcon className="h-6 w-6" />
       </div>
       <h3 className="text-body font-bold text-slate-900 dark:text-slate-100">모든 응원을 확인했습니다</h3>
-      <p className="mt-1 text-body text-slate-500 dark:text-slate-400">
+      <p className="mt-1 text-body text-muted-foreground">
         새로운 소식이 올라올 때까지 잠시만 기다려주세요!
       </p>
       <button

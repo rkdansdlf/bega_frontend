@@ -56,7 +56,7 @@ function SeatViewImage({ src, alt, lightbox = false, onFailure }: { src: string;
       loading={lightbox ? 'eager' : 'lazy'}
       decoding="async"
       className={lightbox
-        ? 'max-h-[90vh] max-w-full rounded-xl object-contain shadow-2xl'
+        ? 'max-h-[90vh] max-w-full rounded-xl object-contain shadow-dialog'
         : 'aspect-[4/3] h-full w-full object-cover transition-transform duration-200 group-hover:scale-105'}
       onClick={lightbox ? (event) => event.stopPropagation() : undefined}
       onError={() => { setFailed(true); onFailure?.(); }}

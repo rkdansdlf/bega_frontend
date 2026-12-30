@@ -23,7 +23,7 @@ export default function ClientErrorAdminInsightsRuntime({
       <section
         data-testid="admin-client-error-feedback-section"
         aria-labelledby="admin-client-error-feedback-heading"
-        className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-3 sm:p-4"
+        className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 p-3 sm:p-4"
       >
         <div className="mb-4 flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
           <AdminLinkIcon className="h-5 w-5 shrink-0 text-amber-300" />
@@ -47,7 +47,7 @@ export default function ClientErrorAdminInsightsRuntime({
             <div
               key={`${item.eventId}-${item.occurredAt}`}
               data-testid="admin-client-error-feedback-card"
-              className="min-w-0 rounded-2xl border border-slate-800 bg-slate-950/60 p-3 [overflow-wrap:anywhere] sm:p-4"
+              className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/60 p-3 [overflow-wrap:anywhere] sm:p-4"
             >
               <div
                 data-testid="admin-client-error-feedback-card-header"
@@ -70,7 +70,7 @@ export default function ClientErrorAdminInsightsRuntime({
               data-testid="admin-client-error-feedback-empty"
               role="status"
               aria-live="polite"
-              className="rounded-2xl border border-dashed border-slate-800 px-3 py-10 text-center text-caption text-slate-400 sm:px-4"
+              className="rounded-xl border border-dashed border-slate-800 px-3 py-10 text-center text-caption text-slate-400 sm:px-4"
             >
               {failed ? '최근 피드백을 불러오지 못했습니다.' : '최근 피드백이 없습니다.'}
             </div>
@@ -81,7 +81,7 @@ export default function ClientErrorAdminInsightsRuntime({
       <section
         data-testid="admin-client-error-alerts-section"
         aria-labelledby="admin-client-error-alerts-heading"
-        className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-3 sm:p-4"
+        className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 p-3 sm:p-4"
       >
         <div className="mb-4 flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
           <AdminSirenIcon className="h-5 w-5 shrink-0 text-rose-300" />
@@ -105,7 +105,7 @@ export default function ClientErrorAdminInsightsRuntime({
             <div
               key={item.id}
               data-testid="admin-client-error-alert-card"
-              className="min-w-0 rounded-2xl border border-slate-800 bg-slate-950/60 p-3 [overflow-wrap:anywhere] sm:p-4"
+              className="min-w-0 rounded-xl border border-slate-800 bg-slate-950/60 p-3 [overflow-wrap:anywhere] sm:p-4"
             >
               <div
                 data-testid="admin-client-error-alert-card-header"
@@ -138,7 +138,7 @@ export default function ClientErrorAdminInsightsRuntime({
               data-testid="admin-client-error-alerts-empty"
               role="status"
               aria-live="polite"
-              className="rounded-2xl border border-dashed border-slate-800 px-3 py-10 text-center text-caption text-slate-400 sm:px-4"
+              className="rounded-xl border border-dashed border-slate-800 px-3 py-10 text-center text-caption text-slate-400 sm:px-4"
             >
               {failed ? '최근 알림 이력을 불러오지 못했습니다.' : '최근 알림 이력이 없습니다.'}
             </div>

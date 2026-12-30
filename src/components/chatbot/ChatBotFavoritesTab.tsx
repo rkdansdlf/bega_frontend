@@ -75,7 +75,7 @@ export default function ChatBotFavoritesTab({
             즐겨찾기를 불러오는 중입니다.
           </div>
         ) : renderedFavorites.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-gray-300 bg-gray-50 px-4 py-6 text-center text-body text-muted-foreground dark:border-white/10 dark:bg-white/5">
+          <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-4 py-6 text-center text-body text-muted-foreground dark:border-white/10 dark:bg-white/5">
             즐겨찾기한 답변이 없습니다.
           </div>
         ) : (
@@ -85,11 +85,11 @@ export default function ChatBotFavoritesTab({
               data-testid="chatbot-favorite-card"
               data-message-id={favorite.messageId}
               data-session-id={favorite.sessionId}
-              className="rounded-2xl border border-gray-200 bg-white p-4 dark:border-white/10 dark:bg-white/5"
+              className="rounded-xl border border-gray-200 bg-white p-4 dark:border-white/10 dark:bg-white/5"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="m-0 truncate text-body font-semibold text-gray-900 dark:text-white">{favorite.sessionTitle}</p>
+                  <p className="m-0 truncate text-body font-semibold text-foreground">{favorite.sessionTitle}</p>
                   <p className="mt-1 text-body font-semibold text-muted-foreground">
                     {new Date(favorite.favoritedAt).toLocaleString('ko-KR', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}
                   </p>

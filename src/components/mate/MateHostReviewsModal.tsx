@@ -97,7 +97,7 @@ export default function MateHostReviewsModal({
                 className="min-w-0 rounded-13 border border-gray-200/80 bg-gray-50 px-4 py-3 dark:border-white/10 dark:bg-white/5"
               >
                 <div className="mb-1 flex flex-wrap items-center gap-x-2 gap-y-1">
-                  <span className="min-w-0 max-w-full text-caption font-bold text-gray-900 [overflow-wrap:anywhere] dark:text-white">
+                  <span className="min-w-0 max-w-full text-caption font-bold text-foreground [overflow-wrap:anywhere]">
                     {review.reviewerHandle ? `@${review.reviewerHandle}` : '익명 메이트'}
                   </span>
                   <span

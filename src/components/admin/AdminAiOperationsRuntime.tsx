@@ -53,7 +53,7 @@ const AdminAiOperationsRuntimeFallback = () => (
     role="status"
     aria-live="polite"
     aria-busy="true"
-    className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400 [overflow-wrap:anywhere]"
+    className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400 [overflow-wrap:anywhere]"
   >
     AI 운영 패널 로딩 중...
   </div>

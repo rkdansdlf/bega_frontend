@@ -26,7 +26,7 @@ export default function SeatMapHoverPreview({
       data-testid="seat-map-hover-preview"
       aria-live="polite"
       className={[
-        'mt-2 flex min-h-[76px] w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-slate-900 shadow-sm transition-colors duration-150 ease-out dark:border-slate-700 dark:bg-slate-950/60 dark:text-white',
+        'mt-2 flex min-h-[76px] w-full items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 text-slate-900 transition-colors duration-150 ease-out dark:border-slate-700 dark:bg-slate-950/60 dark:text-white',
         className,
       ].filter(Boolean).join(' ')}
       style={{

@@ -70,7 +70,7 @@ export default function CheerSafetyCheckBanner({
           {loading ? 'AI 안전 점검 중...' : result && !isStale ? 'AI 안전 다시 점검' : 'AI 안전 점검'}
         </button>
         {isStale ? (
-          <span className="text-caption text-slate-500 dark:text-slate-400">
+          <span className="text-caption text-muted-foreground">
             내용이 변경되었습니다. 다시 점검할 수 있습니다.
           </span>
         ) : null}

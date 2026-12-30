@@ -109,7 +109,7 @@ export default function AdminReportDetailDrawer({
                 data-testid="admin-report-appeal-review"
                 onClick={() => runAppealDecision('REVIEWING')}
                 disabled={appealDecisionLoading}
-                className={`${actionClassName} bg-indigo-600 text-white hover:bg-indigo-500`}
+                className={`${actionClassName} bg-primary text-primary-foreground hover:bg-primary-hover`}
               >
                 검토 중으로 전환
               </Button>

@@ -100,13 +100,13 @@ export default function MateCheckInContentRuntime({
           </div>
           <div className="space-y-4 animate-pulse">
             <div className="h-8 w-32 rounded bg-muted dark:bg-white/10" />
-            <div className="h-24 rounded-2xl bg-muted/70 dark:bg-white/10" />
+            <div className="h-24 rounded-xl bg-muted/70 dark:bg-white/10" />
           </div>
         </div>
       </Card>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         {Array.from({ length: 4 }, (_, index) => (
-          <div key={index} className="h-32 animate-pulse rounded-2xl bg-muted/70 dark:bg-white/10" />
+          <div key={index} className="h-32 animate-pulse rounded-xl bg-muted/70 dark:bg-white/10" />
         ))}
       </div>
     </div>
@@ -124,7 +124,7 @@ export default function MateCheckInContentRuntime({
           <p className="text-body font-semibold text-gray-800 dark:text-white">내 체크인 상태 확인 중</p>
           <div className="space-y-4 animate-pulse">
             <div className="h-6 w-40 rounded bg-muted dark:bg-white/10" />
-            <div className="h-24 rounded-2xl bg-muted/70 dark:bg-white/10" />
+            <div className="h-24 rounded-xl bg-muted/70 dark:bg-white/10" />
           </div>
         </div>
       </Card>
@@ -133,11 +133,11 @@ export default function MateCheckInContentRuntime({
           <p className="text-body font-semibold text-gray-800 dark:text-white">진행률을 불러오고 있습니다.</p>
           <div className="space-y-4 animate-pulse">
             <div className="h-6 w-40 rounded bg-muted dark:bg-white/10" />
-            <div className="h-20 rounded-2xl bg-muted/70 dark:bg-white/10" />
+            <div className="h-20 rounded-xl bg-muted/70 dark:bg-white/10" />
             <div className="grid gap-3 sm:grid-cols-3">
-              <div className="h-20 rounded-2xl bg-muted/70 dark:bg-white/10" />
-              <div className="h-20 rounded-2xl bg-muted/70 dark:bg-white/10" />
-              <div className="h-20 rounded-2xl bg-muted/70 dark:bg-white/10" />
+              <div className="h-20 rounded-xl bg-muted/70 dark:bg-white/10" />
+              <div className="h-20 rounded-xl bg-muted/70 dark:bg-white/10" />
+              <div className="h-20 rounded-xl bg-muted/70 dark:bg-white/10" />
             </div>
           </div>
         </div>
@@ -156,9 +156,9 @@ export default function MateCheckInContentRuntime({
         <p className="text-body font-semibold text-gray-800 dark:text-white">참여자 명단을 불러오고 있습니다.</p>
         <div className="space-y-4 animate-pulse">
           <div className="h-6 w-36 rounded bg-muted dark:bg-white/10" />
-          <div className="h-24 rounded-2xl bg-muted/70 dark:bg-white/10" />
-          <div className="h-24 rounded-2xl bg-muted/70 dark:bg-white/10" />
-          <div className="h-24 rounded-2xl bg-muted/70 dark:bg-white/10" />
+          <div className="h-24 rounded-xl bg-muted/70 dark:bg-white/10" />
+          <div className="h-24 rounded-xl bg-muted/70 dark:bg-white/10" />
+          <div className="h-24 rounded-xl bg-muted/70 dark:bg-white/10" />
         </div>
       </div>
     </Card>
@@ -175,7 +175,7 @@ export default function MateCheckInContentRuntime({
         <div className="space-y-4 animate-pulse">
           <div className="h-4 w-20 rounded bg-muted dark:bg-white/10" />
           <div className="h-7 w-36 rounded bg-muted dark:bg-white/10" />
-          <div className="h-20 rounded-2xl bg-muted/70 dark:bg-white/10" />
+          <div className="h-20 rounded-xl bg-muted/70 dark:bg-white/10" />
           <div className="h-11 rounded-xl bg-muted dark:bg-white/10" />
         </div>
       </Card>

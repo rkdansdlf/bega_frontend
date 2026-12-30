@@ -39,7 +39,7 @@ function MissingOfficialSeatMap({ mode }: { mode: 'light' | 'dark' }) {
       data-testid="daejeon-official-seatmap-required"
       className="flex min-h-[360px] flex-col items-center justify-center rounded-xl border border-dashed border-amber-300 bg-amber-50 px-5 py-10 text-center dark:border-amber-700 dark:bg-amber-950/25"
     >
-      <div className="mb-3 rounded-full bg-white px-3 py-1 text-11 font-black text-amber-700 shadow-sm dark:bg-slate-900 dark:text-amber-300">
+      <div className="mb-3 rounded-full bg-white px-3 py-1 text-11 font-black text-amber-700 dark:bg-slate-900 dark:text-amber-300">
         공식 좌석도 준비 중
       </div>
       <h4 className="text-lg font-black text-slate-900 dark:text-white">
@@ -48,7 +48,7 @@ function MissingOfficialSeatMap({ mode }: { mode: 'light' | 'dark' }) {
       <p className="mt-2 max-w-md text-sm font-semibold leading-relaxed text-slate-600 dark:text-white">
         공식 좌석도 파일과 블록 좌표가 제공되면 이미지 위에 투명 hit-area를 얹어 블록 단위 선택을 활성화합니다.
       </p>
-      <div className="mt-4 rounded-xl bg-white/80 px-4 py-3 text-left text-xs font-semibold text-slate-600 shadow-sm dark:bg-slate-900/70 dark:text-white">
+      <div className="mt-4 rounded-xl bg-white/80 px-4 py-3 text-left text-xs font-semibold text-slate-600 dark:bg-slate-900/70 dark:text-white">
         <div>필요 파일: {DAEJEON_SEATMAP_IMAGE.requiredAssetFileName}</div>
         <div>저장 위치: {DAEJEON_SEATMAP_IMAGE.imagePath}</div>
         <div>출처: {DAEJEON_SEATMAP_IMAGE.sourceLabel}</div>
@@ -606,7 +606,7 @@ export default function DaejeonSeatMapSvg({
         </svg>
       </div>
       {showDebug && (
-        <div className="pointer-events-none absolute left-3 top-3 rounded-lg border border-slate-900/10 bg-white/90 px-3 py-2 text-11 font-bold text-slate-800 shadow-lg dark:border-white/10 dark:bg-slate-950/90 dark:text-white">
+        <div className="pointer-events-none absolute left-3 top-3 rounded-lg border border-slate-900/10 bg-white/90 px-3 py-2 text-11 font-bold text-slate-800 dark:border-white/10 dark:bg-slate-950/90 dark:text-white">
           <div className="text-10 uppercase tracking-widest text-slate-500 dark:text-white">Daejeon trace debug</div>
           <div className="mt-1 flex flex-wrap gap-x-3 gap-y-1">
             <span>blocks {DAEJEON_TRACE_REVIEW_SUMMARY.totalBlocks}</span>

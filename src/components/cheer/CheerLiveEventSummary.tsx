@@ -54,7 +54,7 @@ export default function CheerLiveEventSummary({
   return (
     <section className="border-t border-[var(--cheer-line-10)] px-5 py-5" data-testid="cheer-live-event-summary">
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-body font-black text-slate-900 dark:text-white">실시간 경기 흐름</h3>
+        <h3 className="text-body font-black text-foreground">실시간 경기 흐름</h3>
         {currentInning ? (
           <span className="rounded-full bg-[var(--cheer-chip-bg)] px-2.5 py-1 text-caption font-black text-slate-600 dark:text-white">
             {currentInning}
@@ -95,7 +95,7 @@ export default function CheerLiveEventSummary({
                   <span>{formatInning(event.inning, event.inningHalf) || '이닝 정보 없음'}</span>
                   {event.resultCode || event.eventType ? <span>{event.resultCode || event.eventType}</span> : null}
                 </div>
-                <p className="mt-1 text-body font-semibold leading-relaxed text-slate-900 dark:text-white">
+                <p className="mt-1 text-body font-semibold leading-relaxed text-foreground">
                   {event.description || '상세 내용이 아직 없습니다.'}
                 </p>
               </li>

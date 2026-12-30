@@ -381,7 +381,7 @@ describe('Prediction preview schedule', () => {
         openPreview();
 
         cy.get('[data-testid="prediction-schedule-mobile-date-trigger"]').should('be.visible');
-        cy.contains('예정된 경기 일정이 없습니다').should('be.visible');
+        cy.contains('선택한 날짜에 경기가 없습니다').should('be.visible');
         cy.get('[data-testid="prediction-empty-nearest-date-btn"]').should('be.visible');
         cy.get('@getGameDetailPreview.all').should('have.length', 0);
     });

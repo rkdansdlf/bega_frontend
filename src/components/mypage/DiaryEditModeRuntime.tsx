@@ -36,10 +36,10 @@ const WINNING_STYLE_BY_RESULT: Record<SelectedWinningType, {
   inactiveBorder: string;
 }> = {
   WIN: {
-    activeBg: 'var(--mp-win-bg)',
-    activeText: 'var(--mp-win)',
-    activeBorder: 'var(--mp-win-bg)',
-    inactiveBg: 'var(--mp-win-bg-soft)',
+    activeBg: 'var(--diary-win-selected, var(--mp-win-bg))',
+    activeText: 'var(--diary-win-selected-text, rgb(var(--brand-primary-rest)))',
+    activeBorder: 'var(--diary-win-selected, var(--mp-win-bg))',
+    inactiveBg: 'var(--diary-win-idle, var(--mp-win-bg-soft))',
     inactiveText: 'var(--mp-win)',
     inactiveBorder: 'var(--mp-win-bg-soft-34)',
   },
@@ -321,7 +321,7 @@ export default function DiaryEditModeRuntime({
       {diaryForm.type === 'attended' && (
         <div className="diary-field-group">
           <label className="diary-field-label mb-3 block text-body text-muted-foreground">오늘의 기분</label>
-          <div className="diary-emoji-rail flex items-center justify-between gap-3 overflow-x-auto rounded-2xl bg-muted p-4">
+          <div className="diary-emoji-rail flex items-center justify-between gap-3 overflow-x-auto rounded-xl bg-muted p-4">
             {EMOJI_STATS.map((item, index) => (
               <button
                 key={index}
@@ -497,6 +497,7 @@ export default function DiaryEditModeRuntime({
                 key={value}
                 type="button"
                 onClick={() => updateForm({ winningName: value })}
+                aria-pressed={isSelected}
                 className="flex-1 rounded-xl border-2 px-4 py-4 transition-colors"
                 style={
                   isSelected

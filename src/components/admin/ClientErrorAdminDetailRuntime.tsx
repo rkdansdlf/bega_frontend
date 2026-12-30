@@ -52,7 +52,7 @@ export default function ClientErrorAdminDetailRuntime({
           <div className="grid min-w-0 gap-4 md:grid-cols-2">
             <div
               data-testid="admin-client-error-detail-metadata"
-              className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 [overflow-wrap:anywhere]"
+              className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 p-4 [overflow-wrap:anywhere]"
             >
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <AdminBadge className={bucketBadgeClass[selectedEvent.event.bucket]}>{selectedEvent.event.bucket.toUpperCase()}</AdminBadge>
@@ -70,8 +70,8 @@ export default function ClientErrorAdminDetailRuntime({
               </div>
             </div>
 
-            <div className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 [overflow-wrap:anywhere]">
-              <h4 className="mb-3 flex min-w-0 items-center gap-2 text-caption font-semibold uppercase tracking-[0.2em] text-slate-400 [overflow-wrap:anywhere]">
+            <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 p-4 [overflow-wrap:anywhere]">
+              <h4 className="mb-3 flex min-w-0 items-center gap-2 text-caption font-semibold text-slate-400 [overflow-wrap:anywhere]">
                 <AdminAlertTriangleIcon className="h-4 w-4" />
                 Feedback
               </h4>
@@ -97,8 +97,8 @@ export default function ClientErrorAdminDetailRuntime({
           </div>
 
           <div className="grid min-w-0 gap-4 xl:grid-cols-2">
-            <div className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-              <h4 className="mb-3 text-caption font-semibold uppercase tracking-[0.2em] text-slate-400 [overflow-wrap:anywhere]">Stack Trace</h4>
+            <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+              <h4 className="mb-3 text-caption font-semibold text-slate-400 [overflow-wrap:anywhere]">Stack Trace</h4>
               <pre
                 data-testid="admin-client-error-stack"
                 data-vqa-max-height="280"
@@ -109,8 +109,8 @@ export default function ClientErrorAdminDetailRuntime({
               </pre>
             </div>
 
-            <div className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4">
-              <h4 className="mb-3 text-caption font-semibold uppercase tracking-[0.2em] text-slate-400 [overflow-wrap:anywhere]">Component Stack</h4>
+            <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+              <h4 className="mb-3 text-caption font-semibold text-slate-400 [overflow-wrap:anywhere]">Component Stack</h4>
               <pre
                 data-testid="admin-client-error-component-stack"
                 data-vqa-max-height="280"
@@ -122,8 +122,8 @@ export default function ClientErrorAdminDetailRuntime({
             </div>
           </div>
 
-          <div className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 [overflow-wrap:anywhere]">
-            <h4 className="mb-3 text-caption font-semibold uppercase tracking-[0.2em] text-slate-400 [overflow-wrap:anywhere]">같은 Fingerprint 최근 이벤트</h4>
+          <div className="min-w-0 rounded-xl border border-slate-800 bg-slate-900/70 p-4 [overflow-wrap:anywhere]">
+            <h4 className="mb-3 text-caption font-semibold text-slate-400 [overflow-wrap:anywhere]">같은 Fingerprint 최근 이벤트</h4>
             <div className="min-w-0 space-y-3">
               {selectedEvent.sameFingerprintRecentEvents.length ? selectedEvent.sameFingerprintRecentEvents.map((item) => (
                 <button

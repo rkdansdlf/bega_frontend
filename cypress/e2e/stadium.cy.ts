@@ -546,17 +546,16 @@ describe('Stadium Guide Quality Flow', () => {
     mobilePlacesPanel().find('[id="place-101"]').as('card');
 
     // 기본 상태: 주소 숨김(hidden sm:block)
-    cy.get('@card').contains('📍').should('not.be.visible');
+    cy.get('@card').contains('서울 송파구 올림픽로 25').should('not.be.visible');
 
     // 탭 → expand
     cy.get('@card').find('.flex-1').click();
-    cy.get('@card').contains('📍').should('be.visible');
     cy.get('@card').contains('서울 송파구 올림픽로 25').should('be.visible');
     cy.screenshot('stadium-mobile-card-expanded');
 
     // 재탭 → collapse
     cy.get('@card').find('.flex-1').click();
-    cy.get('@card').contains('📍').should('not.be.visible');
+    cy.get('@card').contains('서울 송파구 올림픽로 25').should('not.be.visible');
   });
 
   it('카테고리 변경 시 expand 상태가 리셋된다', () => {
@@ -570,7 +569,7 @@ describe('Stadium Guide Quality Flow', () => {
     // 카드 expand
     mobilePlacesPanel().find('[id="place-101"]').as('card');
     cy.get('@card').find('.flex-1').click();
-    cy.get('@card').contains('📍').should('be.visible');
+    cy.get('@card').contains('서울 송파구 올림픽로 25').should('be.visible');
 
     // 배달픽업존으로 전환
     mobileCategoryButton('배달픽업존').click();
@@ -582,6 +581,6 @@ describe('Stadium Guide Quality Flow', () => {
     mobilePlacesPanel().contains('통밥').should('be.visible');
 
     // expand 상태 리셋 확인
-    mobilePlacesPanel().find('[id="place-101"]').contains('📍').should('not.be.visible');
+    mobilePlacesPanel().find('[id="place-101"]').contains('서울 송파구 올림픽로 25').should('not.be.visible');
   });
 });

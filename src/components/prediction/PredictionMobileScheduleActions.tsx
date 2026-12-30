@@ -189,7 +189,7 @@ export default function PredictionMobileScheduleActions({ isMatchTab, onMatchTab
             aria-labelledby="prediction-mobile-date-sheet-title"
             aria-describedby="prediction-mobile-date-sheet-description"
             tabIndex={-1}
-            className="absolute inset-x-0 bottom-0 max-h-[calc(100dvh-1rem)] overflow-y-auto rounded-t-20 bg-white px-4 pb-[calc(1.25rem_+_env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_40px_rgba(0,0,0,0.25)] outline-none dark:bg-card"
+            className="absolute inset-x-0 bottom-0 max-h-[calc(100dvh-1rem)] overflow-y-auto rounded-t-20 bg-card px-4 pb-[calc(1.25rem_+_env(safe-area-inset-bottom))] pt-3 shadow-[0_-12px_40px_rgba(0,0,0,0.25)] outline-none"
             onKeyDown={handleDateSheetKeyDown}
           >
             <span className="mx-auto block h-1 w-11 rounded-full bg-slate-200 dark:bg-border" />

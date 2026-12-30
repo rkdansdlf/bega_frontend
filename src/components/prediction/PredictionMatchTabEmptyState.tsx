@@ -6,7 +6,7 @@ import {
   PredictionChevronRightIcon,
   PredictionTrendingUpIcon,
 } from './PredictionShellIcons';
-import { PREDICTION_BRAND_GRADIENT_CLASS } from './predictionUiTokens';
+import { PREDICTION_BRAND_SURFACE_CLASS } from './predictionUiTokens';
 
 interface PredictionMatchTabEmptyStateProps {
   currentDate: string;
@@ -30,7 +30,7 @@ export default function PredictionMatchTabEmptyState({
   onNearestNavigation,
 }: PredictionMatchTabEmptyStateProps) {
   return (
-    <Card className={`${PREDICTION_BRAND_GRADIENT_CLASS} relative flex min-h-[220px] flex-col items-center justify-center overflow-hidden rounded-2xl border-0 p-5 text-center shadow-[0_24px_60px_-36px_rgba(16,37,32,0.95)] sm:min-h-[260px] sm:p-7 md:min-h-[300px]`}>
+    <Card className={`${PREDICTION_BRAND_SURFACE_CLASS} relative flex min-h-[220px] flex-col items-center justify-center overflow-hidden rounded-xl border-0 p-5 text-center sm:min-h-[260px] sm:p-7 md:min-h-[300px]`}>
       <svg viewBox="0 0 400 220" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
         <path d="M200 210 L80 120 L200 30 L320 120 Z" fill="none" stroke="rgba(255,255,255,.08)" strokeWidth="1.5" />
         <path d="M30 230 A200 200 0 0 1 370 230" fill="none" stroke="rgba(255,255,255,.06)" strokeWidth="1.5" />
@@ -64,13 +64,13 @@ export default function PredictionMatchTabEmptyState({
         </p>
       </div>
       <h3 className="relative mb-2 text-20 font-extrabold tracking-normal text-white">
-        {isToday ? '오늘은 그라운드가 쉬는 날이에요' : '예정된 경기 일정이 없습니다'}
+        {isToday ? '오늘은 경기가 없습니다' : '선택한 날짜에 경기가 없습니다'}
       </h3>
-      <p className="relative max-w-md text-13 font-medium leading-relaxed text-white/75 sm:text-body">
-        {nearestNavigationDate
-          ? `가장 가까운 경기일은 ${formatDate(nearestNavigationDate.date)}입니다. ${nearestNavigationDate.isPast ? '이전' : '다음'} 날짜로 이동해 확인해보세요.`
-          : '다른 날짜를 확인해보세요.'}
-      </p>
+      {nearestNavigationDate && (
+        <p className="relative text-13 font-medium tabular-nums text-white/80 sm:text-body">
+          {nearestNavigationDate.isPast ? '이전 경기' : '다음 경기'} · {formatDate(nearestNavigationDate.date)}
+        </p>
+      )}
       {nearestNavigationDate ? (
         <Button
           type="button"

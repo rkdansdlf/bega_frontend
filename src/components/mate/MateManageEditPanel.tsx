@@ -26,7 +26,7 @@ function FieldLabel({ htmlFor, children }: { htmlFor: string; children: ReactNod
   return (
     <label
       htmlFor={htmlFor}
-      className="flex items-center gap-2 text-body leading-none font-semibold text-gray-900 select-none dark:text-white"
+      className="flex items-center gap-2 text-body leading-none font-semibold text-foreground select-none"
     >
       {children}
     </label>
@@ -50,7 +50,7 @@ export default function MateManageEditPanel({
     <Card data-testid="mate-manage-edit-panel" className={`p-6 ${mateSectionCardClass}`}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-black text-gray-900 dark:text-white">파티 정보 수정</h2>
+          <h2 className="text-xl font-black text-foreground">파티 정보 수정</h2>
           <p className="mt-2 text-body text-gray-600 dark:text-white">
             승인 완료 전까지 좌석, 모집 인원, 가격, 소개를 정리할 수 있습니다.
           </p>

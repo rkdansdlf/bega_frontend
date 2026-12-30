@@ -137,15 +137,37 @@ const luminance = ([r, g, b]: number[]) => {
   return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
 };
 
-test('dark destructive text and borders keep at least 4.5:1 contrast on the black dark surface', () => {
-  const darkBlock = /\n {2}\.dark \{([\s\S]*?)\n {2}\}\n/.exec(cssSource);
-  assert.ok(darkBlock, 'expected a .dark block in index.css');
-  const red = /--primitive-color-red-500:\s*([\d.]+)\s+([\d.]+)%\s+([\d.]+)%/.exec(darkBlock[1]);
-  assert.ok(red, 'dark mode must define --primitive-color-red-500');
-  const lum = luminance(hslToRgb(Number(red[1]), Number(red[2]), Number(red[3])));
-  const contrastOnBlack = (lum + 0.05) / 0.05;
-  assert.ok(contrastOnBlack >= 4.5, `destructive on black is ${contrastOnBlack.toFixed(2)}:1`);
-  assert.match(cssSource, /--surface-app-dark:\s*0 0% 0%/);
+test('dark surfaces preserve the startup floor and WCAG text and control contrast', () => {
+  const [root, dark] = cssSource.split('\n  .dark {', 2);
+  const color = (source: string, token: string) => {
+    const match = new RegExp(`${token}:\\s*([\\d.]+)\\s+([\\d.]+)%\\s+([\\d.]+)%`).exec(source);
+    assert.ok(match, `expected a literal hsl for ${token}`);
+    return hslToRgb(Number(match[1]), Number(match[2]), Number(match[3]));
+  };
+  const contrast = (a: number[], b: number[]) => {
+    const [high, low] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (high + 0.05) / (low + 0.05);
+  };
+  const app = color(root, '--surface-app-dark');
+  const panel = color(root, '--surface-panel-dark');
+  const raised = color(root, '--surface-panel-raised-dark');
+  assert.deepEqual(app, [0, 0, 0]);
+  assert.ok(luminance(app) < luminance(panel) && luminance(panel) < luminance(raised));
+
+  const text = [
+    color(root, '--text-primary-dark'),
+    color(dark, '--primitive-color-neutral-600'),
+    color(dark, '--primitive-color-neutral-700'),
+    color(dark, '--primitive-color-red-500'),
+  ];
+  const input = color(dark, '--input');
+  for (const surface of [app, panel, raised]) {
+    for (const ink of text) assert.ok(contrast(ink, surface) >= 4.5);
+    assert.ok(contrast(input, surface) >= 3);
+  }
+  const button = color(dark, '--primitive-color-green-700');
+  const white = color(dark, '--primitive-color-neutral-0');
+  assert.ok(contrast(white, button) >= 4.5);
 });
 
 test('light destructive keeps 4.5:1 for text on the light surfaces and for the white button label', () => {

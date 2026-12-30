@@ -50,7 +50,7 @@ export default function MateChatComposerPanel({
     <div data-testid="mate-chat-composer-panel" className="min-w-0 max-w-full overflow-x-clip">
       <Card className={`mt-4 min-w-0 max-w-full p-[12px] ${mateSectionCardClass} sm:p-4`}>
         {imagePreviewUrl && (
-          <div className="relative mb-3 h-24 w-24 overflow-hidden rounded-xl border border-gray-200 bg-gray-100 dark:border-border dark:bg-secondary/80">
+          <div className="relative mb-3 h-24 w-24 overflow-hidden rounded-xl border border-border bg-gray-100 dark:bg-secondary/80">
             {previewLoadFailed ? (
               <div
                 data-testid="mate-chat-preview-fallback"

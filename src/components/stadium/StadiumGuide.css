@@ -46,7 +46,6 @@
 .dark .stadium-hero-container {
   background: var(--stadium-dark-raised);
   border-color: var(--stadium-dark-border-strong);
-  box-shadow: 0 20px 60px -42px rgba(0, 0, 0, 0.9);
 }
 
 .dark .stadium-guide-panel {
@@ -78,10 +77,6 @@
 
 .dark .stadium-guide-accent {
   color: var(--stadium-dark-accent);
-}
-
-.dark .stadium-guide-category-button {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03), 0 16px 36px -30px rgba(0, 0, 0, 0.9);
 }
 
 .dark .stadium-guide-category-icon {

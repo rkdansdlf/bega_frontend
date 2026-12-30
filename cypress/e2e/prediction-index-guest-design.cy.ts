@@ -88,9 +88,9 @@ describe('Prediction index clean-guest day-query states', () => {
             cy.get(error).should('contain.text', '예측 경기 데이터를 불러오지 못했습니다.').and('not.contain.text', '야구 데이터 준비가 필요합니다');
             capture('query-error', () => cy.get(error)); measureError('failure'); word('generic-title', () => cy.get(`${error} h3`), '못했습니다.');
             cy.then(() => { phase = 'empty'; }); retry(); cy.wait('@day-empty'); cy.get(error).should('not.exist');
-            cy.contains('main h3', '예정된 경기 일정이 없습니다', { timeout: 20000 }).should('be.visible');
-            capture('healthy-empty-retry', () => cy.contains('main h3', '예정된 경기 일정이 없습니다'));
-            word('empty-title', () => cy.contains('main h3', '예정된 경기 일정이 없습니다'), '없습니다');
+            cy.contains('main h3', '선택한 날짜에 경기가 없습니다', { timeout: 20000 }).should('be.visible');
+            capture('healthy-empty-retry', () => cy.contains('main h3', '선택한 날짜에 경기가 없습니다'));
+            word('empty-title', () => cy.contains('main h3', '선택한 날짜에 경기가 없습니다'), '없습니다');
             cy.location('pathname').should('equal', '/prediction'); cy.location('search').should('contain', `date=${date}`);
             cy.then(() => {
                 expect(bootstrapRequests).to.equal(0); expect(responses.every((response) => response.date === date)).to.equal(true);

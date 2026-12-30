@@ -118,7 +118,7 @@ export default function MateApplyTicketVerificationPanel({
 
       {ticketVerified ? (
         <div className="space-y-3">
-          <div className="rounded-2xl border border-border bg-muted/40 p-4">
+          <div className="rounded-xl border border-border bg-muted/40 p-4">
             <div className="mb-2 flex items-center gap-2">
               <MateShieldIcon className="w-4 h-4 text-green-600" aria-hidden="true" />
               <span className="font-semibold text-foreground">티켓 인증 완료</span>
@@ -148,7 +148,7 @@ export default function MateApplyTicketVerificationPanel({
         </div>
       ) : (
         <div
-          className={`rounded-2xl border-2 border-dashed p-2 text-center transition-colors sm:p-6 ${isScanning
+          className={`rounded-xl border-2 border-dashed p-2 text-center transition-colors sm:p-6 ${isScanning
             ? 'border-primary bg-slate-50 dark:bg-card/60'
             : 'border-slate-300 dark:border-border hover:border-primary hover:bg-slate-50 dark:hover:bg-input/50'
             }`}
@@ -184,7 +184,7 @@ export default function MateApplyTicketVerificationPanel({
               <div className="flex min-w-0 flex-col items-center gap-2">
                 <MateTicketIcon className="h-8 w-8 shrink-0 text-primary sm:h-10 sm:w-10" aria-hidden="true" />
                 <p className="max-w-full break-keep font-semibold text-primary [overflow-wrap:anywhere]">티켓 사진 업로드</p>
-                <p className="max-w-full break-keep text-body text-gray-500 dark:text-gray-400 [overflow-wrap:anywhere]">JPG, PNG (최대 10MB)</p>
+                <p className="max-w-full break-keep text-body text-muted-foreground [overflow-wrap:anywhere]">JPG, PNG (최대 10MB)</p>
               </div>
             )}
           </label>

@@ -75,7 +75,7 @@ export default function AuthLayout({ children, showHomeButton = false }: AuthLay
                 <h2 className="text-2xl font-bold tracking-tight text-white lg:text-6xl lg:tracking-[-0.08em]">
                   BEGA
                 </h2>
-                <p className="break-keep text-13 leading-normal text-white/90 sm:text-body lg:mx-auto lg:max-w-sm lg:text-base">
+                <p className="break-keep text-13 leading-normal text-primary-foreground sm:text-body lg:mx-auto lg:max-w-sm lg:text-base">
                   KBO 경기 일정과 승부 예측, 응원, 직관 기록을 한곳에서
                 </p>
               </div>

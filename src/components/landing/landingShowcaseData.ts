@@ -466,6 +466,6 @@ export const LANDING_START_GUIDE: readonly LandingStartGuideStep[] = [
 ];
 
 export const LANDING_CLOSING_COPY = {
-  title: '야구팬의 하루가\n전부 BEGA 안에 있습니다',
-  description: '실시간 경기 정보부터 함께 갈 메이트까지,\n시즌의 모든 순간을 함께하세요.',
+  title: '직관의 순간을 기록하세요',
+  description: '다녀온 경기와 좌석 사진을 직관일기에 남길 수 있습니다.',
 };
