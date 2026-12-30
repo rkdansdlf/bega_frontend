@@ -2110,6 +2110,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'mate.check-in-page',
     'mate.check-in-roster',
     'mate.check-in-status',
+    'mate.checkin-diary-prefill-card',
     'mate.create',
     'mate.create-confirm-dialog',
     'mate.create-description-step',
