@@ -3663,6 +3663,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/parties/favorites/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getFavoriteSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/parties/my": {
         parameters: {
             query?: never;
@@ -5584,6 +5600,15 @@ export interface components {
         ApiResponsePageAuditLogDto: {
             code?: string;
             data?: components["schemas"]["PageAuditLogDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponsePartyFavoriteSummaryDto: {
+            code?: string;
+            data?: components["schemas"]["PartyFavoriteSummaryDto"];
             errors?: {
                 [key: string]: string;
             };
@@ -7841,6 +7866,43 @@ export interface components {
         PagedModelUserFollowSummaryDto: {
             content?: components["schemas"]["UserFollowSummaryDto"][];
             page?: components["schemas"]["PageMetadata"];
+        };
+        PartyFavoriteItemDto: {
+            awayTeam?: string;
+            closingSoon?: boolean;
+            /** Format: int32 */
+            currentParticipants?: number;
+            /** Format: int64 */
+            daysUntilGame?: number;
+            /** Format: date-time */
+            favoritedAt?: string;
+            /** Format: date */
+            gameDate?: string;
+            gameTime?: string;
+            homeTeam?: string;
+            /** Format: int32 */
+            maxParticipants?: number;
+            /** Format: int64 */
+            partyId?: number;
+            /** Format: int32 */
+            remainingSeats?: number;
+            section?: string;
+            stadium?: string;
+            status?: string;
+            /** Format: int32 */
+            ticketPrice?: number;
+        };
+        PartyFavoriteSummaryDto: {
+            /** Format: int32 */
+            closingSoonCount?: number;
+            /** Format: int32 */
+            closingSoonDays?: number;
+            closingSoonOnly?: boolean;
+            items?: components["schemas"]["PartyFavoriteItemDto"][];
+            /** Format: int32 */
+            remainingSeatTotal?: number;
+            /** Format: int32 */
+            totalFavoriteCount?: number;
         };
         PasswordResetConfirmDto: {
             confirmPassword: string;
@@ -14875,6 +14937,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["MatePartyResponse"];
+                };
+            };
+        };
+    };
+    getFavoriteSummary: {
+        parameters: {
+            query?: {
+                closingSoonOnly?: boolean;
+                closingSoonDays?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePartyFavoriteSummaryDto"];
                 };
             };
         };
