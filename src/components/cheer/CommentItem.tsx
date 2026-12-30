@@ -76,7 +76,7 @@ function CommentItemComponent({
         : 'pl-10 pt-4'
         }`}
     >
-      <div className="flex gap-4">
+      <div className="flex flex-wrap gap-4">
         <div className="flex flex-col items-center gap-2">
           {isReply ? <CommentCornerDownRightIcon className="h-4 w-4 text-gray-300 dark:text-white" /> : null}
           <div
@@ -97,7 +97,7 @@ function CommentItemComponent({
                             />
           </div>
         </div>
-        <div className="min-w-0 flex-1">
+        <div className={`min-w-0 flex-1 ${isReply ? 'basis-20' : 'basis-40'}`}>
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 max-w-full">
               <p
@@ -116,7 +116,7 @@ function CommentItemComponent({
               <button
               type="button"
                 onClick={() => onDelete?.(comment.id)}
-                className="flex h-11 w-11 items-center justify-center text-gray-400 hover:text-red-500 transition-colors p-1 sm:h-8 sm:w-8"
+                className="flex h-11 w-11 shrink-0 items-center justify-center text-gray-400 hover:text-red-500 transition-colors p-1 sm:h-8 sm:w-8"
                 title="삭제"
               >
                 <CommentTrashIcon className="h-4 w-4" />

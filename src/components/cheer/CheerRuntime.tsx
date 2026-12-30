@@ -245,6 +245,8 @@ export default function CheerRuntime({
     ));
     const hasFetchedProfile = useRef(false);
     const pendingFeedTabTransitionRef = useRef<(() => void) | null>(null);
+    const urlFeedTabRef = useRef<CheerTabKey>(contentFeedTab);
+    const requestedFeedTabRef = useRef<CheerTabKey | null>(null);
     const committedUrlSearchQueryRef = useRef(normalizeCheerSearchQuery(searchParams.get('q') || ''));
     const hasFavoriteTeam = Boolean(effectiveAuthUserFavoriteTeam && effectiveAuthUserFavoriteTeam !== '없음');
     const userDisplayName = effectiveAuthUserName || effectiveAuthUserEmail || '나';
@@ -273,8 +275,15 @@ export default function CheerRuntime({
     useEffect(() => {
         const nextTab = resolveCheerTabFromParam(searchParams.get('tab'));
 
-        pendingFeedTabTransitionRef.current?.();
-        pendingFeedTabTransitionRef.current = null;
+        if (nextTab === urlFeedTabRef.current) return;
+        urlFeedTabRef.current = nextTab;
+
+        // 탭을 눌러 바뀐 주소라면, 그 사이 새로 누른 탭의 전환을 취소하지 않는다.
+        if (nextTab !== requestedFeedTabRef.current) {
+            pendingFeedTabTransitionRef.current?.();
+            pendingFeedTabTransitionRef.current = null;
+        }
+        requestedFeedTabRef.current = null;
         setContentFeedTab((currentTab) => (currentTab === nextTab ? currentTab : nextTab));
     }, [feedTabs, searchParams]);
 
@@ -293,6 +302,8 @@ export default function CheerRuntime({
 
     useEffect(() => {
         const committedQuery = debouncedSearchQuery.length >= 2 ? debouncedSearchQuery : '';
+        // 바뀐 것이 없는데 이동하면, 그 사이 누른 탭의 주소를 이전 주소로 덮어쓴다.
+        if (searchParams.get('q') === (committedQuery || null)) return;
         setSearchParams((currentParams) => {
             const nextSearchParams = new URLSearchParams(currentParams);
             if (committedQuery) {
@@ -305,7 +316,7 @@ export default function CheerRuntime({
             committedUrlSearchQueryRef.current = committedQuery;
             return nextSearchParams;
         }, { replace: true });
-    }, [debouncedSearchQuery, setSearchParams]);
+    }, [debouncedSearchQuery, searchParams, setSearchParams]);
 
     useEffect(() => {
         if (visualQaStateOverride) return;
@@ -369,6 +380,7 @@ export default function CheerRuntime({
         pendingFeedTabTransitionRef.current?.();
         pendingFeedTabTransitionRef.current = scheduleAfterNextPaint(() => {
             pendingFeedTabTransitionRef.current = null;
+            requestedFeedTabRef.current = nextTab;
             startTransition(() => {
                 setContentFeedTab(nextTab);
                 setSearchParams((currentParams) => {
