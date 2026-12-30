@@ -1,6 +1,10 @@
 /// <reference types="cypress" />
 
+import { withoutServiceWorker } from '../support/requestIsolation';
+
 describe('Cheer 커뮤니티 결함 해결 검증', () => {
+    withoutServiceWorker();
+
     const authToken =
         'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IlRlc3RVc2VyIiwiaWF0IjoxNTE2MjM5MDIyfQ.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c';
     const actualAvatarUrl = 'https://avatars.test/cheer-user.svg';
@@ -1338,6 +1342,23 @@ describe('Cheer 커뮤니티 결함 해결 검증', () => {
         cy.contains('button', '전체').click();
         cy.wait('@getAllPosts');
         cy.contains('전체 탭 글').should('be.visible');
+
+        // "인기"가 주소에 반영되는 바로 그 순간에 "팔로우"를 누른다. 나중에 누른 탭이 남아야 한다.
+        cy.window().then((win) => {
+            const replaceState = win.history.replaceState.bind(win.history);
+            const clickTab = (label: string) => Array.from(win.document.querySelectorAll('button'))
+                .find((button) => button.textContent?.trim() === label)!.click();
+            let clicked = false;
+            win.history.replaceState = (...args: Parameters<History['replaceState']>) => {
+                replaceState(...args);
+                if (clicked || !String(args[2]).includes('tab=popular')) return;
+                clicked = true;
+                clickTab('팔로우');
+            };
+            clickTab('인기');
+        });
+        cy.location('search').should('contain', 'tab=following');
+        cy.contains('팔로우 탭 글').should('be.visible');
     });
 
     it('7) 팔로우 탭 로그인 CTA가 현재 탭 redirect를 유지한다', () => {
@@ -1862,6 +1883,19 @@ describe('Cheer 커뮤니티 결함 해결 검증', () => {
             });
         });
 
+        // cy.wait는 응답을 보낸 시점에 풀리고, 앱은 그 뒤에 본문을 읽고 setTimeout(0)을 건다.
+        // 글자가 화면에 나올 때까지만 1ms씩 다시 틱한다.
+        const tickUntilText = (selector: string, text: string, remaining = 60): void => {
+            cy.tick(1);
+            cy.get(selector).then(($el) => {
+                if ($el.text().includes(text) || remaining === 0) return;
+                cy.document().then((doc) => new Cypress.Promise<void>((resolve) => {
+                    doc.defaultView!.requestAnimationFrame(() => resolve());
+                }));
+                tickUntilText(selector, text, remaining - 1);
+            });
+        };
+
         let postChangesCalls = 0;
         cy.intercept('GET', '**/api/cheer/posts/changes*', (req) => {
             postChangesCalls += 1;
@@ -1893,7 +1927,7 @@ describe('Cheer 커뮤니티 결함 해결 검증', () => {
         cy.wait('@getCheerPostsPage0');
         // 응답을 받은 뒤 React가 실제로 state를 커밋(리렌더링)하는 것도
         // setTimeout 기반 스케줄링에 걸려 있어 한 번 더 틱해야 반영된다.
-        cy.tick(0);
+        tickUntilText('body', '무한스크롤 피드 1');
         cy.contains('무한스크롤 피드 1').should('be.visible');
         // Second tick: React state has now committed (latestVisiblePostId set), fires poll with enabled=true.
         cy.tick(100);
@@ -1911,7 +1945,11 @@ describe('Cheer 커뮤니티 결함 해결 검증', () => {
 
         cy.tick(15000);
         cy.wait('@getPollingPostChanges');
-        cy.tick(0);
+        // cy.wait는 응답을 보낸 시점에 풀린다. 앱이 본문을 읽고 React Query가 다음
+        // setTimeout(0)을 거는 것은 그 뒤라서, 한 번만 틱하면 가끔 너무 일러 배너가
+        // 영영 안 뜬다. 배너가 나올 때까지만 짧게 다시 틱한다(실제 폴링 주기 15초보다
+        // 훨씬 짧아 추가 폴링은 일어나지 않는다).
+        tickUntilText('[data-testid="cheer-new-post-banner-slot"]', '새 글');
         cy.get('[data-testid="cheer-new-post-banner-slot"]').contains('새 글 3개 보기').should('exist');
         cy.get('[data-testid="cheer-feed-section"]').should(($section) => {
             expect($section[0].dataset.stableNode).to.eq('section');

@@ -221,7 +221,7 @@ export default function CommentModal({
                                     <div
                                         ref={emojiPopupRef}
                                         className={`absolute left-0 z-50 ${emojiPlacement.above ? 'bottom-full mb-2' : 'top-full mt-2'}`}
-                                        style={emojiPlacement.offsetX ? { left: emojiPlacement.offsetX } : undefined}
+                                        style={{ left: emojiPlacement.offsetX, maxWidth: emojiPlacement.maxWidth }}
                                     >
                                         <LazyEmojiPicker
                                             isDarkMode={isDarkMode}

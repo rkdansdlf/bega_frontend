@@ -205,8 +205,13 @@ export default function ChatBotSessionStateRuntime({
         </div>
       </div>
 
-      <div className="flex h-full flex-col gap-0 break-keep [overflow-wrap:break-word]">
-        <div className="border-b border-gray-200 px-4 py-3 dark:border-white/10">
+      {/* 저장 목록은 탭 줄까지 한 영역으로 스크롤한다. 큰 글자나 낮은 화면에서는 탭 줄이 패널을 거의 채워 목록 자리가 남지 않기 때문이다. */}
+      <div className={`flex flex-col gap-0 break-keep [overflow-wrap:break-word] ${activeTab === 'conversation' ? 'h-full' : 'min-h-0 flex-1 overflow-y-auto'}`}>
+        <div
+          className="sticky z-10 shrink-0 border-b border-gray-200 bg-white px-4 py-3 dark:border-white/10 dark:bg-black"
+          // 스크롤 영역이 22rem보다 높을 때만 위에 붙는다. 낮으면 top이 큰 음수가 되어 탭 줄도 함께 밀려 올라간다.
+          style={{ top: 'min(0px, calc((100% - 22rem) * 1000))' }}
+        >
           <div
             className="grid w-full grid-cols-[repeat(auto-fit,minmax(min(100%,4.75rem),1fr))] rounded-2xl border border-gray-200 bg-gray-100 p-1 dark:border-white/10 dark:bg-white/5"
             role="tablist"
@@ -267,7 +272,7 @@ export default function ChatBotSessionStateRuntime({
         )}
 
         {hasOpenedHistoryTab ? (
-          <div className={activeTab === 'history' ? 'min-h-0 flex-1 p-4' : 'hidden'}>
+          <div className={activeTab === 'history' ? 'flex-1 p-[min(1rem,5vw)]' : 'hidden'}>
             <Suspense fallback={chatbotTabFallback}>
               <ChatBotHistoryTab
                 currentSessionId={currentSessionId}
@@ -288,7 +293,7 @@ export default function ChatBotSessionStateRuntime({
         ) : null}
 
         {hasOpenedFavoritesTab ? (
-          <div className={activeTab === 'favorites' ? 'min-h-0 flex-1 p-4' : 'hidden'}>
+          <div className={activeTab === 'favorites' ? 'flex-1 p-[min(1rem,5vw)]' : 'hidden'}>
             <Suspense fallback={chatbotTabFallback}>
               <ChatBotFavoritesTab
                 refreshKey={favoritesVersion}

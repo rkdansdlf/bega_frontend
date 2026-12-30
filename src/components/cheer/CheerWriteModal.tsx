@@ -305,7 +305,7 @@ export function CheerWriteModalContent({
     const isExternalShareMode = !isLinkedComposer && shareMode.startsWith('EXTERNAL_');
 
     const modalBody = (
-                    <div data-testid="cheer-write-modal-content" className="flex gap-3 sm:gap-4">
+                    <div data-testid="cheer-write-modal-content" className="flex flex-wrap gap-3 break-keep [overflow-wrap:break-word] sm:gap-4">
                         {userProfileImageUrl ? (
                             <ProfileAvatar
                                 src={resolveProfileImage(userProfileImageUrl) || undefined}
@@ -332,7 +332,7 @@ export function CheerWriteModalContent({
                                 ringVariant="cheerFeed"
                             />
                         )}
-                        <div className="flex-1 min-w-0 flex flex-col gap-2 sm:gap-3">
+                        <div className="flex min-w-0 flex-1 basis-40 flex-col gap-2 sm:gap-3">
                             {isLinkedComposer && linkedContent && linkedPostType ? (
                                 <div className="space-y-2" data-testid="cheer-linked-preview">
                                     <span className="inline-flex rounded-full bg-[var(--cheer-chip-bg)] px-2.5 py-1 text-caption font-bold text-slate-700 dark:text-white">
@@ -351,7 +351,7 @@ export function CheerWriteModalContent({
                                     data-testid="cheer-write-share-mode"
                                     value={shareMode}
                                     onChange={(e) => setShareMode(e.target.value as ShareMode)}
-                                    className="w-full rounded-md border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-3 py-2 text-body text-slate-900 dark:text-white"
+                                    className="min-h-11 w-full rounded-md border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-[min(0.75rem,3vw)] py-2 text-body text-slate-900 dark:text-white"
                                 >
                                     <option value="INTERNAL_REPOST">내부 공유</option>
                                     <option value="INTERNAL_QUOTE">내부 인용</option>
@@ -372,7 +372,7 @@ export function CheerWriteModalContent({
                                             id="cheer-write-source-url"
                                             value={sourceUrl}
                                             onChange={(e) => setSourceUrl(e.target.value)}
-                                            className="w-full rounded-md border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-3 py-2 text-body text-slate-900 dark:text-white"
+                                            className="min-h-11 w-full rounded-md border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-[min(0.75rem,3vw)] py-2 text-body text-slate-900 dark:text-white"
                                         />
                                     </div>
                                     <div>
@@ -383,7 +383,7 @@ export function CheerWriteModalContent({
                                             id="cheer-write-source-title"
                                             value={sourceTitle}
                                             onChange={(e) => setSourceTitle(e.target.value)}
-                                            className="w-full rounded-md border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-3 py-2 text-body text-slate-900 dark:text-white"
+                                            className="min-h-11 w-full rounded-md border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-[min(0.75rem,3vw)] py-2 text-body text-slate-900 dark:text-white"
                                         />
                                     </div>
                                     <div>
@@ -394,7 +394,7 @@ export function CheerWriteModalContent({
                                             id="cheer-write-source-author"
                                             value={sourceAuthor}
                                             onChange={(e) => setSourceAuthor(e.target.value)}
-                                            className="w-full rounded-md border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-3 py-2 text-body text-slate-900 dark:text-white"
+                                            className="min-h-11 w-full rounded-md border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-[min(0.75rem,3vw)] py-2 text-body text-slate-900 dark:text-white"
                                         />
                                     </div>
                                     <div>
@@ -405,7 +405,7 @@ export function CheerWriteModalContent({
                                             id="cheer-write-source-license"
                                             value={sourceLicense}
                                             onChange={(e) => setSourceLicense(e.target.value)}
-                                            className="w-full rounded-md border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-3 py-2 text-body text-slate-900 dark:text-white"
+                                            className="min-h-11 w-full rounded-md border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-[min(0.75rem,3vw)] py-2 text-body text-slate-900 dark:text-white"
                                         />
                                     </div>
                                     <div>
@@ -416,7 +416,7 @@ export function CheerWriteModalContent({
                                             id="cheer-write-source-license-url"
                                             value={sourceLicenseUrl}
                                             onChange={(e) => setSourceLicenseUrl(e.target.value)}
-                                            className="w-full rounded-md border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-3 py-2 text-body text-slate-900 dark:text-white"
+                                            className="min-h-11 w-full rounded-md border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-[min(0.75rem,3vw)] py-2 text-body text-slate-900 dark:text-white"
                                         />
                                     </div>
                                     <div>
@@ -427,7 +427,7 @@ export function CheerWriteModalContent({
                                             id="cheer-write-source-changed-note"
                                             value={sourceChangedNote}
                                             onChange={(e) => setSourceChangedNote(e.target.value)}
-                                            className="w-full rounded-md border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-3 py-2 text-body text-slate-900 dark:text-white"
+                                            className="min-h-11 w-full rounded-md border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-[min(0.75rem,3vw)] py-2 text-body text-slate-900 dark:text-white"
                                         />
                                     </div>
                                     <div>
@@ -438,7 +438,7 @@ export function CheerWriteModalContent({
                                             id="cheer-write-source-snapshot-type"
                                             value={sourceSnapshotType}
                                             onChange={(e) => setSourceSnapshotType(e.target.value)}
-                                            className="w-full rounded-md border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-3 py-2 text-body text-slate-900 dark:text-white"
+                                            className="min-h-11 w-full rounded-md border border-[var(--cheer-line-10)] bg-[var(--cheer-chip-bg)] px-[min(0.75rem,3vw)] py-2 text-body text-slate-900 dark:text-white"
                                         />
                                     </div>
                                 </div>
@@ -467,16 +467,20 @@ export function CheerWriteModalContent({
                             )}
 
                             {previews.length > 0 && (
-                                <div className="mt-4 grid grid-cols-3 gap-2">
+                                <div className="mt-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,6rem),1fr))] gap-2 sm:grid-cols-3">
                                     {previews.map((preview, index) => (
                                         <div key={preview.url} className="relative aspect-square overflow-hidden rounded-xl border border-[var(--cheer-line-10)]">
                                             <img src={preview.url} alt="preview" className="h-full w-full object-cover" />
                                             <button
                                                 type="button"
                                                 onClick={() => handleRemoveFile(index)}
-                                                className="absolute top-1 right-1 bg-black/60 text-white rounded-full p-1 hover:bg-black/80 transition-colors"
+                                                aria-label={`첨부 이미지 ${index + 1} 제거`}
+                                                className="group absolute right-0 top-0 flex h-11 w-11 items-center justify-center text-white"
                                             >
-                                                <XIcon className="w-3 h-3" />
+                                                {/* 누르는 영역은 44px, 보이는 원은 작게 둔다. */}
+                                                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-black/60 transition-colors group-hover:bg-black/80">
+                                                    <XIcon className="h-3 w-3" />
+                                                </span>
                                             </button>
                                         </div>
                                     ))}
@@ -509,7 +513,7 @@ export function CheerWriteModalContent({
                                             <div
                                                 ref={emojiPopupRef}
                                                 className={`absolute left-0 z-50 ${emojiPlacement.above ? 'bottom-full mb-2' : 'top-full mt-2'}`}
-                                                style={emojiPlacement.offsetX ? { left: emojiPlacement.offsetX } : undefined}
+                                                style={{ left: emojiPlacement.offsetX, maxWidth: emojiPlacement.maxWidth }}
                                             >
                                                 {/* Left-aligned: right-aligned at sm+ it grew past the dialog's left edge (docs §12-18). */}
                                                 <LazyEmojiPicker
@@ -531,6 +535,7 @@ export function CheerWriteModalContent({
                                 </div>
                                 <Button
                                     data-testid="cheer-write-submit"
+                                    size="touch"
                                     onClick={handleSubmit}
                                     disabled={!content.trim() || !contentWithinLimits || isSubmitting}
                                     // 주의: cn()은 마진(ml-*)을 padding 계열로 오분류해, ml-auto가 px-6보다 앞에 있으면 지워 버린다. 순서를 바꾸지 말 것.
