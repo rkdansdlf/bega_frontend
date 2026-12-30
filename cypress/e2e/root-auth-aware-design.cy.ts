@@ -65,6 +65,11 @@ describe('Authenticated root entry responsive route', () => {
         body: { success: true, data: toAuthApiUser(viewer) },
       });
 
+      cy.intercept('GET', `${origin}/api/dm/unread-summary`, {
+        statusCode: 200,
+        body: { success: true, data: { unreadRoomCount: 0 } },
+      }).as('dmUnreadSummary');
+
       cy.viewport(scenario.width, scenario.height);
       cy.visit('/', {
         onBeforeLoad(win) {
@@ -102,6 +107,8 @@ describe('Authenticated root entry responsive route', () => {
         expect(outsideBox($navbar[0], 'a, button, span, img'), 'navbar contents').to.deep.equal([]);
       });
 
+      // 채팅 알림 배지는 화면이 뜬 뒤에 늦게 부른다. 기다리지 않으면 느린 기기에서만 확인된다.
+      cy.wait('@dmUnreadSummary');
       cy.screenshot(`root-auth-aware-${scenario.id}`, { capture: 'viewport' });
       cy.then(() => {
         expect(writes, 'API mutations').to.deep.equal([]);
