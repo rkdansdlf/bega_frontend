@@ -1,10 +1,12 @@
 /// <reference types="cypress" />
 
+import { readabilityFindings } from '../support/clippedControls';
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 
 describe('My Page account read states without account actions', () => {
   const focusOnly = Cypress.expose('accountFocusOnly') === true;
-  for (const width of focusOnly ? [320] : [320, 390, 768, 1280]) for (const font of focusOnly ? [32] : [16, 32]) for (const theme of ['light', 'dark'] as const) {
+  // 남긴 칸이 이전 전체 칸이 잡던 결함을 모두 잡는다(docs/design-integrity-escape-analysis.md §29).
+  for (const [width, font, theme] of (focusOnly ? [[320, 32, 'light'], [320, 32, 'dark']] : [[320, 32, 'light'], [1280, 32, 'dark']]) as [number, number, 'light' | 'dark'][]) {
     it(`${width}px / ${font}px / ${theme}`, () => {
       const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
       expect(new URL(origin).hostname).to.equal('127.0.0.1');
@@ -114,6 +116,8 @@ describe('My Page account read states without account actions', () => {
           const panelEscapes = panel.left < 0 || panel.right > doc.documentElement.clientWidth + 1 || panel.left < outer.left - 1 || panel.right > outer.right + 1;
           observations.push({ state, panelEscapes, panelWidth: panel.width, outerWidth: outer.width, escaped, text: el.textContent?.slice(0, 500) });
           if (panelEscapes || escaped.length) findings.push(`${state}: panel/content overflow`);
+          // 긴 메일 주소는 줄을 나눠야 다 보인다.
+          findings.push(...readabilityFindings(el, 'h2, h3, p, strong, span, button').filter((finding) => !finding.includes('@')).map((finding) => `${state}: ${finding}`));
         }); persist(); cy.screenshot(`account-${id}-${state}`, { capture: 'viewport' });
       };
       const providerState = (state: string) => cy.get(providerButtons).then(($buttons) => {

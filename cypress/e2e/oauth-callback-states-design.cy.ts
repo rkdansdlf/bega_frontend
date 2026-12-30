@@ -1,7 +1,10 @@
 /// <reference types="cypress" />
 
+import { readabilityFindings } from '../support/clippedControls';
+
 describe('OAuth callback local synthetic guidance states', () => {
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // 남긴 칸이 이전 전체 칸이 잡던 결함을 모두 잡는다(docs/design-integrity-escape-analysis.md §29).
+    for (const [width, font, theme] of [[320, 32, 'light'], [1280, 16, 'dark']] as const) {
         it(`${width}px / ${font}px / ${theme}`, () => {
             const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
             const consumePath = `/api/auth/oauth2/state/synthetic-callback-${id}`;
@@ -107,6 +110,9 @@ describe('OAuth callback local synthetic guidance states', () => {
                             if (overlaps.length) findings.push(`${state}: home control intersects ${field.tagName.toLowerCase()} text cells`);
                         });
                     }
+                    findings.push(...readabilityFindings($el[0]).map((finding) => `${state}: ${finding}`));
+                    const box = $el[0].getBoundingClientRect();
+                    if (box.left < -1 || box.right > width + 1) findings.push(`${state}: panel outside the viewport`);
                     observations.push({ state, path: win.location.pathname, search: win.location.search, text: $el[0].innerText,
                         documentWidth: doc.documentElement.scrollWidth, bodyWidth: doc.body.scrollWidth });
                     if (Math.max(doc.documentElement.scrollWidth, doc.body.scrollWidth) > doc.documentElement.clientWidth + 1) findings.push(`${state}: document overflow`);

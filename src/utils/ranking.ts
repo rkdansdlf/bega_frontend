@@ -128,7 +128,11 @@ const loadKakaoSDK = async (): Promise<void> => {
     script.integrity = KAKAO_SDK_INTEGRITY;
     script.dataset.kakaoSdk = 'true';
     script.onload = () => resolve();
-    script.onerror = () => reject(new Error('Failed to load Kakao SDK'));
+    script.onerror = () => {
+      // 실패한 태그가 남으면 다음 시도가 다시 오지 않을 load 이벤트를 기다린다.
+      script.remove();
+      reject(new Error('Failed to load Kakao SDK'));
+    };
     document.head.appendChild(script);
   });
 
@@ -141,7 +145,7 @@ const loadKakaoSDK = async (): Promise<void> => {
 };
 
 /**
- * Kakao SDK 초기화
+ * Kakao SDK 초기화. SDK를 받지 못하면(광고 차단, 네트워크 오류) false를 돌려준다.
  */
 export const initializeKakaoSDK = async (appKey: string | undefined): Promise<boolean> => {
   if (!appKey) {
@@ -149,7 +153,11 @@ export const initializeKakaoSDK = async (appKey: string | undefined): Promise<bo
     return false;
   }
 
-  await loadKakaoSDK();
+  try {
+    await loadKakaoSDK();
+  } catch {
+    return false;
+  }
 
   if (window.Kakao && !window.Kakao.isInitialized()) {
     window.Kakao.init(appKey);

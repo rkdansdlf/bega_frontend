@@ -102,7 +102,8 @@ describe('Offseason Mode', () => {
         beforeEach(() => {
             cy.intercept('GET', '**/kbo/offseason/movements*', {
                 statusCode: 200,
-                body: mockMovements,
+                // 서버 순서가 이미 최신순이면 정렬이 빠져도 알 수 없으므로 거꾸로 준다.
+                body: [...mockMovements].reverse(),
             }).as('getMovements');
 
             cy.visit('/offseason/list');
@@ -124,11 +125,16 @@ describe('Offseason Mode', () => {
         });
 
         it('sorts by latest date by default', () => {
-            cy.contains(/최신순|날짜순/i).should('be.visible');
+            cy.get('[data-testid="offseason-sort-latest"]').should('be.visible').and('have.attr', 'aria-pressed', 'true');
+            cy.get('main').should(($main) => {
+                const text = $main[0].innerText;
+                expect(text.indexOf('이정후'), '12월 1일 이적').to.be.at.least(0).and.be.below(text.indexOf('김광현'));
+            });
         });
 
         it('shows contract amounts', () => {
-            cy.contains(/200|억/i).should('be.visible');
+            cy.contains('200억').should('be.visible');
+            cy.contains('50억').should('be.visible');
         });
 
         it('shows a sanitized error state when movements fetch fails', () => {

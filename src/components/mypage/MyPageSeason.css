@@ -1047,6 +1047,7 @@ button.mypage-season-cell:focus-visible {
 }
 
 .mypage-season-heat-sub {
+  word-break: keep-all;
   color: var(--mp-fg-muted);
   font-size: 12px;
 }

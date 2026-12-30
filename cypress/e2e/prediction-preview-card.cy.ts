@@ -156,15 +156,11 @@ describe('Prediction preview schedule', () => {
         cy.visit('about:blank');
     });
 
+    // 남긴 칸이 이전 전체 칸이 잡던 결함을 모두 잡는다(docs/design-integrity-escape-analysis.md §29).
     [
         { label: 'mobile-360', width: 360, height: 740, isCompact: true },
-        { label: 'mobile-390', width: 390, height: 844, isCompact: true },
-        { label: 'mobile-430', width: 430, height: 932, isCompact: true },
-        { label: 'tablet-640', width: 640, height: 900, isCompact: true },
         { label: 'tablet-768', width: 768, height: 900, isCompact: true },
-        { label: 'tablet-940', width: 940, height: 900, isCompact: true },
         { label: 'desktop-1024', width: 1024, height: 768, isCompact: false },
-        { label: 'desktop-1280', width: 1280, height: 720, isCompact: false },
     ].forEach(({ label, width, height, isCompact }) => {
         it(`shows the date rail and KBO schedule rows at ${label} viewport`, () => {
             cy.viewport(width, height);

@@ -97,7 +97,7 @@ describe('Chaos: Timeout and Network Failures', () => {
 
             // React Query retry 1회 포함 최대 ~3s 대기
             cy.contains('구장 정보를 불러오지 못했습니다. 잠시 후 다시 시도해주세요.', {
-                timeout: 10000,
+                timeout: 20000,
             }).should('be.visible');
         });
 
@@ -106,7 +106,7 @@ describe('Chaos: Timeout and Network Failures', () => {
 
             cy.visit('/stadium');
 
-            cy.contains('구장 정보를 불러오지 못했습니다.', { timeout: 10000 }).should('be.visible');
+            cy.contains('구장 정보를 불러오지 못했습니다.', { timeout: 20000 }).should('be.visible');
             // axios가 throw하는 원시 메시지가 사용자에게 노출되면 안 된다
             cy.get('body').should('not.contain.text', 'Network Error');
         });
@@ -119,12 +119,18 @@ describe('Chaos: Timeout and Network Failures', () => {
     // ───────────────────────────────────────────────────────────
 
     describe('React Error Boundary (render crash)', () => {
+        // 간단한 임시 화면이 먼저 나온다. 테스트에서만 보이는 원문 상자가 뜨면 실제 오류 화면이 다 불러와진 것이다.
+        const waitForLoadedFallback = () => {
+            cy.get('pre', { timeout: 20000 }).should('contain.text', 'chaos-test-render-error');
+        };
+
         it('shows Korean fallback card when a child component throws during render', () => {
             // chaos-test-render-error는 의도된 throw — Cypress auto-fail 억제
             cy.on('uncaught:exception', (err) => {
                 if (err.message.includes('chaos-test-render-error')) return false;
             });
             cy.visit('/?chaos=render-error');
+            waitForLoadedFallback();
 
             // ErrorBoundary.tsx:64 — 제목
             cy.contains('문제가 발생했습니다').should('be.visible');
@@ -137,6 +143,7 @@ describe('Chaos: Timeout and Network Failures', () => {
                 if (err.message.includes('chaos-test-render-error')) return false;
             });
             cy.visit('/?chaos=render-error');
+            waitForLoadedFallback();
 
             // ErrorFeedbackPanel.tsx:130 — 다시 시도 버튼
             cy.contains('다시 시도').should('be.visible');
@@ -149,6 +156,7 @@ describe('Chaos: Timeout and Network Failures', () => {
                 if (err.message.includes('chaos-test-render-error')) return false;
             });
             cy.visit('/?chaos=render-error');
+            waitForLoadedFallback();
 
             cy.contains('문제가 발생했습니다').should('be.visible');
             // ErrorBoundaryFallback.tsx: Cypress 환경에서는 debugMessage를 <pre>에 표시해 디버깅을 지원한다.

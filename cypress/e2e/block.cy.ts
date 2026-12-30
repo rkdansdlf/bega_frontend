@@ -198,6 +198,8 @@ describe('Block / Unblock Feature', () => {
         cy.wait('@getMe');
         cy.wait('@getBlockedUsers');
 
+        // 늦게 붙는 푸터가 누르는 순간 배치를 흔들면 누르기가 무시된다.
+        cy.get('footer', { timeout: 20000 }).should('exist');
         cy.contains(/차단 해제/).click();
         cy.wait('@unblockUser');
     });

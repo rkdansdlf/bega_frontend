@@ -6,6 +6,8 @@ const selectedTeamIds = ['samsung', 'lg', 'doosan'] as const;
 
 const installRankingPredictionMocks = () => {
     cy.mockAPI({ skipRankings: true });
+    // 카카오 공유 SDK를 받지 못해도(광고 차단, 외부 장애) 순위 이동은 그대로 동작해야 한다.
+    cy.intercept('GET', 'https://t1.kakaocdn.net/**', { forceNetworkError: true });
 
     // RankingPrediction.tsx는 시즌+저장된 예측을 이 단일 엔드포인트로 조회한다
     // (api/ranking.ts의 fetchRankingPredictionInit) — 예전의 개별
