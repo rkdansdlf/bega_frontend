@@ -16,3 +16,16 @@ test('initial focus honors a valid preferred control while preserving default an
     assert.equal(selectInitialFocus(container, focusable, 'container', close), container);
     assert.equal(selectInitialFocus(container, [], 'first', outsideOrDisabled), container);
 });
+
+test('initial focus keeps an autofocused control inside the dialog unless another one is preferred', () => {
+    const container = {} as HTMLElement;
+    const close = {} as HTMLElement;
+    const editor = {} as HTMLElement;
+    const outside = {} as HTMLElement;
+    const focusable = [close, editor];
+
+    assert.equal(selectInitialFocus(container, focusable, 'first', null, editor), editor);
+    assert.equal(selectInitialFocus(container, focusable, 'first', close, editor), close);
+    assert.equal(selectInitialFocus(container, focusable, 'first', null, outside), close);
+    assert.equal(selectInitialFocus(container, focusable, 'container', null, editor), container);
+});

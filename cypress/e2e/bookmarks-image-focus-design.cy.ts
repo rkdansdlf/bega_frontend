@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { readabilityFindings } from '../support/clippedControls';
 
 // Complements, not repeats, the existing loading/error/empty/populated matrix.
 describe('Bookmarks image and closed-swipe keyboard evidence', () => {
@@ -54,6 +55,10 @@ describe('Bookmarks image and closed-swipe keyboard evidence', () => {
                     expect(doc.defaultView!.getComputedStyle(doc.documentElement).fontSize).to.equal(`${font}px`);
                     expect(doc.documentElement.classList.contains('dark')).to.equal(theme === 'dark');
                     observations.push({ state, documentWidth: doc.documentElement.scrollWidth, bodyWidth: doc.body.scrollWidth });
+                    if (Math.max(doc.documentElement.scrollWidth, doc.body.scrollWidth) > doc.documentElement.clientWidth + 1) findings.push(`${state}: document overflow`);
+                    // 스와이프로 밀린 카드는 일부러 상자 밖으로 나가므로 닫힌 상태에서만 읽기 검사를 한다.
+                    if (state !== 'closed-swipe-focus') findings.push(...readabilityFindings(doc.querySelector<HTMLElement>(root)!)
+                        .filter((item) => !item.includes('synthetic-')).map((item) => `${state}: ${item}`));
                 });
                 cy.screenshot(`bookmarks-${id}-${state}`, { capture: 'viewport' }); cy.then(persist);
             };

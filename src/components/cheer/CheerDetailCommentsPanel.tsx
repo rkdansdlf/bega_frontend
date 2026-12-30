@@ -411,7 +411,7 @@ export default function CheerDetailCommentsPanel({
     <div
       id="cheer-comments-section"
       data-testid="cheer-detail-comments-panel"
-      className="mt-4 border-t border-[var(--cheer-line-10)] pt-4"
+      className="mt-4 break-keep border-t border-[var(--cheer-line-10)] pt-4 [overflow-wrap:break-word]"
     >
       <div className="mb-2">
         <div>
@@ -426,7 +426,7 @@ export default function CheerDetailCommentsPanel({
           className="mb-2 rounded-18 border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] p-2.5 shadow-sm sm:p-3"
           style={primaryBorderStyle}
         >
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <ProfileAvatar
               src={authUserProfileImageUrl ? resolveProfileImage(authUserProfileImageUrl) : undefined}
               alt={authUserDisplayName}
@@ -436,7 +436,7 @@ export default function CheerDetailCommentsPanel({
               showRing
               ringVariant="cheerFeed"
             />
-            <div className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1 basis-40">
                 <Textarea
                   value={commentText}
                   onChange={(event) => setCommentText(event.target.value)}
@@ -454,7 +454,7 @@ export default function CheerDetailCommentsPanel({
                   disabled={!commentText.trim() || sendingComment}
                   aria-label="댓글 등록"
                   data-testid="cheer-comments-submit"
-                  className="h-auto min-h-11 rounded-full px-3 text-body font-bold text-white sm:min-h-7 sm:text-body"
+                  className="h-auto min-h-11 rounded-full px-3 text-body font-bold text-white sm:min-h-11 sm:text-body"
                   style={{ backgroundColor: detailAccent }}
                 >
                   등록
@@ -477,7 +477,7 @@ export default function CheerDetailCommentsPanel({
           <Button
             onClick={onRedirectToLogin}
             data-testid="cheer-comments-login"
-            className="mt-2.5 h-auto min-h-11 rounded-full px-3 text-body font-bold text-white sm:min-h-7"
+            className="mt-2.5 h-auto min-h-11 rounded-full px-3 text-body font-bold text-white sm:min-h-11"
             style={{ backgroundColor: detailAccent }}
           >
             로그인하고 참여하기
@@ -490,6 +490,7 @@ export default function CheerDetailCommentsPanel({
             <p className="font-bold">{commentsError}</p>
           <Button
             variant="outline"
+            size="touch"
             className="mt-3 rounded-full font-bold"
             onClick={() => {
               if (visualQaStateOverride) {
@@ -610,7 +611,7 @@ export default function CheerDetailCommentsPanel({
           {hasNextPage ? (
             <Button
               variant="outline"
-              className="mt-3 h-auto min-h-11 w-full rounded-full text-body font-bold sm:min-h-8"
+              className="mt-3 h-auto min-h-11 w-full rounded-full text-body font-bold sm:min-h-11"
               onClick={() => {
                 void handleLoadMoreComments();
               }}

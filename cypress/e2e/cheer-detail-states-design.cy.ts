@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { readabilityFindings } from '../support/clippedControls';
 
 describe('Cheer detail synthetic state design baseline', () => {
     for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
@@ -92,6 +93,7 @@ describe('Cheer detail synthetic state design baseline', () => {
                     expect(doc.defaultView!.getComputedStyle(doc.documentElement).fontSize).to.equal(`${font}px`);
                     expect(doc.documentElement.classList.contains('dark')).to.equal(theme === 'dark');
                     observations.push({ state, text: el.innerText.replace(/\s+/g, ' ').trim() });
+                    if (!state.startsWith('lightbox')) findings.push(...readabilityFindings(el).filter((item) => !item.includes('SYNTHETIC_') && !item.includes('synthetic-')).map((item) => `${state}: ${item}`));
                     if (Math.max(doc.body.scrollWidth, doc.documentElement.scrollWidth) > doc.documentElement.clientWidth + 1) findings.push(`${state}: document overflow`);
                 });
                 cy.screenshot(`cheer-detail-${id}-${state}`, { capture: 'viewport' }); cy.then(persist);

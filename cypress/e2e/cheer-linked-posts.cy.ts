@@ -191,6 +191,10 @@ const installAuthenticatedBootstrap = () => {
     statusCode: 200,
     body: [],
   });
+  cy.intercept({ method: 'GET', pathname: '/api/dm/unread-summary' }, {
+    statusCode: 200,
+    body: { success: true, data: { unreadRoomCount: 0 } },
+  });
   cy.intercept({ method: 'GET', pathname: '/api/kbo/schedule' }, {
     statusCode: 200,
     body: [],
@@ -242,6 +246,10 @@ const installNetworkIsolation = () => {
 };
 
 const installCheerShell = () => {
+  cy.intercept({ method: 'GET', pathname: '/api/cheer/battle/recap' }, {
+    statusCode: 200,
+    body: { date: '2026-07-14', totalVotesAcrossGames: 0, games: [] },
+  });
   cy.intercept({ method: 'GET', pathname: '/api/cheer/posts/hot' }, {
     statusCode: 200,
     body: emptyPage,
@@ -299,6 +307,28 @@ const installMate = (party: ReturnType<typeof buildParty>) => {
   cy.intercept({ method: 'GET', pathname: `/api/applications/party/${party.id}` }, {
     statusCode: 200,
     body: [],
+  });
+  for (const status of ['pending', 'approved']) {
+    cy.intercept({ method: 'GET', pathname: `/api/applications/party/${party.id}/${status}` }, {
+      statusCode: 200,
+      body: { ...emptyPage, size: 1 },
+    });
+  }
+  cy.intercept({ method: 'GET', pathname: `/api/reviews/host/${party.hostHandle.replace(/^@/, '')}/trust-summary` }, {
+    statusCode: 200,
+    body: {
+      success: true,
+      data: {
+        hostHandle: party.hostHandle,
+        hostName: party.hostName,
+        completedHostPartyCount: 0,
+        totalReviewCount: party.hostReviewCount,
+        averageRating: party.hostAverageRating,
+        positiveReviewRate: 100,
+        trustBadge: party.hostBadge,
+        recentHighlights: [],
+      },
+    },
   });
   cy.intercept({ method: 'GET', pathname: `/api/applications/party/${party.id}/mine` }, {
     statusCode: 404,

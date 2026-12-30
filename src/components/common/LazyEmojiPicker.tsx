@@ -215,7 +215,7 @@ export default function LazyEmojiPicker({
       style={{
         width: normalizedWidth,
         height: normalizedHeight,
-        maxWidth: 'calc(100vw - 2rem)',
+        maxWidth: 'min(100%, calc(100vw - 2rem))',
         maxHeight: 'calc(100dvh - 2rem)',
       }}
     >

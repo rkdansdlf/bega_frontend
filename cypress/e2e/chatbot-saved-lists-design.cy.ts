@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { readabilityFindings } from '../support/clippedControls';
 import type { ChatFavoriteItem, ChatSessionSummary } from '../../src/types/chatbot';
 
 describe('Saved chatbot lists from My Page without conversation mutations', () => {
@@ -85,27 +86,37 @@ describe('Saved chatbot lists from My Page without conversation mutations', () =
           if (!visible || r.height <= 0 || clipped.length || pr.left < -1 || pr.right > width + 1) findings.push(`${state}: panel content collapsed/clipped`);
         }); persist(); cy.screenshot(`saved-chat-${id}-${state}`, { capture: 'viewport' });
       };
-      const open = (tab: 'history' | 'favorites') => cy.get(`[data-testid="chatbot-tab-${tab}"]`).click({ scrollBehavior: false });
-      const checkError = (tab: 'history' | 'favorites', selector: string, emptyCopy: string) => cy.get(selector).then(($el) => {
-        const el = $el[0];
-        const errorIndicator = Array.from(el.querySelectorAll<HTMLElement>(`[role="alert"],[role="status"],[data-testid="chatbot-${tab}-error"]`))
-          .some((node) => Cypress.dom.isVisible(node) && /불러오지|실패|오류|다시 시도/.test(node.textContent ?? ''));
-        const falseEmpty = el.textContent?.includes(emptyCopy) === true;
-        observations.push({ state: `${tab}-error-distinction`, errorIndicator, falseEmpty });
-        if (!errorIndicator) findings.push(`${tab}503: no explicit failure indicator`);
-        if (falseEmpty) findings.push(`${tab}503: failure presented as healthy empty`);
-      });
+      const open = (tab: 'history' | 'favorites') => {
+        // 큰 글자에서는 탭 줄도 목록과 함께 밀려 올라가므로, 사용자처럼 다시 보이게 스크롤한 뒤 누른다.
+        cy.get(`[data-testid="chatbot-tab-${tab}"]`).then(($tab) => { $tab[0].scrollIntoView({ block: 'nearest', behavior: 'instant' }); });
+        cy.get(`[data-testid="chatbot-tab-${tab}"]`).click({ scrollBehavior: false });
+      };
+      const checkError = (tab: 'history' | 'favorites', selector: string, emptyCopy: string) => {
+        // 직전에 찍은 화면 때문에 패널의 등장 애니메이션이 다시 돌 수 있다. 투명한 동안에는 안내도 안 보인다고 나온다.
+        cy.get(panel).should('be.visible');
+        return cy.get(selector).then(($el) => {
+          const el = $el[0];
+          // 큰 글자에서는 안내가 화면 아래에 있을 수 있으니 사용자처럼 스크롤해서 본다.
+          el.querySelector('[role="alert"],[role="status"]')?.scrollIntoView({ block: 'center', behavior: 'instant' });
+          const errorIndicator = Array.from(el.querySelectorAll<HTMLElement>(`[role="alert"],[role="status"],[data-testid="chatbot-${tab}-error"]`))
+            .some((node) => Cypress.dom.isVisible(node) && /불러오지|실패|오류|다시 시도/.test(node.textContent ?? ''));
+          const falseEmpty = el.textContent?.includes(emptyCopy) === true;
+          observations.push({ state: `${tab}-error-distinction`, errorIndicator, falseEmpty });
+          if (!errorIndicator) findings.push(`${tab}503: no explicit failure indicator`);
+          if (falseEmpty) findings.push(`${tab}503: failure presented as healthy empty`);
+        });
+      };
       cy.viewport(width, width === 1280 ? 900 : 844); visit(); open('history');
       cy.wrap(null).should(() => expect(sessionReads).to.equal(1));
       cy.contains(history, '히스토리를 불러오는 중입니다.').should('exist'); sample(history, 'history-held');
       cy.then(() => releaseSessions()); cy.wait('@saved-sessions').its('response.statusCode').should('equal', 503); settle();
-      cy.get(history).should('not.contain.text', '히스토리를 불러오는 중입니다.'); sample(history, 'history503');
-      checkError('history', history, '아직 저장된 대화가 없습니다.');
+      cy.get(history).should('not.contain.text', '히스토리를 불러오는 중입니다.');
+      checkError('history', history, '아직 저장된 대화가 없습니다.'); sample(history, 'history503');
       open('favorites'); cy.wrap(null).should(() => expect(favoriteReads).to.equal(1));
       cy.contains(favorites, '즐겨찾기를 불러오는 중입니다.').should('exist'); sample(favorites, 'favorites-held');
       cy.then(() => releaseFavorites()); cy.wait('@saved-favorites').its('response.statusCode').should('equal', 503); settle();
-      cy.get(favorites).should('not.contain.text', '즐겨찾기를 불러오는 중입니다.'); sample(favorites, 'favorites503');
-      checkError('favorites', favorites, '즐겨찾기한 답변이 없습니다.');
+      cy.get(favorites).should('not.contain.text', '즐겨찾기를 불러오는 중입니다.');
+      checkError('favorites', favorites, '즐겨찾기한 답변이 없습니다.'); sample(favorites, 'favorites503');
       cy.then(() => { mode = 'empty'; }); visit(); open('history'); cy.wait('@saved-sessions');
       cy.contains(history, '아직 저장된 대화가 없습니다.').should('exist'); sample(history, 'history-empty');
       open('favorites'); cy.wait('@saved-favorites'); cy.contains(favorites, '즐겨찾기한 답변이 없습니다.').should('exist'); sample(favorites, 'favorites-empty');

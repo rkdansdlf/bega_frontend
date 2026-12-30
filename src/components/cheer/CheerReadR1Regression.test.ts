@@ -10,7 +10,7 @@ const readSource = (name: string) => readFileSync(
 test('cheer comments keep long authors and unbroken bodies inside the detail column', () => {
   const source = readSource('CommentItem.tsx');
 
-  assert.match(source, /className="min-w-0 flex-1"/);
+  assert.match(source, /className=\{`min-w-0 flex-1 /);
   assert.match(source, /className="min-w-0 max-w-full"/);
   assert.match(source, /className="max-w-full break-words font-bold[^"]*\[overflow-wrap:anywhere\]"/);
   assert.match(source, /className="mt-2 max-w-full whitespace-pre-wrap break-words[^"]*\[overflow-wrap:anywhere\]"/);

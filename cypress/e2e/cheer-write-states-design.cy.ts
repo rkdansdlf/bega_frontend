@@ -3,6 +3,7 @@
 const noScrollSelectOptions: Partial<Cypress.SelectOptions> & { scrollBehavior: false } = { scrollBehavior: false };
 
 import { seedCypressAuthState } from '../support/auth';
+import { readabilityFindings } from '../support/clippedControls';
 
 describe('Cheer write pre-publication synthetic design baseline', () => {
     for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
@@ -63,6 +64,10 @@ describe('Cheer write pre-publication synthetic design baseline', () => {
                     expect(doc.documentElement.classList.contains('dark')).to.equal(theme === 'dark');
                     const rect = el.getBoundingClientRect();
                     observations.push({ state, text: el.innerText.replace(/\s+/g, ' ').trim(), dialog: rect.toJSON() });
+                    findings.push(...readabilityFindings(el, undefined, 'div:has(> [data-testid^="lazy-emoji-picker-group-"])').map((item) => `${state}: ${item}`));
+                    const scrollers = Array.from(el.querySelectorAll<HTMLElement>('*')).filter((node) => node.scrollWidth > node.clientWidth + 1
+                        && ['auto', 'scroll'].includes(win.getComputedStyle(node).overflowX) && !node.closest('[data-testid^="lazy-emoji-picker"]') && node.tagName !== 'TEXTAREA');
+                    if (scrollers.length) findings.push(`${state}: dialog scrolls sideways`);
                     if (rect.left < -1 || rect.right > width + 1 || rect.top < -1 || rect.bottom > win.innerHeight + 1) findings.push(`${state}: dialog outside viewport`);
                     if (Math.max(doc.documentElement.scrollWidth, doc.body.scrollWidth) > doc.documentElement.clientWidth + 1) findings.push(`${state}: document overflow`);
                 });
@@ -77,6 +82,8 @@ describe('Cheer write pre-publication synthetic design baseline', () => {
             visit(); cy.get(modal, { timeout: 20000 }).should('exist'); cy.get(submit).should('be.disabled');
             cy.get(modal).then(($el) => {
                 const doc = $el[0].ownerDocument;
+                const openingTarget = doc.activeElement?.getAttribute('data-testid');
+                if (openingTarget !== 'cheer-write-content') findings.push(`opening focus is not on the editor: ${openingTarget}`);
                 observations.push({ state: 'opening-focus', contained: $el[0].contains(doc.activeElement), target: doc.activeElement?.getAttribute('data-testid') });
             });
             capture('empty'); measure('empty', `${modal} button, ${share}`);

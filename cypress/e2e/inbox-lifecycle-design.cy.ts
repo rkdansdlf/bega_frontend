@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { readabilityFindings } from '../support/clippedControls';
 
 describe('Inbox local-only request lifecycle and row presentation', () => {
     for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
@@ -67,6 +68,7 @@ describe('Inbox local-only request lifecycle and row presentation', () => {
                     expect(win.matchMedia('(min-width: 1024px)').matches).to.equal(width >= 1024);
                     observations.push({ state, path: win.location.pathname, text: doc.querySelector<HTMLElement>(root)?.innerText,
                         documentWidth: doc.documentElement.scrollWidth, bodyWidth: doc.body.scrollWidth });
+                    if (!state.startsWith('populated')) findings.push(...readabilityFindings(doc.querySelector<HTMLElement>(root)!).map((item) => `${state}: ${item}`));
                     if (Math.max(doc.documentElement.scrollWidth, doc.body.scrollWidth) > doc.documentElement.clientWidth + 1) findings.push(`${state}: document overflow`);
                 });
                 cy.screenshot(`inbox-${id}-${state}`, { capture: 'viewport' }); cy.then(persist);
@@ -109,8 +111,15 @@ describe('Inbox local-only request lifecycle and row presentation', () => {
                 observations.push({ state: 'error-presentation', errorAsEmpty, text });
                 if (errorAsEmpty) findings.push('query error presented as healthy empty');
             }); capture('query-error', () => cy.get(`${root} h1`));
-            cy.then(() => { phase = 'empty'; }); cy.reload(); cy.wait('@inbox-empty');
-            cy.get(root).should('contain.text', '아직 대화가 없습니다'); capture('healthy-empty-reload', () => cy.get(`${root} p`).last());
+            cy.get('[data-testid="dm-inbox-error"]').should('have.attr', 'role', 'alert');
+            capture('query-error-retry', () => cy.get('[data-testid="dm-inbox-retry"]'));
+            cy.get('[data-testid="dm-inbox-retry"]').then(($el) => {
+                const r = $el[0].getBoundingClientRect();
+                observations.push({ state: 'query-error-retry', width: r.width, height: r.height });
+                if (r.width < 43.99 || r.height < 43.99) findings.push('query-error retry below44px');
+            });
+            cy.then(() => { phase = 'empty'; }); cy.get('[data-testid="dm-inbox-retry"]').click({ scrollBehavior: false }); cy.wait('@inbox-empty');
+            cy.get(root).should('contain.text', '아직 대화가 없습니다'); capture('healthy-empty-retry', () => cy.get(`${root} p`).last());
             cy.get(`${root} p`).last().then(($el) => {
                 const el = $el[0], doc = el.ownerDocument, win = doc.defaultView!, range = doc.createRange(); range.selectNodeContents(el);
                 const lines = Array.from(range.getClientRects()).filter((r) => r.width > 0), last = lines.at(-1)!;

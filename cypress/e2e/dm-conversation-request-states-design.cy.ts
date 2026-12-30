@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { readabilityFindings } from '../support/clippedControls';
 
 // Bootstrap POST is intercepted locally; never send, delete or mark real messages read.
 describe('DM conversation request-state design', () => {
@@ -66,6 +67,7 @@ describe('DM conversation request-state design', () => {
           if (title) observations.push({ state, titleWidth: title.getBoundingClientRect().width,
             titleHeight: title.getBoundingClientRect().height, titleText: title.textContent });
           if (documentWidth > width + 1) findings.push(`${state}: document overflow ${documentWidth}/${width}`);
+          findings.push(...readabilityFindings(main).filter((item) => !item.includes('@synthetic_dm_peer')).map((item) => `${state}: ${item}`));
           if (clipped.length) findings.push(`${state}: horizontal content clipping`);
         });
         persist(); cy.screenshot(`dm-request-${id}-${state}`, { capture: 'viewport' });
