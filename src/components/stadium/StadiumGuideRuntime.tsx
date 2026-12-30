@@ -33,11 +33,11 @@ import './StadiumGuide.css';
 const AuthenticatedStadiumFavoriteToggle = lazy(() => import('./AuthenticatedStadiumFavoriteToggle'));
 const StadiumGuidePlacesRuntime = lazy(() => import('./StadiumGuidePlacesRuntime'));
 const StadiumMobileActions = lazy(() => import('./StadiumMobileActions'));
+const StadiumTodayContextCard = lazy(() => import('./StadiumTodayContextCard'));
 // 지도 SDK 를 못 쓸 때만 필요해서 첫 화면 청크에 싣지 않습니다.
 const StadiumMapFallback = lazy(() => import('./StadiumMapFallback'));
 const AdSlot = lazy(() => import('../ads/AdSlot'));
 const NotFound = lazy(() => import('../../pages/NotFound'));
-const StadiumTodayContextCard = lazy(() => import('./StadiumTodayContextCard'));
 
 export type StadiumGuideRuntimeVisualQaStateOverride = Partial<ReturnType<typeof useStadiumGuide>>;
 

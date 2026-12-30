@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-29T18:14:14.067Z",
+  "generatedAt": "2026-12-30T00:13:41.787Z",
   "ok": true,
-  "total": 1053,
-  "registered": 1053,
+  "total": 1056,
+  "registered": 1056,
   "pending": [],
   "duplicates": [],
   "missing": [],
   "stale": [],
   "errors": [],
-  "validCombinations": 94711
+  "validCombinations": 94727
 }

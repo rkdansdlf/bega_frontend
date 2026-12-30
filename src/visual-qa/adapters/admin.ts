@@ -2041,6 +2041,8 @@ const buildVisualQaAdminOffseasonDialogsProps = (
   };
 };
 
+const ADMIN_AI_MOBILE_SURFACE = 'block min-h-[844px] w-[320px] max-w-none overflow-visible rounded-none border-0 bg-slate-950 p-4 text-slate-100 shadow-none';
+
 export const adminStateAdapters: Record<string, ComponentStateAdapter> = {
   'admin.offseason-movement-dialogs': (context) => {
     const supportedData = new Set<VisualQaAdminOffseasonData>([
@@ -2808,6 +2810,58 @@ export const adminStateAdapters: Record<string, ComponentStateAdapter> = {
       theme: 'dark',
     };
   },
+  'admin.ai-feedback-quality-view': (context) => {
+    const question = requireStateValueFromMap(context, 'data', {
+      empty: '',
+      single: '오늘 선발 투수 누구야?',
+      'long-korean': '지난 주말 잠실 경기에서 선발 투수가 바뀐 이유와 이번 주 로테이션이 어떻게 달라지는지 순서대로 자세하게 설명해 줄 수 있어?',
+      'unbroken-token': `ADMIN-AI-FEEDBACK-${'UNBROKEN'.repeat(32)}`,
+    });
+    requireStateValueFromMap(context, 'interactions', { default: true, hover: true, 'focus-visible': true });
+    const phase = requireStateValueFromMap(context, 'system', {
+      loading: 'loading',
+      ready: 'ready',
+      'request-failed': 'error',
+    });
+    const theme = resolveDeclaredVariant<'dark'>(context, 'theme', { dark: 'dark' });
+    const count = question ? 1 : 0;
+
+    return {
+      props: {
+        summary: phase === 'ready'
+          ? {
+            window_days: 7,
+            total_count: count,
+            up_count: 0,
+            down_count: count,
+            satisfaction_rate: 0,
+            top_negative_questions: question
+              ? [{ question, down_count: 1, latest_reason: question }]
+              : [],
+            recent_negative_items: question
+              ? [{
+                feedback_id: 1,
+                question,
+                rating: 'DOWN',
+                reason: question,
+                corrected_fact: question,
+                source: null,
+                created_at: '2026-12-29T00:00:00+00:00',
+              }]
+              : [],
+          }
+          : null,
+        loading: phase === 'loading',
+        error: phase === 'error',
+        days: 7,
+        onDaysChange: () => undefined,
+        onRefresh: () => undefined,
+      },
+      captureSelector: '[data-testid="admin-ai-feedback-quality-panel"]',
+      surfaceClassName: ADMIN_AI_MOBILE_SURFACE,
+      theme,
+    };
+  },
   'admin.ai-operations-panel': (context) => {
     const copy = requireStateValueFromMap(context, 'data', {
       single: '관리자 AI 운영 패널',
@@ -2846,7 +2900,7 @@ export const adminStateAdapters: Record<string, ComponentStateAdapter> = {
         },
       },
       captureSelector: '[data-testid="admin-ai-operations-panel"]',
-      surfaceClassName: 'block min-h-[844px] w-[320px] max-w-none overflow-visible rounded-none border-0 bg-slate-950 p-4 text-slate-100 shadow-none',
+      surfaceClassName: ADMIN_AI_MOBILE_SURFACE,
       theme,
     };
   },
