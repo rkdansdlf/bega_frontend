@@ -1338,6 +1338,23 @@ describe('Cheer 커뮤니티 결함 해결 검증', () => {
         cy.contains('button', '전체').click();
         cy.wait('@getAllPosts');
         cy.contains('전체 탭 글').should('be.visible');
+
+        // "인기"가 주소에 반영되는 바로 그 순간에 "팔로우"를 누른다. 나중에 누른 탭이 남아야 한다.
+        cy.window().then((win) => {
+            const replaceState = win.history.replaceState.bind(win.history);
+            const clickTab = (label: string) => Array.from(win.document.querySelectorAll('button'))
+                .find((button) => button.textContent?.trim() === label)!.click();
+            let clicked = false;
+            win.history.replaceState = (...args: Parameters<History['replaceState']>) => {
+                replaceState(...args);
+                if (clicked || !String(args[2]).includes('tab=popular')) return;
+                clicked = true;
+                clickTab('팔로우');
+            };
+            clickTab('인기');
+        });
+        cy.location('search').should('contain', 'tab=following');
+        cy.contains('팔로우 탭 글').should('be.visible');
     });
 
     it('7) 팔로우 탭 로그인 CTA가 현재 탭 redirect를 유지한다', () => {
