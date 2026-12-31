@@ -410,7 +410,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
   return (
     <div
       data-testid="mate-apply"
-      className="relative min-h-dvh min-w-0 overflow-x-clip bg-gray-50 transition-colors duration-200 dark:bg-background"
+      className="relative min-h-dvh min-w-0 overflow-x-clip break-keep bg-gray-50 [overflow-wrap:break-word] transition-colors duration-200 dark:bg-background"
     >
       <img
         src={grassDecor}
@@ -423,7 +423,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
       />
 
       <div className="mate-apply-column min-w-0">
-        <div className="relative z-10 mx-auto max-w-3xl px-4 py-6 pb-8 sm:px-6 sm:py-8 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-3xl px-[min(1rem,5vw)] py-6 pb-8 sm:px-6 sm:py-8 lg:px-8">
           <Button
             data-testid="mate-apply-back"
             variant="ghost"
@@ -483,7 +483,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
             </Alert>
           )}
 
-          <Card className={`mb-6 p-5 sm:p-6 ${sectionCardClass}`}>
+          <Card className={`mb-6 p-[min(1.25rem,6.25vw)] sm:p-6 ${sectionCardClass}`}>
             <div className="flex flex-col gap-4 sm:gap-5 md:flex-row md:items-center md:justify-between">
               <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
                 <div className="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200/80 bg-gray-50/90 px-3 py-3 dark:border-border/70 dark:bg-secondary/70 sm:w-auto sm:gap-3 sm:px-4">
@@ -505,7 +505,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
                 </div>
               </div>
               <div className="w-full rounded-xl border border-border bg-muted/40 px-4 py-3 text-left sm:w-auto sm:min-w-[170px] sm:text-right">
-                <div className="flex items-center justify-between gap-4 sm:block">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 sm:block">
                   <p className={mateMetaLabelClass}>
                     {summaryAmountLabel}
                   </p>
@@ -538,9 +538,9 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
           </Card>
 
           {!isSelling && (
-            <Card className={`mb-6 p-5 sm:p-6 ${sectionCardClass}`}>
+            <Card className={`mb-6 p-[min(1.25rem,6.25vw)] sm:p-6 ${sectionCardClass}`}>
               <div className="flex items-center gap-2 mb-4">
-                <MateMessageSquareIcon className="w-5 h-5 text-primary" />
+                <MateMessageSquareIcon className="w-5 h-5 shrink-0 text-primary" />
                 <h3 className="font-bold text-primary">소개 메시지</h3>
               </div>
               <p className="mb-4 text-body text-gray-500 dark:text-white">
@@ -554,7 +554,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="예: 3루에서 조용히 보는 편이고, 경기 30분 전에 도착해요."
-                className="min-h-[120px] mb-2 border-gray-200 bg-white dark:border-border dark:bg-card/70"
+                className="mate-apply-dock-clearance min-h-[120px] mb-2 border-gray-200 bg-white dark:border-border dark:bg-card/70"
                 maxLength={200}
               />
               <p className="text-body text-gray-500 dark:text-white">
@@ -587,23 +587,23 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
             </Card>
           )}
 
-            <Card className={`mb-6 p-5 sm:p-6 ${sectionCardClass}`}>
+            <Card className={`mb-6 p-[min(1.25rem,6.25vw)] sm:p-6 ${sectionCardClass}`}>
             <div className="flex items-center gap-2 mb-4">
-              <MateWalletIcon className="w-5 h-5 text-primary" />
+              <MateWalletIcon className="w-5 h-5 shrink-0 text-primary" />
               <h3 className="font-bold text-primary">거래 기준 금액</h3>
             </div>
 
-            <div className={`${insetPanelClass} p-4 sm:p-5`}>
+            <div className={`${insetPanelClass} p-[min(1rem,5vw)] sm:p-5`}>
               {!isSelling && (
                 <div className="space-y-3">
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap justify-between gap-x-3">
                     <span className="text-gray-700 dark:text-white">티켓 가격</span>
                     <span className="min-w-0 break-all text-right text-gray-900 dark:text-white">
                       {ticketAmount.toLocaleString()}원
                     </span>
                   </div>
                   <SectionDivider />
-                  <div className="flex justify-between items-center">
+                  <div className="flex flex-wrap items-center justify-between gap-x-3">
                     <span className="font-bold text-gray-900 dark:text-white">
                       거래 기준 금액
                     </span>
@@ -615,7 +615,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
               )}
 
               {isSelling && (
-                <div className="flex justify-between items-center">
+                <div className="flex flex-wrap items-center justify-between gap-x-3">
                   <span className="font-semibold text-gray-700 dark:text-white">티켓 판매가</span>
                   <span className="min-w-0 break-all text-right text-lg font-bold text-primary">
                     {sellingPrice.toLocaleString()}원
@@ -625,30 +625,30 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
             </div>
 
             <div className="mt-4 grid gap-4 md:grid-cols-2">
-              <div className={`${insetPanelClass} p-4`}>
+              <div className={`${insetPanelClass} p-[min(1rem,5vw)]`}>
                 <div className="mb-3 flex items-center gap-2">
-                  <MateShieldIcon className="w-4 h-4 text-primary" />
+                  <MateShieldIcon className="w-4 h-4 shrink-0 text-primary" />
                   <h4 className="text-body font-bold text-gray-900 dark:text-white">정책 안내</h4>
                 </div>
                 <ul className="space-y-2 text-body text-gray-600 dark:text-white">
                   {policyHighlights.map((item) => (
                     <li key={item} className="flex gap-2">
-                      <span className="mt-1 h-1.5 w-1.5 rounded-full bg-primary" />
+                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className={`${insetPanelClass} p-4`}>
+              <div className={`${insetPanelClass} p-[min(1rem,5vw)]`}>
                 <div className="mb-3 flex items-center gap-2">
-                  <MateAlertTriangleIcon className="w-4 h-4 text-primary" />
+                  <MateAlertTriangleIcon className="w-4 h-4 shrink-0 text-primary" />
                   <h4 className="text-body font-bold text-gray-900 dark:text-white">다음 단계</h4>
                 </div>
                 <ul className="space-y-2 text-body text-gray-600 dark:text-white">
                   {nextSteps.map((item) => (
                     <li key={item} className="flex gap-2">
-                      <span className="mt-1 h-1.5 w-1.5 rounded-full bg-primary" />
+                      <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                       <span>{item}</span>
                     </li>
                   ))}
