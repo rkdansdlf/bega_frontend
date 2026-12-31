@@ -1,5 +1,8 @@
 /// <reference types="cypress" />
 
+import { lowContrastText, splitWords } from '../support/clippedControls';
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
+
 // Fictional prediction order/results. IDs are the checked-in prediction-store
 // identifiers, not externally obtained or claimed actual baseball results.
 const teamIds = ['samsung', 'lg', 'doosan', 'kt', 'ssg', 'kiwoom', 'hanwha', 'nc', 'lotte', 'kia'];
@@ -13,6 +16,8 @@ const settled = { ...prediction, settledAt: '2099-11-01T00:00:00Z', exactMatchCo
         currentRank: index < 5 ? index + 1 : index === 9 ? 6 : index + 2, lastSeasonRank: null })) };
 
 describe('Shared ranking synthetic loading/data/error large-text matrix', () => {
+    withoutServiceWorker();
+
     for (const width of [320, 390, 1280]) {
         for (const font of [16, 32]) {
             for (const theme of ['light', 'dark'] as const) {
@@ -28,7 +33,7 @@ describe('Shared ranking synthetic loading/data/error large-text matrix', () => 
                     let release!: () => void;
                     const gate = new Cypress.Promise<void>((resolve) => { release = resolve; });
                     let writes = 0;
-                    cy.intercept({ url: '**', middleware: true }, (req) => {
+                    cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
                         if (new URL(req.url).origin !== origin.origin) req.reply({ statusCode: 204, log: false });
                     });
                     cy.intercept('**/api/**', (req) => {
@@ -61,6 +66,8 @@ describe('Shared ranking synthetic loading/data/error large-text matrix', () => 
                             expect(win.getComputedStyle(doc.documentElement).fontSize).to.equal(`${font}px`);
                             expect(doc.documentElement.classList.contains('dark')).to.equal(theme === 'dark');
                             if (doc.documentElement.scrollWidth > width + 1) issues.push(`${state}: document overflow`);
+                            issues.push(...splitWords(root).map((word) => `${state}: word split across lines: ${word}`));
+                            issues.push(...lowContrastText(root).map((finding) => `${state}: ${finding}`));
                             const copy = Array.from(root.querySelectorAll<HTMLElement>('h1,h2,p,[role="alert"],[data-testid^="ranking-row-"] span,[data-testid^="ranking-result-row-"] span,[data-testid="ranking-result-score"]')).filter((el) => el.getClientRects().length && win.getComputedStyle(el).visibility !== 'hidden').map((el) => {
                                 const rect = el.getBoundingClientRect(), style = win.getComputedStyle(el);
                                 if (!rect.width && !rect.height) return null;
@@ -112,6 +119,10 @@ describe('Shared ranking synthetic loading/data/error large-text matrix', () => 
                         expect($row.text()).to.include(settled.teamDetails[index].teamName);
                     });
                     snapshot('settled');
+                    cy.get('[data-testid="ranking-accuracy-copy-button"]').then(($el) => {
+                        const { width: buttonWidth, height } = $el[0].getBoundingClientRect();
+                        if (buttonWidth < 43.99 || height < 43.99) issues.push(`settled: summary copy button is ${Math.round(buttonWidth)}x${Math.round(height)}`);
+                    });
                     cy.get('[data-testid="ranking-result-row-kiwoom"]').then(($el) => $el[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
                     cy.screenshot(`ranking-share-${id}-settled-row`, { capture: 'viewport' });
                     action('settled');

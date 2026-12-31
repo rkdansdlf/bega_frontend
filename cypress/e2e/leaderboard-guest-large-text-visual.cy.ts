@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
+
 // Fictional participants and scores for UI-only checks, not real user data.
 const entries = ['합성 참가자 가나다라마바사', '합성 참가자 나다라마바사', '합성 참가자 다라마바사'].map((userName, index) => ({
     rank: index + 1, handle: `synthetic-board-${index}`, userName, level: 3,
@@ -8,6 +10,8 @@ const entries = ['합성 참가자 가나다라마바사', '합성 참가자 나
 }));
 
 describe('Guest leaderboard synthetic responsive states', () => {
+    withoutServiceWorker();
+
     for (const width of [320, 390, 1280]) {
         for (const font of [16, 32]) {
             for (const theme of ['light', 'dark'] as const) {
@@ -21,7 +25,7 @@ describe('Guest leaderboard synthetic responsive states', () => {
                     let release!: () => void;
                     const gate = new Cypress.Promise<void>((resolve) => { release = resolve; });
                     let failedRequests = 0, unknownWrites = 0, privateRequests = 0;
-                    cy.intercept({ url: '**', middleware: true }, (req) => {
+                    cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
                         if (new URL(req.url).origin !== origin.origin) req.reply({ statusCode: 204, log: false });
                     });
                     cy.intercept('**/api/**', (req) => {
@@ -132,9 +136,14 @@ describe('Guest leaderboard synthetic responsive states', () => {
                         cy.wrap($row).should('be.visible').and('contain.text', entries[index].userName);
                     });
                     cy.get('.retro-leaderboard-row').first().then(($el) => $el[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
-                    cy.wait('@avatar');
-                    cy.get('.retro-leaderboard-row').first().find('img').should('not.exist');
-                    cy.get('.retro-leaderboard-row').first().find('[data-testid="profile-avatar-fallback"]').should('be.visible').and('contain.text', '합');
+                    if (width < 360) {
+                        // Rows this narrow drop the avatar so the nickname keeps its room (LeaderboardRow.tsx).
+                        cy.get('.retro-leaderboard-row').first().find('.retro-leaderboard-avatar').should('not.be.visible');
+                    } else {
+                        cy.wait('@avatar');
+                        cy.get('.retro-leaderboard-row').first().find('img').should('not.exist');
+                        cy.get('.retro-leaderboard-row').first().find('[data-testid="profile-avatar-fallback"]').should('be.visible').and('contain.text', '합');
+                    }
                     snapshot('data');
                     if (width < 640) {
                         cy.get('.retro-leaderboard-row').last().then(($row) => {

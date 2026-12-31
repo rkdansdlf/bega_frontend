@@ -10,9 +10,12 @@ import {
     visitPredictionPage,
     waitForPredictionVoteBootstrap,
 } from '../support/predictionPage';
+import { withoutServiceWorker } from '../support/requestIsolation';
 import { CI_FLAKE_RETRIES } from '../support/ciFlakeRetries';
 
 describe('Game Prediction', CI_FLAKE_RETRIES, () => {
+    withoutServiceWorker();
+
     let apiRequestPaths: string[] = [];
     const getCoachAnalysisDialog = () => cy.get('[data-testid="coach-analysis-dialog"]');
 
@@ -275,9 +278,9 @@ describe('Game Prediction', CI_FLAKE_RETRIES, () => {
         (cy as any).mockAPI({ skipRankings: true });
         installPredictionAuthenticatedSessionIntercept();
 
-        // Force date to 2026-02-03 12:00:00 KST (approx)
-        // Using UTC date that results in the same date string for getTodayString
-        const now = new Date('2026-02-03T12:00:00').getTime();
+        // Noon in Korea whatever time zone the browser runs in: without the offset a UTC machine
+        // starts at 21:00 KST, after first pitch, and voting is already closed.
+        const now = new Date('2026-02-03T12:00:00+09:00').getTime();
         cy.clock(now, ['Date', 'setTimeout', 'clearTimeout']).as('predictionClock'); // mock Date and timers for deterministic execution
 
         rangeSchedulePayload = defaultRangeSchedulePayload.map((item) => ({
