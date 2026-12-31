@@ -2829,6 +2829,54 @@
       "renderAccess": "hosted"
     },
     {
+      "id": "src/components/mate/MateApplySections.tsx#INSET_PANEL_CLASS",
+      "classification": "nonvisual",
+      "basis": "static-non-callable-runtime-shape",
+      "reason": "The TSX runtime declaration is a non-callable literal, not a React component.",
+      "testEvidence": "visual-qa-component-inventory runtimeShape=literal",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
+      "id": "src/components/mate/MateApplySections.tsx#MateApplyAmountPolicyCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "MateApplyAmountPolicyCard"
+    },
+    {
+      "id": "src/components/mate/MateApplySections.tsx#MateApplyMessageCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "MateApplyMessageCard"
+    },
+    {
+      "id": "src/components/mate/MateApplySections.tsx#MateApplyPartySummaryCard",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "module-export",
+      "exportName": "MateApplyPartySummaryCard"
+    },
+    {
+      "id": "src/components/mate/MateApplySections.tsx#SectionDivider",
+      "classification": "visual",
+      "basis": "reviewed-jsx-callable",
+      "reason": "The callable contains JSX and is included as a visual React render unit.",
+      "testEvidence": "visual-qa-component-inventory containsJsx=true",
+      "owner": "frontend-platform",
+      "renderAccess": "hosted"
+    },
+    {
       "id": "src/components/mate/MateApply.tsx#MateApply",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
@@ -2857,13 +2905,14 @@
       "renderAccess": "hosted"
     },
     {
-      "id": "src/components/mate/MateApply.tsx#SectionDivider",
+      "id": "src/components/mate/MateApplyTicketVerificationPanel.tsx#MateApplyTicketVerificationPanel",
       "classification": "visual",
       "basis": "reviewed-jsx-callable",
       "reason": "The callable contains JSX and is included as a visual React render unit.",
       "testEvidence": "visual-qa-component-inventory containsJsx=true",
       "owner": "frontend-platform",
-      "renderAccess": "hosted"
+      "renderAccess": "module-export",
+      "exportName": "default"
     },
     {
       "id": "src/pages/MateApplyPage.tsx#MateApplyFallback",
@@ -2892,16 +2941,6 @@
       "testEvidence": "visual-qa-component-inventory wrapper=lazy",
       "owner": "frontend-platform",
       "renderAccess": "hosted"
-    },
-    {
-      "id": "src/components/mate/MateApplyTicketVerificationPanel.tsx#MateApplyTicketVerificationPanel",
-      "classification": "visual",
-      "basis": "reviewed-jsx-callable",
-      "reason": "The callable contains JSX and is included as a visual React render unit.",
-      "testEvidence": "visual-qa-component-inventory containsJsx=true",
-      "owner": "frontend-platform",
-      "renderAccess": "module-export",
-      "exportName": "default"
     },
     {
       "id": "src/components/mate/MateChat.tsx#LazyMateChatAccessStateRuntime",
