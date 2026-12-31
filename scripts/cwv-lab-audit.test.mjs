@@ -18,6 +18,8 @@ const metricNumber = (name, fallback) => {
   return Number.isFinite(value) ? value : fallback;
 };
 
+let pageLoads = 0;
+
 const createLocator = () => ({
   first() {
     return this;
@@ -72,6 +74,7 @@ const createPage = (routes = []) => ({
   getByRole: () => createLocator(),
   locator: () => createLocator(),
   goto: async () => {
+    pageLoads += 1;
     if (process.env.CWV_LAB_MOCK_GOTO_ERROR) {
       throw new Error(process.env.CWV_LAB_MOCK_GOTO_ERROR);
     }
@@ -94,7 +97,8 @@ const createPage = (routes = []) => ({
 
     const lcp = metricNumber('CWV_LAB_MOCK_LCP', 1000);
     const cls = metricNumber('CWV_LAB_MOCK_CLS', 0.01);
-    const synthetic = metricNumber('CWV_LAB_MOCK_SYNTHETIC', 50);
+    const slowLoad = Number(process.env.CWV_LAB_MOCK_SLOW_LOAD);
+    const synthetic = pageLoads === slowLoad ? 504 : metricNumber('CWV_LAB_MOCK_SYNTHETIC', 50);
 
     return {
       finalUrl: 'http://127.0.0.1:5180/',
@@ -267,6 +271,22 @@ test('cwv lab gate failure reports load errors and unmeasured metrics on stderr'
   assert.match(result.stderr, /\/home \| Mobile 390 \| LCP p75=not measured limit=1800ms/);
   assert.match(result.stderr, /\/home \| Mobile 390 \| error: page\.goto: Timeout 30000ms exceeded\.\n/);
   assert.doesNotMatch(result.stderr, /Call log/);
+});
+
+test('cwv lab leaves only the first page load of the run out of the gate', () => {
+  const coldStart = createFixture();
+  const coldResult = runLabAudit(coldStart, { CWV_LAB_MOCK_SLOW_LOAD: '1' }, ['--fail-on-review']);
+
+  assert.equal(coldResult.status, 0, coldResult.stderr || coldResult.stdout);
+  const report = JSON.parse(readFileSync(coldStart.jsonPath, 'utf8'));
+  assert.equal(report.warmupSample.syntheticInteractionMax, 504);
+  assert.equal(report.samples.length, 2);
+  assert.match(readFileSync(coldStart.markdownPath, 'utf8'), /- Warm-up \(not scored\): .*synthetic=504ms/);
+
+  // The same slowness on the first scored load still fails.
+  const scoredResult = runLabAudit(createFixture(), { CWV_LAB_MOCK_SLOW_LOAD: '2' }, ['--fail-on-review']);
+  assert.equal(scoredResult.status, 1);
+  assert.match(scoredResult.stderr, /Desktop 1440 \| synthetic interaction p75=504ms limit=100ms/);
 });
 
 test('cwv lab audit-only mode records review without failing the process', () => {

@@ -679,6 +679,7 @@ const writeReports = async (report) => {
     `- Routes: ${report.routes.join(', ')}`,
     `- Iterations: ${report.iterations}`,
     `- Settle: ${report.settleMs}ms`,
+    `- Warm-up (not scored): ${report.warmupSample.route} ${report.warmupSample.viewport}, LCP=${formatMs(report.warmupSample.lcp)}, CLS=${formatCls(report.warmupSample.cls)}, synthetic=${formatMs(report.warmupSample.syntheticInteractionMax)}`,
     `- Mode: ${report.failOnReview ? 'gate (review fails)' : 'audit-only'}`,
     `- API: ${report.mockAllApi ? 'all /api/* mocked' : 'live, except the home and auth mocks'}`,
     '- Note: Synthetic lab audit. INP is field-only here; use PageSpeed/CrUX/Search Console for final INP proof.',
@@ -729,8 +730,18 @@ const run = async () => {
   const { chromium } = await loadPlaywright();
   const browser = await launchChromium(chromium);
   const samples = [];
+  let warmupSample = null;
 
   try {
+    // The first load in a fresh browser pays startup cost: CI once recorded a
+    // 504ms interaction there and 32ms on the next two, and with three samples
+    // one outlier is enough to push p75 over the limit. Load once, unscored.
+    warmupSample = await runIteration({
+      browser,
+      routePath: routes[0],
+      viewportConfig: viewports[0],
+      iteration: 0,
+    });
     for (const routePath of routes) {
       for (const viewportConfig of viewports) {
         for (let iteration = 1; iteration <= iterations; iteration += 1) {
@@ -771,6 +782,7 @@ const run = async () => {
     mockAllApi,
     targets: CWV_TARGETS,
     summaries,
+    warmupSample,
     samples,
   };
 
