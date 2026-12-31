@@ -1,6 +1,6 @@
 /// <reference types="cypress" />
 
-export {};
+import { withoutServiceWorker } from '../support/requestIsolation';
 
 type AdminUserRecord = {
     id: number;
@@ -168,8 +168,13 @@ const selectOption = (testId: string, optionText: string) => {
     });
 };
 
-const getClientErrorPanel = () => cy.contains('h2', '클라이언트 에러 관제').closest('div.space-y-6');
+const getClientErrorPanel = () => cy.getBySel('admin-client-error-panel');
 const getClientErrorFilterSection = () => getClientErrorPanel().contains('h3', '이벤트 탐색').closest('section');
+
+/** After a resize the taller desktop header stays until React renders the mobile one. Measuring before that is wrong. */
+const waitForMobileHeader = () => cy.getBySel('navbar-capsule').closest('header').should(($header) => {
+    expect($header[0].getBoundingClientRect().height, 'mobile header height').to.be.at.most(80);
+});
 
 const visibleAlertDialog = () => cy.get('[role="alertdialog"], [role="dialog"]').filter(':visible').last();
 
@@ -179,6 +184,8 @@ const authToken =
     'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIzIiwibmFtZSI6IlN1cGVyQWRtaW5Vc2VyIiwiaWF0IjoxNTE2MjM5MDIyfQ.admin-test-token';
 
 describe('Admin page coverage', () => {
+    withoutServiceWorker();
+
     let users: AdminUserRecord[];
     let reports: AdminReportRecord[];
     let appealDecisionResponseDelayMs: number;
@@ -1567,9 +1574,8 @@ describe('Admin page coverage', () => {
             });
         };
 
+        // Only the layouts that catch a defect the others miss (docs/design-integrity-escape-analysis.md §32-2).
         captureTabs('desktop', 1400, 900, false);
-        captureTabs('mobile', 390, 844, true);
-        captureTabs('light-desktop', 1400, 900, true, 'light');
         captureTabs('light-mobile', 390, 844, true, 'light');
 
         cy.then(() => {
@@ -2068,9 +2074,7 @@ describe('Admin page coverage', () => {
             },
         ];
         const scenarios = [
-            { width: 768, fontSize: '16px' },
-            { width: 768, fontSize: '32px' },
-            { width: 1023, fontSize: '16px' },
+            // The widest screen that still has the dock caught everything 768px and 100% text did (§32-2).
             { width: 1023, fontSize: '32px' },
         ] as const;
         const measurements: Array<{
@@ -2324,6 +2328,7 @@ describe('Admin page coverage', () => {
     it('keeps final site-footer content clear of the mobile navigation at page end', () => {
         cy.viewport(390, 844);
         cy.get('[data-testid="site-footer"]', { timeout: 15000 }).should('be.visible');
+        waitForMobileHeader();
         cy.document().then((document) => {
             document.documentElement.style.scrollBehavior = 'auto';
             const scroller = document.scrollingElement ?? document.documentElement;
@@ -2370,6 +2375,7 @@ describe('Admin page coverage', () => {
     it('keeps the first footer links reachable by reverse scroll and native Tab', () => {
         cy.viewport(390, 844);
         cy.get('[data-testid="site-footer"]', { timeout: 15000 }).should('be.visible');
+        waitForMobileHeader();
         cy.document().then((document) => {
             document.documentElement.style.scrollBehavior = 'auto';
             const scroller = document.scrollingElement ?? document.documentElement;

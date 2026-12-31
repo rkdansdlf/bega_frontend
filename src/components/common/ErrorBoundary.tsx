@@ -36,6 +36,7 @@ const ErrorBoundaryFallback = lazy(() =>
 interface Props {
   children?: ReactNode;
   fallback?: ReactNode;
+  resetKey?: string | number;
 }
 
 interface State {
@@ -59,27 +60,36 @@ class ErrorBoundary extends Component<Props, State> {
     resetCount: 0,
   };
 
-  public static getDerivedStateFromError(error: Error): State {
+  public static getDerivedStateFromError(error: Error): Partial<State> {
     // 다음 렌더링에서 폴백 UI가 보이도록 상태를 업데이트합니다.
     return {
       hasError: true,
       error,
       errorId: createClientErrorEventId(),
-      resetCount: 0,
     };
+  }
+
+  public componentDidUpdate(prevProps: Props) {
+    if (this.state.hasError && prevProps.resetKey !== this.props.resetKey) {
+      this.resetErrorBoundary();
+    }
   }
 
   public componentDidCatch(error: Error, errorInfo: ErrorInfo) {
     const eventId = this.state.errorId ?? createClientErrorEventId();
     console.error('Uncaught error:', error, errorInfo);
-    void import('../../utils/clientErrorReporter').then(({ reportRuntimeError }) => {
-      reportRuntimeError({
-        eventId,
-        error,
-        source: 'runtime',
-        componentStack: errorInfo.componentStack ?? undefined,
+    void import('../../utils/clientErrorReporter')
+      .then(({ reportRuntimeError }) => {
+        reportRuntimeError({
+          eventId,
+          error,
+          source: 'runtime',
+          componentStack: errorInfo.componentStack ?? undefined,
+        });
+      })
+      .catch(() => {
+        // Swallow dynamic import failures so error reporting never causes an unhandled rejection.
       });
-    });
   }
 
   private resetErrorBoundary = () => {

@@ -118030,6 +118030,115 @@
       "constraints": []
     },
     {
+      "id": "src/components/retro/LeaderboardWeeklyRecapCard.tsx#LeaderboardWeeklyRecapCard",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/retro/LeaderboardWeeklyRecapCard.tsx#LeaderboardWeeklyRecapView:data=long-korean|interactions=default|variant.theme=dark",
+          "state:src/components/retro/LeaderboardWeeklyRecapCard.tsx#LeaderboardWeeklyRecapView:data=long-korean|interactions=default|variant.theme=light",
+          "state:src/components/retro/LeaderboardWeeklyRecapCard.tsx#LeaderboardWeeklyRecapView:data=single|interactions=default|variant.theme=dark",
+          "state:src/components/retro/LeaderboardWeeklyRecapCard.tsx#LeaderboardWeeklyRecapView:data=single|interactions=default|variant.theme=light"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The data-fetching card delegates data coverage to the direct LeaderboardWeeklyRecapView contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The data-fetching card delegates permissions coverage to the direct LeaderboardWeeklyRecapView contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The data-fetching card delegates interactions coverage to the direct LeaderboardWeeklyRecapView contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The data-fetching card delegates system coverage to the direct LeaderboardWeeklyRecapView contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme coverage is verified by the referenced direct scenarios.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/retro/LeaderboardWeeklyRecapCard.tsx#LeaderboardWeeklyRecapView",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "retro.leaderboard-weekly-recap-view"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single",
+            "long-korean"
+          ],
+          "reason": "The view renders a rank gain and, with a long Korean headline, the unchanged-rank label.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "AuthenticatedRetroLeaderboard controls mounting; the view does not branch on viewer permissions.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/AuthenticatedRetroLeaderboard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "Period buttons report to the parent; direct harness states render resting views.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The view receives its recap as a prop and performs no network request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card surface, badges, and metric tiles follow both application themes.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/retro/LevelBadge.tsx#LevelBadge",
       "status": "registered",
       "renderAccess": "module-export",

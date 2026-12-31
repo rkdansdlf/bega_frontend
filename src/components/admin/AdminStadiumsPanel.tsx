@@ -89,7 +89,7 @@ export function AdminStadiumsPanel({
     : setSelectedStadiumId;
 
   return (
-    <div data-testid="admin-stadiums-panel" className="min-w-0 px-1">
+    <div data-testid="admin-stadiums-panel" className="min-w-0 break-keep px-1">
       {stadiumError && (
         <div
           className="mb-4 max-w-full rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-caption text-red-300 break-keep [overflow-wrap:anywhere]"

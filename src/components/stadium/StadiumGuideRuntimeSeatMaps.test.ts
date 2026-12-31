@@ -9,4 +9,3 @@ import './StadiumGuideRuntimeSeatMaps.daegu-contracts';
 import './StadiumGuideRuntimeSeatMaps.shared';
 import './StadiumGuideRuntimeSeatMaps.changwon';
 import './StadiumGuideRuntimeSeatMaps.daejeon';
-import './StadiumGuideRuntimeSeatMaps.gwangju';

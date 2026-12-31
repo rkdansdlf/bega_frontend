@@ -36,6 +36,9 @@ on:
       - "cypress/e2e/stadium.cy.ts"
       - "cypress/e2e/chatbot*.cy.ts"
       - "cypress/e2e/team-recommendation-share-card.cy.ts"
+      - "cypress/e2e/mate-host-trust-summary-card.cy.ts"
+      - "cypress/e2e/leaderboard-rival-promotion-card.cy.ts"
+      - "cypress/e2e/leaderboard-weekly-recap-card.cy.ts"
       - "cypress/support/**"
       - "cypress.config.ts"
       - "scripts/auth-qa.mjs"
@@ -67,6 +70,7 @@ on:
       - "src/types/stadium.ts"
       - "package.json"
       - "package-lock.json"
+      - "tsconfig*.json"
       - ".github/workflows/_frontend-node-suite.yml"
       - ".github/workflows/frontend-ui-qa.yml"
   workflow_dispatch:
@@ -183,6 +187,7 @@ jobs:
       env_exports: |
         BEGA_BACKEND_ROOT=backend
       run_script: |
+        npm run typecheck
         npm run test:unit
         npm run visual-qa:contract:test
         npm run visual-qa:contract:check
@@ -199,6 +204,7 @@ jobs:
         npm run uiux:upgrade-review:test
       summary_script: |
         echo "### Frontend Unit Tests" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- TypeScript typecheck (tsc --noEmit): passed" >> "${GITHUB_STEP_SUMMARY}"
         echo "- TypeScript and TSX unit suites: passed" >> "${GITHUB_STEP_SUMMARY}"
         echo "- Visual QA contracts and detectors: passed" >> "${GITHUB_STEP_SUMMARY}"
         echo "- UI UX Design Intent policy and routing: passed" >> "${GITHUB_STEP_SUMMARY}"
@@ -371,17 +377,17 @@ jobs:
         VITE_SITE_URL=http://127.0.0.1:5178 VITE_CLIENT_ERROR_REPORTING_ENABLED=true \
           scripts/ci-cypress-included.sh 5178 cypress/e2e/account-recovery-token-privacy.cy.ts
         VITE_SITE_URL=http://127.0.0.1:4176 CYPRESS_APP_SERVER=preview \
-          scripts/ci-cypress-included.sh 4176 cypress/e2e/account-recovery-read-design.cy.ts,cypress/e2e/admin-ai-health-summary-regression.cy.ts,cypress/e2e/admin-ai-artifacts-design.cy.ts,cypress/e2e/admin-ai-presets-design.cy.ts,cypress/e2e/admin-ai-eval-cases-design.cy.ts,cypress/e2e/admin-ai-read-states-design.cy.ts,cypress/e2e/team-recommendation-share-card.cy.ts
+          scripts/ci-cypress-included.sh 4176 cypress/e2e/account-recovery-read-design.cy.ts,cypress/e2e/admin-ai-health-summary-regression.cy.ts,cypress/e2e/admin-ai-artifacts-design.cy.ts,cypress/e2e/admin-ai-presets-design.cy.ts,cypress/e2e/admin-ai-eval-cases-design.cy.ts,cypress/e2e/admin-ai-read-states-design.cy.ts,cypress/e2e/team-recommendation-share-card.cy.ts,cypress/e2e/mate-host-trust-summary-card.cy.ts,cypress/e2e/leaderboard-rival-promotion-card.cy.ts,cypress/e2e/leaderboard-weekly-recap-card.cy.ts
       summary_script: |
         echo "### Recovered E2E" >> "${GITHUB_STEP_SUMMARY}"
         echo "- Dev server: login-cta-redirect, auth-signup-availability, auth-signup-policy-consent, home-calendar, home-scoped-navigation, home-auth-navigation, leaderboard, leaderboard-error-word-wrap, notification, footer-responsive-layout, account-read-override, account-recovery-token-privacy" >> "${GITHUB_STEP_SUMMARY}"
-        echo "- Production build: account-recovery-read-design, admin-ai-health-summary-regression, admin-ai-artifacts-design, admin-ai-presets-design, admin-ai-eval-cases-design, admin-ai-read-states-design, team-recommendation-share-card" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Production build: account-recovery-read-design, admin-ai-health-summary-regression, admin-ai-artifacts-design, admin-ai-presets-design, admin-ai-eval-cases-design, admin-ai-read-states-design, team-recommendation-share-card, mate-host-trust-summary-card, leaderboard-rival-promotion-card, leaderboard-weekly-recap-card" >> "${GITHUB_STEP_SUMMARY}"
       artifact_name: frontend-recovered-e2e-artifacts
       artifact_paths: |
         cypress/screenshots/**
 
   recovered-admin-e2e:
-    # Admin dialog, focus and layout specs (docs/design-integrity-escape-analysis.md §14, §17), against a production build.
+    # Admin dialog, focus and layout specs (docs/design-integrity-escape-analysis.md §14, §17, §32), against a production build.
     needs: detect-changes
     uses: ./.github/workflows/_frontend-node-suite.yml
     permissions:
@@ -396,10 +402,10 @@ jobs:
         VITE_KAKAO_MAP_KEY=ciKakaoMapKey
       run_script: |
         VITE_SITE_URL=http://127.0.0.1:4176 CYPRESS_APP_SERVER=preview \
-          scripts/ci-cypress-included.sh 4176 cypress/e2e/admin-report-focus-design.cy.ts,cypress/e2e/admin-report-reverse-focus-design.cy.ts,cypress/e2e/admin-report-nested-confirm-design.cy.ts,cypress/e2e/admin-seat-view-focus-design.cy.ts,cypress/e2e/admin-community-delete-dialog-design.cy.ts,cypress/e2e/admin-user-delete-dialog-design.cy.ts,cypress/e2e/admin-stats-unknown-design.cy.ts,cypress/e2e/admin-shell-copy-design.cy.ts,cypress/e2e/admin-client-errors-states-design.cy.ts,cypress/e2e/admin-community-states-design.cy.ts,cypress/e2e/admin-dark-only-theme.cy.ts,cypress/e2e/admin-menu-keyboard-design.cy.ts,cypress/e2e/admin-offseason-read-states-design.cy.ts,cypress/e2e/admin-role-dialog-design.cy.ts,cypress/e2e/admin-users-states-design.cy.ts
+          scripts/ci-cypress-included.sh 4176 cypress/e2e/admin-report-focus-design.cy.ts,cypress/e2e/admin-report-reverse-focus-design.cy.ts,cypress/e2e/admin-report-nested-confirm-design.cy.ts,cypress/e2e/admin-seat-view-focus-design.cy.ts,cypress/e2e/admin-community-delete-dialog-design.cy.ts,cypress/e2e/admin-user-delete-dialog-design.cy.ts,cypress/e2e/admin-stats-unknown-design.cy.ts,cypress/e2e/admin-shell-copy-design.cy.ts,cypress/e2e/admin-client-errors-states-design.cy.ts,cypress/e2e/admin-community-states-design.cy.ts,cypress/e2e/admin-dark-only-theme.cy.ts,cypress/e2e/admin-menu-keyboard-design.cy.ts,cypress/e2e/admin-offseason-read-states-design.cy.ts,cypress/e2e/admin-role-dialog-design.cy.ts,cypress/e2e/admin-users-states-design.cy.ts,cypress/e2e/admin.cy.ts,cypress/e2e/admin-reports-states-design.cy.ts,cypress/e2e/admin-seat-views-states-design.cy.ts,cypress/e2e/admin-stadiums-states-design.cy.ts
       summary_script: |
         echo "### Recovered Admin E2E" >> "${GITHUB_STEP_SUMMARY}"
-        echo "- Production build: admin-report-focus-design, admin-report-reverse-focus-design, admin-report-nested-confirm-design, admin-seat-view-focus-design, admin-community-delete-dialog-design, admin-user-delete-dialog-design, admin-stats-unknown-design, admin-shell-copy-design, admin-client-errors-states-design, admin-community-states-design, admin-dark-only-theme, admin-menu-keyboard-design, admin-offseason-read-states-design, admin-role-dialog-design, admin-users-states-design" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Production build: admin-report-focus-design, admin-report-reverse-focus-design, admin-report-nested-confirm-design, admin-seat-view-focus-design, admin-community-delete-dialog-design, admin-user-delete-dialog-design, admin-stats-unknown-design, admin-shell-copy-design, admin-client-errors-states-design, admin-community-states-design, admin-dark-only-theme, admin-menu-keyboard-design, admin-offseason-read-states-design, admin-role-dialog-design, admin-users-states-design, admin, admin-reports-states-design, admin-seat-views-states-design, admin-stadiums-states-design" >> "${GITHUB_STEP_SUMMARY}"
       artifact_name: frontend-recovered-admin-e2e-artifacts
       artifact_paths: |
         cypress/screenshots/**

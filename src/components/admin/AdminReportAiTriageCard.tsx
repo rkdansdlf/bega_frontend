@@ -70,7 +70,7 @@ export default function AdminReportAiTriageCard({
           data-testid="admin-report-ai-triage-run"
           onClick={handleAnalyze}
           disabled={loading || !triageInput}
-          className="min-h-9 rounded-md border border-slate-700 bg-slate-800 px-3 py-1.5 text-caption font-semibold text-slate-100 transition-colors hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="min-h-11 rounded-md border border-slate-700 bg-slate-800 px-3 py-1.5 text-caption font-semibold text-slate-100 transition-colors hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
         >
           {loading ? 'AI 분석 중...' : result ? 'AI 다시 분석' : 'AI 위험도 분석'}
         </button>
@@ -108,7 +108,7 @@ export default function AdminReportAiTriageCard({
                 type="button"
                 data-testid="admin-report-ai-triage-apply-memo"
                 onClick={() => onApplyMemo(formatAdminTriageMemoLine(result))}
-                className="min-h-9 rounded-md bg-white/10 px-2.5 py-1 text-11 font-semibold text-white hover:bg-white/20"
+                className="min-h-11 rounded-md bg-white/10 px-2.5 py-1 text-11 font-semibold text-white hover:bg-white/20"
               >
                 권장 근거 메모 반영
               </button>

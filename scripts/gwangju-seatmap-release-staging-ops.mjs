@@ -193,7 +193,7 @@ const runReleasePackage = async () => {
     gateCommands: [
       'node scripts/stadium-seatmap-ops.mjs gwangju trace-review',
       'npm run stadium:gwangju:operator-status',
-      'node --import tsx --test --test-concurrency=1 --test-name-pattern 광주|Gwangju src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts src/components/stadiums/gwangju/GwangjuSeatMapEditor.test.tsx src/data/gwangjuSeatData.test.ts',
+      'node --import tsx --test --test-concurrency=1 --test-name-pattern 광주|Gwangju src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts src/components/stadium/StadiumGuideRuntimeSeatMaps.gwangju.test.ts src/components/stadiums/gwangju/GwangjuSeatMapEditor.test.tsx src/data/gwangjuSeatData.test.ts',
       'validate existing gwangju trace-review artifacts',
       'node scripts/stadium-seatmap-ops.mjs gwangju release-package',
       'npm run build',
@@ -309,7 +309,7 @@ const runReleaseAudit = async () => {
   
   const expectedStepCommands = [
     'npm run stadium:gwangju:operator-status',
-    'node --import tsx --test --test-concurrency=1 --test-name-pattern 광주|Gwangju src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts src/components/stadiums/gwangju/GwangjuSeatMapEditor.test.tsx src/data/gwangjuSeatData.test.ts',
+    'node --import tsx --test --test-concurrency=1 --test-name-pattern 광주|Gwangju src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts src/components/stadium/StadiumGuideRuntimeSeatMaps.gwangju.test.ts src/components/stadiums/gwangju/GwangjuSeatMapEditor.test.tsx src/data/gwangjuSeatData.test.ts',
     'validate existing gwangju trace-review artifacts',
     'node scripts/stadium-seatmap-ops.mjs gwangju release-package',
     'npm run build',
@@ -1082,6 +1082,7 @@ const runReleaseScopeGuard = async () => {
     'scripts/stadium-seatmap-ops.mjs',
     'src/pages/AppRoutes.tsx',
     'src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts',
+    'src/components/stadium/StadiumGuideRuntimeSeatMaps.gwangju.test.ts',
     'src/components/stadiums/gwangju/GwangjuSeatMapEditor.test.tsx',
     'src/components/stadiums/gwangju/GwangjuSeatMapEditor.tsx',
     'src/components/stadiums/gwangju/GwangjuSeatMapSvg.tsx',
@@ -1265,7 +1266,8 @@ const runReleaseScopeGuard = async () => {
     {
       id: 'shared-static-seatmap-contract',
       reason: 'Static tests lock the Gwangju handoff contract',
-      match: (file) => file === 'src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts',
+      match: (file) => file === 'src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts'
+        || file === 'src/components/stadium/StadiumGuideRuntimeSeatMaps.gwangju.test.ts',
     },
     {
       id: 'gwangju-dev-editor-route',
