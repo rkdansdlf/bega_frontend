@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "patterns": {
+    "decorative-gradient": 9,
+    "css-decorative-gradient": 11,
+    "css-backdrop-blur": 2,
+    "backdrop-blur": 15,
+    "glow-blur": 0,
+    "hover-motion": 11,
+    "sparkles-icon": 16,
+    "emoji": 43,
+    "uppercase-tracking": 21,
+    "heavy-shadow": 27,
+    "oversized-radius": 59,
+    "large-card-radius": 360,
+    "off-palette-hue": 103,
+    "raw-neutral": 5218,
+    "border-plus-shadow": 253,
+    "colored-shadow": 39,
+    "attention-motion": 2
+  },
+  "areas": {
+    "decorative-gradient": {
+      "mate-chat": 2,
+      "mypage": 1,
+      "other": 4,
+      "prediction": 2
+    },
+    "css-decorative-gradient": {
+      "admin": 1,
+      "auth": 2,
+      "landing": 6,
+      "mypage": 2
+    },
+    "css-backdrop-blur": {
+      "mypage": 1,
+      "shell": 1
+    },
+    "backdrop-blur": {
+      "cheer": 3,
+      "other": 1,
+      "shell": 3,
+      "stadium": 8
+    },
+    "glow-blur": {},
+    "hover-motion": {
+      "other": 2,
+      "shell": 6,
+      "stadium": 3
+    },
+    "sparkles-icon": {
+      "admin": 3,
+      "ai-chatbot-coach": 2,
+      "mypage": 7,
+      "offseason": 1,
+      "other": 2,
+      "prediction": 1
+    },
+    "emoji": {
+      "admin": 1,
+      "ai-chatbot-coach": 3,
+      "landing": 1,
+      "mate-chat": 7,
+      "mypage": 2,
+      "other": 10,
+      "prediction": 2,
+      "shell": 4,
+      "stadium": 13
+    },
+    "uppercase-tracking": {
+      "admin": 5,
+      "internal-qa": 1,
+      "mypage": 1,
+      "other": 2,
+      "shell": 4,
+      "stadium": 8
+    },
+    "heavy-shadow": {
+      "admin": 8,
+      "ai-chatbot-coach": 4,
+      "cheer": 1,
+      "other": 2,
+      "shell": 3,
+      "stadium": 9
+    },
+    "oversized-radius": {
+      "admin": 5,
+      "ai-chatbot-coach": 3,
+      "cheer": 5,
+      "home": 3,
+      "mate-chat": 9,
+      "mypage": 1,
+      "offseason": 28,
+      "other": 3,
+      "shell": 2
+    },
+    "large-card-radius": {
+      "admin": 76,
+      "ai-chatbot-coach": 15,
+      "cheer": 41,
+      "emoji-picker": 1,
+      "home": 12,
+      "mate-chat": 60,
+      "mypage": 12,
+      "offseason": 49,
+      "other": 19,
+      "prediction": 30,
+      "ranking": 1,
+      "retro": 2,
+      "shell": 1,
+      "stadium": 41
+    },
+    "off-palette-hue": {
+      "admin": 5,
+      "cheer": 25,
+      "emoji-picker": 2,
+      "mypage": 6,
+      "offseason": 1,
+      "shell": 4,
+      "stadium": 60
+    },
+    "raw-neutral": {
+      "admin": 794,
+      "ai-chatbot-coach": 331,
+      "auth": 1,
+      "cheer": 371,
+      "emoji-picker": 20,
+      "home": 282,
+      "internal-qa": 11,
+      "mate-chat": 728,
+      "mypage": 155,
+      "offseason": 622,
+      "other": 211,
+      "prediction": 260,
+      "ranking": 13,
+      "retro": 43,
+      "shell": 83,
+      "stadium": 1293
+    },
+    "border-plus-shadow": {
+      "admin": 11,
+      "ai-chatbot-coach": 9,
+      "cheer": 22,
+      "emoji-picker": 1,
+      "home": 16,
+      "internal-qa": 1,
+      "mate-chat": 44,
+      "mypage": 6,
+      "offseason": 26,
+      "other": 23,
+      "prediction": 20,
+      "ranking": 1,
+      "retro": 2,
+      "shell": 9,
+      "stadium": 62
+    },
+    "colored-shadow": {
+      "admin": 3,
+      "cheer": 1,
+      "mate-chat": 8,
+      "mypage": 12,
+      "offseason": 1,
+      "other": 9,
+      "prediction": 1,
+      "ranking": 1,
+      "shell": 2,
+      "stadium": 1
+    },
+    "attention-motion": {
+      "admin": 1,
+      "ai-chatbot-coach": 1
+    }
+  }
+}
