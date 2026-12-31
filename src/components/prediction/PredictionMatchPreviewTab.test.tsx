@@ -13,6 +13,7 @@ const matchTabSource = readSource('./PredictionMatchTab.tsx');
 const interactiveDataSource = readSource('../../hooks/usePredictionInteractiveData.ts');
 const scheduleHookSource = readSource('../../hooks/usePredictionSchedule.ts');
 const liveSummaryPollingSource = readSource('../../hooks/usePredictionLiveSummaryPolling.ts');
+const dayLoaderSource = readSource('../../hooks/usePredictionDayLoader.ts');
 const deepLinkSource = readSource('../../utils/predictionDeepLink.ts');
 const appRoutesSource = readSource('../../pages/AppRoutes.tsx');
 const previewSource = readSource('./PredictionMatchPreviewTab.tsx');
@@ -179,13 +180,13 @@ test('Prediction schedule list polls live summaries for visible games', () => {
 });
 
 test('Prediction schedule initial load merges live summaries before state commit', () => {
-  assert.match(scheduleHookSource, /mergeInitialLiveSummariesIntoDay/);
+  assert.match(dayLoaderSource, /mergeInitialLiveSummariesIntoDay/);
   assert.match(
-    scheduleHookSource,
+    dayLoaderSource,
     /const liveMergedDayData = await mergeInitialLiveSummariesIntoDay\(result\.data, isStale\);[\s\S]*mergeDayIntoState\(liveMergedDayData,/
   );
   assert.match(
-    scheduleHookSource,
+    dayLoaderSource,
     /const liveMergedSchedule = await mergeInitialLiveSummariesIntoDay\(result\.data\.schedule, isStale\);[\s\S]*mergeDayIntoState\(liveMergedSchedule,/
   );
 });
