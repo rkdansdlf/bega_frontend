@@ -7,6 +7,7 @@ import {
   usePowerup as usePowerupApi,
   type PowerupInventory,
 } from '../api/leaderboard';
+import { fetchMyStreakMilestones } from '../api/leaderboardStreakMilestones';
 import { PRIVATE_QUERY_KEYS } from '../utils/privateQueryKeys';
 import { useViewerQueryScope } from './useViewerQueryScope';
 
@@ -81,4 +82,16 @@ export function useUserLeaderboardStats(options: UseUserLeaderboardStatsOptions 
     error,
     refetch,
   };
+}
+
+export function useStreakMilestones({ enabled = true }: { enabled?: boolean } = {}) {
+  const viewerScope = useViewerQueryScope();
+  const { data } = useQuery({
+    queryKey: PRIVATE_QUERY_KEYS.streakMilestones(viewerScope),
+    queryFn: ({ signal }) => fetchMyStreakMilestones(signal),
+    staleTime: 60000,
+    enabled,
+  });
+
+  return data ?? null;
 }

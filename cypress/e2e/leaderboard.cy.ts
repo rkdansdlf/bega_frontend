@@ -124,6 +124,26 @@ describe('Leaderboard page', () => {
       ],
     }).as('getActivePowerups');
 
+    cy.intercept({ method: 'GET', pathname: '/api/leaderboard/me/streak-milestones' }, {
+      statusCode: 200,
+      body: {
+        success: true,
+        data: {
+          currentStreak: 12,
+          maxStreak: 12,
+          nextMilestoneTarget: 15,
+          remainingToNextMilestone: 3,
+          progressPercent: 80,
+          headline: '15연승까지 3번 더 맞히면 돼요.',
+          milestones: [3, 5, 7, 10, 15, 20].map((targetStreak) => ({
+            targetStreak,
+            achieved: targetStreak <= 12,
+            nextTarget: targetStreak === 15,
+          })),
+        },
+      },
+    }).as('getStreakMilestones');
+
     cy.intercept({ method: 'GET', pathname: '/api/matches/day' }, (request) => {
       request.reply({
         statusCode: 200,
@@ -170,6 +190,8 @@ describe('Leaderboard page', () => {
     cy.wait('@getRecentScores');
     cy.wait('@getPowerups');
     cy.wait('@getActivePowerups');
+    cy.wait('@getStreakMilestones');
+    cy.contains('15연승까지 3번 더 맞히면 돼요.').should('exist');
 
     cy.contains('야구경기 예측 결과').should('be.visible');
     cy.contains('적중률').should('be.visible');

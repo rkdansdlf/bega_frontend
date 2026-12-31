@@ -117773,6 +117773,63 @@
       "constraints": []
     },
     {
+      "id": "src/components/retro/LeaderboardStreakMilestoneCard.tsx#LeaderboardStreakMilestoneCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "retro.leaderboard-streak-milestone-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single"
+          ],
+          "reason": "The card renders the zero-streak copy and an in-progress streak with a retried milestone.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/retro/LeaderboardStreakMilestoneCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "AuthenticatedRetroLeaderboard controls mounting; the card does not branch on viewer permissions.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/AuthenticatedRetroLeaderboard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The card has no interactive controls.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/retro/LeaderboardStreakMilestoneCard.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The card receives its summary as a prop and performs no network request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardStreakMilestoneCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card surfaces and progress bar follow both application themes.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardStreakMilestoneCard.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/retro/LeaderboardRow.tsx#LeaderboardRow",
       "status": "registered",
       "renderAccess": "module-export",
