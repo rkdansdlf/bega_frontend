@@ -830,6 +830,41 @@ export const retroStateAdapters: Record<string, ComponentStateAdapter> = {
       theme,
     };
   },
+  'retro.leaderboard-streak-milestone-card': (context) => {
+    const data = requireStateValueFromMap(context, 'data', {
+      empty: 'empty',
+      single: 'single',
+    });
+    const theme = resolveDeclaredVariant<'light' | 'dark'>(context, 'theme', {
+      light: 'light',
+      dark: 'dark',
+    });
+    const isEmpty = data === 'empty';
+    const nextTarget = isEmpty ? 3 : 5;
+
+    return {
+      props: {
+        summary: {
+          currentStreak: isEmpty ? 0 : 4,
+          maxStreak: isEmpty ? 0 : 7,
+          nextMilestoneTarget: nextTarget,
+          remainingToNextMilestone: isEmpty ? 3 : 1,
+          progressPercent: isEmpty ? 0 : 80,
+          headline: isEmpty
+            ? '첫 적중으로 3연승 도전을 시작해 보세요.'
+            : '5연승까지 1번 더 맞히면 돼요.',
+          milestones: [3, 5, 7, 10, 15, 20].map((targetStreak) => ({
+            targetStreak,
+            achieved: !isEmpty && targetStreak <= 7,
+            nextTarget: targetStreak === nextTarget,
+          })),
+        },
+      },
+      captureSelector: '[data-testid="leaderboard-streak-milestone-card"]',
+      surfaceClassName: 'block min-h-0 w-full max-w-3xl overflow-visible bg-background p-2 shadow-none',
+      theme,
+    };
+  },
   'retro.leaderboard-weekly-recap-view': (context) => {
     const data = requireStateValueFromMap(context, 'data', {
       single: 'single',
