@@ -27,7 +27,7 @@ export function MateApplyPartySummaryCard({
   presentation: MateApplyPresentation;
 }) {
   return (
-    <Card className={`mb-6 p-5 sm:p-6 ${mateApplySectionCardClass}`}>
+    <Card className={`mb-6 p-[min(1.25rem,6.25vw)] sm:p-6 ${mateApplySectionCardClass}`}>
       <div className="flex flex-col gap-4 sm:gap-5 md:flex-row md:items-center md:justify-between">
         <div className="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
           <div className="flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200/80 bg-gray-50/90 px-3 py-3 dark:border-border/70 dark:bg-secondary/70 sm:w-auto sm:gap-3 sm:px-4">
@@ -49,7 +49,7 @@ export function MateApplyPartySummaryCard({
           </div>
         </div>
         <div className="w-full rounded-xl border border-border bg-muted/40 px-4 py-3 text-left sm:w-auto sm:min-w-[170px] sm:text-right">
-          <div className="flex items-center justify-between gap-4 sm:block">
+          <div className="flex flex-wrap items-center justify-between gap-x-4 sm:block">
             <p className={mateMetaLabelClass}>
               {presentation.summaryAmountLabel}
             </p>
@@ -97,9 +97,9 @@ export function MateApplyMessageCard({
   onChange: (value: string) => void;
 }) {
   return (
-    <Card className={`mb-6 p-5 sm:p-6 ${mateApplySectionCardClass}`}>
+    <Card className={`mb-6 p-[min(1.25rem,6.25vw)] sm:p-6 ${mateApplySectionCardClass}`}>
       <div className="flex items-center gap-2 mb-4">
-        <MateMessageSquareIcon className="w-5 h-5 text-primary dark:text-primary-light" />
+        <MateMessageSquareIcon className="w-5 h-5 shrink-0 text-primary dark:text-primary-light" />
         <h3 className="font-bold text-primary dark:text-primary-light">소개 메시지</h3>
       </div>
       <p className="mb-4 text-body text-gray-500 dark:text-white">
@@ -113,7 +113,7 @@ export function MateApplyMessageCard({
         value={message}
         onChange={(e) => onChange(e.target.value)}
         placeholder="예: 3루에서 조용히 보는 편이고, 경기 30분 전에 도착해요."
-        className="min-h-[120px] mb-2 border-border bg-white dark:bg-card/70"
+        className="mate-apply-dock-clearance min-h-[120px] mb-2 border-border bg-white dark:bg-card/70"
         maxLength={200}
       />
       <p className="text-body text-gray-500 dark:text-white">
@@ -133,23 +133,23 @@ export function MateApplyAmountPolicyCard({
   onSubmit: () => void;
 }) {
   return (
-    <Card className={`mb-6 p-5 sm:p-6 ${mateApplySectionCardClass}`}>
+    <Card className={`mb-6 p-[min(1.25rem,6.25vw)] sm:p-6 ${mateApplySectionCardClass}`}>
       <div className="flex items-center gap-2 mb-4">
-        <MateWalletIcon className="w-5 h-5 text-primary dark:text-primary-light" />
+        <MateWalletIcon className="w-5 h-5 shrink-0 text-primary dark:text-primary-light" />
         <h3 className="font-bold text-primary dark:text-primary-light">거래 기준 금액</h3>
       </div>
 
-      <div className={`${INSET_PANEL_CLASS} p-4 sm:p-5`}>
+      <div className={`${INSET_PANEL_CLASS} p-[min(1rem,5vw)] sm:p-5`}>
         {!presentation.isSelling && (
           <div className="space-y-3">
-            <div className="flex justify-between">
+            <div className="flex flex-wrap justify-between gap-x-3">
               <span className="text-gray-700 dark:text-white">티켓 가격</span>
               <span className="min-w-0 break-all text-right text-foreground">
                 {presentation.ticketAmount.toLocaleString()}원
               </span>
             </div>
             <SectionDivider />
-            <div className="flex justify-between items-center">
+            <div className="flex flex-wrap items-center justify-between gap-x-3">
               <span className="font-bold text-foreground">
                 거래 기준 금액
               </span>
@@ -161,7 +161,7 @@ export function MateApplyAmountPolicyCard({
         )}
 
         {presentation.isSelling && (
-          <div className="flex justify-between items-center">
+          <div className="flex flex-wrap items-center justify-between gap-x-3">
             <span className="font-semibold text-gray-700 dark:text-white">티켓 판매가</span>
             <span className="min-w-0 break-all text-right text-lg font-bold text-primary dark:text-primary-light">
               {presentation.sellingPrice.toLocaleString()}원
@@ -171,30 +171,30 @@ export function MateApplyAmountPolicyCard({
       </div>
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
-        <div className={`${INSET_PANEL_CLASS} p-4`}>
+        <div className={`${INSET_PANEL_CLASS} p-[min(1rem,5vw)]`}>
           <div className="mb-3 flex items-center gap-2">
-            <MateShieldIcon className="w-4 h-4 text-primary dark:text-primary-light" />
+            <MateShieldIcon className="w-4 h-4 shrink-0 text-primary dark:text-primary-light" />
             <h4 className="text-body font-bold text-foreground">정책 안내</h4>
           </div>
           <ul className="space-y-2 text-body text-gray-600 dark:text-white">
             {presentation.policyHighlights.map((item) => (
               <li key={item} className="flex gap-2">
-                <span className="mt-1 h-1.5 w-1.5 rounded-full bg-primary" />
+                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                 <span>{item}</span>
               </li>
             ))}
           </ul>
         </div>
 
-        <div className={`${INSET_PANEL_CLASS} p-4`}>
+        <div className={`${INSET_PANEL_CLASS} p-[min(1rem,5vw)]`}>
           <div className="mb-3 flex items-center gap-2">
-            <MateAlertTriangleIcon className="w-4 h-4 text-primary dark:text-primary-light" />
+            <MateAlertTriangleIcon className="w-4 h-4 shrink-0 text-primary dark:text-primary-light" />
             <h4 className="text-body font-bold text-foreground">다음 단계</h4>
           </div>
           <ul className="space-y-2 text-body text-gray-600 dark:text-white">
             {presentation.nextSteps.map((item) => (
               <li key={item} className="flex gap-2">
-                <span className="mt-1 h-1.5 w-1.5 rounded-full bg-primary" />
+                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                 <span>{item}</span>
               </li>
             ))}

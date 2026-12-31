@@ -200,7 +200,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
   return (
     <div
       data-testid="mate-apply"
-      className="relative min-h-dvh min-w-0 overflow-x-clip bg-gray-50 transition-colors duration-200 dark:bg-background"
+      className="relative min-h-dvh min-w-0 overflow-x-clip break-keep bg-gray-50 [overflow-wrap:break-word] transition-colors duration-200 dark:bg-background"
     >
       <img
         src={grassDecor}
@@ -213,7 +213,7 @@ export default function MateApply({ visualQaStateOverride: visualQaStateOverride
       />
 
       <div className="mate-apply-column min-w-0">
-        <div className="relative z-10 mx-auto max-w-3xl px-4 py-6 pb-8 sm:px-6 sm:py-8 lg:px-8">
+        <div className="relative z-10 mx-auto max-w-3xl px-[min(1rem,5vw)] py-6 pb-8 sm:px-6 sm:py-8 lg:px-8">
           <Button
             data-testid="mate-apply-back"
             variant="ghost"
