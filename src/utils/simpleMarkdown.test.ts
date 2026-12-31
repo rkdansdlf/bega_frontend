@@ -149,3 +149,13 @@ test('headingLevelOffset is clamped to h1..h6 and is a no-op by default', () => 
   assert.match(renderMarkdownToHtml('###### 끝', { headingLevelOffset: 3 }), /<h6 class="md-h6">끝<\/h6>|<h6>끝<\/h6>/);
   assert.equal(renderMarkdownToHtml('## 제목'), '<h2>제목</h2>');
 });
+
+test('headings keep a middle dot with the word before it and leave link addresses alone', () => {
+  assert.equal(
+    renderMarkdownToHtml('## 기술적·관리적 대책'),
+    '<h2><span class="md-dot-word">기술적·</span>관리적 대책</h2>',
+  );
+  const linked = renderMarkdownToHtml('## [설치·운영](https://example.com/a·b)');
+  assert.match(linked, /href="https:\/\/example\.com\/a(?:·|%C2%B7)b"/);
+  assert.equal(renderMarkdownToHtml('기술적·관리적 대책').includes('md-dot-word'), false);
+});

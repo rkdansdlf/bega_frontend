@@ -1,5 +1,6 @@
 /// <reference types="cypress" />
 
+import { withoutServiceWorker } from '../support/requestIsolation';
 import { interceptBaseApis, interceptGuestSession } from '../support/stadiumSeatmap';
 
 // The mobile seat map bottom sheet is position: fixed in the root stacking context, while the mobile
@@ -53,6 +54,8 @@ function rootStackingParticipant(element: Element, win: Window) {
 }
 
 describe('Stadium SeatMap — mobile menu layer above bottom sheet', () => {
+  withoutServiceWorker();
+
   beforeEach(() => {
     cy.intercept('GET', 'https://dapi.kakao.com/**', { forceNetworkError: true }).as('kakaoSdkFail');
   });
@@ -76,6 +79,8 @@ describe('Stadium SeatMap — mobile menu layer above bottom sheet', () => {
     cy.scrollTo('top');
     getVisible('button[aria-label="메뉴 열기"]').click();
     cy.get('.mobile-menu-layer.is-open', { timeout: 10000 }).should('exist');
+    // The panel is loaded on first open, and the empty popup already has its settled style.
+    cy.get('#mobile-menu-popup a[href]').should('have.length.at.least', 4);
     // Wait for the open transition so hit-testing sees the settled popup.
     cy.get('#mobile-menu-popup').should(($popup) => {
       const settled = (element: Element) => {
