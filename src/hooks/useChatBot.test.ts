@@ -106,3 +106,36 @@ test('chat UI boundary does not display a v2 SSE producer message without public
     },
   );
 });
+
+test('useChatBot re-exports storage key and failure text helpers from chatBotStorageAndHelpers', async () => {
+  const extracted = await import('./chatBotStorageAndHelpers');
+
+  assert.equal(getChatBotCurrentSessionStorageKey, extracted.getChatBotCurrentSessionStorageKey);
+  assert.equal(getChatBotCurrentSessionTitleStorageKey, extracted.getChatBotCurrentSessionTitleStorageKey);
+  assert.equal(getChatBotPendingMessageStorageKey, extracted.getChatBotPendingMessageStorageKey);
+  assert.equal(resolveChatBotFailureText, extracted.resolveChatBotFailureText);
+});
+
+test('chatBotStorageAndHelpers trims titles, sorts sessions, and builds persistence payload', async () => {
+  const {
+    buildAssistantPersistencePayload,
+    buildSessionTitle,
+    sortSessions,
+  } = await import('./chatBotStorageAndHelpers');
+
+  const longTitle = buildSessionTitle('  KIA   타이거즈  '.repeat(10));
+  assert.ok(longTitle.endsWith('...'));
+  assert.ok(longTitle.length <= 60);
+
+  const sorted = sortSessions([
+    { sessionId: 1, title: 'older', lastMessageAt: '2026-12-30T01:00:00Z' } as never,
+    { sessionId: 2, title: 'newer', lastMessageAt: '2026-12-30T02:00:00Z' } as never,
+  ]);
+  assert.deepEqual(sorted.map((item) => item.sessionId), [2, 1]);
+
+  const payload = buildAssistantPersistencePayload('중단됨', 'CANCELLED', null);
+  assert.equal(payload.content, '중단됨');
+  assert.equal(payload.status, 'CANCELLED');
+  assert.equal(payload.cancelled, true);
+  assert.equal(payload.errorCode, null);
+});
