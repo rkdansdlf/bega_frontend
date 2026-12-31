@@ -4,7 +4,6 @@ import {
   type MatchDayFailure,
   type MatchDayResult,
 } from '../api/predictionMatchDay';
-import { fetchGameLiveSummaries } from '../api/prediction';
 import {
   PREDICTION_BOOTSTRAP_INVALIDATED_EVENT,
   fetchPredictionBootstrap,
@@ -25,12 +24,7 @@ import {
   schedulePredictionPostPaintIdleWork,
   type PredictionDeferredWorkCancel,
 } from '../utils/predictionDeferredWork';
-import {
-  LIVE_GAME_POLL_INTERVAL_MS,
-  mergeHomeGamesWithLiveSummaries,
-  shouldPollPredictionLiveGame,
-} from '../utils/liveGame';
-import type { DateGames, Game, GameLiveSummary, MatchBounds, MatchDayNavigation } from '../types/prediction';
+import type { DateGames, Game, MatchBounds, MatchDayNavigation } from '../types/prediction';
 import {
   MATCH_FETCH_SIZE,
   getCurrentGame,
@@ -60,6 +54,10 @@ import {
 } from './predictionScheduleUtils';
 import type { PredictionNavigationOptions } from '../utils/predictionDeepLink';
 import { usePredictionRangeState } from './usePredictionRangeState';
+import {
+  mergeInitialLiveSummariesIntoDay,
+  usePredictionLiveSummaryPolling,
+} from './usePredictionLiveSummaryPolling';
 import * as predictionRangeApi from '../api/predictionRange';
 import * as predictionScheduleBoundaryLoaders from './predictionScheduleBoundaryLoaders';
 import * as predictionScheduleDeepLinkRuntime from './predictionScheduleDeepLinkRuntime';
@@ -139,8 +137,6 @@ export const usePredictionSchedule = ({
   const adjacentPrefetchPendingAnchorRef = useRef<string | null>(null);
   const adjacentPrefetchCompletedAnchorsRef = useRef<Set<string>>(new Set());
   const matchBoundsHydrationCancelRef = useRef<PredictionDeferredWorkCancel | null>(null);
-  const scheduleLiveSummaryInFlightRef = useRef(false);
-  const scheduleLiveSummaryAbortRef = useRef<AbortController | null>(null);
   const scheduleMatchBoundsAfterInitialLoadRef = useRef(false);
   const programmaticSearchSignatureRef = useRef('');
   const suppressNextProgrammaticSearchLoadRef = useRef(false);
@@ -392,66 +388,6 @@ export const usePredictionSchedule = ({
     return normalizedDates;
   }, [persistDayNavigationMeta]);
 
-  const mergeLiveSummariesIntoVisibleDate = useCallback((targetDate: string, summaries: GameLiveSummary[]) => {
-    if (!targetDate || summaries.length === 0) {
-      return;
-    }
-
-    setAllDatesData((prevDates) => {
-      const targetDateIndex = prevDates.findIndex((entry) => entry.date === targetDate);
-      if (targetDateIndex === -1) {
-        return prevDates;
-      }
-
-      const targetDateGames = prevDates[targetDateIndex];
-      const nextGames = mergeHomeGamesWithLiveSummaries(targetDateGames.games, summaries);
-      if (nextGames === targetDateGames.games) {
-        return prevDates;
-      }
-
-      const nextDates = [...prevDates];
-      nextDates[targetDateIndex] = {
-        ...targetDateGames,
-        games: nextGames,
-      };
-      allDatesDataRef.current = nextDates;
-      return nextDates;
-    });
-  }, []);
-
-  const mergeInitialLiveSummariesIntoDay = useCallback(async (
-    dayData: MatchDayNavigation,
-    requestGuard?: () => boolean
-  ): Promise<MatchDayNavigation> => {
-    const games = Array.isArray(dayData.games) ? dayData.games : [];
-    const gameIds = games
-      .filter((game) => shouldPollPredictionLiveGame(game, null))
-      .map((game) => game.gameId)
-      .filter(Boolean);
-    if (gameIds.length === 0 || requestGuard?.()) {
-      return dayData;
-    }
-
-    try {
-      const summaries = await fetchGameLiveSummaries(gameIds);
-      if (requestGuard?.() || summaries.length === 0) {
-        return dayData;
-      }
-
-      const nextGames = mergeHomeGamesWithLiveSummaries(games, summaries);
-      if (nextGames === games) {
-        return dayData;
-      }
-
-      return {
-        ...dayData,
-        games: nextGames,
-      };
-    } catch {
-      return dayData;
-    }
-  }, []);
-
   const requestPredictionDay = useCallback(async (
     targetDate: string,
     isPrefetch: boolean,
@@ -597,7 +533,6 @@ export const usePredictionSchedule = ({
   }, [
     buildCachedDayResult,
     fetchAndCacheInteractiveUserVotes,
-    mergeInitialLiveSummariesIntoDay,
     mergeDayIntoState,
     requestPredictionDay,
     syncRangeStateFromDates,
@@ -682,7 +617,6 @@ export const usePredictionSchedule = ({
     };
   }, [
     fetchAndCacheInteractiveUserVotes,
-    mergeInitialLiveSummariesIntoDay,
     mergeDayIntoState,
     rememberPredictionBootstrap,
     syncRangeStateFromDates,
@@ -1490,85 +1424,20 @@ export const usePredictionSchedule = ({
   useEffect(() => () => {
     clearScheduledAdjacentPrefetch();
     clearScheduledMatchBoundsHydration();
-    scheduleLiveSummaryAbortRef.current?.abort();
   }, [clearScheduledAdjacentPrefetch, clearScheduledMatchBoundsHydration]);
 
   const currentDateGames = allDatesData[currentDateIndex]?.games || [];
   const currentDate = allDatesData[currentDateIndex]?.date || getTodayString();
   const currentGame = getCurrentGame(allDatesData, currentDateIndex, selectedGame);
   const currentDayNavigationMeta = dayNavigationByDateRef.current[currentDate] || null;
-  const scheduleLiveSummaryPollingKey = currentDateGames
-    .filter((game) => shouldPollPredictionLiveGame(game, null))
-    .map((game) => game.gameId)
-    .filter(Boolean)
-    .join(',');
-
-  useEffect(() => {
-    if (disabled || matchesLoadState !== 'ready' || !currentDate || !scheduleLiveSummaryPollingKey) {
-      return;
-    }
-    if (typeof window === 'undefined' || typeof document === 'undefined') {
-      return;
-    }
-
-    const gameIds = scheduleLiveSummaryPollingKey.split(',').filter(Boolean);
-    let disposed = false;
-
-    const refreshLiveSummaries = async () => {
-      if (disposed || document.visibilityState === 'hidden' || scheduleLiveSummaryInFlightRef.current) {
-        return;
-      }
-
-      const abortController = new AbortController();
-      scheduleLiveSummaryInFlightRef.current = true;
-      scheduleLiveSummaryAbortRef.current = abortController;
-
-      try {
-        const summaries = await fetchGameLiveSummaries(gameIds, { signal: abortController.signal });
-        if (disposed || abortController.signal.aborted || summaries.length === 0) {
-          return;
-        }
-        mergeLiveSummariesIntoVisibleDate(currentDate, summaries);
-      } catch {
-        // Keep the existing schedule list; the next polling cycle can recover when internal data is ready.
-      } finally {
-        if (scheduleLiveSummaryAbortRef.current === abortController) {
-          scheduleLiveSummaryAbortRef.current = null;
-        }
-        scheduleLiveSummaryInFlightRef.current = false;
-      }
-    };
-
-    const handleVisibilityOrFocus = () => {
-      if (document.visibilityState === 'hidden') {
-        scheduleLiveSummaryAbortRef.current?.abort();
-        return;
-      }
-      void refreshLiveSummaries();
-    };
-
-    void refreshLiveSummaries();
-    const intervalId = window.setInterval(() => {
-      void refreshLiveSummaries();
-    }, LIVE_GAME_POLL_INTERVAL_MS);
-
-    document.addEventListener('visibilitychange', handleVisibilityOrFocus);
-    window.addEventListener('focus', handleVisibilityOrFocus);
-
-    return () => {
-      disposed = true;
-      scheduleLiveSummaryAbortRef.current?.abort();
-      window.clearInterval(intervalId);
-      document.removeEventListener('visibilitychange', handleVisibilityOrFocus);
-      window.removeEventListener('focus', handleVisibilityOrFocus);
-    };
-  }, [
-    currentDate,
+  usePredictionLiveSummaryPolling({
     disabled,
     matchesLoadState,
-    mergeLiveSummariesIntoVisibleDate,
-    scheduleLiveSummaryPollingKey,
-  ]);
+    currentDate,
+    currentDateGames,
+    setAllDatesData,
+    allDatesDataRef,
+  });
 
   return {
     searchParams,

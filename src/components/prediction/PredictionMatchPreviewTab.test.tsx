@@ -12,6 +12,7 @@ const dataContentSource = readSource('./PredictionMatchScheduleDataContent.tsx')
 const matchTabSource = readSource('./PredictionMatchTab.tsx');
 const interactiveDataSource = readSource('../../hooks/usePredictionInteractiveData.ts');
 const scheduleHookSource = readSource('../../hooks/usePredictionSchedule.ts');
+const liveSummaryPollingSource = readSource('../../hooks/usePredictionLiveSummaryPolling.ts');
 const deepLinkSource = readSource('../../utils/predictionDeepLink.ts');
 const appRoutesSource = readSource('../../pages/AppRoutes.tsx');
 const previewSource = readSource('./PredictionMatchPreviewTab.tsx');
@@ -168,12 +169,13 @@ test('Prediction schedule preview recomputes time-sensitive status while the lis
 });
 
 test('Prediction schedule list polls live summaries for visible games', () => {
-  assert.match(scheduleHookSource, /fetchGameLiveSummaries/);
-  assert.match(scheduleHookSource, /mergeLiveSummariesIntoVisibleDate/);
-  assert.match(scheduleHookSource, /mergeHomeGamesWithLiveSummaries/);
-  assert.match(scheduleHookSource, /shouldPollPredictionLiveGame/);
-  assert.match(scheduleHookSource, /LIVE_GAME_POLL_INTERVAL_MS/);
-  assert.match(scheduleHookSource, /scheduleLiveSummaryPollingKey/);
+  assert.match(scheduleHookSource, /usePredictionLiveSummaryPolling\(\{/);
+  assert.match(liveSummaryPollingSource, /fetchGameLiveSummaries/);
+  assert.match(liveSummaryPollingSource, /mergeLiveSummariesIntoVisibleDate/);
+  assert.match(liveSummaryPollingSource, /mergeHomeGamesWithLiveSummaries/);
+  assert.match(liveSummaryPollingSource, /shouldPollPredictionLiveGame/);
+  assert.match(liveSummaryPollingSource, /LIVE_GAME_POLL_INTERVAL_MS/);
+  assert.match(liveSummaryPollingSource, /scheduleLiveSummaryPollingKey/);
 });
 
 test('Prediction schedule initial load merges live summaries before state commit', () => {
