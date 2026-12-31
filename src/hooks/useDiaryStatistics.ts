@@ -63,6 +63,9 @@ export const useDiaryStatistics = (visualQaStateOverride?: DiaryStatisticsVisual
     isLoading,
     isError,
     error,
+    isLoadingError,
+    isFetching,
+    refetch,
   } = useQuery<DiaryStatistics>({
     queryKey: PRIVATE_QUERY_KEYS.diaryStatistics(viewerScope),
     queryFn: () => fetchDiaryStatistics(), // Error handled by useEffect below
@@ -97,5 +100,9 @@ export const useDiaryStatistics = (visualQaStateOverride?: DiaryStatisticsVisual
     isLoading: visualQaStateOverride?.isLoading ?? isLoading,
     isError,
     diaryEntries,
+    /** The first read failed, so `statistics` holds placeholder zeros and not the viewer's record. */
+    isStatisticsUnavailable: isLoadingError,
+    isFetchingStatistics: isFetching,
+    refetchStatistics: refetch,
   };
 };

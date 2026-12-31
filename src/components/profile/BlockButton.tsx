@@ -87,7 +87,7 @@ export default function BlockButton({
         return null;
     }
 
-    const buttonSize = size === 'sm' ? 'h-auto min-h-11 px-3 text-body' : size === 'lg' ? 'h-11 px-6' : 'h-auto min-h-11 px-4';
+    const buttonSize = size === 'sm' ? 'h-auto min-h-11 px-3 text-body sm:min-h-11' : size === 'lg' ? 'h-11 px-6 sm:min-h-11' : 'h-auto min-h-11 px-4 sm:min-h-11';
 
     if (isBlocked) {
         return (
@@ -160,6 +160,7 @@ export default function BlockButton({
                                         onClick={() => setIsConfirmOpen(false)}
                                         disabled={isLoading}
                                         data-testid="profile-block-cancel"
+                                        className="sm:min-h-11"
                                     >
                                         취소
                                     </Button>
@@ -167,7 +168,7 @@ export default function BlockButton({
                                         onClick={handleToggleBlock}
                                         disabled={isLoading}
                                         data-testid="profile-block-confirm"
-                                        className="bg-red-600 text-white hover:bg-red-700"
+                                        className="bg-red-600 text-white hover:bg-red-700 sm:min-h-11"
                                 >
                                     {isLoading ? '처리 중...' : '차단하기'}
                                 </Button>
