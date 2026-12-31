@@ -3,9 +3,14 @@
 const noScrollSelectOptions: Partial<Cypress.SelectOptions> & { scrollBehavior: false } = { scrollBehavior: false };
 
 import { seedCypressAuthState } from '../support/auth';
+import { readabilityFindings } from '../support/clippedControls';
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
 
 describe('Cheer write pre-publication synthetic design baseline', () => {
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    withoutServiceWorker();
+
+    // Reduced by detection (docs/design-integrity-escape-analysis.md §30-2).
+    for (const [width, font, theme] of [[320, 32, 'light'], [1280, 16, 'dark']] as const) {
         it(`${width}px / ${font}px / ${theme}`, () => {
             const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl')));
             expect(origin.hostname).to.equal('127.0.0.1');
@@ -19,7 +24,7 @@ describe('Cheer write pre-publication synthetic design baseline', () => {
             const blockedMutations: Array<{ method: string; path: string; origin: 'local' | 'foreign' }> = [];
             const findings: string[] = [], observations: Array<Record<string, unknown>> = [];
             const persist = () => cy.writeFile(`${Cypress.config('screenshotsFolder')}/cheer-write-${id}.json`, { width, font, theme, writes, blockedMutations, foreignRequestsBlocked, findings, observations });
-            cy.intercept({ url: '**', middleware: true }, (req) => {
+            cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
                 const url = new URL(req.url);
                 if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
                     blockedMutations.push({ method: req.method, path: url.pathname, origin: url.origin === origin.origin ? 'local' : 'foreign' });
@@ -63,6 +68,10 @@ describe('Cheer write pre-publication synthetic design baseline', () => {
                     expect(doc.documentElement.classList.contains('dark')).to.equal(theme === 'dark');
                     const rect = el.getBoundingClientRect();
                     observations.push({ state, text: el.innerText.replace(/\s+/g, ' ').trim(), dialog: rect.toJSON() });
+                    findings.push(...readabilityFindings(el, undefined, 'div:has(> [data-testid^="lazy-emoji-picker-group-"])').map((item) => `${state}: ${item}`));
+                    const scrollers = Array.from(el.querySelectorAll<HTMLElement>('*')).filter((node) => node.scrollWidth > node.clientWidth + 1
+                        && ['auto', 'scroll'].includes(win.getComputedStyle(node).overflowX) && !node.closest('[data-testid^="lazy-emoji-picker"]') && node.tagName !== 'TEXTAREA');
+                    if (scrollers.length) findings.push(`${state}: dialog scrolls sideways`);
                     if (rect.left < -1 || rect.right > width + 1 || rect.top < -1 || rect.bottom > win.innerHeight + 1) findings.push(`${state}: dialog outside viewport`);
                     if (Math.max(doc.documentElement.scrollWidth, doc.body.scrollWidth) > doc.documentElement.clientWidth + 1) findings.push(`${state}: document overflow`);
                 });
@@ -77,6 +86,8 @@ describe('Cheer write pre-publication synthetic design baseline', () => {
             visit(); cy.get(modal, { timeout: 20000 }).should('exist'); cy.get(submit).should('be.disabled');
             cy.get(modal).then(($el) => {
                 const doc = $el[0].ownerDocument;
+                const openingTarget = doc.activeElement?.getAttribute('data-testid');
+                if (openingTarget !== 'cheer-write-content') findings.push(`opening focus is not on the editor: ${openingTarget}`);
                 observations.push({ state: 'opening-focus', contained: $el[0].contains(doc.activeElement), target: doc.activeElement?.getAttribute('data-testid') });
             });
             capture('empty'); measure('empty', `${modal} button, ${share}`);

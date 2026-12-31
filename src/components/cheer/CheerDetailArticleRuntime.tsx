@@ -320,9 +320,10 @@ export default function CheerDetailArticleRuntime({
 
             <div className="relative px-[16px] py-4 sm:px-5 sm:py-5 lg:px-6 lg:py-6">
                 <div className="flex flex-col gap-4">
-                    <div className="flex items-start justify-between gap-4">
-                        <div className="min-w-0">
-                            <div className="mt-0.5 flex flex-wrap items-center gap-1.5">
+                    {/* 메뉴·신고 버튼은 첫 줄 오른쪽에 겹쳐 둔다. 옆 칸으로 두면 큰 글자에서 작성자 줄까지 좁아져 이름이 한 글자씩 세로로 접힌다. */}
+                    <div className="relative">
+                        <div className="min-w-0 break-keep">
+                            <div className="mt-0.5 flex min-h-11 flex-wrap items-center gap-1.5 pr-12">
                                 <button
                                     type="button"
                                     onClick={onGoBack}
@@ -366,9 +367,9 @@ export default function CheerDetailArticleRuntime({
                                 )}
                             </div>
 
-                            <div className="mt-2.5 flex items-start gap-2.5 sm:mt-3 sm:gap-3">
+                            <div className="mt-2.5 flex flex-wrap items-start gap-2.5 sm:mt-3 sm:gap-3">
                                 <div
-                                    className="relative h-12 w-12 flex-shrink-0 cursor-pointer rounded-full"
+                                    className="relative flex-shrink-0 cursor-pointer rounded-full"
                                     onClick={() => onNavigateToProfile(displayAuthorHandle)}
                                     data-testid="cheer-detail-profile-avatar"
                                 >
@@ -391,7 +392,7 @@ export default function CheerDetailArticleRuntime({
                                     )}
                                 </div>
 
-                                <div className="min-w-0 flex-1">
+                                <div className="min-w-0 flex-1 basis-32">
                                     {isRepost && (
                                         <p className="mb-1 text-body font-bold text-slate-600 dark:text-white">
                                             {isSimpleRepost ? `${selectedPost.author}님 리포스트` : `${selectedPost.author}님 인용`}
@@ -422,7 +423,7 @@ export default function CheerDetailArticleRuntime({
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-1">
+                        <div className="absolute right-0 top-0.5 flex items-center gap-1">
                             {selectedPost.isOwner ? (
                                 <PlainMenu
                                     open={isOwnerMenuOpen}
@@ -519,7 +520,7 @@ export default function CheerDetailArticleRuntime({
                                     </Suspense>
                                 ) : (
                                     <>
-                                        <div className="whitespace-pre-wrap break-words text-body leading-6 font-bold text-slate-900 dark:text-white sm:text-body sm:leading-7">
+                                        <div className="whitespace-pre-wrap break-keep break-words text-body leading-6 font-bold text-slate-900 dark:text-white sm:text-body sm:leading-7">
                                             {renderCheerContent(displayContent, hashtagAccentText, handleTagClick)}
                                         </div>
 

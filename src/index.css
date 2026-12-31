@@ -435,6 +435,21 @@
       position: static;
     }
   }
+  /* 키보드 초점이 하단 CTA 바 밑에 숨지 않도록 바의 자리(위치 + 높이)만큼 띄워 스크롤한다. */
+  @media (max-width: 1023px) {
+    .mate-apply-dock-clearance {
+      scroll-margin-block: 6rem calc(var(--mobile-dock-bottom) + 9rem);
+    }
+  }
+  /* 채팅 입력 상자도 200% 글자에서는 대화를 가리므로 붙여 두지 않는다. */
+  .mate-chat-column {
+    container: mate-chat-column / inline-size;
+  }
+  @container mate-chat-column (max-width: 15rem) {
+    .mate-dock {
+      position: static;
+    }
+  }
   .mate-chat-scroll {
     max-height: 55dvh;
   }

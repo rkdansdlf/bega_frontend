@@ -71,3 +71,5 @@ export const getPartyFlowLabel = (status: PartyStatus): string => {
 
   return '직거래 베타';
 };
+
+export const mateApplySectionCardClass = 'border border-gray-200/80 bg-white dark:border-border/80 dark:bg-card/90';

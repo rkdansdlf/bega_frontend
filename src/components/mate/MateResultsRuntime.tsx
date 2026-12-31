@@ -91,7 +91,7 @@ function MateResultsRuntime({
     return (
       <div
         data-testid="mate-empty-state"
-        className="rounded-3xl border border-gray-200/80 bg-white px-5 py-16 text-center shadow-sm dark:border-white/15 dark:bg-[hsl(var(--surface-raised))]"
+        className="rounded-3xl border border-gray-200/80 break-keep bg-white px-[min(1.25rem,6.25vw)] py-16 text-center [overflow-wrap:break-word] shadow-sm dark:border-white/15 dark:bg-[hsl(var(--surface-raised))]"
       >
         <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-md border border-border bg-muted/40 text-foreground">
           <MateUsersIcon className="h-7 w-7" />
@@ -264,7 +264,7 @@ function MateResultsRuntime({
       <div
         data-testid="mate-results-runtime"
         role="alert"
-        className="rounded-3xl border border-border bg-card px-5 py-14 text-center shadow-sm"
+        className="rounded-3xl border border-border break-keep bg-card px-[min(1.25rem,6.25vw)] py-14 text-center [overflow-wrap:break-word] shadow-sm"
       >
         <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-md border border-border bg-muted/40 text-red-600 dark:text-red-300">
           <MateAlertCircleIcon className="h-7 w-7" />

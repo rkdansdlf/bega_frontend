@@ -12,6 +12,8 @@ export interface PopoverPlacement {
   above: boolean;
   /** Horizontal shift (px, <= 0) that keeps a left-aligned popup inside its bounds. */
   offsetX: number;
+  /** Widest the popup may be (px) to fit between the bounds' side gaps. Known once it has been placed. */
+  maxWidth?: number;
 }
 
 export const POPOVER_GAP = 8;
@@ -45,7 +47,12 @@ export function visibleBoundsOf(el: Element): PopoverBox {
   for (let node = el.parentElement; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
     const style = getComputedStyle(node);
     const rect = node.getBoundingClientRect();
-    if (clips(style.overflowX)) { box.left = Math.max(box.left, rect.left); box.right = Math.min(box.right, rect.right); }
+    if (clips(style.overflowX)) {
+      // clientWidth leaves out the vertical scrollbar, which would otherwise hide the popup's edge.
+      const left = rect.left + node.clientLeft;
+      box.left = Math.max(box.left, left);
+      box.right = Math.min(box.right, left + node.clientWidth);
+    }
     if (clips(style.overflowY)) { box.top = Math.max(box.top, rect.top); box.bottom = Math.min(box.bottom, rect.bottom); }
     if (style.position === 'fixed') break;
   }
@@ -82,7 +89,11 @@ export function useAnchoredPopoverPlacement(
   useLayoutEffect(() => {
     const anchor = anchorRef.current;
     if (!open || !anchor) return;
-    setPlacement(computePopoverPlacement(anchor.getBoundingClientRect(), visibleBoundsOf(anchor), { width, height }));
+    const bounds = visibleBoundsOf(anchor);
+    setPlacement({
+      ...computePopoverPlacement(anchor.getBoundingClientRect(), bounds, { width, height }),
+      maxWidth: Math.max(0, bounds.right - bounds.left - POPOVER_GAP * 2),
+    });
   }, [open, anchorRef, width, height]);
 
   useEffect(() => {

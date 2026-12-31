@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const sourceUrl = new URL('./MateApply.tsx', import.meta.url);
+const sectionsUrl = new URL('./MateApplySections.tsx', import.meta.url);
 
 test('mate apply exposes deterministic route and ticket phases only outside production', async () => {
   const source = await readFile(sourceUrl, 'utf8');
@@ -16,15 +17,19 @@ test('mate apply exposes deterministic route and ticket phases only outside prod
 });
 
 test('mate apply contains route errors, metadata, and amounts inside 320px', async () => {
-  const source = await readFile(sourceUrl, 'utf8');
+  const [source, sections] = await Promise.all([
+    readFile(sourceUrl, 'utf8'),
+    readFile(sectionsUrl, 'utf8'),
+  ]);
 
   assert.match(source, /min-h-dvh[^"\n]*min-w-0[^"\n]*overflow-x-clip/);
   assert.match(source, /data-testid="mate-apply-error"/);
-  assert.match(source, /\[overflow-wrap:anywhere\]/);
+  assert.match(sections, /\[overflow-wrap:anywhere\]/);
   assert.match(source, /max-w-full[^"\n]*whitespace-normal/);
   assert.match(source, /data-testid="mate-apply-back"/);
   assert.match(source, /data-testid="mate-apply-submit-mobile"/);
-  assert.match(source, /break-all[^"\n]*text-right|text-right[^"\n]*break-all/);
+  assert.match(sections, /break-all[^"\n]*text-right|text-right[^"\n]*break-all/);
+  assert.match(source, /break-all[^"\n]*text-lg/);
 });
 
 test('mate apply ticket fallback is visible and announced in both themes', async () => {

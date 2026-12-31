@@ -16,11 +16,13 @@ interface SwipeToRevealRowProps {
 /**
  * 저장 목록처럼 되돌릴 수 있는 삭제에만 씁니다 — 스와이프는 항상
  * 이미 있는 버튼(카드 내부 북마크 토글)의 지름길이라 접근성은
- * 그 버튼이 계속 보장합니다.
+ * 그 버튼이 계속 보장합니다. 닫힌 줄에서도 키보드 포커스는 이 동작에
+ * 닿으므로, 포커스가 오면 카드에 가려지지 않게 줄을 엽니다.
  */
 export default function SwipeToRevealRow({ children, onDelete, deleteLabel = '삭제', className }: SwipeToRevealRowProps) {
   const [translateX, setTranslateX] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const [focusRevealed, setFocusRevealed] = useState(false);
   const dragState = useRef<{ startX: number; startY: number; baseX: number; locked: 'x' | 'y' | null } | null>(null);
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
@@ -67,6 +69,10 @@ export default function SwipeToRevealRow({ children, onDelete, deleteLabel = '�
       >
         <button
           type="button"
+          onFocus={(event) => {
+            if (event.currentTarget.matches(':focus-visible')) setFocusRevealed(true);
+          }}
+          onBlur={() => setFocusRevealed(false)}
           onClick={() => {
             setTranslateX(0);
             onDelete();
@@ -84,8 +90,8 @@ export default function SwipeToRevealRow({ children, onDelete, deleteLabel = '�
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         style={{
-          transform: `translateX(${translateX}px)`,
-          transition: dragging ? 'none' : 'transform 0.22s ease-out',
+          transform: `translateX(${focusRevealed ? -ACTION_WIDTH : translateX}px)`,
+          transition: dragging || focusRevealed ? 'none' : 'transform 0.22s ease-out',
           touchAction: 'pan-y',
         }}
         className="relative select-none bg-[var(--cheer-card-bg)]"

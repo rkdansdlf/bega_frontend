@@ -1,10 +1,15 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { readabilityFindings } from '../support/clippedControls';
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
 
 // Complements, not repeats, the existing loading/error/empty/populated matrix.
 describe('Bookmarks image and closed-swipe keyboard evidence', () => {
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    withoutServiceWorker();
+
+    // Reduced by detection (docs/design-integrity-escape-analysis.md §30-2).
+    for (const [width, font, theme] of [[320, 32, 'light'], [1280, 16, 'dark']] as const) {
         it(`${width}px / ${font}px / ${theme}`, () => {
             const origin = new URL(String(Cypress.config('baseUrl'))), id = `${width}-${font}-${theme}`;
             expect(origin.hostname).to.equal('127.0.0.1');
@@ -14,7 +19,7 @@ describe('Bookmarks image and closed-swipe keyboard evidence', () => {
             let mutationsBlocked = 0, foreignBlocked = 0;
             const observations: Array<Record<string, unknown>> = [], findings: string[] = [];
             const persist = () => cy.writeFile(`${Cypress.config('screenshotsFolder')}/bookmarks-${id}.json`, { width, font, theme, mutationsBlocked, foreignBlocked, findings, observations });
-            cy.intercept({ url: '**', middleware: true }, (req) => {
+            cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
                 const url = new URL(req.url);
                 if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) mutationsBlocked++;
                 if (url.origin !== origin.origin) { foreignBlocked++; return req.reply({ forceNetworkError: true, log: false }); }
@@ -54,6 +59,10 @@ describe('Bookmarks image and closed-swipe keyboard evidence', () => {
                     expect(doc.defaultView!.getComputedStyle(doc.documentElement).fontSize).to.equal(`${font}px`);
                     expect(doc.documentElement.classList.contains('dark')).to.equal(theme === 'dark');
                     observations.push({ state, documentWidth: doc.documentElement.scrollWidth, bodyWidth: doc.body.scrollWidth });
+                    if (Math.max(doc.documentElement.scrollWidth, doc.body.scrollWidth) > doc.documentElement.clientWidth + 1) findings.push(`${state}: document overflow`);
+                    // 스와이프로 밀린 카드는 일부러 상자 밖으로 나가므로 닫힌 상태에서만 읽기 검사를 한다.
+                    if (state !== 'closed-swipe-focus') findings.push(...readabilityFindings(doc.querySelector<HTMLElement>(root)!)
+                        .filter((item) => !item.includes('synthetic-')).map((item) => `${state}: ${item}`));
                 });
                 cy.screenshot(`bookmarks-${id}-${state}`, { capture: 'viewport' }); cy.then(persist);
             };

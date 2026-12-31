@@ -1,4 +1,5 @@
 import { createElement } from 'react';
+import { deriveMateApplyPresentation } from '../../hooks/useMateApplyForm';
 import type { SeatViewPhoto } from '../../api/diary';
 import type { MateManageContentRuntimeProps } from '../../components/mate/MateManageContentRuntime';
 import type { MateManageEditFormState } from '../../components/mate/MateManageContentRuntime';
@@ -2115,6 +2116,41 @@ const resolveMateHostTrustSummaryCardAdapter = (
   };
 };
 
+const resolveMateApplySectionAdapter = (
+  context: ComponentStateAdapterContext,
+  section: 'amount-policy' | 'message' | 'party-summary',
+): ComponentStateAdapterResult => {
+  requireStateValueFromMap(context, 'data', { single: 'single' });
+  const status = section === 'message'
+    ? 'MATCHED'
+    : resolveDeclaredVariant<'MATCHED' | 'SELLING'>(context, 'flow', {
+      participation: 'MATCHED',
+      selling: 'SELLING',
+    });
+  const theme = resolveDeclaredVariant<'dark' | 'light'>(context, 'theme', {
+    dark: 'dark',
+    light: 'light',
+  });
+  const party: Party = { ...matePartyFixture('single', false, status), price: 35000 };
+  const message = '함께 즐겁고 안전하게 관람하고 싶어요!';
+  const presentation = deriveMateApplyPresentation({
+    party,
+    paymentCapabilityState: { isPending: false, isError: false, sellingPaymentRequired: false },
+    isSubmitting: false,
+    message,
+  });
+
+  return {
+    props: {
+      'amount-policy': { presentation, isSubmitting: false, onSubmit: () => undefined },
+      message: { message, onChange: () => undefined },
+      'party-summary': { party, presentation },
+    }[section],
+    surfaceClassName: 'block min-h-0 w-full max-w-3xl overflow-visible bg-background p-2 shadow-none',
+    theme,
+  };
+};
+
 const resolveMateQuickCheckInCardAdapter = (
   context: ComponentStateAdapterContext,
 ): ComponentStateAdapterResult => {
@@ -2182,7 +2218,47 @@ const resolveMatePendingReviewCardAdapter = (
   };
 };
 
+const resolveMateCheckInDiaryPrefillCardAdapter = (
+  context: ComponentStateAdapterContext,
+): ComponentStateAdapterResult => {
+  const data = requireStateValueFromMap(context, 'data', {
+    single: 'single',
+    populated: 'populated',
+    'long-korean': 'long-korean',
+  });
+  const theme = resolveDeclaredVariant<'light' | 'dark'>(context, 'theme', {
+    light: 'light',
+    dark: 'dark',
+  });
+  const isLongKorean = data === 'long-korean';
+  const section = isLongKorean ? '1루 내야 지정석 응원단상 바로 앞 통로 쪽 구역' : '레드석';
+
+  return {
+    props: {
+      partyId: 101,
+      initialPrefill: {
+        eligible: true,
+        partyId: 101,
+        gameDate: '2026-08-15',
+        stadium: '잠실야구장',
+        section,
+        seatDetail: '105블록',
+        alreadyWritten: data === 'populated',
+        existingDiaryId: data === 'populated' ? 555 : null,
+        suggestedMemo: `잠실야구장 ${section} 105블록에서 OB vs LG 메이트 직관!`,
+      },
+    },
+    captureSelector: '[data-testid="mate-checkin-diary-prefill-card"]',
+    surfaceClassName: 'block min-h-0 w-full max-w-sm overflow-visible bg-background p-2 shadow-none',
+    theme,
+  };
+};
+
 export const mateStateAdapters: Record<string, ComponentStateAdapter> = {
+  'mate.apply-amount-policy': (context) => resolveMateApplySectionAdapter(context, 'amount-policy'),
+  'mate.apply-message': (context) => resolveMateApplySectionAdapter(context, 'message'),
+  'mate.apply-party-summary': (context) => resolveMateApplySectionAdapter(context, 'party-summary'),
+  'mate.checkin-diary-prefill-card': (context) => resolveMateCheckInDiaryPrefillCardAdapter(context),
   'mate.quick-check-in-card': (context) => resolveMateQuickCheckInCardAdapter(context),
   'mate.pending-review-card': (context) => resolveMatePendingReviewCardAdapter(context),
   'mate.guide-panel': (context) => resolveMateGuidePanelAdapter(context),

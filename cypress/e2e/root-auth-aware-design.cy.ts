@@ -1,18 +1,18 @@
 /// <reference types="cypress" />
 
+import { outsideBox } from '../support/clippedControls';
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
 
 type ThemeMode = 'light' | 'dark';
 
-const cases = [320, 390, 1280].flatMap((width) => [16, 32].flatMap((fontSize) => (
-  (['light', 'dark'] as const).map((theme) => ({
-    id: `${width}-${fontSize}-${theme}`,
-    width,
-    height: width === 1280 ? 900 : 844,
-    fontSize,
-    theme,
-  }))
-)));
+// 남긴 칸이 이전 전체 칸이 잡던 결함을 모두 잡는다(docs/design-integrity-escape-analysis.md §29).
+const cases = ([[320, 32, 'light'], [1280, 16, 'dark']] as [number, number, ThemeMode][]).map(([width, fontSize, theme]) => ({
+  id: `${width}-${fontSize}-${theme}`,
+  width,
+  height: width === 1280 ? 900 : 844,
+  fontSize,
+  theme,
+}));
 
 describe('Authenticated root entry responsive route', () => {
   for (const scenario of cases) {
@@ -65,6 +65,11 @@ describe('Authenticated root entry responsive route', () => {
         body: { success: true, data: toAuthApiUser(viewer) },
       });
 
+      cy.intercept('GET', `${origin}/api/dm/unread-summary`, {
+        statusCode: 200,
+        body: { success: true, data: { unreadRoomCount: 0 } },
+      }).as('dmUnreadSummary');
+
       cy.viewport(scenario.width, scenario.height);
       cy.visit('/', {
         onBeforeLoad(win) {
@@ -93,6 +98,17 @@ describe('Authenticated root entry responsive route', () => {
           .to.be.at.most(scenario.width + 1);
       });
 
+      cy.contains('h1', 'KBO LEAGUE', { timeout: 20000 }).should(($title) => {
+        const { left, right } = $title[0].getBoundingClientRect();
+        expect(left, 'home title left edge').to.be.at.least(0);
+        expect(right, 'home title right edge').to.be.at.most(scenario.width);
+      });
+      cy.get('[data-testid="navbar-capsule"]').should(($navbar) => {
+        expect(outsideBox($navbar[0], 'a, button, span, img'), 'navbar contents').to.deep.equal([]);
+      });
+
+      // 채팅 알림 배지는 화면이 뜬 뒤에 늦게 부른다. 기다리지 않으면 느린 기기에서만 확인된다.
+      cy.wait('@dmUnreadSummary');
       cy.screenshot(`root-auth-aware-${scenario.id}`, { capture: 'viewport' });
       cy.then(() => {
         expect(writes, 'API mutations').to.deep.equal([]);

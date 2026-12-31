@@ -1,10 +1,15 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { readabilityFindings } from '../support/clippedControls';
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
 
 // Bootstrap POST is intercepted locally; never send, delete or mark real messages read.
 describe('DM conversation request-state design', () => {
-  for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+  withoutServiceWorker();
+
+  // Reduced by detection (docs/design-integrity-escape-analysis.md §30-2).
+  for (const [width, font, theme] of [[320, 32, 'light'], [1280, 16, 'dark']] as const) {
     it(`${width}px / ${font}px / ${theme}`, () => {
       const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
       expect(new URL(origin).hostname).to.equal('127.0.0.1');
@@ -21,7 +26,7 @@ describe('DM conversation request-state design', () => {
       const persist = () => cy.then(() => cy.writeFile(`${Cypress.config('screenshotsFolder')}/dm-request-${id}.json`, {
         width, font, theme, recovery, bootstrapCount, historyCount, socketFactories, foreignBlocked, mutations, unexpected, findings, observations, finished,
       }));
-      cy.intercept({ url: '**', middleware: true }, (req) => {
+      cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
         const url = new URL(req.url);
         const bootstrap = req.method === 'POST' && url.origin === origin && url.pathname === '/api/dm/rooms' && url.search === '';
         if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method) && !bootstrap) {
@@ -66,6 +71,7 @@ describe('DM conversation request-state design', () => {
           if (title) observations.push({ state, titleWidth: title.getBoundingClientRect().width,
             titleHeight: title.getBoundingClientRect().height, titleText: title.textContent });
           if (documentWidth > width + 1) findings.push(`${state}: document overflow ${documentWidth}/${width}`);
+          findings.push(...readabilityFindings(main).filter((item) => !item.includes('@synthetic_dm_peer')).map((item) => `${state}: ${item}`));
           if (clipped.length) findings.push(`${state}: horizontal content clipping`);
         });
         persist(); cy.screenshot(`dm-request-${id}-${state}`, { capture: 'viewport' });

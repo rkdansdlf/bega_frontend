@@ -34,6 +34,8 @@ const DEFAULT_IMAGE_UPLOAD_RESULT: UploadDiaryImagesResponse = {
 };
 
 const AUTO_SELECT_CONFIDENCE = 0.7;
+// 조회 전·실패 시에도 참조가 같아야 날짜 초기화 effect가 렌더마다 다시 돌지 않는다.
+const EMPTY_DIARY_ENTRIES: DiaryEntry[] = [];
 
 interface SeatViewSelectionState {
   open: boolean;
@@ -170,7 +172,7 @@ export const useDiaryView = (
 
   const dateStr = useMemo(() => formatDateString(selectedDate), [selectedDate]);
 
-  const { data: diaryEntries = [], isLoading: entriesLoading } = useQuery({
+  const { data: diaryEntries = EMPTY_DIARY_ENTRIES, isLoading: entriesLoading } = useQuery({
     queryKey: PRIVATE_QUERY_KEYS.diaries(viewerScope),
     queryFn: () => fetchDiaries(),
     enabled: visualQaStateOverride === undefined,
@@ -202,7 +204,8 @@ export const useDiaryView = (
   }, [effectiveDiaryEntries, initialDateString]);
 
   useEffect(() => {
-    if (!pendingDraft?.date) {
+    // 일기 목록이 늦게 도착하면 날짜 초기화 effect가 폼을 비우므로, 그 뒤에 초안을 적용한다.
+    if (!pendingDraft?.date || entriesLoading) {
       return;
     }
 
@@ -224,6 +227,7 @@ export const useDiaryView = (
       block: pendingDraft.block ?? existingEntry?.block ?? '',
       seatRow: pendingDraft.seatRow ?? existingEntry?.seatRow ?? '',
       seatNumber: pendingDraft.seatNumber ?? existingEntry?.seatNumber ?? '',
+      memo: pendingDraft.memo ?? existingEntry?.memo ?? '',
     });
     const draftKey = `${pendingDraft.stadium ?? ''}:${pendingDraft.date}:${pendingDraft.section ?? ''}:${pendingDraft.block ?? ''}`;
     const stadiumDraftToastLabels: Record<string, string> = {
@@ -239,7 +243,7 @@ export const useDiaryView = (
       toast.success(`${stadiumDraftToastLabel} 좌석 정보가 반영되었습니다`);
     }
     clearPendingDraft();
-  }, [clearPendingDraft, effectiveDiaryEntries, pendingDraft, resetForm, updateForm]);
+  }, [clearPendingDraft, effectiveDiaryEntries, entriesLoading, pendingDraft, resetForm, updateForm]);
 
   const { data: availableGames = [], isLoading: gamesLoading } = useQuery({
     queryKey: ['games', dateStr],

@@ -6,15 +6,23 @@ import {
 } from '../support/predictionPage';
 
 describe('Prediction ranking viewer-session isolation', () => {
+  let clock: { tick: (ms: number) => void } | undefined;
+
   it('ignores a delayed viewer A ranking response after switching to viewer B', () => {
-    let rankingInitRequestCount = 0;
+    // 개발 모드는 처음 부를 때 요청을 두 번 보낸다. 순서가 아니라 로그인한 사람으로 나눠 센다.
+    let isViewerB = false;
+    let releaseViewerA: () => void = () => {};
+    const viewerAReleased = new Promise<void>((resolve) => { releaseViewerA = resolve; });
+    let viewerARequestCount = 0;
+    let viewerBRequestCount = 0;
     const unexpectedExternalRequests: string[] = [];
 
     cy.visit('about:blank');
     cy.clearAllCookies();
     cy.clearAllLocalStorage();
     cy.mockAPI({ skipRankings: true });
-    cy.clock(new Date('2026-02-03T12:00:00').getTime(), ['Date', 'setTimeout', 'clearTimeout']);
+    cy.clock(new Date('2026-02-03T12:00:00').getTime(), ['Date', 'setTimeout', 'clearTimeout'])
+      .then((created) => { clock = created; });
     installPredictionAuthenticatedSessionIntercept('getRankingIsolationSession');
 
     cy.intercept(/^https?:\/\/(?!(?:localhost|127\.0\.0\.1)(?::|\/|$))/, (request) => {
@@ -38,11 +46,10 @@ describe('Prediction ranking viewer-session isolation', () => {
     });
 
     cy.intercept('GET', '**/api/predictions/ranking/init*', (request) => {
-      rankingInitRequestCount += 1;
-      if (rankingInitRequestCount === 1) {
+      if (!isViewerB) {
+        viewerARequestCount += 1;
         request.reply({
           statusCode: 200,
-          delay: 8000,
           body: {
             seasonYear: 2026,
             saved: {
@@ -57,6 +64,7 @@ describe('Prediction ranking viewer-session isolation', () => {
         return;
       }
 
+      viewerBRequestCount += 1;
       request.reply({
         statusCode: 200,
         body: { seasonYear: 2026, saved: null },
@@ -68,6 +76,15 @@ describe('Prediction ranking viewer-session isolation', () => {
       token: 'ranking-session-isolation-fixture',
       resetStorage: true,
       onBeforeLoad: (win) => {
+        // 브라우저는 같은 주소의 요청을 줄 세운다. 서버에서 늦추면 B의 응답까지 밀려 A가 늦게 오는 일이 없으므로 받은 뒤에 붙잡아 둔다.
+        const originalFetch = win.fetch.bind(win);
+        win.fetch = async (...args: Parameters<typeof fetch>) => {
+          const url = typeof args[0] === 'object' && 'url' in args[0] ? args[0].url : String(args[0]);
+          const holdForViewerA = !isViewerB && url.includes('/predictions/ranking/init');
+          const response = await originalFetch(...args);
+          if (holdForViewerA) await viewerAReleased;
+          return response;
+        };
         win.Kakao = {
           isInitialized: () => true,
           init: () => {},
@@ -77,11 +94,10 @@ describe('Prediction ranking viewer-session isolation', () => {
     });
     cy.contains('전력분석실', { timeout: 20000 }).should('be.visible');
     cy.contains('button', '순위예측').click({ force: true });
-    cy.tick(100);
-    cy.wait(200);
-    cy.tick(100);
+    // 화면 조각이 늦게 도착해도 멈춘 시계 때문에 요청이 빠지지 않도록 기다리는 동안 계속 돌린다.
     cy.wrap(null).should(() => {
-      expect(rankingInitRequestCount, 'viewer A ranking init request started').to.eq(1);
+      clock?.tick(100);
+      expect(viewerARequestCount, 'viewer A ranking init request started').to.be.at.least(1);
     });
 
     cy.window().then(async (win) => {
@@ -103,6 +119,7 @@ describe('Prediction ranking viewer-session isolation', () => {
           };
         };
       };
+      isViewerB = true;
       authModule.useAuthStore.getState().login(
         'viewer-b@example.invalid',
         'Viewer B',
@@ -118,7 +135,7 @@ describe('Prediction ranking viewer-session isolation', () => {
     });
 
     cy.wrap(null).should(() => {
-      expect(rankingInitRequestCount, 'viewer B ranking init request started').to.eq(2);
+      expect(viewerBRequestCount, 'viewer B ranking init request started').to.be.at.least(1);
     });
     cy.get('[data-testid="ranking-reset-btn"]', { timeout: 20000 }).should('be.visible');
     cy.window().then(async (win) => {
@@ -137,7 +154,9 @@ describe('Prediction ranking viewer-session isolation', () => {
       expect(viewerBState.isPredictionSaved).to.eq(false);
     });
 
-    cy.wait('@rankingInitRequests');
+    cy.then(() => releaseViewerA());
+    // 늦게 온 A의 응답을 화면이 처리할 틈을 준 뒤에 본다. 바로 보면 섞여 들어와도 통과한다.
+    cy.wait(500);
     cy.window().then(async (win) => {
       const predictionModule = await win.eval("import('/src/store/predictionStore.ts')") as {
         usePredictionStore: {

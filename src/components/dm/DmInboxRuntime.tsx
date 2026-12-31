@@ -7,11 +7,16 @@ import { PRIVATE_QUERY_KEYS } from '../../utils/privateQueryKeys';
 import { useViewerQueryScope } from '../../hooks/useViewerQueryScope';
 import type { DmInboxRoom } from '../../types/dm';
 import { ProfileAvatar } from '../ui/ProfileAvatar';
-import { DirectMessageMessageCircleIcon as MessageCircleIcon } from './DirectMessageIcons';
+import { Button } from '../ui/button';
+import {
+  DirectMessageMessageCircleIcon as MessageCircleIcon,
+  DirectMessageXCircleIcon as XCircleIcon,
+} from './DirectMessageIcons';
 
 export type DmInboxRuntimeVisualQaStateOverride = {
   rooms: DmInboxRoom[];
   isLoading: boolean;
+  hasLoadError?: boolean;
   onRoomClick?: (room: DmInboxRoom) => void;
 };
 
@@ -104,7 +109,7 @@ const RoomRow = ({ room, onClick }: { room: DmInboxRoom; onClick: () => void }) 
 };
 
 const EmptyState = () => (
-  <div className="flex flex-col items-center justify-center py-20 text-center">
+  <div className="flex flex-col items-center justify-center break-keep py-20 text-center">
     <div className="mb-4 rounded-full bg-gray-100 p-6 dark:bg-secondary">
       <MessageCircleIcon className="h-8 w-8 text-gray-400 dark:text-gray-500" />
     </div>
@@ -112,6 +117,23 @@ const EmptyState = () => (
     <p className="text-sm text-gray-500 dark:text-gray-400">
       팔로우한 사용자의 프로필에서 메시지를 보내보세요.
     </p>
+  </div>
+);
+
+const ErrorState = ({ onRetry }: { onRetry: () => void }) => (
+  <div
+    className="flex flex-col items-center justify-center break-keep py-20 text-center"
+    data-testid="dm-inbox-error"
+    role="alert"
+  >
+    <XCircleIcon className="mb-4 h-12 w-12 text-red-600 dark:text-red-500" />
+    <p className="mb-1 font-bold text-gray-900 dark:text-white">대화 목록을 불러오지 못했습니다</p>
+    <p className="text-sm text-gray-500 dark:text-gray-400">
+      네트워크 상태를 확인하고 다시 시도해 주세요.
+    </p>
+    <Button variant="outline" size="touch" className="mt-4" onClick={onRetry} data-testid="dm-inbox-retry">
+      다시 시도
+    </Button>
   </div>
 );
 
@@ -133,6 +155,7 @@ export default function DmInboxRuntime({
   });
   const rooms = visualQaStateOverride?.rooms ?? inboxQuery.data ?? [];
   const isLoading = visualQaStateOverride?.isLoading ?? inboxQuery.isLoading;
+  const hasLoadError = visualQaStateOverride?.hasLoadError ?? inboxQuery.isLoadingError;
 
   const handleRoomClick = (room: DmInboxRoom) => {
     visualQaStateOverride?.onRoomClick?.(room);
@@ -164,6 +187,8 @@ export default function DmInboxRuntime({
               </div>
             ))}
           </div>
+        ) : hasLoadError ? (
+          <ErrorState onRetry={() => { void inboxQuery.refetch(); }} />
         ) : rooms.length === 0 ? (
           <EmptyState />
         ) : (
