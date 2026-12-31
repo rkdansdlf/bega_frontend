@@ -134,7 +134,7 @@ const consistencyLockFiles = [
 const inlineSvgAllowedFiles = new Set([
   'auth/Login.tsx',
   'chatbot/CoachBriefingContentCardRuntime.tsx',
-  'stadium/StadiumGuideRuntimeSeatMaps.gwangju.ts',
+  'stadium/StadiumGuideRuntimeSeatMaps.gwangju.test.ts',
   'design-slop-guard.test.ts',
   'common/ImageLightbox.mobile.test.tsx',
   'admin/ClientErrorTrendChart.mobile.test.tsx',
