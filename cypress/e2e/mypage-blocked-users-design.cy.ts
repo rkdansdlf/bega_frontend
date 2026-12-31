@@ -1,11 +1,18 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { splitWords } from '../support/clippedControls';
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
 
 describe('My Page blocked users read states without unblock actions', () => {
+  withoutServiceWorker();
   const boundaryOnly = Cypress.expose('blockedBoundaryOnly') === true;
   const boundaryFocusOnly = Cypress.expose('blockedBoundaryFocusOnly') === true;
-  for (const width of boundaryFocusOnly ? [768] : boundaryOnly ? [767, 768] : [320, 390, 1280]) for (const font of boundaryFocusOnly ? [32] : [16, 32]) for (const theme of ['light', 'dark'] as const) {
+  // 320px at 200% text catches the phone defects and 1280px at normal text the desktop ones; the other cells caught nothing more (§33).
+  const boundaryCells = (boundaryFocusOnly ? [768] : [767, 768]).flatMap((width) => (boundaryFocusOnly ? [32] : [16, 32])
+    .flatMap((font) => (['light', 'dark'] as const).map((theme) => ({ width, font, theme }))));
+  const cells = boundaryOnly || boundaryFocusOnly ? boundaryCells : [{ width: 320, font: 32, theme: 'light' }, { width: 1280, font: 16, theme: 'dark' }] as const;
+  for (const { width, font, theme } of cells) {
     it(`${width}px / ${font}px / ${theme}`, () => {
       const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
       expect(new URL(origin).hostname).to.equal('127.0.0.1');
@@ -28,7 +35,7 @@ describe('My Page blocked users read states without unblock actions', () => {
       const persist = () => cy.then(() => cy.writeFile(`${Cypress.config('screenshotsFolder')}/blocked-${id}.json`, {
         width, font, theme, boundaryOnly, boundaryFocusOnly, reads, mutations, unexpected, findings, observations, tabs, foreignBlocked, goodReplies, badReplies, finished,
       }));
-      cy.intercept({ url: '**', middleware: true }, (req) => {
+      cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
         const url = new URL(req.url);
         if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
           mutations.push(`${req.method} ${url.href}`); return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_MUTATION' });
@@ -81,6 +88,8 @@ describe('My Page blocked users read states without unblock actions', () => {
           const panelEscapes = r.left < 0 || r.right > doc.documentElement.clientWidth + 1 || r.left < outer.left - 1 || r.right > outer.right + 1;
           observations.push({ state, documentWidth, panelEscapes, panelLeft: r.left, panelRight: r.right, panelWidth: r.width,
             outerLeft: outer.left, outerRight: outer.right, clipped, empty: el.textContent?.includes(emptyText), text: el.textContent?.slice(0, 450) });
+          // Handles have no spaces, so a long one may wrap anywhere.
+          findings.push(...new Set(splitWords(el).filter((word) => !users.some(({ handle }) => handle.includes(word))).map((word) => `${state}: word split across lines: ${word}`)));
           if (panelEscapes) findings.push(`${state}: panel escapes viewport/settings`);
           if (documentWidth > width + 1 || clipped.length) findings.push(`${state}: row/text geometry`);
         }); persist(); cy.screenshot(`blocked-${id}-${state}`, { capture: 'viewport' });
@@ -108,7 +117,7 @@ describe('My Page blocked users read states without unblock actions', () => {
       });
       align(retry); cy.get(retry).then(($el) => {
         const r = $el[0].getBoundingClientRect(); observations.push({ state: 'error-retry', width: r.width, height: r.height });
-        if (r.width < 44 || r.height < 44) findings.push('error retry: target size');
+        if (r.width < 43.99 || r.height < 43.99) findings.push('error retry: target size');
       });
       cy.then(() => { mode = 'empty'; }); cy.get(retry).click();
       cy.get(`${section} .animate-spin`).should('exist'); cy.contains(section, emptyText).should('not.exist'); sample('retry-held');

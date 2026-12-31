@@ -184,9 +184,9 @@ export default function UserProfile({
                     </div>
                     {/* 이름 & 핸들 */}
                     <div className="px-6 pt-4 pb-6 space-y-3">
-                        <Skeleton className="h-8 w-40" />
+                        <Skeleton className="h-8 w-40 max-w-full" />
                         <Skeleton className="h-4 w-28" />
-                        <div className="flex gap-2">
+                        <div className="flex flex-wrap gap-2">
                             <Skeleton className="h-6 w-20 rounded-full" />
                             <Skeleton className="h-6 w-24 rounded-full" />
                         </div>
@@ -207,13 +207,13 @@ export default function UserProfile({
                 </div>
                 {/* 게시글 섹션 스켈레톤 */}
                 <div className="mt-6 px-4 space-y-4">
-                    <Skeleton className="h-7 w-36" />
+                    <Skeleton className="h-7 w-36 max-w-full" />
                     {[1, 2, 3].map((i) => (
                         <div key={i} className="bg-[var(--cheer-card-bg)] border border-[var(--cheer-line-10)] rounded-xl p-4 space-y-3">
                             <div className="flex items-center gap-3">
                                 <Skeleton className="h-10 w-10 rounded-full" />
-                                <div className="space-y-1 flex-1">
-                                    <Skeleton className="h-4 w-24" />
+                                <div className="min-w-0 space-y-1 flex-1">
+                                    <Skeleton className="h-4 w-24 max-w-full" />
                                     <Skeleton className="h-3 w-16" />
                                 </div>
                             </div>
@@ -453,7 +453,7 @@ export default function UserProfile({
                                     navigate(messagePath);
                                 }
                             }}
-                            className="w-full"
+                            className="w-full sm:min-h-11"
                             style={canMessageUser ? {
                                 backgroundColor: theme.primary,
                                 color: theme.contrastText,

@@ -1,4 +1,4 @@
-import { type ChangeEvent, useCallback, useEffect, useMemo, useState } from 'react';
+import { type ChangeEvent, useCallback, useEffect, useMemo, useState, useRef } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { uploadProfileImage, updateProfile, checkNicknameAvailability } from '../api/profile';
 import { ProfileUpdateData, UserProfile, NicknameCheckState } from '../types/profile';
@@ -96,6 +96,11 @@ export const useProfileEdit = ({
   const [email, setEmail] = useState(initialEmail);
   const [editingFavoriteTeam, setEditingFavoriteTeamState] = useState(normalizeFavoriteTeam(initialFavoriteTeam));
   const [bio, setBioState] = useState(initialBio || '');
+  const isMountedRef = useRef(true);
+  useEffect(() => {
+    isMountedRef.current = true;
+    return () => { isMountedRef.current = false; };
+  }, []);
   const [newProfileImageFile, setNewProfileImageFile] = useState<File | null>(null);
   const [showTeamTest, setShowTeamTest] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -256,7 +261,8 @@ export const useProfileEdit = ({
       setLastSavedAt(new Date());
       setSaveMessage('저장됨');
       toast.success('변경사항이 적용되었습니다.');
-      onSave();
+      // onSave moves to another My Page view, which would pull back a viewer who already left.
+      if (isMountedRef.current) onSave();
     },
     onError: (error: unknown) => {
       if (!isCurrentViewer(userId)) return;

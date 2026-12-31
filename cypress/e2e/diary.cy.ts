@@ -1,5 +1,7 @@
 /// <reference types="cypress" />
 
+import { withoutServiceWorker } from '../support/requestIsolation';
+
 type DiaryEntry = {
     id: number;
     date: string;
@@ -180,6 +182,7 @@ const expectToast = (message: string) => {
 };
 
 describe('Personal Diary', () => {
+    withoutServiceWorker();
     let diaryEntries: DiaryEntry[];
     let diaryStatistics: Record<string, unknown>;
 
@@ -201,6 +204,8 @@ describe('Personal Diary', () => {
         const now = new Date('2024-05-15T12:00:00').getTime();
         cy.clock(now, ['Date']);
 
+        // The colour checks below are for the dark theme, which is no longer the default.
+        cy.on('window:before:load', (win) => win.localStorage.setItem('kbo-theme', 'dark'));
         cy.login('user');
         cy.mockAPI();
 
