@@ -1,41 +1,27 @@
-import { startTransition, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'sonner';
-import {
-  CHATBOT_STATUS_RATE_LIMIT,
-  CHATBOT_STATUS_SERVICE_UNAVAILABLE,
-  CHATBOT_STREAM_INCOMPLETE_ERROR,
-  CHATBOT_STREAM_TEMPORARY_ERROR,
-  CHATBOT_STREAM_TIMEOUT_ERROR,
-  isChatStreamStatusError,
-  isStreamAbortError,
-} from '../api/stream';
 import { useAuthSession } from '../store/authStore';
 import { isViewerQueryScopeCurrent, type ViewerQueryScope } from '../utils/viewerQueryScope';
 import {
   ChatFavoriteItem,
   ChatMeta,
   ChatMessageStatus,
-  ChatQueueStatus,
   ChatSessionSummary,
   Message,
   StoredChatMessage,
   ChatFeedbackRating,
 } from '../types/chatbot';
-import { appendTextToBotMessage, buildHistoryPayload } from '../utils/chatbot';
+import { buildHistoryPayload } from '../utils/chatbot';
 import {
   AiChatSessionTitleFallback,
   buildAssistantPersistencePayload,
   buildSessionTitle,
   clearStoredChatUiState,
-  createBotPlaceholder,
-  createMessageId,
   createOptimisticUserMessage,
   createSystemGreeting,
   getChatBotCurrentSessionStorageKey,
   getChatBotCurrentSessionTitleStorageKey,
   getChatBotPendingMessageStorageKey,
-  isChatStreamEventLikeError,
-  isRateLimitLikeError,
   normalizeStoredMessage,
   persistSessionState,
   readStoredPendingMessage,
@@ -43,6 +29,10 @@ import {
   readStoredSessionTitle,
   resolveChatBotFailureText,
 } from './chatBotStorageAndHelpers';
+import {
+  useChatBotStreamRunner,
+  type QueuedChatMessage,
+} from './useChatBotStreamRunner';
 
 export {
   getChatBotCurrentSessionStorageKey,
@@ -52,34 +42,14 @@ export {
 };
 
 const GREETING_TEXT = '안녕하세요! 야구 가이드 BEGA입니다. 무엇을 도와드릴까요?';
-const DEFAULT_RETRY_SECONDS = 10;
-const MAX_BACKOFF_SECONDS = 40;
-const JITTER_MIN_SECONDS = 1;
-const JITTER_MAX_SECONDS = 2;
-const STREAMING_BUFFER_FLUSH_INTERVAL_MS = 64;
-
-type QueuedMessage = {
-  viewerScope: ViewerQueryScope;
-  sessionId: number;
-  historyPayload: Array<{ role: 'user' | 'assistant'; content: string }> | null;
-  userMessage: Message;
-};
 
 let chatSessionsModulePromise: Promise<typeof import('../api/chatSessions')> | null = null;
-let chatBotStreamModulePromise: Promise<typeof import('../api/chatbot')> | null = null;
 
 const loadChatSessionsModule = () => {
   if (!chatSessionsModulePromise) {
     chatSessionsModulePromise = import('../api/chatSessions');
   }
   return chatSessionsModulePromise;
-};
-
-const loadChatBotStreamModule = () => {
-  if (!chatBotStreamModulePromise) {
-    chatBotStreamModulePromise = import('../api/chatbot');
-  }
-  return chatBotStreamModulePromise;
 };
 
 // Matches the question length the AI feedback endpoint accepts.
@@ -96,15 +66,8 @@ export const useChatBot = (initialOpen = false) => {
   const [sessionViewerId, setSessionViewerId] = useState(userId);
   const [messages, setMessages] = useState<Message[]>([]);
   const [inputMessage, setInputMessage] = useState('');
-  const [isTyping, setIsTyping] = useState(false);
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [messageQueue, setMessageQueue] = useState<QueuedMessage[]>([]);
-  const [rateLimitActive, setRateLimitActive] = useState(false);
-  const [rateLimitUntil, setRateLimitUntil] = useState<number | null>(null);
-  const [rateLimitCountdown, setRateLimitCountdown] = useState(0);
-  const [queueStatus, setQueueStatus] = useState<ChatQueueStatus | null>(null);
-  const [failureCount, setFailureCount] = useState(0);
-  const [pendingMessage, setPendingMessage] = useState(() => readStoredPendingMessage(userId));
+  const [messageQueue, setMessageQueue] = useState<QueuedChatMessage[]>([]);
+  const [pendingMessage, setPendingMessage] = useState<string>(() => readStoredPendingMessage(userId));
   const [isLoadingMessages, setIsLoadingMessages] = useState(() => readStoredSessionId(userId) !== null);
   const [sessionListVersion, setSessionListVersion] = useState(0);
   const [favoritesVersion, setFavoritesVersion] = useState(0);
@@ -119,242 +82,7 @@ export const useChatBot = (initialOpen = false) => {
   const currentSessionIdRef = useRef<number | null>(currentSessionId);
   const currentSessionTitleRef = useRef<string>(currentSessionTitle);
   const locallyCreatedSessionIdRef = useRef<number | null>(null);
-  const activeStreamAbortControllerRef = useRef<AbortController | null>(null);
-  const activeBotMessageIdRef = useRef<string | null>(null);
   const activeBotMessageIndexRef = useRef<number | null>(null);
-  const activeRequestSeqRef = useRef(0);
-  const streamingBuffer = useRef('');
-  const streamingFlushTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const updateBotMessageById = (
-    botMessageId: string | null | undefined,
-    updater: (message: Message) => Message,
-    options?: { deferred?: boolean },
-  ) => {
-    const applyUpdate = () => setMessages((prev) => {
-      if (prev.length === 0) {
-        return prev;
-      }
-
-      const knownIndex = activeBotMessageIndexRef.current;
-      const targetIndex = botMessageId && knownIndex !== null && prev[knownIndex]?.id === botMessageId
-        ? knownIndex
-        : (() => {
-          for (let index = prev.length - 1; index >= 0; index -= 1) {
-            if (prev[index].sender === 'bot' && (!botMessageId || prev[index].id === botMessageId)) {
-              return index;
-            }
-          }
-          return -1;
-        })();
-
-      if (targetIndex < 0) {
-        return prev;
-      }
-
-      const current = prev[targetIndex];
-      if (current.sender !== 'bot') {
-        return prev;
-      }
-
-      const next = prev.slice();
-      next[targetIndex] = updater(current);
-      activeBotMessageIndexRef.current = targetIndex;
-      return next;
-    });
-
-    if (options?.deferred) {
-      startTransition(applyUpdate);
-      return;
-    }
-
-    applyUpdate();
-  };
-
-  const clearScheduledStreamingFlush = () => {
-    if (streamingFlushTimeoutRef.current) {
-      clearTimeout(streamingFlushTimeoutRef.current);
-      streamingFlushTimeoutRef.current = null;
-    }
-  };
-
-  const flushStreamingBuffer = (botMessageId?: string | null) => {
-    clearScheduledStreamingFlush();
-
-    if (!streamingBuffer.current) {
-      return;
-    }
-
-    const bufferedText = streamingBuffer.current;
-    streamingBuffer.current = '';
-    updateBotMessageById(
-      botMessageId ?? activeBotMessageIdRef.current,
-      (message) => appendTextToBotMessage(message, bufferedText),
-      { deferred: true },
-    );
-  };
-
-  const scheduleStreamingFlush = (botMessageId?: string | null) => {
-    if (!streamingBuffer.current || streamingFlushTimeoutRef.current) {
-      return;
-    }
-
-    streamingFlushTimeoutRef.current = setTimeout(() => {
-      streamingFlushTimeoutRef.current = null;
-      flushStreamingBuffer(botMessageId);
-    }, STREAMING_BUFFER_FLUSH_INTERVAL_MS);
-  };
-
-  useEffect(() => () => {
-    clearScheduledStreamingFlush();
-  }, []);
-
-  useEffect(() => {
-    currentSessionIdRef.current = currentSessionId;
-  }, [currentSessionId]);
-
-  useEffect(() => {
-    currentSessionTitleRef.current = currentSessionTitle;
-  }, [currentSessionTitle]);
-
-  useEffect(() => {
-    const previousScope = previousViewerScopeRef.current;
-    if (previousScope.viewerId === viewerScope.viewerId
-      && previousScope.sessionEpoch === viewerScope.sessionEpoch) {
-      return;
-    }
-
-    activeRequestSeqRef.current += 1;
-    activeStreamAbortControllerRef.current?.abort(new DOMException('viewer changed', 'AbortError'));
-    activeStreamAbortControllerRef.current = null;
-    activeBotMessageIdRef.current = null;
-    activeBotMessageIndexRef.current = null;
-    clearScheduledStreamingFlush();
-    streamingBuffer.current = '';
-    setIsLoadingMessages(false);
-    setMessages([]);
-    setCurrentSessionId(null);
-    setCurrentSessionTitle(AiChatSessionTitleFallback);
-    currentSessionIdRef.current = null;
-    currentSessionTitleRef.current = AiChatSessionTitleFallback;
-    setMessageQueue([]);
-    setQueueStatus(null);
-    setPendingMessage('');
-    setInputMessage('');
-    setIsProcessing(false);
-    setIsTyping(false);
-    setRateLimitActive(false);
-    setRateLimitUntil(null);
-    setRateLimitCountdown(0);
-    setFailureCount(0);
-
-    if (previousScope.viewerId !== null && viewerScope.viewerId === null) {
-      clearStoredChatUiState(previousScope.viewerId);
-    }
-
-    setSessionViewerId(viewerScope.viewerId);
-    if (viewerScope.viewerId !== null) {
-      const storedSessionId = readStoredSessionId(viewerScope.viewerId);
-      const storedSessionTitle = readStoredSessionTitle(viewerScope.viewerId);
-      const storedMessage = readStoredPendingMessage(viewerScope.viewerId);
-      currentSessionIdRef.current = storedSessionId;
-      currentSessionTitleRef.current = storedSessionTitle;
-      setCurrentSessionId(storedSessionId);
-      setCurrentSessionTitle(storedSessionTitle);
-      setPendingMessage(storedMessage);
-      setInputMessage(storedMessage);
-      setIsLoadingMessages(storedSessionId !== null);
-    }
-
-    previousViewerScopeRef.current = viewerScope;
-  }, [userId, sessionEpoch]);
-
-  useEffect(() => {
-    if (isViewerStateReady && isOpen && !isLoadingMessages && messages.length === 0) {
-      setMessages([createSystemGreeting()]);
-      streamingBuffer.current += GREETING_TEXT;
-      scheduleStreamingFlush(null);
-    }
-  }, [isViewerStateReady, isOpen, isLoadingMessages, messages.length]);
-
-  useEffect(() => {
-    if (!rateLimitUntil) {
-      setRateLimitCountdown(0);
-      setRateLimitActive(false);
-      return;
-    }
-
-    const updateCountdown = () => {
-      const remainingSeconds = Math.max(0, Math.ceil((rateLimitUntil - Date.now()) / 1000));
-      setRateLimitCountdown(remainingSeconds);
-    };
-
-    updateCountdown();
-    const intervalId = setInterval(updateCountdown, 1000);
-    return () => clearInterval(intervalId);
-  }, [rateLimitUntil]);
-
-  useEffect(() => {
-    if (sessionViewerId !== userId) return;
-    persistSessionState(currentSessionId, currentSessionTitle, userId);
-  }, [currentSessionId, currentSessionTitle, sessionViewerId, userId]);
-
-  useEffect(() => {
-    const bootstrapChatMessages = async () => {
-      const scope = viewerScope;
-      const isCurrentViewer = () => isViewerQueryScopeCurrent(scope);
-      if (!isViewerStateReady) return;
-      if (!isLoggedIn || userId === null) {
-        setIsLoadingMessages(false);
-        return;
-      }
-
-      if (currentSessionId === null) {
-        setIsLoadingMessages(false);
-        return;
-      }
-
-      if (locallyCreatedSessionIdRef.current === currentSessionId) {
-        locallyCreatedSessionIdRef.current = null;
-        setIsLoadingMessages(false);
-        return;
-      }
-
-      setIsLoadingMessages(true);
-
-      try {
-        const chatSessionsApi = await loadChatSessionsModule();
-        if (!isCurrentViewer()) return;
-        const storedMessages = await chatSessionsApi.getChatSessionMessages(currentSessionId);
-        if (!isCurrentViewer()) return;
-        setMessages(storedMessages.map(normalizeStoredMessage));
-      } catch {
-        if (!isCurrentViewer()) return;
-        setMessages([]);
-        setCurrentSessionId(null);
-        setCurrentSessionTitle(AiChatSessionTitleFallback);
-        currentSessionIdRef.current = null;
-        currentSessionTitleRef.current = AiChatSessionTitleFallback;
-        toast.error('대화 내용을 불러오지 못했습니다.');
-      } finally {
-        if (isCurrentViewer()) setIsLoadingMessages(false);
-      }
-    };
-
-    void bootstrapChatMessages();
-  }, [currentSessionId, isLoggedIn, isViewerStateReady, sessionEpoch, sessionViewerId, userId]);
-
-  const scrollToBottom = () => {
-    if (messagesContainerRef.current) {
-      messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
-    }
-  };
-
-  useEffect(() => {
-    if (isOpen) {
-      scrollToBottom();
-    }
-  }, [messages, isOpen]);
 
   const replacePlaceholderWithStoredMessage = (placeholderId: string, storedMessage: StoredChatMessage) => {
     const normalized = normalizeStoredMessage(storedMessage);
@@ -420,6 +148,147 @@ export const useChatBot = (initialOpen = false) => {
     return true;
   };
 
+  const {
+    isTyping,
+    isProcessing,
+    setIsProcessing,
+    rateLimitActive,
+    rateLimitCountdown,
+    failureCount,
+    queueStatus,
+    setQueueStatus,
+    activeStreamAbortControllerRef,
+    enqueueStreamingText,
+    clearStreamingBuffer,
+    resetOnViewerChange,
+    clearRateLimitBeforeRetry,
+    abortActiveStream,
+    processMessage,
+  } = useChatBotStreamRunner({
+    pendingMessage,
+    setMessages,
+    setPendingMessage,
+    setInputMessage,
+    activeBotMessageIndexRef,
+    persistAssistantOutcome,
+  });
+
+  useEffect(() => {
+    currentSessionIdRef.current = currentSessionId;
+  }, [currentSessionId]);
+
+  useEffect(() => {
+    currentSessionTitleRef.current = currentSessionTitle;
+  }, [currentSessionTitle]);
+
+  useEffect(() => {
+    const previousScope = previousViewerScopeRef.current;
+    if (previousScope.viewerId === viewerScope.viewerId
+      && previousScope.sessionEpoch === viewerScope.sessionEpoch) {
+      return;
+    }
+
+    resetOnViewerChange();
+    setIsLoadingMessages(false);
+    setMessages([]);
+    setCurrentSessionId(null);
+    setCurrentSessionTitle(AiChatSessionTitleFallback);
+    currentSessionIdRef.current = null;
+    currentSessionTitleRef.current = AiChatSessionTitleFallback;
+    setMessageQueue([]);
+    setPendingMessage('');
+    setInputMessage('');
+
+    if (previousScope.viewerId !== null && viewerScope.viewerId === null) {
+      clearStoredChatUiState(previousScope.viewerId);
+    }
+
+    setSessionViewerId(viewerScope.viewerId);
+    if (viewerScope.viewerId !== null) {
+      const storedSessionId = readStoredSessionId(viewerScope.viewerId);
+      const storedSessionTitle = readStoredSessionTitle(viewerScope.viewerId);
+      const storedMessage = readStoredPendingMessage(viewerScope.viewerId);
+      currentSessionIdRef.current = storedSessionId;
+      currentSessionTitleRef.current = storedSessionTitle;
+      setCurrentSessionId(storedSessionId);
+      setCurrentSessionTitle(storedSessionTitle);
+      setPendingMessage(storedMessage);
+      setInputMessage(storedMessage);
+      setIsLoadingMessages(storedSessionId !== null);
+    }
+
+    previousViewerScopeRef.current = viewerScope;
+  }, [userId, sessionEpoch]);
+
+  useEffect(() => {
+    if (isViewerStateReady && isOpen && !isLoadingMessages && messages.length === 0) {
+      setMessages([createSystemGreeting()]);
+      enqueueStreamingText(GREETING_TEXT, null);
+    }
+  }, [isViewerStateReady, isOpen, isLoadingMessages, messages.length]);
+
+  useEffect(() => {
+    if (sessionViewerId !== userId) return;
+    persistSessionState(currentSessionId, currentSessionTitle, userId);
+  }, [currentSessionId, currentSessionTitle, sessionViewerId, userId]);
+
+  useEffect(() => {
+    const bootstrapChatMessages = async () => {
+      const scope = viewerScope;
+      const isCurrentViewer = () => isViewerQueryScopeCurrent(scope);
+      if (!isViewerStateReady) return;
+      if (!isLoggedIn || userId === null) {
+        setIsLoadingMessages(false);
+        return;
+      }
+
+      if (currentSessionId === null) {
+        setIsLoadingMessages(false);
+        return;
+      }
+
+      if (locallyCreatedSessionIdRef.current === currentSessionId) {
+        locallyCreatedSessionIdRef.current = null;
+        setIsLoadingMessages(false);
+        return;
+      }
+
+      setIsLoadingMessages(true);
+
+      try {
+        const chatSessionsApi = await loadChatSessionsModule();
+        if (!isCurrentViewer()) return;
+        const storedMessages = await chatSessionsApi.getChatSessionMessages(currentSessionId);
+        if (!isCurrentViewer()) return;
+        setMessages(storedMessages.map(normalizeStoredMessage));
+      } catch {
+        if (!isCurrentViewer()) return;
+        setMessages([]);
+        setCurrentSessionId(null);
+        setCurrentSessionTitle(AiChatSessionTitleFallback);
+        currentSessionIdRef.current = null;
+        currentSessionTitleRef.current = AiChatSessionTitleFallback;
+        toast.error('대화 내용을 불러오지 못했습니다.');
+      } finally {
+        if (isCurrentViewer()) setIsLoadingMessages(false);
+      }
+    };
+
+    void bootstrapChatMessages();
+  }, [currentSessionId, isLoggedIn, isViewerStateReady, sessionEpoch, sessionViewerId, userId]);
+
+  const scrollToBottom = () => {
+    if (messagesContainerRef.current) {
+      messagesContainerRef.current.scrollTop = messagesContainerRef.current.scrollHeight;
+    }
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      scrollToBottom();
+    }
+  }, [messages, isOpen]);
+
   const loadSessionMessages = async (sessionId: number, title?: string) => {
     const scope = viewerScope;
     const isCurrentViewer = () => isViewerQueryScopeCurrent(scope);
@@ -434,265 +303,11 @@ export const useChatBot = (initialOpen = false) => {
       currentSessionTitleRef.current = title && title.trim().length > 0 ? title : AiChatSessionTitleFallback;
       setCurrentSessionId(sessionId);
       setCurrentSessionTitle(title && title.trim().length > 0 ? title : AiChatSessionTitleFallback);
-      activeBotMessageIdRef.current = null;
-      activeBotMessageIndexRef.current = null;
-      clearScheduledStreamingFlush();
-      streamingBuffer.current = '';
+      clearStreamingBuffer();
     } catch {
       if (isCurrentViewer()) toast.error('대화 내용을 불러오지 못했습니다.');
     } finally {
       if (isCurrentViewer()) setIsLoadingMessages(false);
-    }
-  };
-
-  const abortActiveStream = () => {
-    const controller = activeStreamAbortControllerRef.current;
-    const activeBotMessageId = activeBotMessageIdRef.current;
-
-    if (!controller || controller.signal.aborted) {
-      return false;
-    }
-
-    activeRequestSeqRef.current += 1;
-    flushStreamingBuffer(activeBotMessageId);
-    updateBotMessageById(activeBotMessageId, (message) => ({
-      ...message,
-      text: message.text.trim().length > 0 ? message.text : '응답을 취소했습니다.',
-      status: 'CANCELLED',
-      cancelled: true,
-      isError: false,
-    }));
-    setIsProcessing(false);
-    setIsTyping(false);
-
-    controller.abort(new DOMException('chat stream cancelled', 'AbortError'));
-    activeStreamAbortControllerRef.current = null;
-    activeBotMessageIdRef.current = null;
-    activeBotMessageIndexRef.current = null;
-    setQueueStatus(null);
-    return true;
-  };
-
-  const processMessage = async ({ viewerScope, sessionId, historyPayload, userMessage }: QueuedMessage) => {
-    const isCurrentViewer = () => isViewerQueryScopeCurrent(viewerScope);
-    if (!isCurrentViewer()) return;
-    setIsTyping(true);
-    setQueueStatus(null);
-    flushStreamingBuffer(activeBotMessageIdRef.current);
-
-    const botMessageId = createMessageId();
-    const streamAbortController = new AbortController();
-    const requestSeq = activeRequestSeqRef.current + 1;
-    const isCurrentRequest = () => isCurrentViewer() && activeRequestSeqRef.current === requestSeq;
-
-    activeRequestSeqRef.current = requestSeq;
-    activeBotMessageIdRef.current = botMessageId;
-    activeStreamAbortControllerRef.current = streamAbortController;
-
-    let assistantText = '';
-    let assistantMeta: ChatMeta | null = null;
-
-    try {
-      setMessages((prev) => {
-        if (prev.some((message) => message.id === botMessageId)) {
-          return prev;
-        }
-        const next = [...prev, createBotPlaceholder(sessionId, botMessageId)];
-        activeBotMessageIndexRef.current = next.length - 1;
-        return next;
-      });
-
-      const { sendChatMessageStream } = await loadChatBotStreamModule();
-      if (streamAbortController.signal.aborted) {
-        throw streamAbortController.signal.reason ?? new DOMException('chat stream cancelled', 'AbortError');
-      }
-      if (!isCurrentRequest()) return;
-      await sendChatMessageStream(
-        { question: userMessage.text, history: historyPayload },
-        (delta) => {
-          if (!isCurrentRequest()) {
-            return;
-          }
-          assistantText += delta;
-          streamingBuffer.current += delta;
-          scheduleStreamingFlush(botMessageId);
-        },
-        (meta) => {
-          if (!isCurrentRequest()) {
-            return;
-          }
-          assistantMeta = meta;
-          updateBotMessageById(botMessageId, (message) => ({
-            ...message,
-            verified: meta.verified,
-            cached: meta.cached,
-            citations: meta.dataSources,
-            toolCalls: meta.toolCalls,
-            intent: meta.intent,
-            strategy: meta.strategy,
-            plannerMode: meta.plannerMode,
-            plannerCacheHit: meta.plannerCacheHit,
-            toolExecutionMode: meta.toolExecutionMode,
-            fallbackReason: meta.fallbackReason,
-            finishReason: meta.finish_reason,
-            cancelled: meta.cancelled ?? false,
-            isError: meta.error === 'temporary_generation_issue' || meta.finish_reason === 'error',
-            metadata: meta.perf ?? null,
-            answerKey: meta.answerKey,
-            fingerprint: meta.fingerprint,
-          }));
-        },
-        {
-          signal: streamAbortController.signal,
-          onQueueStatus: (status) => {
-            if (!isCurrentRequest()) {
-              return;
-            }
-            setQueueStatus(status.state === 'queued' ? status : null);
-          },
-        },
-      );
-
-      if (!isCurrentRequest()) return;
-
-      flushStreamingBuffer(botMessageId);
-
-      const finalContent = assistantText.trim().length > 0
-        ? assistantText
-        : '응답이 비어 있습니다. 다시 시도해주세요.';
-      const resolvedAssistantMeta = assistantMeta as ChatMeta | null;
-      const finalStatus: ChatMessageStatus = resolvedAssistantMeta?.cancelled || resolvedAssistantMeta?.finish_reason === 'cancelled'
-        ? 'CANCELLED'
-        : resolvedAssistantMeta?.error || resolvedAssistantMeta?.finish_reason === 'error'
-          ? 'ERROR'
-          : 'COMPLETED';
-
-      const persisted = await persistAssistantOutcome(
-        sessionId,
-        botMessageId,
-        finalContent,
-        finalStatus,
-        resolvedAssistantMeta,
-        viewerScope,
-      );
-      if (!persisted || !isCurrentRequest()) return;
-
-      setFailureCount(0);
-      setRateLimitActive(false);
-      setRateLimitUntil(null);
-      setQueueStatus(null);
-      setPendingMessage('');
-      const pendingMessageStorageKey = getChatBotPendingMessageStorageKey(viewerScope.viewerId);
-      if (pendingMessageStorageKey) {
-        try {
-          sessionStorage.removeItem(pendingMessageStorageKey);
-        } catch {
-          // The response is complete even if draft cleanup is unavailable.
-        }
-      }
-    } catch (error) {
-      if (!isCurrentViewer()) return;
-      setQueueStatus(null);
-      flushStreamingBuffer(botMessageId);
-
-      if (isStreamAbortError(error)) {
-        const cancelledText = assistantText.trim().length > 0 ? assistantText : '응답을 취소했습니다.';
-        const resolvedAssistantMeta = assistantMeta as ChatMeta | null;
-        try {
-          await persistAssistantOutcome(
-            sessionId,
-            botMessageId,
-            cancelledText,
-            'CANCELLED',
-            resolvedAssistantMeta,
-            viewerScope,
-            {
-              cancelled: true,
-              errorCode: resolvedAssistantMeta?.error ?? 'cancelled',
-            },
-          );
-          if (!isCurrentViewer()) return;
-        } catch {
-          if (!isCurrentViewer()) return;
-          updateBotMessageById(botMessageId, (message) => ({
-            ...message,
-            text: cancelledText,
-            status: 'CANCELLED',
-            cancelled: true,
-            isError: false,
-          }));
-        }
-      } else {
-        const failureText = resolveChatBotFailureText(error);
-        const errorCode = isRateLimitLikeError(error) || isChatStreamStatusError(error, CHATBOT_STATUS_RATE_LIMIT)
-          ? 'rate_limit'
-          : isChatStreamEventLikeError(error)
-            ? error.eventCode || 'temporary_error'
-            : error instanceof Error
-              ? error.message
-              : 'chat_stream_error';
-
-        if (isRateLimitLikeError(error) || isChatStreamStatusError(error, CHATBOT_STATUS_RATE_LIMIT)) {
-          const nextFailureCount = Math.min(failureCount + 1, 3);
-          const backoffSeconds = Math.min(DEFAULT_RETRY_SECONDS * Math.pow(2, nextFailureCount - 1), MAX_BACKOFF_SECONDS);
-          const retryAfterSeconds = isRateLimitLikeError(error)
-            ? error.retryAfterSeconds ?? DEFAULT_RETRY_SECONDS
-            : DEFAULT_RETRY_SECONDS;
-          const jitterSeconds = Math.floor(Math.random() * (JITTER_MAX_SECONDS - JITTER_MIN_SECONDS + 1)) + JITTER_MIN_SECONDS;
-          const waitSeconds = Math.min(MAX_BACKOFF_SECONDS, Math.max(retryAfterSeconds, backoffSeconds) + jitterSeconds);
-
-          setFailureCount(nextFailureCount);
-          setRateLimitActive(true);
-          setRateLimitUntil(Date.now() + waitSeconds * 1000);
-        } else if (isChatStreamStatusError(error, CHATBOT_STATUS_SERVICE_UNAVAILABLE)) {
-          toast.error('서비스 점검 중이거나 일시적인 오류입니다.');
-        } else if (isChatStreamStatusError(error, CHATBOT_STREAM_TIMEOUT_ERROR)) {
-          toast.error('응답 시간이 초과되었습니다.');
-        } else if (isChatStreamStatusError(error, CHATBOT_STREAM_INCOMPLETE_ERROR)) {
-          toast.error('응답이 중단되었습니다. 다시 시도해주세요.');
-        } else if (isChatStreamEventLikeError(error) || isChatStreamStatusError(error, CHATBOT_STREAM_TEMPORARY_ERROR)) {
-          toast.error(failureText);
-        } else {
-          toast.error('응답 중 오류가 발생했습니다.');
-        }
-
-        try {
-          await persistAssistantOutcome(
-            sessionId,
-            botMessageId,
-            failureText,
-            'ERROR',
-            assistantMeta,
-            viewerScope,
-            { errorCode },
-          );
-          if (!isCurrentViewer()) return;
-        } catch {
-          if (!isCurrentViewer()) return;
-          updateBotMessageById(botMessageId, (message) => ({
-            ...message,
-            text: failureText,
-            status: 'ERROR',
-            isError: true,
-            cancelled: false,
-            errorCode,
-          }));
-        }
-
-        if (!(isRateLimitLikeError(error) || isChatStreamStatusError(error, CHATBOT_STATUS_RATE_LIMIT))) {
-          setInputMessage(pendingMessage);
-        }
-      }
-    } finally {
-      if (activeStreamAbortControllerRef.current === streamAbortController) {
-        activeStreamAbortControllerRef.current = null;
-        activeBotMessageIdRef.current = null;
-        activeBotMessageIndexRef.current = null;
-        if (isCurrentViewer()) {
-          setIsProcessing(false);
-          setIsTyping(false);
-        }
-      }
     }
   };
 
@@ -729,10 +344,7 @@ export const useChatBot = (initialOpen = false) => {
     setCurrentSessionId(created.sessionId);
     setCurrentSessionTitle(created.title || AiChatSessionTitleFallback);
     setMessages([]);
-    activeBotMessageIdRef.current = null;
-    activeBotMessageIndexRef.current = null;
-    clearScheduledStreamingFlush();
-    streamingBuffer.current = '';
+    clearStreamingBuffer();
     setSessionListVersion((prev) => prev + 1);
     return created;
   };
@@ -809,9 +421,7 @@ export const useChatBot = (initialOpen = false) => {
     if (!isViewerStateReady || rateLimitCountdown > 0) return;
     const retryText = inputMessage.trim() || pendingMessage.trim();
     if (!retryText) return;
-    setRateLimitActive(false);
-    setRateLimitUntil(null);
-    setQueueStatus(null);
+    clearRateLimitBeforeRetry();
     await submitMessage(retryText);
   };
 
@@ -845,10 +455,7 @@ export const useChatBot = (initialOpen = false) => {
       setCurrentSessionId(session.sessionId);
       setCurrentSessionTitle(session.title || AiChatSessionTitleFallback);
       setMessages([]);
-      activeBotMessageIdRef.current = null;
-      activeBotMessageIndexRef.current = null;
-      clearScheduledStreamingFlush();
-      streamingBuffer.current = '';
+      clearStreamingBuffer();
       setSessionListVersion((prev) => prev + 1);
       return session;
     } catch {
@@ -887,10 +494,7 @@ export const useChatBot = (initialOpen = false) => {
         setCurrentSessionId(null);
         setCurrentSessionTitle(AiChatSessionTitleFallback);
         setMessages([]);
-        activeBotMessageIdRef.current = null;
-        activeBotMessageIndexRef.current = null;
-        clearScheduledStreamingFlush();
-        streamingBuffer.current = '';
+        clearStreamingBuffer();
       }
       setSessionListVersion((prev) => prev + 1);
       setFavoritesVersion((prev) => prev + 1);

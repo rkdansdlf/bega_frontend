@@ -139,3 +139,28 @@ test('chatBotStorageAndHelpers trims titles, sorts sessions, and builds persiste
   assert.equal(payload.cancelled, true);
   assert.equal(payload.errorCode, null);
 });
+
+test('computeChatBotRateLimitWaitSeconds applies exponential backoff, retryAfter floor, and 40s cap', async () => {
+  const { computeChatBotRateLimitWaitSeconds } = await import('./useChatBotStreamRunner');
+
+  // Stage 1: base 10s + min jitter 1s = 11s
+  assert.deepEqual(
+    computeChatBotRateLimitWaitSeconds(0, undefined, () => 0),
+    { nextFailureCount: 1, waitSeconds: 11 },
+  );
+  // Stage 2: base 20s + max jitter 2s = 22s
+  assert.deepEqual(
+    computeChatBotRateLimitWaitSeconds(1, undefined, () => 0.99),
+    { nextFailureCount: 2, waitSeconds: 22 },
+  );
+  // Stage 3+: capped at failureCount=3 and waitSeconds=40s
+  assert.deepEqual(
+    computeChatBotRateLimitWaitSeconds(3, 55, () => 0.5),
+    { nextFailureCount: 3, waitSeconds: 40 },
+  );
+  // Server Retry-After larger than exponential backoff is respected
+  assert.deepEqual(
+    computeChatBotRateLimitWaitSeconds(0, 25, () => 0),
+    { nextFailureCount: 1, waitSeconds: 26 },
+  );
+});
