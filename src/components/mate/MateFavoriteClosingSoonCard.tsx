@@ -7,16 +7,23 @@ import {
 
 interface MateFavoriteClosingSoonCardProps {
   refreshKey?: number;
+  /** Visual QA 하네스가 네트워크 없이 렌더할 때 주입한다. */
+  initialSummary?: PartyFavoriteSummary;
 }
 
 export default function MateFavoriteClosingSoonCard({
   refreshKey = 0,
+  initialSummary,
 }: MateFavoriteClosingSoonCardProps = {}) {
   const [closingSoonOnly, setClosingSoonOnly] = useState(false);
-  const [summary, setSummary] = useState<PartyFavoriteSummary | null>(null);
+  const [summary, setSummary] = useState<PartyFavoriteSummary | null>(initialSummary ?? null);
   const [isFailed, setIsFailed] = useState(false);
 
   useEffect(() => {
+    if (initialSummary) {
+      return;
+    }
+
     const controller = new AbortController();
     setIsFailed(false);
 
@@ -34,7 +41,7 @@ export default function MateFavoriteClosingSoonCard({
       });
 
     return () => controller.abort();
-  }, [closingSoonOnly, refreshKey]);
+  }, [closingSoonOnly, initialSummary, refreshKey]);
 
   if (isFailed || !summary || summary.totalFavoriteCount === 0) {
     return null;

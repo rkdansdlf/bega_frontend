@@ -448,52 +448,55 @@
       "status": "registered",
       "renderAccess": "module-export",
       "render": {
-        "mode": "hosted",
-        "hostScenarioIds": [
-          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=empty|interactions=default|variant.theme=dark",
-          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=empty|interactions=default|variant.theme=light",
-          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=long-korean|interactions=default|variant.theme=dark",
-          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=long-korean|interactions=default|variant.theme=light",
-          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=single|interactions=default|variant.theme=dark",
-          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=single|interactions=default|variant.theme=light"
-        ]
+        "mode": "direct",
+        "adapterId": "mate.favorite-closing-soon-card"
       },
       "axes": {
         "data": {
-          "notApplicable": {
-            "reason": "The fetching container delegates data coverage to the direct MateFavoriteClosingSoonView contract.",
-            "owner": "frontend-mate",
-            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.test.tsx"
-          }
+          "values": [
+            "single",
+            "long-korean"
+          ],
+          "reason": "The container renders one favorite party and long Korean section names with a large favorite count. Without favorites it renders nothing.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.test.tsx"
         },
         "permissions": {
           "notApplicable": {
-            "reason": "The fetching container delegates permissions coverage to the direct MateFavoriteClosingSoonView contract.",
+            "reason": "The card has no role-specific branch.",
             "owner": "frontend-mate",
-            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.test.tsx"
+            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
           }
         },
         "interactions": {
-          "notApplicable": {
-            "reason": "The fetching container delegates interactions coverage to the direct MateFavoriteClosingSoonView contract.",
-            "owner": "frontend-mate",
-            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.test.tsx"
-          }
+          "values": [
+            "default"
+          ],
+          "reason": "Filter switching is covered by the browser test; harness states render the resting view.",
+          "owner": "frontend-mate",
+          "testEvidence": "cypress/e2e/mate-favorite-closing-soon-card.cy.ts"
         },
         "system": {
           "notApplicable": {
-            "reason": "The fetching container delegates system coverage to the direct MateFavoriteClosingSoonView contract.",
+            "reason": "Direct harness states pass initialSummary and perform no network request.",
             "owner": "frontend-mate",
-            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.test.tsx"
+            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
           }
         }
       },
       "variants": {
-        "notApplicable": {
-          "reason": "Theme coverage is verified by the referenced direct scenarios.",
-          "owner": "frontend-mate",
-          "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
-        }
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card follows both application themes.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
+          }
+        ]
       },
       "constraints": []
     },

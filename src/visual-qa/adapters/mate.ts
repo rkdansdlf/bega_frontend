@@ -2301,6 +2301,13 @@ const resolveMateFavoriteClosingSoonViewAdapter = (
   };
 };
 
+const resolveMateFavoriteClosingSoonCardAdapter = (
+  context: ComponentStateAdapterContext,
+): ComponentStateAdapterResult => {
+  const view = resolveMateFavoriteClosingSoonViewAdapter(context);
+  return { ...view, props: { initialSummary: view.props.summary } };
+};
+
 export const mateStateAdapters: Record<string, ComponentStateAdapter> = {
   'mate.apply-amount-policy': (context) => resolveMateApplySectionAdapter(context, 'amount-policy'),
   'mate.apply-message': (context) => resolveMateApplySectionAdapter(context, 'message'),
@@ -2308,6 +2315,7 @@ export const mateStateAdapters: Record<string, ComponentStateAdapter> = {
   'mate.checkin-diary-prefill-card': (context) => resolveMateCheckInDiaryPrefillCardAdapter(context),
   'mate.quick-check-in-card': (context) => resolveMateQuickCheckInCardAdapter(context),
   'mate.pending-review-card': (context) => resolveMatePendingReviewCardAdapter(context),
+  'mate.favorite-closing-soon-card': (context) => resolveMateFavoriteClosingSoonCardAdapter(context),
   'mate.favorite-closing-soon-view': (context) => resolveMateFavoriteClosingSoonViewAdapter(context),
   'mate.guide-panel': (context) => resolveMateGuidePanelAdapter(context),
   'mate.host-direct-message-card': (context) => resolveMateHostDirectMessageCardAdapter(context),

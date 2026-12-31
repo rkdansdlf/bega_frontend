@@ -2152,6 +2152,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'mate.detail-seat-panel',
     'mate.detail-seat-view',
     'mate.detail-settlement-timeline',
+    'mate.favorite-closing-soon-card',
     'mate.favorite-closing-soon-view',
     'mate.filter-bottom-sheet',
     'mate.guest-sample-list',
