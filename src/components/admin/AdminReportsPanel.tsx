@@ -93,7 +93,7 @@ export function AdminReportsPanel({
     : resetReportFilters;
 
   return (
-    <div data-testid="admin-reports-panel" className="min-w-0 px-1">
+    <div data-testid="admin-reports-panel" className="min-w-0 break-keep px-1">
       <div className="mb-4 grid min-w-0 grid-cols-1 items-end gap-2 md:grid-cols-5">
         <label htmlFor="admin-reports-status-filter" className="min-w-0">
           <span className={filterLabelClassName}>상태</span>

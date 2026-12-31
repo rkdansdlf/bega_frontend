@@ -96,19 +96,19 @@ export default function AdminPageDataRuntime({
   return (
     <div className="min-w-0" data-testid="admin-page-data-runtime">
       {successMessage && (
-        <div className="mb-6 min-w-0 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-emerald-300" data-testid="admin-success-message" role="status">
+        <div className="mb-6 min-w-0 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-[16px] py-4 text-emerald-300" data-testid="admin-success-message" role="status">
           <div className="flex min-w-0 items-start gap-2">
             <AdminActivityIcon className="h-5 w-5 shrink-0" />
-            <span className="min-w-0 break-words [overflow-wrap:anywhere]">{successMessage}</span>
+            <span className="min-w-0 break-keep [overflow-wrap:anywhere]">{successMessage}</span>
           </div>
         </div>
       )}
 
       {displayedError && (
-        <div className="mb-6 min-w-0 rounded-xl border border-red-500/30 bg-red-500/10 p-4 text-red-300" data-testid="admin-error-message" role="alert">
+        <div className="mb-6 min-w-0 rounded-xl border border-red-500/30 bg-red-500/10 px-[16px] py-4 text-red-300" data-testid="admin-error-message" role="alert">
           <div className="flex min-w-0 items-start gap-2">
             <AdminTrendingUpIcon className="h-5 w-5 shrink-0 rotate-180" />
-            <span className="min-w-0 break-words [overflow-wrap:anywhere]">{displayedError}</span>
+            <span className="min-w-0 break-keep [overflow-wrap:anywhere]">{displayedError}</span>
           </div>
         </div>
       )}
@@ -153,7 +153,7 @@ export default function AdminPageDataRuntime({
       )}
 
       {panelContentOverride === undefined && hasMountedStadiumsRuntime && (
-        <div className={activeTab === 'stadiums' ? 'p-6' : 'hidden'}>
+        <div className={activeTab === 'stadiums' ? 'px-[12px] py-6 sm:p-6' : 'hidden'}>
           <Suspense fallback={<div className="rounded-xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400">구장 관리 로딩 중...</div>}>
             <AdminStadiumsRuntime />
           </Suspense>

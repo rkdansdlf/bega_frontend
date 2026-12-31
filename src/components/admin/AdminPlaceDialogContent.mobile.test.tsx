@@ -15,7 +15,7 @@ test('admin place dialog delegates viewport containment to PlainDialog and stack
   assert.match(source, /className="max-w-lg[^"\n]*focus:outline-none/);
   assert.doesNotMatch(source, /max-h-\[90vh\] overflow-y-auto/);
   assert.equal(source.match(/grid grid-cols-1 gap-3 sm:grid-cols-2/g)?.length, 2);
-  assert.match(source, /className="min-w-0 \[overflow-wrap:anywhere\]"/);
+  assert.match(source, /className="min-w-0 break-keep \[overflow-wrap:anywhere\]"/);
   assert.match(source, /role="alert"/);
   assert.match(source, /aria-live="polite"/);
   assert.match(source, /description=\{\([\s\S]*break-keep text-slate-300 \[overflow-wrap:anywhere\][\s\S]*title=\{dialogDescription\}/);

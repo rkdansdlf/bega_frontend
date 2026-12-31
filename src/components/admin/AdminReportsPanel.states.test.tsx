@@ -65,12 +65,14 @@ test('reports: drawer scopes dark theme and separates failed detail from missing
   assert.match(source, /const actionClassName = '[^'\n]*sm:min-h-11'/);
 });
 
-test('reports: runtime clears and passes each local error without changing seat-view state', async () => {
+test('reports: runtime passes each local error and ignores replies that a newer request replaced, without changing seat-view state', async () => {
   const source = await readFile(new URL('./AdminModerationRuntime.tsx', import.meta.url), 'utf8');
   assert.match(source, /setReportsError\(null\)/);
   assert.match(source, /setReportDetailError\(null\)/);
   assert.match(source, /reportsError=\{reportsError\}/);
   assert.match(source, /reportDetailError=\{reportDetailError\}/);
-  assert.match(source, /if \(errorRequest === reportsErrorRequestRef.current\) setReportsError\(null\)/);
-  assert.match(source, /if \(errorRequest === reportDetailErrorRequestRef.current\) setReportDetailError\(null\)/);
+  assert.equal(source.match(/await fetchAdminReports\([^;]*\);\n\s*if \(request !== reportsRequestRef\.current\) return;/g)?.length, 1);
+  assert.equal(source.match(/error\);\n\s*if \(request !== reportsRequestRef\.current\) return;/g)?.length, 1);
+  assert.equal(source.match(/await fetchAdminReportDetail\([^;]*\);\n\s*if \(request !== reportDetailRequestRef\.current\) return;/g)?.length, 2);
+  assert.equal(source.match(/error\);\n\s*if \(request !== reportDetailRequestRef\.current\) return;/g)?.length, 2);
 });

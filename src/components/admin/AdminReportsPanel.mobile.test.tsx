@@ -23,7 +23,7 @@ test('admin reports panel labels every filter and keeps controls touch-safe on m
 test('admin reports panel contains dense tables and announces terminal list states', async () => {
   const source = await readSource();
 
-  assert.match(source, /data-testid="admin-reports-panel"[\s\S]*className="min-w-0 px-1"/);
+  assert.match(source, /data-testid="admin-reports-panel"[\s\S]*className="min-w-0 break-keep px-1"/);
   assert.match(source, /data-testid="admin-reports-table-region"/);
   assert.match(source, /aria-busy=\{reportsLoading\}/);
   assert.match(source, /max-h-\[320px\][^"\n]*overflow-y-auto/);

@@ -22,7 +22,7 @@ export default function AdminPage({ runtimeContentOverride }: AdminPageProps = {
       className="min-h-screen min-w-0 overflow-x-clip bg-slate-950 text-slate-100 text-15 admin-page"
       data-testid="admin-page-shell"
     >
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="relative z-10 max-w-7xl mx-auto px-[16px] sm:px-6 lg:px-8 py-8">
         <header className="mb-10">
           <div className="flex flex-wrap items-center gap-4 mb-3">
             <div className="rounded-xl border border-amber-500/30 bg-slate-900 p-3 text-amber-300 shadow-sm">
