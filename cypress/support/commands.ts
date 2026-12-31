@@ -150,6 +150,22 @@ Cypress.Commands.add('login', (userType = 'user') => {
             body: [],
         });
 
+        // Mate list "내가 찜한 파티" card. Zero favorites keeps the card hidden.
+        cy.intercept('GET', '**/api/parties/favorites/summary*', {
+            statusCode: 200,
+            body: {
+                success: true,
+                data: {
+                    totalFavoriteCount: 0,
+                    closingSoonCount: 0,
+                    remainingSeatTotal: 0,
+                    closingSoonDays: 3,
+                    closingSoonOnly: false,
+                    items: [],
+                },
+            },
+        });
+
         cy.intercept('GET', '**/api/parties/search-terms/popular*', {
             statusCode: 200,
             body: [],

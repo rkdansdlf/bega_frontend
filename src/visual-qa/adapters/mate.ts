@@ -2254,6 +2254,60 @@ const resolveMateCheckInDiaryPrefillCardAdapter = (
   };
 };
 
+const resolveMateFavoriteClosingSoonViewAdapter = (
+  context: ComponentStateAdapterContext,
+): ComponentStateAdapterResult => {
+  const data = requireStateValueFromMap(context, 'data', {
+    empty: 'empty',
+    single: 'single',
+    'long-korean': 'long-korean',
+  });
+  const theme = resolveDeclaredVariant<'light' | 'dark'>(context, 'theme', {
+    light: 'light',
+    dark: 'dark',
+  });
+  const isEmpty = data === 'empty';
+  const isLongKorean = data === 'long-korean';
+
+  return {
+    props: {
+      summary: {
+        totalFavoriteCount: isLongKorean ? 12 : 1,
+        closingSoonCount: isEmpty ? 0 : 1,
+        remainingSeatTotal: isEmpty ? 0 : 2,
+        closingSoonDays: 3,
+        closingSoonOnly: isEmpty,
+        items: isEmpty ? [] : [{
+          partyId: 101,
+          homeTeam: 'LG',
+          awayTeam: 'OB',
+          stadium: '잠실야구장',
+          section: isLongKorean ? '1루 내야 지정석 응원단상 바로 앞 통로 쪽 구역' : '1루 응원석',
+          gameDate: '2026-08-15',
+          status: 'PENDING',
+          currentParticipants: 2,
+          maxParticipants: 4,
+          remainingSeats: 2,
+          daysUntilGame: 1,
+          closingSoon: true,
+        }],
+      },
+      closingSoonOnly: isEmpty,
+      onFilterChange: () => {},
+    },
+    captureSelector: '[data-testid="mate-favorites-closing-soon-card"]',
+    surfaceClassName: 'block min-h-0 w-full max-w-sm overflow-visible bg-background p-2 shadow-none',
+    theme,
+  };
+};
+
+const resolveMateFavoriteClosingSoonCardAdapter = (
+  context: ComponentStateAdapterContext,
+): ComponentStateAdapterResult => {
+  const view = resolveMateFavoriteClosingSoonViewAdapter(context);
+  return { ...view, props: { initialSummary: view.props.summary } };
+};
+
 export const mateStateAdapters: Record<string, ComponentStateAdapter> = {
   'mate.apply-amount-policy': (context) => resolveMateApplySectionAdapter(context, 'amount-policy'),
   'mate.apply-message': (context) => resolveMateApplySectionAdapter(context, 'message'),
@@ -2261,6 +2315,8 @@ export const mateStateAdapters: Record<string, ComponentStateAdapter> = {
   'mate.checkin-diary-prefill-card': (context) => resolveMateCheckInDiaryPrefillCardAdapter(context),
   'mate.quick-check-in-card': (context) => resolveMateQuickCheckInCardAdapter(context),
   'mate.pending-review-card': (context) => resolveMatePendingReviewCardAdapter(context),
+  'mate.favorite-closing-soon-card': (context) => resolveMateFavoriteClosingSoonCardAdapter(context),
+  'mate.favorite-closing-soon-view': (context) => resolveMateFavoriteClosingSoonViewAdapter(context),
   'mate.guide-panel': (context) => resolveMateGuidePanelAdapter(context),
   'mate.host-direct-message-card': (context) => resolveMateHostDirectMessageCardAdapter(context),
   'mate.host-trust-summary-card': (context) => resolveMateHostTrustSummaryCardAdapter(context),

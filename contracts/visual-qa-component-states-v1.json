@@ -338,6 +338,60 @@
       ]
     },
     {
+      "id": "src/components/mate/Mate.tsx#MateFavoriteClosingSoonCard",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=empty|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=empty|interactions=default|variant.theme=light",
+          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=long-korean|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=long-korean|interactions=default|variant.theme=light",
+          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=single|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=single|interactions=default|variant.theme=light"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates data coverage to the direct MateFavoriteClosingSoonView contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/Mate.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates permissions coverage to the direct MateFavoriteClosingSoonView contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/Mate.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates interactions coverage to the direct MateFavoriteClosingSoonView contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/Mate.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates system coverage to the direct MateFavoriteClosingSoonView contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/Mate.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme coverage is verified by the referenced direct scenarios.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/mate/Mate.tsx#MatePendingReviewCard",
       "status": "registered",
       "renderAccess": "hosted",
@@ -386,6 +440,121 @@
           "owner": "frontend-mate",
           "testEvidence": "src/components/mate/MatePendingReviewCard.tsx"
         }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.favorite-closing-soon-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single",
+            "long-korean"
+          ],
+          "reason": "The container renders one favorite party and long Korean section names with a large favorite count. Without favorites it renders nothing.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card has no role-specific branch.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "Filter switching is covered by the browser test; harness states render the resting view.",
+          "owner": "frontend-mate",
+          "testEvidence": "cypress/e2e/mate-favorite-closing-soon-card.cy.ts"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass initialSummary and perform no network request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card follows both application themes.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.favorite-closing-soon-view"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single",
+            "long-korean"
+          ],
+          "reason": "The view renders an empty filtered list, one party, and long Korean section names with a large favorite count.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card has no role-specific branch.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "Filter switching is covered by the browser test; harness states render the resting view.",
+          "owner": "frontend-mate",
+          "testEvidence": "cypress/e2e/mate-favorite-closing-soon-card.cy.ts"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The view receives its summary as props and performs no network request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card follows both application themes.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
+          }
+        ]
       },
       "constraints": []
     },

@@ -36,6 +36,8 @@ export interface MateListControlsRuntimeProps {
   controller: MateListController;
   recordedSearchTermsRef: MutableRefObject<Set<string>>;
   children: ReactNode;
+  /** 페이지 제목 바로 아래에 놓는 개인화 카드 영역 */
+  belowHeading?: ReactNode;
   visualQaStateOverride?: {
     suppressNetworkChildren?: boolean;
   };
@@ -49,6 +51,7 @@ export default function MateListControlsRuntime({
   controller,
   recordedSearchTermsRef,
   children,
+  belowHeading,
   visualQaStateOverride: requestedVisualQaStateOverride,
 }: MateListControlsRuntimeProps) {
   const visualQaStateOverride = import.meta.env?.PROD === true
@@ -215,6 +218,8 @@ export default function MateListControlsRuntime({
           </div>
         </div>
       </div>
+
+      {belowHeading}
 
       {isGuideOpen ? (
         <Suspense fallback={null}>
