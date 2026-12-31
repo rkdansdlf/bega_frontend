@@ -67,6 +67,7 @@ on:
       - "src/types/stadium.ts"
       - "package.json"
       - "package-lock.json"
+      - "tsconfig*.json"
       - ".github/workflows/_frontend-node-suite.yml"
       - ".github/workflows/frontend-ui-qa.yml"
   workflow_dispatch:
@@ -183,6 +184,7 @@ jobs:
       env_exports: |
         BEGA_BACKEND_ROOT=backend
       run_script: |
+        npm run typecheck
         npm run test:unit
         npm run visual-qa:contract:test
         npm run visual-qa:contract:check
@@ -199,6 +201,7 @@ jobs:
         npm run uiux:upgrade-review:test
       summary_script: |
         echo "### Frontend Unit Tests" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- TypeScript typecheck (tsc --noEmit): passed" >> "${GITHUB_STEP_SUMMARY}"
         echo "- TypeScript and TSX unit suites: passed" >> "${GITHUB_STEP_SUMMARY}"
         echo "- Visual QA contracts and detectors: passed" >> "${GITHUB_STEP_SUMMARY}"
         echo "- UI UX Design Intent policy and routing: passed" >> "${GITHUB_STEP_SUMMARY}"

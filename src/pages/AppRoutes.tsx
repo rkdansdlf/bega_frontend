@@ -11,27 +11,64 @@ const shouldPreloadInitialCheerRoute = /^\/cheer(?:\/write)?\/?$/.test(initialPa
 const shouldPreloadInitialMateRoute = /^\/mate\/?$/.test(initialPathname);
 const shouldPreloadInitialPublicLayoutRoute = shouldPreloadInitialHomeRoute || shouldPreloadInitialPredictionRoute || shouldPreloadInitialCheerRoute || shouldPreloadInitialMateRoute;
 const shouldPreloadInitialAppQueryProviderRoute = shouldPreloadInitialCheerRoute;
-const initialLayoutModulePromise = shouldPreloadInitialPublicLayoutRoute ? import('../components/layout/Layout') : null;
-const initialAppQueryProviderModulePromise = shouldPreloadInitialAppQueryProviderRoute ? import('../components/layout/AppQueryProvider') : null;
-const initialHomeModulePromise = shouldPreloadInitialHomeRoute ? import('../components/home/Home') : null;
-const initialPredictionModulePromise = shouldPreloadInitialPredictionRoute ? loadPredictionPage() : null;
-const initialCheerModulePromise = shouldPreloadInitialCheerRoute ? import('../components/cheer/Cheer') : null;
-const initialMateModulePromise = shouldPreloadInitialMateRoute ? import('./MatePage') : null;
+const preloadModuleSilently = (loader: () => Promise<unknown>): void => {
+  void loader().catch(() => {});
+};
+
+const createPreloadedRouteLoader = <T,>(
+  shouldPreload: boolean,
+  loader: () => Promise<T>,
+): (() => Promise<T>) => {
+  let preloadedPromise: Promise<T> | null = null;
+  if (shouldPreload) {
+    preloadedPromise = loader();
+    preloadedPromise.catch(() => {
+      preloadedPromise = null;
+    });
+  }
+
+  return () => preloadedPromise ?? loader();
+};
+
+const loadInitialLayout = createPreloadedRouteLoader(
+  shouldPreloadInitialPublicLayoutRoute,
+  () => import('../components/layout/Layout'),
+);
+const loadInitialAppQueryProvider = createPreloadedRouteLoader(
+  shouldPreloadInitialAppQueryProviderRoute,
+  () => import('../components/layout/AppQueryProvider'),
+);
+const loadInitialHome = createPreloadedRouteLoader(
+  shouldPreloadInitialHomeRoute,
+  () => import('../components/home/Home'),
+);
+const loadInitialPrediction = createPreloadedRouteLoader(
+  shouldPreloadInitialPredictionRoute,
+  loadPredictionPage,
+);
+const loadInitialCheer = createPreloadedRouteLoader(
+  shouldPreloadInitialCheerRoute,
+  () => import('../components/cheer/Cheer'),
+);
+const loadInitialMate = createPreloadedRouteLoader(
+  shouldPreloadInitialMateRoute,
+  () => import('./MatePage'),
+);
 
 if (shouldPreloadInitialHomeRoute) {
-  void import('../components/home/HomeMatchPanel');
+  preloadModuleSilently(() => import('../components/home/HomeMatchPanel'));
 }
 
 if (shouldPreloadInitialCheerRoute) {
-  void import('../components/cheer/CheerRuntime');
-  void import('../components/cheer/CheerComposerRuntime');
+  preloadModuleSilently(() => import('../components/cheer/CheerRuntime'));
+  preloadModuleSilently(() => import('../components/cheer/CheerComposerRuntime'));
 }
 
-const Layout = lazy(() => initialLayoutModulePromise ?? import('../components/layout/Layout'));
-const AppQueryProvider = lazy(() => initialAppQueryProviderModulePromise ?? import('../components/layout/AppQueryProvider'));
+const Layout = lazy(loadInitialLayout);
+const AppQueryProvider = lazy(loadInitialAppQueryProvider);
 const ProtectedRoute = lazy(() => import('./ProtectedRoute'));
 const AdminRoute = lazy(() => import('./AdminRoute'));
-const Home = lazy(() => initialHomeModulePromise ?? import('../components/home/Home'));
+const Home = lazy(loadInitialHome);
 const OffSeasonHomePage = lazy(() => import('./OffSeasonHomePage'));
 const OffSeasonListPage = lazy(() => import('./OffSeasonListPage'));
 const PublicOnlyAuthRoute = lazy(() => import('./PublicOnlyAuthRoute'));
@@ -41,12 +78,12 @@ const PasswordReset = lazy(() => import('../components/auth/PasswordReset'));
 const PasswordResetConfirm = lazy(() => import('../components/auth/PasswordResetConfirm'));
 const RecoveryEntry = lazy(() => import('./RecoveryEntry'));
 const StadiumGuide = lazy(() => import('../components/stadium/StadiumGuide'));
-const Prediction = lazy(() => initialPredictionModulePromise ?? loadPredictionPage());
-const Cheer = lazy(() => initialCheerModulePromise ?? import('../components/cheer/Cheer'));
+const Prediction = lazy(loadInitialPrediction);
+const Cheer = lazy(loadInitialCheer);
 const CheerBookmarksPage = lazy(() => import('./CheerBookmarksPage'));
 const CheerDetailPage = lazy(() => import('./CheerDetailPage'));
 const CheerEditPage = lazy(() => import('./CheerEditPage'));
-const MatePage = lazy(() => initialMateModulePromise ?? import('./MatePage'));
+const MatePage = lazy(loadInitialMate);
 const MateCreatePage = lazy(() => import('./MateCreatePage'));
 const MateDetail = lazy(() => import('../components/mate/MateDetail'));
 const MateApplyPage = lazy(() => import('./MateApplyPage'));
