@@ -55,7 +55,7 @@ export default function MateDetailSeatPanel({
       title="좌석/구역 보기"
       className="sm:max-w-3xl"
       footer={(
-        <Button variant="outline" data-testid="mate-seat-panel-close" onClick={onClose}>
+        <Button variant="outline" size="touch" data-testid="mate-seat-panel-close" onClick={onClose}>
           닫기
         </Button>
       )}

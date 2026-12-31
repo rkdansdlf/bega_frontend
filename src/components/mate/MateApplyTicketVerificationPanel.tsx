@@ -140,7 +140,7 @@ export default function MateApplyTicketVerificationPanel({
           <Button
             data-testid="mate-ticket-reset"
             variant="ghost"
-            className="w-full text-body text-gray-500 focus-visible:ring-inset dark:text-white sm:w-auto sm:min-h-11"
+            className="mate-apply-dock-clearance w-full text-body text-gray-500 focus-visible:ring-inset dark:text-white sm:w-auto sm:min-h-11"
             onClick={onReset}
           >
             다시 인증하기
@@ -168,7 +168,7 @@ export default function MateApplyTicketVerificationPanel({
             tabIndex={isScanning ? -1 : 0}
             aria-disabled={isScanning}
             onKeyDown={handleUploadKeyDown}
-            className={`block min-h-11 rounded-xl outline-none transition-transform focus-visible:ring-2 focus-visible:ring-primary/50 active:scale-[0.98] ${isScanning ? 'pointer-events-none' : 'cursor-pointer'}`}
+            className={`mate-apply-dock-clearance block min-h-11 rounded-xl outline-none transition-transform focus-visible:ring-2 focus-visible:ring-primary/50 active:scale-[0.98] ${isScanning ? 'pointer-events-none' : 'cursor-pointer'}`}
           >
             {isScanning ? (
               <div
