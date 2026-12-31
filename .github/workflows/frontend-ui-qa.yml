@@ -36,6 +36,9 @@ on:
       - "cypress/e2e/stadium.cy.ts"
       - "cypress/e2e/chatbot*.cy.ts"
       - "cypress/e2e/team-recommendation-share-card.cy.ts"
+      - "cypress/e2e/mate-host-trust-summary-card.cy.ts"
+      - "cypress/e2e/leaderboard-rival-promotion-card.cy.ts"
+      - "cypress/e2e/leaderboard-weekly-recap-card.cy.ts"
       - "cypress/support/**"
       - "cypress.config.ts"
       - "scripts/auth-qa.mjs"
@@ -374,11 +377,11 @@ jobs:
         VITE_SITE_URL=http://127.0.0.1:5178 VITE_CLIENT_ERROR_REPORTING_ENABLED=true \
           scripts/ci-cypress-included.sh 5178 cypress/e2e/account-recovery-token-privacy.cy.ts
         VITE_SITE_URL=http://127.0.0.1:4176 CYPRESS_APP_SERVER=preview \
-          scripts/ci-cypress-included.sh 4176 cypress/e2e/account-recovery-read-design.cy.ts,cypress/e2e/admin-ai-health-summary-regression.cy.ts,cypress/e2e/admin-ai-artifacts-design.cy.ts,cypress/e2e/admin-ai-presets-design.cy.ts,cypress/e2e/admin-ai-eval-cases-design.cy.ts,cypress/e2e/admin-ai-read-states-design.cy.ts,cypress/e2e/team-recommendation-share-card.cy.ts
+          scripts/ci-cypress-included.sh 4176 cypress/e2e/account-recovery-read-design.cy.ts,cypress/e2e/admin-ai-health-summary-regression.cy.ts,cypress/e2e/admin-ai-artifacts-design.cy.ts,cypress/e2e/admin-ai-presets-design.cy.ts,cypress/e2e/admin-ai-eval-cases-design.cy.ts,cypress/e2e/admin-ai-read-states-design.cy.ts,cypress/e2e/team-recommendation-share-card.cy.ts,cypress/e2e/mate-host-trust-summary-card.cy.ts,cypress/e2e/leaderboard-rival-promotion-card.cy.ts,cypress/e2e/leaderboard-weekly-recap-card.cy.ts
       summary_script: |
         echo "### Recovered E2E" >> "${GITHUB_STEP_SUMMARY}"
         echo "- Dev server: login-cta-redirect, auth-signup-availability, auth-signup-policy-consent, home-calendar, home-scoped-navigation, home-auth-navigation, leaderboard, leaderboard-error-word-wrap, notification, footer-responsive-layout, account-read-override, account-recovery-token-privacy" >> "${GITHUB_STEP_SUMMARY}"
-        echo "- Production build: account-recovery-read-design, admin-ai-health-summary-regression, admin-ai-artifacts-design, admin-ai-presets-design, admin-ai-eval-cases-design, admin-ai-read-states-design, team-recommendation-share-card" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Production build: account-recovery-read-design, admin-ai-health-summary-regression, admin-ai-artifacts-design, admin-ai-presets-design, admin-ai-eval-cases-design, admin-ai-read-states-design, team-recommendation-share-card, mate-host-trust-summary-card, leaderboard-rival-promotion-card, leaderboard-weekly-recap-card" >> "${GITHUB_STEP_SUMMARY}"
       artifact_name: frontend-recovered-e2e-artifacts
       artifact_paths: |
         cypress/screenshots/**
