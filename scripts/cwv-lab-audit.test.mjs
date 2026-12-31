@@ -72,6 +72,9 @@ const createPage = (routes = []) => ({
   getByRole: () => createLocator(),
   locator: () => createLocator(),
   goto: async () => {
+    if (process.env.CWV_LAB_MOCK_GOTO_ERROR) {
+      throw new Error(process.env.CWV_LAB_MOCK_GOTO_ERROR);
+    }
     if (process.env.CWV_LAB_MOCK_REQUEST_LOG) {
       writeFileSync(process.env.CWV_LAB_MOCK_REQUEST_LOG, JSON.stringify(await replayRequests(routes)));
     }
@@ -233,6 +236,37 @@ test('cwv lab gate fails when synthetic interaction misses internal SLO', () => 
   assert.equal(report.summaries.every((summary) => summary.strictLabAssessment === 'review'), true);
   assert.equal(report.summaries.every((summary) => summary.syntheticInteractionStrictPass === false), true);
   assert.match(result.stderr, /gate failed/);
+});
+
+test('cwv lab gate failure names each route, metric, value and limit on stderr', () => {
+  const cases = [
+    [{ CWV_LAB_MOCK_LCP: '1800.4' }, 'LCP p75=1800.4ms limit=1800ms samples=[1800.4ms]'],
+    [{ CWV_LAB_MOCK_CLS: '0.0512' }, 'CLS p75=0.0512 limit=0.05 samples=[0.0512]'],
+    [{ CWV_LAB_MOCK_SYNTHETIC: '150' }, 'synthetic interaction p75=150ms limit=100ms samples=[150ms]'],
+  ];
+
+  for (const [env, expected] of cases) {
+    const result = runLabAudit(createFixture(), env, ['--fail-on-review'], '/home');
+
+    assert.equal(result.status, 1);
+    // Only the metric that crossed its limit is listed, once per viewport.
+    assert.deepEqual(result.stderr.trim().split('\n'), [
+      '[cwv:lab] gate failed: report requires review',
+      `[cwv:lab]   /home | Desktop 1440 | ${expected}`,
+      `[cwv:lab]   /home | Mobile 390 | ${expected}`,
+    ]);
+  }
+});
+
+test('cwv lab gate failure reports load errors and unmeasured metrics on stderr', () => {
+  const result = runLabAudit(createFixture(), {
+    CWV_LAB_MOCK_GOTO_ERROR: 'page.goto: Timeout 30000ms exceeded.\nCall log: noise',
+  }, ['--fail-on-review'], '/home');
+
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /\/home \| Mobile 390 \| LCP p75=not measured limit=1800ms/);
+  assert.match(result.stderr, /\/home \| Mobile 390 \| error: page\.goto: Timeout 30000ms exceeded\.\n/);
+  assert.doesNotMatch(result.stderr, /Call log/);
 });
 
 test('cwv lab audit-only mode records review without failing the process', () => {

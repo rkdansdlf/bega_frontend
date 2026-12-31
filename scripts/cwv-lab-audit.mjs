@@ -639,6 +639,33 @@ const summarizeGroup = (routePath, viewportConfig, samples) => {
   };
 };
 
+const GATE_METRICS = [
+  { name: 'LCP', sampleKey: 'lcp', summaryKey: 'lcpP75', limit: CWV_TARGETS.lcp.strictGood, unit: 'ms' },
+  { name: 'CLS', sampleKey: 'cls', summaryKey: 'clsP75', limit: CWV_TARGETS.cls.strictGood, unit: '' },
+  {
+    name: 'synthetic interaction',
+    sampleKey: 'syntheticInteractionMax',
+    summaryKey: 'syntheticInteractionMaxP75',
+    limit: CWV_TARGETS.inp.strictGood,
+    unit: 'ms',
+  },
+];
+
+// Values stay unrounded: formatMs would print 1800.4 as "1800ms" next to a
+// limit of 1800ms. A metric with no value fails the gate too, so it is listed.
+const describeGateFailures = (summary, samples) => {
+  const prefix = `${summary.route} | ${summary.label}`;
+  const formatValue = (value, unit) => (typeof value === 'number' ? `${value}${unit}` : 'not measured');
+  const metricFailures = GATE_METRICS
+    .filter(({ summaryKey, limit }) => summary[summaryKey] === null || summary[summaryKey] > limit)
+    .map(({ name, sampleKey, summaryKey, limit, unit }) => {
+      const sampleValues = samples.map((sample) => formatValue(sample[sampleKey], unit)).join(', ');
+      return `${prefix} | ${name} p75=${formatValue(summary[summaryKey], unit)} limit=${limit}${unit} samples=[${sampleValues}]`;
+    });
+  const errorFailures = summary.errors.map((error) => `${prefix} | error: ${error.split('\n')[0]}`);
+  return [...metricFailures, ...errorFailures];
+};
+
 const writeReports = async (report) => {
   await fs.mkdir(path.dirname(jsonPath), { recursive: true });
   await fs.writeFile(jsonPath, `${JSON.stringify(report, null, 2)}\n`, 'utf8');
@@ -754,6 +781,14 @@ const run = async () => {
 
   if (failOnReview && !report.ok) {
     console.error('[cwv:lab] gate failed: report requires review');
+    for (const summary of summaries) {
+      const groupSamples = samples.filter((sample) => (
+        sample.route === summary.route && sample.viewport === summary.viewport
+      ));
+      for (const failure of describeGateFailures(summary, groupSamples)) {
+        console.error(`[cwv:lab]   ${failure}`);
+      }
+    }
     process.exit(1);
   }
 };
