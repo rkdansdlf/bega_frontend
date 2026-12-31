@@ -297,6 +297,7 @@ describe('My Page (User Profile)', () => {
             },
         }).as('getMyCheerPosts');
 
+        cy.intercept('GET', '**/api/diary/entries*', { statusCode: 200, body: [] });
         cy.intercept('GET', '**/api/diary/statistics*', {
             statusCode: 200,
             body: defaultDiaryStatistics,

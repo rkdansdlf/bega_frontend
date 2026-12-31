@@ -49,7 +49,14 @@ export interface DiaryStatisticsVisualQaStateOverride {
 export const useDiaryStatistics = (visualQaStateOverride?: DiaryStatisticsVisualQaStateOverride) => {
   const viewerScope = useViewerQueryScope();
 
-  const { data: queryDiaryEntries = [] } = useQuery<DiaryEntry[]>({
+  const {
+    data: queryDiaryEntries = [],
+    isLoading: isLoadingDiaryEntries,
+    isFetching: isFetchingDiaryEntries,
+    dataUpdatedAt: diaryEntriesUpdatedAt,
+    errorUpdateCount: diaryEntriesErrorCount,
+    refetch: refetchDiaryEntries,
+  } = useQuery<DiaryEntry[]>({
     queryKey: PRIVATE_QUERY_KEYS.diaries(viewerScope),
     queryFn: () => fetchDiaries(),
     enabled: visualQaStateOverride === undefined,
@@ -63,8 +70,9 @@ export const useDiaryStatistics = (visualQaStateOverride?: DiaryStatisticsVisual
     isLoading,
     isError,
     error,
-    isLoadingError,
     isFetching,
+    dataUpdatedAt,
+    errorUpdateCount,
     refetch,
   } = useQuery<DiaryStatistics>({
     queryKey: PRIVATE_QUERY_KEYS.diaryStatistics(viewerScope),
@@ -100,9 +108,19 @@ export const useDiaryStatistics = (visualQaStateOverride?: DiaryStatisticsVisual
     isLoading: visualQaStateOverride?.isLoading ?? isLoading,
     isError,
     diaryEntries,
-    /** The first read failed, so `statistics` holds placeholder zeros and not the viewer's record. */
-    isStatisticsUnavailable: isLoadingError,
+    /**
+     * No read has succeeded yet and at least one failed, so `statistics` holds placeholder zeros and not
+     * the viewer's record. Stays true while a retry is in flight; false once any data has arrived.
+     */
+    isStatisticsUnavailable: visualQaStateOverride === undefined
+      && errorUpdateCount > 0 && dataUpdatedAt === 0,
     isFetchingStatistics: isFetching,
     refetchStatistics: refetch,
+    isLoadingDiaryEntries: visualQaStateOverride === undefined && isLoadingDiaryEntries,
+    /** Same as `isStatisticsUnavailable`, for `diaryEntries`. */
+    isDiaryEntriesUnavailable: visualQaStateOverride === undefined
+      && diaryEntriesErrorCount > 0 && diaryEntriesUpdatedAt === 0,
+    isFetchingDiaryEntries,
+    refetchDiaryEntries,
   };
 };
