@@ -89,7 +89,8 @@ test('app provider caller bindings reuse only executable direct host scenarios',
   }
 
   const appRoutes = readSource('../pages/AppRoutes.tsx');
-  assert.match(appRoutes, /const AppQueryProvider = lazy\(\(\) =>/);
+  assert.match(appRoutes, /const AppQueryProvider = lazy\(loadInitialAppQueryProvider\);/);
+  assert.match(appRoutes, /const loadInitialAppQueryProvider = createPreloadedRouteLoader\([^;]*import\('\.\.\/components\/layout\/AppQueryProvider'\)/);
   assert.match(appRoutes, /<Route element=\{<AppQueryProvider \/>\}>/);
 
   const matePage = readSource('../pages/MatePage.tsx');

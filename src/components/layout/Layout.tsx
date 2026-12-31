@@ -8,6 +8,7 @@ import {
 } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import baseballLogo from '../../assets/d8ca714d95aedcc16fe63c80cbc299c6e3858c70.png';
+import ErrorBoundary from '../common/ErrorBoundary';
 import { requestLoadTrace } from '../../utils/requestLoadTrace';
 
 const PublicNavbar = lazy(() => import('./PublicNavbar'));
@@ -342,7 +343,11 @@ export default function Layout(props: LayoutProps) {
         <PublicNavbarFallback />
       )}
       <main className={`min-h-screen ${isAdminRoute ? 'bg-slate-950' : 'bg-background'} text-base font-sans leading-relaxed text-foreground antialiased transition-colors duration-200 max-lg:mobile-chrome-safe-bottom`}>
-        {visualQaOutletOverride !== undefined ? visualQaOutletOverride : <Outlet />}
+        {visualQaOutletOverride !== undefined ? visualQaOutletOverride : (
+          <ErrorBoundary resetKey={location.pathname}>
+            <Outlet />
+          </ErrorBoundary>
+        )}
       </main>
       {isFooterRequested ? (
         footerPhase === 'loading' ? footerFallback : (

@@ -4,6 +4,7 @@ import { usePowerups, useStreakMilestones, useUserLeaderboardStats } from '../..
 import type { PowerupInventory, UserLeaderboardStats } from '../../api/leaderboard';
 import LeaderboardRivalPromotionCard from './LeaderboardRivalPromotionCard';
 import LeaderboardStreakMilestoneCard from './LeaderboardStreakMilestoneCard';
+import LeaderboardWeeklyRecapCard from './LeaderboardWeeklyRecapCard';
 import PowerupGameSelector from './PowerupGameSelector';
 
 export interface AuthenticatedRetroLeaderboardStateOverride {
@@ -76,6 +77,7 @@ export default function AuthenticatedRetroLeaderboard(
         powerupsDisabled={stateOverride ? !stateOverride.onUsePowerup : isLoading || isUsingPowerup}
         onUsePowerup={handleUsePowerup}
       />
+      {!stateOverride && <LeaderboardWeeklyRecapCard />}
       {!stateOverride && <LeaderboardRivalPromotionCard />}
       {!stateOverride && <LeaderboardStreakMilestoneCard summary={streakMilestones} />}
     </>

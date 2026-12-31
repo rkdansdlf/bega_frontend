@@ -210,10 +210,12 @@ test('admin seat-view drawer separates failed detail and scopes its own dark bac
   assert.match(css, /background-color: #0f172a !important/);
 });
 
-test('admin seat-view local errors are wired and cleared only for their current requests', async () => {
+test('admin seat-view local errors are wired and replies that a newer request replaced are ignored', async () => {
   const source = await readFile(new URL('./AdminModerationRuntime.tsx', import.meta.url), 'utf8');
   assert.match(source, /seatViewsError=\{seatViewsError\}/);
   assert.match(source, /seatViewDetailError=\{seatViewDetailError\}/);
-  assert.match(source, /if \(errorRequest === seatViewsErrorRequestRef.current\) setSeatViewsError\(null\)/);
-  assert.match(source, /if \(errorRequest === seatViewDetailErrorRequestRef.current\) setSeatViewDetailError\(null\)/);
+  assert.equal(source.match(/await fetchAdminSeatViews\([^;]*\);\n\s*if \(request !== seatViewsRequestRef\.current\) return;/g)?.length, 1);
+  assert.equal(source.match(/error\);\n\s*if \(request !== seatViewsRequestRef\.current\) return;/g)?.length, 1);
+  assert.equal(source.match(/await fetchAdminSeatViewDetail\([^;]*\);\n\s*if \(request !== seatViewDetailRequestRef\.current\) return;/g)?.length, 2);
+  assert.equal(source.match(/error\);\n\s*if \(request !== seatViewDetailRequestRef\.current\) return;/g)?.length, 2);
 });

@@ -4009,6 +4009,7 @@ const runReleaseGate = async () => {
         '--test-name-pattern',
         '광주|Gwangju',
         'src/components/stadium/StadiumGuideRuntimeSeatMaps.test.ts',
+        'src/components/stadium/StadiumGuideRuntimeSeatMaps.gwangju.test.ts',
         'src/components/stadiums/gwangju/GwangjuSeatMapEditor.test.tsx',
         'src/data/gwangjuSeatData.test.ts',
       ],
