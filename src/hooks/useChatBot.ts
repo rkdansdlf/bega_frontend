@@ -6,10 +6,8 @@ import {
   ChatFavoriteItem,
   ChatMeta,
   ChatMessageStatus,
-  ChatSessionSummary,
   Message,
   StoredChatMessage,
-  ChatFeedbackRating,
 } from '../types/chatbot';
 import { buildHistoryPayload } from '../utils/chatbot';
 import {
@@ -33,6 +31,7 @@ import {
   useChatBotStreamRunner,
   type QueuedChatMessage,
 } from './useChatBotStreamRunner';
+import { useChatBotSessionActions } from './useChatBotSessionActions';
 
 export {
   getChatBotCurrentSessionStorageKey,
@@ -51,9 +50,6 @@ const loadChatSessionsModule = () => {
   }
   return chatSessionsModulePromise;
 };
-
-// Matches the question length the AI feedback endpoint accepts.
-const CHAT_FEEDBACK_QUESTION_LIMIT = 2000;
 
 export const useChatBot = (initialOpen = false) => {
   const { isLoggedIn, userId, sessionEpoch } = useAuthSession();
@@ -289,28 +285,6 @@ export const useChatBot = (initialOpen = false) => {
     }
   }, [messages, isOpen]);
 
-  const loadSessionMessages = async (sessionId: number, title?: string) => {
-    const scope = viewerScope;
-    const isCurrentViewer = () => isViewerQueryScopeCurrent(scope);
-    setIsLoadingMessages(true);
-    try {
-      const { getChatSessionMessages } = await loadChatSessionsModule();
-      if (!isCurrentViewer()) return;
-      const storedMessages = await getChatSessionMessages(sessionId);
-      if (!isCurrentViewer()) return;
-      setMessages(storedMessages.map(normalizeStoredMessage));
-      currentSessionIdRef.current = sessionId;
-      currentSessionTitleRef.current = title && title.trim().length > 0 ? title : AiChatSessionTitleFallback;
-      setCurrentSessionId(sessionId);
-      setCurrentSessionTitle(title && title.trim().length > 0 ? title : AiChatSessionTitleFallback);
-      clearStreamingBuffer();
-    } catch {
-      if (isCurrentViewer()) toast.error('대화 내용을 불러오지 못했습니다.');
-    } finally {
-      if (isCurrentViewer()) setIsLoadingMessages(false);
-    }
-  };
-
   useEffect(() => {
     if (!isProcessing && messageQueue.length > 0) {
       const [nextMessage, ...rest] = messageQueue;
@@ -320,34 +294,35 @@ export const useChatBot = (initialOpen = false) => {
     }
   }, [messageQueue, isProcessing]);
 
-  const ensureActiveSession = async (scope: ViewerQueryScope): Promise<ChatSessionSummary | null> => {
-    if (!isViewerQueryScopeCurrent(scope)) return null;
-    if (currentSessionIdRef.current !== null) {
-      return {
-        sessionId: currentSessionIdRef.current,
-        title: currentSessionTitleRef.current,
-        messageCount: 0,
-        latestMessagePreview: null,
-        createdAt: '',
-        updatedAt: '',
-        lastMessageAt: '',
-      };
-    }
-
-    const { createChatSession } = await loadChatSessionsModule();
-    if (!isViewerQueryScopeCurrent(scope)) return null;
-    const created = await createChatSession();
-    if (!isViewerQueryScopeCurrent(scope)) return null;
-    currentSessionIdRef.current = created.sessionId;
-    currentSessionTitleRef.current = created.title || AiChatSessionTitleFallback;
-    locallyCreatedSessionIdRef.current = created.sessionId;
-    setCurrentSessionId(created.sessionId);
-    setCurrentSessionTitle(created.title || AiChatSessionTitleFallback);
-    setMessages([]);
-    clearStreamingBuffer();
-    setSessionListVersion((prev) => prev + 1);
-    return created;
-  };
+  const {
+    ensureActiveSession,
+    handleCreateNewSession,
+    handleSelectSession,
+    handleDeleteSession,
+    handleToggleFavorite,
+    handleRateMessage,
+  } = useChatBotSessionActions({
+    viewerScope,
+    isViewerStateReady,
+    isLoggedIn,
+    isProcessing,
+    currentSessionId,
+    currentSessionIdRef,
+    currentSessionTitleRef,
+    locallyCreatedSessionIdRef,
+    messagesRef,
+    setMessages,
+    setCurrentSessionId,
+    setCurrentSessionTitle,
+    setIsLoadingMessages,
+    setMessageQueue,
+    setQueueStatus,
+    setSessionListVersion,
+    setFavoritesVersion,
+    abortActiveStream,
+    clearStreamingBuffer,
+    loadChatSessionsModule,
+  });
 
   // 저장이 끝나기 전에 들어온 두 번째 전송(더블 클릭·연속 Enter)이 같은 문장을 다시 저장하지 않도록
   // 렌더링과 무관하게 동기적으로 막는다. isProcessing 상태는 저장 중에는 아직 true가 아니다.
@@ -435,142 +410,6 @@ export const useChatBot = (initialOpen = false) => {
       return;
     }
     abortActiveStream();
-  };
-
-  const handleCreateNewSession = async () => {
-    const scope = viewerScope;
-    if (!isViewerStateReady || !isLoggedIn || scope.viewerId === null) return null;
-    if (isProcessing) {
-      abortActiveStream();
-    }
-    setMessageQueue([]);
-    setQueueStatus(null);
-    try {
-      const { createChatSession } = await loadChatSessionsModule();
-      if (!isViewerQueryScopeCurrent(scope)) return null;
-      const session = await createChatSession();
-      if (!isViewerQueryScopeCurrent(scope)) return null;
-      currentSessionIdRef.current = session.sessionId;
-      currentSessionTitleRef.current = session.title || AiChatSessionTitleFallback;
-      setCurrentSessionId(session.sessionId);
-      setCurrentSessionTitle(session.title || AiChatSessionTitleFallback);
-      setMessages([]);
-      clearStreamingBuffer();
-      setSessionListVersion((prev) => prev + 1);
-      return session;
-    } catch {
-      if (!isViewerQueryScopeCurrent(scope)) return null;
-      toast.error('새 대화를 시작하지 못했습니다.');
-      return null;
-    }
-  };
-
-  const handleSelectSession = async (sessionId: number, title?: string) => {
-    if (!isViewerStateReady || !isLoggedIn) return;
-    if (sessionId === currentSessionIdRef.current) return;
-    if (isProcessing) {
-      abortActiveStream();
-    }
-    setMessageQueue([]);
-    setQueueStatus(null);
-    await loadSessionMessages(sessionId, title);
-  };
-
-  const handleDeleteSession = async (sessionId: number) => {
-    const scope = viewerScope;
-    if (!isViewerStateReady || !isLoggedIn || scope.viewerId === null) return false;
-    if (isProcessing && sessionId === currentSessionId) {
-      abortActiveStream();
-    }
-
-    try {
-      const { deleteChatSession } = await loadChatSessionsModule();
-      if (!isViewerQueryScopeCurrent(scope)) return false;
-      await deleteChatSession(sessionId);
-      if (!isViewerQueryScopeCurrent(scope)) return false;
-      if (sessionId === currentSessionIdRef.current) {
-        currentSessionIdRef.current = null;
-        currentSessionTitleRef.current = AiChatSessionTitleFallback;
-        setCurrentSessionId(null);
-        setCurrentSessionTitle(AiChatSessionTitleFallback);
-        setMessages([]);
-        clearStreamingBuffer();
-      }
-      setSessionListVersion((prev) => prev + 1);
-      setFavoritesVersion((prev) => prev + 1);
-      return true;
-    } catch {
-      if (!isViewerQueryScopeCurrent(scope)) return false;
-      toast.error('대화를 삭제하지 못했습니다.');
-      return false;
-    }
-  };
-
-  const handleToggleFavorite = async (message: Message) => {
-    const scope = viewerScope;
-    if (!isViewerStateReady || scope.viewerId === null) return;
-    if (!message.serverId || message.sender !== 'bot' || message.status !== 'COMPLETED') {
-      return;
-    }
-
-    try {
-      if (message.favorite) {
-        const { removeChatFavorite } = await loadChatSessionsModule();
-        if (!isViewerQueryScopeCurrent(scope)) return;
-        await removeChatFavorite(message.serverId);
-        if (!isViewerQueryScopeCurrent(scope)) return;
-        setMessages((prev) => prev.map((item) => (
-          item.serverId === message.serverId ? { ...item, favorite: false } : item
-        )));
-        setFavoritesVersion((prev) => prev + 1);
-        return;
-      }
-
-      const { addChatFavorite } = await loadChatSessionsModule();
-      if (!isViewerQueryScopeCurrent(scope)) return;
-      await addChatFavorite(message.serverId);
-      if (!isViewerQueryScopeCurrent(scope)) return;
-      setMessages((prev) => prev.map((item) => (
-        item.serverId === message.serverId ? { ...item, favorite: true } : item
-      )));
-      setFavoritesVersion((prev) => prev + 1);
-    } catch {
-      if (!isViewerQueryScopeCurrent(scope)) return;
-      toast.error('즐겨찾기를 변경하지 못했습니다.');
-    }
-  };
-
-  const handleRateMessage = async (message: Message, rating: ChatFeedbackRating) => {
-    const scope = viewerScope;
-    if (!isViewerStateReady || scope.viewerId === null) return;
-
-    const current = messagesRef.current;
-    const index = current.findIndex((item) => item.id === message.id);
-    const target = current[index];
-    if (!target || target.sender !== 'bot' || target.status !== 'COMPLETED' || target.feedbackRating) return;
-
-    const question = current.slice(0, index).reverse().find((item) => item.sender === 'user')?.text.trim();
-    if (!question) return;
-
-    const setRating = (next: ChatFeedbackRating | undefined) => setMessages((prev) => prev.map((item) => (
-      item.id === target.id ? { ...item, feedbackRating: next } : item
-    )));
-
-    setRating(rating);
-    try {
-      const { submitChatFeedback } = await loadChatSessionsModule();
-      if (!isViewerQueryScopeCurrent(scope)) return;
-      await submitChatFeedback({
-        question: question.slice(0, CHAT_FEEDBACK_QUESTION_LIMIT),
-        rating,
-        answer_key: target.answerKey,
-        fingerprint: target.fingerprint,
-      });
-    } catch {
-      if (!isViewerQueryScopeCurrent(scope)) return;
-      setRating(undefined);
-      toast.error('평가를 보내지 못했습니다.');
-    }
   };
 
   const handleUseFavoritePrompt = (favorite: ChatFavoriteItem) => {

@@ -164,3 +164,19 @@ test('computeChatBotRateLimitWaitSeconds applies exponential backoff, retryAfter
     { nextFailureCount: 1, waitSeconds: 26 },
   );
 });
+
+test('findFeedbackQuestionForBotMessage resolves nearest user prompt and respects guards', async () => {
+  const { findFeedbackQuestionForBotMessage } = await import('./useChatBotSessionActions');
+
+  const messages = [
+    { id: 'u1', sender: 'user', text: '  김도영 2025 시즌 성적 알려줘  ', status: 'COMPLETED' },
+    { id: 'b1', sender: 'bot', text: '요약입니다.', status: 'COMPLETED' },
+    { id: 'b2', sender: 'bot', text: '이미 평가됨', status: 'COMPLETED', feedbackRating: 'UP' },
+    { id: 'b3', sender: 'bot', text: '오류', status: 'ERROR' },
+  ] as never;
+
+  assert.equal(findFeedbackQuestionForBotMessage(messages, 'b1'), '김도영 2025 시즌 성적 알려줘');
+  assert.equal(findFeedbackQuestionForBotMessage(messages, 'b1', 6), '김도영 20');
+  assert.equal(findFeedbackQuestionForBotMessage(messages, 'b2'), null);
+  assert.equal(findFeedbackQuestionForBotMessage(messages, 'b3'), null);
+});
