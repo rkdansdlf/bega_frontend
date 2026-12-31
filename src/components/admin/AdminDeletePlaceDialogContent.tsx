@@ -17,12 +17,12 @@ export default function AdminDeletePlaceDialogContent({
       open={open}
       onClose={() => onOpenChange(false)}
       title={(
-        <span className="text-slate-100 [overflow-wrap:anywhere]">
-          장소를 삭제하시겠습니까?
+        <span className="break-keep text-slate-100 [overflow-wrap:anywhere]">
+          장소를 삭제할까요?
         </span>
       )}
       description={(
-        <span className="text-slate-300 [overflow-wrap:anywhere]">
+        <span className="break-keep text-slate-300 [overflow-wrap:anywhere]">
           이 작업은 되돌릴 수 없습니다. 해당 장소 정보가 영구적으로 삭제됩니다.
         </span>
       )}

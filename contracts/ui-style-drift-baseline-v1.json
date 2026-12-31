@@ -14970,6 +14970,56 @@
       "reason": "Fixed px on purpose: the admin menu's side spacing doubles in rem at 200% text and leaves too little width for a five-letter menu name on a 320px screen, which then splits mid-word. Equal to the old rem value at normal text. Checked by admin-shell-copy-design.cy.ts.",
       "owner": "frontend/design-system",
       "sourceCount": 1
+    },
+    {
+      "file": "src/components/admin/AdminModerationRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[12px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem side spacing doubles at 200% text and leaves the admin tables and messages too narrow on a 320px screen, which splits words. Matches the 12px the other admin tabs use on phones. Checked by admin-reports-states-design.cy.ts, admin-seat-views-states-design.cy.ts and admin-stadiums-states-design.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/admin/AdminPageDataRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem side spacing doubles at 200% text and leaves the admin tables and messages too narrow on a 320px screen, which splits words. Matches the 12px the other admin tabs use on phones. Checked by admin-reports-states-design.cy.ts, admin-seat-views-states-design.cy.ts and admin-stadiums-states-design.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/admin/AdminPageDataRuntime.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[16px]",
+      "count": 2,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem side spacing doubles at 200% text and leaves the admin tables and messages too narrow on a 320px screen, which splits words. Equal to the old rem value at normal text. Checked by admin-reports-states-design.cy.ts and admin-seat-views-states-design.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 2
+    },
+    {
+      "file": "src/components/admin/AdminSeatViewDetailDrawer.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem side spacing doubles at 200% text and leaves the admin tables and messages too narrow on a 320px screen, which splits words. Keeps the missing-photo message off the dashed border. Checked by admin-seat-views-states-design.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/pages/AdminPage.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[16px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem side spacing doubles at 200% text and leaves the admin tables and messages too narrow on a 320px screen, which splits words. Equal to the old rem value at normal text. Checked by admin-reports-states-design.cy.ts and admin-seat-views-states-design.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
     }
   ],
   "sourceSummary": {

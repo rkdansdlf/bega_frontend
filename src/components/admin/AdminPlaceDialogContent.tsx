@@ -64,7 +64,7 @@ export default function AdminPlaceDialogContent({
       onClose={() => onOpenChange(false)}
       initialFocus="container"
       title={(
-        <span className="flex min-w-0 items-center gap-2 text-white [overflow-wrap:anywhere]">
+        <span className="flex min-w-0 items-center gap-2 break-keep text-white [overflow-wrap:anywhere]">
           <AdminMapPinIcon className="h-5 w-5 shrink-0 text-amber-300" />
           {isCreate ? '장소 추가' : '장소 수정'}
         </span>
@@ -99,7 +99,7 @@ export default function AdminPlaceDialogContent({
         </>
       )}
     >
-      <div className="min-w-0 [overflow-wrap:anywhere]">
+      <div className="min-w-0 break-keep [overflow-wrap:anywhere]">
         {stadiumError && (
           <p
             role="alert"

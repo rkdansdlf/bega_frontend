@@ -362,8 +362,8 @@ describe('Mate Visual QA', () => {
         const u = new URL(req.url); const origin = new URL(String(Cypress.config('baseUrl')));
         if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) { writes++; return req.reply({statusCode: 503, body: 'blocked'}); }
         if (u.origin !== origin.origin) return req.reply({forceNetworkError: true, log: false});
-        if (/\/(5162bdc3599041e7b7b1da494d7d0dcc490e5893|b414fb1229152a89657a33002953975be2a9217b|202a55c2e2083b7f096b21380d22d1769e56d762|560639a3d1481dca02309d52b06d0efe43f355f7)[^/]*\.png$/i.test(u.pathname)) return req.reply({statusCode: 404, body: ''});
       });
+      cy.intercept(/\/(5162bdc3599041e7b7b1da494d7d0dcc490e5893|b414fb1229152a89657a33002953975be2a9217b|202a55c2e2083b7f096b21380d22d1769e56d762|560639a3d1481dca02309d52b06d0efe43f355f7)[^/]*\.png(?:\?.*)?$/i, { statusCode: 404, body: '' });
       cy.viewport(width, 900); visitWithTheme('/mate', theme);
       cy.document().then((doc) => { doc.documentElement.style.fontSize = `${font}px`; });
       cy.wait('@getMateParties');

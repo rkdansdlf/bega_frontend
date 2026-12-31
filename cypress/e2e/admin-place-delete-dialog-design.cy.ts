@@ -107,7 +107,7 @@ describe('Admin place deletion confirmation cold and resolved design', () => {
                 cy.get(dialog).then(($el) => {
                     const el = $el[0], doc = el.ownerDocument, win = doc.defaultView!, r = el.getBoundingClientRect(), heading = el.querySelector('h2')!;
                     const description = doc.getElementById(el.getAttribute('aria-describedby')!)!, titleText = heading.querySelector('span')!, policyText = description.querySelector('span')!;
-                    expect(heading.textContent?.trim()).to.equal('장소를 삭제하시겠습니까?');
+                    expect(heading.textContent?.trim()).to.equal('장소를 삭제할까요?');
                     expect(description.textContent?.trim()).to.equal('이 작업은 되돌릴 수 없습니다. 해당 장소 정보가 영구적으로 삭제됩니다.');
                     const bodyText = Array.from(el.querySelectorAll('div')).find((node) => node.childElementCount === 0 && node.textContent?.trim() === '선택한 장소 정보가 완전히 제거됩니다.')!;
                     expect(bodyText).not.to.equal(undefined); expect(doc.body.style.overflow).to.equal('hidden');
