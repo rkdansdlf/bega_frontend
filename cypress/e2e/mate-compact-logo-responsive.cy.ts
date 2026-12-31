@@ -1,8 +1,19 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { readabilityFindings } from '../support/clippedControls';
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
+
+// Only the cells that catch a defect the others miss (docs/design-integrity-escape-analysis.md §31-2).
+const cells = [
+  { width: 1280, font: 16, theme: 'dark' },
+  { width: 1536, font: 16, theme: 'dark' },
+  { width: 1536, font: 32, theme: 'light' },
+] as const;
 
 describe('Mate Visual QA', () => {
+  withoutServiceWorker();
+
   const fakeToken = 'visual-qa-token';
   const revealDeferredMateDetailContent = () => {
     cy.contains('좌석 · 시야').should('be.visible');
@@ -344,10 +355,10 @@ describe('Mate Visual QA', () => {
     setupMateMocks();
   });
 
-  for (const width of [1280, 1536]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+  for (const { width, font, theme } of cells) {
     it(`compact fallback ${width}-${font}-${theme}`, () => {
       let writes = 0;
-      cy.intercept({ url: '**', middleware: true }, (req) => {
+      cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
         const u = new URL(req.url); const origin = new URL(String(Cypress.config('baseUrl')));
         if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) { writes++; return req.reply({statusCode: 503, body: 'blocked'}); }
         if (u.origin !== origin.origin) return req.reply({forceNetworkError: true, log: false});
@@ -357,17 +368,17 @@ describe('Mate Visual QA', () => {
       cy.document().then((doc) => { doc.documentElement.style.fontSize = `${font}px`; });
       cy.wait('@getMateParties');
       cy.get('[data-testid="mate-view-toggle-compact"]', {timeout:15000}).should('be.visible').click();
-      cy.get('[data-testid="mate-party-compact"]').should('have.length', 2);
-      cy.get('[data-testid="mate-party-compact"]').then(($rows) => {
+      cy.get('button[data-testid="mate-party-compact"]').should('have.length', 2);
+      cy.get('button[data-testid="mate-party-compact"]').then(($rows) => {
         const first = $rows[0].getBoundingClientRect();
         const second = $rows[1].getBoundingClientRect();
         const twoColumns = Math.abs(first.top - second.top) < 2;
         expect(twoColumns, 'two columns only when each column has sufficient space').to.equal(width === 1536 && font === 16);
       });
-      cy.get('[data-testid="mate-party-compact"]').each(($row) => {
+      cy.get('button[data-testid="mate-party-compact"]').each(($row) => {
         cy.wrap($row).find('[role="img"]').should('have.length', 2);
       });
-      cy.get('[data-testid="mate-party-compact"]').each(($row) => {
+      cy.get('button[data-testid="mate-party-compact"]').each(($row) => {
         const row = $row[0] as HTMLElement;
         const logos = Array.from(row.children).filter((el) => el.getAttribute('role') === 'img') as HTMLElement[];
         expect(logos, 'failed image logos').to.have.length(2);
@@ -386,7 +397,10 @@ describe('Mate Visual QA', () => {
         const venue = row.children[4] as HTMLElement;
         expect(venue.scrollWidth, 'stadium name fits').to.be.at.most(venue.clientWidth + 1);
       });
-      cy.get('[data-testid="mate-party-compact"]').first().then(($row) => $row[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
+      cy.get('button[data-testid="mate-party-compact"]').first().then(($row) => $row[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
+      cy.get('[data-testid="mate-results-runtime"]').should(($results) => {
+        expect(readabilityFindings($results[0]), 'compact list readability').to.deep.equal([]);
+      });
       cy.screenshot(`mate-compact-logo-${width}-${font}-${theme}`, {capture:'viewport'});
       cy.then(() => expect(writes).eq(0));
     });

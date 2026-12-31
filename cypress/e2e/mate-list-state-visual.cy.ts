@@ -1,10 +1,12 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { readabilityFindings } from '../support/clippedControls';
+import { withoutServiceWorker } from '../support/requestIsolation';
 
 type MateListState = 'loading' | 'empty' | 'error';
 type Theme = 'light' | 'dark';
-const mobileDockSelector = '[data-testid="auth-mobile-bottom-nav"], [data-testid="public-mobile-bottom-nav"]';
+const mobileDockSelector = '[data-testid="mate-list-mobile-bottom-nav"]';
 
 const testUser = {
   id: 123,
@@ -17,14 +19,11 @@ const testUser = {
   hasPassword: true,
 };
 
-const viewports = [
-  { name: 'mobile-320', width: 320, height: 844 },
-  { name: 'mobile-390', width: 390, height: 844 },
-  { name: 'desktop-1280', width: 1280, height: 900 },
+// Only the cells that catch a defect the others miss (docs/design-integrity-escape-analysis.md §31-2).
+const cells = [
+  { viewport: { name: 'mobile-320', width: 320, height: 844 }, rootTextSize: 32, theme: 'light' },
+  { viewport: { name: 'desktop-1280', width: 1280, height: 900 }, rootTextSize: 16, theme: 'dark' },
 ] as const;
-
-const themes: Theme[] = ['light', 'dark'];
-const rootTextSizes = [16, 32] as const;
 const emptyPartiesResponse = {
   content: [],
   totalElements: 0,
@@ -34,6 +33,8 @@ const emptyPartiesResponse = {
 };
 
 describe('Mate list loading, empty, and error visual states', () => {
+  withoutServiceWorker();
+
   const visitState = (state: MateListState, theme: Theme, rootTextSize: number) => {
     cy.intercept({ method: 'GET', pathname: '/api/parties' }, (request) => {
       if (state === 'loading') {
@@ -102,6 +103,7 @@ describe('Mate list loading, empty, and error visual states', () => {
     }).then(($action) => {
       const action = $action[0] as HTMLElement;
       const rect = action.getBoundingClientRect();
+      expect(Math.min(rect.width, rect.height), 'action touch size').to.be.at.least(44);
       const hitTarget = action.ownerDocument.elementFromPoint(
         rect.left + rect.width / 2,
         rect.top + rect.height / 2,
@@ -119,65 +121,64 @@ describe('Mate list loading, empty, and error visual states', () => {
     cy.intercept('https://**', { forceNetworkError: true });
   });
 
-  viewports.forEach((viewport) => {
-    themes.forEach((theme) => {
-      rootTextSizes.forEach((rootTextSize) => {
-        (['loading', 'empty', 'error'] as MateListState[]).forEach((state) => {
-          it(`renders ${state} at ${viewport.name}, ${theme}, ${rootTextSize}px root text`, () => {
-            cy.viewport(viewport.width, viewport.height);
-            visitState(state, theme, rootTextSize);
-            if (viewport.width < 1024) {
-              cy.get(mobileDockSelector).should('be.visible');
-            }
+  cells.forEach(({ viewport, rootTextSize, theme }) => {
+    (['loading', 'empty', 'error'] as MateListState[]).forEach((state) => {
+      it(`renders ${state} at ${viewport.name}, ${theme}, ${rootTextSize}px root text`, () => {
+        cy.viewport(viewport.width, viewport.height);
+        visitState(state, theme, rootTextSize);
+        if (viewport.width < 1024) {
+          cy.get(mobileDockSelector).should('be.visible');
+        }
 
-            if (state === 'loading') {
-              cy.get('[data-testid="mate-results-runtime"][role="status"]', { timeout: 10000 })
-                .should('be.visible')
-                .and('have.attr', 'aria-label', '메이트 파티 목록 불러오는 중')
-                .find('[aria-hidden="true"]')
-                .should('have.length', 6);
-              assertNoHorizontalOverflow();
-              cy.screenshot(`mate-list-${state}-${viewport.name}-${theme}-${rootTextSize}px`, {
-                capture: 'viewport',
-              });
-              cy.get('[data-testid="mate-results-runtime"][role="status"]')
-                .scrollIntoView()
-                .should(($status) => {
-                  const rect = $status[0].getBoundingClientRect();
-                  expect(rect.bottom, 'loading state intersects the viewport').to.be.greaterThan(0);
-                  expect(rect.top, 'loading state intersects the viewport').to.be.lessThan(viewport.height);
-                });
-              cy.screenshot(`mate-list-${state}-state-${viewport.name}-${theme}-${rootTextSize}px`, {
-                capture: 'viewport',
-              });
-              return;
-            }
-
-            if (state === 'empty') {
-              cy.get('[data-testid="mate-empty-state"]', { timeout: 15000 }).should('be.visible');
-              cy.contains('아직 개설된 파티가 없습니다').should('be.visible');
-              cy.screenshot(`mate-list-${state}-${viewport.name}-${theme}-${rootTextSize}px`, {
-                capture: 'viewport',
-              });
-              assertActionReachableAboveDock(
-                '[data-testid="mate-empty-create-cta"]',
-                viewport.width < 1024,
-              );
-            } else {
-              cy.get('[data-testid="mate-results-runtime"][role="alert"]', { timeout: 20000 })
-                .should('be.visible')
-                .and('contain.text', '파티 목록을 불러오지 못했습니다');
-              cy.screenshot(`mate-list-${state}-${viewport.name}-${theme}-${rootTextSize}px`, {
-                capture: 'viewport',
-              });
-              assertActionReachableAboveDock('[data-testid="mate-results-retry"]', viewport.width < 1024);
-            }
-
-            assertNoHorizontalOverflow();
-            cy.screenshot(`mate-list-${state}-action-${viewport.name}-${theme}-${rootTextSize}px`, {
-              capture: 'viewport',
-            });
+        if (state === 'loading') {
+          cy.get('[data-testid="mate-results-runtime"][role="status"]', { timeout: 10000 })
+            .should('be.visible')
+            .and('have.attr', 'aria-label', '메이트 파티 목록 불러오는 중')
+            .find('[aria-hidden="true"]')
+            .should('have.length', 6);
+          assertNoHorizontalOverflow();
+          cy.screenshot(`mate-list-${state}-${viewport.name}-${theme}-${rootTextSize}px`, {
+            capture: 'viewport',
           });
+          cy.get('[data-testid="mate-results-runtime"][role="status"]')
+            .scrollIntoView()
+            .should(($status) => {
+              const rect = $status[0].getBoundingClientRect();
+              expect(rect.bottom, 'loading state intersects the viewport').to.be.greaterThan(0);
+              expect(rect.top, 'loading state intersects the viewport').to.be.lessThan(viewport.height);
+            });
+          cy.screenshot(`mate-list-${state}-state-${viewport.name}-${theme}-${rootTextSize}px`, {
+            capture: 'viewport',
+          });
+          return;
+        }
+
+        if (state === 'empty') {
+          cy.get('[data-testid="mate-empty-state"]', { timeout: 15000 }).should('be.visible');
+          cy.contains('아직 개설된 파티가 없습니다').should('be.visible');
+          cy.screenshot(`mate-list-${state}-${viewport.name}-${theme}-${rootTextSize}px`, {
+            capture: 'viewport',
+          });
+          assertActionReachableAboveDock(
+            '[data-testid="mate-empty-create-cta"]',
+            viewport.width < 1024,
+          );
+        } else {
+          cy.get('[data-testid="mate-results-runtime"][role="alert"]', { timeout: 20000 })
+            .should('be.visible')
+            .and('contain.text', '파티 목록을 불러오지 못했습니다');
+          cy.screenshot(`mate-list-${state}-${viewport.name}-${theme}-${rootTextSize}px`, {
+            capture: 'viewport',
+          });
+          assertActionReachableAboveDock('[data-testid="mate-results-retry"]', viewport.width < 1024);
+        }
+
+        assertNoHorizontalOverflow();
+        cy.get('[data-testid="mate-results-runtime"]').should(($results) => {
+          expect(readabilityFindings($results[0]), `${state} readability`).to.deep.equal([]);
+        });
+        cy.screenshot(`mate-list-${state}-action-${viewport.name}-${theme}-${rootTextSize}px`, {
+          capture: 'viewport',
         });
       });
     });
