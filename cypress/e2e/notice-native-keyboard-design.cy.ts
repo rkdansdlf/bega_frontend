@@ -1,9 +1,15 @@
 /// <reference types="cypress" />
 
-export {};
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
 
 describe('Notice native list and pagination keyboard design', () => {
-  for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+  withoutServiceWorker();
+  // Two of the 12 size/text/theme cells catch every injected defect the others catch
+  // (docs/design-integrity-escape-analysis.md §35).
+  for (const { width, font, theme } of [
+    { width: 320, font: 32, theme: 'light' },
+    { width: 1280, font: 32, theme: 'dark' },
+  ] as const) {
     it(`${width}px / ${font}px / ${theme}`, () => {
       const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
       expect(new URL(origin).hostname).to.equal('127.0.0.1');
@@ -13,7 +19,7 @@ describe('Notice native list and pagination keyboard design', () => {
       const persist = () => cy.then(() => cy.writeFile(`${Cypress.config('screenshotsFolder')}/notice-keys-${id}.json`, {
         width, font, theme, reads, foreignBlocked, unexpected, mutations, keys, findings, observations, finished,
       }));
-      cy.intercept({ url: '**', middleware: true }, (req) => {
+      cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
         const url = new URL(req.url);
         if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
           mutations.push(`${req.method} ${url.href}`);
@@ -78,7 +84,8 @@ describe('Notice native list and pagination keyboard design', () => {
             top: r.top, bottom: r.bottom, scrollY: win.scrollY, points });
           if (actual !== expected || !visible || !focusVisible) findings.push(`${state}: native focus/order mismatch`);
           if (points.some((p) => !p.clear)) findings.push(`${state}: focused target sampled point obscured`);
-          if (r.width < 43.99 || r.height < 43.99) findings.push(`${state}: target below44px`);
+          // The heading only receives the focus; it is not a control.
+          if (active.tagName !== 'H1' && (r.width < 43.99 || r.height < 43.99)) findings.push(`${state}: target below44px`);
         });
       };
       // Programmatic starting focus only; every subsequent arrival is native, with no corrective scrolling.
@@ -99,11 +106,13 @@ describe('Notice native list and pagination keyboard design', () => {
       cy.get('[data-testid^="notice-post-"]').should('have.length', 1).and('have.attr', 'data-testid', 'notice-post-980015');
       cy.get('[data-testid="notice-page-next"]').should('be.disabled');
       cy.window().should((win) => expect(win.scrollY, 'pagination scroll-to-top settled within browser rounding').to.be.within(0, 4));
-      // Inspect focus retained after native pagination activation; no synthetic refocus or scroll repair.
-      sample('after-page2-enter', 'notice-page-2'); persist();
+      // The page scrolls to the top, so the focus has to come along instead of staying below the fold or under the dock.
+      sample('after-page2-enter', 'notice-page-heading'); persist();
       cy.screenshot(`notice-keys-${id}-page2-activated`, { capture: 'viewport' });
+      cy.press(Cypress.Keyboard.Keys.TAB); sample('after-page2-refresh', 'notice-page-refresh');
+      cy.press(Cypress.Keyboard.Keys.TAB); sample('after-page2-card', 'notice-post-980015');
       cy.then(() => {
-        expect(keys.filter((k) => k.key === 'Tab')).to.have.length(17);
+        expect(keys.filter((k) => k.key === 'Tab')).to.have.length(19);
         expect(keys.filter((k) => k.key === 'Enter')).to.have.length(1);
         expect(keys.every((k) => k.trusted)).to.equal(true);
         expect(reads).to.equal(1); expect(unexpected).to.deep.equal([]);

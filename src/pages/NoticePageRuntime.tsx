@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 
@@ -74,10 +74,14 @@ export default function NoticePageRuntime(props: NoticePageRuntimeProps = {}) {
     navigate(`/cheer/${postId}`);
   };
 
+  const headingRef = useRef<HTMLHeadingElement>(null);
+
   const handlePageChange = (page: number) => {
     if (page < 1 || page > totalPages) return;
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    // The page scrolls away from the pressed button, and "다음" may turn disabled: keep the focus where the reader is.
+    headingRef.current?.focus({ preventScroll: true });
   };
 
   return (
@@ -89,7 +93,14 @@ export default function NoticePageRuntime(props: NoticePageRuntimeProps = {}) {
         <div className="mb-6 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-center gap-3">
             <MegaphoneIcon className="h-7 w-7 shrink-0 text-primary" />
-            <h1 className="min-w-0 text-primary">공지사항</h1>
+            <h1
+              ref={headingRef}
+              tabIndex={-1}
+              className="min-w-0 rounded-md text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+              data-testid="notice-page-heading"
+            >
+              공지사항
+            </h1>
           </div>
           <div
             className="flex w-full min-w-0 items-center gap-2 sm:w-auto"

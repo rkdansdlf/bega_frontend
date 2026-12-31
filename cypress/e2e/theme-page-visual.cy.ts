@@ -1,20 +1,24 @@
 /// <reference types="cypress" />
 
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
+
 describe('Theme visual checks for public pages', () => {
+  withoutServiceWorker();
+
   type ThemeMode = 'light' | 'dark';
   type ViewportCase = {
     id: string;
     width: number;
     height: number;
     rootFontSize: number;
+    mode: ThemeMode;
   };
 
+  // Two of the 10 size/text/theme cells catch every injected defect the others catch, on every page
+  // (docs/design-integrity-escape-analysis.md §35).
   const viewportCases: ViewportCase[] = [
-    { id: 'desktop-1280-16px', width: 1280, height: 900, rootFontSize: 16 },
-    { id: 'mobile-390-16px', width: 390, height: 844, rootFontSize: 16 },
-    { id: 'mobile-390-32px', width: 390, height: 844, rootFontSize: 32 },
-    { id: 'mobile-320-16px', width: 320, height: 844, rootFontSize: 16 },
-    { id: 'mobile-320-32px', width: 320, height: 844, rootFontSize: 32 },
+    { id: 'desktop-1280-16px', width: 1280, height: 900, rootFontSize: 16, mode: 'dark' },
+    { id: 'mobile-320-32px', width: 320, height: 844, rootFontSize: 32, mode: 'light' },
   ];
 
   const offseasonMovements = [
@@ -305,6 +309,11 @@ describe('Theme visual checks for public pages', () => {
   };
 
   const setupCommonMocks = () => {
+    cy.intercept('GET', '**/api/dm/unread-summary', {
+      statusCode: 200,
+      body: { success: true, data: { unreadRoomCount: 0, totalRoomCount: 0 } },
+    }).as('getDmUnreadSummary');
+
     cy.intercept('GET', 'https://dapi.kakao.com/**', {
       forceNetworkError: true,
     }).as('getKakao');
@@ -334,6 +343,30 @@ describe('Theme visual checks for public pages', () => {
       });
     }).as('getCheerPosts');
 
+    cy.intercept('GET', '**/api/cheer/battle/recap*', {
+      statusCode: 200,
+      body: {
+        date: '2026-03-21',
+        totalVotesAcrossGames: 128,
+        games: [{
+          gameId: '20260321HHSS0',
+          stadium: '대전',
+          homeTeam: 'HH',
+          awayTeam: 'SS',
+          homeScore: 5,
+          awayScore: 3,
+          gameStatus: 'COMPLETED',
+          homeVotes: 80,
+          awayVotes: 48,
+          totalVotes: 128,
+          homeVoteRate: 63,
+          awayVoteRate: 37,
+          battleWinnerTeam: 'HH',
+          shareText: '한화 응원단이 이겼어요',
+        }],
+      },
+    }).as('getCheerBattleRecap');
+
     cy.intercept('GET', '**/api/cheer/posts/changes*', {
       statusCode: 200,
       body: {
@@ -348,6 +381,28 @@ describe('Theme visual checks for public pages', () => {
       statusCode: 200,
       body: offseasonMovements,
     }).as('getOffseasonMovements');
+
+    cy.intercept('GET', '**/kbo/offseason/team-summary*', {
+      statusCode: 200,
+      body: {
+        teamCode: 'HH',
+        totalMovements: 1,
+        faCount: 1,
+        tradeCount: 0,
+        foreignCount: 0,
+        otherCount: 0,
+        latestMovementDate: '2026-12-01',
+        recentHighlights: [{
+          id: 1,
+          movementDate: '2026-12-01',
+          section: 'FA',
+          playerName: '이정후',
+          summary: 'KBO 리그 이적',
+          contractValue: '180억원',
+          counterpartyTeam: null,
+        }],
+      },
+    }).as('getOffseasonTeamSummary');
 
     cy.intercept('GET', '**/kbo/offseason/metadata*', {
       statusCode: 200,
@@ -378,6 +433,71 @@ describe('Theme visual checks for public pages', () => {
       statusCode: 200,
       body: myRank,
     }).as('getMyRank');
+
+    cy.intercept({ method: 'GET', pathname: '/api/leaderboard/me/weekly-recap' }, {
+      statusCode: 200,
+      body: {
+        periodDays: 7,
+        periodStart: '2026-03-15',
+        periodEnd: '2026-03-21',
+        periodScore: 350,
+        currentTotalScore: 12350,
+        estimatedTotalRank: 4,
+        estimatedRankGain: 3,
+        correctPredictionCount: 6,
+        upsetBonusCount: 1,
+        perfectDayCount: 1,
+        streakBonusCount: 2,
+        currentStreak: 3,
+        maxStreak: 6,
+        overallAccuracyPercent: 68.5,
+        topEventLabel: '퍼펙트 데이',
+        headline: '최근 7일간 퍼펙트 데이 달성! +350점으로 상승세입니다.',
+      },
+    }).as('getWeeklyRecap');
+
+    cy.intercept({ method: 'GET', pathname: '/api/leaderboard/me/rival-promotion' }, {
+      statusCode: 200,
+      body: {
+        scope: 'TOTAL',
+        myRank: 2,
+        totalRankedUsers: 120,
+        myScore: 12350,
+        myLevel: 7,
+        currentStreak: 3,
+        nextWinComboPoints: 120,
+        currentTierName: 'MINOR_LEAGUER',
+        currentTierLabel: '마이너리거',
+        nextTierName: 'MAJOR_LEAGUER',
+        nextTierLabel: '메이저리거',
+        pointsToNextTier: 650,
+        estimatedWinsToNextTier: 6,
+        pointsToOvertakeNextRival: 151,
+        estimatedWinsToOvertakeNextRival: 2,
+        rivalsAhead: [{ rank: 1, handle: 'hanhwastar', userName: '한화스타', score: 12500, scoreGap: 150, userLevel: 8, tierLabel: '메이저리거' }],
+        rivalsBehind: [{ rank: 3, handle: 'samsungfan', userName: '삼성팬', score: 11900, scoreGap: 450, userLevel: 6, tierLabel: '마이너리거' }],
+      },
+    }).as('getRivalPromotion');
+
+    cy.intercept({ method: 'GET', pathname: '/api/leaderboard/me/streak-milestones' }, {
+      statusCode: 200,
+      body: {
+        success: true,
+        data: {
+          currentStreak: 3,
+          maxStreak: 6,
+          nextMilestoneTarget: 5,
+          remainingToNextMilestone: 2,
+          progressPercent: 60,
+          headline: '5연승까지 2번 더 맞히면 돼요.',
+          milestones: [3, 5, 7, 10, 15, 20].map((targetStreak) => ({
+            targetStreak,
+            achieved: targetStreak <= 6,
+            nextTarget: targetStreak === 5,
+          })),
+        },
+      },
+    }).as('getStreakMilestones');
 
     cy.intercept({ method: 'GET', pathname: '/api/leaderboard/hot-streaks' }, {
       statusCode: 200,
@@ -415,6 +535,25 @@ describe('Theme visual checks for public pages', () => {
       statusCode: 200,
       body: stadiums,
     }).as('getStadiums');
+
+    cy.intercept('GET', '**/api/stadiums/*/today', {
+      statusCode: 200,
+      body: {
+        stadiumId: 'JAMSIL',
+        date: '2026-03-28',
+        games: [{ gameId: '20260328LGOB0', homeTeam: 'OB', awayTeam: 'LG', startTime: '18:30:00', gameStatus: 'SCHEDULED' }],
+        recruitingPartyCount: 4,
+        parties: [{
+          id: 901,
+          homeTeam: 'OB',
+          awayTeam: 'LG',
+          gameTime: '18:30:00',
+          section: '1루 응원석',
+          currentParticipants: 2,
+          maxParticipants: 4,
+        }],
+      },
+    }).as('getStadiumToday');
 
     cy.intercept('GET', '**/api/stadiums/*/places*', {
       statusCode: 200,
@@ -545,84 +684,83 @@ describe('Theme visual checks for public pages', () => {
     assert: () => void
   ) => {
     viewportCases.forEach((viewport) => {
-      (['light', 'dark'] as const).forEach((mode) => {
-        it(`${label} - ${viewport.id} - ${mode}`, () => {
-          cy.viewport(viewport.width, viewport.height);
-          setup();
-          visitWithTheme(path, mode, viewport.rootFontSize);
-          assert();
-          cy.get('[data-testid="navbar-capsule"]', { timeout: 20000 })
-            .should('be.visible');
-          cy.get('[data-testid="site-footer"]', { timeout: 20000 }).should('exist');
-          cy.document().should((document) => {
-            expect(document.documentElement.scrollWidth, 'document horizontal overflow')
-              .to.be.at.most(viewport.width);
-            expect(document.body.scrollWidth, 'body horizontal overflow')
-              .to.be.at.most(viewport.width);
-          });
-          cy.window().then((win) => {
-            win.document.documentElement.style.scrollBehavior = 'auto';
-            win.document.body.style.scrollBehavior = 'auto';
-            win.scrollTo(0, 0);
-          });
-          cy.window().should((win) => expect(win.scrollY).to.eq(0));
-          if (label === 'home' && viewport.rootFontSize === 32) {
-            cy.get('[data-testid="home-date-prev"]').parent().find('h2').then(($heading) => {
-              const heading = $heading[0] as HTMLElement;
-              const document = heading.ownerDocument;
-              const dock = document.querySelector<HTMLElement>('[data-testid="public-mobile-bottom-nav"]');
+      const { mode } = viewport;
+      it(`${label} - ${viewport.id} - ${mode}`, () => {
+        cy.viewport(viewport.width, viewport.height);
+        setup();
+        visitWithTheme(path, mode, viewport.rootFontSize);
+        assert();
+        cy.get('[data-testid="navbar-capsule"]', { timeout: 20000 })
+          .should('be.visible');
+        cy.get('[data-testid="site-footer"]', { timeout: 20000 }).should('exist');
+        cy.document().should((document) => {
+          expect(document.documentElement.scrollWidth, 'document horizontal overflow')
+            .to.be.at.most(viewport.width);
+          expect(document.body.scrollWidth, 'body horizontal overflow')
+            .to.be.at.most(viewport.width);
+        });
+        cy.window().then((win) => {
+          win.document.documentElement.style.scrollBehavior = 'auto';
+          win.document.body.style.scrollBehavior = 'auto';
+          win.scrollTo(0, 0);
+        });
+        cy.window().should((win) => expect(win.scrollY).to.eq(0));
+        if (label === 'home' && viewport.rootFontSize === 32) {
+          cy.get('[data-testid="home-date-prev"]').parent().find('h2').then(($heading) => {
+            const heading = $heading[0] as HTMLElement;
+            const document = heading.ownerDocument;
+            const dock = document.querySelector<HTMLElement>('[data-testid="public-mobile-bottom-nav"]');
 
-              expect(dock, 'Home fixed public dock').not.to.equal(null);
-              if (!dock) return;
+            expect(dock, 'Home fixed public dock').not.to.equal(null);
+            if (!dock) return;
 
-              expect(
-                heading.getBoundingClientRect().bottom,
-                `Home date-card heading remains above the fixed dock at ${viewport.width}px / 32px`,
-              ).to.be.at.most(dock.getBoundingClientRect().top - 8);
-            });
-            cy.contains('button', '날짜 변경').then(($dateChange) => {
-              const dateChange = $dateChange[0] as HTMLElement;
-              const document = dateChange.ownerDocument;
-              const dock = document.querySelector<HTMLElement>('[data-testid="public-mobile-bottom-nav"]');
-
-              expect(dock, 'Home fixed public dock').not.to.equal(null);
-              if (!dock) return;
-
-              expect(
-                dateChange.getBoundingClientRect().bottom,
-                `Home date-change control remains above the fixed dock at ${viewport.width}px / 32px`,
-              ).to.be.at.most(dock.getBoundingClientRect().top - 8);
-            });
-          }
-          cy.screenshot(`theme-page-visual-${label}-${viewport.id}-${mode}-top`, { capture: 'viewport' });
-          cy.window().then((win) => {
-            const documentHeight = Math.max(
-              win.document.documentElement.scrollHeight,
-              win.document.body.scrollHeight,
-            );
-            win.scrollTo(0, documentHeight);
-          });
-          cy.window().should((win) => {
-            const documentHeight = Math.max(
-              win.document.documentElement.scrollHeight,
-              win.document.body.scrollHeight,
-            );
-            expect(win.scrollY + win.innerHeight)
-              .to.be.at.least(documentHeight - 2);
-          });
-          cy.document().should((document) => {
-            expect(document.documentElement.scrollWidth, 'document horizontal overflow at page end')
-              .to.be.at.most(viewport.width);
-            expect(document.body.scrollWidth, 'body horizontal overflow at page end')
-              .to.be.at.most(viewport.width);
-          });
-          cy.screenshot(`theme-page-visual-${label}-${viewport.id}-${mode}-bottom`, { capture: 'viewport' });
-          cy.then(() => {
             expect(
-              unmatchedLocalApiRequests,
-              `${label} must not fall through to the local API proxy without a synthetic fixture`,
-            ).to.deep.equal([]);
+              heading.getBoundingClientRect().bottom,
+              `Home date-card heading remains above the fixed dock at ${viewport.width}px / 32px`,
+            ).to.be.at.most(dock.getBoundingClientRect().top - 8);
           });
+          cy.contains('button', '날짜 변경').then(($dateChange) => {
+            const dateChange = $dateChange[0] as HTMLElement;
+            const document = dateChange.ownerDocument;
+            const dock = document.querySelector<HTMLElement>('[data-testid="public-mobile-bottom-nav"]');
+
+            expect(dock, 'Home fixed public dock').not.to.equal(null);
+            if (!dock) return;
+
+            expect(
+              dateChange.getBoundingClientRect().bottom,
+              `Home date-change control remains above the fixed dock at ${viewport.width}px / 32px`,
+            ).to.be.at.most(dock.getBoundingClientRect().top - 8);
+          });
+        }
+        cy.screenshot(`theme-page-visual-${label}-${viewport.id}-${mode}-top`, { capture: 'viewport' });
+        cy.window().then((win) => {
+          const documentHeight = Math.max(
+            win.document.documentElement.scrollHeight,
+            win.document.body.scrollHeight,
+          );
+          win.scrollTo(0, documentHeight);
+        });
+        cy.window().should((win) => {
+          const documentHeight = Math.max(
+            win.document.documentElement.scrollHeight,
+            win.document.body.scrollHeight,
+          );
+          expect(win.scrollY + win.innerHeight)
+            .to.be.at.least(documentHeight - 2);
+        });
+        cy.document().should((document) => {
+          expect(document.documentElement.scrollWidth, 'document horizontal overflow at page end')
+            .to.be.at.most(viewport.width);
+          expect(document.body.scrollWidth, 'body horizontal overflow at page end')
+            .to.be.at.most(viewport.width);
+        });
+        cy.screenshot(`theme-page-visual-${label}-${viewport.id}-${mode}-bottom`, { capture: 'viewport' });
+        cy.then(() => {
+          expect(
+            unmatchedLocalApiRequests,
+            `${label} must not fall through to the local API proxy without a synthetic fixture`,
+          ).to.deep.equal([]);
         });
       });
     });
@@ -641,7 +779,7 @@ describe('Theme visual checks for public pages', () => {
     }
     const localOrigin = localUrl.origin;
     unmatchedLocalApiRequests = [];
-    cy.intercept({ url: /^https?:\/\// }, (request) => {
+    cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES }, (request) => {
       if (new URL(request.url).origin !== localOrigin) request.destroy();
     });
     cy.intercept({ method: 'GET', url: `${localOrigin}/api/**` }, (request) => {
@@ -721,7 +859,8 @@ describe('Theme visual checks for public pages', () => {
     cy.wait('@getStadiums');
     cy.wait('@getStadiumPlaces');
     cy.contains('구장 가이드', { timeout: 20000 }).should('be.visible');
-    cy.contains('서울 · 잠실야구장', { timeout: 20000 }).should('be.visible');
+    // The stadium picker's options come first and are never visible while it is closed.
+    cy.contains('h3', '서울 · 잠실야구장', { timeout: 20000 }).should('be.visible');
     cy.contains('잠실한식당', { timeout: 20000 }).should('exist');
   });
 
