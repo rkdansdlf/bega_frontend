@@ -228,14 +228,14 @@ describe('Game Prediction', CI_FLAKE_RETRIES, () => {
         // 80ms deferral), and a faked timer only fires when the spec ticks the clock. The fixed
         // ticks above can run before those timers are registered when the app renders slowly (CI
         // measured ~2-3 fps), after which nothing advances the clock and the page stays on its
-        // loading view with no /api request but the navbar's dm poll. A loading-text or mount
+        // loading view with no /api request but the navbar's dm polls. A loading-text or mount
         // check is not a safe stop condition (the page shows other fallbacks before the loading
-        // view), so keep ticking until the app has actually issued a request of its own.
+        // view), so keep ticking until the page has asked for its matches or predictions.
         const settleFakeClockUntilFirstApiRequest = (ticks = 0) => {
             cy.window({ log: false }).then((win) => {
                 const hasFakeClock = Boolean((win.setTimeout as typeof win.setTimeout & { clock?: unknown }).clock);
-                const hasIssuedApiRequest = apiRequestPaths.some((path) => path !== '/api/dm/rooms/my');
-                if (!hasFakeClock || hasIssuedApiRequest || ticks >= 120) {
+                const hasIssuedPageRequest = apiRequestPaths.some((path) => /^\/api\/(?:matches|predictions)\//.test(path));
+                if (!hasFakeClock || hasIssuedPageRequest || ticks >= 120) {
                     return;
                 }
                 cy.tick(100, { log: false });
@@ -437,6 +437,10 @@ describe('Game Prediction', CI_FLAKE_RETRIES, () => {
 
         cy.wait('@getPredictionBootstrapHydrated');
         cy.wait('@getUserVotes');
+        cy.get('[data-testid="vote-home-btn"]').should('be.visible');
+        // Count only once the page has settled: a late detail or status request goes out after the first render.
+        cy.tick(1000);
+        cy.wait(1000);
         cy.get('@getPredictionBootstrapHydrated.all').should('have.length', 1);
         cy.get('@getScheduleRange.all').should('have.length', 0);
         cy.get('@getGameDetail.all').then((interceptions: any) => {
@@ -454,7 +458,6 @@ describe('Game Prediction', CI_FLAKE_RETRIES, () => {
         });
         cy.get('@getVoteStatus.all').should('have.length', 0);
         cy.get('@getUserVotes.all').should('have.length', 1);
-        cy.get('[data-testid="vote-home-btn"]').should('be.visible');
     });
 
     it('should resolve my-votes through bulk/cache path and never call legacy my-vote endpoint', () => {
