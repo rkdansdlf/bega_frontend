@@ -790,6 +790,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/ai/chat/feedback/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["feedbackSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/ai/chat/sessions": {
         parameters: {
             query?: never;
@@ -3210,6 +3226,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/leaderboard/me/streak-milestones": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMyStreakMilestones"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/leaderboard/powerups": {
         parameters: {
             query?: never;
@@ -3625,6 +3657,22 @@ export interface paths {
         get: operations["getAllParties"];
         put?: never;
         post: operations["createParty"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/parties/favorites/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getFavoriteSummary"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -5558,6 +5606,15 @@ export interface components {
             message?: string;
             success?: boolean;
         };
+        ApiResponsePartyFavoriteSummaryDto: {
+            code?: string;
+            data?: components["schemas"]["PartyFavoriteSummaryDto"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
         ApiResponsePaymentIntentProviderVerificationResultDto: {
             code?: string;
             data?: components["schemas"]["PaymentIntentProviderVerificationResultDto"];
@@ -5705,6 +5762,15 @@ export interface components {
         ApiResponseStoredChatMessage: {
             code?: string;
             data?: components["schemas"]["StoredChatMessage"];
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponseStreakMilestoneDto: {
+            code?: string;
+            data?: components["schemas"]["StreakMilestoneDto"];
             errors?: {
                 [key: string]: string;
             };
@@ -6772,7 +6838,6 @@ export interface components {
             stagingObjectKey?: string;
             uploadUrl?: string;
         };
-        JsonNode: unknown;
         LastMessagePreview: {
             content?: string;
             /** Format: date-time */
@@ -7513,6 +7578,12 @@ export interface components {
             /** Format: int32 */
             sampleLimit?: number;
         };
+        MilestoneBadge: {
+            achieved?: boolean;
+            nextTarget?: boolean;
+            /** Format: int32 */
+            targetStreak?: number;
+        };
         MovementHighlight: {
             contractValue?: string;
             counterpartyTeam?: string;
@@ -7795,6 +7866,43 @@ export interface components {
         PagedModelUserFollowSummaryDto: {
             content?: components["schemas"]["UserFollowSummaryDto"][];
             page?: components["schemas"]["PageMetadata"];
+        };
+        PartyFavoriteItemDto: {
+            awayTeam?: string;
+            closingSoon?: boolean;
+            /** Format: int32 */
+            currentParticipants?: number;
+            /** Format: int64 */
+            daysUntilGame?: number;
+            /** Format: date-time */
+            favoritedAt?: string;
+            /** Format: date */
+            gameDate?: string;
+            gameTime?: string;
+            homeTeam?: string;
+            /** Format: int32 */
+            maxParticipants?: number;
+            /** Format: int64 */
+            partyId?: number;
+            /** Format: int32 */
+            remainingSeats?: number;
+            section?: string;
+            stadium?: string;
+            status?: string;
+            /** Format: int32 */
+            ticketPrice?: number;
+        };
+        PartyFavoriteSummaryDto: {
+            /** Format: int32 */
+            closingSoonCount?: number;
+            /** Format: int32 */
+            closingSoonDays?: number;
+            closingSoonOnly?: boolean;
+            items?: components["schemas"]["PartyFavoriteItemDto"][];
+            /** Format: int32 */
+            remainingSeatTotal?: number;
+            /** Format: int32 */
+            totalFavoriteCount?: number;
         };
         PasswordResetConfirmDto: {
             confirmPassword: string;
@@ -8552,7 +8660,9 @@ export interface components {
         StoredChatMessage: {
             cached?: boolean;
             cancelled?: boolean;
-            citations?: components["schemas"]["JsonNode"];
+            citations?: {
+                [key: string]: unknown;
+            }[];
             content?: string;
             /** Format: date-time */
             createdAt?: string;
@@ -8563,7 +8673,9 @@ export interface components {
             intent?: string;
             /** Format: int64 */
             messageId?: number;
-            metadata?: components["schemas"]["JsonNode"];
+            metadata?: {
+                [key: string]: unknown;
+            };
             plannerCacheHit?: boolean;
             plannerMode?: string;
             /** @enum {string} */
@@ -8573,7 +8685,9 @@ export interface components {
             /** @enum {string} */
             status?: "COMPLETED" | "CANCELLED" | "ERROR";
             strategy?: string;
-            toolCalls?: components["schemas"]["JsonNode"];
+            toolCalls?: {
+                [key: string]: unknown;
+            }[];
             toolExecutionMode?: string;
             /** Format: date-time */
             updatedAt?: string;
@@ -8599,6 +8713,20 @@ export interface components {
             scouterCount?: number;
             /** Format: int32 */
             winsToNextMilestone?: number;
+        };
+        StreakMilestoneDto: {
+            /** Format: int32 */
+            currentStreak?: number;
+            headline?: string;
+            /** Format: int32 */
+            maxStreak?: number;
+            milestones?: components["schemas"]["MilestoneBadge"][];
+            /** Format: int32 */
+            nextMilestoneTarget?: number;
+            /** Format: int32 */
+            progressPercent?: number;
+            /** Format: int32 */
+            remainingToNextMilestone?: number;
         };
         StreamingResponseBody: unknown;
         TargetUser: {
@@ -10280,6 +10408,29 @@ export interface operations {
                 "application/json": string;
             };
         };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+        };
+    };
+    feedbackSummary: {
+        parameters: {
+            query?: {
+                days?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description OK */
             200: {
@@ -14099,6 +14250,26 @@ export interface operations {
             };
         };
     };
+    getMyStreakMilestones: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseStreakMilestoneDto"];
+                };
+            };
+        };
+    };
     getPowerups: {
         parameters: {
             query?: never;
@@ -14766,6 +14937,30 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["MatePartyResponse"];
+                };
+            };
+        };
+    };
+    getFavoriteSummary: {
+        parameters: {
+            query?: {
+                closingSoonOnly?: boolean;
+                closingSoonDays?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponsePartyFavoriteSummaryDto"];
                 };
             };
         };

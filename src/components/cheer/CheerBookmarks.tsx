@@ -82,7 +82,7 @@ export default function CheerBookmarks({
   return (
     <div
       data-testid="cheer-bookmarks"
-      className="min-h-screen bg-[var(--cheer-page-bg)] pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:pb-0"
+      className="min-h-screen break-keep bg-[var(--cheer-page-bg)] pb-[calc(5.75rem+env(safe-area-inset-bottom))] [overflow-wrap:anywhere] md:pb-0"
     >
       <div className="mx-auto w-full max-w-[1200px] px-4 sm:px-6 py-6 sm:py-8">
         <div className="grid grid-cols-1 gap-0 md:grid-cols-[minmax(0,1fr)_264px] md:gap-x-4 lg:grid-cols-[68px_minmax(0,1fr)_264px] xl:grid-cols-[200px_minmax(0,1fr)_270px]">

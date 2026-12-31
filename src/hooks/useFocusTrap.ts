@@ -20,9 +20,12 @@ export function selectInitialFocus(
     focusable: HTMLElement[],
     initialFocus: 'container' | 'first',
     preferred?: HTMLElement | null,
+    current?: Element | null,
 ): HTMLElement {
     if (initialFocus === 'container') return container;
-    return preferred && focusable.includes(preferred) ? preferred : focusable[0] ?? container;
+    if (preferred && focusable.includes(preferred)) return preferred;
+    // autoFocus로 이미 안에서 포커스를 받은 요소가 있으면 그대로 둔다. 첫 요소로 옮기면 열자마자 친 글자가 사라진다.
+    return focusable.find((element) => element === current) ?? focusable[0] ?? container;
 }
 
 interface UseFocusTrapOptions {
@@ -62,7 +65,7 @@ export function useFocusTrap(
         const previouslyFocused = document.activeElement as HTMLElement | null;
 
         // 초기 포커스: 첫 focusable, 없으면 컨테이너 자체.
-        const initial = selectInitialFocus(container, getFocusable(container), initialFocus, initialFocusRef?.current);
+        const initial = selectInitialFocus(container, getFocusable(container), initialFocus, initialFocusRef?.current, previouslyFocused);
         if (initialFocus === 'container') {
             initial.focus({ preventScroll: true });
         } else {

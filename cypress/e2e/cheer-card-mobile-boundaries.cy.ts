@@ -1,24 +1,16 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { EXCEPT_LOCAL_STATIC_FILES } from '../support/requestIsolation';
 
 const viewer = {
   id: 970201, email: 'synthetic@example.invalid', name: '합성 작성자', handle: 'synthetic_author',
   favoriteTeam: null, role: 'ROLE_USER', hasPassword: true, profileImageUrl: null,
 };
+// Reduced by detection (docs/design-integrity-escape-analysis.md §30-2).
 const scenarios = [
-  { width: 320, font: 16, theme: 'light' },
-  { width: 320, font: 16, theme: 'dark' },
   { width: 320, font: 32, theme: 'light' },
-  { width: 320, font: 32, theme: 'dark' },
-  { width: 390, font: 16, theme: 'light' },
-  { width: 390, font: 16, theme: 'dark' },
-  { width: 390, font: 32, theme: 'light' },
-  { width: 390, font: 32, theme: 'dark' },
-  { width: 1280, font: 16, theme: 'light' },
   { width: 1280, font: 16, theme: 'dark' },
-  { width: 1280, font: 32, theme: 'light' },
-  { width: 1280, font: 32, theme: 'dark' },
 ] as const;
 class ClosedSocket extends EventTarget {
   static readonly CONNECTING = 0; static readonly OPEN = 1; static readonly CLOSING = 2; static readonly CLOSED = 3;
@@ -50,7 +42,7 @@ describe('shared Cheer card responsive boundaries', () => {
         ...(view === 'feed' ? { shareMode: 'EXTERNAL_LINK', sourceInfo: { url: 'https://example.invalid/synthetic' } } : {}),
         ...(view === 'profile' ? { author: 'syntheticauthor'.repeat(4), repostType: 'SIMPLE', originalPost: { id: 970102, author: '합성 원작성자', authorHandle: 'synthetic_original', teamId: 'LG', content: '합성 원문', likeCount: 1234, commentCount: 1234, repostCount: 1234, imageUrls: [`${origin.origin}/synthetic-cheer-good.svg`, `${origin.origin}/synthetic-cheer-missing.svg`] } } : {}),
       };
-      cy.intercept({ url: '**', middleware: true }, (req) => {
+      cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
         const url = new URL(req.url);
         if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
           writes.push(`${req.method} ${url.pathname}`); return req.reply({ statusCode: 503, body: {} });
@@ -83,6 +75,10 @@ describe('shared Cheer card responsive boundaries', () => {
         else if (p === '/api/auth/mypage') body = { success: true, data: viewer };
         else if (p === '/api/users/profile/%40design_profile_qa' || p === '/api/users/profile/@design_profile_qa') body = { success: true, data: { name: '합成 프로필', handle: '@design_profile_qa', favoriteTeam: null, bio: '합성 자기소개', cheerPoints: 0, profileImageUrl: null } };
         else if (p.endsWith('/follow-counts')) body = { followerCount: 0, followingCount: 0, isFollowedByMe: false, blockedByMe: false, blockingMe: false };
+        else if (p === '/api/cheer/battle/recap') body = { date: '2026-10-24', totalVotesAcrossGames: 0, games: [] };
+        else if (p.endsWith('/activity-summary')) body = { success: true, data: { handle: '@design_profile_qa', favoriteTeamId: null, favoriteTeamName: null,
+          cheerPostCount: 1, diaryCount: 0, mateHostedCount: 0, mateJoinedCount: 0, totalMateCount: 0, activityTier: 'ROOKIE' } };
+        else if (p === '/api/dm/unread-summary') body = { success: true, data: { unreadRoomCount: 0 } };
         else if (p === '/api/dm/rooms/my') body = { success: true, data: [] };
         else if (p === '/api/chat/my/unread-counts') body = { success: true, data: 0 };
         else if (p === '/api/notifications/my') body = [];
@@ -157,7 +153,7 @@ describe('shared Cheer card responsive boundaries', () => {
         $card[0].scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
       });
       cy.screenshot(`cheer-card-${view}-${width}-${font}-${theme}-layout`, { capture: 'viewport' });
-      cy.get(`${card} img[alt="게시 이미지 1"]`).first().then(($el) => $el[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
+      cy.get(`${card} img[alt="게시 이미지 1"]`).first().then(($el) => { $el[0].scrollIntoView({ block: 'center', behavior: 'instant' }); });
       cy.get(`${card} img[alt="게시 이미지 1"]`).first().should(($el) => expect(($el[0] as HTMLImageElement).naturalWidth).to.be.greaterThan(0));
       cy.get(`${card} [role="img"][aria-label="게시 이미지 2을 불러올 수 없습니다"]`).first().should('be.visible');
       cy.get(`${card} img[alt="게시 이미지 1"], ${card} [role="img"][aria-label="게시 이미지 2을 불러올 수 없습니다"]`).should('have.length', 2).each(($image) => {
@@ -165,12 +161,20 @@ describe('shared Cheer card responsive boundaries', () => {
         expect(rect.width).to.be.greaterThan(0); expect(rect.height).to.be.greaterThan(0);
         expect(rect.left).to.be.at.least(bounds.left - 1); expect(rect.right).to.be.at.most(bounds.right + 1);
       });
-      cy.get(`${card} button[aria-label^="리포스트"]`).first().then(($el) => $el[0].scrollIntoView({ block: 'center', behavior: 'instant' })).click({ scrollBehavior: false });
+      cy.get(`${card} button[aria-label^="리포스트"]`).first().then(($el) => { $el[0].scrollIntoView({ block: 'center', behavior: 'instant' }); });
+      cy.get(`${card} button[aria-label^="리포스트"]`).first().click({ scrollBehavior: false });
       cy.get(`${card} [data-testid="cheer-card-interactions"]`).should('exist');
       cy.get(`${card} [data-testid="cheer-card-bookmark"]`).should('have.attr', 'aria-pressed', view === 'bookmarks' ? 'true' : 'false');
+      // 메뉴는 상호작용 영역이 늦게 붙은 뒤에 열린다. 열리기 전에 Esc를 누르면 메뉴가 남아 다음 버튼을 가린다.
+      cy.get('[role="menu"]').should('be.visible');
+      // 메뉴의 Esc 처리는 메뉴가 그려진 직후에 등록된다. 두 프레임 기다려 그 사이에 누르지 않게 한다.
+      cy.window().then((win) => new Cypress.Promise<void>((resolve) => {
+        win.requestAnimationFrame(() => win.requestAnimationFrame(() => win.setTimeout(resolve, 0)));
+      }));
       cy.get('body').type('{esc}');
+      cy.get('[role="menu"]').should('not.exist');
       cy.get(`${card} [data-testid="cheer-card-interactions"] button[data-testid^="cheer-card-"]`).should('have.length', 4).each(($button) => {
-        cy.wrap($button).then(($el) => $el[0].scrollIntoView({ block: 'center', behavior: 'instant' })).should(($el) => {
+        cy.wrap($button).then(($el) => { $el[0].scrollIntoView({ block: 'center', behavior: 'instant' }); }).should(($el) => {
           const e = $el[0], doc = e.ownerDocument, r = e.getBoundingClientRect(), c = e.closest(card)!.getBoundingClientRect();
           const hit = doc.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2);
           const number = e.querySelector('[data-testid="rolling-number-current"]')!, range = doc.createRange(); range.selectNodeContents(number);

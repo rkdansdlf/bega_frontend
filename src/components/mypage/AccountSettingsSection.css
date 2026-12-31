@@ -11,6 +11,18 @@
   max-width: 100%;
 }
 
+/* 단추는 옆 설명글에 밀려 "연동하 / 기"처럼 줄지 않는다. */
+.mypage-account-panel [data-testid^='account-settings-provider-'] {
+  flex-shrink: 0;
+  word-break: keep-all;
+  overflow-wrap: normal;
+}
+
+/* 넓은 화면에서도 글자를 키우면 한 칸이 좁아진다. 낱말은 어느 폭에서도 끊지 않는다. */
+.mypage-account-panel {
+  word-break: keep-all;
+}
+
 .mypage-account-panel p,
 .mypage-account-panel .mypage-account-event-time {
   overflow-wrap: anywhere;
@@ -51,7 +63,6 @@
 @media (max-width: 1023px) {
   .mypage-account-panel {
     padding: min(theme(spacing[3]), 3vw);
-    word-break: keep-all;
   }
 
   /* 상자가 세 겹이라, 글자를 키우면 가장 안쪽 상자에는 한 낱말도 들어가지 않는다. */
@@ -97,13 +108,6 @@
 
   .mypage-account-panel .mypage-account-session-meta {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .mypage-account-panel p,
-  .mypage-account-panel h2,
-  .mypage-account-panel h3,
-  .mypage-account-panel .mypage-account-event-time {
-    word-break: keep-all;
   }
 
   .mypage-account-panel [data-testid^='account-settings-provider-'] {

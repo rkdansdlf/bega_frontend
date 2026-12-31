@@ -133,7 +133,7 @@ export default function MateChatConversationPanel({
 
   return (
     <div
-      className="min-w-0 max-w-full overflow-x-clip"
+      className="mate-chat-column min-w-0 max-w-full overflow-x-clip break-keep"
       data-testid="mate-chat-conversation-panel"
     >
       {chatLoadError && (
@@ -156,7 +156,7 @@ export default function MateChatConversationPanel({
 
       <Card className={`mt-4 min-w-0 max-w-full flex-1 mate-dock-anchor overflow-hidden p-[12px] sm:p-4 ${mateSectionCardClass}`} data-testid="mate-chat-shell">
         <div className="mb-4 flex min-w-0 flex-wrap items-center justify-between gap-[12px] sm:gap-3">
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 basis-[min(100%,9rem)]">
             <p className="break-words text-body font-semibold text-gray-500 [overflow-wrap:anywhere] dark:text-white">
               대화
             </p>
@@ -241,7 +241,7 @@ export default function MateChatConversationPanel({
                             )}
                             <div
                               className={cn(
-                                'min-w-0 max-w-full rounded-3xl px-4 py-3 shadow-sm',
+                                'min-w-0 max-w-full rounded-3xl px-[min(1rem,5vw)] py-3 shadow-sm',
                                 isMyMessage
                                   ? 'bg-primary text-white'
                                   : 'border border-gray-200/80 bg-gray-100 text-gray-900 dark:border-border/70 dark:bg-secondary/80 dark:text-white',
@@ -261,7 +261,7 @@ export default function MateChatConversationPanel({
                                   />
                                   <span
                                     hidden
-                                    className="flex w-full max-w-[240px] items-center justify-center rounded-xl p-4 text-center text-body [overflow-wrap:anywhere]"
+                                    className="w-full max-w-[240px] items-center [&:not([hidden])]:flex justify-center rounded-xl p-[min(1rem,5vw)] text-center text-body [overflow-wrap:anywhere]"
                                     data-testid="mate-chat-attachment-fallback"
                                   >
                                     첨부 이미지를 불러올 수 없습니다.
@@ -309,10 +309,10 @@ export default function MateChatConversationPanel({
           </Suspense>
         )}
       </div>
-      <Alert className={`mt-4 ${mateSectionCardClass}`}>
+      <Alert className={`mt-4 px-[min(1rem,5vw)] has-[>svg]:gap-x-[min(0.75rem,3.75vw)] ${mateSectionCardClass}`}>
         <MateInfoIcon className="h-4 w-4" />
-        <AlertDescription className="text-body">
-          <ul className="list-disc space-y-1 pl-5">
+        <AlertDescription className="min-w-0 text-body">
+          <ul className="w-full min-w-0 list-disc space-y-1 pl-[min(1.25rem,5vw)] [overflow-wrap:anywhere]">
             <li>경기 당일까지 채팅에서 만날 위치와 시간을 확정해두세요.</li>
             <li>개인정보나 결제 민감 정보는 과도하게 공유하지 마세요.</li>
             <li>체크인 단계가 열리면 이 화면 위의 체크인 버튼으로 바로 이어질 수 있습니다.</li>

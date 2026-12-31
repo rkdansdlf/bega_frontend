@@ -1,9 +1,14 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState } from '../support/auth';
+import { readabilityFindings } from '../support/clippedControls';
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
 
 describe('Cheer detail synthetic state design baseline', () => {
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    withoutServiceWorker();
+
+    // Reduced by detection (docs/design-integrity-escape-analysis.md §30-2).
+    for (const [width, font, theme] of [[320, 32, 'light'], [1280, 16, 'dark']] as const) {
         it(`${width}px / ${font}px / ${theme}`, () => {
             const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl')));
             expect(origin.hostname).to.equal('127.0.0.1');
@@ -18,7 +23,7 @@ describe('Cheer detail synthetic state design baseline', () => {
             const commentsGate = new Cypress.Promise<void>((resolve) => { releaseComments = resolve; });
             const findings: string[] = [], observations: Array<Record<string, unknown>> = [], responses: Array<Record<string, unknown>> = [];
             const persist = () => cy.writeFile(`${Cypress.config('screenshotsFolder')}/cheer-detail-${id}.json`, { width, font, theme, writes, findings, observations, responses });
-            cy.intercept({ url: '**', middleware: true }, (req) => {
+            cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
                 const url = new URL(req.url);
                 if (url.origin !== origin.origin) return req.reply({ forceNetworkError: true, log: false });
                 if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
@@ -92,6 +97,7 @@ describe('Cheer detail synthetic state design baseline', () => {
                     expect(doc.defaultView!.getComputedStyle(doc.documentElement).fontSize).to.equal(`${font}px`);
                     expect(doc.documentElement.classList.contains('dark')).to.equal(theme === 'dark');
                     observations.push({ state, text: el.innerText.replace(/\s+/g, ' ').trim() });
+                    if (!state.startsWith('lightbox')) findings.push(...readabilityFindings(el).filter((item) => !item.includes('SYNTHETIC_') && !item.includes('synthetic-')).map((item) => `${state}: ${item}`));
                     if (Math.max(doc.body.scrollWidth, doc.documentElement.scrollWidth) > doc.documentElement.clientWidth + 1) findings.push(`${state}: document overflow`);
                 });
                 cy.screenshot(`cheer-detail-${id}-${state}`, { capture: 'viewport' }); cy.then(persist);

@@ -89,7 +89,9 @@ describe('Follow / Unfollow Feature', () => {
         cy.contains(/^팔로우$/).click();
         cy.wait('@toggleFollow');
 
-        cy.contains(/팔로잉|언팔로우/i).should('be.visible');
+        // 팔로잉 수의 이름도 "팔로잉"이므로 단추를 직접 본다.
+        cy.get('[data-testid="profile-following-button"]').should('be.visible').and('contain.text', '팔로잉');
+        cy.get('[data-testid="profile-follow-button"]').should('not.exist');
     });
 
     it('shows Unfollow option when already following', () => {
@@ -109,7 +111,9 @@ describe('Follow / Unfollow Feature', () => {
         cy.wait('@getProfile');
         cy.wait('@getFollowCounts');
 
-        cy.contains(/팔로잉|언팔로우/i).should('be.visible');
+        // 팔로잉 수의 이름도 "팔로잉"이므로 단추를 직접 본다.
+        cy.get('[data-testid="profile-following-button"]').should('be.visible').and('contain.text', '팔로잉');
+        cy.get('[data-testid="profile-follow-button"]').should('not.exist');
     });
 
     it('updates follower count after follow action', () => {

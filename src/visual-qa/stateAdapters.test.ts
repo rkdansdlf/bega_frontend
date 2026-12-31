@@ -1115,6 +1115,13 @@ test('DmInboxRuntime adapter binds local room, auth, loading, and navigation sta
   assert.equal((loading.props.visualQaStateOverride as { isLoading: boolean }).isLoading, true);
   assert.equal(loading.harnessAuthState?.user?.handle, 'visual-qa-dm-inbox');
 
+  const loadError = resolveComponentStateAdapter('dm.inbox-runtime', {
+    componentId,
+    states: { data: 'empty', permissions: 'user', interactions: 'default', system: 'error-recoverable' },
+    variants: { theme: 'light' },
+  });
+  assert.equal((loadError.props.visualQaStateOverride as { hasLoadError?: boolean }).hasLoadError, true);
+
   const click = resolveComponentStateAdapter('dm.inbox-runtime', {
     componentId,
     states: { data: 'long-korean', permissions: 'user', interactions: 'click', system: 'idle' },
@@ -1901,6 +1908,7 @@ type VisualQaReleaseDecisionState = {
 test('loading state adapters are explicit and unknown adapters fail closed', () => {
   assert.deepEqual(KNOWN_COMPONENT_STATE_ADAPTER_IDS, [
     'achievement.celebration-overlay',
+    'admin.ai-feedback-quality-view',
     'admin.ai-operations-panel',
     'admin.ai-operations-runtime',
     'admin.ai-release-decision-runtime',
@@ -2094,7 +2102,10 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'loading.spinner',
     'login-required.dialog',
     'mate.apply',
+    'mate.apply-amount-policy',
+    'mate.apply-message',
     'mate.apply-page',
+    'mate.apply-party-summary',
     'mate.chat',
     'mate.chat-access',
     'mate.chat-approved',
@@ -2109,6 +2120,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'mate.check-in-page',
     'mate.check-in-roster',
     'mate.check-in-status',
+    'mate.checkin-diary-prefill-card',
     'mate.create',
     'mate.create-confirm-dialog',
     'mate.create-description-step',
@@ -2162,6 +2174,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'mate.party-row',
     'mate.pending-review-card',
     'mate.popular-searches-panel',
+    'mate.quick-check-in-card',
     'mate.recent-searches-panel',
     'mate.results',
     'mate.seat-filter-buttons',
@@ -2188,6 +2201,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'mypage.diary-charts-section',
     'mypage.diary-edit-mode',
     'mypage.diary-read-mode',
+    'mypage.diary-season-report-card',
     'mypage.diary-statistics',
     'mypage.diary-view-runtime',
     'mypage.diary-view-section',
@@ -2367,6 +2381,7 @@ test('loading state adapters are explicit and unknown adapters fail closed', () 
     'stadium.favorite-toggle',
     'stadium.guide',
     'stadium.map-fallback',
+    'stadium.today-context-card',
     'suwon.seat-map',
     'suwon.seat-map-svg',
     'team-recommendation.share-card',

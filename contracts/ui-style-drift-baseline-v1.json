@@ -3144,16 +3144,6 @@
     {
       "file": "src/components/mate/MateApply.tsx",
       "rule": "arbitrary-dimension-spacing",
-      "value": "min-h-[120px]",
-      "disposition": "unresolved",
-      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
-      "owner": "frontend/design-system",
-      "count": 1,
-      "sourceCount": 1
-    },
-    {
-      "file": "src/components/mate/MateApply.tsx",
-      "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[150px]",
       "disposition": "unresolved",
       "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
@@ -3162,7 +3152,17 @@
       "sourceCount": 1
     },
     {
-      "file": "src/components/mate/MateApply.tsx",
+      "file": "src/components/mate/MateApplySections.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "min-h-[120px]",
+      "disposition": "unresolved",
+      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
+      "owner": "frontend/design-system",
+      "count": 1,
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/mate/MateApplySections.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-w-[170px]",
       "disposition": "unresolved",

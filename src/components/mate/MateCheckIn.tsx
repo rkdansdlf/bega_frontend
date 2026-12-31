@@ -29,6 +29,7 @@ import { useViewerQueryScope } from '../../hooks/useViewerQueryScope';
 import { isViewerQueryScopeCurrent } from '../../utils/viewerQueryScope';
 
 const MateCheckInContentRuntime = lazy(() => import('./MateCheckInContentRuntime'));
+const MateCheckInDiaryPrefillCard = lazy(() => import('./MateCheckInDiaryPrefillCard'));
 
 export type MateCheckInVisualQaStateOverride = {
   checkInStatus: CheckIn[];
@@ -368,6 +369,11 @@ export default function MateCheckIn({ visualQaStateOverride: visualQaStateOverri
             onComplete={handleComplete}
             onNavigateToChat={() => navigate(`/mate/${id}/chat`)}
           />
+          {!visualQaStateOverride && isCheckedIn && party?.id ? (
+            <Suspense fallback={<span role="status" className="sr-only">직관 일기 카드 준비 중</span>}>
+              <MateCheckInDiaryPrefillCard partyId={party.id} />
+            </Suspense>
+          ) : null}
         </Suspense>
         )}
       </div>

@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
 
 let unexpectedNetworkRequests: string[] = [];
 let isolatedWebSocketUrls: string[] = [];
@@ -191,6 +192,10 @@ const installAuthenticatedBootstrap = () => {
     statusCode: 200,
     body: [],
   });
+  cy.intercept({ method: 'GET', pathname: '/api/dm/unread-summary' }, {
+    statusCode: 200,
+    body: { success: true, data: { unreadRoomCount: 0 } },
+  });
   cy.intercept({ method: 'GET', pathname: '/api/kbo/schedule' }, {
     statusCode: 200,
     body: [],
@@ -210,7 +215,7 @@ const installNetworkIsolation = () => {
   isolatedWebSocketUrls = [];
   const appOrigin = new URL(Cypress.config('baseUrl') ?? 'http://127.0.0.1:4173').origin;
 
-  cy.intercept('**', (request) => {
+  cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES }, (request) => {
     const url = new URL(request.url);
     if (url.origin !== appOrigin) {
       unexpectedNetworkRequests.push(`${request.method} ${request.url}`);
@@ -242,6 +247,10 @@ const installNetworkIsolation = () => {
 };
 
 const installCheerShell = () => {
+  cy.intercept({ method: 'GET', pathname: '/api/cheer/battle/recap' }, {
+    statusCode: 200,
+    body: { date: '2026-07-14', totalVotesAcrossGames: 0, games: [] },
+  });
   cy.intercept({ method: 'GET', pathname: '/api/cheer/posts/hot' }, {
     statusCode: 200,
     body: emptyPage,
@@ -300,6 +309,28 @@ const installMate = (party: ReturnType<typeof buildParty>) => {
     statusCode: 200,
     body: [],
   });
+  for (const status of ['pending', 'approved']) {
+    cy.intercept({ method: 'GET', pathname: `/api/applications/party/${party.id}/${status}` }, {
+      statusCode: 200,
+      body: { ...emptyPage, size: 1 },
+    });
+  }
+  cy.intercept({ method: 'GET', pathname: `/api/reviews/host/${party.hostHandle.replace(/^@/, '')}/trust-summary` }, {
+    statusCode: 200,
+    body: {
+      success: true,
+      data: {
+        hostHandle: party.hostHandle,
+        hostName: party.hostName,
+        completedHostPartyCount: 0,
+        totalReviewCount: party.hostReviewCount,
+        averageRating: party.hostAverageRating,
+        positiveReviewRate: 100,
+        trustBadge: party.hostBadge,
+        recentHighlights: [],
+      },
+    },
+  });
   cy.intercept({ method: 'GET', pathname: `/api/applications/party/${party.id}/mine` }, {
     statusCode: 404,
     body: {},
@@ -328,6 +359,8 @@ const postLinkedCheer = (postId: number, postType: 'CHECKIN' | 'RECRUITMENT') =>
 };
 
 describe('linked cheer posts in the production application', () => {
+  withoutServiceWorker();
+
   beforeEach(() => {
     cy.clearCookies();
     cy.clearLocalStorage();
