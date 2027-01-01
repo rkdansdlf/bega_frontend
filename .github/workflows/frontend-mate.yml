@@ -9,6 +9,7 @@ on:
       - ready_for_review
       - labeled
     paths:
+      - "public/pretendard-loader.js"
       - "src/api/mate*.ts"
       - "src/components/mate/*.tsx"
       - "src/pages/Mate*Page.tsx"
