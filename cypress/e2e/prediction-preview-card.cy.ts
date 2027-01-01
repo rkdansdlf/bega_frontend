@@ -348,6 +348,39 @@ describe('Prediction preview schedule', () => {
         cy.get('[data-testid="prediction-match-detail-root"]').should('not.exist');
     });
 
+    it('scrolls the power-analysis button out from under the header on focus, but not during a press', () => {
+        const detailButton = `[data-game-id="${baseGames[0].gameId}"] [data-testid="prediction-match-enter-detail-btn"]`;
+        const gapToHeader = (button: HTMLElement) => (
+            button.getBoundingClientRect().top
+            - button.ownerDocument.querySelector('[data-testid="navbar-capsule"]')!.getBoundingClientRect().bottom
+        );
+        // The header covers the top 14px of the button. Focus alone scrolls it to leave an 8px gap.
+        const placeUnderHeader = (button: HTMLElement) => {
+            button.blur();
+            button.ownerDocument.defaultView!.scrollBy({ top: gapToHeader(button) + 14, behavior: 'instant' });
+            expect(gapToHeader(button), 'gap before focus').to.be.closeTo(-14, 1);
+        };
+
+        cy.viewport(1280, 720);
+        interceptPreviewApis();
+        openPreview();
+
+        // Each step runs in one task, so nothing else can scroll the page between placing and measuring.
+        cy.get(detailButton).should(($button) => {
+            placeUnderHeader($button[0]);
+            $button[0].focus({ preventScroll: true });
+            expect(gapToHeader($button[0]), 'gap after keyboard focus').to.be.closeTo(8, 1);
+        });
+
+        // If the page moved here, the release would miss the button and the click would be lost.
+        cy.get(detailButton).should(($button) => {
+            placeUnderHeader($button[0]);
+            $button[0].dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+            $button[0].focus({ preventScroll: true });
+            expect(gapToHeader($button[0]), 'gap while pressed').to.be.closeTo(-14, 1);
+        });
+    });
+
     it('hides the power-analysis button for postponed and cancelled games', () => {
         cy.viewport(390, 844);
         interceptPreviewApis([
