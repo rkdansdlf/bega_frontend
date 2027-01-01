@@ -1094,7 +1094,8 @@ describe('My Page (User Profile)', () => {
 
             visitMyPage(createAuthState({ profileImageUrl: existingProfileImage }));
             cy.wait('@getMeWithComposerImage');
-            cy.contains('2026 시즌 로그', { timeout: 20000 }).should('be.visible');
+            // With no entries the app titles the log with the current year.
+            cy.contains(`${new Date().getFullYear()} 시즌 로그`, { timeout: 20000 }).should('be.visible');
             cy.get('.mypage-season-composer [data-testid="profile-avatar-image"]', { timeout: 20000 })
                 .should(($image) => {
                     const rect = $image[0].getBoundingClientRect();
@@ -1260,7 +1261,7 @@ describe('My Page (User Profile)', () => {
             viewports.forEach(({ name, width, height }) => {
                 cy.viewport(width, height);
                 visitMyPage();
-                cy.contains('2026 시즌 로그', { timeout: 20000 }).should('be.visible');
+                cy.contains(`${new Date().getFullYear()} 시즌 로그`, { timeout: 20000 }).should('be.visible');
                 expectNoPageHorizontalOverflow();
                 expectNoStatisticsToast();
                 cy.screenshot(`mypage-reference/${name}-season-log`, { capture: 'viewport' });
