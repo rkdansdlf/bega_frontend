@@ -676,6 +676,42 @@ describe('AI Chatbot', () => {
             cy.get('@sendMessage.all').should('have.length', 1);
         });
 
+        it('does not save the message again when it is resubmitted until the input clears', () => {
+            const message = 'resubmit until cleared should save once';
+
+            openChatbotAndWaitForGreeting();
+            cy.getBySel('chatbot-message-input').should('be.enabled').clear().type(message);
+            // 저장이 끝난 뒤 입력창이 비워지기까지의 틈을 놓치지 않도록, 입력창이 빌 때까지 매 태스크마다 전송한다.
+            cy.getBySel('chatbot-message-input').closest('form').then(($form) => {
+                const form = $form[0] as HTMLFormElement;
+                const input = form.querySelector<HTMLInputElement>('[name="message"]')!;
+                const channel = new MessageChannel();
+                const deadline = Date.now() + 10000;
+
+                return new Cypress.Promise<void>((resolve, reject) => {
+                    const submitUntilCleared = () => {
+                        if (!input.value) {
+                            resolve();
+                            return;
+                        }
+                        if (Date.now() > deadline) {
+                            reject(new Error('입력창이 비워지지 않았습니다.'));
+                            return;
+                        }
+                        form.requestSubmit();
+                        channel.port2.postMessage(null);
+                    };
+                    channel.port1.onmessage = submitUntilCleared;
+                    submitUntilCleared();
+                });
+            });
+
+            cy.wait('@sendMessage', { timeout: 15000 });
+            cy.wait('@saveAssistantChatMessage');
+            cy.get('@saveUserChatMessage.all').should('have.length', 1);
+            cy.get('@sendMessage.all').should('have.length', 1);
+        });
+
         it('shows fast response badges for cached replies', () => {
             const message = 'please send cached response';
 
