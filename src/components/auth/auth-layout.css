@@ -458,7 +458,3 @@
   animation: none !important;
   transition: none !important;
 }
-
-:where(.dark) .auth-link {
-  color: rgb(var(--brand-primary-light));
-}

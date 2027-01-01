@@ -17,9 +17,8 @@
     --primitive-color-green-500: 164 40% 42%;
     --primitive-color-red-600: 0 72.2% 50.6%;
     --surface-app-dark: 0 0% 0%;
-    --surface-panel-dark: 160 8% 6%;
-    --surface-panel-raised-dark: 160 8% 9.5%;
-    --text-primary-dark: 0 0% 96%;
+    --surface-panel-dark: 0 0% 0%;
+    --surface-panel-raised-dark: 0 0% 0%;
 
     --primitive-space-4: 0.25rem;
     --primitive-space-8: 0.5rem;
@@ -179,14 +178,16 @@
 
   .dark {
     --primitive-color-neutral-0: 0 0% 100%;
-    --primitive-color-neutral-50: 160 8% 12%;
-    --primitive-color-neutral-100: 160 8% 15%;
-    --primitive-color-neutral-200: 160 8% 18%;
-    --primitive-color-neutral-300: 160 8% 21%;
-    --primitive-color-neutral-600: 210 10% 72%;
-    --primitive-color-neutral-700: 210 8% 58%;
+    --primitive-color-neutral-50: 217.2 32.6% 17.5%;
+    --primitive-color-neutral-100: 219 24% 18%;
+    --primitive-color-neutral-200: 216 16% 24%;
+    --primitive-color-neutral-300: 216 16% 30%;
+    --primitive-color-neutral-600: 0 0% 100%;
+    --primitive-color-neutral-700: 0 0% 100%;
     --primitive-color-neutral-950: 0 0% 0%;
-    /* Preserve contrast for white button labels. Use primary-light for dark links. */
+    /* 36%: white button text 4.64:1 and the same green as link text on black 4.52:1.
+       42% was 3.57:1 under white text on every dark primary button (design-integrity
+       text-contrast, 2026-12-15; owner chose "darken the green"). */
     --primitive-color-green-700: 164 40% 36%;
     --primitive-color-green-600: 164 41% 46%;
     --primitive-color-green-500: 162 37% 52%;
@@ -197,13 +198,13 @@
     --surface-default: var(--surface-app-dark);
     --surface-subtle: var(--surface-panel-dark);
     --surface-raised: var(--surface-panel-raised-dark);
-    --text-primary: var(--text-primary-dark);
+    --text-primary: var(--primitive-color-neutral-0);
     --text-secondary: var(--primitive-color-neutral-600);
     --text-tertiary: var(--primitive-color-neutral-700);
     --text-inverse: var(--primitive-color-neutral-0);
     --border-subtle: var(--primitive-color-neutral-100);
     --border-default: var(--primitive-color-neutral-300);
-    --border-strong: 160 8% 30%;
+    --border-strong: 216 16% 36%;
     --shadow-surface: none;
     --shadow-floating: 0 12px 32px -12px rgb(0 0 0 / 0.65);
     --shadow-dialog: 0 20px 44px -16px rgb(0 0 0 / 0.72);
@@ -234,8 +235,7 @@
     --destructive-foreground: var(--text-inverse);
     --destructive-hover: 0 84.2% 50%;
     --border: var(--border-default);
-    /* Keep control boundaries visible against the raised surface. */
-    --input: 160 8% 42%;
+    --input: var(--border-default);
     --ring: var(--focus-ring);
 
     --status-success-bg: 142 48% 16%;
@@ -324,7 +324,8 @@
 
   /* Card and Alert draw a bare `border`, which falls back to Tailwind's preflight #e5e7eb:
      near-white on the black dark surfaces. Give them the theme border by default.
-     :where() keeps specificity at zero so explicit border-color utilities still win. */
+     :where() keeps specificity at zero, so any border-color utility a consumer passes (cn() does
+     not tailwind-merge) still wins, whatever the generated CSS order. */
   :where(.dark) :where([data-slot='card'], [data-slot='alert']) {
     border-color: hsl(var(--border));
   }
@@ -622,10 +623,4 @@
 :root[data-reduced-motion='true'] .btn-brand-outline {
   animation: none !important;
   transition: none !important;
-}
-
-/* 다크 표면이 순검정보다 밝아 브랜드 초록 글자(--primary)는 4.5:1에 못 미친다. 글자만 밝은 초록을 쓴다.
-   :where()로 명시도를 낮춰 dark:·hover: 글자색 유틸리티가 계속 우선한다. */
-:where(.dark) .text-primary {
-  color: rgb(var(--brand-primary-light));
 }

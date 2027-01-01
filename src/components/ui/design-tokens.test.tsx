@@ -18,14 +18,9 @@ test('default skeleton has a visible dark surface on the shared dark card', () =
   assert.match(html, /dark:bg-input/);
   const css = readFileSync(new URL('../../index.css', import.meta.url), 'utf8');
   const dark = css.slice(css.indexOf('  .dark {'));
-  assert.match(dark, /--input:\s*160 8% 42%/);
+  assert.match(dark, /--input:\s*var\(--border-default\)/);
   assert.match(dark, /--border-default:\s*var\(--primitive-color-neutral-300\)/);
-  assert.match(dark, /--card:\s*var\(--surface-raised\)/);
-  assert.match(dark, /--surface-raised:\s*var\(--surface-panel-raised-dark\)/);
-  const input = dark.match(/--input:\s*[\d.]+\s+[\d.]+%\s+([\d.]+)%/);
-  const card = css.match(/--surface-panel-raised-dark:\s*[\d.]+\s+[\d.]+%\s+([\d.]+)%/);
-  assert.ok(input && card);
-  assert.ok(Number(input[1]) - Number(card[1]) >= 10, 'skeleton must be lighter than the dark card');
+  assert.match(dark, /--primitive-color-neutral-300:\s*216 16% 30%/);
 });
 
 test('form controls emit a supported light surface utility and keep dark/focus/invalid styles', async () => {

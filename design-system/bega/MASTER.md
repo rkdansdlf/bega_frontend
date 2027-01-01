@@ -4,15 +4,9 @@ BEGA is a Korean-first baseball fan companion for discovering games and stadium 
 
 ## Authority
 
-The workspace `DESIGN.md` sets the Clean Editorial and Data-Dense Product direction. In the frontend repository, `npm run uiux:slop:report -- --check` enforces the committed pattern and area ceilings. Use `npm run uiux:slop:baseline` after reducing debt to lock in the improvement.
-
 The CSS primitives and semantic tokens in `src/index.css` define implemented color, spacing, radius, and control values. `src/guidelines/Guidelines.md` defines the shared interaction, accessibility, motion, and responsive requirements. Page profiles explain how those shared rules apply to each product area. UI UX Pro Max output is local design research and stays advisory until BEGA adopts it in a reviewed contract change.
 
 Do not copy a Pro Max palette, font pairing, component recipe, or React implementation directly into production. Review it against the current tokens, actual component behavior, and the affected Visual QA scenarios first. Existing module-federated `design_system/*` components remain the runtime design system.
-
-## Style constraints for frontend changes
-
-Use semantic colors and separate content with spacing, surface tone or a single hairline. Reserve shadows for floating layers. Skip decorative gradients and glow, glass surfaces, oversized card corners, nested cards, Sparkles, decorative emoji, tracked uppercase labels and hover lift. Keep photo contrast scrims, scroll fades, the picker and retro treatments where they carry a function. Accessibility requirements below apply to every exception.
 
 ## Shared interaction and layout intent
 
