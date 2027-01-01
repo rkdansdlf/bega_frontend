@@ -15,6 +15,8 @@ const section = 'section[data-screen-label="시즌 로그"]';
 const errorPanel = '[data-testid="mypage-season-log-error"]';
 const heatmap = '[data-testid="mypage-season-heatmap"]';
 const entryCard = '.mypage-season-entry';
+const statsSection = 'section[data-screen-label="나의 기록"]';
+const statsError = `${statsSection} [role="alert"]`;
 
 // Synthetic records, not real games. The statistics differ from the entry count on purpose, so numbers
 // worked out from the list cannot pass for the numbers the server sent.
@@ -78,7 +80,7 @@ const cells = [
 
 type Cell = (typeof cells)[number];
 
-describe('MyPage season log read failures', () => {
+describe('MyPage season log and statistics read failures', () => {
   let failing: { entries: boolean; statistics: boolean };
   let reads: { entries: number; statistics: number };
 
@@ -109,9 +111,9 @@ describe('MyPage season log read failures', () => {
     }
   });
 
-  const open = ({ width, height, font, theme }: Cell) => {
+  const open = ({ width, height, font, theme }: Cell, path = '/mypage') => {
     cy.viewport(width, height);
-    cy.visit('/mypage', {
+    cy.visit(path, {
       onBeforeLoad(win) {
         seedCypressAuthState(win, user, undefined, { theme });
         win.document.documentElement.style.fontSize = `${font}px`;
@@ -119,10 +121,10 @@ describe('MyPage season log read failures', () => {
     });
   };
 
-  const checkLayout = (screenshot: string, { font, theme }: Cell) => {
+  const checkLayout = (screenshot: string, { font, theme }: Cell, panel = errorPanel) => {
     cy.get('html').should(theme === 'dark' ? 'have.class' : 'not.have.class', 'dark');
-    cy.get(errorPanel).then(($panel) => $panel[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
-    cy.get(errorPanel).should(($panel) => {
+    cy.get(panel).then(($panel) => $panel[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
+    cy.get(panel).should(($panel) => {
       const doc = $panel[0].ownerDocument;
       expect(doc.defaultView!.getComputedStyle(doc.documentElement).fontSize).to.equal(`${font}px`);
       expect(doc.documentElement.scrollWidth, 'no sideways scroll').to.be.at.most(doc.defaultView!.innerWidth);
@@ -183,6 +185,19 @@ describe('MyPage season log read failures', () => {
       expectLoaded();
       cy.then(() => expect(reads.entries, 'retry reads only what failed').to.equal(1));
     });
+
+    it(`the statistics view offers a retry that loads it (${id})`, () => {
+      failing.statistics = true;
+      open(cell, '/mypage?view=stats');
+      cy.get(statsError, { timeout: 20000 }).should('contain.text', '통계를 불러오지 못했어요');
+      checkLayout(`statistics-view-failure-${id}`, cell, statsError);
+
+      cy.then(() => { failing.statistics = false; });
+      cy.get(statsError).contains('button', '다시 시도').click();
+      cy.get(statsError).contains('button', '불러오는 중...').should('exist');
+      cy.get(statsError).should('not.exist');
+      cy.get(`${statsSection} .mypage-season-stat-card`).should('have.length.at.least', 1);
+    });
   }
 
   it('one panel covers both failures and stays when the retry fails too', () => {
@@ -209,7 +224,9 @@ describe('MyPage season log read failures', () => {
     // Past both stale times, so coming back to the view reads again.
     cy.tick(6 * 60 * 1000);
     cy.contains('.mypage-season-nav button', '나의 기록').click();
-    cy.get('section[data-screen-label="나의 기록"]', { timeout: 20000 }).should('exist');
+    cy.contains('통계를 불러오는데 실패했습니다.', { timeout: 20000 }).should('exist');
+    cy.get(statsError).should('not.exist');
+    cy.get(`${statsSection} .mypage-season-stat-card`).should('have.length.at.least', 1);
     cy.contains('.mypage-season-nav button', '시즌 로그').click();
     cy.wrap(null, { timeout: 20000 }).should(() => {
       expect(reads.entries, 'list was read again and retried').to.be.at.least(3);

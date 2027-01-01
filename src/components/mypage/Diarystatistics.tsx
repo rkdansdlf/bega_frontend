@@ -159,7 +159,8 @@ export default function DiaryStatistics({
   const emojiStats = visualQaStateOverride?.emojiStats ?? liveState.emojiStats;
   const diaryEntries = visualQaStateOverride?.diaryEntries ?? liveState.diaryEntries;
   const isLoading = visualQaStateOverride?.isLoading ?? liveState.isLoading;
-  const isError = visualQaStateOverride?.isError ?? liveState.isError;
+  // A failed refetch keeps the statistics already loaded; only a read that never succeeded is an error here.
+  const isError = visualQaStateOverride?.isError ?? liveState.isStatisticsUnavailable;
   const [statsScope, setStatsScope] = useState<DiaryStatsScope>('all');
   const scopedStatsAvailable = hasCompleteScopedStatistics(statistics);
   const displayStats = resolveDisplayStats(statistics, statsScope);
@@ -220,7 +221,8 @@ export default function DiaryStatistics({
       ? '직관을 기록하면 승률, 월별 추이, 상대팀 전적이 쌓여요.'
       : '해당 범위의 직관 기록을 남기면 이곳에 분석 데이터가 채워져요.';
 
-  if (isLoading) {
+  // isError comes first so the panel stays while a retry is in flight.
+  if (isLoading && !isError) {
     return <DiaryStatisticsSkeleton />;
   }
 
@@ -238,7 +240,11 @@ export default function DiaryStatistics({
           <MyPageSeasonEmptyState
             icon={<MyPageBarChartIcon />}
             title="통계를 불러오지 못했어요"
-            description="잠시 후 다시 방문하면 통계를 확인할 수 있어요."
+            description="남긴 기록은 그대로예요. 잠시 후 다시 시도해주세요."
+            actionLabel={liveState.isFetchingStatistics ? '불러오는 중...' : '다시 시도'}
+            onAction={() => {
+              if (!liveState.isFetchingStatistics) void liveState.refetchStatistics();
+            }}
             tone="danger"
           />
         </div>
