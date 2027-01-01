@@ -107,14 +107,14 @@ export const lowContrastText = (root: Element): string[] => {
 
 /**
  * Words broken inside themselves by a line wrap ("메시" / "지"). Wrapping between words is fine, and so
- * is wrapping after a slash or hyphen ("일반/" / "시야") or before an emoji, where a line may end anyway.
+ * is wrapping after a slash, middle dot or hyphen ("일반/" / "시야") or before an emoji, where a line may end anyway.
  */
 export const splitWords = (element: Element): string[] => {
     const doc = element.ownerDocument;
     const walker = doc.createTreeWalker(element, doc.defaultView!.NodeFilter.SHOW_TEXT);
     const split: string[] = [];
     for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
-        for (const { 0: word, index } of node.data.matchAll(/[^\s/\-(\p{Extended_Pictographic}]+/gu)) {
+        for (const { 0: word, index } of node.data.matchAll(/[^\s/·\-(\p{Extended_Pictographic}]+/gu)) {
             const range = doc.createRange();
             range.setStart(node, index);
             range.setEnd(node, index + word.length);

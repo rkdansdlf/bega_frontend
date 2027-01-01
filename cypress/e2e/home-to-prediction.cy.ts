@@ -5,10 +5,10 @@ import { outsideBox } from '../support/clippedControls';
 import { visitHomePage } from '../support/homePage';
 
 describe('Home to Prediction deep link', () => {
-    // Home picks "today" on the KST calendar (getKstDateKey). Use the same day here, or the spec
-    // and the app disagree on the date every day from 15:00 to 24:00 UTC.
-    const kstClock = new Date(Date.now() + 9 * 60 * 60 * 1000);
-    const now = new Date(kstClock.getUTCFullYear(), kstClock.getUTCMonth(), kstClock.getUTCDate(), 12);
+    // A fixed mid-season day. Home only moves between dates of one season year, so with the real clock
+    // "tomorrow" falls out of reach every December 31 (KST). The runner zone does not matter at noon KST.
+    const now = new Date(2026, 6, 15, 12);
+    const fixedNow = Date.UTC(2026, 6, 15, 3);
     const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
     const todayCompact = today.replace(/-/g, '');
     const tomorrowDate = new Date(now);
@@ -68,6 +68,7 @@ describe('Home to Prediction deep link', () => {
     }));
 
     beforeEach(() => {
+        cy.clock(fixedNow, ['Date']);
         cy.clearCookies();
         cy.clearLocalStorage();
         (cy as any).mockAPI();

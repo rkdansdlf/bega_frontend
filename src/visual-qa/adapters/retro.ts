@@ -830,6 +830,82 @@ export const retroStateAdapters: Record<string, ComponentStateAdapter> = {
       theme,
     };
   },
+  'retro.leaderboard-streak-milestone-card': (context) => {
+    const data = requireStateValueFromMap(context, 'data', {
+      empty: 'empty',
+      single: 'single',
+    });
+    const theme = resolveDeclaredVariant<'light' | 'dark'>(context, 'theme', {
+      light: 'light',
+      dark: 'dark',
+    });
+    const isEmpty = data === 'empty';
+    const nextTarget = isEmpty ? 3 : 5;
+
+    return {
+      props: {
+        summary: {
+          currentStreak: isEmpty ? 0 : 4,
+          maxStreak: isEmpty ? 0 : 7,
+          nextMilestoneTarget: nextTarget,
+          remainingToNextMilestone: isEmpty ? 3 : 1,
+          progressPercent: isEmpty ? 0 : 80,
+          headline: isEmpty
+            ? '첫 적중으로 3연승 도전을 시작해 보세요.'
+            : '5연승까지 1번 더 맞히면 돼요.',
+          milestones: [3, 5, 7, 10, 15, 20].map((targetStreak) => ({
+            targetStreak,
+            achieved: !isEmpty && targetStreak <= 7,
+            nextTarget: targetStreak === nextTarget,
+          })),
+        },
+      },
+      captureSelector: '[data-testid="leaderboard-streak-milestone-card"]',
+      surfaceClassName: 'block min-h-0 w-full max-w-3xl overflow-visible bg-background p-2 shadow-none',
+      theme,
+    };
+  },
+  'retro.leaderboard-weekly-recap-view': (context) => {
+    const data = requireStateValueFromMap(context, 'data', {
+      single: 'single',
+      'long-korean': 'long-korean',
+    });
+    const theme = resolveDeclaredVariant<'light' | 'dark'>(context, 'theme', {
+      light: 'light',
+      dark: 'dark',
+    });
+    const isLongKorean = data === 'long-korean';
+
+    return {
+      props: {
+        recap: {
+          periodDays: 7,
+          periodStart: '2026-04-08',
+          periodEnd: '2026-04-14',
+          periodScore: 350,
+          currentTotalScore: 12350,
+          estimatedTotalRank: 4,
+          estimatedRankGain: isLongKorean ? 0 : 3,
+          correctPredictionCount: 6,
+          upsetBonusCount: 1,
+          perfectDayCount: 1,
+          streakBonusCount: 2,
+          currentStreak: 3,
+          maxStreak: 6,
+          overallAccuracyPercent: 68.5,
+          topEventLabel: '퍼펙트 데이',
+          headline: isLongKorean
+            ? '좁은 모바일 화면에서도 자연스럽게 줄바꿈되어야 하는 매우 긴 주간 예측 리캡 안내 문구입니다.'
+            : '최근 7일간 퍼펙트 데이 달성! +350점으로 상승세입니다.',
+        },
+        days: 7,
+        onDaysChange: () => {},
+      },
+      captureSelector: '[data-testid="leaderboard-weekly-recap-card"]',
+      surfaceClassName: 'block min-h-0 w-full max-w-3xl overflow-visible bg-background p-2 shadow-none',
+      theme,
+    };
+  },
   'retro.retro-card': (context) => ({
     props: {
       ...resolveDeclaredVariant(context, 'glow', {

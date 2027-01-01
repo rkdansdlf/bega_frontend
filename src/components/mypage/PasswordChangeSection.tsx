@@ -234,7 +234,7 @@ export default function PasswordChangeSection({ onCancel, onSuccess, hasPassword
             <div className="flex flex-wrap gap-3 mt-8 pt-6 border-t border-border">
                 <Button
                     variant="outline"
-                    className="flex-1 basis-28"
+                    className="flex-1 basis-28 sm:min-h-11"
                     tabIndex={0}
                     data-testid="mypage-password-change-cancel"
                     onClick={onCancel}
@@ -244,7 +244,7 @@ export default function PasswordChangeSection({ onCancel, onSuccess, hasPassword
                 </Button>
                 <Button
                     onClick={handleSubmit}
-                    className="flex-1 basis-28 text-primary-foreground bg-primary flex items-center justify-center gap-2"
+                    className="flex-1 basis-28 sm:min-h-11 text-primary-foreground bg-primary flex items-center justify-center gap-2"
                     data-testid="mypage-password-change-submit"
                     disabled={mutation.isPending || (hasPassword && !currentPassword) || !newPassword || !confirmPassword}
                 >

@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { getHomeAuthRequestTraces, installHomeAuthRequestTrace } from '../support/homePage';
+import { withoutServiceWorker } from '../support/requestIsolation';
 
 interface VisitLandingOptions {
   reducedMotion?: boolean;
@@ -202,6 +203,8 @@ const emulateReducedMotion = (value: 'reduce' | 'no-preference') => (
 const normalizedText = (element: Element) => element.textContent?.replace(/\s+/g, ' ').trim();
 
 describe('Landing hero and ticker foundation', () => {
+  withoutServiceWorker();
+
   beforeEach(() => {
     cy.clearCookies();
     cy.clearLocalStorage();
@@ -918,10 +921,12 @@ describe('Landing hero and ticker foundation', () => {
 });
 
 describe('Landing viewport evidence', () => {
+  withoutServiceWorker();
+
+  // These two cells catch every injected defect the dropped ones catch
+  // (docs/design-integrity-escape-analysis.md §35).
   [
     { id: 'mobile-light', width: 375, height: 812, theme: 'light' as const },
-    { id: 'mobile-dark', width: 375, height: 812, theme: 'dark' as const },
-    { id: 'desktop-light', width: 1280, height: 900, theme: 'light' as const },
     { id: 'desktop-dark', width: 1280, height: 900, theme: 'dark' as const },
   ].forEach(({ id, width, height, theme }) => {
     it(`captures the ${id} landing viewport and footer`, () => {
@@ -956,12 +961,12 @@ describe('Landing viewport evidence', () => {
 });
 
 describe('Landing large-text responsive evidence', () => {
+  withoutServiceWorker();
+
+  // These two cells catch every injected defect the dropped ones catch
+  // (docs/design-integrity-escape-analysis.md §35).
   [
     { id: 'mobile-320-light', width: 320, height: 844, theme: 'light' as const },
-    { id: 'mobile-320-dark', width: 320, height: 844, theme: 'dark' as const },
-    { id: 'mobile-390-light', width: 390, height: 844, theme: 'light' as const },
-    { id: 'mobile-390-dark', width: 390, height: 844, theme: 'dark' as const },
-    { id: 'desktop-1280-light', width: 1280, height: 900, theme: 'light' as const },
     { id: 'desktop-1280-dark', width: 1280, height: 900, theme: 'dark' as const },
   ].forEach(({ id, width, height, theme }) => {
     it(`keeps page copy, controls, and footer reachable at 200% root text for ${id}`, () => {
@@ -973,15 +978,10 @@ describe('Landing large-text responsive evidence', () => {
       cy.document().should((document) => {
         expect(getComputedStyle(document.documentElement).fontSize).to.equal('32px');
       });
-      cy.getBySel('landing-ticker-toggle').should('be.visible').then(($toggle) => {
-        const button = $toggle[0] as HTMLButtonElement;
-        const rect = button.getBoundingClientRect();
-        const hit = button.ownerDocument.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2);
-
-        expect(rect.width, `${id} ticker control width`).to.be.at.least(44);
-        expect(rect.height, `${id} ticker control height`).to.be.at.least(44);
-        expect(hit && (hit === button || button.contains(hit)), `${id} ticker control center hit-test`).to.equal(true);
-      });
+      // Nothing moves for reduced-motion visitors, so there is nothing to pause. The control's own size and
+      // reachability are checked with motion on in landing-preview-responsive-visual.
+      cy.get('.landing-ticker-track').should('have.css', 'animation-name', 'none');
+      cy.getBySel('landing-ticker-toggle').should('not.be.visible');
 
       cy.document().then((document) => {
         const win = document.defaultView;

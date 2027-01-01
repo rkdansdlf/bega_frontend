@@ -152,6 +152,7 @@ export default function PredictionMatchPreviewTab({
     initialRect: PREDICTION_SCHEDULE_INITIAL_RECT,
     overscan: 3,
   });
+  const isPointerPressRef = useRef(false);
   const virtualRows = rowVirtualizer.getVirtualItems();
   const renderedRows = virtualRows.length > 0
     ? virtualRows
@@ -409,7 +410,18 @@ export default function PredictionMatchPreviewTab({
                               size="sm"
                               data-testid="prediction-match-enter-detail-btn"
                               className="h-11 min-h-11 min-w-11 scroll-mb-[136px] rounded-lg border-slate-200 bg-white px-2 text-12 font-black text-primary sm:px-3 sm:text-caption lg:h-10 lg:min-h-10 lg:min-w-[4.5rem] lg:px-4 lg:text-body dark:border-border dark:bg-card dark:text-primary-light dark:hover:bg-input/50 hover:bg-muted"
+                              onPointerDown={() => {
+                                isPointerPressRef.current = true;
+                              }}
+                              onPointerUp={() => {
+                                isPointerPressRef.current = false;
+                              }}
+                              onBlur={() => {
+                                isPointerPressRef.current = false;
+                              }}
                               onFocus={(event) => {
+                                // 누르는 도중에 스크롤하면 손을 뗄 때 단추가 자리를 벗어나 클릭이 사라진다.
+                                if (isPointerPressRef.current) return;
                                 const action = event.currentTarget;
                                 const keepActionVisible = () => {
                                   if (!action.isConnected || document.activeElement !== action) return;

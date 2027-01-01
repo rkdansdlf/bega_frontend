@@ -106,23 +106,26 @@ export default function AdminModerationRuntime({
   const [reportFilters, setReportFilters] = useState<AdminReportFilters>(DEFAULT_REPORT_FILTERS);
   const [reportsLoading, setReportsLoading] = useState(false);
   const [reportsError, setReportsError] = useState<string | null>(null);
-  const reportsErrorRequestRef = useRef(0);
+  // Only the newest request may fill the screen: a slow reply for another row must not land in the open drawer.
+  const reportsRequestRef = useRef(0);
   const [selectedReportId, setSelectedReportId] = useState<number | null>(null);
   const [selectedReportDetail, setSelectedReportDetail] = useState<AdminReport | null>(null);
   const [reportDetailLoading, setReportDetailLoading] = useState(false);
   const [reportDetailError, setReportDetailError] = useState<string | null>(null);
-  const reportDetailErrorRequestRef = useRef(0);
+  const reportDetailRequestRef = useRef(0);
+  const openReportIdRef = useRef<number | null>(null);
   const appealDecisionInFlightRef = useRef(false);
   const [appealDecisionLoading, setAppealDecisionLoading] = useState(false);
   const [seatViewFilters, setSeatViewFilters] = useState<AdminSeatViewFilters>(DEFAULT_SEAT_VIEW_FILTERS);
   const [seatViewsLoading, setSeatViewsLoading] = useState(false);
   const [seatViewsError, setSeatViewsError] = useState<string | null>(null);
-  const seatViewsErrorRequestRef = useRef(0);
+  const seatViewsRequestRef = useRef(0);
   const [selectedSeatViewId, setSelectedSeatViewId] = useState<number | null>(null);
   const [selectedSeatViewDetail, setSelectedSeatViewDetail] = useState<AdminSeatView | null>(null);
   const [seatViewDetailLoading, setSeatViewDetailLoading] = useState(false);
   const [seatViewDetailError, setSeatViewDetailError] = useState<string | null>(null);
-  const seatViewDetailErrorRequestRef = useRef(0);
+  const seatViewDetailRequestRef = useRef(0);
+  const openSeatViewIdRef = useRef<number | null>(null);
   const [adminMemo, setAdminMemo] = useState('');
   const [hasMountedGameStatusRuntime, setHasMountedGameStatusRuntime] = useState(
     activeTab === 'gameStatus',
@@ -147,7 +150,7 @@ export default function AdminModerationRuntime({
   };
 
   const loadReports = useCallback(async () => {
-    const errorRequest = ++reportsErrorRequestRef.current;
+    const request = ++reportsRequestRef.current;
     setReportsLoading(true);
     setReportsError(null);
     onErrorChange(null);
@@ -160,62 +163,68 @@ export default function AdminModerationRuntime({
         page: 0,
         size: 100,
       });
+      if (request !== reportsRequestRef.current) return;
       setReports(data.content || []);
-      if (errorRequest === reportsErrorRequestRef.current) setReportsError(null);
     } catch (error) {
       console.error('신고 조회 오류:', error);
-      if (errorRequest === reportsErrorRequestRef.current) setReportsError('신고 목록을 불러오는데 실패했습니다.');
+      if (request !== reportsRequestRef.current) return;
+      setReportsError('신고 목록을 불러오는데 실패했습니다.');
       onErrorChange('신고 목록을 불러오는데 실패했습니다.');
     } finally {
-      setReportsLoading(false);
+      if (request === reportsRequestRef.current) setReportsLoading(false);
     }
   }, [onErrorChange, reportFilters]);
 
   const openReportDetail = async (reportId: number) => {
-    const errorRequest = ++reportDetailErrorRequestRef.current;
+    const request = ++reportDetailRequestRef.current;
+    openReportIdRef.current = reportId;
     setSelectedReportId(reportId);
     setSelectedReportDetail(null);
     setReportDetailError(null);
     setReportDetailLoading(true);
     try {
       const detail = await fetchAdminReportDetail(reportId);
+      if (request !== reportDetailRequestRef.current) return;
       setSelectedReportDetail(detail);
-      if (errorRequest === reportDetailErrorRequestRef.current) setReportDetailError(null);
     } catch (error) {
       console.error('신고 상세 조회 오류:', error);
-      if (errorRequest === reportDetailErrorRequestRef.current) setReportDetailError('신고 상세를 불러오는데 실패했습니다.');
+      if (request !== reportDetailRequestRef.current) return;
+      setReportDetailError('신고 상세를 불러오는데 실패했습니다.');
       onErrorChange('신고 상세를 불러오는데 실패했습니다.');
     } finally {
-      setReportDetailLoading(false);
+      if (request === reportDetailRequestRef.current) setReportDetailLoading(false);
     }
   };
 
   const closeReportDetail = () => {
-    reportDetailErrorRequestRef.current++;
+    reportDetailRequestRef.current++;
+    openReportIdRef.current = null;
     setSelectedReportId(null);
     setSelectedReportDetail(null);
     setReportDetailError(null);
+    setReportDetailLoading(false);
   };
 
   const refreshSelectedReportDetail = useCallback(async () => {
-    if (!selectedReportId) {
+    if (!selectedReportId || openReportIdRef.current !== selectedReportId) {
       return;
     }
 
-    const errorRequest = ++reportDetailErrorRequestRef.current;
+    const request = ++reportDetailRequestRef.current;
     setReportDetailError(null);
     setReportDetailLoading(true);
     try {
       const detail = await fetchAdminReportDetail(selectedReportId);
+      if (request !== reportDetailRequestRef.current) return;
       setSelectedReportDetail(detail);
-      if (errorRequest === reportDetailErrorRequestRef.current) setReportDetailError(null);
     } catch (error) {
       console.error('신고 상세 재조회 오류:', error);
+      if (request !== reportDetailRequestRef.current) return;
       setSelectedReportDetail(null);
-      if (errorRequest === reportDetailErrorRequestRef.current) setReportDetailError('신고 상세를 갱신하지 못했습니다.');
+      setReportDetailError('신고 상세를 갱신하지 못했습니다.');
       onErrorChange('신고 상세를 갱신하지 못했습니다.');
     } finally {
-      setReportDetailLoading(false);
+      if (request === reportDetailRequestRef.current) setReportDetailLoading(false);
     }
   }, [onErrorChange, selectedReportId]);
 
@@ -264,7 +273,7 @@ export default function AdminModerationRuntime({
   };
 
   const loadSeatViews = useCallback(async () => {
-    const errorRequest = ++seatViewsErrorRequestRef.current;
+    const request = ++seatViewsRequestRef.current;
     setSeatViewsLoading(true);
     setSeatViewsError(null);
     onErrorChange(null);
@@ -288,6 +297,7 @@ export default function AdminModerationRuntime({
         page: seatViewsPageNumber,
         size: ADMIN_SEAT_VIEW_PAGE_SIZE,
       });
+      if (request !== seatViewsRequestRef.current) return;
       const validPageNumber = normalizeAdminSeatViewPageNumber(seatViewsPageNumber, data.totalPages);
       if (validPageNumber !== seatViewsPageNumber) {
         setSeatViewsPageNumber(validPageNumber);
@@ -295,59 +305,64 @@ export default function AdminModerationRuntime({
       }
       setSeatViews(data.content || []);
       setSeatViewsPage(data);
-      if (errorRequest === seatViewsErrorRequestRef.current) setSeatViewsError(null);
     } catch (error) {
       console.error('시야뷰 후보 조회 오류:', error);
-      if (errorRequest === seatViewsErrorRequestRef.current) setSeatViewsError('시야뷰 후보를 불러오는데 실패했습니다.');
+      if (request !== seatViewsRequestRef.current) return;
+      setSeatViewsError('시야뷰 후보를 불러오는데 실패했습니다.');
       onErrorChange('시야뷰 후보를 불러오는데 실패했습니다.');
     } finally {
-      setSeatViewsLoading(false);
+      if (request === seatViewsRequestRef.current) setSeatViewsLoading(false);
     }
   }, [onErrorChange, seatViewFilters, seatViewsPageNumber]);
 
   const openSeatViewDetail = async (seatViewId: number) => {
-    const errorRequest = ++seatViewDetailErrorRequestRef.current;
+    const request = ++seatViewDetailRequestRef.current;
+    openSeatViewIdRef.current = seatViewId;
     setSelectedSeatViewId(seatViewId);
     setSeatViewDetailError(null);
     setSeatViewDetailLoading(true);
     try {
       const detail = await fetchAdminSeatViewDetail(seatViewId);
+      if (request !== seatViewDetailRequestRef.current) return;
       setSelectedSeatViewDetail(detail);
-      if (errorRequest === seatViewDetailErrorRequestRef.current) setSeatViewDetailError(null);
     } catch (error) {
       console.error('시야뷰 후보 상세 조회 오류:', error);
-      if (errorRequest === seatViewDetailErrorRequestRef.current) setSeatViewDetailError('시야뷰 후보 상세를 불러오는데 실패했습니다.');
+      if (request !== seatViewDetailRequestRef.current) return;
+      setSeatViewDetailError('시야뷰 후보 상세를 불러오는데 실패했습니다.');
       onErrorChange('시야뷰 후보 상세를 불러오는데 실패했습니다.');
     } finally {
-      setSeatViewDetailLoading(false);
+      if (request === seatViewDetailRequestRef.current) setSeatViewDetailLoading(false);
     }
   };
 
   const closeSeatViewDetail = () => {
-    seatViewDetailErrorRequestRef.current++;
+    seatViewDetailRequestRef.current++;
+    openSeatViewIdRef.current = null;
     setSelectedSeatViewId(null);
     setSelectedSeatViewDetail(null);
     setSeatViewDetailError(null);
+    setSeatViewDetailLoading(false);
   };
 
   const refreshSelectedSeatViewDetail = useCallback(async () => {
-    if (!selectedSeatViewId) {
+    if (!selectedSeatViewId || openSeatViewIdRef.current !== selectedSeatViewId) {
       return;
     }
 
-    const errorRequest = ++seatViewDetailErrorRequestRef.current;
+    const request = ++seatViewDetailRequestRef.current;
     setSeatViewDetailError(null);
     setSeatViewDetailLoading(true);
     try {
       const detail = await fetchAdminSeatViewDetail(selectedSeatViewId);
+      if (request !== seatViewDetailRequestRef.current) return;
       setSelectedSeatViewDetail(detail);
-      if (errorRequest === seatViewDetailErrorRequestRef.current) setSeatViewDetailError(null);
     } catch (error) {
       console.error('시야뷰 후보 상세 재조회 오류:', error);
-      if (errorRequest === seatViewDetailErrorRequestRef.current) setSeatViewDetailError('시야뷰 후보 상세를 갱신하지 못했습니다.');
+      if (request !== seatViewDetailRequestRef.current) return;
+      setSeatViewDetailError('시야뷰 후보 상세를 갱신하지 못했습니다.');
       onErrorChange('시야뷰 후보 상세를 갱신하지 못했습니다.');
     } finally {
-      setSeatViewDetailLoading(false);
+      if (request === seatViewDetailRequestRef.current) setSeatViewDetailLoading(false);
     }
   }, [onErrorChange, selectedSeatViewId]);
 
@@ -406,7 +421,7 @@ export default function AdminModerationRuntime({
   return (
     <>
       {activeTab === 'reports' && (
-        <div className="p-6">
+        <div className="px-[12px] py-6 sm:p-6">
           <Suspense fallback={<div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400">신고 관리 로딩 중...</div>}>
             <AdminReportsPanel
               reportFilters={reportFilters}
@@ -439,7 +454,7 @@ export default function AdminModerationRuntime({
       )}
 
       {activeTab === 'seatViews' && (
-        <div className="p-6">
+        <div className="px-[12px] py-6 sm:p-6">
           <Suspense fallback={<div className="rounded-2xl border border-slate-800 bg-slate-900/70 px-4 py-16 text-center text-slate-400">시야뷰 관리 로딩 중...</div>}>
             <AdminSeatViewsPanel
               seatViewFilters={seatViewFilters}

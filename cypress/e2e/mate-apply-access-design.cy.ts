@@ -1,9 +1,19 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { readabilityFindings } from '../support/clippedControls';
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
+
+// Only the cells that catch a defect the others miss (docs/design-integrity-escape-analysis.md §31-2).
+const cells = [
+  { width: 320, font: 32, theme: 'light' },
+  { width: 1280, font: 16, theme: 'dark' },
+] as const;
 
 describe('Mate application access and invalid-route design', () => {
-  for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+  withoutServiceWorker();
+
+  for (const { width, font, theme } of cells) {
     for (const state of ['forbidden', 'not-found', 'invalid-id'] as const) {
       it(`${state} / ${width}px / ${font}px / ${theme}`, () => {
         const id = `${state}-${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
@@ -22,7 +32,7 @@ describe('Mate application access and invalid-route design', () => {
         const persist = () => cy.then(() => cy.writeFile(`${Cypress.config('screenshotsFolder')}/apply-access-${id}.json`, {
           state, width, font, theme, reads, foreignBlocked, mutations, unexpected, findings, observations, tabs, finished,
         }));
-        cy.intercept({ url: '**', middleware: true }, (req) => {
+        cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
           const url = new URL(req.url);
           if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
             mutations.push(`${req.method} ${url.href}`); return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_MUTATION' });
@@ -40,6 +50,7 @@ describe('Mate application access and invalid-route design', () => {
         cy.intercept('GET', `${origin}/api/chat/my/unread-counts`, { body: { success: true, data: 0 } });
         cy.intercept('GET', `${origin}/api/notifications/my`, { body: [] });
         cy.intercept('GET', `${origin}/api/notifications/my/unread-count`, { body: 0 });
+        cy.intercept('GET', `${origin}/api/users/${viewer.id}/social-verified`, { body: { success: true, data: true } });
         if (state !== 'invalid-id') cy.intercept('GET', `${origin}/api/parties/${partyId}`, (req) => {
           expect(new URL(req.url).search).to.equal(''); reads++; req.alias = 'access-party';
           return gate.then(() => req.reply({ statusCode: state === 'forbidden' ? 403 : 404, body: { message: '합성 조회 차단' } }));
@@ -87,6 +98,7 @@ describe('Mate application access and invalid-route design', () => {
             if (words.some((word) => word.lines !== 1)) findings.push('error-copy: word split across lines');
           }
         });
+        cy.get('[data-testid="mate-apply-error"]').then(($box) => { findings.push(...readabilityFindings($box[0])); });
         persist(); cy.screenshot(`apply-access-${id}-error`, { capture: 'viewport' });
         cy.document().then((doc) => expect(doc.activeElement).to.equal(doc.body));
         const seekReturn = (step: number): void => {

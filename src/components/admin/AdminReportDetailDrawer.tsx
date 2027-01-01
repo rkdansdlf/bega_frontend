@@ -154,7 +154,7 @@ export default function AdminReportDetailDrawer({
       )}
       <p
         data-testid="admin-report-appeal-deletion-policy"
-        className="rounded-lg border border-amber-700/50 bg-amber-950/30 px-3 py-2 text-caption text-amber-100 [overflow-wrap:anywhere]"
+        className="rounded-lg border border-amber-700/50 bg-amber-950/30 px-3 py-2 break-keep text-caption text-amber-100 [overflow-wrap:anywhere]"
       >
         탈퇴 완료 계정의 마지막 관련 신고·이의제기를 종결하면 게시글·댓글을 비식별 처리하고 계정 소유 미디어 원본·스테이징 객체를 물리 삭제합니다. 이의제기가 승인되어도 원문은 복구되지 않습니다.
       </p>
@@ -215,7 +215,7 @@ export default function AdminReportDetailDrawer({
       placement="right"
       initialFocus="container"
       title={(
-        <span className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 text-white [overflow-wrap:anywhere]">
+        <span className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 break-keep text-white [overflow-wrap:anywhere]">
           <span>신고 케이스 상세</span>
           <span className="font-mono text-base text-slate-300">Case #{selectedReportId}</span>
         </span>
@@ -227,7 +227,7 @@ export default function AdminReportDetailDrawer({
       footer={actions}
     >
       <div
-        className="min-w-0 [overflow-wrap:anywhere]"
+        className="min-w-0 break-keep [overflow-wrap:anywhere]"
         aria-busy={reportDetailLoading}
       >
         {reportDetailLoading ? (

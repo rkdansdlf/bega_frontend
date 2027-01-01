@@ -338,6 +338,60 @@
       ]
     },
     {
+      "id": "src/components/mate/Mate.tsx#MateFavoriteClosingSoonCard",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=empty|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=empty|interactions=default|variant.theme=light",
+          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=long-korean|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=long-korean|interactions=default|variant.theme=light",
+          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=single|interactions=default|variant.theme=dark",
+          "state:src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView:data=single|interactions=default|variant.theme=light"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates data coverage to the direct MateFavoriteClosingSoonView contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/Mate.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates permissions coverage to the direct MateFavoriteClosingSoonView contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/Mate.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates interactions coverage to the direct MateFavoriteClosingSoonView contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/Mate.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The lazy wrapper delegates system coverage to the direct MateFavoriteClosingSoonView contract.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/Mate.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme coverage is verified by the referenced direct scenarios.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/mate/Mate.tsx#MatePendingReviewCard",
       "status": "registered",
       "renderAccess": "hosted",
@@ -386,6 +440,121 @@
           "owner": "frontend-mate",
           "testEvidence": "src/components/mate/MatePendingReviewCard.tsx"
         }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.favorite-closing-soon-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single",
+            "long-korean"
+          ],
+          "reason": "The container renders one favorite party and long Korean section names with a large favorite count. Without favorites it renders nothing.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card has no role-specific branch.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "Filter switching is covered by the browser test; harness states render the resting view.",
+          "owner": "frontend-mate",
+          "testEvidence": "cypress/e2e/mate-favorite-closing-soon-card.cy.ts"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "Direct harness states pass initialSummary and perform no network request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card follows both application themes.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/mate/MateFavoriteClosingSoonCard.tsx#MateFavoriteClosingSoonView",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.favorite-closing-soon-view"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single",
+            "long-korean"
+          ],
+          "reason": "The view renders an empty filtered list, one party, and long Korean section names with a large favorite count.",
+          "owner": "frontend-mate",
+          "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card has no role-specific branch.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "Filter switching is covered by the browser test; harness states render the resting view.",
+          "owner": "frontend-mate",
+          "testEvidence": "cypress/e2e/mate-favorite-closing-soon-card.cy.ts"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The view receives its summary as props and performs no network request.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card follows both application themes.",
+            "owner": "frontend-mate",
+            "testEvidence": "src/components/mate/MateFavoriteClosingSoonCard.tsx"
+          }
+        ]
       },
       "constraints": []
     },
@@ -22786,7 +22955,192 @@
       "constraints": []
     },
     {
-      "id": "src/components/mate/MateApply.tsx#SectionDivider",
+      "id": "src/components/mate/MateApplySections.tsx#MateApplyAmountPolicyCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.apply-amount-policy"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single"
+          ],
+          "reason": "The route owns data pressure cases; the card is captured with ordinary content.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/mate/MateApplySections.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card does not inspect identity.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The card owns no interaction state; controls use shared primitives and route behavior stays on the mate.apply host.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The card performs no request; the host passes derived state in.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "flow",
+            "values": [
+              "participation",
+              "selling"
+            ],
+            "reason": "Card content differs between participation and ticket-selling applications.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          },
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "Card surface and text colors differ by theme.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/mate/MateApplySections.tsx#MateApplyMessageCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.apply-message"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single"
+          ],
+          "reason": "The route owns data pressure cases; the card is captured with ordinary content.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/mate/MateApplySections.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card does not inspect identity.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The card owns no interaction state; controls use shared primitives and route behavior stays on the mate.apply host.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The card performs no request; the host passes derived state in.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "Card surface and text colors differ by theme.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/mate/MateApplySections.tsx#MateApplyPartySummaryCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "mate.apply-party-summary"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single"
+          ],
+          "reason": "The route owns data pressure cases; the card is captured with ordinary content.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/mate/MateApplySections.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The card does not inspect identity.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The card owns no interaction state; controls use shared primitives and route behavior stays on the mate.apply host.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The card performs no request; the host passes derived state in.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "flow",
+            "values": [
+              "participation",
+              "selling"
+            ],
+            "reason": "Card content differs between participation and ticket-selling applications.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          },
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "Card surface and text colors differ by theme.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/mate/MateApplySections.tsx#SectionDivider",
       "status": "registered",
       "renderAccess": "hosted",
       "render": {
@@ -22803,27 +23157,27 @@
           ],
           "reason": "The divider has one content-independent visual inventory.",
           "owner": "frontend-platform",
-          "testEvidence": "src/components/mate/MateApply.tsx"
+          "testEvidence": "src/components/mate/MateApplySections.tsx"
         },
         "permissions": {
           "notApplicable": {
             "reason": "The divider does not inspect identity.",
             "owner": "frontend-platform",
-            "testEvidence": "src/components/mate/MateApply.tsx"
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
           }
         },
         "interactions": {
           "notApplicable": {
             "reason": "The divider is decorative and hidden from assistive technology.",
             "owner": "frontend-platform",
-            "testEvidence": "src/components/mate/MateApply.tsx"
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
           }
         },
         "system": {
           "notApplicable": {
             "reason": "The divider performs no request.",
             "owner": "frontend-platform",
-            "testEvidence": "src/components/mate/MateApply.tsx"
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
           }
         }
       },
@@ -22837,7 +23191,7 @@
             ],
             "reason": "The divider color differs by theme.",
             "owner": "frontend-platform",
-            "testEvidence": "src/components/mate/MateApply.tsx"
+            "testEvidence": "src/components/mate/MateApplySections.tsx"
           }
         ]
       },
@@ -117588,6 +117942,63 @@
       "constraints": []
     },
     {
+      "id": "src/components/retro/LeaderboardStreakMilestoneCard.tsx#LeaderboardStreakMilestoneCard",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "retro.leaderboard-streak-milestone-card"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "empty",
+            "single"
+          ],
+          "reason": "The card renders the zero-streak copy and an in-progress streak with a retried milestone.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/retro/LeaderboardStreakMilestoneCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "AuthenticatedRetroLeaderboard controls mounting; the card does not branch on viewer permissions.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/AuthenticatedRetroLeaderboard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "The card has no interactive controls.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/retro/LeaderboardStreakMilestoneCard.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The card receives its summary as a prop and performs no network request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardStreakMilestoneCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card surfaces and progress bar follow both application themes.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardStreakMilestoneCard.tsx"
+          }
+        ]
+      },
+      "constraints": []
+    },
+    {
       "id": "src/components/retro/LeaderboardRow.tsx#LeaderboardRow",
       "status": "registered",
       "renderAccess": "module-export",
@@ -117672,6 +118083,115 @@
           "owner": "frontend-platform",
           "testEvidence": "scripts/visual-qa-harness-interactions.test.ts"
         }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/retro/LeaderboardWeeklyRecapCard.tsx#LeaderboardWeeklyRecapCard",
+      "status": "registered",
+      "renderAccess": "hosted",
+      "render": {
+        "mode": "hosted",
+        "hostScenarioIds": [
+          "state:src/components/retro/LeaderboardWeeklyRecapCard.tsx#LeaderboardWeeklyRecapView:data=long-korean|interactions=default|variant.theme=dark",
+          "state:src/components/retro/LeaderboardWeeklyRecapCard.tsx#LeaderboardWeeklyRecapView:data=long-korean|interactions=default|variant.theme=light",
+          "state:src/components/retro/LeaderboardWeeklyRecapCard.tsx#LeaderboardWeeklyRecapView:data=single|interactions=default|variant.theme=dark",
+          "state:src/components/retro/LeaderboardWeeklyRecapCard.tsx#LeaderboardWeeklyRecapView:data=single|interactions=default|variant.theme=light"
+        ]
+      },
+      "axes": {
+        "data": {
+          "notApplicable": {
+            "reason": "The data-fetching card delegates data coverage to the direct LeaderboardWeeklyRecapView contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.tsx"
+          }
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "The data-fetching card delegates permissions coverage to the direct LeaderboardWeeklyRecapView contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.tsx"
+          }
+        },
+        "interactions": {
+          "notApplicable": {
+            "reason": "The data-fetching card delegates interactions coverage to the direct LeaderboardWeeklyRecapView contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.tsx"
+          }
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The data-fetching card delegates system coverage to the direct LeaderboardWeeklyRecapView contract.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "notApplicable": {
+          "reason": "Theme coverage is verified by the referenced direct scenarios.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.tsx"
+        }
+      },
+      "constraints": []
+    },
+    {
+      "id": "src/components/retro/LeaderboardWeeklyRecapCard.tsx#LeaderboardWeeklyRecapView",
+      "status": "registered",
+      "renderAccess": "module-export",
+      "render": {
+        "mode": "direct",
+        "adapterId": "retro.leaderboard-weekly-recap-view"
+      },
+      "axes": {
+        "data": {
+          "values": [
+            "single",
+            "long-korean"
+          ],
+          "reason": "The view renders a rank gain and, with a long Korean headline, the unchanged-rank label.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.test.tsx"
+        },
+        "permissions": {
+          "notApplicable": {
+            "reason": "AuthenticatedRetroLeaderboard controls mounting; the view does not branch on viewer permissions.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/AuthenticatedRetroLeaderboard.tsx"
+          }
+        },
+        "interactions": {
+          "values": [
+            "default"
+          ],
+          "reason": "Period buttons report to the parent; direct harness states render resting views.",
+          "owner": "frontend-platform",
+          "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.tsx"
+        },
+        "system": {
+          "notApplicable": {
+            "reason": "The view receives its recap as a prop and performs no network request.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.tsx"
+          }
+        }
+      },
+      "variants": {
+        "dimensions": [
+          {
+            "name": "theme",
+            "values": [
+              "light",
+              "dark"
+            ],
+            "reason": "The card surface, badges, and metric tiles follow both application themes.",
+            "owner": "frontend-platform",
+            "testEvidence": "src/components/retro/LeaderboardWeeklyRecapCard.tsx"
+          }
+        ]
       },
       "constraints": []
     },

@@ -150,7 +150,7 @@ export default function UserListModal({
                         <Button
                             variant="ghost"
                             size="icon"
-                            className="h-11 w-11 min-h-11 p-0 text-gray-400 hover:text-gray-500"
+                            className="size-11 min-h-11 p-0 sm:size-11 text-gray-400 hover:text-gray-500"
                             onClick={onClose}
                             aria-label="닫기"
                         >
@@ -158,7 +158,7 @@ export default function UserListModal({
                         </Button>
                     </div>
 
-                    <div className="custom-scrollbar flex-1 overflow-y-auto p-0" onScroll={handleScroll}>
+                    <div className="custom-scrollbar flex-1 overflow-y-auto break-keep p-0" onScroll={handleScroll}>
                         {isLoading ? (
                             <div className="flex justify-center p-8">
                                 <ProfileLoaderIcon className="h-8 w-8 animate-spin text-primary" />
@@ -169,7 +169,7 @@ export default function UserListModal({
                                 <p className="mb-3 font-semibold text-gray-900 dark:text-white">
                                     목록을 불러오지 못했습니다.
                                 </p>
-                                <Button variant="outline" onClick={() => refetch()}>
+                                <Button variant="outline" className="sm:min-h-11" onClick={() => refetch()}>
                                     다시 시도
                                 </Button>
                             </div>
@@ -178,11 +178,11 @@ export default function UserListModal({
                                 {users.map((user) => (
                                     <div
                                         key={user.handle}
-                                        className="flex items-center justify-between p-4 transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/30"
+                                        className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-[16px] py-4 transition-colors hover:bg-gray-50 dark:hover:bg-gray-700/30"
                                     >
                                         <button
                                             type="button"
-                                            className="mr-4 flex min-w-0 flex-1 cursor-pointer items-center gap-3"
+                                            className="flex min-w-[min(100%,8rem)] flex-1 cursor-pointer items-center gap-[12px] text-left"
                                             onClick={() => handleUserClick(user.handle)}
                                             aria-label={`${user.name} 프로필 보기`}
                                         >
@@ -195,11 +195,11 @@ export default function UserListModal({
                                                 showRing
                                                 ringClassName="p-0.5 bg-gray-200/70 dark:bg-white/10"
                                             />
-                                            <div className="flex flex-col truncate">
-                                                <span className="truncate text-body font-bold text-gray-900 dark:text-white">
+                                            <div className="flex min-w-0 flex-col break-keep break-words">
+                                                <span className="line-clamp-2 text-body font-bold text-gray-900 dark:text-white">
                                                     {user.name}
                                                 </span>
-                                                <span className="truncate text-body text-gray-500 dark:text-white">
+                                                <span className="line-clamp-2 text-body text-gray-500 dark:text-white">
                                                     {user.handle}
                                                 </span>
                                             </div>
@@ -216,7 +216,7 @@ export default function UserListModal({
                                                     initialFollowing={user.isFollowedByMe}
                                                     size="sm"
                                                     showNotifyOption={false}
-                                                    className="shrink-0"
+                                                    className="shrink-0 whitespace-nowrap px-[12px]"
                                                 />
                                             </Suspense>
                                         )}

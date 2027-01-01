@@ -1,7 +1,12 @@
 /// <reference types="cypress" />
 
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
+
 describe('Legacy public profile alias synthetic guest states', () => {
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    withoutServiceWorker();
+    // 320px at 200% text catches the phone defects and 1280px at normal text the desktop ones; the other cells caught nothing more (§33).
+    const CELLS = [{ width: 320, font: 32, theme: 'light' }, { width: 1280, font: 16, theme: 'dark' }] as const;
+    for (const { width, font, theme } of CELLS) {
         it(`${width}px / ${font}px / ${theme}`, () => {
             const id = `${width}-${font}-${theme}`, handle = 'design_alias_target';
             const origin = new URL(String(Cypress.config('baseUrl'))).origin;
@@ -15,7 +20,7 @@ describe('Legacy public profile alias synthetic guest states', () => {
             const persist = () => cy.writeFile(`${Cypress.config('screenshotsFolder')}/profile-alias-${id}.json`, {
                 width, font, theme, phase, foreignBlocked, mutations, unexpectedReads, requests, observations, findings,
             });
-            cy.intercept({ url: '**', middleware: true }, (req) => {
+            cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
                 const url = new URL(req.url), mutation = !['GET', 'HEAD', 'OPTIONS'].includes(req.method);
                 if (mutation) mutations.push({ method: req.method, path: url.pathname });
                 if (url.origin !== origin) {
@@ -67,6 +72,11 @@ describe('Legacy public profile alias synthetic guest states', () => {
                 expect(phase).to.equal('data'); requests.push({ kind: 'posts', phase, path: url.pathname, search: url.search });
                 req.reply({ statusCode: 200, body: { content: [], last: true, totalElements: 0, totalPages: 0, number: 0, size: 20 } });
             }).as('posts');
+            cy.intercept('GET', `${origin}/api/users/profile/${handle}/activity-summary`, (req) => {
+                expect(phase).to.equal('data'); requests.push({ kind: 'activity', phase, path: new URL(req.url).pathname });
+                req.reply({ statusCode: 200, body: { success: true, data: { handle: `@${handle}`, favoriteTeamId: null, favoriteTeamName: null,
+                    cheerPostCount: 0, diaryCount: 0, mateHostedCount: 0, mateJoinedCount: 0, totalMateCount: 0, activityTier: 'ROOKIE' } } });
+            }).as('activity');
             cy.viewport(width, width === 1280 ? 900 : 844);
             const visit = (prefix: string) => cy.visit(`/mypage/${prefix}${handle}`, { onBeforeLoad(win) {
                 win.localStorage.clear(); win.sessionStorage.clear(); win.document.cookie = 'Authorization=; max-age=0; path=/';

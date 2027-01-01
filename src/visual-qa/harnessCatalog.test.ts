@@ -1098,7 +1098,7 @@ test('automatic component probes include every module-export visual candidate wi
 });
 
 test('registered component states expand to executable adapter-backed scenarios', () => {
-  assert.equal(AUTOMATIC_COMPONENT_STATE_SCENARIOS.length, 93636);
+  assert.equal(AUTOMATIC_COMPONENT_STATE_SCENARIOS.length, 93664);
   assert.ok(AUTOMATIC_COMPONENT_STATE_SCENARIOS.every(({ kind }) => kind === 'component-state'));
   const registeredDataStates = new Set(AUTOMATIC_COMPONENT_STATE_SCENARIOS
     .map(({ states }) => states.data)
@@ -1111,7 +1111,7 @@ test('registered component states expand to executable adapter-backed scenarios'
   )));
   assert.equal(
     new Set(AUTOMATIC_COMPONENT_STATE_SCENARIOS.map(({ componentId }) => componentId)).size,
-    534,
+    541,
   );
   assert.equal(
     AUTOMATIC_COMPONENT_STATE_SCENARIOS.filter(({ componentId }) => (
@@ -4170,7 +4170,7 @@ test('mate apply owns exhaustive flow, fault, pressure, ticket, and interaction 
     'src/components/mate/MateApply.tsx#MateApply',
     'src/components/mate/MateApply.tsx#MateApplyTicketVerificationPanel',
     'src/components/mate/MateApply.tsx#MatePill',
-    'src/components/mate/MateApply.tsx#SectionDivider',
+    'src/components/mate/MateApplySections.tsx#SectionDivider',
   ];
   const manifest = JSON.parse(await readFile(
     new URL('../../contracts/visual-qa-component-states-v1.json', import.meta.url),

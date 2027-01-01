@@ -226,6 +226,7 @@ export default function UserProfileModal({
                             size="icon"
                             className="h-11 w-11 min-h-11 min-w-11 p-0 text-gray-400 hover:text-gray-500"
                             onClick={onClose}
+                            aria-label="닫기"
                         >
                             <ProfileCloseIcon className="h-5 w-5" />
                         </Button>

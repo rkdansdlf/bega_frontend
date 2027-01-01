@@ -122,7 +122,7 @@ export function AdminSeatViewsPanel({
     : resetSeatViewFilters;
 
   return (
-    <div data-testid="admin-seat-views-panel" className="min-w-0 px-1">
+    <div data-testid="admin-seat-views-panel" className="min-w-0 break-keep px-1">
       <div className="mb-4 grid min-w-0 grid-cols-1 items-end gap-2 sm:grid-cols-2 xl:grid-cols-6">
         <label htmlFor="admin-seat-views-status-filter" className="min-w-0">
           <span className={filterLabelClassName}>상태</span>
@@ -350,7 +350,7 @@ export function AdminSeatViewsPanel({
           <Button
             variant="outline"
             data-testid="admin-seat-views-previous-page"
-            className="min-h-11 border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 sm:min-h-11"
+            className="min-h-11 shrink-0 whitespace-nowrap border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 sm:min-h-11"
             disabled={seatViewsLoading || seatViewsPage.number <= 0}
             onClick={() => onSeatViewsPageChange(seatViewsPage.number - 1)}
           >
@@ -359,7 +359,7 @@ export function AdminSeatViewsPanel({
           <Button
             variant="outline"
             data-testid="admin-seat-views-next-page"
-            className="min-h-11 border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 sm:min-h-11"
+            className="min-h-11 shrink-0 whitespace-nowrap border-slate-700 bg-slate-800 text-slate-200 hover:bg-slate-700 sm:min-h-11"
             disabled={seatViewsLoading || seatViewsPage.totalPages === 0 || seatViewsPage.last}
             onClick={() => onSeatViewsPageChange(seatViewsPage.number + 1)}
           >

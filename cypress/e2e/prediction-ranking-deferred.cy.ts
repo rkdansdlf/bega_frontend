@@ -4,8 +4,11 @@ import {
     installPredictionAuthenticatedSessionIntercept,
     visitPredictionPage,
 } from '../support/predictionPage';
+import { withoutServiceWorker } from '../support/requestIsolation';
 
 describe('Prediction Ranking Deferred', () => {
+    withoutServiceWorker();
+
     const today = '2026-02-03';
     const nextDate = '2026-02-06';
 
@@ -42,6 +45,17 @@ describe('Prediction Ranking Deferred', () => {
         };
     };
 
+    // The page warms these chunks up 2.5s after it renders (PredictionRuntime.tsx), never as part of the first load.
+    const RANKING_PRELOAD_DELAY_MS = 2500;
+    const rankingChunkDelays = (win: Window) => {
+        const entries = win.performance.getEntriesByType('resource') as PerformanceResourceTiming[];
+        // The page's own code: `PredictionRuntime.tsx` on the dev server, inside the `Prediction` chunk in a build.
+        const pageReady = Math.min(...entries.filter(({ name }) => /\/Prediction(?:Runtime\.|-)/.test(name)).map(({ responseEnd }) => responseEnd));
+        return entries
+            .filter(({ name }) => /PredictionRankingTab|RankingPrediction|PredictionStatsPanel/.test(name))
+            .map(({ name, startTime }) => ({ name, delay: startTime - pageReady }));
+    };
+
     const assertChunkCounts = (assertCounts: (counts: ReturnType<typeof getChunkCounts>) => void) => {
         cy.window().should((win) => {
             assertCounts(getChunkCounts(win));
@@ -63,7 +77,7 @@ describe('Prediction Ranking Deferred', () => {
         cy.clearAllCookies();
         cy.clearAllLocalStorage();
         cy.mockAPI({ skipRankings: true });
-        cy.clock(new Date('2026-02-03T12:00:00').getTime(), ['Date']);
+        cy.clock(new Date('2026-02-03T12:00:00+09:00').getTime(), ['Date']);
         installPredictionAuthenticatedSessionIntercept('getDeferredSession');
 
         cy.intercept('GET', '**/api/matches/bounds*', {
@@ -166,7 +180,7 @@ describe('Prediction Ranking Deferred', () => {
         }).as('getDeferredGameDetail');
     });
 
-    it('defers ranking chunks and stats query until the first ranking tab entry', () => {
+    it('keeps ranking chunks out of the first load and the stats query until the first ranking tab entry', () => {
         openPredictionPage();
 
         cy.get('[data-testid="prediction-match-preview-root"]').should('be.visible');
@@ -174,12 +188,16 @@ describe('Prediction Ranking Deferred', () => {
         cy.get('[data-testid="prediction-match-detail-root"]').should('be.visible');
         cy.contains('button', '경기 상세 보기').should('not.exist');
         cy.get('[data-testid="vote-home-btn"]').should('be.visible');
-        cy.wait(1200);
         assertChunkCounts((counts) => {
-            expect(counts.rankingTab).to.equal(0);
-            expect(counts.rankingPrediction).to.equal(0);
-            expect(counts.statsPanel).to.equal(0);
             expect(counts.matchCard).to.be.greaterThan(0);
+            expect(counts.rankingTab, 'ranking tab warmed up in the background').to.be.greaterThan(0);
+            expect(counts.rankingPrediction).to.be.greaterThan(0);
+            expect(counts.statsPanel).to.be.greaterThan(0);
+        });
+        cy.window().then((win) => {
+            rankingChunkDelays(win).forEach(({ name, delay }) => {
+                expect(delay, `${name} waits for the first load`).to.be.at.least(RANKING_PRELOAD_DELAY_MS);
+            });
         });
         cy.get('@getDeferredPredictionStats.all').should('have.length', 0);
         cy.contains('나의 예측 퍼포먼스').should('not.exist');
@@ -191,5 +209,7 @@ describe('Prediction Ranking Deferred', () => {
             expect(counts.rankingPrediction).to.be.greaterThan(0);
             expect(counts.matchCard).to.be.greaterThan(0);
         });
+        cy.wait('@getDeferredPredictionStats');
+        cy.contains('나의 예측 퍼포먼스').should('exist');
     });
 });

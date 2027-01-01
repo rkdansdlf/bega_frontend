@@ -1,16 +1,24 @@
 /// <reference types="cypress" />
 
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
+
 // Static presentation only. Legal text applicability and account actions are outside this probe.
 describe('Legal page headings and reading space', () => {
-    for (const page of ['terms', 'privacy']) for (const width of [320, 390, 1280])
-        for (const font of [16, 32]) for (const theme of ['light', 'dark']) {
+    withoutServiceWorker();
+    // Two of the 12 size/text/theme cells catch every injected defect the others catch
+    // (docs/design-integrity-escape-analysis.md §35).
+    for (const page of ['terms', 'privacy'])
+        for (const { width, font, theme } of [
+            { width: 320, font: 32, theme: 'light' },
+            { width: 1280, font: 32, theme: 'dark' },
+        ]) {
             it(`${page} / ${width} / ${font} / ${theme}`, () => {
                 const origin = new URL(String(Cypress.config('baseUrl'))).origin;
                 expect(new URL(origin).hostname).to.equal('127.0.0.1');
                 const api: string[] = [], mutations: string[] = [], findings: string[] = [];
                 let foreign = 0;
                 const observations: Array<Record<string, unknown>> = [];
-                cy.intercept({ url: '**', middleware: true }, (req) => {
+                cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
                     const url = new URL(req.url);
                     const mutation = !['GET', 'HEAD', 'OPTIONS'].includes(req.method);
                     if (mutation) mutations.push(`${req.method} ${url.href}`);
@@ -63,6 +71,21 @@ describe('Legal page headings and reading space', () => {
                     }
                     observations.push({ state: 'heading-words', fragmented: fragmentWords, measuredWords, unmeasurable });
                     if (!measuredWords || unmeasurable.length) findings.push('incomplete heading measurements');
+                    // A line must not start with the middle dot of a word pair such as "기술적·관리적".
+                    const leadingDots = headings.flatMap((node) => {
+                        const walker = doc.createTreeWalker(node, win.NodeFilter.SHOW_TEXT), found: string[] = [];
+                        let text: Node | null, previousTop: number | null = null;
+                        while ((text = walker.nextNode())) for (let index = 0; index < text.textContent!.length; index++) {
+                            const range = doc.createRange(); range.setStart(text, index); range.setEnd(text, index + 1);
+                            const rect = range.getBoundingClientRect();
+                            if (!rect.width) continue;
+                            if (text.textContent![index] === '·' && previousTop !== null && rect.top > previousTop + rect.height / 2) found.push(node.textContent!.slice(0, 40));
+                            previousTop = rect.top;
+                        }
+                        return found;
+                    });
+                    observations.push({ state: 'heading-leading-dots', leadingDots });
+                    if (leadingDots.length) findings.push('heading line starts with a middle dot');
                     if (fragmentWords.length) findings.push('heading word fragments');
                     const blocks = Array.from(content.querySelectorAll('p,li,h2,h3,h4,h5,h6'));
                     const overflow = blocks.filter((node) => node.scrollWidth > node.clientWidth + 1).map((node) => node.textContent?.slice(0, 80));

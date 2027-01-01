@@ -129,7 +129,7 @@ export default function AdminSeatViewDetailDrawer({
       placement="right"
       initialFocus="container"
       title={(
-        <span className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 text-white [overflow-wrap:anywhere]">
+        <span className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-1 break-keep text-white [overflow-wrap:anywhere]">
           <span>시야뷰 후보 상세</span>
           <span className="font-mono text-base text-slate-300">Seat View #{selectedSeatViewId}</span>
         </span>
@@ -141,7 +141,7 @@ export default function AdminSeatViewDetailDrawer({
       footer={actions}
     >
       <div
-        className="min-w-0 [overflow-wrap:anywhere]"
+        className="min-w-0 break-keep [overflow-wrap:anywhere]"
         aria-busy={seatViewDetailLoading}
       >
         {seatViewDetailLoading ? (
@@ -174,7 +174,7 @@ export default function AdminSeatViewDetailDrawer({
                 data-testid={`admin-seat-view-detail-photo-fallback-${selectedSeatViewDetail.id}`}
                 role="img"
                 aria-label={`시야뷰 후보 ${selectedSeatViewDetail.id}번 사진을 불러올 수 없습니다`}
-                className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-700 bg-slate-950 text-caption text-slate-400"
+                className="flex aspect-video w-full flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-slate-700 bg-slate-950 px-[12px] text-center text-caption text-slate-400"
               >
                 <AdminCameraIcon size={28} />
                 <span>사진을 불러올 수 없습니다</span>

@@ -36,6 +36,9 @@ on:
       - "cypress/e2e/stadium.cy.ts"
       - "cypress/e2e/chatbot*.cy.ts"
       - "cypress/e2e/team-recommendation-share-card.cy.ts"
+      - "cypress/e2e/mate-host-trust-summary-card.cy.ts"
+      - "cypress/e2e/leaderboard-rival-promotion-card.cy.ts"
+      - "cypress/e2e/leaderboard-weekly-recap-card.cy.ts"
       - "cypress/support/**"
       - "cypress.config.ts"
       - "scripts/auth-qa.mjs"
@@ -67,6 +70,7 @@ on:
       - "src/types/stadium.ts"
       - "package.json"
       - "package-lock.json"
+      - "tsconfig*.json"
       - ".github/workflows/_frontend-node-suite.yml"
       - ".github/workflows/frontend-ui-qa.yml"
   workflow_dispatch:
@@ -183,6 +187,7 @@ jobs:
       env_exports: |
         BEGA_BACKEND_ROOT=backend
       run_script: |
+        npm run typecheck
         npm run test:unit
         npm run visual-qa:contract:test
         npm run visual-qa:contract:check
@@ -199,6 +204,7 @@ jobs:
         npm run uiux:upgrade-review:test
       summary_script: |
         echo "### Frontend Unit Tests" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- TypeScript typecheck (tsc --noEmit): passed" >> "${GITHUB_STEP_SUMMARY}"
         echo "- TypeScript and TSX unit suites: passed" >> "${GITHUB_STEP_SUMMARY}"
         echo "- Visual QA contracts and detectors: passed" >> "${GITHUB_STEP_SUMMARY}"
         echo "- UI UX Design Intent policy and routing: passed" >> "${GITHUB_STEP_SUMMARY}"
@@ -350,7 +356,7 @@ jobs:
         cypress/screenshots/**
 
   recovered-e2e:
-    # Specs recovered from outside CI (docs/design-integrity-escape-analysis.md §13).
+    # Specs recovered from outside CI (docs/design-integrity-escape-analysis.md §13, §33, §34).
     needs: detect-changes
     uses: ./.github/workflows/_frontend-node-suite.yml
     permissions:
@@ -371,17 +377,17 @@ jobs:
         VITE_SITE_URL=http://127.0.0.1:5178 VITE_CLIENT_ERROR_REPORTING_ENABLED=true \
           scripts/ci-cypress-included.sh 5178 cypress/e2e/account-recovery-token-privacy.cy.ts
         VITE_SITE_URL=http://127.0.0.1:4176 CYPRESS_APP_SERVER=preview \
-          scripts/ci-cypress-included.sh 4176 cypress/e2e/account-recovery-read-design.cy.ts,cypress/e2e/admin-ai-health-summary-regression.cy.ts,cypress/e2e/admin-ai-artifacts-design.cy.ts,cypress/e2e/admin-ai-presets-design.cy.ts,cypress/e2e/admin-ai-eval-cases-design.cy.ts,cypress/e2e/admin-ai-read-states-design.cy.ts,cypress/e2e/team-recommendation-share-card.cy.ts
+          scripts/ci-cypress-included.sh 4176 cypress/e2e/account-recovery-read-design.cy.ts,cypress/e2e/admin-ai-health-summary-regression.cy.ts,cypress/e2e/admin-ai-artifacts-design.cy.ts,cypress/e2e/admin-ai-presets-design.cy.ts,cypress/e2e/admin-ai-eval-cases-design.cy.ts,cypress/e2e/admin-ai-read-states-design.cy.ts,cypress/e2e/team-recommendation-share-card.cy.ts,cypress/e2e/mate-host-trust-summary-card.cy.ts,cypress/e2e/leaderboard-rival-promotion-card.cy.ts,cypress/e2e/leaderboard-weekly-recap-card.cy.ts,cypress/e2e/diary.cy.ts,cypress/e2e/profile.cy.ts,cypress/e2e/mypage-badges-design.cy.ts,cypress/e2e/mypage-blocked-users-design.cy.ts,cypress/e2e/mypage-password-design.cy.ts,cypress/e2e/profile-role-dialog-design.cy.ts,cypress/e2e/profile-legacy-alias-design.cy.ts,cypress/e2e/profile-legacy-alias-recheck-local.cy.ts,cypress/e2e/prediction.cy.ts,cypress/e2e/prediction-range-recovery.cy.ts,cypress/e2e/prediction-ranking-deferred.cy.ts,cypress/e2e/leaderboard-guest-large-text-visual.cy.ts,cypress/e2e/ranking-share-large-text-visual.cy.ts
       summary_script: |
         echo "### Recovered E2E" >> "${GITHUB_STEP_SUMMARY}"
         echo "- Dev server: login-cta-redirect, auth-signup-availability, auth-signup-policy-consent, home-calendar, home-scoped-navigation, home-auth-navigation, leaderboard, leaderboard-error-word-wrap, notification, footer-responsive-layout, account-read-override, account-recovery-token-privacy" >> "${GITHUB_STEP_SUMMARY}"
-        echo "- Production build: account-recovery-read-design, admin-ai-health-summary-regression, admin-ai-artifacts-design, admin-ai-presets-design, admin-ai-eval-cases-design, admin-ai-read-states-design, team-recommendation-share-card" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Production build: account-recovery-read-design, admin-ai-health-summary-regression, admin-ai-artifacts-design, admin-ai-presets-design, admin-ai-eval-cases-design, admin-ai-read-states-design, team-recommendation-share-card, mate-host-trust-summary-card, leaderboard-rival-promotion-card, leaderboard-weekly-recap-card, diary, profile, mypage-badges-design, mypage-blocked-users-design, mypage-password-design, profile-role-dialog-design, profile-legacy-alias-design, profile-legacy-alias-recheck-local, prediction, prediction-range-recovery, prediction-ranking-deferred, leaderboard-guest-large-text-visual, ranking-share-large-text-visual" >> "${GITHUB_STEP_SUMMARY}"
       artifact_name: frontend-recovered-e2e-artifacts
       artifact_paths: |
         cypress/screenshots/**
 
   recovered-admin-e2e:
-    # Admin dialog, focus and layout specs (docs/design-integrity-escape-analysis.md §14, §17), against a production build.
+    # Admin dialog, focus and layout specs (docs/design-integrity-escape-analysis.md §14, §17, §32), against a production build.
     needs: detect-changes
     uses: ./.github/workflows/_frontend-node-suite.yml
     permissions:
@@ -396,10 +402,10 @@ jobs:
         VITE_KAKAO_MAP_KEY=ciKakaoMapKey
       run_script: |
         VITE_SITE_URL=http://127.0.0.1:4176 CYPRESS_APP_SERVER=preview \
-          scripts/ci-cypress-included.sh 4176 cypress/e2e/admin-report-focus-design.cy.ts,cypress/e2e/admin-report-reverse-focus-design.cy.ts,cypress/e2e/admin-report-nested-confirm-design.cy.ts,cypress/e2e/admin-seat-view-focus-design.cy.ts,cypress/e2e/admin-community-delete-dialog-design.cy.ts,cypress/e2e/admin-user-delete-dialog-design.cy.ts,cypress/e2e/admin-stats-unknown-design.cy.ts,cypress/e2e/admin-shell-copy-design.cy.ts,cypress/e2e/admin-client-errors-states-design.cy.ts,cypress/e2e/admin-community-states-design.cy.ts,cypress/e2e/admin-dark-only-theme.cy.ts,cypress/e2e/admin-menu-keyboard-design.cy.ts,cypress/e2e/admin-offseason-read-states-design.cy.ts,cypress/e2e/admin-role-dialog-design.cy.ts,cypress/e2e/admin-users-states-design.cy.ts
+          scripts/ci-cypress-included.sh 4176 cypress/e2e/admin-report-focus-design.cy.ts,cypress/e2e/admin-report-reverse-focus-design.cy.ts,cypress/e2e/admin-report-nested-confirm-design.cy.ts,cypress/e2e/admin-seat-view-focus-design.cy.ts,cypress/e2e/admin-community-delete-dialog-design.cy.ts,cypress/e2e/admin-user-delete-dialog-design.cy.ts,cypress/e2e/admin-stats-unknown-design.cy.ts,cypress/e2e/admin-shell-copy-design.cy.ts,cypress/e2e/admin-client-errors-states-design.cy.ts,cypress/e2e/admin-community-states-design.cy.ts,cypress/e2e/admin-dark-only-theme.cy.ts,cypress/e2e/admin-menu-keyboard-design.cy.ts,cypress/e2e/admin-offseason-read-states-design.cy.ts,cypress/e2e/admin-role-dialog-design.cy.ts,cypress/e2e/admin-users-states-design.cy.ts,cypress/e2e/admin.cy.ts,cypress/e2e/admin-reports-states-design.cy.ts,cypress/e2e/admin-seat-views-states-design.cy.ts,cypress/e2e/admin-stadiums-states-design.cy.ts
       summary_script: |
         echo "### Recovered Admin E2E" >> "${GITHUB_STEP_SUMMARY}"
-        echo "- Production build: admin-report-focus-design, admin-report-reverse-focus-design, admin-report-nested-confirm-design, admin-seat-view-focus-design, admin-community-delete-dialog-design, admin-user-delete-dialog-design, admin-stats-unknown-design, admin-shell-copy-design, admin-client-errors-states-design, admin-community-states-design, admin-dark-only-theme, admin-menu-keyboard-design, admin-offseason-read-states-design, admin-role-dialog-design, admin-users-states-design" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Production build: admin-report-focus-design, admin-report-reverse-focus-design, admin-report-nested-confirm-design, admin-seat-view-focus-design, admin-community-delete-dialog-design, admin-user-delete-dialog-design, admin-stats-unknown-design, admin-shell-copy-design, admin-client-errors-states-design, admin-community-states-design, admin-dark-only-theme, admin-menu-keyboard-design, admin-offseason-read-states-design, admin-role-dialog-design, admin-users-states-design, admin, admin-reports-states-design, admin-seat-views-states-design, admin-stadiums-states-design" >> "${GITHUB_STEP_SUMMARY}"
       artifact_name: frontend-recovered-admin-e2e-artifacts
       artifact_paths: |
         cypress/screenshots/**
@@ -432,7 +438,7 @@ jobs:
         cypress/screenshots/**
 
   recovered-flow-e2e:
-    # Specs that already passed but no job ran (docs/design-integrity-escape-analysis.md §29, §30): against a production build,
+    # Specs that already passed but no job ran (docs/design-integrity-escape-analysis.md §29, §30, §35): against a production build,
     # then the specs that import source modules, against the dev server.
     needs: detect-changes
     uses: ./.github/workflows/_frontend-node-suite.yml
@@ -448,11 +454,11 @@ jobs:
         VITE_KAKAO_MAP_KEY=ciKakaoMapKey
       run_script: |
         VITE_SITE_URL=http://127.0.0.1:4178 CYPRESS_APP_SERVER=preview \
-          scripts/ci-cypress-included.sh 4178 cypress/e2e/block.cy.ts,cypress/e2e/bookmarks-image-focus-design.cy.ts,cypress/e2e/chatbot-saved-lists-design.cy.ts,cypress/e2e/cheer-card-mobile-boundaries.cy.ts,cypress/e2e/cheer-defect-fix-regression.cy.ts,cypress/e2e/cheer-detail-states-design.cy.ts,cypress/e2e/cheer-linked-posts.cy.ts,cypress/e2e/cheer-write-states-design.cy.ts,cypress/e2e/dm-conversation-request-states-design.cy.ts,cypress/e2e/dm.cy.ts,cypress/e2e/follow.cy.ts,cypress/e2e/inbox-lifecycle-design.cy.ts,cypress/e2e/login-state-responsive-visual.cy.ts,cypress/e2e/mate-manage-responsive-visual.cy.ts,cypress/e2e/mypage-account-read-design.cy.ts,cypress/e2e/mypage-keyboard-focus-visibility.cy.ts,cypress/e2e/oauth-callback-states-design.cy.ts,cypress/e2e/offseason.cy.ts,cypress/e2e/prediction-lazy-load.cy.ts,cypress/e2e/prediction-mobile-smoke.cy.ts,cypress/e2e/prediction-preview-card.cy.ts,cypress/e2e/prediction-retry-stability.cy.ts,cypress/e2e/qa-cheer-write-responsive.cy.ts,cypress/e2e/qa-offseason-responsive.cy.ts,cypress/e2e/stadium-gallery-query-responsive.cy.ts,cypress/e2e/stadium-seatmap-suwon.cy.ts,cypress/e2e/theme-migration.cy.ts
+          scripts/ci-cypress-included.sh 4178 cypress/e2e/block.cy.ts,cypress/e2e/bookmarks-image-focus-design.cy.ts,cypress/e2e/chatbot-saved-lists-design.cy.ts,cypress/e2e/cheer-card-mobile-boundaries.cy.ts,cypress/e2e/cheer-defect-fix-regression.cy.ts,cypress/e2e/cheer-detail-states-design.cy.ts,cypress/e2e/cheer-linked-posts.cy.ts,cypress/e2e/cheer-write-states-design.cy.ts,cypress/e2e/dm-conversation-request-states-design.cy.ts,cypress/e2e/dm.cy.ts,cypress/e2e/follow.cy.ts,cypress/e2e/inbox-lifecycle-design.cy.ts,cypress/e2e/login-state-responsive-visual.cy.ts,cypress/e2e/mate-apply-access-design.cy.ts,cypress/e2e/mate-apply-responsive-visual.cy.ts,cypress/e2e/mate-chat-responsive-visual.cy.ts,cypress/e2e/mate-compact-logo-responsive.cy.ts,cypress/e2e/mate-list-state-visual.cy.ts,cypress/e2e/mate-manage-responsive-visual.cy.ts,cypress/e2e/mate-seat-gallery-responsive.cy.ts,cypress/e2e/mypage-account-read-design.cy.ts,cypress/e2e/mypage-keyboard-focus-visibility.cy.ts,cypress/e2e/oauth-callback-states-design.cy.ts,cypress/e2e/offseason.cy.ts,cypress/e2e/prediction-lazy-load.cy.ts,cypress/e2e/prediction-mobile-smoke.cy.ts,cypress/e2e/prediction-preview-card.cy.ts,cypress/e2e/prediction-retry-stability.cy.ts,cypress/e2e/qa-cheer-write-responsive.cy.ts,cypress/e2e/qa-offseason-responsive.cy.ts,cypress/e2e/stadium-gallery-query-responsive.cy.ts,cypress/e2e/stadium-seatmap-suwon.cy.ts,cypress/e2e/theme-migration.cy.ts,cypress/e2e/landing-visual.cy.ts,cypress/e2e/landing-preview-responsive-visual.cy.ts,cypress/e2e/legal-heading-semantic-design.cy.ts,cypress/e2e/notice-native-keyboard-design.cy.ts,cypress/e2e/public-navbar-lazy-load.cy.ts,cypress/e2e/signup-helper-copy-regression.cy.ts,cypress/e2e/stadium-seatmap-incheon.cy.ts,cypress/e2e/stadium-seatmap-mobile-menu-layer.cy.ts,cypress/e2e/theme-page-visual.cy.ts
         scripts/ci-cypress-included.sh 5180 cypress/e2e/auth-route-visual-capture.cy.ts,cypress/e2e/chaos-timeout-and-network.cy.ts,cypress/e2e/home-scheduled-tab.cy.ts,cypress/e2e/mypage.cy.ts,cypress/e2e/oauth-mypage-loaded-visual.cy.ts,cypress/e2e/prediction-ranking-reorder-ux.cy.ts,cypress/e2e/prediction-ranking-session-isolation.cy.ts,cypress/e2e/root-auth-aware-design.cy.ts,cypress/e2e/signup-password-reachability-design.cy.ts
       summary_script: |
         echo "### Recovered Flow E2E" >> "${GITHUB_STEP_SUMMARY}"
-        echo "- Production build: block, bookmarks-image-focus-design, chatbot-saved-lists-design, cheer-card-mobile-boundaries, cheer-defect-fix-regression, cheer-detail-states-design, cheer-linked-posts, cheer-write-states-design, dm, dm-conversation-request-states-design, follow, inbox-lifecycle-design, login-state-responsive-visual, mate-manage-responsive-visual, mypage-account-read-design, mypage-keyboard-focus-visibility, oauth-callback-states-design, offseason, prediction-lazy-load, prediction-mobile-smoke, prediction-preview-card, prediction-retry-stability, qa-cheer-write-responsive, qa-offseason-responsive, stadium-gallery-query-responsive, stadium-seatmap-suwon, theme-migration" >> "${GITHUB_STEP_SUMMARY}"
+        echo "- Production build: block, bookmarks-image-focus-design, chatbot-saved-lists-design, cheer-card-mobile-boundaries, cheer-defect-fix-regression, cheer-detail-states-design, cheer-linked-posts, cheer-write-states-design, dm, dm-conversation-request-states-design, follow, inbox-lifecycle-design, login-state-responsive-visual, mate-apply-access-design, mate-apply-responsive-visual, mate-chat-responsive-visual, mate-compact-logo-responsive, mate-list-state-visual, mate-manage-responsive-visual, mate-seat-gallery-responsive, mypage-account-read-design, mypage-keyboard-focus-visibility, oauth-callback-states-design, offseason, prediction-lazy-load, prediction-mobile-smoke, prediction-preview-card, prediction-retry-stability, qa-cheer-write-responsive, qa-offseason-responsive, stadium-gallery-query-responsive, stadium-seatmap-suwon, theme-migration, landing-visual, landing-preview-responsive-visual, legal-heading-semantic-design, notice-native-keyboard-design, public-navbar-lazy-load, signup-helper-copy-regression, stadium-seatmap-incheon, stadium-seatmap-mobile-menu-layer, theme-page-visual" >> "${GITHUB_STEP_SUMMARY}"
         echo "- Dev server (the specs import source modules): auth-route-visual-capture, chaos-timeout-and-network, home-scheduled-tab, mypage, oauth-mypage-loaded-visual, prediction-ranking-reorder-ux, prediction-ranking-session-isolation, root-auth-aware-design, signup-password-reachability-design" >> "${GITHUB_STEP_SUMMARY}"
       artifact_name: frontend-recovered-flow-e2e-artifacts
       artifact_paths: |

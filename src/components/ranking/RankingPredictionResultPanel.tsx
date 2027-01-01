@@ -19,7 +19,7 @@ export default function RankingPredictionResultPanel({ result }: RankingPredicti
 
   return (
     <div
-      className={`${PREDICTION_SURFACE_CARD_CLASS} animate-fade-in-up rounded-2xl p-4 motion-reduce:animate-none md:col-span-2 lg:col-span-3`}
+      className={`${PREDICTION_SURFACE_CARD_CLASS} animate-fade-in-up rounded-2xl p-[16px] motion-reduce:animate-none md:col-span-2 lg:col-span-3`}
       data-testid="ranking-result-panel"
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -47,7 +47,7 @@ export default function RankingPredictionResultPanel({ result }: RankingPredicti
             <div
               key={detail.teamId}
               data-testid={`ranking-result-row-${detail.teamId}`}
-              className={`min-w-0 overflow-hidden flex items-center gap-2.5 rounded-xl border p-2.5 ${
+              className={`min-w-0 overflow-hidden flex flex-wrap items-center gap-[10px] rounded-xl border p-[10px] ${
                 isExactMatch
                   ? 'border-primary/50 bg-white dark:border-primary-light/50 dark:bg-card'
                   : 'border-slate-200 bg-white dark:border-border dark:bg-card'
@@ -56,36 +56,39 @@ export default function RankingPredictionResultPanel({ result }: RankingPredicti
               <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-slate-100 text-body font-black text-slate-600 dark:bg-secondary/40 dark:text-white">
                 {predictedRank}
               </div>
-              <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-slate-100 bg-slate-50 dark:border-border dark:bg-secondary/40">
+              <div className="flex size-[32px] flex-shrink-0 items-center justify-center rounded-full border border-slate-100 bg-slate-50 dark:border-border dark:bg-secondary/40">
                 <TeamLogo teamId={detail.teamId} size={24} />
               </div>
-              <span className="block min-w-0 flex-1 truncate font-bold text-slate-900 dark:text-white">
-                {detail.teamName}
-              </span>
-              {isExactMatch ? (
-                <RankingCheckIcon
-                  className="h-5 w-5 flex-shrink-0 text-primary dark:text-primary-light"
-                  aria-label="정확히 적중"
-                />
-              ) : (
-                <div className="flex flex-shrink-0 items-center gap-1.5">
-                  {rankDiffBadge && (
-                    <span
-                      data-testid={`ranking-result-diff-${detail.teamId}`}
-                      className={`rounded-full px-1.5 py-0.5 text-11 font-bold tabular-nums ${
-                        (rankDiff ?? 0) > 0
-                          ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
-                          : 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'
-                      }`}
-                    >
-                      {rankDiffBadge}
+              {/* The name gets its own line when the result does not fit beside it. */}
+              <div className="flex min-w-[min(100%,7rem)] flex-1 flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="block max-w-full flex-auto break-keep font-bold text-slate-900 [overflow-wrap:anywhere] dark:text-white">
+                  {detail.teamName}
+                </span>
+                {isExactMatch ? (
+                  <RankingCheckIcon
+                    className="h-5 w-5 flex-shrink-0 text-primary dark:text-primary-light"
+                    aria-label="정확히 적중"
+                  />
+                ) : (
+                  <div className="flex max-w-full flex-wrap items-center gap-1.5">
+                    {rankDiffBadge && (
+                      <span
+                        data-testid={`ranking-result-diff-${detail.teamId}`}
+                        className={`rounded-full px-1.5 py-0.5 text-11 font-bold tabular-nums ${
+                          (rankDiff ?? 0) > 0
+                            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300'
+                            : 'bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300'
+                        }`}
+                      >
+                        {rankDiffBadge}
+                      </span>
+                    )}
+                    <span className="text-body font-semibold text-slate-600 dark:text-white/70">
+                      실제 {detail.currentRank ?? '-'}위
                     </span>
-                  )}
-                  <span className="text-body font-semibold text-slate-400 dark:text-white/60">
-                    실제 {detail.currentRank ?? '-'}위
-                  </span>
-                </div>
-              )}
+                  </div>
+                )}
+              </div>
             </div>
           );
         })}
