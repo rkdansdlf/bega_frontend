@@ -72,6 +72,8 @@ const statistics = {
   earnedBadges: [],
   scopedStatistics: { all: scoped(7), home: scoped(7), away: scoped(0) },
 };
+// An older server sends no mood counts; the app then counts them from the entries.
+const withoutMoods = (key: string, value: unknown) => (key === 'emojiCounts' ? undefined : value);
 const summary = '전체 직관 기록 7회 · 7승 0무 0패 · 승률 100%';
 const summaryFromEntries = '전체 직관 기록 2회 · 1승 0무 1패 · 승률 50%';
 
@@ -162,6 +164,27 @@ describe('MyPage statistics read states', () => {
       cy.get(statsError).contains('button', '불러오는 중...').should('exist');
       cy.get(statsError).should('not.exist');
       cy.get(`${statsSection} .mypage-season-stat-card`).should('have.length.at.least', 1);
+    });
+
+    it(`the statistics view does not guess the year or moods when only the list fails (${id})`, () => {
+      failing.entries = true;
+      cy.intercept({ method: 'GET', pathname: '/api/diary/statistics' }, {
+        body: JSON.parse(JSON.stringify(statistics, withoutMoods)),
+      });
+      open(cell, '/mypage?view=stats');
+      cy.contains(statsError, '기분 기록을 불러오지 못했어요', { timeout: 20000 }).should('exist');
+      cy.get(`${statsSection} .mypage-season-head p`).should('have.text', '시즌 직관 데이터 분석');
+      cy.get(`${statsSection} [data-testid="mypage-monthly-visit-bars"]`)
+        .should('have.attr', 'aria-label').and('match', /^시즌 월별 직관 횟수/);
+      cy.contains('기분 분석 데이터가 아직 없습니다').should('not.exist');
+      checkLayout(`statistics-view-list-failure-${id}`, cell);
+
+      cy.then(() => { failing.entries = false; });
+      cy.get(statsError).contains('button', '다시 시도').click();
+      cy.get(statsError).contains('button', '불러오는 중...').should('exist');
+      cy.get(statsError).should('not.exist');
+      cy.get(`${statsSection} .mypage-season-head p`).should('have.text', '2026 시즌 직관 데이터 분석');
+      cy.contains(`${statsSection} .mypage-season-list-row`, '최고').should('contain.text', '2회');
     });
 
     it(`the season log keeps counting from the records and offers a statistics retry (${id})`, () => {

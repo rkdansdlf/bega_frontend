@@ -52,7 +52,9 @@ export const useDiaryStatistics = (visualQaStateOverride?: DiaryStatisticsVisual
   const {
     data: queryDiaryEntries = [],
     isLoading: isLoadingDiaryEntries,
-    isLoadingError: isDiaryEntriesLoadingError,
+    isFetching: isFetchingDiaryEntries,
+    dataUpdatedAt: diaryEntriesUpdatedAt,
+    errorUpdateCount: diaryEntriesErrorCount,
     refetch: refetchDiaryEntries,
   } = useQuery<DiaryEntry[]>({
     queryKey: PRIVATE_QUERY_KEYS.diaries(viewerScope),
@@ -112,8 +114,9 @@ export const useDiaryStatistics = (visualQaStateOverride?: DiaryStatisticsVisual
      */
     isStatisticsUnavailable: errorUpdateCount > 0 && dataUpdatedAt === 0,
     isLoadingDiaryEntries,
-    /** The first read failed, so `diaryEntries` is empty because it is unknown and not because there are none. */
-    isDiaryEntriesUnavailable: isDiaryEntriesLoadingError,
+    /** Same rule for the list: `diaryEntries` is empty because it is unknown and not because there are none. */
+    isDiaryEntriesUnavailable: diaryEntriesErrorCount > 0 && diaryEntriesUpdatedAt === 0,
+    isFetchingDiaryEntries,
     refetchDiaryEntries,
     isFetchingStatistics: isFetching,
     refetchStatistics: refetch,
