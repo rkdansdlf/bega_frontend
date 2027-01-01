@@ -55,6 +55,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # MyPageConnectionContract 단위 테스트가 백엔드 소스를 읽는다.
+      - name: Checkout backend sources
+        uses: actions/checkout@v4
+        with:
+          repository: rkdansdlf/bega_backend
+          ref: main
+          path: backend
+
       # 알림이 실제로 동작하는지 확인하는 훈련. 검증이 여기서 실패하므로 deploy 잡은 실행될 수 없다.
       - name: Alert drill (intentional failure)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.alert_drill == true }}
@@ -72,7 +80,15 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # *.mobile.test.tsx 등은 실제 Chromium 을 띄운다.
+      - name: Install Playwright runtime
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
       - name: Run TypeScript typecheck and unit tests
+        env:
+          BEGA_BACKEND_ROOT: backend
         run: |
           npm run typecheck
           npm run test:unit
