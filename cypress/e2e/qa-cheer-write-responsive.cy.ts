@@ -158,6 +158,52 @@ describe('Cheer write route responsive visual QA', () => {
         });
     }
 
+    for (const viewport of viewports) {
+        it(`keeps the draft after a failed post at ${viewport.id}`, () => {
+            cy.viewport(viewport.width, viewport.height);
+            stubApiBoundary(true);
+            // 응원팀이 있어야 게시할 수 있다.
+            const fan = { ...syntheticProfile, favoriteTeam: 'LG' };
+            cy.intercept('GET', '**/auth/mypage*', { statusCode: 200, body: { success: true, data: fan } });
+            cy.intercept('POST', '**/api/cheer/posts', {
+                statusCode: 503,
+                body: { success: false, message: 'SYNTHETIC_BLOCKED' },
+            }).as('createPost');
+            cy.visit('/cheer/write', {
+                onBeforeLoad(win) {
+                    win.localStorage.clear();
+                    win.sessionStorage.clear();
+                    seedCypressAuthState(win, fan, DEFAULT_CYPRESS_AUTH_TOKEN, { theme: 'light' });
+                },
+            });
+
+            cy.get('[data-testid="cheer-write-emoji"]', { timeout: 20000 }).click();
+            cy.get('[data-testid="lazy-emoji-picker-emoji-0"]').click();
+            cy.get('[data-testid="cheer-write-content"]').should('have.value', '⚾');
+            cy.get('[data-testid="cheer-write-submit"]').click();
+            cy.wait('@createPost');
+            cy.contains('[role="status"]', '서비스 연결이 불안정합니다.').should('be.visible');
+            cy.get('[data-testid="cheer-write-content"]').should('have.value', '⚾');
+        });
+
+        it(`keeps the draft and explains a missing favorite team at ${viewport.id}`, () => {
+            cy.viewport(viewport.width, viewport.height);
+            stubApiBoundary(true);
+            cy.visit('/cheer/write', {
+                onBeforeLoad(win) {
+                    win.localStorage.clear();
+                    win.sessionStorage.clear();
+                    seedCypressAuthState(win, syntheticProfile, DEFAULT_CYPRESS_AUTH_TOKEN, { theme: 'light' });
+                },
+            });
+
+            cy.get('[data-testid="cheer-write-content"]', { timeout: 20000 }).type('응원합니다');
+            cy.get('[data-testid="cheer-write-submit"]').click();
+            cy.contains('마이페이지에서 응원팀을 설정해주세요!').should('be.visible');
+            cy.get('[data-testid="cheer-write-content"]').should('have.value', '응원합니다');
+        });
+    }
+
     const [viewport] = viewports;
     it(`redirects a guest from the write route to login at ${viewport.id}`, () => {
         cy.viewport(viewport.width, viewport.height);
