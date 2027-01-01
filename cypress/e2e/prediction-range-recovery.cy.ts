@@ -222,7 +222,7 @@ describe('Prediction Range Recovery', () => {
                     && !url.includes('/api/matches/bounds')
                     // 스케줄 목록 행의 라이브 점수 배지는 선택된(찾지 못한) 경기와
                     // 무관하게 목록에 보이는 모든 경기에 대해 항상 폴링된다
-                    // (usePredictionSchedule.ts의 fetchGameLiveSummaries 배치 조회).
+                    // (usePredictionLiveSummaryPolling.ts의 fetchGameLiveSummaries 배치 조회).
                     && !url.includes('/api/matches/live');
             });
             expect(detailCalls).to.have.length(0);
