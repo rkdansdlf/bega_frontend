@@ -370,7 +370,7 @@ export default function Layout(props: LayoutProps) {
   );
 
   return isAdminRoute ? (
-    <div className="dark min-h-screen bg-background text-foreground" data-admin-route-theme="dark" data-testid="admin-route-theme">
+    <div className="dark min-h-screen bg-slate-950 text-slate-100" data-admin-route-theme="dark" data-testid="admin-route-theme">
       {layoutContent}
     </div>
   ) : layoutContent;
