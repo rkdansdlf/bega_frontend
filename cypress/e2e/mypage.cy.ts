@@ -1,6 +1,9 @@
 /// <reference types="cypress" />
 
 describe('My Page (User Profile)', () => {
+    // Without records the season log is titled with the current year.
+    const emptySeasonHeading = `${new Date().getFullYear()} 시즌 로그`;
+
     const uploadedProfileImage =
         'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO2X5ZkAAAAASUVORK5CYII=';
     const existingProfileImage = '/mock/existing-avatar.svg';
@@ -301,6 +304,7 @@ describe('My Page (User Profile)', () => {
             statusCode: 200,
             body: defaultDiaryStatistics,
         }).as('getDiaryStatisticsDefault');
+        cy.intercept('GET', '**/api/diary/entries*', { statusCode: 200, body: [] }).as('getDiaryEntriesDefault');
 
         visitMyPage();
         // Note: getMeInitial alias may not fire when commands.ts mockAPI registers
@@ -1071,8 +1075,6 @@ describe('My Page (User Profile)', () => {
         });
 
         it('keeps the season composer avatar compact when a profile image exists', () => {
-            // 기록이 없으면 제목은 올해를 쓴다. 해가 바뀌어도 같은 제목이 나오도록 날짜를 고정한다.
-            cy.clock(Date.UTC(2026, 6, 15, 3), ['Date']);
             cy.viewport(1280, 900);
             mockExistingProfileImage();
 
@@ -1095,7 +1097,7 @@ describe('My Page (User Profile)', () => {
 
             visitMyPage(createAuthState({ profileImageUrl: existingProfileImage }));
             cy.wait('@getMeWithComposerImage');
-            cy.contains('2026 시즌 로그', { timeout: 20000 }).should('be.visible');
+            cy.contains(emptySeasonHeading, { timeout: 20000 }).should('be.visible');
             cy.get('.mypage-season-composer [data-testid="profile-avatar-image"]', { timeout: 20000 })
                 .should(($image) => {
                     const rect = $image[0].getBoundingClientRect();
@@ -1252,8 +1254,6 @@ describe('My Page (User Profile)', () => {
         });
 
         it('keeps core mypage views within the reference breakpoints', () => {
-            // 기록이 없으면 제목은 올해를 쓴다. 해가 바뀌어도 같은 제목이 나오도록 날짜를 고정한다.
-            cy.clock(Date.UTC(2026, 6, 15, 3), ['Date']);
             const viewports = [
                 { name: 'desktop', width: 1440, height: 900 },
                 { name: 'tablet', width: 768, height: 1024 },
@@ -1263,7 +1263,7 @@ describe('My Page (User Profile)', () => {
             viewports.forEach(({ name, width, height }) => {
                 cy.viewport(width, height);
                 visitMyPage();
-                cy.contains('2026 시즌 로그', { timeout: 20000 }).should('be.visible');
+                cy.contains(emptySeasonHeading, { timeout: 20000 }).should('be.visible');
                 expectNoPageHorizontalOverflow();
                 expectNoStatisticsToast();
                 cy.screenshot(`mypage-reference/${name}-season-log`, { capture: 'viewport' });

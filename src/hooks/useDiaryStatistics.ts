@@ -49,7 +49,12 @@ export interface DiaryStatisticsVisualQaStateOverride {
 export const useDiaryStatistics = (visualQaStateOverride?: DiaryStatisticsVisualQaStateOverride) => {
   const viewerScope = useViewerQueryScope();
 
-  const { data: queryDiaryEntries = [] } = useQuery<DiaryEntry[]>({
+  const {
+    data: queryDiaryEntries = [],
+    isLoading: isLoadingDiaryEntries,
+    isLoadingError: isDiaryEntriesLoadingError,
+    refetch: refetchDiaryEntries,
+  } = useQuery<DiaryEntry[]>({
     queryKey: PRIVATE_QUERY_KEYS.diaries(viewerScope),
     queryFn: () => fetchDiaries(),
     enabled: visualQaStateOverride === undefined,
@@ -102,6 +107,10 @@ export const useDiaryStatistics = (visualQaStateOverride?: DiaryStatisticsVisual
     diaryEntries,
     /** The first read failed, so `statistics` holds placeholder zeros and not the viewer's record. */
     isStatisticsUnavailable: isLoadingError,
+    isLoadingDiaryEntries,
+    /** The first read failed, so `diaryEntries` is empty because it is unknown and not because there are none. */
+    isDiaryEntriesUnavailable: isDiaryEntriesLoadingError,
+    refetchDiaryEntries,
     isFetchingStatistics: isFetching,
     refetchStatistics: refetch,
   };
