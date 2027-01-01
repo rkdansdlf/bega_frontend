@@ -75,7 +75,7 @@ export default function TeamRecommendationTest({
       ariaLabel="응원구단 추천 테스트"
       hideHeader={true}
       hideCloseButton={true}
-      className="max-w-5xl border-gray-200 dark:border-border"
+      className="max-w-5xl border-border"
       bodyClassName="relative max-h-[80vh] overflow-hidden p-4 sm:p-6"
     >
         <h2 className="sr-only">응원구단 추천 테스트</h2>
@@ -101,8 +101,8 @@ export default function TeamRecommendationTest({
                   <img src={baseballLogo} alt="Baseball" className="w-full h-full" />
                 </div>
                 <div className="flex-1">
-                  <h3 className="text-primary">나와 딱 맞는 팀 찾기</h3>
-                  <p className="text-body text-gray-600 dark:text-white mt-1">
+                  <h3 className="text-primary dark:text-primary-light">나와 딱 맞는 팀 찾기</h3>
+                  <p className="text-body text-muted-foreground mt-1">
                     {currentQuestion + 1}번째 질문 / 총 {totalQuestions}문항
                   </p>
                 </div>
@@ -127,13 +127,13 @@ export default function TeamRecommendationTest({
               >
                   {/* Question Card */}
                   <div
-                    className="mb-3 p-4 rounded-xl bg-gradient-to-br from-green-50 to-emerald-50 dark:from-primary/15 dark:to-emerald-900/20 border-2 border-primary flex-shrink-0"
+                    className="mb-3 p-4 rounded-xl bg-muted border border-border flex-shrink-0"
                   >
-                    <h4 className="mb-1 text-primary">
+                    <h4 className="mb-1 text-primary dark:text-primary-light">
                       {currentQuestionData.question}
                     </h4>
                     {currentQuestionData.description && (
-                      <p className="text-body text-gray-600 dark:text-white">
+                      <p className="text-body text-muted-foreground">
                         {currentQuestionData.description}
                       </p>
                     )}
@@ -149,11 +149,11 @@ export default function TeamRecommendationTest({
                           onClick={() => handleAnswer(answer, index)}
                           data-testid={`team-test-answer-${index}`}
                           className={`
-                            min-h-11 p-3 rounded-lg border-2 text-left transition-all duration-150 hover:-translate-y-px focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50
+                            min-h-11 p-3 rounded-lg border text-left transition-colors duration-150 hover:border-primary/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50
                             ${
                               selectedAnswer === index
-                                ? 'bg-green-50 dark:bg-primary/20 shadow-lg border-primary'
-                                : 'border-gray-200 dark:border-border bg-white dark:bg-card/60 hover:bg-green-50/50 dark:hover:bg-primary/15 hover:shadow-md'
+                                ? 'bg-primary/10 dark:bg-primary/20 border-primary'
+                                : 'border-border bg-card hover:bg-green-50/50 dark:hover:bg-primary/15'
                             }
                           `}
                         >
@@ -164,15 +164,15 @@ export default function TeamRecommendationTest({
                                 w-8 h-8 rounded-full flex items-center justify-center text-body transition-all flex-shrink-0
                                 ${
                                   selectedAnswer === index
-                                    ? 'text-white shadow-lg bg-primary'
-                                    : 'bg-gray-100 dark:bg-secondary text-gray-600 dark:text-white'
+                                    ? 'text-primary-foreground bg-primary'
+                                    : 'bg-gray-100 dark:bg-secondary text-muted-foreground'
                                 }
                               `}
                             >
                               {String.fromCharCode(65 + index)}
                             </div>
 
-                            <span className="flex-1 text-body text-gray-900 dark:text-white">
+                            <span className="flex-1 text-body text-foreground">
                               {answer.label}
                             </span>
 
@@ -190,7 +190,7 @@ export default function TeamRecommendationTest({
             </div>
 
             {/* Navigation - Fixed at bottom */}
-            <div className="flex items-center justify-between pt-3 border-t border-gray-200 dark:border-border flex-shrink-0">
+            <div className="flex items-center justify-between pt-3 border-t border-border flex-shrink-0">
               <Button
                 variant="outline"
                 onClick={handlePrevious}
@@ -203,7 +203,7 @@ export default function TeamRecommendationTest({
               <Button
                 variant="ghost"
                 onClick={onClose}
-                className="text-gray-500 dark:text-white rounded-full px-4 py-2 dark:hover:bg-input/50"
+                className="text-muted-foreground rounded-full px-4 py-2 dark:hover:bg-input/50"
               >
                 나중에 할게요
               </Button>
@@ -223,13 +223,13 @@ export default function TeamRecommendationTest({
               {/* Result Text */}
               <div className="mb-3">
                 <div
-                  className="inline-block mb-2 px-4 py-1 rounded-full bg-gradient-to-r from-green-100 to-emerald-100 dark:from-primary/25 dark:to-emerald-900/30 border-2 border-primary"
+                  className="inline-block mb-2 px-4 py-1 rounded-full bg-primary/10 dark:bg-primary/20 border-2 border-primary"
                 >
-                  <span className="text-body text-primary">
+                  <span className="text-body text-primary dark:text-primary-light">
                     테스트 완료!
                   </span>
                 </div>
-                <h3 className="mb-3 text-primary">
+                <h3 className="mb-3 text-primary dark:text-primary-light">
                   추천하는 팀은
                 </h3>
               </div>
@@ -237,30 +237,30 @@ export default function TeamRecommendationTest({
               {/* Team Logo and Name */}
               <div className="mb-4">
                 <div
-                  className="flex justify-center mb-3 p-4 bg-white dark:bg-secondary/60 rounded-3xl shadow-xl border-4 border-primary inline-block"
+                  className="inline-flex justify-center mb-3 p-4 bg-card rounded-xl border-2 border-primary"
                 >
                   <div className="w-20 h-20">
                     <TeamLogo team={recommendedTeam} size="lg" />
                   </div>
                 </div>
 
-                <h2 className="mb-2 text-primary">
+                <h2 className="mb-2 text-primary dark:text-primary-light">
                   {recommendedTeamLabel}
                 </h2>
               </div>
 
               {/* Team Description */}
               <div
-                className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-primary/15 dark:to-emerald-900/20 rounded-xl p-4 mb-4 text-left border-2 border-primary"
+                className="bg-muted rounded-xl p-4 mb-4 text-left border border-border"
               >
-                <p className="text-body text-gray-700 dark:text-white leading-relaxed">
+                <p className="text-body text-foreground leading-relaxed">
                   {getTeamDescription(recommendedTeam)}
                 </p>
               </div>
 
               {/* Scores Summary */}
               <div className="mb-4">
-                <p className="text-body text-gray-600 dark:text-white mb-2">팀별 점수</p>
+                <p className="text-body text-muted-foreground mb-2">팀별 점수</p>
                 <div className="grid max-h-40 grid-cols-1 gap-2 overflow-y-auto px-1 sm:grid-cols-2">
                   {sortedTeamScores.map(([team, score]) => {
                     const teamLabel = getTeamDisplayName(team);
@@ -272,8 +272,8 @@ export default function TeamRecommendationTest({
                           flex items-center justify-between p-2.5 rounded-lg transition-all border-2
                           ${
                             team === recommendedTeam
-                              ? 'bg-gradient-to-r from-green-100 to-emerald-100 dark:from-primary/25 dark:to-emerald-900/30 shadow-lg border-primary'
-                              : 'bg-white dark:bg-card/60 border-gray-200 dark:border-border'
+                              ? 'bg-primary/10 dark:bg-primary/20 border-primary'
+                              : 'bg-card border-border'
                           }
                         `}
                       >
@@ -281,13 +281,13 @@ export default function TeamRecommendationTest({
                           <div className="w-7 h-7 flex-shrink-0">
                             <TeamLogo team={team} size="sm" />
                           </div>
-                          <span className="text-body text-gray-900 dark:text-white">{teamLabel}</span>
+                          <span className="text-body text-foreground">{teamLabel}</span>
                         </div>
                         <span
                           className={`text-body ${
                             team === recommendedTeam
-                              ? 'text-primary'
-                              : 'text-gray-500 dark:text-white'
+                              ? 'text-primary dark:text-primary-light'
+                              : 'text-muted-foreground'
                           }`}
                         >
                           {score}점
@@ -312,7 +312,7 @@ export default function TeamRecommendationTest({
                 <Button
                   onClick={handleAcceptRecommendation}
                   data-testid="team-test-result-accept"
-                  className="w-full py-4 text-white rounded-full shadow-lg hover:shadow-xl transition-all bg-primary"
+                  className="w-full py-4 text-primary-foreground rounded-full transition-colors bg-primary hover:bg-primary-hover"
                 >
                   {recommendedTeamLabel} 팬으로 시작하기
                 </Button>
@@ -324,7 +324,7 @@ export default function TeamRecommendationTest({
                 >
                   다시 테스트하기
                 </Button>
-                <Button variant="ghost" onClick={onClose} className="text-gray-500 dark:text-white py-2 dark:hover:bg-input/50">
+                <Button variant="ghost" onClick={onClose} className="text-muted-foreground py-2 dark:hover:bg-input/50">
                   나중에 선택하기
                 </Button>
               </div>

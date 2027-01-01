@@ -116,7 +116,7 @@ export default function RepostModal({
                                     <div className="flex-1 text-left">
                                         <p className={`font-semibold ${isRepostedByMe
                                             ? 'text-emerald-600 dark:text-emerald-400'
-                                            : 'text-gray-900 dark:text-white'
+                                            : 'text-foreground'
                                             }`}>
                                             {isRepostedByMe ? '리포스트 취소' : '리포스트'}
                                         </p>
@@ -140,7 +140,7 @@ export default function RepostModal({
                                         <QuoteIcon className="w-5 h-5 text-gray-600 dark:text-white" />
                                     </div>
                                     <div className="flex-1 text-left">
-                                        <p className="font-semibold text-gray-900 dark:text-white">
+                                        <p className="font-semibold text-foreground">
                                             인용하기
                                         </p>
                                         <p className="text-body font-semibold text-gray-500 dark:text-white">

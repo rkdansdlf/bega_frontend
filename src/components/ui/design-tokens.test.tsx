@@ -8,10 +8,44 @@ import tailwindcss from 'tailwindcss';
 import type { Config } from 'tailwindcss';
 
 import config from '../../../tailwind.config.js';
+import { Card } from './card';
 import { Input } from './input';
 import { Textarea } from './textarea';
 import { StatusBadge } from './status-badge';
 import { Skeleton } from './skeleton';
+
+test('Card defaults to an outline and offers two borderless surfaces', async () => {
+  const standard = renderToStaticMarkup(createElement(Card));
+  const subtle = renderToStaticMarkup(createElement(Card, { variant: 'subtle' }));
+  const flat = renderToStaticMarkup(createElement(Card, { variant: 'flat' }));
+  assert.match(standard, /data-variant="default"/);
+  assert.match(standard, /bg-card border border-border dark:border-border\/60/);
+  assert.match(subtle, /data-variant="subtle"/);
+  assert.match(subtle, /bg-muted\/70/);
+  assert.match(flat, /data-variant="flat"/);
+  assert.match(flat, /bg-card/);
+  for (const markup of [subtle, flat]) {
+    assert.doesNotMatch(markup, /(?:\s|")border(?:\s|")|\bshadow-/);
+  }
+
+  const generated = await postcss([tailwindcss({ ...(config as Config), content: [{ raw: standard + subtle }] })])
+    .process('@tailwind utilities;', { from: undefined });
+  assert.match(generated.css, /background-color:\s*hsl\(var\(--muted\) \/ 0\.7\)/);
+  assert.match(generated.css, /border-color:\s*hsl\(var\(--border\) \/ 0\.6\)/);
+});
+
+test('Card merges explicit surfaces and border colors with its variant', () => {
+  const markup = renderToStaticMarkup(createElement(Card, { className: 'border-primary/30 bg-muted' }));
+  assert.match(markup, /border border-primary\/30 bg-muted/);
+  assert.doesNotMatch(markup, /bg-card|border-border/);
+
+  const darkMarkup = renderToStaticMarkup(createElement(Card, { className: 'dark:border-primary' }));
+  assert.match(darkMarkup, /border-border dark:border-primary/);
+  assert.doesNotMatch(darkMarkup, /dark:border-border/);
+
+  const flat = renderToStaticMarkup(createElement(Card, { variant: 'flat', className: 'border-2 border-border' }));
+  assert.match(flat, /border-2 border-border/);
+});
 
 test('default skeleton has a visible dark surface on the shared dark card', () => {
   const html = renderToStaticMarkup(createElement(Skeleton));

@@ -83,7 +83,7 @@ export default function LoadingSpinner({
       aria-live="polite"
       className={`relative min-h-screen w-full overflow-x-clip bg-background ${className} flex items-center justify-center px-3 py-12 sm:px-6`}
     >
-      <div className="relative z-10 w-full max-w-sm rounded-3xl border border-border bg-card p-6 text-center shadow-sm sm:p-8">
+      <div className="relative z-10 w-full max-w-sm rounded-xl border border-border bg-card p-6 text-center sm:p-8">
         {/* 상단 장식용 막대 */}
         <div className="mx-auto mb-5 h-2 w-12 rounded-full bg-muted/40" />
 

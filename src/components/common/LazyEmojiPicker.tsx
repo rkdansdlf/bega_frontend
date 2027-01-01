@@ -207,7 +207,7 @@ export default function LazyEmojiPicker({
       aria-label="이모지 선택기"
       data-selected-emoji={lastSelectedEmoji || undefined}
       data-testid="lazy-emoji-picker"
-      className={`flex min-w-0 max-w-full flex-col overflow-hidden rounded-2xl border shadow-lg ${
+      className={`flex min-w-0 max-w-full flex-col overflow-hidden rounded-xl border shadow-floating ${
         isDarkMode
           ? 'border-border bg-card text-slate-100'
           : 'border-slate-200 bg-white text-slate-900'

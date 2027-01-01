@@ -41,7 +41,7 @@ const markerToneClass: Record<StatusBadgeTone, string> = {
   danger: 'text-rose-600 dark:text-rose-400',
   warning: 'text-amber-500 dark:text-amber-400',
   info: 'text-sky-600 dark:text-sky-400',
-  violet: 'text-violet-600 dark:text-violet-400',
+  violet: 'text-primary dark:text-primary-light',
   neutral: 'text-slate-400 dark:text-slate-300',
 };
 
@@ -51,7 +51,7 @@ const markerToneTextClass: Record<StatusBadgeTone, string> = {
   danger: 'text-rose-700 dark:text-rose-300',
   warning: 'text-amber-700 dark:text-amber-300',
   info: 'text-sky-700 dark:text-sky-300',
-  violet: 'text-violet-700 dark:text-violet-300',
+  violet: 'text-primary dark:text-primary-light',
   neutral: 'text-slate-500 dark:text-white',
 };
 
