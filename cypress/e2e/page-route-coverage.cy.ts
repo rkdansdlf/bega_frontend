@@ -239,6 +239,8 @@ describe('page-by-page route coverage', () => {
   });
 
   it('9. renders the not-found fallback and returns home', () => {
+    // Home only steps between games of one year, so on January 1 the previous day is rightly unavailable.
+    cy.clock(new Date('2099-06-01T12:00:00+09:00').getTime(), ['Date']);
     const assertNoUnexpectedApiRequests = installUnexpectedApiRequestGuard();
     cy.intercept({ method: 'GET', pathname: '/api/home/bootstrap' }, (request) => {
       const requestedDate = new URL(request.url).searchParams.get('date') ?? '2099-06-01';
