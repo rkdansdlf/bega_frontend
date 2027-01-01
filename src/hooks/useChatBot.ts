@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { toast } from 'sonner';
 import { useAuthSession } from '../store/authStore';
 import { isViewerQueryScopeCurrent, type ViewerQueryScope } from '../utils/viewerQueryScope';
@@ -372,7 +373,9 @@ export const useChatBot = (initialOpen = false) => {
         historyPayload,
         userMessage: normalizedUserMessage,
       }]);
-      setInputMessage('');
+      // 전송 내용은 입력창 DOM 에서 읽는다. 재진입 잠금이 풀리기 전에 DOM 까지 비워야
+      // 그 사이에 들어온 전송이 남아 있던 문장을 다시 저장하지 않는다.
+      flushSync(() => setInputMessage(''));
     } catch {
       if (!isViewerQueryScopeCurrent(scope)) return;
       toast.error('메시지를 저장하지 못했습니다.');

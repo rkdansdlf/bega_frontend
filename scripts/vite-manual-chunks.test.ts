@@ -561,7 +561,7 @@ test('keeps the app critical path free of font requests and defers Pretendard un
   // The loader lives in a self-hosted file (not an inline <script>) so CSP script-src 'self' allows it (#89).
   assert.match(indexHtmlSource, /<script async src="\/pretendard-loader\.js" referrerpolicy="no-referrer"><\/script>/);
   assert.equal(indexHtmlSource.includes('function loadPretendard()'), false);
-  assert.ok(pretendardLoaderSource.includes("var events = ['scroll', 'pointerdown', 'keydown', 'touchstart'];"));
+  // When it loads (and that it never loads mid-press) is covered by src/utils/pretendardLoader.test.ts.
   assert.ok(pretendardLoaderSource.includes('function loadPretendard()'));
   // The only static stylesheet reference is the <noscript> fallback; nothing blocks first paint.
   assert.equal(/<link[^>]*rel="stylesheet"[^>]*cdn\.jsdelivr\.net/.test(indexHtmlSource.replace(/<noscript>[\s\S]*?<\/noscript>/g, '')), false);

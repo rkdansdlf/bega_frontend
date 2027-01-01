@@ -676,6 +676,42 @@ describe('AI Chatbot', () => {
             cy.get('@sendMessage.all').should('have.length', 1);
         });
 
+        it('does not save the message again when it is resubmitted until the input clears', () => {
+            const message = 'resubmit until cleared should save once';
+
+            openChatbotAndWaitForGreeting();
+            cy.getBySel('chatbot-message-input').should('be.enabled').clear().type(message);
+            // 저장이 끝난 뒤 입력창이 비워지기까지의 틈을 놓치지 않도록, 입력창이 빌 때까지 매 태스크마다 전송한다.
+            cy.getBySel('chatbot-message-input').closest('form').then(($form) => {
+                const form = $form[0] as HTMLFormElement;
+                const input = form.querySelector<HTMLInputElement>('[name="message"]')!;
+                const channel = new MessageChannel();
+                const deadline = Date.now() + 10000;
+
+                return new Cypress.Promise<void>((resolve, reject) => {
+                    const submitUntilCleared = () => {
+                        if (!input.value) {
+                            resolve();
+                            return;
+                        }
+                        if (Date.now() > deadline) {
+                            reject(new Error('입력창이 비워지지 않았습니다.'));
+                            return;
+                        }
+                        form.requestSubmit();
+                        channel.port2.postMessage(null);
+                    };
+                    channel.port1.onmessage = submitUntilCleared;
+                    submitUntilCleared();
+                });
+            });
+
+            cy.wait('@sendMessage', { timeout: 15000 });
+            cy.wait('@saveAssistantChatMessage');
+            cy.get('@saveUserChatMessage.all').should('have.length', 1);
+            cy.get('@sendMessage.all').should('have.length', 1);
+        });
+
         it('shows fast response badges for cached replies', () => {
             const message = 'please send cached response';
 
@@ -1194,46 +1230,53 @@ describe('AI Chatbot', () => {
 
         it('shows queue position while the stream waits and then continues automatically', () => {
             const message = 'queue this chatbot request';
-            const queueEvent = sseEnvelope('chat.queue', {
-                state: 'queued',
-                queue_position: 2,
-                estimated_wait_time: 7,
-                rpm_limit: 18,
-            });
-            const answer = buildSseBody({ delta: '대기 후 정상 응답이 도착했습니다.' });
-            let releaseAnswer = () => {};
+            const encoder = new TextEncoder();
+            let stream: ReadableStreamDefaultController<Uint8Array>;
 
             openChatbotAndWaitForGreeting();
-            // The test holds the answer back itself. A throttled response sometimes arrived all at once on CI,
-            // and the answer then replaced the queue notice before it could be seen.
+
+            // cy.intercept 는 throttleKbps 를 써도 본문을 한꺼번에 전달해 대기 안내가 몇 ms 만에 사라진다.
+            // 대기 이벤트와 답변을 테스트가 직접 나눠 보내 안내가 떠 있는 동안 확인한다.
             cy.window().then((win) => {
-                const nativeFetch = win.fetch.bind(win);
+                const originalFetch = win.fetch.bind(win);
                 cy.stub(win, 'fetch').callsFake((input: RequestInfo | URL, init?: RequestInit) => {
-                    const url = input instanceof win.Request ? input.url : String(input);
-                    if (!url.includes('/ai/chat/stream')) return nativeFetch(input, init);
+                    const url = typeof input === 'string' ? input : 'url' in input ? input.url : input.href;
+                    if (!url.includes('/ai/chat/stream')) {
+                        return originalFetch(input, init);
+                    }
+
                     expect(JSON.parse(String(init?.body)).question).to.equal(message);
-                    const encoder = new win.TextEncoder();
-                    return Promise.resolve(new win.Response(new win.ReadableStream({
+                    const body = new win.ReadableStream<Uint8Array>({
                         start(controller) {
-                            controller.enqueue(encoder.encode(`${queueEvent}\n`));
-                            releaseAnswer = () => {
-                                controller.enqueue(encoder.encode(answer));
-                                controller.close();
-                            };
+                            stream = controller;
+                            controller.enqueue(encoder.encode(`${sseEnvelope('chat.queue', {
+                                state: 'queued',
+                                queue_position: 2,
+                                estimated_wait_time: 7,
+                                rpm_limit: 18,
+                            })}\n`));
                         },
-                    }), { headers: { 'content-type': 'text/event-stream', 'X-AI-Event-Version': '2' } }));
+                    });
+                    return Promise.resolve(new win.Response(body, {
+                        status: 200,
+                        headers: { 'content-type': 'text/event-stream', 'X-AI-Event-Version': '2' },
+                    }));
                 });
             });
+
             typeAndSend(message);
 
             cy.get('[data-testid="chatbot-queue-status"]', { timeout: 10000 })
-                .should('contain.text', '요청이 많아 잠시 대기 중입니다.')
+                .should('be.visible')
+                .and('contain.text', '요청이 많아 잠시 대기 중입니다.')
                 .and('contain.text', '현재 많은 요청이 들어와 순서대로 처리하고 있습니다.')
                 .and('contain.text', '현재 대기 순서: 2번째')
-                .and('contain.text', '예상 대기 시간: 약 7초');
-            cy.contains('대기 후 정상 응답이 도착했습니다.').should('not.exist');
+                .and('contain.text', '예상 대기 시간: 약 7초')
+                .then(() => {
+                    stream.enqueue(encoder.encode(buildSseBody({ delta: '대기 후 정상 응답이 도착했습니다.' })));
+                    stream.close();
+                });
 
-            cy.then(() => releaseAnswer());
             cy.contains('대기 후 정상 응답이 도착했습니다.', { timeout: 20000 }).should('be.visible');
             cy.get('[data-testid="chatbot-queue-status"]').should('not.exist');
         });
