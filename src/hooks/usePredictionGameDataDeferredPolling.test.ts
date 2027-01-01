@@ -8,7 +8,7 @@ const readHookSource = (filename = './usePredictionGameData.ts') => readFileSync
 );
 
 test('usePredictionGameData는 live polling 시작을 post-paint idle work로 지연한다', () => {
-  const source = readHookSource();
+  const source = readHookSource('./usePredictionLivePolling.ts');
 
   assert.match(
     source,
@@ -36,9 +36,9 @@ test('usePredictionGameData는 detail과 vote 상태 priming helper를 노출한
 });
 
 test('usePredictionGameData는 relay 수동 데이터 오류가 score polling suppression으로 전파되지 않게 분리한다', () => {
-  const source = readHookSource();
+  const source = readHookSource('./usePredictionLivePolling.ts');
   const relayStart = source.indexOf('const loadLiveRelaySnapshot = useCallback');
-  const relayEnd = source.indexOf('const reloadCurrentGameDetail = useCallback', relayStart);
+  const relayEnd = source.indexOf('useEffect(() => {', relayStart);
 
   assert.ok(relayStart >= 0);
   assert.ok(relayEnd > relayStart);
@@ -49,7 +49,7 @@ test('usePredictionGameData는 relay 수동 데이터 오류가 score polling su
 });
 
 test('usePredictionGameData는 score 수동 데이터 오류 후에도 live polling을 계속한다', () => {
-  const source = readHookSource();
+  const source = readHookSource('./usePredictionLivePolling.ts');
   const scoreStart = source.indexOf('const loadLiveSnapshot = useCallback');
   const scoreEnd = source.indexOf('const loadLiveRelaySnapshot = useCallback', scoreStart);
 
@@ -67,7 +67,7 @@ test('usePredictionGameData는 score 수동 데이터 오류 후에도 live poll
 test('usePredictionGameData는 첫 상세 커밋 전에 live snapshot을 합친다', () => {
   const source = readHookSource();
   const detailStart = source.indexOf('const loadGameDetail = useCallback');
-  const detailEnd = source.indexOf('const loadLiveSnapshot = useCallback', detailStart);
+  const detailEnd = source.indexOf('const reloadCurrentGameDetail = useCallback', detailStart);
 
   assert.ok(detailStart >= 0);
   assert.ok(detailEnd > detailStart);
