@@ -82,7 +82,7 @@ export async function consumeSseStream(
         result = await readWithTimeout(() => reader.read(), options.timeoutMs);
       } catch (error) {
         // 읽기가 멈춘 본문은 취소해야 네트워크 연결이 남지 않는다.
-        await reader.cancel(error).catch(() => undefined);
+        void reader.cancel(error).catch(() => undefined);
         throw error;
       }
       if (options.signal?.aborted) {
@@ -110,7 +110,7 @@ export async function consumeSseStream(
     }
 
     if (sawDone) {
-      await reader.cancel('SSE completed');
+      void reader.cancel('SSE completed').catch(() => undefined);
     }
   } catch (error) {
     try {
