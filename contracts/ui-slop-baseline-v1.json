@@ -16,7 +16,7 @@
     "off-palette-hue": 103,
     "raw-neutral": 5218,
     "border-plus-shadow": 253,
-    "colored-shadow": 39,
+    "colored-shadow": 30,
     "attention-motion": 2
   },
   "areas": {
@@ -160,7 +160,6 @@
       "mate-chat": 8,
       "mypage": 12,
       "offseason": 1,
-      "other": 9,
       "prediction": 1,
       "ranking": 1,
       "shell": 2,
