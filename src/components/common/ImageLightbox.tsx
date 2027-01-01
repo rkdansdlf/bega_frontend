@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import {
   ImageGridChevronLeftIcon,
@@ -62,7 +63,8 @@ export default function ImageLightbox({
     };
   }, [onClose, onPrev, onNext]);
 
-  return (
+  // 글 카드의 필터·변형 효과가 fixed의 기준이 되면 창이 카드 안에 갇히므로 body에 그린다.
+  return createPortal(
     <div
       ref={dialogRef}
       role="dialog"
@@ -162,6 +164,7 @@ export default function ImageLightbox({
           <ImageGridChevronRightIcon className="h-6 w-6" />
         </button>
       )}
-    </div>
+    </div>,
+    document.body,
   );
 }
