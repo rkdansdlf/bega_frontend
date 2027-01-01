@@ -1194,36 +1194,36 @@ describe('AI Chatbot', () => {
 
         it('shows queue position while the stream waits and then continues automatically', () => {
             const message = 'queue this chatbot request';
-            const queuePadding = Array.from({ length: 1200 }, () => ': queue-wait').join('\n');
-            const body = [
-                ...sseEnvelope('chat.queue', {
-                    state: 'queued',
-                    queue_position: 2,
-                    estimated_wait_time: 7,
-                    rpm_limit: 18,
-                }).split('\n'),
-                queuePadding,
-                '',
-                ...buildSseBody({ delta: '대기 후 정상 응답이 도착했습니다.' }).split('\n'),
-            ].join('\n');
-
-            cy.intercept('POST', '**/ai/chat/stream*', (req) => {
-                if (String(req.body?.question || '') !== message) {
-                    req.continue();
-                    return;
-                }
-
-                req.reply({
-                    statusCode: 200,
-                    headers: {
-                        'content-type': 'text/event-stream', 'X-AI-Event-Version': '2',
-                    },
-                    throttleKbps: 4,
-                    body,
-                });
-            }).as('queuedMessage');
+            const queueEvent = sseEnvelope('chat.queue', {
+                state: 'queued',
+                queue_position: 2,
+                estimated_wait_time: 7,
+                rpm_limit: 18,
+            });
+            const answer = buildSseBody({ delta: '대기 후 정상 응답이 도착했습니다.' });
+            let releaseAnswer = () => {};
 
             openChatbotAndWaitForGreeting();
+            // The test holds the answer back itself. A throttled response sometimes arrived all at once on CI,
+            // and the answer then replaced the queue notice before it could be seen.
+            cy.window().then((win) => {
+                const nativeFetch = win.fetch.bind(win);
+                cy.stub(win, 'fetch').callsFake((input: RequestInfo | URL, init?: RequestInit) => {
+                    const url = input instanceof win.Request ? input.url : String(input);
+                    if (!url.includes('/ai/chat/stream')) return nativeFetch(input, init);
+                    expect(JSON.parse(String(init?.body)).question).to.equal(message);
+                    const encoder = new win.TextEncoder();
+                    return Promise.resolve(new win.Response(new win.ReadableStream({
+                        start(controller) {
+                            controller.enqueue(encoder.encode(`${queueEvent}\n`));
+                            releaseAnswer = () => {
+                                controller.enqueue(encoder.encode(answer));
+                                controller.close();
+                            };
+                        },
+                    }), { headers: { 'content-type': 'text/event-stream', 'X-AI-Event-Version': '2' } }));
+                });
+            });
             typeAndSend(message);
 
             cy.get('[data-testid="chatbot-queue-status"]', { timeout: 10000 })
@@ -1231,8 +1231,11 @@ describe('AI Chatbot', () => {
                 .and('contain.text', '현재 많은 요청이 들어와 순서대로 처리하고 있습니다.')
                 .and('contain.text', '현재 대기 순서: 2번째')
                 .and('contain.text', '예상 대기 시간: 약 7초');
+            cy.contains('대기 후 정상 응답이 도착했습니다.').should('not.exist');
 
+            cy.then(() => releaseAnswer());
             cy.contains('대기 후 정상 응답이 도착했습니다.', { timeout: 20000 }).should('be.visible');
+            cy.get('[data-testid="chatbot-queue-status"]').should('not.exist');
         });
 
         it('shows a safe fallback message after repeated 503 responses', () => {
