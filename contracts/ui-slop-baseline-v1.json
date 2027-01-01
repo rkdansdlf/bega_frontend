@@ -12,7 +12,7 @@
     "uppercase-tracking": 21,
     "heavy-shadow": 27,
     "oversized-radius": 59,
-    "large-card-radius": 360,
+    "large-card-radius": 359,
     "off-palette-hue": 103,
     "raw-neutral": 5218,
     "border-plus-shadow": 253,
@@ -96,7 +96,7 @@
     },
     "large-card-radius": {
       "admin": 76,
-      "ai-chatbot-coach": 15,
+      "ai-chatbot-coach": 14,
       "cheer": 41,
       "emoji-picker": 1,
       "home": 12,
