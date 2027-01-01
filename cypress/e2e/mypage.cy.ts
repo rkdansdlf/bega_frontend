@@ -1071,6 +1071,8 @@ describe('My Page (User Profile)', () => {
         });
 
         it('keeps the season composer avatar compact when a profile image exists', () => {
+            // 기록이 없으면 제목은 올해를 쓴다. 해가 바뀌어도 같은 제목이 나오도록 날짜를 고정한다.
+            cy.clock(Date.UTC(2026, 6, 15, 3), ['Date']);
             cy.viewport(1280, 900);
             mockExistingProfileImage();
 
@@ -1250,6 +1252,8 @@ describe('My Page (User Profile)', () => {
         });
 
         it('keeps core mypage views within the reference breakpoints', () => {
+            // 기록이 없으면 제목은 올해를 쓴다. 해가 바뀌어도 같은 제목이 나오도록 날짜를 고정한다.
+            cy.clock(Date.UTC(2026, 6, 15, 3), ['Date']);
             const viewports = [
                 { name: 'desktop', width: 1440, height: 900 },
                 { name: 'tablet', width: 768, height: 1024 },
