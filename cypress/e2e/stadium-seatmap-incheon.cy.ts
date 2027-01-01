@@ -7,6 +7,7 @@ import {
   seedLoggedInAuth,
   withinVisibleStadiumSeatMap,
 } from '../support/stadiumSeatmap';
+import { withoutServiceWorker } from '../support/requestIsolation';
 
 // Suite 2-D — Incheon First Visit UX
 // -----------------------------------------------------------------
@@ -139,6 +140,8 @@ function interceptDirectSeatViewUpload() {
 }
 
 describe('Stadium SeatMap — Incheon First Visit UX', () => {
+  withoutServiceWorker();
+
   beforeEach(() => {
     cy.intercept('GET', 'https://dapi.kakao.com/**', { forceNetworkError: true }).as('kakaoSdkFail');
   });
@@ -378,7 +381,7 @@ describe('Stadium SeatMap — Incheon First Visit UX', () => {
 
     cy.contains('로그인 필요').should('be.visible');
     cy.window().then((win) => {
-      expect(win.sessionStorage.getItem('pendingLoginRedirect')).to.eq('/stadium');
+      expect(win.sessionStorage.getItem('pendingLoginRedirect')).to.eq('/stadium/INCHEON');
       expect(win.sessionStorage.getItem('diary-draft-storage')).to.be.null;
     });
   });

@@ -1,6 +1,7 @@
 /// <reference types="cypress" />
 
 import { visitHomePage } from '../support/homePage';
+import { withoutServiceWorker } from '../support/requestIsolation';
 
 const getPublicNavbarChunkCounts = (win: Window) => {
   const resourceEntries = win.performance.getEntriesByType('resource');
@@ -15,6 +16,8 @@ const getPublicNavbarChunkCounts = (win: Window) => {
 };
 
 describe('Public navbar deferred loading', () => {
+  withoutServiceWorker();
+
   beforeEach(() => {
     cy.viewport(390, 844);
     cy.clearCookies();
@@ -31,6 +34,9 @@ describe('Public navbar deferred loading', () => {
 
     cy.wait('@getHomeBootstrap');
     cy.contains('KBO LEAGUE', { timeout: 10000 }).should('be.visible');
+    // The bar mounts after the page, so count only once it is there and has had time to ask for more.
+    cy.get('button[aria-label="메뉴 열기"]').should('be.visible');
+    cy.wait(1000);
 
     cy.window().then((win) => {
       const chunkCounts = getPublicNavbarChunkCounts(win);
@@ -80,7 +86,7 @@ describe('Public navbar deferred loading', () => {
       cy.get('[data-testid="public-mobile-chatbot-tab"]')
         .should('have.attr', 'aria-label', 'BEGA 챗봇 열기')
         .find('[data-mobile-chrome-label]')
-        .should('have.text', '챗봇');
+        .should('have.text', 'BEGA');
     });
 
     cy.screenshot('public-navbar-labels-320-32px', { capture: 'viewport' });

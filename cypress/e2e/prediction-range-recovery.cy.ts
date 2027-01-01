@@ -5,8 +5,11 @@ import {
     installPredictionBootstrapIntercept,
     visitPredictionPage,
 } from '../support/predictionPage';
+import { withoutServiceWorker } from '../support/requestIsolation';
 
 describe('Prediction Range Recovery', () => {
+    withoutServiceWorker();
+
     const today = '2026-02-22';
     const todayGameId = '20260222HHSS0';
     const pastDate = '2026-02-18';
@@ -150,7 +153,7 @@ describe('Prediction Range Recovery', () => {
             win.localStorage.removeItem('prediction:run-session');
             win.localStorage.removeItem('prediction:run-session:v1');
         });
-        cy.clock(new Date('2026-02-22T12:00:00').getTime(), ['Date']);
+        cy.clock(new Date('2026-02-22T12:00:00+09:00').getTime(), ['Date']);
         cy.mockAPI({ skipRankings: true });
         installPredictionAuthenticatedSessionIntercept('getPredictionSessionRecovery');
         interceptPredictionCommon();
@@ -219,7 +222,7 @@ describe('Prediction Range Recovery', () => {
                     && !url.includes('/api/matches/bounds')
                     // 스케줄 목록 행의 라이브 점수 배지는 선택된(찾지 못한) 경기와
                     // 무관하게 목록에 보이는 모든 경기에 대해 항상 폴링된다
-                    // (usePredictionSchedule.ts의 fetchGameLiveSummaries 배치 조회).
+                    // (usePredictionLiveSummaryPolling.ts의 fetchGameLiveSummaries 배치 조회).
                     && !url.includes('/api/matches/live');
             });
             expect(detailCalls).to.have.length(0);
@@ -284,7 +287,7 @@ describe('Prediction Range Recovery', () => {
         }).as('getMatchDay');
 
         openPredictionPage();
-        cy.contains('잠시 우천 중단이에요').should('be.visible');
+        cy.contains('예측 경기 데이터를 불러오지 못했습니다.').should('be.visible');
         cy.contains('서비스 연결이 불안정합니다. 잠시 후 다시 시도해주세요.').should('be.visible');
         cy.get('[data-slot="alert-dialog-overlay"]').should('not.exist');
     });

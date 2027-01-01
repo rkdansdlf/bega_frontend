@@ -30,7 +30,7 @@ const RankingItem = React.memo(function RankingItem({
   const isPlayoffTeam = index < PLAYOFF_TEAMS;
   const badgeClassName = isPlayoffTeam
     ? 'bg-primary'
-    : 'bg-slate-400 dark:bg-secondary';
+    : 'bg-slate-600 dark:bg-secondary';
   const movementStateClassName = isDragging
     ? 'border-primary bg-muted shadow-md'
     : isRecentlyMoved
@@ -131,7 +131,7 @@ const RankingItem = React.memo(function RankingItem({
             ? `${index + 1}위: ${team.name}${canReorder ? '. 위아래 버튼 또는 Ctrl+화살표로 순위 변경' : ''}`
             : `${index + 1}위: 팀 미선택`
         }
-        className={`rounded-xl border p-3 transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out motion-reduce:transition-none ${
+        className={`rounded-xl border p-[12px] transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out motion-reduce:transition-none ${
           team
             ? `${isPlayoffTeam ? 'border-slate-300 dark:border-primary/50' : 'border-slate-200 dark:border-border'} bg-white dark:bg-card shadow-sm ${!alreadySaved && 'cursor-grab active:cursor-grabbing'}`
             : 'border-dashed border-slate-200 bg-slate-50 dark:border-border dark:bg-secondary/40'
@@ -148,10 +148,10 @@ const RankingItem = React.memo(function RankingItem({
             <>
               <div className="flex min-w-24 flex-1 items-center gap-2.5 sm:min-w-0 sm:gap-3">
                 {!alreadySaved && <RankingGripVerticalIcon className="hidden w-4 h-4 text-gray-400 dark:text-white flex-shrink-0 sm:block" />}
-                <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full border border-slate-100 bg-slate-50 dark:border-border dark:bg-secondary/40">
+                <div className="flex size-[40px] flex-shrink-0 items-center justify-center rounded-full border border-slate-100 bg-slate-50 dark:border-border dark:bg-secondary/40">
                   <TeamLogo team={team.shortName} size={32} />
                 </div>
-                <span style={{ fontWeight: 800 }} className={`min-w-0 flex-1 truncate ${isPlayoffTeam ? 'text-slate-950 dark:text-white' : 'text-slate-700 dark:text-white'}`}>{team.name}</span>
+                <span style={{ fontWeight: 800 }} className={`min-w-0 flex-1 break-keep [overflow-wrap:anywhere] ${isPlayoffTeam ? 'text-slate-950 dark:text-white' : 'text-slate-700 dark:text-white'}`}>{team.name}</span>
               </div>
               {!alreadySaved && (
                 <div className="ml-auto flex shrink-0 items-center gap-1">
