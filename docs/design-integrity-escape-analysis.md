@@ -2549,3 +2549,4 @@ CI에서 `cheer-linked-posts` 다음 차례에 브라우저가 연결되지 않�
 - `recovered-state-e2e`에 몰려 있던 메이트·마이페이지·예측·구장 스펙을 `recovered-mate-prediction-e2e`로 나눠 동시에 돌린다. 도는 스펙은 그대로다.
 - `recovered-flow-e2e`는 9~15분을 오간다. 느린 실행에서는 스펙이 대부분 약 1.4배씩 고르게 느려지고 고정 시간을 기다리는 `chaos-timeout-and-network`만 그대로였다. 코드가 아니라 배정된 CI 서버의 속도 차이로 본다.
 - 이 작업에서 가장 오래 걸리는 `mypage`(1분 30초~2분 30초)는 프로덕션 빌드로 돌려도 빨라지지 않아(로컬 2분 27초, 개발 서버 2분 31초) 그대로 뒀다.
+- 나눈 뒤 첫 CI에서 `mate-manage-delete-entry`가 외부 요청 `rr2---sn-….gvt1.com` 때문에 실패했다. Electron이 켜질 때 맞춤법 사전을 `redirector.gvt1.com`에서 받는데, 응답이 늦으면 그 실행의 첫 스펙에 외부 요청으로 잡힌다. 늦은 응답을 흉내 내 같은 실패를 재현했고, `scripts/ci-cypress-included.sh`에서 그 주소를 막았다.
