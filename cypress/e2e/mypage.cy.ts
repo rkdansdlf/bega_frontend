@@ -1,6 +1,9 @@
 /// <reference types="cypress" />
 
 describe('My Page (User Profile)', () => {
+    // Without records the season log is titled with the current year.
+    const emptySeasonHeading = `${new Date().getFullYear()} 시즌 로그`;
+
     const uploadedProfileImage =
         'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO2X5ZkAAAAASUVORK5CYII=';
     const existingProfileImage = '/mock/existing-avatar.svg';
@@ -297,11 +300,11 @@ describe('My Page (User Profile)', () => {
             },
         }).as('getMyCheerPosts');
 
-        cy.intercept('GET', '**/api/diary/entries*', { statusCode: 200, body: [] });
         cy.intercept('GET', '**/api/diary/statistics*', {
             statusCode: 200,
             body: defaultDiaryStatistics,
         }).as('getDiaryStatisticsDefault');
+        cy.intercept('GET', '**/api/diary/entries*', { statusCode: 200, body: [] }).as('getDiaryEntriesDefault');
 
         visitMyPage();
         // Note: getMeInitial alias may not fire when commands.ts mockAPI registers
@@ -1094,8 +1097,7 @@ describe('My Page (User Profile)', () => {
 
             visitMyPage(createAuthState({ profileImageUrl: existingProfileImage }));
             cy.wait('@getMeWithComposerImage');
-            // With no entries the app titles the log with the current year.
-            cy.contains(`${new Date().getFullYear()} 시즌 로그`, { timeout: 20000 }).should('be.visible');
+            cy.contains(emptySeasonHeading, { timeout: 20000 }).should('be.visible');
             cy.get('.mypage-season-composer [data-testid="profile-avatar-image"]', { timeout: 20000 })
                 .should(($image) => {
                     const rect = $image[0].getBoundingClientRect();
@@ -1261,7 +1263,7 @@ describe('My Page (User Profile)', () => {
             viewports.forEach(({ name, width, height }) => {
                 cy.viewport(width, height);
                 visitMyPage();
-                cy.contains(`${new Date().getFullYear()} 시즌 로그`, { timeout: 20000 }).should('be.visible');
+                cy.contains(emptySeasonHeading, { timeout: 20000 }).should('be.visible');
                 expectNoPageHorizontalOverflow();
                 expectNoStatisticsToast();
                 cy.screenshot(`mypage-reference/${name}-season-log`, { capture: 'viewport' });

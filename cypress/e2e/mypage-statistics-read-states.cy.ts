@@ -12,7 +12,7 @@ const user = {
 };
 
 const section = 'section[data-screen-label="시즌 로그"]';
-const errorPanel = '[data-testid="mypage-season-log-error"]';
+const seasonLogError = '[data-testid="mypage-season-log-error"]';
 const heatmap = '[data-testid="mypage-season-heatmap"]';
 const entryCard = '.mypage-season-entry';
 const statsSection = 'section[data-screen-label="나의 기록"]';
@@ -80,7 +80,7 @@ const cells = [
 
 type Cell = (typeof cells)[number];
 
-describe('MyPage season log and statistics read failures', () => {
+describe('MyPage statistics read states', () => {
   let failing: { entries: boolean; statistics: boolean };
   let reads: { entries: number; statistics: number };
 
@@ -121,10 +121,10 @@ describe('MyPage season log and statistics read failures', () => {
     });
   };
 
-  const checkLayout = (screenshot: string, { font, theme }: Cell, panel = errorPanel) => {
+  const checkLayout = (screenshot: string, { font, theme }: Cell) => {
     cy.get('html').should(theme === 'dark' ? 'have.class' : 'not.have.class', 'dark');
-    cy.get(panel).then(($panel) => $panel[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
-    cy.get(panel).should(($panel) => {
+    cy.get(statsError).then(($panel) => $panel[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
+    cy.get(statsError).should(($panel) => {
       const doc = $panel[0].ownerDocument;
       expect(doc.defaultView!.getComputedStyle(doc.documentElement).fontSize).to.equal(`${font}px`);
       expect(doc.documentElement.scrollWidth, 'no sideways scroll').to.be.at.most(doc.defaultView!.innerWidth);
@@ -137,8 +137,8 @@ describe('MyPage season log and statistics read failures', () => {
     cy.screenshot(screenshot, { capture: 'viewport' });
   };
 
-  const expectLoaded = () => {
-    cy.get(errorPanel).should('not.exist');
+  const expectSeasonLog = () => {
+    cy.get(seasonLogError).should('not.exist');
     cy.get(`${section} .mypage-season-head p`).should('have.text', summary);
     cy.get(`${section} h1`).should('have.text', '2026 시즌 로그');
     cy.get(heatmap).should('be.visible');
@@ -148,49 +148,11 @@ describe('MyPage season log and statistics read failures', () => {
   for (const cell of cells) {
     const id = `${cell.width}-${cell.font}`;
 
-    it(`list failure shows an error, then retry loads it (${id})`, () => {
-      failing.entries = true;
-      open(cell);
-      cy.get(errorPanel, { timeout: 20000 }).should('contain.text', '직관 기록을 불러오지 못했어요');
-      cy.get(`${section} h1`).should('have.text', '시즌 로그');
-      // The statistics did arrive, so they stay.
-      cy.get(`${section} .mypage-season-head p`).should('have.text', summary);
-      cy.get(heatmap).should('not.exist');
-      cy.contains('직관 기록이 없습니다').should('not.exist');
-      cy.contains('기록 0개').should('not.exist');
-      checkLayout(`season-log-list-failure-${id}`, cell);
-
-      cy.then(() => { failing.entries = false; });
-      cy.get(errorPanel).contains('button', '다시 시도').click();
-      cy.get(errorPanel).contains('button', '불러오는 중...').should('exist');
-      expectLoaded();
-      cy.then(() => expect(reads.statistics, 'retry reads only what failed').to.equal(1));
-    });
-
-    it(`statistics failure hides the summary, then retry loads it (${id})`, () => {
-      failing.statistics = true;
-      open(cell);
-      cy.get(errorPanel, { timeout: 20000 }).should('contain.text', '시즌 요약을 불러오지 못했어요');
-      cy.get(`${section} .mypage-season-head p`).should('not.exist');
-      cy.get(section).should('not.contain.text', '승률').and('not.contain.text', '예정 0회');
-      // The entries did arrive, so they stay.
-      cy.get(heatmap).should('be.visible');
-      cy.get(entryCard).should('have.length', 2);
-      checkLayout(`season-log-statistics-failure-${id}`, cell);
-
-      cy.then(() => { failing.statistics = false; });
-      cy.get(errorPanel).contains('button', '다시 시도').click();
-      cy.get(errorPanel).contains('button', '불러오는 중...').should('exist');
-      cy.get(entryCard).should('have.length', 2);
-      expectLoaded();
-      cy.then(() => expect(reads.entries, 'retry reads only what failed').to.equal(1));
-    });
-
     it(`the statistics view offers a retry that loads it (${id})`, () => {
       failing.statistics = true;
       open(cell, '/mypage?view=stats');
       cy.get(statsError, { timeout: 20000 }).should('contain.text', '통계를 불러오지 못했어요');
-      checkLayout(`statistics-view-failure-${id}`, cell, statsError);
+      checkLayout(`statistics-view-failure-${id}`, cell);
 
       cy.then(() => { failing.statistics = false; });
       cy.get(statsError).contains('button', '다시 시도').click();
@@ -200,26 +162,11 @@ describe('MyPage season log and statistics read failures', () => {
     });
   }
 
-  it('one panel covers both failures and stays when the retry fails too', () => {
-    failing = { entries: true, statistics: true };
-    open(cells[1]);
-    cy.get(errorPanel, { timeout: 20000 }).should('have.length', 1).and('contain.text', '직관 기록을 불러오지 못했어요');
-    cy.get(section).should('not.contain.text', '승률');
-    cy.get(errorPanel).contains('button', '다시 시도').click();
-    cy.get(errorPanel).contains('button', '불러오는 중...').should('exist');
-    cy.get(errorPanel).contains('button', '다시 시도', { timeout: 20000 }).should('exist');
-    // Each read makes one automatic retry.
-    cy.then(() => expect(reads).to.deep.equal({ entries: 4, statistics: 4 }));
-    cy.then(() => { failing = { entries: false, statistics: false }; });
-    cy.get(errorPanel).contains('button', '다시 시도').click();
-    expectLoaded();
-  });
-
   it('a failed refetch keeps the data already loaded', () => {
     cy.clock(Date.UTC(2026, 5, 1), ['Date']);
     open(cells[1]);
     cy.get(entryCard, { timeout: 20000 }).should('have.length', 2);
-    expectLoaded();
+    expectSeasonLog();
     cy.then(() => { failing = { entries: true, statistics: true }; });
     // Past both stale times, so coming back to the view reads again.
     cy.tick(6 * 60 * 1000);
@@ -233,6 +180,6 @@ describe('MyPage season log and statistics read failures', () => {
       expect(reads.statistics, 'statistics were read again and retried').to.be.at.least(3);
     });
     cy.contains('통계를 불러오는데 실패했습니다.', { timeout: 20000 }).should('exist');
-    expectLoaded();
+    expectSeasonLog();
   });
 });

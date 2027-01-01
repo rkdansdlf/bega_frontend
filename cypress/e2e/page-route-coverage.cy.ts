@@ -239,8 +239,8 @@ describe('page-by-page route coverage', () => {
   });
 
   it('9. renders the not-found fallback and returns home', () => {
-    // 홈은 같은 해 안에서만 날짜를 옮긴다. 1월 1일에는 이전 날짜 단추가 꺼지므로 날짜를 고정한다.
-    cy.clock(Date.UTC(2026, 6, 15, 3), ['Date']);
+    // Home only steps between games of one year, so on January 1 the previous day is rightly unavailable.
+    cy.clock(new Date('2099-06-01T12:00:00+09:00').getTime(), ['Date']);
     const assertNoUnexpectedApiRequests = installUnexpectedApiRequestGuard();
     cy.intercept({ method: 'GET', pathname: '/api/home/bootstrap' }, (request) => {
       const requestedDate = new URL(request.url).searchParams.get('date') ?? '2099-06-01';
