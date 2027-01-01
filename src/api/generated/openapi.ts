@@ -3242,6 +3242,22 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/leaderboard/me/weekly-recap": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["getMyWeeklyRecap"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/leaderboard/powerups": {
         parameters: {
             query?: never;
@@ -5798,6 +5814,15 @@ export interface components {
         ApiResponseVoid: {
             code?: string;
             data?: unknown;
+            errors?: {
+                [key: string]: string;
+            };
+            message?: string;
+            success?: boolean;
+        };
+        ApiResponseWeeklyPredictionRecapDto: {
+            code?: string;
+            data?: components["schemas"]["WeeklyPredictionRecapDto"];
             errors?: {
                 [key: string]: string;
             };
@@ -8996,6 +9021,38 @@ export interface components {
             weeklyRank?: number;
             /** Format: int64 */
             weeklyScore?: number;
+        };
+        WeeklyPredictionRecapDto: {
+            /** Format: int32 */
+            correctPredictionCount?: number;
+            /** Format: int32 */
+            currentStreak?: number;
+            /** Format: int64 */
+            currentTotalScore?: number;
+            /** Format: int32 */
+            estimatedRankGain?: number;
+            /** Format: int64 */
+            estimatedTotalRank?: number;
+            headline?: string;
+            /** Format: int32 */
+            maxStreak?: number;
+            /** Format: double */
+            overallAccuracyPercent?: number;
+            /** Format: int32 */
+            perfectDayCount?: number;
+            /** Format: int32 */
+            periodDays?: number;
+            /** Format: date */
+            periodEnd?: string;
+            /** Format: int64 */
+            periodScore?: number;
+            /** Format: date */
+            periodStart?: string;
+            /** Format: int32 */
+            streakBonusCount?: number;
+            topEventLabel?: string;
+            /** Format: int32 */
+            upsetBonusCount?: number;
         };
         WinProbabilityDto: {
             /** Format: double */
@@ -14266,6 +14323,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["ApiResponseStreakMilestoneDto"];
+                };
+            };
+        };
+    };
+    getMyWeeklyRecap: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ApiResponseWeeklyPredictionRecapDto"];
                 };
             };
         };
