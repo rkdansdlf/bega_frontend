@@ -4742,6 +4742,86 @@
       "sourceCount": 1
     },
     {
+      "file": "src/components/ranking/RankingItem.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem spacing doubles at 200% text and squeezes the team name and result out of the row on a 320px screen. Equal to the old rem value at normal text. Checked by ranking-share-large-text-visual.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/ranking/RankingItem.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "size-[40px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the team logo inside keeps its px size, and a rem circle doubles at 200% text and leaves no room for the team name on a 320px screen. Equal to the old rem value at normal text. Checked by ranking-share-large-text-visual.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/ranking/RankingPredictionAccuracyCard.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[10px]",
+      "count": 4,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem spacing doubles at 200% text and squeezes the team name and result out of the row on a 320px screen. Equal to the old rem value at normal text. Checked by ranking-share-large-text-visual.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 4
+    },
+    {
+      "file": "src/components/ranking/RankingPredictionAccuracyCard.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[14px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem spacing doubles at 200% text and squeezes the team name and result out of the row on a 320px screen. Equal to the old rem value at normal text. Checked by ranking-share-large-text-visual.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/ranking/RankingPredictionResultPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap-[10px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem spacing doubles at 200% text and squeezes the team name and result out of the row on a 320px screen. Equal to the old rem value at normal text. Checked by ranking-share-large-text-visual.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/ranking/RankingPredictionResultPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[10px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem spacing doubles at 200% text and squeezes the team name and result out of the row on a 320px screen. Equal to the old rem value at normal text. Checked by ranking-share-large-text-visual.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/ranking/RankingPredictionResultPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[16px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem spacing doubles at 200% text and squeezes the team name and result out of the row on a 320px screen. Equal to the old rem value at normal text. Checked by ranking-share-large-text-visual.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/ranking/RankingPredictionResultPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "size-[32px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the team logo inside keeps its px size, and a rem circle doubles at 200% text and leaves no room for the team name on a 320px screen. Equal to the old rem value at normal text. Checked by ranking-share-large-text-visual.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
       "file": "src/components/stadium/SeatMapHoverPreview.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[76px]",

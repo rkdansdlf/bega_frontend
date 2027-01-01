@@ -213,6 +213,15 @@ export type RenderMarkdownOptions = {
   headingLevelOffset?: number;
 };
 
+/**
+ * "기술적·관리적" 같은 말이 제목에서 넘칠 때 가운뎃점이 다음 줄 맨 앞에 오지 않게, 점까지를 한 덩어리로 묶는다.
+ * 태그 안(링크 주소 등)은 건드리지 않는다.
+ */
+const keepMiddleDotWithWord = (html: string): string => html
+  .split(/(<[^>]*>)/)
+  .map((part) => (part.startsWith('<') ? part : part.replace(/[^\s·]+·(?=[^\s·])/g, '<span class="md-dot-word">$&</span>')))
+  .join('');
+
 export const renderMarkdownToHtml = (content: string, options: RenderMarkdownOptions = {}): string => {
   const headingLevelOffset = options.headingLevelOffset ?? 0;
   const lines = content.replace(/\r\n/g, '\n').split('\n');
@@ -240,7 +249,7 @@ export const renderMarkdownToHtml = (content: string, options: RenderMarkdownOpt
       const sourceLevel = headingMatch[1].length;
       const level = Math.min(6, Math.max(1, sourceLevel + headingLevelOffset));
       const levelClass = level === sourceLevel ? '' : ` class="md-h${sourceLevel}"`;
-      blocks.push(`<h${level}${levelClass}>${renderInline(headingMatch[2])}</h${level}>`);
+      blocks.push(`<h${level}${levelClass}>${keepMiddleDotWithWord(renderInline(headingMatch[2]))}</h${level}>`);
       index += 1;
       continue;
     }

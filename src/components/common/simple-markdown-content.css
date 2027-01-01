@@ -41,6 +41,12 @@
   color: #f9fafb;
 }
 
+/* 묶음끼리는 줄이 나뉘고, 한 묶음이 줄보다 길면 그 안에서 나뉜다. */
+.simple-markdown-content .md-dot-word {
+  display: inline-block;
+  max-width: 100%;
+}
+
 .simple-markdown-content h1 {
   margin: 0 0 1.25rem;
   font-size: 1.75rem;

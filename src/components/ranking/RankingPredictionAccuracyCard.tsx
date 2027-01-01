@@ -34,10 +34,10 @@ export default function RankingPredictionAccuracyCard({
     <section
       aria-label="순위 예측 적중률 비교 요약"
       data-testid="ranking-accuracy-summary-card"
-      className="mb-4 rounded-xl border border-slate-200/80 bg-slate-50/90 p-3.5 dark:border-border dark:bg-secondary/30"
+      className="mb-4 rounded-xl border border-slate-200/80 bg-slate-50/90 p-[14px] dark:border-border dark:bg-secondary/30"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <span className="text-sm font-extrabold text-slate-900 dark:text-white">
             실제 KBO 순위 비교
           </span>
@@ -52,15 +52,15 @@ export default function RankingPredictionAccuracyCard({
           type="button"
           onClick={() => void handleCopySummary()}
           data-testid="ranking-accuracy-copy-button"
-          className="rounded-full border border-slate-300 bg-white px-2.5 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-border dark:bg-card dark:text-white dark:hover:bg-input/50"
+          className="min-h-11 rounded-full border border-slate-300 bg-white px-4 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-border dark:bg-card dark:text-white dark:hover:bg-input/50"
         >
           요약 복사
         </button>
       </div>
 
       {summary.rankedTeams > 0 ? (
-        <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
-          <div className="rounded-lg bg-white p-2.5 text-center shadow-sm dark:bg-card">
+        <div className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(6rem,40%)),1fr))] gap-2 sm:grid-cols-[repeat(auto-fit,minmax(min(100%,max(6rem,20%)),1fr))]">
+          <div className="rounded-lg bg-white p-[10px] text-center shadow-sm dark:bg-card">
             <p className="text-xs text-slate-500 dark:text-white/60">예측 정확도</p>
             <p
               data-testid="ranking-accuracy-score"
@@ -69,7 +69,7 @@ export default function RankingPredictionAccuracyCard({
               {summary.accuracyScore}점
             </p>
           </div>
-          <div className="rounded-lg bg-white p-2.5 text-center shadow-sm dark:bg-card">
+          <div className="rounded-lg bg-white p-[10px] text-center shadow-sm dark:bg-card">
             <p className="text-xs text-slate-500 dark:text-white/60">±1위 근접</p>
             <p
               data-testid="ranking-accuracy-within-one"
@@ -78,7 +78,7 @@ export default function RankingPredictionAccuracyCard({
               {summary.withinOneRankCount}팀
             </p>
           </div>
-          <div className="rounded-lg bg-white p-2.5 text-center shadow-sm dark:bg-card">
+          <div className="rounded-lg bg-white p-[10px] text-center shadow-sm dark:bg-card">
             <p className="text-xs text-slate-500 dark:text-white/60">가을야구 적중</p>
             <p
               data-testid="ranking-accuracy-playoff"
@@ -87,7 +87,7 @@ export default function RankingPredictionAccuracyCard({
               {summary.playoffMatchCount}/5
             </p>
           </div>
-          <div className="rounded-lg bg-white p-2.5 text-center shadow-sm dark:bg-card">
+          <div className="rounded-lg bg-white p-[10px] text-center shadow-sm dark:bg-card">
             <p className="text-xs text-slate-500 dark:text-white/60">평균 순위 오차</p>
             <p
               data-testid="ranking-accuracy-avg-error"

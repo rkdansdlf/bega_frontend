@@ -1,12 +1,19 @@
 /// <reference types="cypress" />
 
 import { measureWordLines } from "../support/measureWordLines";
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from "../support/requestIsolation";
 
 // Local UI only: no signup submission or real credentials.
 describe('Signup helper copy and password reachability', () => {
+    withoutServiceWorker();
     const stableGutter = Boolean(Cypress.expose('stableGutter'));
     const reservedViewport = Boolean(Cypress.expose('reservedViewport'));
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+    // Two of the 12 size/text/theme cells catch every injected defect the others catch
+    // (docs/design-integrity-escape-analysis.md §35).
+    for (const { width, font, theme } of [
+        { width: 320, font: 32, theme: 'light' },
+        { width: 1280, font: 32, theme: 'dark' },
+    ] as const) {
         if ((stableGutter || reservedViewport) && !(width === 320 && font === 32)) continue;
         it(`${width} / ${font} / ${theme}`, () => {
             const origin = new URL(String(Cypress.config('baseUrl'))).origin, id = `${reservedViewport ? 'reserved-15px-' : stableGutter ? 'stable-gutter-' : ''}${width}-${font}-${theme}`;
@@ -15,13 +22,13 @@ describe('Signup helper copy and password reachability', () => {
             const tabs: boolean[] = [];
             let finished = false;
             const persist = () => cy.writeFile(`${Cypress.config('screenshotsFolder')}/signup-password-${id}.json`, { width, font, theme, stableGutter, reservedViewport, findings, observations, writes, unknown, foreignUrls, tabs, finished });
-            cy.intercept({ url: '**', middleware: true }, (req) => {
+            cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
                 const url = new URL(req.url), mutation = !['GET', 'HEAD', 'OPTIONS'].includes(req.method);
                 if (mutation) writes.push(`${req.method} ${req.url}`);
                 if (url.origin !== origin) { foreignUrls.push(url.href); return req.reply({ forceNetworkError: true }); }
                 if (mutation) return req.reply({ statusCode: 503, body: {} });
                 if (url.pathname === '/sw.js') return req.reply({ statusCode: 404, body: '' });
-                if (!['/signup', '/', '/favicon.ico', '/manifest.json', '/theme-init.js', '/performance-shell-init.js'].includes(url.pathname) && !url.pathname.startsWith('/assets/')) {
+                if (!['/signup', '/', '/manifest.json'].includes(url.pathname)) {
                     unknown.push(`${req.method} ${url.pathname}`);
                     return req.reply({ statusCode: 503, body: {} });
                 }
@@ -92,7 +99,8 @@ describe('Signup helper copy and password reachability', () => {
                         usableWidth, contentLeft, contentRight, obstruction, unobscuredWidth, receivesCenter, hit: hit?.closest('[data-testid]')?.getAttribute('data-testid'), documentClientWidth: doc.documentElement.clientWidth, innerWidth: win.innerWidth,
                         scrollbarGutter: win.getComputedStyle(doc.documentElement).scrollbarGutter, rootWidth: doc.documentElement.getBoundingClientRect().width });
                     if (!receivesCenter) findings.push(`${name}: input center does not receive pointer hit`);
-                    if (width < 640 && verticalOverlap) findings.push(`${name}: mobile input and visibility control overlap vertically`);
+                    // The control sits inside the field at every width, so the field has to keep its text clear of it.
+                    if (obstruction > 0) findings.push(`${name}: visibility control covers the typed text`);
                     if (unobscuredWidth < 44 || b.width < 44 || b.height < 44 || rect.left < -1 || rect.right > win.innerWidth + 1) findings.push(`${name}: insufficient unobscured input/control space`);
                 });
                 capture(`${name}-initial`);
