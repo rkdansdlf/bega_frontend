@@ -1,10 +1,15 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { splitWords } from '../support/clippedControls';
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
 
 // Local-only presentation evidence: no follow/block/notify/message mutations.
 describe('Profile roles and read-only follower dialogs', () => {
-    for (const width of [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const)
+    withoutServiceWorker();
+    // 320px at 200% text catches the phone defects and 1280px at normal text the desktop ones; the other cells caught nothing more (§33).
+    const CELLS = [{ width: 320, font: 32, theme: 'light' }, { width: 1280, font: 16, theme: 'dark' }] as const;
+    for (const { width, font, theme } of CELLS)
         for (const role of ['guest', 'own', 'followed', 'blocked'] as const) {
             it(`${role} / ${width}px / ${font}px / ${theme}`, () => {
                 const id = `${role}-${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
@@ -23,7 +28,7 @@ describe('Profile roles and read-only follower dialogs', () => {
                 const gate = new Cypress.Promise<void>((resolve) => { release = resolve; });
                 const mutations: Array<{ method: string; path: string }> = [], requests: Array<Record<string, unknown>> = [], findings: string[] = [], observations: Array<Record<string, unknown>> = [];
                 const persist = () => cy.writeFile(`${Cypress.config('screenshotsFolder')}/profile-role-${id}.json`, { role, width, font, theme, foreignBlocked, mutations, requests, observations, findings });
-                cy.intercept({ url: '**', middleware: true }, (req) => {
+                cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
                     const url = new URL(req.url), mutation = !['GET', 'HEAD', 'OPTIONS'].includes(req.method);
                     if (mutation) mutations.push({ method: req.method, path: url.pathname });
                     if (url.origin !== origin) { foreignBlocked++; return req.reply({ forceNetworkError: true, log: false }); }
@@ -83,6 +88,8 @@ describe('Profile roles and read-only follower dialogs', () => {
                         observations.push({ state, text: el.innerText, activeInDialog: Boolean(doc.querySelector('[role="dialog"]')?.contains(doc.activeElement)),
                             rect: { width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height } });
                         if (selector === '[role="dialog"]') {
+                            // Handles have no spaces, so a long one may wrap anywhere.
+                            findings.push(...splitWords(el).filter((word) => !members.some((member) => member.handle.includes(word))).map((word) => `${state}: word split across lines: ${word}`));
                             el.querySelectorAll<HTMLButtonElement>('button').forEach((button) => {
                                 const r = button.getBoundingClientRect(), hit = doc.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
                                 const receivesPointer = hit === button || Boolean(hit && button.contains(hit));
@@ -127,6 +134,24 @@ describe('Profile roles and read-only follower dialogs', () => {
                 cy.then(() => { listPhase = 'data'; }); cy.contains('[role="dialog"] button', '다시 시도').click();
                 cy.wait('@followers-data'); cy.get('[role="dialog"]').should('contain.text', members[0].name).and('contain.text', members[1].name);
                 cy.get('[role="dialog"] [data-testid="profile-follow-button"]').should('have.length', role === 'guest' ? 2 : 1);
+                cy.get('[role="dialog"] button[aria-label$=" 프로필 보기"]').should('have.length', members.length).each(($row, index) => {
+                    const row = $row[0], doc = row.ownerDocument, { name } = members[index];
+                    row.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' });
+                    const label = Array.from(row.querySelectorAll<HTMLElement>('span')).find((el) => el.textContent?.trim() === name);
+                    expect(label, `${name} label`).to.not.equal(undefined);
+                    const r = label!.getBoundingClientRect(), hit = doc.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+                    const readable = r.width >= font && Boolean(hit && row.contains(hit))
+                        && label!.scrollWidth <= label!.clientWidth + 1 && label!.scrollHeight <= label!.clientHeight + 1;
+                    observations.push({ state: 'member-name', name, width: r.width, readable });
+                    if (!readable) findings.push(`followers-data: ${name} hidden or cut`);
+                });
+                cy.get('[role="dialog"] [data-testid="profile-follow-button"]').each(($button) => {
+                    const label = Array.from($button[0].childNodes).find((node) => node.textContent?.trim() === '팔로우')!;
+                    const range = $button[0].ownerDocument.createRange(); range.selectNodeContents(label);
+                    const lines = new Set(Array.from(range.getClientRects()).filter((r) => r.width > 0).map((r) => Math.round(r.top)));
+                    observations.push({ state: 'follow-label', lines: lines.size });
+                    if (lines.size !== 1) findings.push('followers-data: follow label split');
+                });
                 capture('followers-data', '[role="dialog"]');
                 cy.get('[role="dialog"] button[aria-label="닫기"]').focus();
                 cy.document().then((doc) => {

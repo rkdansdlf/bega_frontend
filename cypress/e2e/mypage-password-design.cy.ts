@@ -1,10 +1,13 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
 
 describe('My Page password presentation without password writes', () => {
-  const pressureOnly = Cypress.expose('passwordPressureOnly') === true;
-  for (const hasPassword of [true, false]) for (const width of pressureOnly ? [320, 390] : [320, 390, 1280]) for (const font of pressureOnly ? [32] : [16, 32]) for (const theme of ['light', 'dark'] as const) {
+  withoutServiceWorker();
+  // 320px at 200% text catches the phone defects and 1280px at normal text the desktop ones; the other cells caught nothing more (§33).
+  const CELLS = [{ width: 320, font: 32, theme: 'light' }, { width: 1280, font: 16, theme: 'dark' }] as const;
+  for (const hasPassword of [true, false]) for (const { width, font, theme } of CELLS) {
     it(`${hasPassword ? 'change' : 'set'} / ${width}px / ${font}px / ${theme}`, () => {
       const mode = hasPassword ? 'change' : 'set', id = `${mode}-${width}-${font}-${theme}`;
       const origin = new URL(String(Cypress.config('baseUrl'))).origin;
@@ -18,9 +21,9 @@ describe('My Page password presentation without password writes', () => {
       const observations: Array<Record<string, unknown>> = [], keys: Array<{ key: string; trusted: boolean }> = [];
       let foreignBlocked = 0, finished = false;
       const persist = () => cy.then(() => cy.writeFile(`${Cypress.config('screenshotsFolder')}/password-${id}.json`, {
-        mode, width, font, theme, pressureOnly, reads, mutations, unexpected, findings, observations, keys, foreignBlocked, finished,
+        mode, width, font, theme, reads, mutations, unexpected, findings, observations, keys, foreignBlocked, finished,
       }));
-      cy.intercept({ url: '**', middleware: true }, (req) => {
+      cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
         const url = new URL(req.url);
         if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
           mutations.push(`${req.method} ${url.href}`); return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_MUTATION' });

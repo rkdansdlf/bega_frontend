@@ -1,6 +1,9 @@
 /// <reference types="cypress" />
 
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
+
 describe('Public User Profile Page', () => {
+    withoutServiceWorker();
     const profileHandle = '@otheruser';
     const profileRoute = `/profile/${profileHandle}`;
     const profileRouteWithoutAt = '/profile/otheruser';
@@ -60,7 +63,7 @@ describe('Public User Profile Page', () => {
 
     beforeEach(() => {
         const origin = new URL(String(Cypress.config('baseUrl'))).origin;
-        cy.intercept({ url: '**', middleware: true }, (request) => {
+        cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (request) => {
             if (new URL(request.url).origin !== origin) request.reply({ forceNetworkError: true });
         });
 
@@ -192,7 +195,8 @@ describe('Public User Profile Page', () => {
         cy.contains(originalBio).should('be.visible');
 
         const openProfileEditor = () => {
-            cy.get('[data-testid="public-navbar-desktop-profile"]').click();
+            // The navbar's test id exists in dev builds only; its accessible name is in every build.
+            cy.get('button[aria-label$="마이페이지로 이동"]').filter(':visible').click();
             cy.get('[data-testid="mypage-season-sidebar"]', { timeout: 20000 })
                 .contains('button', '설정')
                 .click();
@@ -222,6 +226,32 @@ describe('Public User Profile Page', () => {
         returnToPublicProfile();
         cy.contains('아직 자기소개가 없습니다.').should('be.visible');
         cy.contains(updatedBio).should('not.exist');
+    });
+
+    it('leaves the viewer where they went when a bio save finishes after they left My Page', () => {
+        let release!: () => void;
+        const gate = new Cypress.Promise<void>((resolve) => { release = resolve; });
+        cy.intercept('PUT', '**/api/auth/mypage', (request) => gate.then(() => request.reply({
+            statusCode: 200,
+            body: { success: true, data: { name: 'TestUser', email: 'test@example.com', favoriteTeam: 'HH', bio: 'Late bio', profileImageUrl: null } },
+        }))).as('heldSave');
+
+        cy.visit('/mypage?view=editProfile');
+        cy.get('textarea#bio', { timeout: 20000 }).clear().type('Late bio');
+        cy.contains('button', '저장하기').click();
+        cy.contains('저장 중').should('exist');
+        cy.window().then((win) => {
+            win.history.pushState({}, '', profileRoute);
+            win.dispatchEvent(new PopStateEvent('popstate'));
+        });
+        cy.contains('main h1', mockProfile.name).should('be.visible');
+        cy.contains('변경사항이 적용되었습니다').should('not.exist');
+        cy.then(() => release());
+        cy.wait('@heldSave');
+        cy.contains('변경사항이 적용되었습니다').should('be.visible');
+        cy.wait(300); // The redirect, if any, comes right after the message.
+        cy.location('pathname').should('eq', profileRoute);
+        cy.contains('main h1', mockProfile.name).should('be.visible');
     });
 
     it('displays user name and handle', () => {

@@ -1,6 +1,8 @@
 /// <reference types="cypress" />
 
 // Inert DOM fixture: no application auth handlers or backend requests.
+// Records which driver keys act like a real Enter. Without text ('press', 'debugger') the key arrives but the button is
+// not clicked, so specs that need a native Enter have to send text as 'debugger-text' does.
 describe('Native button key calibration', () => {
   for (const method of ['press', 'debugger', 'debugger-text', 'space', 'pointer'] as const) {
     it(`focuses a standalone button and activates it with ${method}`, () => {
@@ -43,7 +45,7 @@ describe('Native button key calibration', () => {
         if (method !== 'pointer') {
           const key = method === 'space' ? ' ' : 'Enter';
           expect(events.filter((event) => event.kind === 'keydown' && event.key === key && event.trusted), `trusted ${key}`).to.have.length(1);
-          expect(events.filter((event) => event.kind === 'click' && event.trusted), 'trusted click').to.have.length(1);
+          expect(events.filter((event) => event.kind === 'click' && event.trusted), 'trusted click').to.have.length(method === 'press' || method === 'debugger' ? 0 : 1);
         } else expect(events.filter((event) => event.kind === 'click'), 'pointer control click').to.have.length(1);
       });
     });

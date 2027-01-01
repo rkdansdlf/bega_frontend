@@ -4742,6 +4742,86 @@
       "sourceCount": 1
     },
     {
+      "file": "src/components/ranking/RankingItem.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem spacing doubles at 200% text and squeezes the team name and result out of the row on a 320px screen. Equal to the old rem value at normal text. Checked by ranking-share-large-text-visual.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/ranking/RankingItem.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "size-[40px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the team logo inside keeps its px size, and a rem circle doubles at 200% text and leaves no room for the team name on a 320px screen. Equal to the old rem value at normal text. Checked by ranking-share-large-text-visual.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/ranking/RankingPredictionAccuracyCard.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[10px]",
+      "count": 4,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem spacing doubles at 200% text and squeezes the team name and result out of the row on a 320px screen. Equal to the old rem value at normal text. Checked by ranking-share-large-text-visual.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 4
+    },
+    {
+      "file": "src/components/ranking/RankingPredictionAccuracyCard.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[14px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem spacing doubles at 200% text and squeezes the team name and result out of the row on a 320px screen. Equal to the old rem value at normal text. Checked by ranking-share-large-text-visual.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/ranking/RankingPredictionResultPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap-[10px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem spacing doubles at 200% text and squeezes the team name and result out of the row on a 320px screen. Equal to the old rem value at normal text. Checked by ranking-share-large-text-visual.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/ranking/RankingPredictionResultPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[10px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem spacing doubles at 200% text and squeezes the team name and result out of the row on a 320px screen. Equal to the old rem value at normal text. Checked by ranking-share-large-text-visual.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/ranking/RankingPredictionResultPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "p-[16px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: rem spacing doubles at 200% text and squeezes the team name and result out of the row on a 320px screen. Equal to the old rem value at normal text. Checked by ranking-share-large-text-visual.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/ranking/RankingPredictionResultPanel.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "size-[32px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: the team logo inside keeps its px size, and a rem circle doubles at 200% text and leaves no room for the team name on a 320px screen. Equal to the old rem value at normal text. Checked by ranking-share-large-text-visual.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
       "file": "src/components/stadium/SeatMapHoverPreview.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "min-h-[76px]",
@@ -7816,10 +7896,10 @@
       "rule": "arbitrary-dimension-spacing",
       "value": "padding:12px",
       "disposition": "unresolved",
-      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior.",
+      "reason": "Existing source at the pinned HEAD; resolve with scoped design evidence and preserve behavior. Two of the three: fixed px on purpose: on phones the blocked-user list's rem side padding doubles at 200% text and leaves the unblock button one letter wide on a 320px screen. Equal to the old rem value at normal text. Checked by mypage-blocked-users-design.cy.ts.",
       "owner": "frontend/design-system",
-      "count": 1,
-      "sourceCount": 1
+      "count": 3,
+      "sourceCount": 3
     },
     {
       "file": "src/components/mypage/MyPageSeason.css",
@@ -14852,6 +14932,16 @@
       "sourceCount": 1
     },
     {
+      "file": "src/components/mypage/MyPageSeason.css",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "padding-inline:12px",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: on phones the blocked-user list's rem side padding doubles at 200% text and leaves the unblock button one letter wide on a 320px screen. Equal to the old rem value at normal text. Checked by mypage-blocked-users-design.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
       "file": "src/components/offseason/OffSeasonList.tsx",
       "rule": "arbitrary-dimension-spacing",
       "value": "px-[16px]",
@@ -15018,6 +15108,36 @@
       "count": 1,
       "disposition": "unresolved",
       "reason": "Fixed px on purpose: rem side spacing doubles at 200% text and leaves the admin tables and messages too narrow on a 320px screen, which splits words. Equal to the old rem value at normal text. Checked by admin-reports-states-design.cy.ts and admin-seat-views-states-design.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/profile/UserListModal.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[16px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: in rem the follower row's spacing doubles at 200% text, and on a 320px screen the member name or the word '팔로우' no longer fits. Equal to the old rem value at normal text. Checked by profile-role-dialog-design.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/profile/UserListModal.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "gap-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: in rem the follower row's spacing doubles at 200% text, and on a 320px screen the member name or the word '팔로우' no longer fits. Equal to the old rem value at normal text. Checked by profile-role-dialog-design.cy.ts.",
+      "owner": "frontend/design-system",
+      "sourceCount": 1
+    },
+    {
+      "file": "src/components/profile/UserListModal.tsx",
+      "rule": "arbitrary-dimension-spacing",
+      "value": "px-[12px]",
+      "count": 1,
+      "disposition": "unresolved",
+      "reason": "Fixed px on purpose: in rem the follower row's spacing doubles at 200% text, and on a 320px screen the member name or the word '팔로우' no longer fits. Equal to the old rem value at normal text. Checked by profile-role-dialog-design.cy.ts.",
       "owner": "frontend/design-system",
       "sourceCount": 1
     }

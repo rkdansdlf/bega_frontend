@@ -165,7 +165,7 @@ export default function FollowButton({
         return null;
     }
 
-    const buttonSize = size === 'sm' ? 'h-auto min-h-11 px-3 text-body' : size === 'lg' ? 'h-11 px-6' : 'h-auto min-h-11 px-4';
+    const buttonSize = size === 'sm' ? 'h-auto min-h-11 px-3 text-body sm:min-h-11' : size === 'lg' ? 'h-11 px-6 sm:min-h-11' : 'h-auto min-h-11 px-4 sm:min-h-11';
 
     if (!visibleIsFollowing) {
         return (
@@ -241,7 +241,7 @@ export default function FollowButton({
                         role="menuitem"
                         onClick={handleToggleNotify}
                         data-testid="profile-follow-notify"
-                        className="flex w-full items-center rounded-sm px-3 py-2 text-body text-gray-700 transition-colors hover:bg-gray-100 dark:text-white dark:hover:bg-input/50"
+                        className="flex min-h-11 w-full items-center rounded-sm px-3 py-2 text-body text-gray-700 transition-colors hover:bg-gray-100 dark:text-white dark:hover:bg-input/50"
                     >
                         {visibleNotifyNewPosts ? (
                             <>
@@ -260,7 +260,7 @@ export default function FollowButton({
                         role="menuitem"
                         onClick={handleToggleFollow}
                         data-testid="profile-unfollow"
-                        className="flex w-full items-center rounded-sm px-3 py-2 text-body text-red-600 transition-colors hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/30"
+                        className="flex min-h-11 w-full items-center rounded-sm px-3 py-2 text-body text-red-600 transition-colors hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/30"
                     >
                         <ProfileUserMinusIcon className="mr-2 h-4 w-4" />
                         언팔로우

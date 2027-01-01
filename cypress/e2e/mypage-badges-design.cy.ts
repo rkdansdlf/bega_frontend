@@ -1,16 +1,20 @@
 /// <reference types="cypress" />
 
 import { seedCypressAuthState, toAuthApiUser } from '../support/auth';
+import { EXCEPT_LOCAL_STATIC_FILES, withoutServiceWorker } from '../support/requestIsolation';
 
 describe('My Page badge read states with non-production diary fixtures', () => {
-  const pressureOnly = Cypress.expose('badgePressureOnly') === true;
-  for (const width of pressureOnly ? [320, 390] : [320, 390, 1280]) for (const font of [16, 32]) for (const theme of ['light', 'dark'] as const) {
+  withoutServiceWorker();
+  // 320px at 200% text catches the phone defects and 1280px at normal text the desktop ones; the other cells caught nothing more (§33).
+  const CELLS = [{ width: 320, font: 32, theme: 'light' }, { width: 1280, font: 16, theme: 'dark' }] as const;
+  for (const { width, font, theme } of CELLS) {
     it(`${width}px / ${font}px / ${theme}`, () => {
       const id = `${width}-${font}-${theme}`, origin = new URL(String(Cypress.config('baseUrl'))).origin;
       expect(new URL(origin).hostname).to.equal('127.0.0.1');
       const viewer = { id: 990120, email: 'badges-ui@example.invalid', name: '합성 작성자', handle: 'synthetic_badge_viewer',
         role: 'ROLE_USER', favoriteTeam: null, profileImageUrl: null, hasPassword: true };
       const catalog = '[data-testid="mypage-badge-catalog"]', showcase = '[data-testid="mypage-badge-showcase"]';
+      const failure = '[data-testid="mypage-badge-catalog-error"]', retry = `${failure} [role="alert"] button`;
       const badges = `${showcase} .mypage-season-badge`, values = `${catalog} .mypage-season-stat-value`;
       const badgeIds = ['ticket', 'flame', 'map-pin', 'sparkles', 'crown'], names = ['첫 직관', '불꽃 응원단', '구장 마스터', '승리요정', '레전드'];
       // Fictional diary records only; these are not real games, teams, venues or baseball facts.
@@ -35,9 +39,9 @@ describe('My Page badge read states with non-production diary fixtures', () => {
       let mode: 'error' | 'empty' | 'partial' | 'full' = 'error', foreignBlocked = 0, profileReads = 0, finished = false, release!: () => void;
       const gate = new Cypress.Promise<void>((resolve) => { release = resolve; });
       const persist = () => cy.then(() => cy.writeFile(`${Cypress.config('screenshotsFolder')}/badges-${id}.json`, {
-        width, font, theme, pressureOnly, reads, mutations, unexpected, findings, observations, foreignBlocked, profileReads, finished,
+        width, font, theme, reads, mutations, unexpected, findings, observations, foreignBlocked, profileReads, finished,
       }));
-      cy.intercept({ url: '**', middleware: true }, (req) => {
+      cy.intercept({ url: EXCEPT_LOCAL_STATIC_FILES, middleware: true }, (req) => {
         const url = new URL(req.url);
         if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
           mutations.push(`${req.method} ${url.href}`); return req.reply({ statusCode: 503, body: 'SYNTHETIC_BLOCKED_MUTATION' });
@@ -121,13 +125,19 @@ describe('My Page badge read states with non-production diary fixtures', () => {
       cy.viewport(width, width === 1280 ? 900 : 844); visit();
       cy.contains('배지 도감을 불러오는 중...').should('exist'); cy.get(catalog).should('not.exist'); sample('.mypage-season-view-scope', 'held');
       cy.then(() => release()); cy.wait('@entries'); cy.wait('@statistics'); cy.wait('@statistics');
-      cy.get(catalog).should('exist'); assertBadges(empty); sample(catalog, 'failed-overview');
-      cy.get(catalog).then(($el) => {
-        const hasFailure = /불러오지 못|실패|오류/.test($el.text()); observations.push({ state: 'failure-status', hasFailure, earned: 0 });
-        if (!hasFailure) findings.push('statistics503: zero/unearned catalogue without failure message');
+      // A failed read must say so, and must not claim that the viewer earned nothing.
+      cy.contains(`${failure} [role="alert"]`, '배지를 불러오지 못했어요').should('exist');
+      cy.get(catalog).should('not.exist'); cy.get(badges).should('not.exist'); cy.contains(failure, '미획득').should('not.exist');
+      cy.get(failure).invoke('text').should('not.match', /\d/); sample(failure, 'failed-overview');
+      cy.get(retry).should('have.text', '다시 시도').then(($el) => {
+        const r = $el[0].getBoundingClientRect(); observations.push({ state: 'failure-retry', width: r.width, height: r.height });
+        if (r.width < 43.99 || r.height < 43.99) findings.push('failure retry: target size');
       });
       for (const [nextMode, data] of [['empty', empty], ['partial', partial], ['full', full]] as const) {
-        cy.then(() => { mode = nextMode; }); visit(); cy.wait('@entries'); cy.wait('@statistics'); assertBadges(data);
+        cy.then(() => { mode = nextMode; });
+        // The first catalogue comes from the retry button, not from a reload.
+        if (nextMode === 'empty') { align(retry); cy.get(retry).click(); } else { visit(); cy.wait('@entries'); }
+        cy.wait('@statistics'); cy.get(failure).should('not.exist'); assertBadges(data);
         sample(catalog, `${nextMode}-overview`); sample(showcase, `${nextMode}-badges`); criteria(nextMode);
       }
       const tail = `${catalog} .mypage-season-list-row`;
@@ -137,7 +147,7 @@ describe('My Page badge read states with non-production diary fixtures', () => {
         observations.push({ state: 'tail-reach', clear, copy: el.textContent }); if (!clear) findings.push('tail: aligned center occluded');
       });
       cy.then(() => {
-        expect(reads.filter((value) => value.endsWith(':entries'))).to.deep.equal(['error:entries','empty:entries','partial:entries','full:entries']);
+        expect(reads.filter((value) => value.endsWith(':entries'))).to.deep.equal(['error:entries','partial:entries','full:entries']);
         expect(reads.filter((value) => value.endsWith(':statistics'))).to.deep.equal(['error:statistics','error:statistics','empty:statistics','partial:statistics','full:statistics']);
         expect(mutations).to.deep.equal([]); expect(unexpected).to.deep.equal([]); finished = true;
       }); persist(); cy.then(() => expect(findings, 'bounded design findings').to.deep.equal([]));
