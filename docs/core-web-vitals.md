@@ -205,5 +205,9 @@ status:
   handlers, and third-party scripts.
 - CLS failure: reserve image, ad, font, and skeleton space before content
   loads.
-- Lab-only failure: reproduce locally with `npm run gate:cwv:lab`, then inspect
-  `reports/cwv-lab-audit.md` for the route and viewport that crossed the SLO.
+- The lab audit loads the first route once before scoring, so browser cold start
+  does not count. The report lists that load as `Warm-up (not scored)`.
+- Lab-only failure: read the lines after `[cwv:lab] gate failed` in the job log.
+  Each one names the route, viewport, metric, p75, limit, and per-iteration
+  samples. Then reproduce locally with `npm run gate:cwv:lab` and inspect
+  `reports/cwv-lab-audit.md` for the layout shift sources.
