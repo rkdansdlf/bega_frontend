@@ -14,6 +14,7 @@ import type {
 import { formatDateString } from '../../utils/diary';
 import { ProfileAvatar } from '../ui/ProfileAvatar';
 import { MyPageTicketIcon } from './MyPageFlowIcons';
+import MyPageSeasonEmptyState from './MyPageSeasonEmptyState';
 
 const MyPageSeasonTimelineRuntime = lazy(() => import('./MyPageSeasonTimelineRuntime'));
 
@@ -256,7 +257,23 @@ export default function MyPageSeasonLogRuntime({
   const visualQaStateOverride = import.meta.env.PROD === true
     ? undefined
     : requestedVisualQaStateOverride;
-  const { diaryEntries, statistics, isLoading } = useDiaryStatistics(visualQaStateOverride);
+  const {
+    diaryEntries,
+    statistics,
+    isLoading: isLoadingStatistics,
+    isLoadingDiaryEntries,
+    isDiaryEntriesUnavailable,
+    isStatisticsUnavailable,
+    refetchDiaryEntries,
+    refetchStatistics,
+  } = useDiaryStatistics(visualQaStateOverride);
+  const [isRetrying, setIsRetrying] = useState(false);
+  const headingRef = useRef<HTMLHeadingElement | null>(null);
+  const shouldFocusHeadingRef = useRef(false);
+  // A failed read says nothing about the record, so it must not look like a season without games.
+  // A retry puts the query back to pending; keep this screen until it settles.
+  const showReadError = isDiaryEntriesUnavailable || isRetrying;
+  const isLoading = !isRetrying && (isLoadingStatistics || isLoadingDiaryEntries);
   const [flashingEntryId, setFlashingEntryId] = useState<number | null>(null);
   const [statsScope, setStatsScope] = useState<DiaryStatsScope>('all');
   const [resultFilter, setResultFilter] = useState<ResultFilter>('all');
@@ -340,6 +357,26 @@ export default function MyPageSeasonLogRuntime({
     }
   }, []);
 
+  const handleRetry = async () => {
+    if (isRetrying) return;
+    setIsRetrying(true);
+    const [entriesResult] = await Promise.all([
+      refetchDiaryEntries(),
+      isStatisticsUnavailable ? refetchStatistics() : undefined,
+    ]);
+    shouldFocusHeadingRef.current = entriesResult.isSuccess;
+    setIsRetrying(false);
+  };
+
+  // The retry button goes away once the record is back, so hand its focus to the heading.
+  useEffect(() => {
+    if (!showReadError && shouldFocusHeadingRef.current) {
+      shouldFocusHeadingRef.current = false;
+      headingRef.current?.focus({ preventScroll: true });
+      headingRef.current?.scrollIntoView({ block: 'center' });
+    }
+  }, [showReadError]);
+
   const scrollToEntry = (entryId: number): boolean => {
     const target = document.getElementById(`mypage-log-entry-${entryId}`) as HTMLElement | null;
     if (!target) {
@@ -399,10 +436,18 @@ export default function MyPageSeasonLogRuntime({
     <section className="mypage-season-section" data-screen-label="시즌 로그">
       <div className="mypage-season-head">
         <div>
-          <h1>{seasonYear} 시즌 로그</h1>
-          <p>
-            {scopeLabel} 직관 기록 <b>{totalCount}</b>회 · <b>{winCount}</b>승 <b>{drawCount}</b>무 <b>{lossCount}</b>패 · 승률 <b>{winRate.toFixed(0)}%</b>
-          </p>
+          <h1
+            ref={headingRef}
+            tabIndex={-1}
+            className="rounded-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          >
+            {showReadError ? '시즌 로그' : `${seasonYear} 시즌 로그`}
+          </h1>
+          {!showReadError && (
+            <p>
+              {scopeLabel} 직관 기록 <b>{totalCount}</b>회 · <b>{winCount}</b>승 <b>{drawCount}</b>무 <b>{lossCount}</b>패 · 승률 <b>{winRate.toFixed(0)}%</b>
+            </p>
+          )}
         </div>
         <button
           type="button"
@@ -415,106 +460,122 @@ export default function MyPageSeasonLogRuntime({
         </button>
       </div>
 
-      <div className="mypage-season-filters mypage-season-stat-scope">
-        <div className="mypage-season-seg" role="tablist" aria-label="시즌 범위">
-          {STATS_SCOPE_OPTIONS.map((option) => (
-            <button
-              key={option.value}
-              type="button"
-              role="tab"
-              aria-selected={statsScope === option.value}
-              className={statsScope === option.value ? 'is-active' : ''}
-              onClick={() => setStatsScope(option.value)}
-              disabled={!canUseScopedSeasonEntries && option.value !== 'all'}
-            >
-              {option.label}
-            </button>
-          ))}
+      {showReadError ? (
+        <div role="alert" data-testid="mypage-season-log-error">
+          <MyPageSeasonEmptyState
+            icon={<MyPageTicketIcon />}
+            title="직관 기록을 불러오지 못했어요"
+            description="남긴 기록은 그대로예요. 잠시 후 다시 시도해주세요."
+            actionLabel={isRetrying ? '불러오는 중...' : '다시 시도'}
+            onAction={() => void handleRetry()}
+            tone="danger"
+          />
         </div>
-      </div>
+      ) : (
+        <>
+          <div className="mypage-season-filters mypage-season-stat-scope">
+            <div className="mypage-season-seg" role="tablist" aria-label="시즌 범위">
+              {STATS_SCOPE_OPTIONS.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  role="tab"
+                  aria-selected={statsScope === option.value}
+                  className={statsScope === option.value ? 'is-active' : ''}
+                  onClick={() => setStatsScope(option.value)}
+                  disabled={!canUseScopedSeasonEntries && option.value !== 'all'}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
-      <div className="mypage-season-panel" data-screen-label="시즌 히트맵" data-testid="mypage-season-heatmap">
-        <div className="mypage-season-heat-head">
-          <span className="mypage-season-heat-title">{seasonYear} 시즌 {scopeLabel} 직관 히트맵</span>
-          <span className="mypage-season-heat-sub">3월~10월 KBO 시즌 · 셀을 클릭하면 해당 기록으로 이동해요</span>
-        </div>
-        <div className="mypage-season-heat-scroll">
-          <div
-            className="mypage-season-heat-months"
-            style={{ gridTemplateColumns: `repeat(${heatmap.totalColumns}, minmax(24px, 1fr))` }}
-            aria-hidden="true"
-          >
-            {heatmap.monthLabels.map((month) => (
-              <span
-                key={month.month}
-                style={{ gridColumn: `${month.startColumn} / span ${month.span}` }}
+          <div className="mypage-season-panel" data-screen-label="시즌 히트맵" data-testid="mypage-season-heatmap">
+            <div className="mypage-season-heat-head">
+              <span className="mypage-season-heat-title">{seasonYear} 시즌 {scopeLabel} 직관 히트맵</span>
+              <span className="mypage-season-heat-sub">3월~10월 KBO 시즌 · 셀을 클릭하면 해당 기록으로 이동해요</span>
+            </div>
+            <div className="mypage-season-heat-scroll">
+              <div
+                className="mypage-season-heat-months"
+                style={{ gridTemplateColumns: `repeat(${heatmap.totalColumns}, minmax(24px, 1fr))` }}
+                aria-hidden="true"
               >
-                {month.label}
-              </span>
-            ))}
-          </div>
-          <div className="mypage-season-heat-body">
-            <div className="mypage-season-heat-dows" aria-hidden="true">
-              <span />
-              <span>월</span>
-              <span />
-              <span>수</span>
-              <span />
-              <span>금</span>
-              <span />
-            </div>
-            <div
-              className="mypage-season-heat-grid"
-              data-vqa-touch-target="compact"
-              style={{ gridTemplateColumns: `repeat(${heatmap.totalColumns}, minmax(24px, 1fr))` }}
-            >
-              {heatmap.cells.map((cell) => {
-                const className = `mypage-season-cell ${getHeatLevelClass(cell.entry)}`.trim();
-                if (!cell.entry) {
-                  return (
-                    <span
-                      key={cell.id}
-                      className={className}
-                      style={cell.hidden ? { visibility: 'hidden' } : undefined}
-                      aria-hidden="true"
-                    />
-                  );
-                }
+                {heatmap.monthLabels.map((month) => (
+                  <span
+                    key={month.month}
+                    style={{ gridColumn: `${month.startColumn} / span ${month.span}` }}
+                  >
+                    {month.label}
+                  </span>
+                ))}
+              </div>
+              <div className="mypage-season-heat-body">
+                <div className="mypage-season-heat-dows" aria-hidden="true">
+                  <span />
+                  <span>월</span>
+                  <span />
+                  <span>수</span>
+                  <span />
+                  <span>금</span>
+                  <span />
+                </div>
+                <div
+                  className="mypage-season-heat-grid"
+                  data-vqa-touch-target="compact"
+                  style={{ gridTemplateColumns: `repeat(${heatmap.totalColumns}, minmax(24px, 1fr))` }}
+                >
+                  {heatmap.cells.map((cell) => {
+                    const className = `mypage-season-cell ${getHeatLevelClass(cell.entry)}`.trim();
+                    if (!cell.entry) {
+                      return (
+                        <span
+                          key={cell.id}
+                          className={className}
+                          style={cell.hidden ? { visibility: 'hidden' } : undefined}
+                          aria-hidden="true"
+                        />
+                      );
+                    }
 
-                return (
-                  <button
-                    key={cell.id}
-                    type="button"
-                    className={className}
-                    data-testid="mypage-season-heatmap-cell"
-                    title={`${cell.dayLabel} · ${cell.entry.team || '직관 기록'} · ${getEntryStatusLabel(cell.entry)}`}
-                    aria-label={`${cell.dayLabel} ${cell.entry.team || '직관 기록'}로 이동`}
-                    onClick={() => handleHeatCellClick(cell.entry!)}
-                  />
-                );
-              })}
+                    return (
+                      <button
+                        key={cell.id}
+                        type="button"
+                        className={className}
+                        data-testid="mypage-season-heatmap-cell"
+                        title={`${cell.dayLabel} · ${cell.entry.team || '직관 기록'} · ${getEntryStatusLabel(cell.entry)}`}
+                        aria-label={`${cell.dayLabel} ${cell.entry.team || '직관 기록'}로 이동`}
+                        onClick={() => handleHeatCellClick(cell.entry!)}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+            <div className="mypage-season-heat-foot">
+              <span className="mypage-season-legend">
+                적게
+                <i style={{ background: 'var(--mp-surface-hi)' }} />
+                <i style={{ background: 'var(--mp-win-bg-dim)' }} />
+                <i style={{ background: 'var(--mp-win-bg-soft-65)' }} />
+                <i style={{ background: 'var(--mp-accent)' }} />
+                많이
+              </span>
+              <span className="mypage-season-legend">
+                <i style={{ background: 'var(--mp-draw-bg-soft-65)' }} />
+                예정
+              </span>
+              <div className="mypage-season-kpis">
+                {maxMonth && <span>{maxMonth[0]}월 <b>{maxMonth[1]}</b>회로 최다</span>}
+                <span>예정 <b>{scheduledCount}</b>회</span>
+              </div>
             </div>
           </div>
-        </div>
-        <div className="mypage-season-heat-foot">
-          <span className="mypage-season-legend">
-            적게
-            <i style={{ background: 'var(--mp-surface-hi)' }} />
-            <i style={{ background: 'var(--mp-win-bg-dim)' }} />
-            <i style={{ background: 'var(--mp-win-bg-soft-65)' }} />
-            <i style={{ background: 'var(--mp-accent)' }} />
-            많이
-          </span>
-          <span className="mypage-season-legend">
-            <i style={{ background: 'var(--mp-draw-bg-soft-65)' }} />
-            예정
-          </span>
-          <div className="mypage-season-kpis">
-            {maxMonth && <span>{maxMonth[0]}월 <b>{maxMonth[1]}</b>회로 최다</span>}
-            <span>예정 <b>{scheduledCount}</b>회</span>
-          </div>
-        </div>
-      </div>
+
+        </>
+      )}
 
       <div className="mypage-season-composer">
         <ProfileAvatar
@@ -535,42 +596,46 @@ export default function MyPageSeasonLogRuntime({
         </button>
       </div>
 
-      <div className="mypage-season-filters" data-screen-label="기록 필터">
-        <div className="mypage-season-seg" aria-label="결과 필터">
-          {RESULT_FILTERS.map((filter) => (
-            <button
-              type="button"
-              key={filter.key}
-              className={resultFilter === filter.key ? 'is-active' : undefined}
-              aria-pressed={resultFilter === filter.key}
-              onClick={() => setResultFilter(filter.key)}
+      {!showReadError && (
+        <>
+          <div className="mypage-season-filters" data-screen-label="기록 필터">
+            <div className="mypage-season-seg" aria-label="결과 필터">
+              {RESULT_FILTERS.map((filter) => (
+                <button
+                  type="button"
+                  key={filter.key}
+                  className={resultFilter === filter.key ? 'is-active' : undefined}
+                  aria-pressed={resultFilter === filter.key}
+                  onClick={() => setResultFilter(filter.key)}
+                >
+                  {filter.label}
+                </button>
+              ))}
+            </div>
+            <select
+              className="mypage-season-select"
+              aria-label="상대팀 필터"
+              value={opponentFilter}
+              onChange={(event) => setOpponentFilter(event.target.value)}
             >
-              {filter.label}
-            </button>
-          ))}
-        </div>
-        <select
-          className="mypage-season-select"
-          aria-label="상대팀 필터"
-          value={opponentFilter}
-          onChange={(event) => setOpponentFilter(event.target.value)}
-        >
-          <option value="all">상대팀 전체</option>
-          {opponentOptions.map((opponent) => (
-            <option key={opponent} value={opponent}>{opponent}</option>
-          ))}
-        </select>
-        <span className="mypage-season-filter-count">기록 {filteredSeasonEntries.length}개</span>
-      </div>
+              <option value="all">상대팀 전체</option>
+              {opponentOptions.map((opponent) => (
+                <option key={opponent} value={opponent}>{opponent}</option>
+              ))}
+            </select>
+            <span className="mypage-season-filter-count">기록 {filteredSeasonEntries.length}개</span>
+          </div>
 
-      <Suspense fallback={<MyPageSeasonTimelineFallback />}>
-        <MyPageSeasonTimelineRuntime
-          entries={filteredSeasonEntries}
-          scopeLabel={scopeLabel}
-          flashingEntryId={flashingEntryId}
-          onOpenDiaryEditor={onOpenDiaryEditor}
-        />
-      </Suspense>
+          <Suspense fallback={<MyPageSeasonTimelineFallback />}>
+            <MyPageSeasonTimelineRuntime
+              entries={filteredSeasonEntries}
+              scopeLabel={scopeLabel}
+              flashingEntryId={flashingEntryId}
+              onOpenDiaryEditor={onOpenDiaryEditor}
+            />
+          </Suspense>
+        </>
+      )}
     </section>
   );
 }

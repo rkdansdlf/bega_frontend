@@ -106,3 +106,77 @@ test('chat UI boundary does not display a v2 SSE producer message without public
     },
   );
 });
+
+test('useChatBot re-exports storage key and failure text helpers from chatBotStorageAndHelpers', async () => {
+  const extracted = await import('./chatBotStorageAndHelpers');
+
+  assert.equal(getChatBotCurrentSessionStorageKey, extracted.getChatBotCurrentSessionStorageKey);
+  assert.equal(getChatBotCurrentSessionTitleStorageKey, extracted.getChatBotCurrentSessionTitleStorageKey);
+  assert.equal(getChatBotPendingMessageStorageKey, extracted.getChatBotPendingMessageStorageKey);
+  assert.equal(resolveChatBotFailureText, extracted.resolveChatBotFailureText);
+});
+
+test('chatBotStorageAndHelpers trims titles, sorts sessions, and builds persistence payload', async () => {
+  const {
+    buildAssistantPersistencePayload,
+    buildSessionTitle,
+    sortSessions,
+  } = await import('./chatBotStorageAndHelpers');
+
+  const longTitle = buildSessionTitle('  KIA   타이거즈  '.repeat(10));
+  assert.ok(longTitle.endsWith('...'));
+  assert.ok(longTitle.length <= 60);
+
+  const sorted = sortSessions([
+    { sessionId: 1, title: 'older', lastMessageAt: '2026-12-30T01:00:00Z' } as never,
+    { sessionId: 2, title: 'newer', lastMessageAt: '2026-12-30T02:00:00Z' } as never,
+  ]);
+  assert.deepEqual(sorted.map((item) => item.sessionId), [2, 1]);
+
+  const payload = buildAssistantPersistencePayload('중단됨', 'CANCELLED', null);
+  assert.equal(payload.content, '중단됨');
+  assert.equal(payload.status, 'CANCELLED');
+  assert.equal(payload.cancelled, true);
+  assert.equal(payload.errorCode, null);
+});
+
+test('computeChatBotRateLimitWaitSeconds applies exponential backoff, retryAfter floor, and 40s cap', async () => {
+  const { computeChatBotRateLimitWaitSeconds } = await import('./useChatBotStreamRunner');
+
+  // Stage 1: base 10s + min jitter 1s = 11s
+  assert.deepEqual(
+    computeChatBotRateLimitWaitSeconds(0, undefined, () => 0),
+    { nextFailureCount: 1, waitSeconds: 11 },
+  );
+  // Stage 2: base 20s + max jitter 2s = 22s
+  assert.deepEqual(
+    computeChatBotRateLimitWaitSeconds(1, undefined, () => 0.99),
+    { nextFailureCount: 2, waitSeconds: 22 },
+  );
+  // Stage 3+: capped at failureCount=3 and waitSeconds=40s
+  assert.deepEqual(
+    computeChatBotRateLimitWaitSeconds(3, 55, () => 0.5),
+    { nextFailureCount: 3, waitSeconds: 40 },
+  );
+  // Server Retry-After larger than exponential backoff is respected
+  assert.deepEqual(
+    computeChatBotRateLimitWaitSeconds(0, 25, () => 0),
+    { nextFailureCount: 1, waitSeconds: 26 },
+  );
+});
+
+test('findFeedbackQuestionForBotMessage resolves nearest user prompt and respects guards', async () => {
+  const { findFeedbackQuestionForBotMessage } = await import('./useChatBotSessionActions');
+
+  const messages = [
+    { id: 'u1', sender: 'user', text: '  김도영 2025 시즌 성적 알려줘  ', status: 'COMPLETED' },
+    { id: 'b1', sender: 'bot', text: '요약입니다.', status: 'COMPLETED' },
+    { id: 'b2', sender: 'bot', text: '이미 평가됨', status: 'COMPLETED', feedbackRating: 'UP' },
+    { id: 'b3', sender: 'bot', text: '오류', status: 'ERROR' },
+  ] as never;
+
+  assert.equal(findFeedbackQuestionForBotMessage(messages, 'b1'), '김도영 2025 시즌 성적 알려줘');
+  assert.equal(findFeedbackQuestionForBotMessage(messages, 'b1', 6), '김도영 20');
+  assert.equal(findFeedbackQuestionForBotMessage(messages, 'b2'), null);
+  assert.equal(findFeedbackQuestionForBotMessage(messages, 'b3'), null);
+});
