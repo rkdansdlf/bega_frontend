@@ -135,7 +135,7 @@ export default function QuoteRepostEditor({
                         >
                             <XIcon className="w-5 h-5 text-gray-500" />
                         </button>
-                        <h2 className="text-base font-semibold text-gray-900 dark:text-white">
+                        <h2 className="text-base font-semibold text-foreground">
                             인용 리포스트
                         </h2>
                         <button
@@ -174,7 +174,7 @@ export default function QuoteRepostEditor({
 
                             <div className="flex-1 min-w-0">
                                 <div className="flex items-center gap-1.5 text-body mb-2">
-                                    <span className="font-semibold text-gray-900 dark:text-white">
+                                    <span className="font-semibold text-foreground">
                                     {userName}
                                     </span>
                                 <span className="text-gray-500 dark:text-white">
@@ -187,7 +187,7 @@ export default function QuoteRepostEditor({
                                 value={content}
                                 onChange={(e) => setContent(e.target.value)}
                                 placeholder="내 의견을 추가하세요..."
-                                className="w-full min-h-[100px] resize-none border-0 bg-transparent text-gray-900 dark:text-white placeholder-gray-400 focus:ring-0 focus:outline-none text-base leading-relaxed"
+                                className="w-full min-h-[100px] resize-none border-0 bg-transparent text-foreground placeholder-gray-400 focus:ring-0 focus:outline-none text-base leading-relaxed"
                                 disabled={isSubmitting}
                                 autoFocus
                             />
@@ -206,7 +206,7 @@ export default function QuoteRepostEditor({
                                     ? 'text-red-600 dark:text-red-500'
                                     : remainingChars <= 50
                                     ? 'text-yellow-500'
-                                    : 'text-gray-500 dark:text-gray-400'
+                                    : 'text-muted-foreground'
                             }`}
                         >
                             {remainingChars}

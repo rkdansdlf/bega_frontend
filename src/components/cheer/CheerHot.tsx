@@ -31,7 +31,7 @@ export default function CheerHot({
 
     if (hotPostsState === 'loading') {
         return (
-            <div data-testid="cheer-hot" className="bg-card dark:bg-[var(--cheer-sub-card)] rounded-2xl p-5 border border-border">
+            <div data-testid="cheer-hot" className="bg-card dark:bg-[var(--cheer-sub-card)] rounded-xl p-5 border border-border">
                 <div className="flex items-center gap-2 mb-4">
                     <FlameIcon className="w-5 h-5 text-red-600 fill-red-500 dark:text-red-400 dark:fill-red-400" />
                     <h2 className="text-lg font-bold text-red-700 dark:text-red-400">인기 피드</h2>
@@ -51,7 +51,7 @@ export default function CheerHot({
 
     if (hotPostsState === 'error') {
         return (
-            <div data-testid="cheer-hot" className="bg-card dark:bg-[var(--cheer-sub-card)] rounded-2xl p-5 border border-border">
+            <div data-testid="cheer-hot" className="bg-card dark:bg-[var(--cheer-sub-card)] rounded-xl p-5 border border-border">
                 <div className="flex items-center gap-2 mb-3">
                     <AlertCircleIcon className="w-5 h-5 text-red-600 dark:text-red-400" />
                     <h2 className="text-lg font-bold text-red-700 dark:text-red-400">인기 피드</h2>
@@ -80,7 +80,7 @@ export default function CheerHot({
 
     if (!hotPosts.length) {
         return (
-            <div data-testid="cheer-hot" className="bg-card dark:bg-[var(--cheer-sub-card)] rounded-2xl p-5 border border-border">
+            <div data-testid="cheer-hot" className="bg-card dark:bg-[var(--cheer-sub-card)] rounded-xl p-5 border border-border">
                 <div className="flex items-center gap-2 mb-4">
                     <FlameIcon className="w-5 h-5 text-red-600 fill-red-500 dark:text-red-400 dark:fill-red-400" />
                     <h2 className="text-lg font-bold text-red-700 dark:text-red-400">인기 피드</h2>
@@ -91,7 +91,7 @@ export default function CheerHot({
     }
 
     return (
-        <div data-testid="cheer-hot" className="bg-card dark:bg-[var(--cheer-sub-card)] rounded-2xl p-5 border border-border">
+        <div data-testid="cheer-hot" className="bg-card dark:bg-[var(--cheer-sub-card)] rounded-xl p-5 border border-border">
             <div className="flex items-center gap-2 mb-4">
                 <FlameIcon className="w-5 h-5 text-red-600 fill-red-500 dark:text-red-400 dark:fill-red-400" />
                 <h2 className="text-lg font-bold text-red-700 dark:text-red-400">인기 피드</h2>

@@ -96,7 +96,7 @@ export default function CheerSidebarPanels({
         <div data-testid="cheer-sidebar-panels" className="flex w-full flex-col gap-4">
             <CheerThemeControl accentColor={teamAccent} compact />
 
-            <div data-testid="cheer-sidebar-team" className="min-h-[140px] rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] p-4">
+            <div data-testid="cheer-sidebar-team" className="min-h-[140px] rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] p-4">
                 <div className="flex items-center gap-3">
                     <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--cheer-chip-bg)]">
                         <TeamLogo teamId={teamLogoId} team={teamLabel} size={48} />
@@ -136,7 +136,7 @@ export default function CheerSidebarPanels({
                 )}
             </div>
 
-            <div data-testid="cheer-sidebar-games" className="min-h-[188px] rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] p-4">
+            <div data-testid="cheer-sidebar-games" className="min-h-[188px] rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] p-4">
                     <p className="text-body font-bold text-[#0F172A] dark:text-white">오늘 경기</p>
                 {gamesState === 'loading' ? (
                     <div className="mt-3 space-y-3">
@@ -224,7 +224,7 @@ export default function CheerSidebarPanels({
                 fallback={(
                     <div className="space-y-4">
                         {[1, 2].map((item) => (
-                            <div key={item} className="h-32 animate-pulse rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] p-4">
+                            <div key={item} className="h-32 animate-pulse rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-sub-card)] p-4">
                                 <div className="h-4 w-28 rounded bg-[var(--cheer-chip-bg)]" />
                                 <div className="mt-4 h-16 rounded-xl bg-[var(--cheer-chip-bg)]" />
                             </div>

@@ -288,7 +288,7 @@ export default function CheerDetailArticleRuntime({
     const statsAsideFallback = (
         <aside>
             <div
-                className="rounded-2xl border bg-white/85 p-2.5 shadow-sm dark:border-white/10 dark:bg-slate-900/80"
+                className="rounded-xl border bg-white/85 p-2.5 dark:border-white/10 dark:bg-slate-900/80"
                 style={primaryBorderStyle}
                 aria-busy="true"
                 aria-label="응원 현황 불러오는 중"
@@ -313,7 +313,7 @@ export default function CheerDetailArticleRuntime({
     return (
         <article
             data-testid="cheer-detail-article"
-            className="relative mt-4 overflow-hidden rounded-3xl border bg-[var(--cheer-card-bg)] font-sans shadow-lg"
+            className="relative mt-4 overflow-hidden rounded-xl border bg-[var(--cheer-card-bg)] font-sans"
             style={primaryBorderStyle}
         >
             <div className="absolute inset-x-0 top-0 h-1.5" style={{ backgroundColor: detailAccent }} />
@@ -503,7 +503,7 @@ export default function CheerDetailArticleRuntime({
                     <div className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1fr)_196px]">
                         <div className="min-w-0">
                             <div
-                                className="rounded-22 border bg-[var(--cheer-sub-card)] px-[16px] py-4 shadow-sm sm:p-5"
+                                className="rounded-xl border bg-[var(--cheer-sub-card)] px-[16px] py-4 sm:p-5"
                                 style={primaryBorderStyle}
                             >
                                 {isSimpleRepost && selectedPost.originalDeleted && originalEmbeddedPost ? (
@@ -520,7 +520,7 @@ export default function CheerDetailArticleRuntime({
                                     </Suspense>
                                 ) : (
                                     <>
-                                        <div className="whitespace-pre-wrap break-keep break-words text-body leading-6 font-bold text-slate-900 dark:text-white sm:text-body sm:leading-7">
+                                        <div className="whitespace-pre-wrap break-keep break-words text-body leading-6 font-bold text-foreground sm:text-body sm:leading-7">
                                             {renderCheerContent(displayContent, hashtagAccentText, handleTagClick)}
                                         </div>
 

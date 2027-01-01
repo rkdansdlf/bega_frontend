@@ -20,7 +20,7 @@ import PlainDialog from '../ui/plain-dialog';
 
 // Opened below a dialog's scrolling body, the picker landed under its fold (3-4% visible);
 // the hook flips it above the button or scrolls it into view, and keeps it inside the dialog.
-const emojiPickerSize = { width: 300, height: 400 };
+const emojiPickerSize = { width: 300, height: 320 };
 
 export interface CommentModalVisualQaStateOverride {
     content?: string;
@@ -125,7 +125,7 @@ export default function CommentModal({
             onClose={onClose}
             title="댓글 남기기"
             contentTestId="comment-modal"
-            className="max-w-[600px] overflow-hidden border-none bg-white dark:bg-card"
+            className="max-w-[600px] overflow-hidden border-none bg-card"
             bodyClassName="p-4"
         >
             <div className="flex gap-3 mb-6 relative">
@@ -156,7 +156,7 @@ export default function CommentModal({
                     </div>
                     <p className="text-body text-[#0f1419] dark:text-white line-clamp-3 mb-2">{post.content}</p>
                     <div className="text-body text-[#536471] dark:text-slate-300">
-                        <span className="text-indigo-500 font-semibold dark:text-indigo-300">@{post.authorHandle || post.author}</span> 님에게 댓글 남기는 중
+                        <span className="text-primary font-semibold dark:text-primary-light">@{post.authorHandle || post.author}</span> 님에게 댓글 남기는 중
                     </div>
                 </div>
             </div>
@@ -213,7 +213,7 @@ export default function CommentModal({
                                     data-testid="comment-modal-emoji"
                                     aria-label="이모지 선택"
                                     aria-expanded={showEmojiPicker}
-                                    className="flex h-11 w-11 items-center justify-center rounded-full text-indigo-500 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:hover:bg-input/50"
+                                    className="flex h-11 w-11 items-center justify-center rounded-full text-primary dark:text-primary-light transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 dark:hover:bg-input/50"
                                 >
                                     <SmileIcon className="w-5 h-5" />
                                 </button>
@@ -224,6 +224,7 @@ export default function CommentModal({
                                         style={{ left: emojiPlacement.offsetX, maxWidth: emojiPlacement.maxWidth }}
                                     >
                                         <LazyEmojiPicker
+                                            {...emojiPickerSize}
                                             isDarkMode={isDarkMode}
                                             onEmojiSelect={handleEmojiSelect}
                                         />
@@ -235,7 +236,7 @@ export default function CommentModal({
                             onClick={handleSubmit}
                             data-testid="comment-modal-submit"
                             disabled={!content.trim() || (visualQaStateOverride?.isSubmitting ?? commentMutation.isPending)}
-                            className="rounded-full px-6 font-bold bg-indigo-500 hover:bg-indigo-600 text-white shadow-md transition-all"
+                            className="rounded-full px-6 font-bold bg-primary hover:bg-primary-hover text-primary-foreground transition-all"
                         >
                             {(visualQaStateOverride?.isSubmitting ?? commentMutation.isPending) ? '댓글 중...' : '댓글'}
                         </Button>

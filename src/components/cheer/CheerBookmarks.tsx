@@ -215,7 +215,7 @@ export default function CheerBookmarks({
           </div>
 
           <aside className="sticky top-6 hidden w-[264px] flex-col gap-4 self-start md:flex xl:w-[270px]">
-            <div className="rounded-2xl border border-[var(--cheer-line-10)] p-4 bg-[var(--cheer-sub-card)]">
+            <div className="rounded-xl border border-[var(--cheer-line-10)] p-4 bg-[var(--cheer-sub-card)]">
               <p className="text-base font-bold text-[#0F172A] dark:text-white">북마크 팁</p>
               <p className="mt-2 text-body text-[#64748B] dark:text-white leading-relaxed">
                 게시글 상세에서 북마크를 눌러 저장해보세요. 자주 보는 응원글을 빠르게 찾을 수 있어요.

@@ -45,7 +45,7 @@ export default function EmbeddedPost({ post, onClick, className, linkedContentVa
     if (post.deleted) {
         return (
             <div
-                className="mt-3 rounded-xl border border-dashed border-gray-200 dark:border-border bg-gray-50 dark:bg-card/50 p-4"
+                className="mt-3 rounded-xl border border-dashed border-border bg-gray-50 dark:bg-card/50 p-4"
             >
                 <div className="flex items-center gap-2 text-gray-500 dark:text-white">
                     <TrashIcon className="h-4 w-4" />
@@ -89,7 +89,7 @@ export default function EmbeddedPost({ post, onClick, className, linkedContentVa
                     )}
                 </div>
                     <div className="flex items-center gap-1.5 text-body font-semibold min-w-0">
-                    <span className="font-semibold text-gray-900 dark:text-white truncate">
+                    <span className="font-semibold text-foreground truncate">
                         {post.author}
                     </span>
                     <span className="text-gray-600 dark:text-white truncate">
