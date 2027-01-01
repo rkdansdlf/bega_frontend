@@ -5,7 +5,7 @@ const footerLinkClass = 'inline-flex min-h-11 min-w-11 items-center break-keep p
 
 export default function Footer() {
   return (
-    <footer data-testid="site-footer" className="border-t border-border bg-muted text-foreground pt-8 pb-[var(--mobile-footer-safe-bottom)] lg:py-8">
+    <footer data-testid="site-footer" className="border-t border-border bg-muted text-foreground dark:border-gray-800 dark:bg-gray-900 pt-8 pb-[var(--mobile-footer-safe-bottom)] lg:py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-row items-center gap-3 mb-4">
           <img
