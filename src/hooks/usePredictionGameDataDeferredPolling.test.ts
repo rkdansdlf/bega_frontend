@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
-const readHookSource = () => readFileSync(
-  new URL('./usePredictionGameData.ts', import.meta.url),
+const readHookSource = (filename = './usePredictionGameData.ts') => readFileSync(
+  new URL(filename, import.meta.url),
   'utf-8'
 );
 
@@ -25,19 +25,20 @@ test('usePredictionGameData는 live polling 시작을 post-paint idle work로 �
 
 test('usePredictionGameData는 detail과 vote 상태 priming helper를 노출한다', () => {
   const source = readHookSource();
+  const voteSource = readHookSource('./usePredictionVoteStatus.ts');
 
   assert.match(source, /options: \{ isSeeded\?: boolean \} = \{\}/);
   assert.match(source, /isSeeded: options\.isSeeded \?\? true,/);
   assert.match(source, /const primeGameDetailError = useCallback/);
-  assert.match(source, /const primeVoteStatus = useCallback/);
-  assert.match(source, /const primeVoteStatusError = useCallback/);
+  assert.match(voteSource, /const primeVoteStatus = useCallback/);
+  assert.match(voteSource, /const primeVoteStatusError = useCallback/);
   assert.match(source, /primeGameDetailError,\n    primeVoteStatus,\n    primeVoteStatusError,/);
 });
 
 test('usePredictionGameData는 relay 수동 데이터 오류가 score polling suppression으로 전파되지 않게 분리한다', () => {
   const source = readHookSource();
   const relayStart = source.indexOf('const loadLiveRelaySnapshot = useCallback');
-  const relayEnd = source.indexOf('const loadVoteStatus = useCallback', relayStart);
+  const relayEnd = source.indexOf('const reloadCurrentGameDetail = useCallback', relayStart);
 
   assert.ok(relayStart >= 0);
   assert.ok(relayEnd > relayStart);
