@@ -13,6 +13,7 @@ const user = {
 
 const section = 'section[data-screen-label="시즌 로그"]';
 const seasonLogError = '[data-testid="mypage-season-log-error"]';
+const seasonStatsError = '[data-testid="mypage-season-log-statistics-error"]';
 const heatmap = '[data-testid="mypage-season-heatmap"]';
 const entryCard = '.mypage-season-entry';
 const statsSection = 'section[data-screen-label="나의 기록"]';
@@ -72,6 +73,7 @@ const statistics = {
   scopedStatistics: { all: scoped(7), home: scoped(7), away: scoped(0) },
 };
 const summary = '전체 직관 기록 7회 · 7승 0무 0패 · 승률 100%';
+const summaryFromEntries = '전체 직관 기록 2회 · 1승 0무 1패 · 승률 50%';
 
 const cells = [
   { width: 320, height: 844, font: 32, theme: 'dark' },
@@ -121,10 +123,10 @@ describe('MyPage statistics read states', () => {
     });
   };
 
-  const checkLayout = (screenshot: string, { font, theme }: Cell) => {
+  const checkLayout = (screenshot: string, { font, theme }: Cell, panel = statsError) => {
     cy.get('html').should(theme === 'dark' ? 'have.class' : 'not.have.class', 'dark');
-    cy.get(statsError).then(($panel) => $panel[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
-    cy.get(statsError).should(($panel) => {
+    cy.get(panel).then(($panel) => $panel[0].scrollIntoView({ block: 'center', behavior: 'instant' }));
+    cy.get(panel).should(($panel) => {
       const doc = $panel[0].ownerDocument;
       expect(doc.defaultView!.getComputedStyle(doc.documentElement).fontSize).to.equal(`${font}px`);
       expect(doc.documentElement.scrollWidth, 'no sideways scroll').to.be.at.most(doc.defaultView!.innerWidth);
@@ -139,6 +141,7 @@ describe('MyPage statistics read states', () => {
 
   const expectSeasonLog = () => {
     cy.get(seasonLogError).should('not.exist');
+    cy.get(seasonStatsError).should('not.exist');
     cy.get(`${section} .mypage-season-head p`).should('have.text', summary);
     cy.get(`${section} h1`).should('have.text', '2026 시즌 로그');
     cy.get(heatmap).should('be.visible');
@@ -159,6 +162,29 @@ describe('MyPage statistics read states', () => {
       cy.get(statsError).contains('button', '불러오는 중...').should('exist');
       cy.get(statsError).should('not.exist');
       cy.get(`${statsSection} .mypage-season-stat-card`).should('have.length.at.least', 1);
+    });
+
+    it(`the season log keeps counting from the records and offers a statistics retry (${id})`, () => {
+      failing.statistics = true;
+      open(cell);
+      cy.get(seasonStatsError, { timeout: 20000 })
+        .should('have.attr', 'role', 'alert')
+        .and('contain.text', '시즌 통계를 불러오지 못했어요');
+      cy.get(`${section} .mypage-season-head p`).should('have.text', summaryFromEntries);
+      cy.get(entryCard).should('have.length', 2);
+      checkLayout(`season-log-statistics-failure-${id}`, cell, seasonStatsError);
+
+      // A retry that fails again keeps the screen, the button and its focus.
+      cy.get(`${seasonStatsError} button`).focus().click();
+      cy.get(`${seasonStatsError} button`).should('have.text', '불러오는 중...').and('have.focus');
+      cy.get(heatmap).should('exist');
+      cy.get(`${seasonStatsError} button`, { timeout: 20000 }).should('have.text', '다시 시도').and('have.focus');
+
+      cy.then(() => { failing.statistics = false; reads.entries = 0; });
+      cy.get(`${seasonStatsError} button`).click();
+      cy.contains(`${section} h1`, '2026 시즌 로그').should('have.focus');
+      expectSeasonLog();
+      cy.then(() => expect(reads.entries, 'records are not read again').to.equal(0));
     });
   }
 
