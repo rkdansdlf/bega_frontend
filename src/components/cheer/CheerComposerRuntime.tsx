@@ -157,6 +157,11 @@ export default function CheerComposerRuntime({
             return false;
         }
 
+        if (error instanceof Error && error.message === 'favoriteTeam-required') {
+            toast.warning('마이페이지에서 응원팀을 설정해주세요!');
+            return false;
+        }
+
         toast.error(parsedError.message || '게시글 등록에 실패했습니다.');
         return false;
     }, [onRequireLogin, resetAuthState]);
@@ -801,7 +806,8 @@ export default function CheerComposerRuntime({
                                 }
                             } catch (error) {
                                 handleCreateSubmitFailure(error);
-                                if (isLinkedSubmission) throw error;
+                                // 다시 던져야 작성 창이 닫히지 않고 쓰던 글과 이미지가 남는다.
+                                throw error;
                             }
                         }}
                         teamColor={teamColor}

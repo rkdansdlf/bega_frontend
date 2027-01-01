@@ -12,6 +12,8 @@
 # Why the font: cypress/included has no Korean font, so Korean copy renders as .notdef boxes
 # and every text-fit assertion measures the wrong glyph widths. Pretendard is the font the app
 # loads from its CDN (pinned to the same version), mounted so Chromium matches it by name.
+# Why redirector.gvt1.com points at this machine: Electron asks it for a spelling dictionary when it
+# starts. A slow answer reaches the first spec as an outside request and fails specs that allow none.
 set -euo pipefail
 
 port="$1"
@@ -41,7 +43,7 @@ fi
 
 npx start-server-and-test \
   "${server}" "http://127.0.0.1:${port}/" \
-  "docker run --rm --network host --shm-size 2g \
+  "docker run --rm --network host --shm-size 2g --add-host redirector.gvt1.com:127.0.0.1 \
     -v ${root}:/e2e -v ${font_dir}:/usr/share/fonts/truetype/ci-extra:ro -w /e2e \
     --entrypoint npx ${image} cypress run --browser electron --spec ${specs} \
     --config baseUrl=http://127.0.0.1:${port},video=false"

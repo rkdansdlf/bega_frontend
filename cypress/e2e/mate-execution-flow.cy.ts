@@ -225,6 +225,63 @@ describe('Mate execution flow UI', () => {
     });
   });
 
+  it('keeps the check-in button in place while the rest of the page finishes loading', () => {
+    const party = buildParty({ id: 934, hostId: 999, currentParticipants: 2, status: 'CHECKED_IN' });
+    let holdParty = false;
+    let releaseParty!: () => void;
+    const partyGate = new Promise<void>((resolve) => { releaseParty = resolve; });
+
+    cy.intercept('GET', '**/api/parties/934*', async (req) => {
+      if (holdParty) await partyGate;
+      req.reply({ statusCode: 200, body: party });
+    }).as('getSteadyParty');
+    cy.intercept('GET', '**/api/checkin/party/934*', { statusCode: 200, body: [] }).as('getSteadyCheckIns');
+    // The overview above the button is the last part to arrive.
+    cy.intercept(/MateCheckInOverviewRuntime/, { middleware: true }, (req) => {
+      req.on('response', (res) => { res.setDelay(1500); });
+    }).as('overviewCode');
+
+    const tops: number[] = [];
+    cy.visit('/mate/934/checkin?sessionId=session-934', {
+      onBeforeLoad(win) {
+        seedCypressAuthState(win, cypressUser, DEFAULT_CYPRESS_AUTH_TOKEN);
+        const record = () => {
+          const button = win.document.querySelector('[data-testid="mate-check-in-status-check-in"]');
+          // A suspended boundary keeps its finished parts in the page with no box.
+          if (button?.getClientRects().length) {
+            const content = win.document.querySelector('[data-testid="mate-check-in-content"]')!;
+            tops.push(Math.round(button.getBoundingClientRect().top - content.getBoundingClientRect().top));
+          }
+          win.requestAnimationFrame(record);
+        };
+        win.requestAnimationFrame(record);
+      },
+    });
+    cy.wait('@overviewCode');
+    cy.get('[data-testid="checkin-summary-strip"]').should('be.visible');
+    cy.get('[data-testid="mate-check-in-status-check-in"]').should('be.visible');
+    cy.wait(500);
+    cy.then(() => {
+      expect(tops.length, 'frames with the button').to.be.greaterThan(0);
+      expect(Math.max(...tops) - Math.min(...tops), 'button travel while loading').to.be.at.most(2);
+    });
+
+    // A background refetch announces itself without moving the button either.
+    cy.then(() => { holdParty = true; tops.length = 0; });
+    cy.window().then((win) => {
+      const later = Date.now() + 10 * 60 * 1000;
+      cy.stub(win.Date, 'now').callsFake(() => later);
+      win.dispatchEvent(new win.Event('offline'));
+      win.dispatchEvent(new win.Event('online'));
+    });
+    cy.contains('최신 파티 정보를 다시 확인하고 있습니다.').should('exist');
+    cy.then(() => releaseParty());
+    cy.contains('최신 파티 정보를 다시 확인하고 있습니다.').should('not.exist');
+    cy.then(() => {
+      expect(Math.max(...tops) - Math.min(...tops), 'button travel during a refetch').to.be.at.most(2);
+    });
+  });
+
   it('supports direct-entry check-in with a manual code when no QR session is present', () => {
     const party = buildParty({
       id: 932,

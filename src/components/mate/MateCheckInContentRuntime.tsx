@@ -195,8 +195,17 @@ export default function MateCheckInContentRuntime({
     <div data-testid="mate-check-in-content" className="min-w-0 overflow-x-clip">
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0 space-y-6">
-          {overviewPhase === 'fallback' ? overviewFallback : (
-            <Suspense fallback={overviewFallback}>
+          {/* The check-in button sits below the overview. Showing both at once keeps the button from
+              sliding down under the finger when the taller overview replaces its placeholder. */}
+          <Suspense
+            fallback={(
+              <>
+                {overviewFallback}
+                {statusFallback}
+              </>
+            )}
+          >
+            {overviewPhase === 'fallback' ? overviewFallback : (
               <MateCheckInOverviewRuntime
                 party={party}
                 isHost={isHost}
@@ -208,47 +217,37 @@ export default function MateCheckInContentRuntime({
                 remainingCount={remainingCount}
                 myCheckIn={myCheckIn}
               />
-            </Suspense>
-          )}
+            )}
 
-          {isPartyRevalidating && (
-            <Alert className="border-blue-200 bg-blue-50 dark:border-blue-900 dark:bg-blue-950/20">
-              <AlertDescription className="text-body text-blue-700 dark:text-blue-300">
-                최신 파티 정보를 다시 확인하고 있습니다.
-              </AlertDescription>
-            </Alert>
-          )}
+            {qrSessionId && (
+              <Alert className="border-sky-200 bg-sky-50 dark:border-sky-900 dark:bg-sky-950/20">
+                <AlertDescription className="text-body text-sky-800 dark:text-sky-200">
+                  QR 코드로 접속했습니다. QR 정보는 이번 체크인에만 사용됩니다.
+                </AlertDescription>
+              </Alert>
+            )}
 
-          {qrSessionId && (
-            <Alert className="border-sky-200 bg-sky-50 dark:border-sky-900 dark:bg-sky-950/20">
-              <AlertDescription className="text-body text-sky-800 dark:text-sky-200">
-                QR 코드로 접속했습니다. QR 정보는 이번 체크인에만 사용됩니다.
-              </AlertDescription>
-            </Alert>
-          )}
+            {statusLoadError && (
+              <Alert
+                data-testid="mate-check-in-status-error"
+                className="min-w-0 border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/20"
+              >
+                <AlertDescription className="flex flex-wrap items-center justify-between gap-2 text-body text-amber-800 dark:text-amber-200">
+                  <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{statusLoadError}</span>
+                  <Button
+                    data-testid="mate-check-in-status-retry"
+                    variant="outline"
+                    size="touch"
+                    className="w-full shrink-0 border-amber-300 text-amber-800 hover:bg-amber-100 dark:border-amber-900 dark:text-amber-200 dark:hover:bg-amber-950/40 sm:w-auto"
+                    onClick={onRetryStatus}
+                  >
+                    다시 시도
+                  </Button>
+                </AlertDescription>
+              </Alert>
+            )}
 
-          {statusLoadError && (
-            <Alert
-              data-testid="mate-check-in-status-error"
-              className="min-w-0 border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/20"
-            >
-              <AlertDescription className="flex flex-wrap items-center justify-between gap-2 text-body text-amber-800 dark:text-amber-200">
-                <span className="min-w-0 flex-1 [overflow-wrap:anywhere]">{statusLoadError}</span>
-                <Button
-                  data-testid="mate-check-in-status-retry"
-                  variant="outline"
-                  size="touch"
-                  className="w-full shrink-0 border-amber-300 text-amber-800 hover:bg-amber-100 dark:border-amber-900 dark:text-amber-200 dark:hover:bg-amber-950/40 sm:w-auto"
-                  onClick={onRetryStatus}
-                >
-                  다시 시도
-                </Button>
-              </AlertDescription>
-            </Alert>
-          )}
-
-          {statusPhase === 'fallback' ? statusFallback : (
-            <Suspense fallback={statusFallback}>
+            {statusPhase === 'fallback' ? statusFallback : (
               <MateCheckInStatusRuntime
                 isCheckedIn={isCheckedIn}
                 isChecking={isChecking}
@@ -262,7 +261,16 @@ export default function MateCheckInContentRuntime({
                 onCheckIn={onCheckIn}
                 onComplete={onComplete}
               />
-            </Suspense>
+            )}
+          </Suspense>
+
+          {/* Comes and goes with background refetches, so it stays below the check-in button. */}
+          {isPartyRevalidating && (
+            <Alert className="border-blue-200 bg-blue-50 dark:border-blue-900 dark:bg-blue-950/20">
+              <AlertDescription className="text-body text-blue-700 dark:text-blue-300">
+                최신 파티 정보를 다시 확인하고 있습니다.
+              </AlertDescription>
+            </Alert>
           )}
 
           {rosterPhase === 'fallback' ? rosterFallback : (
