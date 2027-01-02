@@ -90,7 +90,7 @@ describe('Clean guest Cheer feed state evidence', () => {
                 if (shape < 1.15) findings.push(`query-error: retry button does not stand out (${shape.toFixed(2)}:1)`);
             });
             cy.then(() => { phase = 'empty'; }); cy.get(`${error} button`).then(($el) => align($el[0])); cy.get(`${error} button`).click({ scrollBehavior: false });
-            cy.wait('@feed-empty'); cy.get(empty).should('contain.text', '아직 작성된 응원글이 없습니다.'); cy.get(error).should('not.exist');
+            cy.wait('@feed-empty'); cy.get(empty).should('contain.text', '응원글이 없습니다.'); cy.get(error).should('not.exist');
             capture('healthy-empty-retry', empty); measure('empty-write', `${empty} button`);
             cy.then(() => { phase = 'data'; }); visit(); cy.wait('@feed-data'); cy.get(card, { timeout: 20000 }).should('have.length', 2);
             capture('populated', card);

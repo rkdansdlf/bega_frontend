@@ -101,7 +101,7 @@ function CommentItemComponent({
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 max-w-full">
               <p
-                className="max-w-full break-words font-bold text-gray-900 dark:text-white cursor-pointer hover:underline [overflow-wrap:anywhere]"
+                className="max-w-full break-words font-bold text-foreground cursor-pointer hover:underline [overflow-wrap:anywhere]"
                 onClick={() => {
                   if (comment.authorHandle) navigate(`/profile/${comment.authorHandle}`);
                 }}
@@ -159,12 +159,12 @@ function CommentItemComponent({
           </div>
 
           {repliesEnabled && isReplyOpen && (
-            <div className="mt-4 rounded-lg border border-gray-200 dark:border-border bg-gray-50 dark:bg-card/50 p-4">
+            <div className="mt-4 rounded-lg border border-border bg-gray-50 dark:bg-card/50 p-4">
               <Textarea
                 value={replyDraft}
                 onChange={(e) => onReplyChange(comment.id, e.target.value)}
                 placeholder="답글을 입력하세요"
-                className="min-h-[80px] bg-white dark:bg-background border-gray-200 dark:border-border dark:text-white dark:placeholder:text-gray-500"
+                className="min-h-[80px] bg-white dark:bg-background border-border dark:text-white dark:placeholder:text-gray-500"
                 disabled={!canInteract || isReplyPending}
               />
               <div className="mt-3 flex justify-end gap-2">

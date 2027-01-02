@@ -78,7 +78,7 @@ const CheerFeedTabs = memo(function CheerFeedTabs({
     // Tabs scroll inside their own region rather than truncating labels or
     // pushing the page sideways — see the RWD board's component guidance.
     return (
-        <nav className="flex items-center overflow-x-auto border-b border-border/70 bg-white/80 px-4 py-1 dark:border-border dark:bg-card">
+        <nav className="flex items-center overflow-x-auto border-b border-border/70 bg-card px-4 py-1 dark:border-border">
             <div className="flex min-w-full shrink-0 items-center gap-0.5 rounded-full bg-[var(--cheer-panel-bg)] p-0.5">
                 {tabs.map((tab) => {
                     const isActive = selectedTab === tab.key;
@@ -94,7 +94,7 @@ const CheerFeedTabs = memo(function CheerFeedTabs({
                             }}
                             className={`relative flex min-h-11 min-w-11 flex-1 items-center justify-center whitespace-nowrap rounded-full px-3 py-0 text-caption font-bold transition-all duration-200 sm:px-3.5 sm:text-15 ${isActive
                                     ? 'bg-[var(--cheer-seg-on)] shadow-[0_1px_2px_rgba(0,0,0,0.08)]'
-                                    : 'text-slate-600 hover:bg-white/70 hover:text-slate-900 dark:text-white dark:hover:bg-input/50 dark:hover:text-white active:scale-[0.98]'
+                                    : 'text-muted-foreground hover:bg-white/70 hover:text-slate-900 dark:hover:bg-input/50 dark:hover:text-white active:scale-[0.98]'
                             }`}
                             style={isActive ? { color: activeAccentText } : undefined}
                         >
@@ -112,7 +112,7 @@ const CheerFeedTabs = memo(function CheerFeedTabs({
 const CheerFeedRuntimeFallback = () => (
     <section className="mt-4 min-h-[88svh] divide-y divide-border/70 dark:divide-border/70">
         <div className="px-4 pb-1 pt-3">
-            <p className="text-18 font-bold leading-snug tracking-normal text-slate-600 dark:text-white">
+            <p className="text-18 font-bold leading-snug tracking-normal text-muted-foreground">
                 응원글을 불러오는 중입니다.
             </p>
         </div>
@@ -509,8 +509,8 @@ export default function CheerRuntime({
                                         type="button"
                                         onClick={() => navigate(item.path)}
                                         className={`flex items-center justify-center xl:justify-start gap-3 h-11 px-2 rounded-full xl:rounded-xl text-18 font-bold transition-colors ${isActive
-                                                ? 'bg-slate-100 text-slate-900 dark:bg-secondary dark:text-white'
-                                                : 'text-slate-700 hover:bg-slate-100 dark:text-white dark:hover:bg-input/50'
+                                                ? 'bg-slate-100 text-foreground dark:bg-secondary'
+                                                : 'text-foreground hover:bg-slate-100 dark:hover:bg-input/50'
                                         }`}
                                         style={isActive ? { backgroundColor: `${teamColor}1A` } : undefined}
                                     >
@@ -534,7 +534,7 @@ export default function CheerRuntime({
                         </aside>
 
                         <div className="relative flex w-full min-w-0 flex-col gap-0 bg-slate-50/50 dark:bg-card md:pb-24 lg:pb-0">
-                            <header className="border-b border-slate-200 bg-white px-4 py-3 dark:border-border dark:bg-card">
+                            <header className="border-b border-border bg-card px-4 py-3">
                                 <div
                                     className="relative"
                                     onFocus={() => setIsSearchFocused(true)}
@@ -562,28 +562,28 @@ export default function CheerRuntime({
                                         }}
                                         aria-label="응원글 검색"
                                         placeholder="응원글, 해시태그 검색"
-                                        className="min-h-11 w-full rounded-full border border-transparent bg-[var(--cheer-panel-bg)] py-2 pl-11 pr-11 text-body font-semibold text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400 focus:bg-[var(--cheer-card-bg)] focus:ring-2 focus:ring-slate-200 dark:text-white dark:placeholder:text-slate-400 dark:focus:border-slate-500 dark:focus:ring-slate-700 [&::-webkit-search-cancel-button]:appearance-none"
+                                        className="min-h-11 w-full rounded-full border border-transparent bg-[var(--cheer-panel-bg)] py-2 pl-11 pr-11 text-body font-semibold text-foreground outline-none transition-colors placeholder:text-slate-400 focus:border-slate-400 focus:bg-[var(--cheer-card-bg)] focus:ring-2 focus:ring-slate-200 dark:placeholder:text-slate-400 dark:focus:border-slate-500 dark:focus:ring-slate-700 [&::-webkit-search-cancel-button]:appearance-none"
                                     />
                                     {searchQuery && (
                                         <button
                                             type="button"
                                             onClick={() => setSearchQuery('')}
                                             aria-label="검색어 지우기"
-                                            className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-slate-500 hover:bg-slate-200 active:scale-[0.98] dark:text-white dark:hover:bg-slate-700"
+                                            className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-slate-200 active:scale-[0.98] dark:hover:bg-slate-700"
                                         >
                                             <XIcon className="h-4 w-4" />
                                         </button>
                                     )}
                                     {isSearchFocused && !searchQuery && recentSearches.length > 0 ? (
                                         <div
-                                            className="absolute inset-x-0 top-[calc(100%+0.5rem)] z-40 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl dark:border-border dark:bg-card"
+                                            className="absolute inset-x-0 top-[calc(100%+0.5rem)] z-40 rounded-xl border border-border bg-popover p-3 shadow-floating"
                                             data-testid="cheer-recent-searches"
                                         >
                                             <div className="flex items-center justify-between px-1 pb-2">
-                                                <p className="text-caption font-black text-slate-700 dark:text-white">최근 검색</p>
+                                                <p className="text-caption font-black text-foreground">최근 검색</p>
                                                 <button
                                                     type="button"
-                                                    className="min-h-11 rounded-full px-3 text-caption font-bold text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-input/50"
+                                                    className="min-h-11 rounded-full px-3 text-caption font-bold text-muted-foreground hover:bg-slate-100 dark:hover:bg-input/50"
                                                     onClick={clearRecentSearches}
                                                 >
                                                     전체 삭제
@@ -594,7 +594,7 @@ export default function CheerRuntime({
                                                     <li key={term} className="flex items-center gap-1">
                                                         <button
                                                             type="button"
-                                                            className="min-h-11 min-w-0 flex-1 truncate rounded-xl px-3 text-left text-body font-bold text-slate-700 hover:bg-slate-100 dark:text-white dark:hover:bg-input/50"
+                                                            className="min-h-11 min-w-0 flex-1 truncate rounded-xl px-3 text-left text-body font-bold text-foreground hover:bg-slate-100 dark:hover:bg-input/50"
                                                             onClick={() => setSearchQuery(term)}
                                                         >
                                                             {term}
@@ -627,7 +627,7 @@ export default function CheerRuntime({
                             {activeSurface === 'feed' && (
                               <Suspense
                                 fallback={(
-                                    <section className="relative mx-4 mt-4 rounded-2xl border border-slate-200 bg-white px-4 py-4 shadow-[0_1px_3px_rgba(0,0,0,0.05)] dark:border-border dark:bg-card">
+                                    <section className="relative mx-4 mt-4 rounded-xl border border-border bg-card px-4 py-4">
                                         <div className="flex animate-pulse gap-3">
                                             <div className="h-10 w-10 shrink-0 rounded-full bg-slate-200 dark:bg-white/10" />
                                             <div className="flex-1 space-y-3">
@@ -674,7 +674,7 @@ export default function CheerRuntime({
                             {activeSurface === 'live' ? (
                                 <Suspense
                                     fallback={(
-                                        <section className="mx-4 mt-4 animate-pulse rounded-2xl border border-slate-200 bg-white p-5 dark:border-border dark:bg-card">
+                                        <section className="mx-4 mt-4 animate-pulse rounded-xl border border-border bg-card p-5">
                                             <div className="h-5 w-32 rounded bg-slate-200 dark:bg-white/10" />
                                             <div className="mt-5 h-24 rounded-xl bg-slate-100 dark:bg-white/10" />
                                         </section>
@@ -693,7 +693,7 @@ export default function CheerRuntime({
                                     />
                                 </Suspense>
                             ) : isSearchSettling ? (
-                                <section className="mx-4 mt-4 rounded-2xl border border-slate-200 bg-white px-5 py-8 dark:border-border dark:bg-card">
+                                <section className="mx-4 mt-4 rounded-xl border border-border bg-card px-5 py-8">
                                     <div className="space-y-3 animate-pulse">
                                         <div className="h-4 w-36 rounded bg-slate-200 dark:bg-white/10" />
                                         <div className="h-16 rounded-xl bg-slate-100 dark:bg-white/10" />
@@ -728,14 +728,14 @@ export default function CheerRuntime({
                                 <Suspense
                                     fallback={(
                                         <div className="flex w-full flex-col gap-4">
-                                            <div className="rounded-2xl border border-border/70 bg-white p-4 dark:border-border dark:bg-card">
+                                            <div className="rounded-xl border border-border/70 bg-card p-4 dark:border-border">
                                                 <div className="space-y-3">
                                                     <div className="h-5 w-28 rounded bg-slate-100 dark:bg-white/10" />
                                                     <div className="h-14 rounded bg-slate-100 dark:bg-white/10" />
                                                     <div className="h-20 rounded bg-slate-100 dark:bg-white/10" />
                                                 </div>
                                             </div>
-                                            <div className="rounded-2xl border border-border/70 bg-white p-4 dark:border-border dark:bg-card">
+                                            <div className="rounded-xl border border-border/70 bg-card p-4 dark:border-border">
                                                 <div className="space-y-3">
                                                     <div className="h-5 w-20 rounded bg-slate-100 dark:bg-white/10" />
                                                     <div className="h-24 rounded bg-slate-100 dark:bg-white/10" />

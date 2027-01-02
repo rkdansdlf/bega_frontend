@@ -25,7 +25,7 @@ export function CheerFeedLoadingSkeleton() {
       aria-busy="true"
       aria-live="polite"
       data-testid="cheer-feed-skeleton"
-      className="overflow-hidden rounded-2xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)] shadow-sm"
+      className="overflow-hidden rounded-xl border border-[var(--cheer-line-10)] bg-[var(--cheer-card-bg)]"
     >
       <div className="border-b border-border/70 px-4 py-3 text-13 font-bold text-muted-foreground dark:border-border">
         응원글을 불러오는 중
@@ -69,10 +69,8 @@ export function CheerFeedEmptyState({
   onWriteClick,
 }: CheerFeedEmptyStateProps) {
   const isFollowing = feedTab === 'following';
-  const title = isFollowing ? '팔로우한 유저가 없습니다' : '아직 작성된 응원글이 없습니다.';
-  const description = isFollowing
-    ? '다른 유저를 팔로우하면 여기에 글이 표시됩니다.'
-    : '첫 번째 응원글을 남겨보세요.';
+  const title = isFollowing ? '팔로우한 팬이 없습니다' : '응원글이 없습니다.';
+  const description = isFollowing ? '팔로우한 팬의 응원글이 여기에 표시됩니다.' : undefined;
 
   return (
     <EmptyState
@@ -88,7 +86,7 @@ export function CheerFeedEmptyState({
           className="min-h-11 rounded-full px-6 py-2 text-15 font-bold text-white shadow-sm transition-transform active:scale-[0.98]"
           style={{ backgroundColor: teamColor }}
         >
-          첫 글 작성하기
+          응원글 작성
         </button>
       )}
     />
