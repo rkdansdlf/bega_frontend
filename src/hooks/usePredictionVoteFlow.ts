@@ -1,36 +1,17 @@
 import { useCallback } from 'react';
 import { toast } from 'sonner';
-import { submitVote } from '../api/prediction';
-import { useAuthCheerActions } from '../store/authStore';
-import { useLeaderboardStore } from '../store/leaderboardStore';
 import { getFullTeamName } from '../constants/teams';
-import { parseError } from '../utils/errorUtils';
 import { getViewerQueryScope, isViewerQueryScopeCurrent } from '../utils/viewerQueryScope';
-import { useUserLeaderboardStats } from './useLeaderboardPrivate';
-import { invalidatePredictionUserVoteCache } from './usePredictionUserVotes';
-import {
-  PREDICTION_NETWORK_RETRY_MAX_ATTEMPTS,
-  canSchedulePredictionRetry,
-  getPredictionRetryDelayMs,
-} from '../utils/predictionRecovery';
 import type { Game, VoteTeam } from '../types/prediction';
-import {
-  PREDICTION_RUN_FATAL_TIMEOUT_MS,
-  PREDICTION_RUN_WARNING_TIMEOUT_MS,
-  getPredictionCopyKey,
-  isCancelLikeError,
-  mapPredictionErrorCode,
-  type LoadVoteStatusOptions,
-  type PredictionFlowEmitter,
-  type PredictionOverlayController,
-  type UserVoteRecord,
+import type {
+  LoadVoteStatusOptions,
+  PredictionFlowEmitter,
+  PredictionOverlayController,
+  UserVoteRecord,
 } from './predictionHookShared';
-import {
-  isOfflineNow,
-  usePredictionRunSession,
-  waitForRetryDelay,
-} from './usePredictionRunSession';
+import { usePredictionRunSession } from './usePredictionRunSession';
 import { usePredictionVoteCancel } from './usePredictionVoteCancel';
+import { usePredictionVoteSubmit } from './usePredictionVoteSubmit';
 
 type UsePredictionVoteFlowParams = {
   isAuthLoading: boolean;
@@ -57,13 +38,6 @@ export const usePredictionVoteFlow = ({
   showPredictionErrorOverlay,
   confirm,
 }: UsePredictionVoteFlowParams) => {
-  const { deductCheerPoints } = useAuthCheerActions();
-  const {
-    stats: currentUserStats,
-    refetch: refetchUserLeaderboardStats,
-  } = useUserLeaderboardStats({ enabled: isLoggedIn });
-  const triggerCombo = useLeaderboardStore((state) => state.triggerCombo);
-
   const runSession = usePredictionRunSession({
     isAuthLoading,
     isLoggedIn,
@@ -73,442 +47,15 @@ export const usePredictionVoteFlow = ({
     showPredictionErrorOverlay,
   });
 
-  const {
-    isRunInProgress,
-    setIsRunInProgress,
-    isRunBannerDismissed,
-    setIsRunBannerDismissed,
-    runProgressMessage,
-    setRunProgressMessage,
-    runStartAt,
-    setRunStartAt,
-    runInProgressRef,
-    resetNetworkRetryAttempt,
-    showOfflineToastOnce,
-    nextNetworkRetryAttempt,
-    goToPredictionRecovery,
-    setRunTimeoutStage,
-    getRunProgressMessageByStage,
-    getRunElapsedMs,
-    resetRunProgressState,
-    getNextFlowId,
-    beginRunSession,
-    dismissRunProgressBanner,
-    resumeRunProgressBanner,
-  } = runSession;
-
-  const executeVote = useCallback(async (gameId: string, team: VoteTeam, game: Game) => {
-    const runScope = getViewerQueryScope();
-    const isRunScopeCurrent = () => isViewerQueryScopeCurrent(runScope);
-    if (runScope.viewerId === null || !isLoggedIn || !isRunScopeCurrent()) return;
-
-    if (runInProgressRef.current) {
-      emitFlowEvent('onRunCancel', 'RUNNING', {
-        gameId,
-        stage: 'RUN_SUBMIT',
-        recoverable: false,
-        retryable: false,
-        copyKey: 'run_timeout',
-        toastKey: 'run_retry_started',
-        recoveryAction: 'GO_BACK',
-      });
-      toast.info('현재 예측 요청이 진행 중입니다.');
-      return;
-    }
-
-    const flowId = getNextFlowId(gameId, 'vote');
-    const startedAt = Date.now();
-    setRunStartAt(startedAt);
-    runInProgressRef.current = true;
-    setIsRunInProgress(true);
-    setIsRunBannerDismissed(false);
-    setRunProgressMessage('투표(예측) 요청을 전송하는 중입니다.');
-    beginRunSession({
-      scope: runScope,
-      flowId,
-      gameId,
-      action: 'vote',
-      startedAt,
-      team,
-    });
-    emitFlowEvent('onRunStart', 'RUNNING', {
-      gameId,
-      flowId,
-      stage: 'RUN_SUBMIT',
-      recoverable: true,
-      toastKey: 'run_started',
-      meta: {
-        team,
-      },
-    });
-
-    let didTimeout = false;
-    let didTimeoutFatal = false;
-    const warningTimeoutId = setTimeout(() => {
-      if (!isRunScopeCurrent() || !runInProgressRef.current) {
-        return;
-      }
-      didTimeout = true;
-      setRunTimeoutStage('warning');
-      setRunProgressMessage(getRunProgressMessageByStage('warning'));
-      emitFlowEvent('onRunTimeout', 'RUNNING', {
-        gameId,
-        flowId,
-        errorCode: 'TIMEOUT',
-        recoverable: true,
-        toastKey: 'run_timeout',
-        copyKey: 'timeout_hint',
-        stage: 'RUN_TIMEOUT',
-        elapsedMs: getRunElapsedMs(),
-        recoveryAction: 'FALLBACK_SIMPLE',
-        retryConfig: {
-          errorCode: 'TIMEOUT',
-          recoverable: true,
-          retryEnabled: true,
-          keepDraft: true,
-          actionPriorityOrder: ['FALLBACK_SIMPLE', 'GO_LIST'],
-        },
-        meta: {
-          timeoutStage: 'warning',
-        },
-      });
-    }, PREDICTION_RUN_WARNING_TIMEOUT_MS);
-
-    const fatalTimeoutId = setTimeout(() => {
-      if (!isRunScopeCurrent() || !runInProgressRef.current || didTimeoutFatal) {
-        return;
-      }
-      didTimeoutFatal = true;
-      setRunTimeoutStage('fatal');
-      setRunProgressMessage(getRunProgressMessageByStage('fatal'));
-      showPredictionErrorOverlay('TIMEOUT', {
-        message: '예측 저장이 늦어지고 있습니다. 다시 시도하거나 목록으로 돌아가주세요.',
-        copyKey: 'timeout_hint',
-        toastKey: 'run_timeout',
-        recovery: {
-          recoverable: true,
-          retryEnabled: true,
-          keepDraft: true,
-          actionPriorityOrder: ['RETRY', 'FALLBACK_SIMPLE', 'GO_LIST'],
-        },
-        onRetry: () => {
-          void executeVote(gameId, team, game);
-        },
-        onFallback: () => {
-          toast.info('간단 모드로 진행합니다.');
-        },
-        onGoList: () => {
-          goToPredictionRecovery({ currentDate: game.gameDate, currentGameId: gameId });
-        },
-      });
-    }, PREDICTION_RUN_FATAL_TIMEOUT_MS);
-
-    try {
-      while (true) {
-        if (!isRunScopeCurrent()) return;
-        if (isOfflineNow()) {
-          showOfflineToastOnce('submitVote');
-          const retryAttempt = nextNetworkRetryAttempt('submitVote');
-          const canRetry = canSchedulePredictionRetry(retryAttempt);
-          const retryMeta = {
-            requestType: 'submitVote',
-            retryAttempt,
-            retryMax: PREDICTION_NETWORK_RETRY_MAX_ATTEMPTS,
-            offline: true,
-          };
-
-          if (canRetry) {
-            emitFlowEvent('onRunProgress', 'RUNNING', {
-              gameId,
-              flowId,
-              stage: 'RUN_SUBMIT',
-              elapsedMs: getRunElapsedMs(),
-              meta: retryMeta,
-            });
-            await waitForRetryDelay(getPredictionRetryDelayMs(retryAttempt));
-            if (!isRunScopeCurrent()) return;
-            continue;
-          }
-
-          emitFlowEvent('onRunFail', 'RUNNING', {
-            gameId,
-            flowId,
-            errorCode: 'NETWORK',
-            recoverable: true,
-            stage: didTimeout ? 'RUN_TIMEOUT' : 'RUN_SUBMIT',
-            elapsedMs: getRunElapsedMs(),
-            copyKey: getPredictionCopyKey('NETWORK'),
-            toastKey: didTimeout ? 'run_timeout' : 'run_retry_started',
-            recoveryAction: 'RETRY',
-            retryConfig: {
-              errorCode: 'NETWORK',
-              recoverable: true,
-              retryEnabled: true,
-              keepDraft: true,
-              actionPriorityOrder: ['RETRY', 'GO_LIST'],
-            },
-            meta: retryMeta,
-          });
-          toast.error('오프라인 상태로 투표에 실패했습니다.');
-          setRunProgressMessage('예측 처리 중 오류가 발생했습니다.');
-          showPredictionErrorOverlay('NETWORK', {
-            message: '오프라인 상태로 투표 요청을 완료하지 못했습니다.',
-            copyKey: getPredictionCopyKey('NETWORK'),
-            toastKey: didTimeout ? 'run_timeout' : 'run_retry_started',
-            recovery: {
-              recoverable: true,
-              retryEnabled: true,
-              keepDraft: true,
-              actionPriorityOrder: ['RETRY', 'GO_LIST'],
-            },
-            onRetry: () => {
-              void executeVote(gameId, team, game);
-            },
-            onGoList: () => {
-              goToPredictionRecovery({ currentDate: game.gameDate, currentGameId: gameId });
-            },
-          });
-          return;
-        }
-
-        emitFlowEvent('onRunProgress', 'RUNNING', {
-          gameId,
-          flowId,
-          stage: 'RUN_SUBMIT',
-          elapsedMs: getRunElapsedMs(),
-          meta: { requestType: 'submitVote' },
-        });
-
-        try {
-          await submitVote(gameId, team);
-          if (!isRunScopeCurrent()) return;
-          invalidatePredictionUserVoteCache();
-          resetNetworkRetryAttempt('submitVote');
-          break;
-        } catch (error: unknown) {
-          if (!isRunScopeCurrent()) return;
-          if (isCancelLikeError(error)) {
-            return;
-          }
-
-          const parsedError = parseError(error);
-          const isNetworkFailure = (
-            parsedError.type === 'NETWORK'
-            || parsedError.statusCode === 0
-            || isOfflineNow()
-          );
-
-          if (isNetworkFailure) {
-            if (isOfflineNow()) {
-              showOfflineToastOnce('submitVote');
-            }
-            const retryAttempt = nextNetworkRetryAttempt('submitVote');
-            const canRetry = canSchedulePredictionRetry(retryAttempt);
-            const retryMeta = {
-              requestType: 'submitVote',
-              retryAttempt,
-              retryMax: PREDICTION_NETWORK_RETRY_MAX_ATTEMPTS,
-              offline: isOfflineNow(),
-            };
-
-            if (canRetry) {
-              emitFlowEvent('onRunProgress', 'RUNNING', {
-                gameId,
-                flowId,
-                stage: 'RUN_SUBMIT',
-                elapsedMs: getRunElapsedMs(),
-                meta: retryMeta,
-              });
-              await waitForRetryDelay(getPredictionRetryDelayMs(retryAttempt));
-              if (!isRunScopeCurrent()) return;
-              continue;
-            }
-
-            emitFlowEvent('onRunFail', 'RUNNING', {
-              gameId,
-              flowId,
-              errorCode: 'NETWORK',
-              recoverable: true,
-              stage: didTimeout ? 'RUN_TIMEOUT' : 'RUN_SUBMIT',
-              elapsedMs: getRunElapsedMs(),
-              copyKey: getPredictionCopyKey('NETWORK'),
-              toastKey: didTimeout ? 'run_timeout' : 'run_retry_started',
-              recoveryAction: 'RETRY',
-              retryConfig: {
-                errorCode: 'NETWORK',
-                recoverable: true,
-                retryEnabled: true,
-                keepDraft: true,
-                actionPriorityOrder: ['RETRY', 'GO_LIST'],
-              },
-              meta: retryMeta,
-            });
-            toast.error(parsedError.message || '투표에 실패했습니다.');
-            setRunProgressMessage('예측 처리 중 오류가 발생했습니다.');
-            showPredictionErrorOverlay('NETWORK', {
-              message: parsedError.message || '네트워크 오류로 투표 요청에 실패했습니다.',
-              copyKey: getPredictionCopyKey('NETWORK'),
-              toastKey: didTimeout ? 'run_timeout' : 'run_retry_started',
-              recovery: {
-                recoverable: true,
-                retryEnabled: true,
-                keepDraft: true,
-                actionPriorityOrder: ['RETRY', 'GO_LIST'],
-              },
-              onRetry: () => {
-                void executeVote(gameId, team, game);
-              },
-              onGoList: () => {
-                goToPredictionRecovery({ currentDate: game.gameDate, currentGameId: gameId });
-              },
-            });
-            return;
-          }
-
-          const mappedErrorCode = mapPredictionErrorCode(parsedError.type);
-          emitFlowEvent('onRunFail', 'RUNNING', {
-            gameId,
-            flowId,
-            errorCode: mappedErrorCode,
-            recoverable: true,
-            stage: didTimeout ? 'RUN_TIMEOUT' : 'RUN_SUBMIT',
-            elapsedMs: getRunElapsedMs(),
-            copyKey: getPredictionCopyKey(mappedErrorCode),
-            toastKey: didTimeout ? 'run_timeout' : 'run_retry_started',
-            recoveryAction: 'RETRY',
-            retryConfig: {
-              errorCode: mappedErrorCode,
-              recoverable: true,
-              retryEnabled: true,
-              keepDraft: true,
-              actionPriorityOrder: ['RETRY', 'GO_LIST'],
-            },
-          });
-          toast.error(parsedError.message || '투표에 실패했습니다.');
-          setRunProgressMessage('예측 처리 중 오류가 발생했습니다.');
-          showPredictionErrorOverlay(mappedErrorCode, {
-            message: parsedError.message || '예측 요청에 실패했습니다.',
-            copyKey: getPredictionCopyKey(mappedErrorCode),
-            toastKey: didTimeout ? 'run_timeout' : 'run_retry_started',
-            recovery: {
-              recoverable: true,
-              retryEnabled: true,
-              keepDraft: true,
-              actionPriorityOrder: ['RETRY', 'GO_LIST'],
-            },
-            onRetry: () => {
-              void executeVote(gameId, team, game);
-            },
-            onGoList: () => {
-              goToPredictionRecovery({ currentDate: game.gameDate, currentGameId: gameId });
-            },
-          });
-          return;
-        }
-      }
-
-      if (!isRunScopeCurrent()) return;
-      if (didTimeout) {
-        emitFlowEvent('onRunProgress', 'RUNNING', {
-          gameId,
-          flowId,
-          stage: 'RUN_SUCCESS',
-          elapsedMs: getRunElapsedMs(),
-          copyKey: 'run_complete',
-          toastKey: 'run_complete',
-          meta: { timeoutRecovered: true },
-        });
-      }
-
-      emitFlowEvent('onRunSuccess', 'RUNNING', {
-        gameId,
-        flowId,
-        toastKey: 'run_complete',
-        stage: 'RUN_SUCCESS',
-        elapsedMs: getRunElapsedMs(),
-      });
-
-      const hadExistingVote = userVote[gameId] != null;
-      if (!hadExistingVote) {
-        deductCheerPoints(1);
-      }
-
-      setUserVote((prev) => ({ ...prev, [gameId]: team }));
-      await reloadVoteStatus(gameId, {
-        source: 'manual',
-        flowId,
-      });
-      if (!isRunScopeCurrent()) return;
-
-      const teamName = team === 'home'
-        ? getFullTeamName(game.homeTeam)
-        : getFullTeamName(game.awayTeam);
-      toast.success(`${teamName} 승리 예측이 저장되었습니다.`);
-
-      const resolvedCurrentStreak = currentUserStats?.currentStreak ?? (
-        isLoggedIn
-          ? (await refetchUserLeaderboardStats()).data?.currentStreak ?? 0
-          : 0
-      );
-      if (isRunScopeCurrent() && resolvedCurrentStreak > 0) {
-        triggerCombo(resolvedCurrentStreak);
-      }
-    } catch (error: unknown) {
-      if (!isRunScopeCurrent()) return;
-      if (!isCancelLikeError(error)) {
-        const parsedError = parseError(error);
-        const mappedErrorCode = mapPredictionErrorCode(parsedError.type);
-        emitFlowEvent('onRunFail', 'RUNNING', {
-          gameId,
-          flowId,
-          errorCode: mappedErrorCode,
-          recoverable: true,
-          stage: didTimeout ? 'RUN_TIMEOUT' : 'RUN_SUBMIT',
-          elapsedMs: getRunElapsedMs(),
-          copyKey: getPredictionCopyKey(mappedErrorCode),
-          toastKey: didTimeout ? 'run_timeout' : 'run_retry_started',
-          recoveryAction: 'RETRY',
-          retryConfig: {
-            errorCode: mappedErrorCode,
-            recoverable: true,
-            retryEnabled: true,
-            keepDraft: true,
-            actionPriorityOrder: ['RETRY', 'GO_LIST'],
-          },
-        });
-        toast.error(parsedError.message || '투표에 실패했습니다.');
-        setRunProgressMessage('예측 처리 중 오류가 발생했습니다.');
-      }
-    } finally {
-      clearTimeout(warningTimeoutId);
-      clearTimeout(fatalTimeoutId);
-      if (isRunScopeCurrent()) {
-        resetNetworkRetryAttempt('submitVote');
-        resetRunProgressState(runScope);
-      }
-    }
-  }, [
-    beginRunSession,
-    emitFlowEvent,
-    getNextFlowId,
-    getRunElapsedMs,
-    getRunProgressMessageByStage,
-    goToPredictionRecovery,
-    nextNetworkRetryAttempt,
-    reloadVoteStatus,
-    resetNetworkRetryAttempt,
-    resetRunProgressState,
-    setRunTimeoutStage,
-    setUserVote,
-    showOfflineToastOnce,
-    showPredictionErrorOverlay,
-    userVote,
-    deductCheerPoints,
-    currentUserStats?.currentStreak,
+  const { executeVote } = usePredictionVoteSubmit({
     isLoggedIn,
-    refetchUserLeaderboardStats,
-    triggerCombo,
-  ]);
+    userVote,
+    setUserVote,
+    reloadVoteStatus,
+    emitFlowEvent,
+    showPredictionErrorOverlay,
+    runSession,
+  });
 
   const { executeCancelVote } = usePredictionVoteCancel({
     isLoggedIn,
@@ -593,11 +140,11 @@ export const usePredictionVoteFlow = ({
 
   return {
     handleVote,
-    isRunInProgress,
-    isRunBannerDismissed,
-    runProgressMessage,
-    runStartAt,
-    dismissRunProgressBanner,
-    resumeRunProgressBanner,
+    isRunInProgress: runSession.isRunInProgress,
+    isRunBannerDismissed: runSession.isRunBannerDismissed,
+    runProgressMessage: runSession.runProgressMessage,
+    runStartAt: runSession.runStartAt,
+    dismissRunProgressBanner: runSession.dismissRunProgressBanner,
+    resumeRunProgressBanner: runSession.resumeRunProgressBanner,
   };
 };
