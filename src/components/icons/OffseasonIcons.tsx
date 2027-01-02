@@ -166,16 +166,6 @@ export function SearchIcon(props: OffseasonIconProps) {
   );
 }
 
-export function SparklesIcon(props: OffseasonIconProps) {
-  return (
-    <OffseasonSvgIcon {...props}>
-      <path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z" />
-      <path d="m5 3 .8 2.2L8 6l-2.2.8L5 9l-.8-2.2L2 6l2.2-.8Z" />
-      <path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8Z" />
-    </OffseasonSvgIcon>
-  );
-}
-
 export function TrendingUpIcon(props: OffseasonIconProps) {
   return (
     <OffseasonSvgIcon {...props}>

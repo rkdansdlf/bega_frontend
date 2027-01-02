@@ -65,7 +65,7 @@ const globalErrorDialogContentFallback = (
         role="status"
         aria-busy="true"
         aria-live="polite"
-        className="fixed top-1/2 z-[80] min-w-0 max-w-full -translate-y-1/2 rounded-xl border bg-white p-5 text-center text-gray-700 shadow-dialog [overflow-wrap:anywhere] dark:border-border dark:bg-card dark:text-white"
+        className="fixed top-1/2 z-[80] min-w-0 max-w-full -translate-y-1/2 rounded-xl border bg-card p-5 text-center text-gray-700 shadow-dialog [overflow-wrap:anywhere] dark:border-border dark:text-white"
         style={{ left: '1rem', right: '1rem' }}
     >
         오류 안내를 불러오는 중...
@@ -79,10 +79,10 @@ export default function GlobalErrorDialog({
     const visualQaState = resolveVisualQaState(visualQaStateOverride, visualQaRenderers);
     const [state, setState] = useState<ErrorModalState>(() => visualQaState?.state ?? initialState);
     const getPrefixText = (code: number | null): string => {
-        if (!code) return '⛔ 요청 실패';
-        if (code === 404 || code === 409) return '⚠️ 오류 발생';
-        if (code >= 500) return '🚨 시스템 오류';
-        return '⛔ 요청 실패';
+        if (!code) return '요청 실패';
+        if (code === 404 || code === 409) return '오류 발생';
+        if (code >= 500) return '시스템 오류';
+        return '요청 실패';
     };
 
     useEffect(() => {

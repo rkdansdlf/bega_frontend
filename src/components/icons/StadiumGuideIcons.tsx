@@ -95,6 +95,14 @@ export function MapPinIcon(props: StadiumGuideIconProps) {
   );
 }
 
+export function PhoneIcon(props: StadiumGuideIconProps) {
+  return (
+    <StadiumGuideSvgIcon {...props}>
+      <path d="M5 3h4l2 5-3 2a13 13 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z" />
+    </StadiumGuideSvgIcon>
+  );
+}
+
 export function ImageSquareIcon(props: StadiumGuideIconProps) {
   return (
     <StadiumGuideSvgIcon {...props}>

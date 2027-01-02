@@ -8,12 +8,12 @@ interface CoachMarkdownProps {
 
 const componentMap: Components = {
     h1: ({ children }) => (
-        <h3 className="mt-3 mb-2 text-lg font-bold text-gray-900 first:mt-0 dark:text-white">
+        <h3 className="mt-3 mb-2 text-lg font-bold text-foreground first:mt-0">
             {children}
         </h3>
     ),
     h2: ({ children }) => (
-        <h3 className="mt-4 mb-2 text-base font-bold text-gray-900 first:mt-0 dark:text-white">
+        <h3 className="mt-4 mb-2 text-base font-bold text-foreground first:mt-0">
             {children}
         </h3>
     ),
@@ -44,7 +44,7 @@ const componentMap: Components = {
     ),
     li: ({ children }) => <li className="leading-relaxed">{children}</li>,
     strong: ({ children }) => (
-        <strong className="font-bold text-gray-900 dark:text-white">{children}</strong>
+        <strong className="font-bold text-foreground">{children}</strong>
     ),
     em: ({ children }) => (
         <em className="italic text-gray-700 dark:text-white">{children}</em>

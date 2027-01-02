@@ -23,6 +23,28 @@
       "exportName": "default"
     },
     {
+      "id": "src/components/icons/SeatCategoryIcons.tsx#SeatBaseballIcon",
+      "classification": "grouped-gallery",
+      "galleryId": "src/components/icons/SeatCategoryIcons.tsx#icon-gallery",
+      "basis": "icon-symbol-or-module",
+      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
+      "owner": "frontend-platform",
+      "testEvidence": "visual-qa icon gallery exact symbol coverage",
+      "renderAccess": "module-export",
+      "exportName": "SeatBaseballIcon"
+    },
+    {
+      "id": "src/components/icons/StadiumGuideIcons.tsx#PhoneIcon",
+      "classification": "grouped-gallery",
+      "galleryId": "src/components/icons/StadiumGuideIcons.tsx#icon-gallery",
+      "basis": "icon-symbol-or-module",
+      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
+      "owner": "frontend-platform",
+      "testEvidence": "visual-qa icon gallery exact symbol coverage",
+      "renderAccess": "module-export",
+      "exportName": "PhoneIcon"
+    },
+    {
       "id": "src/components/mate/Mate.tsx#MateFavoriteClosingSoonCard",
       "classification": "visual",
       "basis": "reviewed-react-wrapper",
@@ -13892,17 +13914,6 @@
       "exportName": "SearchIcon"
     },
     {
-      "id": "src/components/icons/OffseasonIcons.tsx#SparklesIcon",
-      "classification": "grouped-gallery",
-      "galleryId": "src/components/icons/OffseasonIcons.tsx#icon-gallery",
-      "basis": "icon-symbol-or-module",
-      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
-      "owner": "frontend-platform",
-      "testEvidence": "visual-qa icon gallery exact symbol coverage",
-      "renderAccess": "module-export",
-      "exportName": "SparklesIcon"
-    },
-    {
       "id": "src/components/icons/OffseasonIcons.tsx#TrendingUpIcon",
       "classification": "grouped-gallery",
       "galleryId": "src/components/icons/OffseasonIcons.tsx#icon-gallery",
@@ -14186,17 +14197,6 @@
       "testEvidence": "visual-qa icon gallery exact symbol coverage",
       "renderAccess": "module-export",
       "exportName": "SearchIcon"
-    },
-    {
-      "id": "src/components/icons/PublicFeatureIcons.tsx#SparklesIcon",
-      "classification": "grouped-gallery",
-      "galleryId": "src/components/icons/PublicFeatureIcons.tsx#icon-gallery",
-      "basis": "icon-symbol-or-module",
-      "reason": "The symbol is an icon render unit covered by its file-local icon gallery.",
-      "owner": "frontend-platform",
-      "testEvidence": "visual-qa icon gallery exact symbol coverage",
-      "renderAccess": "module-export",
-      "exportName": "SparklesIcon"
     },
     {
       "id": "src/components/icons/PublicFeatureIcons.tsx#TrendingUpIcon",

@@ -114,7 +114,7 @@ export default function PublicNavbarDesktopAuthControls({
         onClick={() => navigate('/mypage')}
         aria-label={`${displayName} 마이페이지로 이동`}
         data-testid={import.meta.env?.DEV ? 'public-navbar-desktop-profile' : undefined}
-        className="group relative flex h-[40px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-[rgba(15,23,42,.08)] bg-white/80 font-bold text-gray-900 transition-[width,font-size,background-color,color,border-color] duration-150 ease-out hover:border-primary hover:bg-primary hover:text-primary-foreground dark:border-white/10 dark:bg-white/[0.06] dark:text-white dark:hover:border-primary/80 dark:hover:bg-primary/80 dark:hover:text-white"
+        className="group relative flex h-[40px] shrink-0 items-center justify-center overflow-hidden rounded-full border border-[rgba(15,23,42,.08)] bg-white/80 font-bold text-foreground transition-[width,font-size,background-color,color,border-color] duration-150 ease-out hover:border-primary hover:bg-primary hover:text-primary-foreground dark:border-white/10 dark:bg-white/[0.06] dark:hover:border-primary/80 dark:hover:bg-primary/80 dark:hover:text-white"
         style={{
           width: `${COMPACT_AUTH_BUTTON_SIZE + (102 * expandedProgress)}px`,
           flexBasis: `${COMPACT_AUTH_BUTTON_SIZE + (102 * expandedProgress)}px`,
@@ -138,7 +138,7 @@ export default function PublicNavbarDesktopAuthControls({
           style={profileLabelStyle(92)}
           aria-hidden={isCompact}
         >
-          <span className="absolute inset-y-0 left-0 flex w-full min-w-0 max-w-full items-center justify-center overflow-hidden transition-[opacity,transform] duration-150 ease-out group-hover:-translate-y-full group-hover:opacity-0">
+          <span className="absolute inset-y-0 left-0 flex w-full min-w-0 max-w-full items-center justify-center overflow-hidden transition-opacity duration-150 ease-out group-hover:opacity-0">
             <span
               data-testid={import.meta.env?.DEV ? 'public-navbar-desktop-profile-name' : undefined}
               className="block w-full min-w-0 truncate text-center"
@@ -146,7 +146,7 @@ export default function PublicNavbarDesktopAuthControls({
               {displayName} 님
             </span>
           </span>
-          <span className="absolute inset-y-0 left-0 flex w-full items-center justify-center translate-y-full opacity-0 transition-[opacity,transform] duration-150 ease-out group-hover:translate-y-0 group-hover:opacity-100">
+          <span className="absolute inset-y-0 left-0 flex w-full items-center justify-center opacity-0 transition-opacity duration-150 ease-out group-hover:opacity-100">
             마이페이지
           </span>
         </span>

@@ -19,7 +19,6 @@ import {
   NewspaperIcon as PhosphorNewspaperIcon,
   NotePencilIcon as PhosphorNotePencilIcon,
   SignInIcon as PhosphorSignInIcon,
-  SparkleIcon as PhosphorSparkleIcon,
   TrendUpIcon as PhosphorTrendUpIcon,
   TrophyIcon as PhosphorTrophyIcon,
   WarningCircleIcon as PhosphorWarningCircleIcon,
@@ -35,7 +34,6 @@ export const ClockIcon = createAppIcon(PhosphorClockIcon, 'ClockIcon');
 export const CalendarDaysIcon = createAppIcon(PhosphorCalendarDotsIcon, 'CalendarDaysIcon');
 export const FilterIcon = createAppIcon(PhosphorFunnelIcon, 'FilterIcon');
 export const SearchIcon = createAppIcon(PhosphorMagnifyingGlassIcon, 'SearchIcon');
-export const SparklesIcon = createAppIcon(PhosphorSparkleIcon, 'SparklesIcon');
 export const XIcon = createAppIcon(PhosphorXIcon, 'XIcon');
 export const AlertCircleIcon = createAppIcon(PhosphorWarningCircleIcon, 'AlertCircleIcon');
 export const ArrowUpDownIcon = createAppIcon(PhosphorArrowsDownUpIcon, 'ArrowUpDownIcon');

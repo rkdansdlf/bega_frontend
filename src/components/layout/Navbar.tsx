@@ -166,9 +166,9 @@ export default function Navbar(props: NavbarProps) {
   const isScrollCenteredLayout = scrollChromeProgress >= 0.75;
   const logoSubtitleProgress = Math.min(1, shrinkProgress * 1.6);
   const isLogoSubtitleCollapsed = logoSubtitleProgress >= 0.98 || viewportFitProgress >= 0.98;
-  const navIconButtonClass = 'relative inline-flex h-11 w-11 shrink-0 transform-gpu items-center justify-center rounded-full p-2 transition-all duration-[220ms] ease-out motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 motion-reduce:transform-none focus:outline-none';
-  const menuToggleButtonClass = 'relative inline-flex h-11 w-11 shrink-0 transform-gpu items-center justify-center rounded-full p-0 transition-all duration-[220ms] ease-out motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 motion-reduce:transform-none focus:outline-none';
-  const navIconToggleClass = `${navIconButtonClass} focus-visible:ring-2 focus-visible:ring-primary/50 text-gray-500 hover:text-gray-900 dark:text-white dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/8`;
+  const navIconButtonClass = 'relative inline-flex h-11 w-11 shrink-0 transform-gpu items-center justify-center rounded-full p-2 transition-all duration-[220ms] ease-out motion-reduce:transform-none focus:outline-none';
+  const menuToggleButtonClass = 'relative inline-flex h-11 w-11 shrink-0 transform-gpu items-center justify-center rounded-full p-0 transition-all duration-[220ms] ease-out motion-reduce:transform-none focus:outline-none';
+  const navIconToggleClass = `${navIconButtonClass} focus-visible:ring-2 focus-visible:ring-primary/50 text-muted-foreground hover:text-gray-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/8`;
   const navIconSizeClass = 'h-5 w-5';
   const navIconButtonStyle: CSSProperties = { height: 44, width: 44, minHeight: 44, minWidth: 44, padding: 10, flexShrink: 0 };
   const menuToggleButtonStyle: CSSProperties = { height: 44, width: 44, minHeight: 44, minWidth: 44, flexShrink: 0 };
@@ -434,8 +434,8 @@ export default function Navbar(props: NavbarProps) {
   };
 
   const capsuleGlass = shouldShowMobileMenuThemeToggle
-    ? 'bg-background border-gray-200/80 dark:border-gray-800'
-    : 'bg-white/72 dark:bg-black/65 backdrop-blur-xl border-white/80 dark:border-white/8 shadow-navbar-capsule dark:shadow-navbar-capsule-dark';
+    ? 'bg-background border-border'
+    : 'border-border bg-card';
 
   return (
     <>
@@ -505,7 +505,7 @@ export default function Navbar(props: NavbarProps) {
                 <span
                   aria-hidden="true"
                   data-testid="navbar-active-pill"
-                  className="pointer-events-none absolute z-0 rounded-full bg-white shadow-navbar-pill transition-all duration-[260ms] ease-[var(--navbar-motion-ease)] dark:bg-primary/70 dark:shadow-navbar-pill-dark motion-reduce:transition-opacity"
+                  className="pointer-events-none absolute z-0 rounded-full bg-white transition-all duration-[260ms] ease-[var(--navbar-motion-ease)] dark:bg-primary/90 motion-reduce:transition-opacity"
                   style={activeNavPillStyle}
                 />
               )}
@@ -524,10 +524,10 @@ export default function Navbar(props: NavbarProps) {
                     onFocus={item.id === 'prediction' ? prefetchPredictionPage : undefined}
                     onTouchStart={item.id === 'prediction' ? prefetchPredictionPage : undefined}
                     className={cn(
-                      'relative z-10 inline-flex transform-gpu items-center justify-center rounded-full font-bold transition-all duration-[220ms] ease-out whitespace-nowrap motion-safe:hover:-translate-y-0.5 motion-safe:focus-visible:-translate-y-0.5 motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45',
+                      'relative z-10 inline-flex transform-gpu items-center justify-center rounded-full font-bold transition-all duration-[220ms] ease-out whitespace-nowrap motion-reduce:transform-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/45',
                       isActive
                         ? 'text-primary dark:text-white'
-                        : 'text-slate-600 hover:text-foreground hover:shadow-navbar-pill-hover dark:text-white dark:hover:text-gray-100',
+                        : 'text-muted-foreground hover:text-foreground',
                     )}
                     style={navItemStyle}
                   >
@@ -634,8 +634,8 @@ export default function Navbar(props: NavbarProps) {
                   menuToggleButtonClass,
                   'focus-visible:ring-2 focus-visible:ring-primary/50',
                   isMenuOpen
-                    ? 'text-gray-900 dark:text-white'
-                    : 'text-gray-500 hover:text-gray-900 dark:text-white dark:hover:text-white',
+                    ? 'text-foreground'
+                    : 'text-muted-foreground hover:text-gray-900 dark:hover:text-white',
                 )}
                 style={menuToggleButtonStyle}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -667,14 +667,14 @@ export default function Navbar(props: NavbarProps) {
               aria-modal="true"
               aria-labelledby="mobile-menu-title"
               tabIndex={-1}
-              className="mobile-menu-popup bg-white dark:bg-background"
+              className="mobile-menu-popup"
             >
               {/* 네비게이션 섹션 */}
               <div className="px-6 py-6" data-mobile-menu-section="nav">
                 <div className="mb-4 flex items-center justify-between gap-2 px-4">
                   <p
                     id="mobile-menu-title"
-                    className="text-body font-semibold text-gray-500 dark:text-white uppercase tracking-wider"
+                    className="text-body font-semibold text-muted-foreground"
                   >
                     메뉴
                   </p>
@@ -731,7 +731,7 @@ export default function Navbar(props: NavbarProps) {
                         requestChatbotOpen(window, location.pathname, Date.now(), preMenuFocusRef.current);
                         setIsMenuOpen(false);
                       }}
-                      className="flex min-h-11 w-full items-center gap-4 rounded-xl px-4 py-3 text-left text-lg font-semibold text-gray-700 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-input/50"
+                      className="flex min-h-11 w-full items-center gap-4 rounded-xl px-4 py-3 text-left text-lg font-semibold text-foreground hover:bg-gray-100 dark:hover:bg-input/50"
                       aria-label="BEGA 챗봇 열기"
                     >
                       <img src={baseballLogo} alt="" className="h-5 w-5 object-contain" />
@@ -743,7 +743,7 @@ export default function Navbar(props: NavbarProps) {
 
               {/* 사용자 영역 */}
               <div className="px-6 pb-6" data-mobile-menu-section="account">
-                <p className="text-body font-semibold text-gray-500 dark:text-white uppercase tracking-wider mb-3 px-4">
+                <p className="text-body font-semibold text-muted-foreground mb-3 px-4">
                   계정
                 </p>
                 {isLoggedIn ? (
@@ -775,7 +775,7 @@ export default function Navbar(props: NavbarProps) {
                         <p className={`font-bold text-base [overflow-wrap:anywhere] ${isDarkMode ? 'text-white' : 'text-gray-900'}`}>
                           {displayName} 님
                         </p>
-                        <p className="text-body text-gray-500 [overflow-wrap:anywhere] dark:text-white">
+                        <p className="text-body text-muted-foreground [overflow-wrap:anywhere]">
                           마이페이지 보기 →
                         </p>
                       </div>
@@ -849,7 +849,7 @@ export default function Navbar(props: NavbarProps) {
         aria-label="하단 탭바"
       >
         <div
-          className="mobile-bottom-bar grid h-[var(--mobile-chrome-height)] grid-cols-5 gap-0.5 rounded-3xl border border-border bg-card p-1.5 shadow-sm"
+          className="mobile-bottom-bar grid h-[var(--mobile-chrome-height)] grid-cols-5 gap-0.5 rounded-xl border border-border bg-card p-1.5"
           style={{ columnGap: 2, paddingInline: 4 }}
         >
           {navItems.map((item) => {

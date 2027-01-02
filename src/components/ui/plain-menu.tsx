@@ -142,8 +142,8 @@ export default function PlainMenu({
       aria-label={ariaLabel}
       className={cn(
         viewportBounded
-          ? 'fixed z-[95] max-h-[min(70dvh,32rem)] max-w-[calc(100vw-2rem)] overflow-x-hidden overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white shadow-xl ring-1 ring-black/5 [overflow-wrap:anywhere] dark:border-border dark:bg-card'
-          : 'absolute top-full z-[95] mt-2 max-h-[min(70dvh,32rem)] max-w-[calc(100vw-2rem)] overflow-x-hidden overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white shadow-xl ring-1 ring-black/5 [overflow-wrap:anywhere] dark:border-border dark:bg-card',
+          ? 'fixed z-[95] max-h-[min(70dvh,32rem)] max-w-[calc(100vw-2rem)] overflow-x-hidden overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white shadow-floating ring-1 ring-black/5 [overflow-wrap:anywhere] dark:border-border dark:bg-card'
+          : 'absolute top-full z-[95] mt-2 max-h-[min(70dvh,32rem)] max-w-[calc(100vw-2rem)] overflow-x-hidden overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white shadow-floating ring-1 ring-black/5 [overflow-wrap:anywhere] dark:border-border dark:bg-card',
         !viewportBounded && (align === 'start' ? 'left-0' : 'right-0'),
         panelClassName,
       )}

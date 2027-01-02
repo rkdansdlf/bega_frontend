@@ -35,7 +35,7 @@ export default function EmptyState({
     <div
       data-testid={testId}
       className={cn(
-        'flex min-h-[180px] flex-col items-center justify-center rounded-2xl border border-border bg-card px-5 py-8 text-center text-card-foreground shadow-sm',
+        'flex min-h-[180px] flex-col items-center justify-center rounded-xl border border-border bg-card px-5 py-8 text-center text-card-foreground',
         className,
       )}
     >
