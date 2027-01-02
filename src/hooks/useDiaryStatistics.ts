@@ -52,7 +52,9 @@ export const useDiaryStatistics = (visualQaStateOverride?: DiaryStatisticsVisual
   const {
     data: queryDiaryEntries = [],
     isLoading: isLoadingDiaryEntries,
-    isLoadingError: isDiaryEntriesLoadingError,
+    isFetching: isFetchingDiaryEntries,
+    dataUpdatedAt: diaryEntriesUpdatedAt,
+    errorUpdateCount: diaryEntriesErrorCount,
     refetch: refetchDiaryEntries,
   } = useQuery<DiaryEntry[]>({
     queryKey: PRIVATE_QUERY_KEYS.diaries(viewerScope),
@@ -68,8 +70,9 @@ export const useDiaryStatistics = (visualQaStateOverride?: DiaryStatisticsVisual
     isLoading,
     isError,
     error,
-    isLoadingError,
     isFetching,
+    dataUpdatedAt,
+    errorUpdateCount,
     refetch,
   } = useQuery<DiaryStatistics>({
     queryKey: PRIVATE_QUERY_KEYS.diaryStatistics(viewerScope),
@@ -105,11 +108,15 @@ export const useDiaryStatistics = (visualQaStateOverride?: DiaryStatisticsVisual
     isLoading: visualQaStateOverride?.isLoading ?? isLoading,
     isError,
     diaryEntries,
-    /** The first read failed, so `statistics` holds placeholder zeros and not the viewer's record. */
-    isStatisticsUnavailable: isLoadingError,
+    /**
+     * No read has succeeded yet and at least one failed, so `statistics` holds placeholder zeros and not
+     * the viewer's record. Stays true while a retry is in flight; false once any data has arrived.
+     */
+    isStatisticsUnavailable: errorUpdateCount > 0 && dataUpdatedAt === 0,
     isLoadingDiaryEntries,
-    /** The first read failed, so `diaryEntries` is empty because it is unknown and not because there are none. */
-    isDiaryEntriesUnavailable: isDiaryEntriesLoadingError,
+    /** Same rule for the list: `diaryEntries` is empty because it is unknown and not because there are none. */
+    isDiaryEntriesUnavailable: diaryEntriesErrorCount > 0 && diaryEntriesUpdatedAt === 0,
+    isFetchingDiaryEntries,
     refetchDiaryEntries,
     isFetchingStatistics: isFetching,
     refetchStatistics: refetch,

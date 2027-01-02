@@ -264,16 +264,21 @@ export default function MyPageSeasonLogRuntime({
     isLoadingDiaryEntries,
     isDiaryEntriesUnavailable,
     isStatisticsUnavailable,
+    isFetchingStatistics,
     refetchDiaryEntries,
     refetchStatistics,
   } = useDiaryStatistics(visualQaStateOverride);
   const [isRetrying, setIsRetrying] = useState(false);
   const headingRef = useRef<HTMLHeadingElement | null>(null);
   const shouldFocusHeadingRef = useRef(false);
+  const statisticsErrorRef = useRef<HTMLDivElement | null>(null);
   // A failed read says nothing about the record, so it must not look like a season without games.
   // A retry puts the query back to pending; keep this screen until it settles.
   const showReadError = isDiaryEntriesUnavailable || isRetrying;
-  const isLoading = !isRetrying && (isLoadingStatistics || isLoadingDiaryEntries);
+  // The record alone still gives a true summary, so a failed statistics read only adds a notice.
+  const showStatisticsError = !showReadError && isStatisticsUnavailable;
+  const isLoading = !isRetrying
+    && ((isLoadingStatistics && !isStatisticsUnavailable) || isLoadingDiaryEntries);
   const [flashingEntryId, setFlashingEntryId] = useState<number | null>(null);
   const [statsScope, setStatsScope] = useState<DiaryStatsScope>('all');
   const [resultFilter, setResultFilter] = useState<ResultFilter>('all');
@@ -368,12 +373,26 @@ export default function MyPageSeasonLogRuntime({
     setIsRetrying(false);
   };
 
+  const focusHeading = () => {
+    headingRef.current?.focus({ preventScroll: true });
+    headingRef.current?.scrollIntoView({ block: 'center' });
+  };
+
+  const handleStatisticsRetry = async () => {
+    if (isFetchingStatistics) return;
+    const { isSuccess } = await refetchStatistics();
+    // The rest of the screen stays usable meanwhile, so leave focus alone if the viewer moved on.
+    const focused = document.activeElement;
+    if (isSuccess && (!focused || focused === document.body || statisticsErrorRef.current?.contains(focused))) {
+      focusHeading();
+    }
+  };
+
   // The retry button goes away once the record is back, so hand its focus to the heading.
   useEffect(() => {
     if (!showReadError && shouldFocusHeadingRef.current) {
       shouldFocusHeadingRef.current = false;
-      headingRef.current?.focus({ preventScroll: true });
-      headingRef.current?.scrollIntoView({ block: 'center' });
+      focusHeading();
     }
   }, [showReadError]);
 
@@ -459,6 +478,19 @@ export default function MyPageSeasonLogRuntime({
           티켓 등록
         </button>
       </div>
+
+      {showStatisticsError && (
+        <div ref={statisticsErrorRef} className="mb-4" role="alert" data-testid="mypage-season-log-statistics-error">
+          <MyPageSeasonEmptyState
+            className="is-compact"
+            title="시즌 통계를 불러오지 못했어요"
+            description="지금 보이는 횟수와 승률은 남긴 기록으로 계산했어요. 잠시 후 다시 시도해주세요."
+            actionLabel={isFetchingStatistics ? '불러오는 중...' : '다시 시도'}
+            onAction={() => void handleStatisticsRetry()}
+            tone="danger"
+          />
+        </div>
+      )}
 
       {showReadError ? (
         <div role="alert" data-testid="mypage-season-log-error">
