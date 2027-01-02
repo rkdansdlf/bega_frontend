@@ -10,6 +10,7 @@ import {
   getPredictionRetryDelayMs,
 } from '../utils/predictionRecovery';
 import {
+  createRetryRecovery,
   getPredictionCopyKey,
   isCancelLikeError,
   mapPredictionErrorCode,
@@ -144,10 +145,7 @@ export const usePredictionVoteCancel = ({
             recoveryAction: 'RETRY',
             retryConfig: {
               errorCode: 'NETWORK',
-              recoverable: true,
-              retryEnabled: true,
-              keepDraft: true,
-              actionPriorityOrder: ['RETRY', 'GO_LIST'],
+              ...createRetryRecovery(),
             },
             meta: retryMeta,
           });
@@ -156,12 +154,7 @@ export const usePredictionVoteCancel = ({
           showPredictionErrorOverlay('NETWORK', {
             message: '오프라인 상태로 투표 취소 요청을 완료하지 못했습니다.',
             copyKey: getPredictionCopyKey('NETWORK'),
-            recovery: {
-              recoverable: true,
-              retryEnabled: true,
-              keepDraft: true,
-              actionPriorityOrder: ['RETRY', 'GO_LIST'],
-            },
+            recovery: createRetryRecovery(),
             onRetry: () => {
               void executeCancelVote(gameId);
             },
@@ -228,10 +221,7 @@ export const usePredictionVoteCancel = ({
               recoveryAction: 'RETRY',
               retryConfig: {
                 errorCode: 'NETWORK',
-                recoverable: true,
-                retryEnabled: true,
-                keepDraft: true,
-                actionPriorityOrder: ['RETRY', 'GO_LIST'],
+                ...createRetryRecovery(),
               },
               meta: retryMeta,
             });
@@ -240,12 +230,7 @@ export const usePredictionVoteCancel = ({
             showPredictionErrorOverlay('NETWORK', {
               message: parsedError.message || '네트워크 오류로 투표 취소에 실패했습니다.',
               copyKey: getPredictionCopyKey('NETWORK'),
-              recovery: {
-                recoverable: true,
-                retryEnabled: true,
-                keepDraft: true,
-                actionPriorityOrder: ['RETRY', 'GO_LIST'],
-              },
+              recovery: createRetryRecovery(),
               onRetry: () => {
                 void executeCancelVote(gameId);
               },
@@ -268,10 +253,7 @@ export const usePredictionVoteCancel = ({
             recoveryAction: 'RETRY',
             retryConfig: {
               errorCode: mappedErrorCode,
-              recoverable: true,
-              retryEnabled: true,
-              keepDraft: true,
-              actionPriorityOrder: ['RETRY', 'GO_LIST'],
+              ...createRetryRecovery(),
             },
           });
           toast.error(parsedError.message || '투표 취소에 실패했습니다.');
@@ -279,12 +261,7 @@ export const usePredictionVoteCancel = ({
           showPredictionErrorOverlay(mappedErrorCode, {
             message: parsedError.message || '투표 취소에 실패했습니다.',
             copyKey: getPredictionCopyKey(mappedErrorCode),
-            recovery: {
-              recoverable: true,
-              retryEnabled: true,
-              keepDraft: true,
-              actionPriorityOrder: ['RETRY', 'GO_LIST'],
-            },
+            recovery: createRetryRecovery(),
             onRetry: () => {
               void executeCancelVote(gameId);
             },

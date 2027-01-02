@@ -15,6 +15,7 @@ import {
 } from '../utils/predictionRecovery';
 import type { Game, VoteTeam } from '../types/prediction';
 import {
+  createRetryRecovery,
   PREDICTION_RUN_FATAL_TIMEOUT_MS,
   PREDICTION_RUN_WARNING_TIMEOUT_MS,
   getPredictionCopyKey,
@@ -220,10 +221,7 @@ export const usePredictionVoteSubmit = ({
             recoveryAction: 'RETRY',
             retryConfig: {
               errorCode: 'NETWORK',
-              recoverable: true,
-              retryEnabled: true,
-              keepDraft: true,
-              actionPriorityOrder: ['RETRY', 'GO_LIST'],
+              ...createRetryRecovery(),
             },
             meta: retryMeta,
           });
@@ -233,12 +231,7 @@ export const usePredictionVoteSubmit = ({
             message: '오프라인 상태로 투표 요청을 완료하지 못했습니다.',
             copyKey: getPredictionCopyKey('NETWORK'),
             toastKey: didTimeout ? 'run_timeout' : 'run_retry_started',
-            recovery: {
-              recoverable: true,
-              retryEnabled: true,
-              keepDraft: true,
-              actionPriorityOrder: ['RETRY', 'GO_LIST'],
-            },
+            recovery: createRetryRecovery(),
             onRetry: () => {
               void executeVote(gameId, team, game);
             },
@@ -314,10 +307,7 @@ export const usePredictionVoteSubmit = ({
               recoveryAction: 'RETRY',
               retryConfig: {
                 errorCode: 'NETWORK',
-                recoverable: true,
-                retryEnabled: true,
-                keepDraft: true,
-                actionPriorityOrder: ['RETRY', 'GO_LIST'],
+                ...createRetryRecovery(),
               },
               meta: retryMeta,
             });
@@ -327,12 +317,7 @@ export const usePredictionVoteSubmit = ({
               message: parsedError.message || '네트워크 오류로 투표 요청에 실패했습니다.',
               copyKey: getPredictionCopyKey('NETWORK'),
               toastKey: didTimeout ? 'run_timeout' : 'run_retry_started',
-              recovery: {
-                recoverable: true,
-                retryEnabled: true,
-                keepDraft: true,
-                actionPriorityOrder: ['RETRY', 'GO_LIST'],
-              },
+              recovery: createRetryRecovery(),
               onRetry: () => {
                 void executeVote(gameId, team, game);
               },
@@ -356,10 +341,7 @@ export const usePredictionVoteSubmit = ({
             recoveryAction: 'RETRY',
             retryConfig: {
               errorCode: mappedErrorCode,
-              recoverable: true,
-              retryEnabled: true,
-              keepDraft: true,
-              actionPriorityOrder: ['RETRY', 'GO_LIST'],
+              ...createRetryRecovery(),
             },
           });
           toast.error(parsedError.message || '투표에 실패했습니다.');
@@ -368,12 +350,7 @@ export const usePredictionVoteSubmit = ({
             message: parsedError.message || '예측 요청에 실패했습니다.',
             copyKey: getPredictionCopyKey(mappedErrorCode),
             toastKey: didTimeout ? 'run_timeout' : 'run_retry_started',
-            recovery: {
-              recoverable: true,
-              retryEnabled: true,
-              keepDraft: true,
-              actionPriorityOrder: ['RETRY', 'GO_LIST'],
-            },
+            recovery: createRetryRecovery(),
             onRetry: () => {
               void executeVote(gameId, team, game);
             },
@@ -448,10 +425,7 @@ export const usePredictionVoteSubmit = ({
           recoveryAction: 'RETRY',
           retryConfig: {
             errorCode: mappedErrorCode,
-            recoverable: true,
-            retryEnabled: true,
-            keepDraft: true,
-            actionPriorityOrder: ['RETRY', 'GO_LIST'],
+            ...createRetryRecovery(),
           },
         });
         toast.error(parsedError.message || '투표에 실패했습니다.');

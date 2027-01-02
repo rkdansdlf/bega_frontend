@@ -19,6 +19,7 @@ import {
   type PredictionRunTimeoutStage,
 } from '../utils/predictionRecovery';
 import {
+  createRetryRecovery,
   PREDICTION_OFFLINE_TOAST_MESSAGE,
   type LoadVoteStatusOptions,
   type PredictionFlowEmitter,
@@ -267,10 +268,7 @@ export const usePredictionRunSession = ({
         recoveryAction: 'RETRY',
         retryConfig: {
           errorCode: 'TIMEOUT',
-          recoverable: true,
-          retryEnabled: true,
-          keepDraft: true,
-          actionPriorityOrder: ['RETRY', 'GO_LIST'],
+          ...createRetryRecovery(),
         },
         meta: {
           restoredFromSession: true,
@@ -281,12 +279,7 @@ export const usePredictionRunSession = ({
       showPredictionErrorOverlay('TIMEOUT', {
         message: '실행 세션이 만료되었습니다. 다시 시도하거나 예측으로 돌아가 주세요.',
         copyKey: 'timeout_hint',
-        recovery: {
-          recoverable: true,
-          retryEnabled: true,
-          keepDraft: true,
-          actionPriorityOrder: ['RETRY', 'GO_LIST'],
-        },
+        recovery: createRetryRecovery(),
         onRetry: () => {
           void loadVoteStatus(parsedSession.gameId, {
             source: 'session-restore',
