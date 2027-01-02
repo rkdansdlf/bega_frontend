@@ -521,3 +521,11 @@ export const getCurrentGame = (
   const currentDateGames = allDatesData[currentDateIndex]?.games || [];
   return currentDateGames[selectedGame] || null;
 };
+
+// 다시 시도 / 목록으로 두 가지만 제공하는 공통 복구 설정
+export const createRetryRecovery = () => ({
+  recoverable: true,
+  retryEnabled: true,
+  keepDraft: true,
+  actionPriorityOrder: ['RETRY', 'GO_LIST'] as Array<'RETRY' | 'GO_LIST'>,
+});
